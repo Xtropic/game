@@ -50,6 +50,7 @@
  "people": [
   "glitterway-tuya",
   "glitterway-nergui",
+  "glitterway-cutter",
   "glitterway-wing0",
   "glitterway-wing1",
   "glitterway-beetle",
@@ -60,7 +61,8 @@
   "glitterway-grumble3",
   "glitterway-nergui5",
   "glitterway-nergui6",
-  "glitterway-nergui7"
+  "glitterway-nergui7",
+  "glitterway-grumble4"
  ],
  "from": [
   "gl-frostmoor"
@@ -81,25 +83,11 @@
  "apart": [
   "glitterway-cosy"
  ],
- "starts": [
-  [
-   "the day the hounds are lost",
-   {
-    "stage": "g64",
-    "glStar": true,
-    "glKind": true,
-    "chair.nan": true,
-    "glOyun": true
-   }
-  ],
-  [
-   "years later",
-   {
-    "stage": "g110",
-    "glStar": true,
-    "glKind": true,
-    "chair.nan": true
-   }
-  ]
- ]
+ "first": {
+  "stage": "g64",
+  "glStar": true,
+  "glKind": true,
+  "chair.nan": true,
+  "glOyun": true
+ }
 }

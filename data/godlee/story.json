@@ -219,6 +219,7 @@
   "q-csyak-3-find": "Dumpling the yak",
   "glitterway-nergui": "Nergui",
   "glitterway-tuya": "Tuya",
+  "glitterway-cutter": "An ice cutter",
   "glitterway-wing0": "A Rimewing",
   "glitterway-wing1": "A Rimewing",
   "glitterway-beetle": "A Rime beetle",
@@ -231,6 +232,7 @@
   "glitterway-nergui6": "Nergui",
   "nergui": "Nergui",
   "glitterway-nergui7": "Nergui",
+  "glitterway-grumble4": "Old Grumble",
   "gurgle-pearl": "Pearl",
   "gurgle-prof": "Professor Plunge",
   "gurgle-sealmum": "Button's mum",
@@ -14752,16 +14754,40 @@
        "text": "\"This path goes up to Old Creaker. It's a glacier. That's a river, but made of ice.\""
       },
       {
-       "say": "glitterway-tuya",
-       "text": "\"My uncle Nergui is up there, listening to it. He says something's wrong underneath. Will you go and see?\""
-      },
-      {
-       "say": "rhea",
-       "text": "\"Does the glacier talk to him?\""
-      },
-      {
-       "say": "glitterway-tuya",
-       "text": "\"It creaks. He writes it all down.\""
+       "if": {
+        "stage": [
+         "g64",
+         "g65"
+        ]
+       },
+       "then": [
+        {
+         "say": "glitterway-tuya",
+         "text": "\"Before the hounds went missing, they kept howling at it. Every night, ever since the grey ships flew over the top. Grandmother Oyun says a hound only howls like that for somebody who's been left behind.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Who's up there?\""
+        },
+        {
+         "say": "glitterway-tuya",
+         "text": "\"Only my uncle Nergui. And he isn't left behind. He's just slow. Will you go and see?\""
+        }
+       ],
+       "else": [
+        {
+         "say": "glitterway-tuya",
+         "text": "\"The hounds are home, but they won't stop howling at it. Grandmother Oyun says a hound only howls like that for somebody who's been left behind.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Who's up there?\""
+        },
+        {
+         "say": "glitterway-tuya",
+         "text": "\"Only my uncle Nergui. And he isn't left behind. He's just slow. Will you go and see?\""
+        }
+       ]
       }
      ]
     }
@@ -14839,7 +14865,7 @@
       },
       {
        "say": "glitterway-nergui",
-       "text": "\"But there's something wrong with Old Creaker. It's the middle of winter, and he's DRIPPING! Every night a freezing wind used to come pouring down off the top. It's stopped. And there's a rumbling, all night long. I've written down four thousand ice quakes!\""
+       "text": "\"But there's something wrong with Old Creaker. It's the middle of winter, and he's DRIPPING! Every night a freezing wind used to come pouring down off the top. It's stopped. It stopped the week the grey ships flew over. And ever since, there's been a rumbling, all night long. I've written down four thousand ice quakes!\""
       },
       {
        "say": "glitterway-nergui",
@@ -14898,6 +14924,69 @@
     ]
    },
    "name": "Nergui"
+  },
+  {
+   "id": "glitterway-cutter",
+   "map": "gl-gw-mouth",
+   "x": 30,
+   "y": 23,
+   "look": "bd-cutter",
+   "talk": [
+    {
+     "if": {
+      "stage": "g110"
+     },
+     "then": [
+      {
+       "say": "glitterway-cutter",
+       "text": "\"I cut a block this morning, and it SPARKLED. I'd forgotten it did that. Not a speck of grey.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": [
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107",
+         "g108",
+         "g109"
+        ]
+       },
+       "then": [
+        {
+         "say": "glitterway-cutter",
+         "text": "\"The grey ships have all gone over east, they say. I don't like it. When a wolf goes quiet, you look behind you.\""
+        },
+        {
+         "say": "glitterway-cutter",
+         "text": "\"I've left some good clean ice by the path, for anybody who's walking your way with sore feet.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "glitterway-cutter",
+         "text": "\"See this block? There's a grey line in it, thin as a hair. That's the week the ships flew over. It snowed grey for a day.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"So the glacier's written it down.\""
+        },
+        {
+         "say": "glitterway-cutter",
+         "text": "\"It writes everything down, lad. Somebody will read that in a thousand years, and wonder what on earth we did about it.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "An ice cutter"
   },
   {
    "id": "glitterway-ger",
@@ -15181,7 +15270,7 @@
     },
     {
      "say": "",
-     "text": "Under that: \"Slept badly. ICE QUAKE No. 3,981. It went GRRRNNNK, and then a sort of pheeeew.\""
+     "text": "Under that: \"Slept badly. ICE QUAKE No. 3,981. It went GRRRNNNK, and then a sort of pheeeew. No grey ships today. Nobody up here knows what they were looking for.\""
     },
     {
      "say": "rhea",
@@ -15232,7 +15321,7 @@
     },
     {
      "say": "",
-     "text": "\"DAY 3. Measured the glacier. It has moved a hand's width since breakfast yesterday. I was overtaken by a snail. The snail looked smug. Sarnai.\""
+     "text": "\"DAY 3. Measured the glacier. It has moved a hand's width since breakfast yesterday. I was overtaken by a snail. The snail looked smug. Grumble has eaten my gloves. Sarnai.\""
     },
     {
      "set": {
@@ -15641,7 +15730,7 @@
     },
     {
      "say": "",
-     "text": "\"DAY 9. Dropped lunch in the lake. ICE FLOATS. Water swells when it freezes, so ice is lighter than water. CHEESE SINKS. I am very hungry. Sarnai.\""
+     "text": "\"DAY 9. Dropped lunch in the lake. ICE FLOATS. Water swells when it freezes, so ice is lighter than water. CHEESE SINKS. I am very hungry. Grumble isn't speaking to me. Sarnai.\""
     },
     {
      "set": {
@@ -16060,7 +16149,7 @@
       },
       {
        "say": "glitterway-nergui",
-       "text": "\"That's what makes it science.\""
+       "text": "\"Nobody knows! She didn't even LIKE cheese.\""
       },
       {
        "say": "glitterway-nergui",
@@ -17037,7 +17126,7 @@
     },
     {
      "say": "",
-     "text": "\"DAY 20. I have been to the top. I found HER. I shan't write down who. You'll have to go and look, like I did. Go quietly. Sarnai.\""
+     "text": "\"DAY 20. I have been to the top. I found HER. I shan't write down who. You'll have to go and look, like I did. Go quietly. Grumble's too wide for the last bit, so I've told him to wait. Sarnai.\""
     },
     {
      "set": {
@@ -17136,7 +17225,7 @@
       },
       {
        "say": "rhea",
-       "text": "\"We'll have to thaw him out. There are three old steam hatches round this ice. If I open all three, that should do it.\""
+       "text": "\"We'll have to thaw him out. There's a brass tag on his collar, but I can't read it through the ice. There are three old steam hatches round here. If I open all three, that should do it.\""
       },
       {
        "set": {
@@ -17199,8 +17288,39 @@
              "text": "\"You had ice in your ears! No wonder you were grumpy.\""
             },
             {
+             "mood": "tender"
+            },
+            {
              "say": "",
-             "text": "He shakes himself, squeezes out of the gap with a pop, and plods off towards the warm pool."
+             "text": "He lets Lee rub the frost off his old brass tag. GRUMBLE, it says. PULLS FOR SARNAI. And underneath, in the same neat round hand: WAIT HERE. BACK SOON."
+            },
+            {
+             "say": "rhea",
+             "text": "\"Sarnai. But she was Nergui's GREAT-grandmother.\""
+            },
+            {
+             "say": "",
+             "text": "Old Grumble looks past Lee, down the path, the way he must have looked every day. There's nobody there. There hasn't been for a very long time."
+            },
+            {
+             "say": "rhea",
+             "text": "\"She went home the quick way, down the other side. She must have thought he'd follow. And he thought she'd be back.\""
+            },
+            {
+             "say": "rhea",
+             "text": "\"So he's been guarding her gate all this time. And when the grey ships came over he was frightened, and there was nobody to tell him it was all right, so he hid in the only place he knew.\""
+            },
+            {
+             "say": "rhea",
+             "text": "\"Somebody should have come back up for you.\""
+            },
+            {
+             "say": "",
+             "text": "Charlee walks up to the big shaggy nose, and leans on it."
+            },
+            {
+             "say": "",
+             "text": "After a while Old Grumble breathes out. He shakes himself, squeezes out of the gap with a pop, and plods off towards the warm pool."
             },
             {
              "mood": "wonder"
@@ -17233,8 +17353,39 @@
              "text": "\"You had ice in your ears! No wonder you were grumpy.\""
             },
             {
+             "mood": "tender"
+            },
+            {
              "say": "",
-             "text": "He shakes himself, squeezes out of the gap with a pop, and plods off towards the warm pool."
+             "text": "He lets Lee rub the frost off his old brass tag. GRUMBLE, it says. PULLS FOR SARNAI. And underneath, in the same neat round hand: WAIT HERE. BACK SOON."
+            },
+            {
+             "say": "rhea",
+             "text": "\"Sarnai. But she was Nergui's GREAT-grandmother.\""
+            },
+            {
+             "say": "",
+             "text": "Old Grumble looks past Lee, down the path, the way he must have looked every day. There's nobody there. There hasn't been for a very long time."
+            },
+            {
+             "say": "rhea",
+             "text": "\"She went home the quick way, down the other side. She must have thought he'd follow. And he thought she'd be back.\""
+            },
+            {
+             "say": "rhea",
+             "text": "\"So he's been guarding her gate all this time. And when the grey ships came over he was frightened, and there was nobody to tell him it was all right, so he hid in the only place he knew.\""
+            },
+            {
+             "say": "rhea",
+             "text": "\"Somebody should have come back up for you.\""
+            },
+            {
+             "say": "",
+             "text": "Charlee walks up to the big shaggy nose, and leans on it."
+            },
+            {
+             "say": "",
+             "text": "After a while Old Grumble breathes out. He shakes himself, squeezes out of the gap with a pop, and plods off towards the warm pool."
             },
             {
              "mood": "wonder"
@@ -17283,11 +17434,16 @@
     },
     {
      "say": "rhea",
-     "text": "\"That's a much better place for a nap.\""
+     "text": "\"You can stop waiting now, you know.\""
+    },
+    {
+     "say": "",
+     "text": "He thinks about it. Then he shuts his eyes, and hums a bit louder."
     }
    ],
    "when": {
-    "flag": "glitterway.beat"
+    "flag": "glitterway.beat",
+    "not": "glitterway.done"
    },
    "name": "Old Grumble"
   },
@@ -17308,8 +17464,16 @@
        "text": "\"Snoring? Four thousand ice quakes, and every one of them was SNORING?\""
       },
       {
+       "say": "rhea",
+       "text": "\"He's called Grumble. He used to pull Sarnai's sledge. She told him to wait.\""
+      },
+      {
        "say": "",
-       "text": "He turns to the front of his notebook and starts crossing things out."
+       "text": "Nergui opens his mouth. He shuts it again. He sits down on a rock."
+      },
+      {
+       "say": "glitterway-nergui",
+       "text": "\"He's still HERE? Oh, the poor old lad. ...The cheese! Forty pounds of cheese! It was for HIM!\""
       }
      ],
      "else": [
@@ -17828,6 +17992,40 @@
     ]
    },
    "name": "Nergui"
+  },
+  {
+   "id": "glitterway-grumble4",
+   "map": "gl-gw-mouth",
+   "x": 26,
+   "y": 19,
+   "look": "bd-grumble",
+   "talk": [
+    {
+     "say": "",
+     "text": "Old Grumble has made himself a hollow in the snow, just outside Nergui's ger. There's a plate beside it with a very large piece of cheese on."
+    },
+    {
+     "if": {
+      "stage": "g110"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "He looks up at Lee, and gives one short, contented snore. He isn't even asleep."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "He isn't looking down the path any more."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "glitterway.done"
+   },
+   "name": "Old Grumble"
   },
   {
    "id": "glitterway-cosy",
@@ -19234,7 +19432,7 @@
    "id": "gurgle-find-oars",
    "map": "gl-gg-lake",
    "x": 26,
-   "y": 13,
+   "y": 14,
    "look": "glint",
    "talk": [
     {
@@ -35216,12 +35414,12 @@
      9
     ]
    ],
-   "spreadEvery": 0.34,
+   "spreadEvery": 0.36,
    "spreadBy": 0,
    "max": 0,
    "on": "",
    "burn": 0,
-   "wait": 3,
+   "wait": 5,
    "fail": [
     {
      "say": "",
@@ -52039,6 +52237,26 @@
     "mood": "tender"
    },
    {
+    "say": "",
+    "text": "Something very large is coming round the end of the glacier, very slowly. It's Old Grumble. He's walked all the way down."
+   },
+   {
+    "say": "",
+    "text": "He stops in front of Nergui, and sniffs his orange hat. He sniffs it for a long time."
+   },
+   {
+    "say": "glitterway-nergui",
+    "text": "\"It was hers. She knitted it.\""
+   },
+   {
+    "say": "",
+    "text": "The big shaggy head comes down, ever so gently, until it's resting on Nergui's shoulder."
+   },
+   {
+    "say": "glitterway-nergui",
+    "text": "\"Hello, old lad. We're a bit late. Sorry.\""
+   },
+   {
     "set": {
      "glitterway.evening": true
     }
@@ -52066,6 +52284,10 @@
    {
     "say": "glitterway-nergui",
     "text": "\"Not everyone who finds a treasure knows to leave it where it is. She'd have liked you, my great-grandmother.\""
+   },
+   {
+    "say": "glitterway-nergui",
+    "text": "\"That lighthouse of yours. If you ever light the lamp because you need somebody, he'll come. I can tell. He isn't fast. But he's very, very good at not giving up.\""
    },
    {
     "mood": "triumph"

@@ -48,6 +48,14 @@ export function pushTo(map: WorldMap, full: Full, x: number, y: number, dx: numb
   return [x, y];
 }
 
+/** The slippery tiles of a map, as a set of "x,y". */
+export function slippery(f: MapFile): Set<string> { const out = new Set<string>(); for (const [a, b, c, d] of f.slippery ?? []) for (let y = b; y <= d; y++) for (let x = a; x <= c; x++) out.add(`${x},${y}`); return out; }
+/** Where Lee ends up if he steps onto x, y going that way: straight on over slippery ground, until something is in the way, it ends, or `stop` says so (a way out, a step that does something). */
+export function slideFrom(slip: Set<string>, free: (x: number, y: number) => boolean, stop: (x: number, y: number) => boolean, x: number, y: number, dx: number, dy: number): [number, number] {
+  while (slip.has(`${x},${y}`) && !stop(x, y) && free(x + dx, y + dy)) { x += dx; y += dy; }
+  return [x, y];
+}
+
 /** How many steps each walkable tile is from the nearest source: the order in which a flood reaches them. */
 export function distances(map: WorldMap, sources: [number, number][]): Map<string, number> {
   const out = new Map<string, number>(sources.map(([x, y]) => [`${x},${y}`, 0])), todo = [...sources];
