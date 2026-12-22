@@ -1,0 +1,483 @@
+"""Things for the older places (tools/godlee/oldplaces.py lays them out): furniture, trees of every land, rocks, ship's gear, ruins.
+Drawn like the rest of the city kit, and used the same way: made/bed:4a78a8, made/snowpine:2, made/bookcase3:jars.
+
+See them: <venv>/python tools/godlee/oldart.py sheet.jpg [name ...]"""
+import math
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+import cityart as A
+from cityart import thing, shade, rgbof, INK, CLOTH, _dabs, ontop
+
+WOOD, DARK, STONE, IRON, BRASS = (164, 112, 66), (112, 74, 46), (150, 142, 132), (84, 88, 96), (206, 162, 76)
+
+
+def pen(im, k):
+    """Short names for the three shapes everything is made of, in tiles: box, oval and outline, each lit from the top left."""
+    def go(pts, c, f, dark, lite, line): xs, ys = [p[0] * k for p in pts], [p[1] * k for p in pts]; shade(im, (min(xs) - 6, min(ys) - 6, max(xs) + 6, max(ys) + 6), c, f, dark, lite, line)
+    b = lambda x0, y0, x1, y1, c, r=.04, dark=.6, lite=1.22, line=4: go([(x0, y0), (x1, y1)], c, lambda m: m.rounded_rectangle((x0 * k, y0 * k, x1 * k, y1 * k), int(r * k), fill=255), dark, lite, line)
+    o = lambda x0, y0, x1, y1, c, dark=.6, lite=1.25, line=4: go([(x0, y0), (x1, y1)], c, lambda m: m.ellipse((x0 * k, y0 * k, x1 * k, y1 * k), fill=255), dark, lite, line)
+    p = lambda pts, c, dark=.6, lite=1.22, line=4: go(pts, c, lambda m: m.polygon([(x * k, y * k) for x, y in pts], fill=255), dark, lite, line)
+    return b, o, p
+
+
+def line(d, k, pts, c, w=.03): d.line([(x * k, y * k) for x, y in pts], fill=c, width=max(1, int(w * k)), joint="curve")
+def glowing(im, k, x, y, r, c=(255, 196, 96), a=120):
+    g = Image.new("RGBA", im.size, c + (0,)); ImageDraw.Draw(g).ellipse(((x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k), fill=c + (a,)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(r * k * .35)))
+def flame(d, k, x, y, h):
+    for q, c in ((1, (236, 104, 40)), (.72, (250, 164, 56)), (.42, (255, 232, 140))): d.polygon([((x + dx * h * q) * k, (y - dy * h * q) * k) for dx, dy in ((-.34, .05), (-.36, .34), (-.16, .62), (-.12, .44), (.02, 1), (.16, .52), (.24, .66), (.36, .3), (.32, .05), (0, 0))], fill=c)
+
+
+# ---------------------------------------------------------------- in the house
+def _bookcase(n):
+    def draw(im, d, k, what="books"):
+        b, o, p = pen(im, k); r = np.random.default_rng(n * 7 + len(what)); c = DARK if what not in ("grey", "drowned") else (104, 100, 98); b(.03, .1, n - .03, 1.98, c, .03, .7, 1.15); d.rectangle((.12 * k, .22 * k, (n - .12) * k, 1.86 * k), fill=A.dim3(c, .42))
+        for s in range(3):
+            y = .74 + s * .54; x = .16
+            while x < n - .2:
+                kind = what if what != "mixed" else ("books", "jars", "pots", "cloth")[int(r.integers(4))]
+                if kind in ("books", "grey", "drowned"):
+                    w = r.uniform(.07, .13); h = r.uniform(.28, .42)
+                    if r.random() < .12: x += .12; continue
+                    col = [(166, 62, 52), (62, 98, 140), (76, 122, 82), (196, 152, 70), (120, 76, 120), (214, 200, 170)][int(r.integers(6))]
+                    if kind == "grey": col = tuple(int(sum(col) / 3 * .5 + 62) for _ in col)
+                    if kind == "drowned": col = tuple(int(v * .5 + q) for v, q in zip(col, (20, 60, 66)))
+                    if x + w < n - .12: d.rectangle((x * k, (y - h) * k, (x + w) * k, y * k), fill=col, outline=A.dim3(col, .55), width=4); d.line(((x + w * .2) * k, (y - h * .75) * k, (x + w * .8) * k, (y - h * .75) * k), fill=A.dim3(col, 1.35), width=5)
+                    x += w
+                else:
+                    w = r.uniform(.24, .34)
+                    if x + w > n - .12: break
+                    if kind == "jars": col = [(150, 186, 120), (206, 120, 70), (120, 170, 190), (226, 190, 90)][int(r.integers(4))]; b(x, y - .3, x + w - .05, y, col, .05, .6, 1.35, 2); b(x + .02, y - .36, x + w - .07, y - .27, (214, 196, 150), .02, .7, 1.1, 2)
+                    elif kind == "pots": o(x, y - .28, x + w - .02, y + .01, [(176, 96, 62), (96, 110, 130), (196, 176, 140)][int(r.integers(3))], .55, 1.3, 2); b(x + .06, y - .33, x + w - .08, y - .24, (90, 60, 46), .02, .7, 1.2, 2)
+                    elif kind == "shells": p([(x, y - .02), (x + .03, y - .2), (x + w / 2, y - .28), (x + w - .06, y - .2), (x + w - .03, y - .02)], [(238, 206, 190), (232, 226, 210), (206, 170, 190)][int(r.integers(3))], .75, 1.15, 2)
+                    else: q = CLOTH[int(r.integers(7))]; b(x, y - .14, x + w, y, q, .03, .7, 1.2, 2); b(x + .02, y - .26, x + w - .02, y - .13, CLOTH[int(r.integers(7))], .03, .7, 1.2, 2)
+                    x += w + .03
+            b(.08, y, n - .08, y + .09, c, .01, .8, 1.2, 2)
+        b(0, .04, n, .18, c, .03, .8, 1.3)
+        if what == "drowned": [line(d, k, [(x + math.sin(i * 1.1 + x * 9) * .05, 1.98 - i * .12) for i in range(int(r.integers(4, 11)))], (58, 128, 92), .05) for x in r.uniform(.05, n - .05, 5 * n)]
+    return draw
+for _n in (1, 2, 3): A.MADE[f"bookcase{_n}"] = (_n, 2.02, _bookcase(_n))
+
+
+@thing(1.2, 2.15)
+def bed(im, d, k, col="4a78a8"):  # a bed with a patchwork quilt, its foot towards us
+    c = rgbof(col); b, o, p = pen(im, k); b(.04, .05, 1.16, .8, DARK, .12); b(.12, .35, 1.08, 1.98, (236, 230, 216), .08); b(.24, .42, .96, .82, (250, 246, 236), .14, .85, 1.05); b(.08, .82, 1.12, 1.96, c, .08, .62, 1.2)
+    for i in range(4):
+        for j in range(4):
+            if (i + j) % 2: q = [A.dim3(c, 1.25), (232, 214, 170), A.dim3(c, .75), (206, 120, 96)][(i * 2 + j) % 4]; d.rectangle(((.12 + i * .245) * k, (.94 + j * .235) * k, (.35 + i * .245) * k, (1.16 + j * .235) * k), fill=tuple(min(255, v) for v in q)); d.rectangle(((.12 + i * .245) * k, (.94 + j * .235) * k, (.35 + i * .245) * k, (1.16 + j * .235) * k), outline=A.dim3(c, .6), width=2)
+    b(.06, .78, 1.14, .94, (246, 240, 226), .06, .8, 1.05, 3); b(.03, 1.86, 1.17, 2.12, DARK, .05)
+
+
+@thing(1.25, 1.3)
+def cot(im, d, k, _="1"):  # Loughlan's cot, with a knitted blanket and a cloth moon over it
+    b, o, p = pen(im, k); b(.1, .5, 1.15, 1.1, (246, 238, 222), .06); b(.18, .62, 1.08, 1.02, (150, 190, 214), .1, .75, 1.2); o(.24, .52, .58, .76, (250, 248, 240), .85, 1.05, 3)
+    for i in range(8): b(.1 + i * .145, .74, .16 + i * .145, 1.2, (196, 146, 92), .02, .7, 1.2, 2)
+    b(.04, .68, 1.21, .78, (206, 156, 100), .04); b(.04, 1.14, 1.21, 1.26, (206, 156, 100), .04); line(d, k, [(.2, .66), (.2, .1), (.62, .06), (.7, .16)], DARK, .05); d.pieslice((.58 * k, .14 * k, .84 * k, .4 * k), 60, 300, fill=(248, 212, 110), outline=INK[:3], width=3)
+
+
+@thing(1.5, 1.6)
+def armchair(im, d, k, col="2f6a50"):  # a big soft chair, much sat in
+    c = rgbof(col); b, o, p = pen(im, k); b(.2, .08, 1.3, 1.1, c, .3); b(.3, .7, 1.2, 1.3, A.dim3(c, 1.12), .12); b(.04, .58, .4, 1.44, c, .16); b(1.1, .58, 1.46, 1.44, c, .16); b(.34, 1.16, 1.16, 1.46, A.dim3(c, .85), .06); [b(x, 1.42, x + .12, 1.56, DARK, .02, .7, 1.2, 2) for x in (.12, 1.26)]
+    [d.ellipse(((x - .025) * k, (y - .025) * k, (x + .025) * k, (y + .025) * k), fill=A.dim3(c, .5)) for x, y in ((.55, .35), (.75, .3), (.95, .35), (.65, .55), (.85, .55))]; b(.5, .55, .98, .9, (226, 176, 84), .1, .75, 1.2, 3)
+
+
+@thing(1.7, 2.2)
+def hearth(im, d, k, col="968e84"):  # a stone fireplace with a good fire in it, and things on its shelf
+    c = rgbof(col); b, o, p = pen(im, k); r = np.random.default_rng(5); b(.3, .02, 1.4, .8, A.dim3(c, .92), .03); b(.08, .62, 1.62, 2.12, c, .05)
+    for y in range(6): [d.arc(((.1 + x * .3 + y % 2 * .15) * k, (.7 + y * .235) * k, (.38 + x * .3 + y % 2 * .15) * k, (.92 + y * .235) * k), 20, 160, fill=A.dim3(c, .62), width=5) for x in range(5)]
+    d.pieslice((.38 * k, .98 * k, 1.32 * k, 1.9 * k), 180, 360, fill=(36, 24, 22)); d.rectangle((.38 * k, 1.42 * k, 1.32 * k, 2.06 * k), fill=(36, 24, 22)); glowing(im, k, .85, 1.8, .42, (255, 140, 50), 170); d = ImageDraw.Draw(im)
+    for x0, x1 in ((.48, 1.06), (.66, 1.22)): line(d, k, [(x0, 1.98), (x1, 1.9)], (96, 60, 38), .1)
+    for x, h in ((.68, .42), (.88, .62), (1.05, .4)): flame(d, k, x, 1.96, h)
+    b(0, .56, 1.7, .74, DARK, .02); ontop(im, k, .35, .57, "jar"); ontop(im, k, .85, .57, "clock"); ontop(im, k, 1.32, .57, "mug"); b(.2, 2.04, 1.5, 2.18, A.dim3(c, .8), .03)
+
+
+@thing(1.5, 2.0)
+def forge(im, d, k, _="1"):  # a brick forge, white hot
+    b, o, p = pen(im, k); p([(.45, .02), (1.05, .02), (1.4, .85), (.1, .85)], (120, 66, 52)); b(.06, .8, 1.44, 1.94, (152, 78, 58), .03)
+    for y in range(5): [d.rectangle(((.08 + x * .28 + y % 2 * .14) * k, (.84 + y * .22) * k, (.33 + x * .28 + y % 2 * .14) * k, (1.02 + y * .22) * k), outline=(104, 50, 40), width=4) for x in range(-0, 5) if .33 + x * .28 + y % 2 * .14 < 1.44]
+    d.rectangle((.26 * k, 1.0 * k, 1.24 * k, 1.6 * k), fill=(40, 22, 20)); glowing(im, k, .75, 1.42, .4, (255, 150, 60), 220); d = ImageDraw.Draw(im); [flame(d, k, x, 1.58, h) for x, h in ((.5, .34), (.76, .5), (1.0, .36))]; b(0, 1.58, 1.5, 1.72, IRON, .02)
+
+
+@thing(1.4, 1.2)
+def firepit(im, d, k, _="1"):  # a ring of stones with a fire in it
+    b, o, p = pen(im, k); glowing(im, k, .7, .8, .5, (255, 170, 80), 90); r = np.random.default_rng(3)
+    for i in range(11): a = i / 11 * 6.283 - 1.5; x, y = .7 + math.cos(a) * .5, .84 + math.sin(a) * .24; o(x - .14, y - .1, x + .14, y + .1, A.dim3(STONE, r.uniform(.8, 1.1)), .55, 1.2, 3) if math.sin(a) < .2 else None
+    d = ImageDraw.Draw(im); [line(d, k, [(a, .94), (c, .76)], (92, 58, 38), .1) for a, c in ((.42, .9), (.98, .52))]; [flame(d, k, x, .92, h) for x, h in ((.52, .42), (.72, .7), (.9, .44))]
+    for i in range(11):
+        a = i / 11 * 6.283 - 1.5; x, y = .7 + math.cos(a) * .5, .84 + math.sin(a) * .24
+        if math.sin(a) >= .2: o(x - .15, y - .11, x + .15, y + .11, A.dim3(STONE, r.uniform(.8, 1.1)), .55, 1.2, 3)
+
+
+@thing(.95, 1.15)
+def barrel(im, d, k, what="wood"):  # wood, water, apples, fish
+    b, o, p = pen(im, k); p([(.14, .22), (.81, .22), (.9, .66), (.8, 1.08), (.15, 1.08), (.05, .66)], (160, 106, 62), .5, 1.25); [d.line((x * k, .26 * k, (x + (x - .475) * .12) * k, 1.06 * k), fill=(108, 68, 40), width=4) for x in (.26, .4, .55, .7)]
+    for y in (.4, .86): b(.07, y, .88, y + .07, IRON, .02, .6, 1.3, 2)
+    c = {"wood": (182, 128, 78), "water": (92, 152, 186), "apples": (70, 40, 28), "fish": (150, 176, 190)}[what]; o(.12, .1, .83, .34, (120, 78, 48)); o(.17, .13, .78, .31, c, .8, 1.1, 2)
+    if what == "apples": [o(x - .09, y - .09, x + .09, y + .09, c, .6, 1.3, 2) for x, y, c in ((.3, .2, (204, 60, 48)), (.48, .15, (150, 184, 74)), (.64, .2, (206, 66, 50)), (.4, .25, (214, 84, 56)), (.56, .26, (200, 52, 44)))]
+    if what == "fish": [o(x, y, x + .3, y + .1, (190, 206, 214), .6, 1.3, 2) for x, y in ((.2, .13), (.42, .17), (.28, .21))]
+
+
+@thing(1.05, 1.1)
+def crate(im, d, k, what="shut"):  # a wooden box: shut, straw, veg, coal, books
+    b, o, p = pen(im, k); y0 = .34 if what != "shut" else .3
+    if what != "shut":
+        r = np.random.default_rng(len(what)); d.rectangle((.12 * k, .2 * k, .93 * k, .44 * k), fill=(70, 46, 30)); cols = dict(straw=[(226, 192, 104)], veg=[(222, 122, 50), (96, 148, 66), (206, 74, 60), (236, 214, 170)], coal=[(52, 50, 54), (72, 70, 76)], books=[(166, 62, 52), (62, 98, 140), (76, 122, 82)])[what]
+        for i in range(9): x, y = .22 + i % 5 * .15, .24 + i // 5 * .1; o(x - .11, y - .1, x + .11, y + .1, cols[int(r.integers(len(cols)))], .6, 1.25, 2)
+    else: p([(.12, .1), (.93, .1), (1.0, .34), (.05, .34)], (196, 144, 90), .85, 1.15)
+    b(.05, y0, 1.0, 1.04, WOOD, .02); [d.line((.08 * k, y * k, .97 * k, y * k), fill=A.dim3(WOOD, .6), width=5) for y in (.52, .7, .87)]; [b(x, y0, x + .13, 1.04, A.dim3(WOOD, 1.1), .01, .7, 1.2, 2) for x in (.05, .87)]
+
+
+@thing(1.15, 1.0)
+def heap(im, d, k, what="hay"):  # hay, net, rope, tea, fleece
+    b, o, p = pen(im, k); r = np.random.default_rng(len(what) * 3)
+    if what == "hay":
+        b(.05, .28, 1.1, .94, (222, 184, 92), .1, .6, 1.2); [line(d, k, [(x, y), (x + r.uniform(-.12, .12), y + r.uniform(-.05, .05))], [(186, 146, 62), (246, 216, 132)][int(r.integers(2))], .02) for x, y in zip(r.uniform(.15, 1.0, 90), r.uniform(.34, .9, 90))]; [b(x, .27, x + .05, .95, (150, 98, 54), .01, .8, 1.1, 1) for x in (.32, .78)]
+    elif what == "tea":
+        b(.08, .4, 1.07, .95, (150, 104, 62), .04); o(.1, .16, 1.05, .6, (64, 92, 52), .7, 1.2); [d.line((x * k, y * k, (x + .06) * k, (y + .03) * k), fill=[(40, 62, 36), (104, 134, 74)][int(r.integers(2))], width=6) for x, y in zip(r.uniform(.2, .92, 60), r.uniform(.24, .5, 60))]
+    elif what == "rope":
+        for y, q in ((.74, .52), (.56, .47), (.4, .42)): o(.57 - q, y - .22, .57 + q, y + .22, (198, 158, 98), .6, 1.2); [d.arc(((.57 - q) * k, (y - .22) * k, (.57 + q) * k, (y + .22) * k), s, s + 8, fill=(134, 98, 56), width=16) for s in range(0, 180, 16)]
+        o(.33, .28, .8, .5, (92, 64, 40), .8, 1.1)
+    elif what == "net":
+        p([(.04, .94), (.12, .5), (.35, .26), (.7, .2), (1.0, .46), (1.12, .94)], (92, 126, 116), .55, 1.15); [line(d, k, [(x + math.sin(t * 2 + x * 5) * .03, .3 + t * .16) for t in range(5) if .3 + t * .16 > .28 + abs(x - .57) * .6], (188, 206, 186), .015) for x in np.arange(.12, 1.08, .09)]; [d.arc(((.02 + i * .04) * k, (.3 + i * .15) * k, (1.12 - i * .04) * k, (.62 + i * .15) * k), 190, 350, fill=(188, 206, 186), width=4) for i in range(4)]
+        [o(x - .08, y - .08, x + .08, y + .08, (214, 112, 60), .6, 1.3, 3) for x, y in ((.22, .84), (.55, .9), (.9, .8))]
+    else: [o(x - q, y - q * .8, x + q, y + q * .8, (236, 228, 212), .72, 1.06, 3) for x, y, q in ((.3, .72, .26), (.84, .72, .26), (.57, .78, .28), (.42, .48, .24), (.74, .48, .24), (.57, .32, .22))]
+
+
+@thing(1.0, 1.5)
+def houseplant(im, d, k, seed="1"):
+    r = np.random.default_rng(int(seed) + 9); b, o, p = pen(im, k); p([(.24, .98), (.76, .98), (.68, 1.46), (.32, 1.46)], [(188, 104, 68), (92, 122, 150), (222, 206, 176)][int(seed) % 3]); b(.2, .9, .8, 1.04, [(204, 122, 82), (112, 142, 170), (236, 222, 194)][int(seed) % 3], .03)
+    pts = []
+    for a in np.linspace(-1.25, 1.25, 9):
+        for t in np.linspace(.15, 1, 12): x, y = .5 + math.sin(a) * t * .44, .92 - math.cos(a) * t * .8 + t * t * abs(a) * .16; pts += [(x + r.uniform(-.05, .05), y + r.uniform(-.04, .04), .3 + t * .5 + r.uniform(-.15, .15)) for _ in range(4)]
+    _dabs(im, r, pts, [(28, 66, 36), (46, 96, 46), (74, 132, 58), (118, 170, 78)], .07, k)
+    if int(seed) % 2: [o(x - .07, y - .07, x + .07, y + .07, c, .8, 1.2, 2) for x, y, c in ((.3, .4, (232, 98, 88)), (.62, .22, (240, 176, 76)), (.72, .56, (232, 98, 88)))]
+
+
+@thing(1.5, 1.45)
+def cottagewindow(im, d, k, view="sea"):  # a small-paned window with curtains; view: sea, green, grey, snow, sand, works, reef
+    b, o, p = pen(im, k); sky, land = dict(sea=((156, 206, 232), (62, 124, 158)), green=((166, 212, 232), (104, 158, 84)), grey=((176, 182, 188), (120, 122, 128)), snow=((190, 214, 234), (240, 244, 250)), sand=((170, 214, 236), (230, 196, 136)), works=((196, 186, 172), (126, 92, 80)), reef=((172, 212, 236), (240, 246, 250)))[view]
+    b(.2, .14, 1.3, 1.24, (240, 232, 214), .03); d.rectangle((.29 * k, .23 * k, 1.21 * k, .78 * k), fill=sky); d.rectangle((.29 * k, .78 * k, 1.21 * k, 1.15 * k), fill=land); [d.ellipse(((x) * k, y * k, (x + .24) * k, (y + .1) * k), fill=(250, 252, 254)) for x, y in ((.42, .36), (.55, .32), (.86, .5))]
+    if view == "sea": [line(d, k, [(x, y), (x + .14, y)], (150, 196, 216), .02) for x, y in ((.38, .88), (.7, .96), (.95, .86), (.5, 1.05))]; d.polygon([(.92 * k, .78 * k), (.99 * k, .56 * k), (1.06 * k, .78 * k)], fill=(250, 246, 236)); d.rectangle((.9 * k, .77 * k, 1.08 * k, .82 * k), fill=(150, 70, 52))
+    if view in ("green", "sand", "snow", "reef"): d.ellipse((.2 * k, .66 * k, .85 * k, 1.1 * k), fill=A.dim3(land, .92)); d.ellipse((.7 * k, .7 * k, 1.35 * k, 1.1 * k), fill=A.dim3(land, .86)); d.rectangle((1.21 * k, .6 * k, 1.36 * k, 1.12 * k), fill=(240, 232, 214)); d.rectangle((.14 * k, .6 * k, .29 * k, 1.12 * k), fill=(240, 232, 214))
+    line(d, k, [(.75, .22), (.75, 1.16)], (240, 232, 214), .06); line(d, k, [(.28, .68), (1.22, .68)], (240, 232, 214), .06); d.rectangle((.28 * k, .22 * k, 1.22 * k, 1.16 * k), outline=(120, 92, 66), width=5)
+    c = dict(sea=(196, 84, 70), green=(214, 160, 74), grey=(120, 118, 126), snow=(156, 58, 60), sand=(56, 116, 160), works=(110, 118, 90), reef=(84, 122, 150))[view]
+    for s in (0, 1): x = lambda v: v if not s else 1.5 - v; p([(x(.1), .12), (x(.5), .12), (x(.38), .6), (x(.27), 1.2), (x(.1), 1.24)], c, .65, 1.2, 3); line(d, k, [(x(.24), .16), (x(.2), 1.18)], A.dim3(c, .7), .02)
+    b(.02, .06, 1.48, .15, DARK, .03, .7, 1.3, 3); b(.12, 1.2, 1.38, 1.32, (240, 232, 214), .02, .8, 1.05, 3)
+
+
+@thing(1.0, .9)
+def frame(im, d, k, n="1"):  # a picture on the wall: 1 a boat, 2 a family drawing, 3 a star, 4 a flower, 5 a goat
+    b, o, p = pen(im, k); b(.06, .08, .94, .82, [BRASS, DARK, (196, 146, 92)][int(n) % 3], .02); d.rectangle((.15 * k, .17 * k, .85 * k, .73 * k), fill=(244, 236, 214)); n = int(n)
+    if n == 1: d.rectangle((.15 * k, .52 * k, .85 * k, .73 * k), fill=(88, 146, 176)); d.polygon([(.34 * k, .5 * k), (.68 * k, .5 * k), (.6 * k, .6 * k), (.42 * k, .6 * k)], fill=(168, 74, 54)); d.polygon([(.5 * k, .22 * k), (.5 * k, .48 * k), (.68 * k, .48 * k)], fill=(250, 250, 246), outline=(120, 110, 100))
+    if n == 2:  # crayon people, all sizes, holding hands
+        for x, h, c in ((.24, .34, (70, 130, 90)), (.36, .32, (90, 90, 150)), (.48, .24, (50, 50, 56)), (.59, .2, (206, 66, 54)), (.68, .28, (226, 104, 160)), (.78, .3, (60, 60, 70))): line(d, k, [(x, .68), (x, .68 - h)], c, .045); d.ellipse(((x - .035) * k, (.62 - h) * k, (x + .035) * k, (.69 - h) * k), fill=(240, 196, 160)); line(d, k, [(x - .06, .58), (x + .06, .58)], c, .02)
+        d.ellipse((.18 * k, .19 * k, .3 * k, .3 * k), fill=(248, 206, 70))
+    if n == 3: d.rectangle((.15 * k, .17 * k, .85 * k, .73 * k), fill=(40, 54, 92)); d.polygon([((.5 + math.cos(i * math.pi / 5 - 1.57) * (.2 if i % 2 == 0 else .08)) * k, (.45 + math.sin(i * math.pi / 5 - 1.57) * (.2 if i % 2 == 0 else .08)) * k) for i in range(10)], fill=(250, 216, 110))
+    if n == 4: line(d, k, [(.5, .7), (.48, .45)], (84, 130, 70), .03); [d.ellipse(((.48 + math.cos(a) * .1 - .06) * k, (.4 + math.sin(a) * .1 - .06) * k, (.48 + math.cos(a) * .1 + .06) * k, (.4 + math.sin(a) * .1 + .06) * k), fill=(226, 120, 130)) for a in np.linspace(0, 6.28, 7)[:-1]]; d.ellipse((.43 * k, .35 * k, .53 * k, .45 * k), fill=(246, 206, 90))
+    if n == 5: d.rectangle((.15 * k, .56 * k, .85 * k, .73 * k), fill=(116, 160, 84)); d.ellipse((.32 * k, .38 * k, .62 * k, .58 * k), fill=(248, 246, 240), outline=INK[:3], width=3); d.ellipse((.58 * k, .28 * k, .72 * k, .44 * k), fill=(248, 246, 240), outline=INK[:3], width=3); [line(d, k, [(x, .56), (x, .66)], (90, 80, 70), .025) for x in (.38, .46, .54)]; line(d, k, [(.63, .3), (.58, .2)], (120, 104, 84), .025); line(d, k, [(.68, .3), (.7, .2)], (120, 104, 84), .025)
+
+
+@thing(1.6, 1.0)
+def hung(im, d, k, what="herbs"):  # along the back wall: herbs, pans, net, tools, onions, shells
+    b, o, p = pen(im, k); b(.04, .08, 1.56, .16, DARK, .02, .7, 1.2, 3); r = np.random.default_rng(len(what)); d = ImageDraw.Draw(im)
+    for i in range(5):
+        x = .18 + i * .31; line(d, k, [(x, .14), (x, .32)], (120, 92, 60), .015)
+        if what == "herbs": _dabs(im, r, [(x + r.uniform(-.09, .09) * t * 1.4, .28 + t * .5, r.uniform(.2, .9)) for t in r.uniform(0, 1, 40)], [[(74, 104, 60), (112, 142, 84)], [(140, 110, 150), (176, 146, 186)], [(170, 146, 80), (206, 184, 112)]][i % 3], .035, k)
+        elif what == "pans": q = (.1, .13, .15, .12, .1)[i]; line(d, k, [(x, .16), (x, .44)], (70, 66, 70), .035); o(x - q, .4, x + q, .4 + q * 2, [(178, 108, 70), (96, 98, 106)][i % 2], .55, 1.4, 3)
+        elif what == "tools": line(d, k, [(x, .16), (x, .72)], (150, 100, 60), .045); b(x - .12, .62, x + .12, .82, IRON, .02, .6, 1.4, 3) if i % 2 else p([(x - .1, .84), (x - .1, .6), (x, .52), (x + .1, .6), (x + .1, .84), (x, .72)], IRON, .6, 1.4, 3)
+        elif what == "onions": [o(x - .075, .24 + j * .15, x + .075, .39 + j * .15, [(206, 140, 74), (226, 220, 204)][i % 2], .6, 1.3, 2) for j in range(4)]
+        elif what == "shells": [p([(x - .08, .3 + j * .24), (x, .22 + j * .24), (x + .08, .3 + j * .24), (x, .4 + j * .24)], [(238, 206, 190), (226, 232, 226), (206, 170, 190)][(i + j) % 3], .75, 1.15, 2) for j in range(3)]
+        else: [d.arc(((x - .2) * k, (.05 + j * .13) * k, (x + .2) * k, (.38 + j * .13) * k), 20, 160, fill=(96, 128, 118), width=5) for j in range(4)]; o(x - .06, .7, x + .06, .82, (214, 112, 60), .6, 1.3, 2)
+
+
+@thing(2.6, 1.9)
+def glow(im, d, k, col="ffc878"):  # a pool of light on the floor (lies flat)
+    c = rgbof(col); [glowing(im, k, 1.3, .95, r, c, a) for r, a in ((.72, 46), (.45, 50))]
+
+
+@thing(2, 1.75)
+def anvil(im, d, k, _="1"):
+    b, o, p = pen(im, k); b(.5, 1.05, 1.5, 1.68, (120, 82, 52), .12); [d.arc((.5 * k, (1.1 + i * .12) * k, 1.5 * k, (1.3 + i * .12) * k), 0, 180, fill=(84, 56, 36), width=4) for i in range(3)]; p([(.7, 1.1), (1.3, 1.1), (1.18, .86), (1.24, .72), (.76, .72), (.82, .86)], IRON); p([(.1, .56), (.5, .5), (1.6, .5), (1.6, .76), (.6, .76)], IRON, .7, 1.4); line(d, k, [(1.0, .5), (1.75, .2)], (150, 100, 60), .07); b(.86, .36, 1.16, .56, (120, 122, 130), .03)
+
+
+# ---------------------------------------------------------------- trees and rocks of every land
+@thing(1.9, 3.0)
+def snowpine(im, d, k, seed="1"):  # a fir with snow lying on its boughs
+    r = np.random.default_rng(int(seed) + 180); cx = .95; n = 7; tall = r.uniform(0, .3); shade(im, ((cx - .1) * k, 2.3 * k, (cx + .1) * k, 2.95 * k), (92, 66, 48), lambda m: m.polygon([((cx - .07) * k, 2.2 * k), ((cx + .07) * k, 2.2 * k), ((cx + .13) * k, 2.9 * k), ((cx - .13) * k, 2.9 * k)], fill=255), .5, 1.2, 5)
+    for i in range(n - 1, -1, -1):
+        t = i / (n - 1); y0 = .10 + tall + t * (1.95 - tall); w = .16 + t * .66 * r.uniform(.9, 1.08); h = .34 + t * .26; pts, snow = [], []
+        for _ in range(int(90 + 260 * t)): u = r.uniform(-1, 1); v = r.uniform(0, 1); x = cx + u * w * (.25 + .75 * v); y = y0 + v * h + abs(u) ** 1.6 * h * .32; (snow if v < .42 + r.uniform(-.12, .14) else pts).append((x, y, .62 - v * .42 - u * .20 + r.uniform(-.06, .06)))
+        _dabs(im, r, [(x, y + .05, 0) for x, y, _ in pts[::2]], [(16, 36, 42)], .07, k); _dabs(im, r, pts, [(24, 54, 54), (34, 74, 64), (48, 94, 74), (70, 118, 88)], .052, k); _dabs(im, r, snow, [(176, 198, 220), (206, 222, 236), (232, 240, 248), (252, 253, 255)], .056, k)
+
+
+@thing(2.2, 2.7)
+def appletree(im, d, k, seed="1"):
+    im.alpha_composite(A.made(f"tree:{int(seed) + 7}").resize(im.size, Image.LANCZOS)); r = np.random.default_rng(int(seed)); b, o, p = pen(im, k)
+    for i in range(9): a, q = r.uniform(0, 6.28), r.uniform(.15, .8); x, y = 1.1 + math.cos(a) * q, .98 + math.sin(a) * q * .8; o(x - .075, y - .07, x + .075, y + .08, [(214, 56, 44), (226, 84, 50), (190, 40, 44)][i % 3], .6, 1.35, 2)
+
+
+@thing(2.4, 3.0)
+def mangrove(im, d, k, seed="1"):  # a leaning tree on stilts, standing in the water
+    r = np.random.default_rng(int(seed) + 60); cx = 1.2 + r.uniform(-.15, .15)
+    for i in range(7): s = (i - 3) / 3; d.line([((cx + s * .1 + s * t ** .6 * .62) * k, (1.75 + t * (1.02 + r.uniform(-.08, .05))) * k) for t in np.linspace(0, 1, 9)], fill=(74 + i * 4, 56 + i * 3, 42), width=int(k * (.09 - abs(s) * .025)), joint="curve")
+    d.ellipse(((cx - .8) * k, 2.62 * k, (cx + .8) * k, 2.96 * k), outline=(170, 214, 206, 150), width=6); shade(im, ((cx - .16) * k, 1.1 * k, (cx + .16) * k, 1.95 * k), (112, 86, 62), lambda m: m.polygon([((cx - .08) * k, 1.1 * k), ((cx + .08) * k, 1.1 * k), ((cx + .15) * k, 1.95 * k), ((cx - .15) * k, 1.95 * k)], fill=255), .5, 1.2, 4); pts = []
+    for bx, by, br in [(cx, .85, .7)] + [(cx + math.cos(a) * .55, .92 + math.sin(a) * .34, r.uniform(.36, .5)) for a in np.linspace(0, 6.28, 7)[:-1] + r.uniform(0, 1)]:
+        for _ in range(int(480 * br)): a, q = r.uniform(0, 6.28), br * math.sqrt(r.uniform(0, 1)); x, y = bx + math.cos(a) * q * 1.05, by + math.sin(a) * q * .8; pts.append((x, y, .52 - (x - bx) / br * .22 - (y - by) / br * .4 - (y - .9) * .16))
+    _dabs(im, r, [(x, y + .05, 0) for x, y, _ in pts[::2]], [(18, 48, 40)], .085, k); _dabs(im, r, pts, [(24, 66, 48), (34, 88, 56), (50, 112, 62), (78, 142, 74), (118, 172, 92)], .066, k)
+
+
+@thing(2.4, 3.0)
+def palm(im, d, k, seed="1"):
+    r = np.random.default_rng(int(seed) + 20); lean = r.uniform(-.25, .25); tx, ty = 1.2 + lean, .95; trunk = [(1.2 + lean * t ** 1.6, 2.9 - t * 1.95) for t in np.linspace(0, 1, 14)]
+    for i, (x, y) in enumerate(trunk): q = .13 - i * .004; shade(im, ((x - q) * k, (y - .12) * k, (x + q) * k, (y + .1) * k), (150, 112, 72), lambda m: m.rounded_rectangle(((x - q) * k, (y - .1) * k, (x + q) * k, (y + .08) * k), 14, fill=255), .6, 1.2, 3)
+    for a in np.linspace(-.35, 3.5, 9) + r.uniform(-.1, .1, 9):
+        pts = [(tx + math.cos(a) * t * 1.05, ty - math.sin(a) * t * .55 + t * t * .55) for t in np.linspace(0, 1, 16)]; _dabs(im, r, [(x + r.uniform(-.03, .03), y + s * (.12 - abs(i / 15 - .4) * .12) + r.uniform(-.02, .02), .75 - i / 30 - s * .16) for i, (x, y) in enumerate(pts) for s in (-1, -.5, 0, .5, 1)], [(34, 72, 40), (56, 104, 48), (88, 140, 58), (138, 178, 84)], .085, k)
+    b, o, p = pen(im, k); [o(tx + x - .08, ty + .02, tx + x + .08, ty + .2, (196, 122, 50), .6, 1.3, 2) for x in (-.13, 0, .13)]
+
+
+@thing(2.2, 2.9)
+def deadtree(im, d, k, seed="1"):  # a bare tree the grey has been at
+    r = np.random.default_rng(int(seed) + 33)
+    def limb(x, y, a, l, w):
+        x1, y1 = x + math.sin(a) * l, y - math.cos(a) * l; d.line((x * k, y * k, x1 * k, y1 * k), fill=(58, 56, 62), width=int(w * k)); d.line(((x - w * .22) * k, y * k, (x1 - w * .15) * k, y1 * k), fill=(134, 132, 138), width=max(2, int(w * k * .35)))
+        if w > .035: [limb(x1, y1, a + s * r.uniform(.25, .75), l * r.uniform(.62, .82), w * .62) for s in (-1, 1)]
+    limb(1.1, 2.82, r.uniform(-.1, .1), .8, .19); b, o, p = pen(im, k); p([(.84, 2.84), (1.0, 2.5), (1.2, 2.5), (1.38, 2.84)], (104, 102, 108), .5, 1.2, 3)
+
+
+@thing(1.5, 1.3)
+def rock(im, d, k, arg="1"):  # rock:<n>[-rrggbb][-snow]: a boulder, its faces catching the light
+    s, *more = arg.split("-"); r = np.random.default_rng(int(s) + 2); c = next((rgbof(m) for m in more if len(m) == 6), (146, 138, 128)); b, o, p = pen(im, k)
+    top = [(.12 + r.uniform(0, .06), .95), (.2, .55 + r.uniform(-.1, .1)), (.48, .22 + r.uniform(-.06, .08)), (.86, .16 + r.uniform(-.04, .1)), (1.22, .42 + r.uniform(-.08, .08)), (1.4, .85), (1.3, 1.16), (.8, 1.24), (.26, 1.18)]; p(top, c, .45, 1.25, 4); m = (.72 + r.uniform(-.12, .12), .58 + r.uniform(-.06, .1)); m2 = (.9, .95 + r.uniform(-.06, .06))
+    q = Image.new("RGBA", im.size, (0, 0, 0, 0)); e = ImageDraw.Draw(q); s2 = lambda pts, col: e.polygon([(x * k, y * k) for x, y in pts], fill=col); s2([top[1], top[2], m, top[0]], (255, 255, 255, 34)); s2([top[2], top[3], m], (255, 255, 255, 58)); s2([top[3], top[4], m2, m], (255, 255, 255, 12)); s2([top[4], top[5], top[6], m2], (0, 0, 20, 52)); s2([m2, top[6], top[7], top[8]], (0, 0, 20, 34)); im.alpha_composite(Image.composite(q, Image.new("RGBA", im.size, (0, 0, 0, 0)), im.getchannel("A").point(lambda v: 255 if v > 200 else 0)))
+    line(ImageDraw.Draw(im), k, [m, m2], A.dim3(c, .6) + (255,), .02)
+    if "snow" in more: _dabs(im, r, [(x, y, r.uniform(.3, 1)) for x, y in zip(r.uniform(.3, 1.2, 160), r.uniform(.12, .5, 160)) if y > .16 + abs(x - .78) * .42 and y < .46 + r.uniform(-.06, .04)], [(196, 212, 230), (228, 238, 248), (252, 253, 255)], .075, k)
+
+
+@thing(3.2, 4.6)
+def basalt(im, d, k, seed="1"):  # black columns, five and six sided, like a church organ
+    r = np.random.default_rng(int(seed) + 4); n = 7
+    for row in range(2):
+        for i in range(n):
+            w = 3.05 / n; x = .06 + i * w + (w / 2 if row == 0 and i < n - 1 else 0); h = (1.9 + 2.0 * math.sin((i + .5 + int(seed) % 3 - 1) / n * math.pi) + r.uniform(-.35, .35)) * (1 if row == 0 else .72); y = 4.5 - h; c = np.array([92, 92, 104]) * r.uniform(.8, 1.1)
+            for f, (a, e) in enumerate(((0, .34), (.34, .74), (.74, 1))): d.rectangle(((x + a * w) * k, y * k, (x + e * w) * k, 4.55 * k), fill=tuple(int(v) for v in c * (.98, .78, .5)[f]))
+            [d.line(((x + .02) * k, yy * k, (x + w - .02) * k, (yy + .02) * k), fill=tuple(int(v) for v in c * .5), width=3) for yy in np.arange(y + r.uniform(.3, .6), 4.5, r.uniform(.4, .65))]
+            pts = [(x, y), (x + .3 * w, y - .09), (x + .74 * w, y - .09), (x + w, y), (x + .7 * w, y + .08), (x + .32 * w, y + .08)]; d.polygon([(a * k, b * k) for a, b in pts], fill=tuple(int(min(255, v * 1.55)) for v in c), outline=(34, 34, 42)); d.line((x * k, y * k, x * k, 4.55 * k), fill=(34, 34, 42), width=4); d.line(((x + w) * k, y * k, (x + w) * k, 4.55 * k), fill=(34, 34, 42), width=4)
+    _dabs(im, r, [(x, 4.5 + r.uniform(-.1, .05), r.uniform(.2, .9)) for x in r.uniform(.05, 3.1, 60)], [(74, 96, 56), (108, 132, 70)], .06, k)
+
+
+@thing(1.5, .85)
+def tuft(im, d, k, kind="grass"):  # grass, dry, snow, reed, fern, daisies, shells, pebbles: small things that break up open ground (lie flat)
+    r = np.random.default_rng(len(kind) * 5); cols = dict(grass=[(58, 108, 48), (98, 150, 62), (142, 186, 84)], dry=[(150, 140, 92), (190, 178, 122), (214, 206, 160)], snow=[(176, 170, 120), (206, 200, 150)], fern=[(40, 88, 52), (72, 128, 66)], daisies=[(70, 122, 54), (110, 160, 72)], reed=[(90, 124, 70), (134, 160, 88)]).get(kind)
+    if cols:
+        for i in range(30): x = r.uniform(.2, 1.3); h = r.uniform(.16, .4) * (1.7 if kind == "reed" else 1); s = r.uniform(-.14, .14); d.polygon([((x - .025) * k, .78 * k), ((x + s) * k, (.78 - h) * k), ((x + .025) * k, .78 * k)], fill=cols[int(r.integers(len(cols)))])
+    if kind == "daisies": [(d.ellipse(((x - .06) * k, (y - .05) * k, (x + .06) * k, (y + .05) * k), fill=c), d.ellipse(((x - .02) * k, (y - .02) * k, (x + .02) * k, (y + .02) * k), fill=(246, 200, 70))) for x, y, c in ((.3, .5, (252, 250, 244)), (.62, .42, (252, 250, 244)), (.9, .54, (238, 170, 190)), (1.15, .46, (252, 250, 244)))]
+    if kind in ("shells", "pebbles"): b, o, p = pen(im, k); [o(x - q, y - q * .7, x + q, y + q * .7, [(236, 214, 196), (226, 226, 218), (206, 170, 160)][i % 3] if kind == "shells" else [(120, 114, 108), (150, 146, 140), (96, 94, 96)][i % 3], .65, 1.25, 2) for i, (x, y, q) in enumerate(zip(r.uniform(.2, 1.3, 7), r.uniform(.4, .75, 7), r.uniform(.04, .1, 7)))]
+
+
+@thing(1.3, 1.2)
+def bush(im, d, k, arg="1"):
+    s = int(arg.split("-")[0]); r = np.random.default_rng(s + 70); pts = []
+    for bx, by, br in ((.65, .66, .4), (.36, .78, .28), (.95, .78, .28)):
+        for _ in range(int(560 * br)): a, q = r.uniform(0, 6.28), br * math.sqrt(r.uniform(0, 1)); x, y = bx + math.cos(a) * q, by + math.sin(a) * q * .85; pts.append((x, y, .55 - (x - bx) / br * .22 - (y - by) / br * .42))
+    pal = [(136, 138, 142), (110, 112, 118), (84, 86, 92)][::-1] if "grey" in arg else [(34, 72, 38), (52, 98, 46), (80, 132, 56), (120, 166, 74)]; _dabs(im, r, [(x, y + .04, 0) for x, y, _ in pts[::2]], [A.dim3(pal[0], .7)], .08, k); _dabs(im, r, pts, pal, .06, k)
+    if "berry" in arg: [d.ellipse(((x - .035) * k, (y - .035) * k, (x + .035) * k, (y + .035) * k), fill=(206, 52, 60)) for x, y in zip(r.uniform(.25, 1.05, 14), r.uniform(.42, .95, 14))]
+
+
+# ---------------------------------------------------------------- out of doors
+@thing(1.1, 2.6)
+def lamppost(im, d, k, lit="1"):
+    b, o, p = pen(im, k); b(.49, .7, .61, 2.46, (74, 62, 56), .03); b(.36, 2.36, .74, 2.54, (74, 62, 56), .04)
+    if lit == "1": glowing(im, k, .55, .5, .42, (255, 214, 120), 130)
+    p([(.36, .32), (.74, .32), (.68, .74), (.42, .74)], (255, 226, 140) if lit == "1" else (120, 122, 128), .85, 1.1); p([(.3, .34), (.55, .1), (.8, .34)], (74, 62, 56)); [line(ImageDraw.Draw(im), k, [(x, .34), (x + (.55 - x) * .3, .74)], (74, 62, 56), .025) for x in (.36, .55, .74)]
+
+
+@thing(2, 1.3)
+def bench(im, d, k, _="1"):
+    b, o, p = pen(im, k); [b(x, .8, x + .12, 1.24, DARK, .02, .7, 1.2, 3) for x in (.2, 1.68)]; [b(.08, y, 1.92, y + .15, WOOD, .03, .75, 1.2, 3) for y in (.2, .42)]; [b(x, .2, x + .1, .9, DARK, .02, .7, 1.2, 3) for x in (.24, 1.66)]; b(.04, .68, 1.96, .88, A.dim3(WOOD, 1.1), .03, .8, 1.2, 3)
+
+
+@thing(1.4, 1.75)
+def signpost(im, d, k, _="1"):
+    b, o, p = pen(im, k); b(.62, .1, .78, 1.7, DARK, .03); p([(.7, .22), (1.2, .22), (1.36, .37), (1.2, .52), (.7, .52)], WOOD); p([(.72, .66), (.22, .66), (.06, .81), (.22, .96), (.72, .96)], A.dim3(WOOD, 1.1)); [line(d, k, [(x0, y), (x1, y)], (84, 54, 34), .03) for x0, x1, y in ((.82, 1.14, .33), (.82, 1.04, .42), (.28, .6, .77), (.34, .6, .86))]
+
+
+@thing(1.3, 1.5)
+def beehive(im, d, k, col="f2dc9a"):
+    c = rgbof(col); b, o, p = pen(im, k); [b(x, 1.2, x + .12, 1.46, DARK, .02, .7, 1.2, 3) for x in (.24, .94)]; [b(.16, y, 1.14, y + .3, c, .02, .7, 1.12, 3) for y in (.94, .66, .38)]; p([(.06, .4), (.65, .08), (1.24, .4)], (150, 92, 62)); d.ellipse((.55 * k, 1.04 * k, .77 * k, 1.16 * k), fill=(60, 40, 28)); [(d.ellipse(((x - .035) * k, (y - .025) * k, (x + .035) * k, (y + .025) * k), fill=(240, 190, 50)), d.line((x * k, (y - .02) * k, x * k, (y + .02) * k), fill=(40, 30, 24), width=5)) for x, y in ((.2, .2), (1.1, .74), (.98, .16), (.1, .9))]
+
+
+@thing(2.4, 1.6)
+def icehole(im, d, k, _="1"):  # a fishing hole in the ice (lies flat)
+    d.ellipse((.2 * k, .3 * k, 2.2 * k, 1.4 * k), fill=(236, 246, 252)); d.ellipse((.42 * k, .46 * k, 1.98 * k, 1.26 * k), fill=(150, 196, 216)); d.ellipse((.52 * k, .54 * k, 1.9 * k, 1.2 * k), fill=(34, 74, 104)); d.ellipse((.8 * k, .66 * k, 1.4 * k, .84 * k), fill=(70, 120, 150))
+
+
+@thing(3.4, 1.9)
+def sledge(im, d, k, _="1"):
+    b, o, p = pen(im, k); [line(d, k, [(.2, 1.55 + s), (2.8, 1.55 + s), (3.15, 1.35 + s), (3.2, 1.05 + s)], (92, 60, 40), .08) for s in (-.2, .1)]; [b(x, 1.15, x + .1, 1.6, DARK, .02, .7, 1.2, 3) for x in (.5, 1.4, 2.3)]; b(.2, 1.0, 2.8, 1.22, WOOD, .04); b(.35, .55, 1.25, 1.05, (166, 70, 58), .1); b(1.2, .4, 1.95, 1.05, (222, 200, 160), .14); b(1.9, .65, 2.6, 1.05, (92, 116, 140), .08); [line(d, k, [(x, .5), (x + .1, 1.08)], (230, 214, 176), .03) for x in (.6, 1.5, 2.2)]
+
+
+@thing(1.7, 3.6)
+def pillar(im, d, k, arg="a49c90"):  # a stone column; -broken for a stump, -lit for a lamp bowl on top
+    c = rgbof(arg.split("-")[0]); b, o, p = pen(im, k); top = 2.0 if "broken" in arg else .5; r = np.random.default_rng(4); b(.18, 3.1, 1.52, 3.54, A.dim3(c, .9), .04); b(.28, 2.96, 1.42, 3.16, c, .06)
+    if "broken" in arg: p([(.38, 3.0), (.38, 2.2), (.56, 2.02), (.72, 2.16), (.92, 1.84), (1.1, 2.12), (1.32, 1.98), (1.32, 3.0)], c, .5, 1.25)
+    else: b(.38, .6, 1.32, 3.0, c, .02, .5, 1.25); b(.26, .5, 1.44, .74, c, .04); b(.14, .3, 1.56, .54, A.dim3(c, 1.08), .03)
+    [line(d, k, [(x, top + .32), (x, 2.94)], A.dim3(c, .62), .03) for x in (.54, .72, .9, 1.08, 1.22)]
+    if "lit" in arg: glowing(im, k, .85, .16, .4, (255, 190, 100), 140); o(.5, .16, 1.2, .4, BRASS); d = ImageDraw.Draw(im); flame(d, k, .85, .24, .24)
+
+
+@thing(1.2, 1.9)
+def brazier(im, d, k, col="ff9a40"):
+    b, o, p = pen(im, k); [line(d, k, [(.6, 1.0), (x, 1.84)], (62, 58, 62), .07) for x in (.24, .6, .96)]; glowing(im, k, .6, .6, .45, rgbof(col), 120); d = ImageDraw.Draw(im); [flame(d, k, x, .84, h) for x, h in ((.4, .4), (.6, .7), (.8, .42))]; p([(.14, .76), (1.06, .76), (.86, 1.1), (.34, 1.1)], (92, 84, 88), .5, 1.4); b(.1, .72, 1.1, .82, (110, 100, 102), .03)
+
+
+@thing(1.4, 2.4)
+def banner(im, d, k, col="5a3f8a"):  # the Armada's long flags
+    c = rgbof(col); b, o, p = pen(im, k); b(.08, .06, .18, 2.36, (84, 80, 86), .02, .7, 1.3, 3); b(.08, .1, 1.3, .2, (84, 80, 86), .02, .7, 1.3, 3); p([(.26, .18), (1.22, .18), (1.22, 1.7), (.98, 1.5), (.74, 1.78), (.5, 1.52), (.26, 1.72)], c, .55, 1.2); o(.52, .5, .96, .94, (214, 210, 220), .7, 1.1, 3); o(.62, .44, 1.02, .84, c, .9, 1.0, 1)
+
+
+@thing(.3, 1.9)
+def post(im, d, k, _="1"): b, o, q = pen(im, k); b(.09, .06, .21, 1.86, (150, 104, 64), .02, .7, 1.25, 3); b(.03, .06, .27, .17, (120, 80, 50), .02, .8, 1.2, 2)
+
+
+@thing(1.3, 2.6)
+def pennant(im, d, k, col="e0b040"):  # a company's own flag, with a lantern on it
+    c = rgbof(col); b, o, p = pen(im, k); b(.1, .06, .2, 2.54, (132, 90, 56), .02, .7, 1.3, 3); p([(.2, .16), (1.24, .28), (1.02, .6), (1.24, .94), (.2, 1.06)], c, .65, 1.2); b(.42, .44, .66, .8, (255, 238, 170), .04, .85, 1.05, 3); b(.38, .4, .7, .47, (90, 66, 50), .01, .8, 1.2, 2); b(.38, .77, .7, .84, (90, 66, 50), .01, .8, 1.2, 2)
+
+
+@thing(1.1, 1.0)
+def rubble(im, d, k, col="8a8890"):
+    c = rgbof(col); r = np.random.default_rng(7); b, o, p = pen(im, k); [b(x, y, x + w, y + h, A.dim3(c, r.uniform(.8, 1.15)), .05, .55, 1.25, 3) for x, y, w, h in ((.3, .24, .4, .3), (.08, .5, .42, .32), (.5, .46, .46, .34), (.22, .72, .34, .22), (.62, .76, .36, .2))]
+
+
+# ---------------------------------------------------------------- one-offs for a single place
+@thing(2.8, 7.2)
+def mast(im, d, k, col="e8dcc0"):  # a ship's mast and full sail, seen from the deck
+    c = rgbof(col); b, o, p = pen(im, k); b(1.28, .1, 1.52, 7.1, (140, 94, 58), .05); [b(.1, y, 2.7, y + .14, (112, 74, 46), .05) for y in (.7, 4.4)]; p([(.24, .84), (2.56, .84), (2.72, 2.6), (2.5, 4.42), (.3, 4.42), (.08, 2.6)], c, .74, 1.1); [line(d, k, [(x, .9), (x + (x - 1.4) * .16, 2.6), (x, 4.36)], A.dim3(c, .84), .025) for x in (.75, 1.4, 2.05)]
+    p([(1.52, .16), (2.3, .3), (1.52, .5)], (196, 66, 54), .8, 1.2, 3); [line(d, k, [(x, 4.5), (1.4 + (x - 1.4) * .9, 6.8)], (92, 70, 48), .025) for x in (.2, 2.6)]
+
+
+@thing(2, 1.9)
+def wheel(im, d, k, _="1"):  # a ship's wheel on its stand
+    b, o, p = pen(im, k); b(.82, .9, 1.18, 1.84, DARK, .04)
+    for i in range(8): a = i * math.pi / 4; line(d, k, [(1, .84), (1 + math.cos(a) * .74, .84 + math.sin(a) * .74)], (112, 74, 46), .08)
+    d.ellipse((.46 * k, .3 * k, 1.54 * k, 1.38 * k), outline=INK[:3], width=int(.17 * k)); d.ellipse((.48 * k, .32 * k, 1.52 * k, 1.36 * k), outline=(176, 120, 70), width=int(.12 * k)); o(.86, .7, 1.14, .98, BRASS)
+
+
+@thing(5, 6.4)
+def greatlens(im, d, k, lit="0"):  # the lighthouse lamp: rings of glass in a brass cage, on its turning iron stand
+    b, o, p = pen(im, k); b(.9, 5.2, 4.1, 6.2, (74, 84, 96), .1); [o(1.1 + i * .62, 5.44, 1.5 + i * .62, 5.84, BRASS, .5, 1.3, 3) for i in range(5)]; b(.7, 4.9, 4.3, 5.3, BRASS, .06)
+    if lit == "1": glowing(im, k, 2.5, 2.8, 2.2, (255, 220, 140), 150)
+    p([(1.5, .55), (3.5, .55), (4.3, 1.9), (4.3, 3.8), (3.7, 4.95), (1.3, 4.95), (.7, 3.8), (.7, 1.9)], (176, 214, 226), .72, 1.18); q = ImageDraw.Draw(im, "RGBA")
+    for i, y in enumerate((.95, 1.3, 1.62, 3.95, 4.25, 4.55)): w = 1.05 + .75 * math.sin(max(0, min(1, y / 5.2)) * math.pi); q.rounded_rectangle(((2.5 - w) * k, y * k, (2.5 + w) * k, (y + .2) * k), 14, fill=(236, 250, 252, 170), outline=(96, 140, 158, 255), width=4)
+    for r in (.98, .78, .58, .38): q.ellipse(((2.5 - r) * k, (2.85 - r) * k, (2.5 + r) * k, (2.85 + r) * k), fill=(226, 246, 250, 90), outline=(92, 138, 158, 255), width=6)
+    q.ellipse((2.28 * k, 2.63 * k, 2.72 * k, 3.07 * k), fill=(255, 244, 190) if lit == "1" else (246, 240, 214), outline=(150, 120, 60), width=6); q.polygon([(1.2 * k, 1.9 * k), (1.62 * k, 1.75 * k), (1.36 * k, 3.7 * k), (1.06 * k, 3.7 * k)], fill=(255, 255, 255, 110))
+    for x0, x1, x2 in ((1.5, .7, 1.3), (2.05, 1.75, 1.95), (2.95, 3.25, 3.05), (3.5, 4.3, 3.7)): line(q, k, [(x0, .55), (x1, 1.9), (x1, 3.8), (x2, 4.95)], (150, 112, 52), .1); line(q, k, [(x0 - .02, .55), (x1 - .02, 1.9), (x1 - .02, 3.8)], (232, 196, 116), .035)
+    b(1.3, .36, 3.7, .64, BRASS, .05); o(2.1, .02, 2.9, .5, BRASS)
+
+
+@thing(4, 4.4)
+def greatbell(im, d, k, _="1"):  # a bronze bell taller than a man, sunk a little into the floor, green with sea
+    b, o, p = pen(im, k); r = np.random.default_rng(2); o(1.62, .06, 2.38, .7, (120, 96, 60)); p([(1.2, .7), (1.5, .42), (2.5, .42), (2.8, .7), (3.05, 1.7), (3.3, 2.9), (3.8, 3.7), (.2, 3.7), (.7, 2.9), (.95, 1.7)], (170, 122, 62), .4, 1.35, 6); o(.16, 3.4, 3.84, 4.16, (150, 104, 50), .5, 1.3, 6); o(.5, 3.58, 3.5, 4.04, (62, 44, 32), .8, 1.1, 3)
+    [d.arc((x0 * k, y * k, x1 * k, (y + .5) * k), 15, 165, fill=(226, 180, 100), width=8) for x0, x1, y in ((1.12, 2.88, .62), (.92, 3.08, 1.6), (.62, 3.38, 2.7), (.56, 3.44, 2.8))]; _dabs(im, r, [(x, y, r.uniform(.1, .9)) for x, y in zip(r.uniform(.8, 3.2, 260), r.uniform(.6, 3.5, 260)) if abs(x - 2) < .8 + (y - .7) * .28 and r.random() < .55], [(84, 140, 120), (112, 168, 142)], .05, k); q = ImageDraw.Draw(im, "RGBA"); q.polygon([(1.35 * k, .8 * k), (1.62 * k, .76 * k), (1.4 * k, 2.9 * k), (1.02 * k, 2.9 * k)], fill=(255, 236, 180, 70))
+
+
+@thing(5, 3.4)
+def throne(im, d, k, _="1"):  # Umbrax's desk in the keep: papers, a cold lamp, a high-backed chair
+    b, o, p = pen(im, k); p([(1.7, 2.2), (1.7, .5), (2.5, .06), (3.3, .5), (3.3, 2.2)], (74, 66, 92)); b(1.95, .7, 3.05, 2.1, (96, 72, 128), .1); b(.2, 1.7, 4.8, 2.2, (112, 100, 104), .04); b(.35, 2.18, 4.65, 3.3, (92, 82, 88), .03); [d.rectangle(((.6 + i * 1.35) * k, 2.4 * k, (1.65 + i * 1.35) * k, 3.12 * k), outline=(62, 54, 60), width=7) for i in range(3)]; ontop(im, k, .8, 1.96, "book"); ontop(im, k, 4.1, 1.98, "lamp"); [b(x, y, x + .5, y + .24, (232, 226, 212), .01, .9, 1.02, 2) for x, y in ((1.4, 1.74), (1.8, 1.82), (2.9, 1.76))]
+
+
+@thing(4, 3.6)
+def roothall(im, d, k, _="1"):  # great roots coming down through the roof
+    r = np.random.default_rng(12)
+    for i in range(9):
+        x = r.uniform(.3, 3.7); pts = [(x + math.sin(t * 5 + i) * .16 * t + (x - 2) * t * .35, t * r.uniform(2.6, 3.5)) for t in np.linspace(0, 1, 16)]; w = r.uniform(.12, .3)
+        for j in range(15): q = w * (1 - j / 17); d.line([(pts[j][0] * k, pts[j][1] * k), (pts[j + 1][0] * k, pts[j + 1][1] * k)], fill=(66, 48, 36), width=int(q * k * 1.3)); d.line([((pts[j][0] - q * .16) * k, pts[j][1] * k), ((pts[j + 1][0] - q * .16) * k, pts[j + 1][1] * k)], fill=(132, 100, 70), width=int(q * k * .55))
+
+
+@thing(1.3, 1.2)
+def mushrooms(im, d, k, col="6fd8c0"):  # they glow
+    c = rgbof(col); glowing(im, k, .65, .6, .5, c, 110); b, o, p = pen(im, k)
+    for x, y, q in ((.36, .78, .2), (.92, .84, .17), (.64, .56, .27)): b(x - q * .28, y, x + q * .28, min(1.16, y + q * 1.7), (226, 222, 200), .03, .7, 1.1, 3); p([(x + math.cos(a) * q, y + .04 - math.sin(a) * q * .85) for a in np.linspace(0, 3.14, 12)], c, .7, 1.25, 3); [o(x + dx * q - .025, y - .1 * q * 4 + abs(dx) * .06, x + dx * q + .025, y - .1 * q * 4 + abs(dx) * .06 + .04, (240, 255, 248), .9, 1.0, 1) for dx in (-.45, .05, .5)]
+
+
+@thing(1.6, 1.7)
+def spring(im, d, k, _="1"):  # a stone basin with water welling up
+    b, o, p = pen(im, k); o(.06, .7, 1.54, 1.56, STONE); o(.2, .78, 1.4, 1.36, (70, 148, 176), .8, 1.25, 3); [d.arc(((.8 - q) * k, (1.05 - q * .45) * k, (.8 + q) * k, (1.05 + q * .45) * k), 0, 360, fill=(190, 230, 240), width=5) for q in (.16, .32, .46)]; [line(ImageDraw.Draw(im), k, [(.8, 1.0), (.8 + s * .14, .6), (.8 + s * .3, .92)], (214, 240, 248), .035) for s in (-1, 1)]
+
+
+@thing(3.4, 2.3)
+def rowboat(im, d, k, col="3f7a9a"):  # pulled up on the shore
+    c = rgbof(col); b, o, p = pen(im, k); p([(.1, .9), (.5, 1.75), (1.1, 2.1), (2.5, 2.1), (3.0, 1.7), (3.32, .7), (2.6, 1.0), (.9, 1.05)], c); p([(.1, .9), (.9, 1.05), (2.6, 1.0), (3.32, .7), (2.6, .78), (.9, .8)], (112, 76, 50), .8, 1.1); [b(x, .84, x + .16, 1.06, WOOD, .01, .8, 1.2, 2) for x in (1.05, 1.8, 2.4)]; line(d, k, [(.35, 1.2), (.95, 1.36), (2.55, 1.32), (3.15, 1.0)], (240, 234, 216), .05); line(d, k, [(.7, .3), (2.4, 1.3)], (186, 140, 90), .06); o(.5, .14, .84, .42, (186, 140, 90))
+
+
+@thing(3, 2.9)
+def puffincliff(im, d, k, _="1"):  # a grassy ledge with puffins on it (lies flat against the cliff)
+    b, o, p = pen(im, k)
+    for x, y in ((.5, .9), (1.2, .6), (1.9, .95), (2.45, .55), (.95, 1.7), (1.75, 1.9), (2.5, 1.6)):
+        b(x - .32, y + .3, x + .32, y + .44, (104, 134, 70), .06, .7, 1.2, 2); o(x - .13, y - .1, x + .13, y + .32, (40, 40, 48), .7, 1.3, 2); o(x - .08, y + .02, x + .1, y + .3, (246, 246, 244), .85, 1.05, 1); o(x - .1, y - .2, x + .12, y + .02, (40, 40, 48), .7, 1.3, 2); o(x - .05, y - .15, x + .12, y - .01, (244, 244, 242), .9, 1.02, 1); p([(x + .1, y - .13), (x + .24, y - .06), (x + .1, y)], (232, 110, 50), .8, 1.2, 1); d.ellipse(((x + .03) * k, (y - .1) * k, (x + .07) * k, (y - .06) * k), fill=(20, 20, 24))
+
+
+@thing(1.6, 1.0)
+def greypool(im, d, k, _="1"):  # Umbrax's pool: still, and the colour of nothing
+    b, o, p = pen(im, k); o(.04, .1, 1.56, .94, (112, 108, 116)); o(.18, .2, 1.42, .82, (128, 130, 142), .8, 1.2, 3); [d.arc(((.8 - q) * k, (.52 - q * .42) * k, (.8 + q) * k, (.52 + q * .42) * k), 190, 320, fill=(196, 198, 210), width=4) for q in (.2, .38, .52)]
+
+
+@thing(1.0, 1.75)
+def bigdoor(im, d, k, arg="8a5a34"):  # a door in a stone arch; -dark: grey, shut and unfriendly
+    c = rgbof(arg.split("-")[0]); b, o, p = pen(im, k); d.pieslice((.02 * k, .06 * k, .98 * k, 1.1 * k), 180, 360, fill=INK); p([(.03, .6), (.1, .3), (.3, .12), (.5, .07), (.7, .12), (.9, .3), (.97, .6), (.97, 1.72), (.03, 1.72)], (142, 136, 134)); p([(.16, .62), (.22, .4), (.36, .26), (.5, .22), (.64, .26), (.78, .4), (.84, .62), (.84, 1.72), (.16, 1.72)], c, .6, 1.2); d = ImageDraw.Draw(im)
+    [line(d, k, [(x, .34), (x, 1.7)], A.dim3(c, .6), .025) for x in (.33, .5, .67)]; [b(.17, y, .83, y + .09, IRON, .01, .6, 1.4, 2) for y in (.7, 1.36)]; o(.68, 1.02, .78, 1.12, BRASS, .6, 1.4, 2)
+
+
+@thing(1.0, 1.7)
+def mirror(im, d, k, _="1"):  # a round mirror on a brass stand, for bending light
+    b, o, p = pen(im, k); b(.44, .8, .56, 1.6, BRASS, .02); b(.24, 1.52, .76, 1.66, BRASS, .05); d.ellipse((.1 * k, .08 * k, .9 * k, .92 * k), fill=INK); o(.12, .1, .88, .9, BRASS); o(.2, .18, .8, .82, (190, 218, 230), .85, 1.15, 2); ImageDraw.Draw(im).polygon([(.32 * k, .6 * k), (.58 * k, .24 * k), (.68 * k, .3 * k), (.42 * k, .7 * k)], fill=(248, 252, 255))
+
+
+@thing(4, 2.0)
+def vents(im, d, k, _="1"):  # hot water coming up through the rock in four steaming bubbling pools
+    b, o, p = pen(im, k)
+    for x, y, q in ((.5, 1.4, .42), (1.5, 1.2, .5), (2.55, 1.35, .46), (3.45, 1.2, .44)): o(x - q, y - q * .55, x + q, y + q * .6, (104, 96, 92), .55, 1.2); o(x - q * .76, y - q * .4, x + q * .76, y + q * .4, (72, 186, 196), .85, 1.25, 3); [d.arc(((x - w) * k, (y - w * .4) * k, (x + w) * k, (y + w * .4) * k), 0, 360, fill=(190, 236, 238), width=4) for w in (q * .25, q * .5)]
+    g = Image.new("RGBA", im.size, (255, 255, 255, 0)); e = ImageDraw.Draw(g); [e.ellipse(((x + j * .05 - .2 - j * .04) * k, (y - .4 - j * .26) * k, (x + j * .05 + .2 + j * .04) * k, (y - .02 - j * .26) * k), fill=(255, 255, 255, 110 - j * 26)) for x, y in ((.5, 1.4), (1.5, 1.2), (2.55, 1.35), (3.45, 1.2)) for j in range(4)]; im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .09)))
+
+
+@thing(20, 10)
+def deck(im, d, k, _="1"):  # Captain Ami's ship from above: her whole deck, on the tiles where Lee can walk (ship, 20 x 10)
+    b, o, p = pen(im, k); top = [(1.7, 5.5), (2.0, 4.1), (3.2, 2.8), (5.2, 1.9), (9, 1.7), (13, 1.8), (16, 2.6), (17.6, 3.7), (18.3, 5.0), (18.3, 5.6)]; bot = [(17.8, 6.3), (16, 7.3), (13.5, 8.05), (9, 8.2), (5.2, 8.1), (3.2, 7.2), (2.0, 6.4)]
+    from scipy.interpolate import splev, splprep
+    x, y = splev(np.linspace(0, 1, 160), splprep(np.array(top + bot + top[:1]).T, s=.02, per=True)[0]); out = list(zip(x, y)); w = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(w).polygon([(a * k, (e + .55) * k) for a, e in out], fill=(16, 40, 60, 150)); im.alpha_composite(w.filter(ImageFilter.GaussianBlur(k * .3)))
+    p([(a, e + .42) for a, e in out], (120, 62, 44), .5, 1.1, 8); p(out, (196, 146, 92), .9, 1.12, 8); m = Image.new("L", im.size, 0); ImageDraw.Draw(m).polygon([(a * k, e * k) for a, e in out], fill=255); r = np.random.default_rng(6); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); e = ImageDraw.Draw(lay)
+    for i in range(34):
+        y0 = 1.4 + i * .21; [e.rectangle((x0 * k, y0 * k, (x0 + 2.6) * k, (y0 + .21) * k), fill=(90, 54, 28, int(r.integers(0, 46)))) for x0 in np.arange(-r.uniform(0, 2.6), 20, 2.6)]; e.line((0, y0 * k, 20 * k, y0 * k), fill=(104, 66, 38, 255), width=5); [e.line((x0 * k, y0 * k, x0 * k, (y0 + .21) * k), fill=(104, 66, 38, 255), width=5) for x0 in r.uniform(1, 19, 5)]
+    im.paste(Image.alpha_composite(im, lay), (0, 0), m); d = ImageDraw.Draw(im); d.line([(a * k, e * k) for a, e in out + out[:2]], fill=INK, width=int(.3 * k), joint="curve"); d.line([(a * k, e * k) for a, e in out + out[:2]], fill=(150, 98, 60), width=int(.21 * k), joint="curve"); d.line([(a * k, (e - .05) * k) for a, e in out + out[:2]], fill=(198, 146, 94), width=int(.06 * k), joint="curve")
+    for i in range(0, 160, 5): o(out[i][0] - .09, out[i][1] - .1, out[i][0] + .09, out[i][1] + .08, (214, 164, 104), .7, 1.2, 2)
+    b(17.6, 3.95, 19.9, 5.95, WOOD, .02, .85, 1.1, 5); [line(ImageDraw.Draw(im), k, [(x, 4.0), (x, 5.9)], (104, 66, 38), .04) for x in np.arange(17.9, 19.9, .3)]
+
+
+@thing(1.5, 1.5)
+def capstan(im, d, k, _="1"):  # the drum that winds up the anchor, a rope round it
+    b, o, p = pen(im, k); b(.3, .5, 1.2, 1.36, (138, 92, 56), .1); [d.arc((.3 * k, (.6 + i * .12) * k, 1.2 * k, (.84 + i * .12) * k), 0, 180, fill=(216, 182, 120), width=16) for i in range(4)]; [line(ImageDraw.Draw(im), k, [(.75, .5), (.75 + math.cos(a) * .72, .5 + math.sin(a) * .3)], (112, 74, 46), .08) for a in np.linspace(.3, 6.58, 7)[:-1]]; o(.36, .28, 1.14, .68, (176, 120, 70))
+
+
+@thing(1.3, 2.0)
+def dummy(im, d, k, _="1"):  # a straw practice post, much hit
+    b, o, p = pen(im, k); b(.58, 1.2, .72, 1.94, DARK, .02); b(.08, .74, 1.22, .86, DARK, .03); b(.36, .56, .94, 1.4, (222, 184, 104), .14); o(.42, .1, .88, .56, (226, 192, 120)); [line(d, k, [(.36, y), (.94, y)], (150, 98, 54), .05) for y in (.72, 1.2)]; o(.47, .82, .83, 1.14, (240, 234, 216), .85, 1.05, 2); o(.54, .88, .76, 1.08, (204, 66, 54), .85, 1.1, 1); d.ellipse((.54 * k, .27 * k, .6 * k, .34 * k), fill=INK); d.ellipse((.7 * k, .27 * k, .76 * k, .34 * k), fill=INK); d.arc((.55 * k, .32 * k, .75 * k, .47 * k), 20, 160, fill=INK, width=6)
+
+
+@thing(2.8, 5.4)
+def lookout(im, d, k, _="1"):  # the watchtower: a timber platform on tall legs, with a ladder, a roof and a flag
+    b, o, p = pen(im, k); [line(d, k, [(x0, 2.6), (x1, 5.3)], INK, .2) or line(d, k, [(x0, 2.6), (x1, 5.28)], (150, 104, 64), .13) for x0, x1 in ((.55, .25), (2.25, 2.55), (.95, .85), (1.85, 1.95))]; [line(d, k, q, (120, 80, 50), .08) for q in ([(.45, 3.3), (2.45, 4.5)], [(2.35, 3.3), (.35, 4.5)])]
+    [line(d, k, [(x, 2.6), (x, 5.3)], (188, 136, 84), .07) for x in (1.2, 1.6)]; [line(d, k, [(1.2, y), (1.6, y)], (188, 136, 84), .06) for y in np.arange(2.8, 5.3, .24)]
+    b(.35, .95, 2.45, 2.1, (92, 66, 52), .02); [b(x, .9, x + .14, 2.5, (150, 104, 64), .02, .7, 1.2, 3) for x in (.32, 2.34)]; b(1.05, 1.2, 1.75, 2.1, (255, 214, 130), .04, .85, 1.1, 3); [b(.24 + i * .39, 1.98, .24 + i * .39 + .36, 2.56, (176, 124, 76), .02, .7, 1.2, 3) for i in range(6)]; b(.14, 2.5, 2.66, 2.72, DARK, .02); b(.14, 1.9, 2.66, 2.04, (190, 138, 86), .02, .7, 1.2, 3)
+    p([(.1, 1.02), (.7, .4), (2.1, .4), (2.7, 1.02)], (190, 84, 56)); [line(d, k, [(.1 + i * .33, 1.0), (.7 + i * .2, .42)], (140, 58, 42), .02) for i in range(1, 8)]; b(1.36, .02, 1.42, .44, DARK, .0, .8, 1.2, 1); p([(1.42, .04), (1.9, .14), (1.42, .26)], (232, 178, 58), .8, 1.2, 2)
+
+
+@thing(4.2, 4.6)
+def sailboat(im, d, k, col="2f6a8a"):  # Captain Ami's little boat, sails up
+    b, o, p = pen(im, k); g = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse((.4 * k, 3.7 * k, 4.0 * k, 4.5 * k), fill=(12, 60, 84, 130)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .1))); b(1.98, .1, 2.1, 3.5, DARK, .02); p([(2.16, .3), (3.7, 2.86), (2.16, 3.0)], (250, 242, 222), .8, 1.05); p([(1.92, .5), (.7, 2.86), (1.92, 2.98)], (232, 178, 78), .75, 1.1); [line(d, k, [(2.18, y), (2.18 + (y - .3) * .58, y + .02)], (212, 200, 172), .02) for y in (1.1, 1.8, 2.4)]
+    p([(.2, 3.1), (4.05, 3.1), (3.4, 4.1), (.95, 4.1)], rgbof(col)); p([(.2, 3.02), (4.05, 3.02), (3.98, 3.22), (.28, 3.22)], (240, 230, 206), .8, 1.05); line(d, k, [(.6, 3.62), (3.7, 3.62)], (240, 230, 206), .06); [o(x, 3.36, x + .2, 3.54, (60, 50, 50), .8, 1.2, 2) for x in (1.2, 2.0, 2.8)]; p([(2.04, .08), (2.6, .2), (2.04, .34)], (204, 66, 54), .8, 1.2, 2)
+
+
+if __name__ == "__main__":
+    import sys
+    names = sys.argv[2:] or [n for n, v in A.MADE.items() if getattr(v[2], "__module__", "") == __name__]; S = Image.new("RGB", (1900, 230 * math.ceil(len(names) / 10)), (150, 166, 128)); d = ImageDraw.Draw(S)
+    for i, n in enumerate(names): q = A.made(n).copy(); q.thumbnail((184, 206)); S.paste(q, (i % 10 * 190 + 3, i // 10 * 230 + 18), q); d.text((i % 10 * 190 + 3, i // 10 * 230 + 3), n, fill=(0, 0, 0))
+    S.save(sys.argv[1], quality=90)

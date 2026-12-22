@@ -1,0 +1,335 @@
+"""Repaints the older places with the city kit, so they look like the new cities (Mathew, 22 December 2026: "Every town appears to be a
+one screen town"; the look of the older places).  Nothing here changes where Lee can walk: only the pictures.
+
+    <venv>/python tools/godlee/oldplaces.py [name ...]     eastroad, frozenlake, in-home, ...; none: all of them
+    <venv>/python tools/godlee/oldplaces.py --check        only checks that nothing solid-looking stands on a tile Lee walks on
+
+Each outdoor place has a function below. It gets the map as a grid of ground kinds, may redraw the ground (a rounder lake, a ragged snow line)
+and puts pictures on the solid tiles. Rooms are furnished by rule (furnish), with their own touches in ROOMS. Pictures: cityart.py and oldart.py."""
+import json, os, sys
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+SOLID = {"tree", "pines", "rock", "crate", "water", "roof", "wall", "fence", "tent", "campfire", "stonewall", "cliff", "flag", "well", "table", "shelf", "bed", "iwall", "boiler", "stall", "hay", "cloud"}
+CLEAR = {"tree", "pines", "crate", "roof", "wall", "tent", "campfire", "flag", "well", "table", "shelf", "bed", "boiler", "stall", "hay"}  # drawn here as pictures
+
+
+class Place:
+    def __init__(p, name):
+        d = json.load(open(f"data/maps/gl-{name}.json")); L = d["legend"]; p.name = name; p.was = [[L.get(c, "grass") for c in r] for r in d["rows"]]
+        p.g = [r[:] for r in p.was]; p.h, p.w = len(p.g), len(p.g[0]); p.items = []; p.keep = set(); p.r = np.random.default_rng(sum(map(ord, name))); p.art = {}; p.odd = []
+
+    def at(p, *kinds): return [(x, y) for y in range(p.h) for x in range(p.w) if p.was[y][x] in kinds]
+    def solid(p, x, y): return not (0 <= x < p.w and 0 <= y < p.h) or p.was[y][x] in SOLID
+    def ground(p, kinds, new, box=None):
+        for x, y in p.at(*kinds):
+            if box is None or box[0] <= x <= box[2] and box[1] <= y <= box[3]: p.g[y][x] = new
+    def fill(p, x0, y0, x1, y1, new):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1): p.g[y][x] = new
+
+    def put(p, pic, x, y, w, dy=.1, flat=False, hang=False, foot=None):
+        """A picture w tiles wide, its left edge at x and its foot on row y. foot: how many tiles it blocks, for the check."""
+        if x < -2.9 or x + w > p.w + 2.9: return
+        p.items.append(dict(pic=pic if "/" in pic else "made/" + pic, x=round(float(x), 2), y=round(float(y), 2), w=round(float(w), 2), dy=dy, **({"flat": True} if flat else {}), **({"hang": True} if hang else {})))
+        if not flat and not hang:
+            mid = x + w / 2; half = (foot or min(w * .5, 1)) / 2 - .05
+            for xx in {int(np.floor(mid - half)), int(np.floor(mid + half))}:
+                if not p.solid(xx, int(np.floor(y + .3))): p.odd.append((pic, xx, y))
+
+    def on(p, pic, tiles, w, jit=.0, n=4):  # one picture on each of these tiles; {} in pic: which of n
+        for x, y in tiles:
+            k = w * p.r.uniform(.88, 1.1) if jit else w; p.put(pic.replace("{}", str(int(p.r.integers(n)) + 1)), x + .5 - k / 2 + p.r.uniform(-jit, jit), y, k, dy=.08 + p.r.uniform(-jit, jit) * .4, foot=.5)
+
+    def scatter(p, kinds, on, every, w=1.0):  # small flat things on open ground
+        busy = {(x + dx, y + dy) for x, y in p.at("trail", "path", "exit", "door", "bridge", "steps") for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+        for x in range(p.w):
+            for y in range(p.h):
+                if p.g[y][x] == on and p.was[y][x] not in SOLID and (x, y) not in busy and p.r.random() < 1 / every: p.put(str(p.r.choice(kinds)), x + p.r.uniform(-.2, .1), y + p.r.uniform(-.3, .1), w * p.r.uniform(.8, 1.15), flat=True)
+
+    def wood(p, pic, sides="tblr", w=2.3, bush=None, pick=None):
+        """Woods round the edge, thick and uneven, instead of a row of the same tree. pick(x): another picture for this column."""
+        P = lambda x: (pick(x) if pick else pic).replace("{}", str(int(p.r.integers(4)) + 1))
+        if "t" in sides:
+            for y, off, k in ((-1, 0, .8), (-.45, .55, .9), (0, .2, 1)):
+                for x in np.arange(-2.4, p.w + .6, 1.25): p.put(P(x), x + off + p.r.uniform(-.3, .3), min(0, y + p.r.uniform(-.1, .15)), w * k * p.r.uniform(.85, 1.1), foot=.3)
+        for side, x0 in (("l", (-2.6, -1.4, -.55)), ("r", (p.w + .5, p.w - .75, p.w - 1.5))):
+            if side in sides:
+                for y in np.arange(1.2, p.h - 1, 1.15):
+                    if any(not p.solid(0 if side == "l" else p.w - 1, int(y) - q) for q in (-1, 0, 1, 2)): continue  # the way out
+                    for i, x in enumerate(x0):
+                        if i < 2 or p.solid(int(x + w / 2), int(y)): p.put(P(x), x + p.r.uniform(-.18, .18), y + p.r.uniform(-.2, .2), w * p.r.uniform(.72, .9), foot=.3)
+        if "b" in sides:  # low along the front, so nothing hides Lee
+            if bush: [p.put(bush.replace("{}", str(int(p.r.integers(5)))), x + p.r.uniform(-.2, .2), p.h - 1, p.r.uniform(1.1, 1.6), foot=.3) for x in np.arange(-2.6, p.w + 1, 1.05) if p.solid(int(x + .7), p.h - 1) and p.solid(int(x + .2), p.h - 1) and p.solid(int(x + 1.2), p.h - 1)]
+            for y, off in ((p.h + .9, 0), (p.h + 1.7, .6)):
+                for x in np.arange(-2.4, p.w + .6, 1.3):
+                    if not {int(x + off + .6), int(x + off + 1.6)} & {q for q in range(p.w) if not p.solid(q, p.h - 1)}: p.put(P(x), x + off + p.r.uniform(-.3, .3), y, w * p.r.uniform(.75, .92), foot=.3)
+
+    def entry(p):
+        base = lambda k: k in CLEAR; near = {}
+        for y in range(p.h):
+            for x in range(p.w):
+                if base(p.g[y][x]) and (x, y) not in p.keep:  # what lies under a thing is the ground beside it
+                    n = [p.g[b][a] for q in (1, 2, 3) for b in range(max(0, y - q), min(p.h, y + q + 1)) for a in range(max(0, x - q), min(p.w, x + q + 1)) if p.g[b][a] not in SOLID | {"door", "exit"}]; near[x, y] = max(sorted(set(n)), key=n.count) if n else p.art.get("floor", "grass")
+        for (x, y), k in near.items(): p.g[y][x] = k
+        a = dict(region="puddle", px=84, grade={}, cliff=2.2, sideways=[], quality=80); a.update(p.art); a.pop("floor", None)
+        return dict(a, draw=p.g, covered=[], items=p.items)
+
+
+# ---------------------------------------------------------------- outdoors
+def eastroad(p):  # spring at the lighthouse end, winter at the other, and the snow line wandering in between
+    p.art = dict(region="puddle"); n = p.r.normal(0, 1, p.h)
+    for y in range(p.h):
+        for x in range(p.w):
+            if p.was[y][x] in ("snow", "grass", "tree", "rock", "crate"): p.g[y][x] = "snow" if x > 27 + 3 * np.sin(y * .9) + n[y] * .8 or ((x - 24) / 2.2) ** 2 + ((y - 3) / 1.3) ** 2 < 1 or ((x - 23) / 1.8) ** 2 + ((y - 10) / 1.5) ** 2 < 1 else "grass"
+    p.wood("tree:{}", "tb", bush="bush:{}", pick=lambda x: "tree:{}" if x < 17 + p.r.uniform(-4, 4) else "pine:{}" if x < 25 + p.r.uniform(-3, 3) else "snowpine:{}")
+    for x, y in p.at("tree"):
+        if 0 < y < p.h - 1: p.on("tree:{}" if x < 18 else "pine:{}" if x < 25 else "snowpine:{}", [(x, y)], 2.2)
+    p.on("rock:{}", [t for t in p.at("rock") if t[0] < 24], 1.3); p.on("rock:{}-snow", [t for t in p.at("rock") if t[0] >= 24], 1.35); p.on("crate:straw", p.at("crate"), 1)
+    p.scatter(["tuft:grass", "tuft:daisies", "tuft:fern", "tuft:daisies"], "grass", 7, 1.2); p.scatter(["tuft:snow", "tuft:pebbles"], "snow", 13, 1.0)
+
+
+def frozenlake(p):  # a round lake in a ring of firs
+    p.art = dict(region="frost")
+    for x, y in p.at("snow", "plank", "water"): a = np.arctan2(y - 12, x - 18); p.g[y][x] = "plank" if ((x - 17.8) / (9.3 + .7 * np.sin(a * 3 + 1))) ** 2 + ((y - 12.2) / (5.7 + .5 * np.sin(a * 4))) ** 2 < 1 or p.was[y][x] == "water" else "snow"
+    p.wood("snowpine:{}", w=2.1, bush="rock:{}-snow"); p.on("snowpine:{}", [(x, y) for x, y in p.at("tree") if 0 < x < p.w - 1 and 0 < y < p.h - 1], 2.0); p.on("rock:{}-snow", p.at("rock"), 1.4)
+    for x, y in p.at("water"): p.g[y][x] = "plank"; p.put("icehole", x - .35, y, 1.7, dy=.32, flat=True)
+    p.put("frostmoor/ger_a", 26.7, 4, 3.7); p.on("firepit", p.at("campfire"), 1.5); p.scatter(["tuft:snow", "tuft:dry", "tuft:pebbles"], "snow", 15, 1.0)
+
+
+def orchard(p):
+    p.art = dict(region="puddle"); inner = [(x, y) for x, y in p.at("tree") if 0 < x < p.w - 1 and 0 < y < p.h - 1]
+    p.wood("tree:{}", bush="bush:{}-berry"); p.on("appletree:{}", inner, 2.15, jit=.08, n=6); p.put("greyford/farmhouse", 19.7, 3, 6.6)
+    for i, (x, y) in enumerate(p.at("crate")): p.put("beehive:" + ("f2dc9a", "a8cfd8", "e6a890", "b8d69a", "f2dc9a")[i % 5], x - .02, y, 1.1)
+    p.on("rock:{}", p.at("rock"), 1.3)
+    for x, y in ((21, 15), (26, 15), (21, 18), (26, 18)): p.put("bush:%d" % (x % 5), x - .2, y, 1.4)
+    for x, y in p.at("flowers"): p.put("tuft:daisies", x - .1, y, 1.25, flat=True); p.put("tuft:daisies", x + .2, y - .45, 1.1, flat=True)
+    p.scatter(["tuft:grass", "tuft:daisies", "tuft:fern"], "grass", 8, 1.2)
+
+
+def mangroves(p):  # trees on stilts, standing in green water
+    p.art = dict(region="tide", grade={"water": [[104, 172, 158], .62, .95]}); t = set(p.at("tree"))
+    for x, y in t: p.g[y][x] = "water"
+    done = set()
+    for x, y in sorted(t, key=lambda q: (q[1], q[0])):
+        if (x + y * 2) % 3 == 0 or (x, y + 1) not in t and (x + y) % 2 == 0: p.on("mangrove:{}", [(x, y)], 2.5, jit=.3, n=6); done.add((x, y))
+    for x, y in ((1, 12), (10, 12), (9, 18), (22, 1), (32, 12), (0, 5), (20, 18), (11, 7), (22, 7)): p.on("mangrove:{}", [(x, y)], 2.0, n=6)
+    p.put("tidewhistle/house_b", 25.7, 9, 4.7); p.on("rock:{}", p.at("rock"), 1.4); p.on("lamppost", p.at("flag"), 1.0); p.scatter(["tuft:shells", "tuft:reed", "tuft:pebbles"], "sand", 5, 1.1)
+
+
+def greywall(p):  # the last of the snow, and the Armada's wall across the road
+    p.art = dict(region="gloam", stone=dict(colour=(122, 122, 134), band=(74, 58, 104)), rise=1.7, wallcolour=[96, 96, 106])
+    p.on("deadtree:{}", p.at("tree"), 2.2, n=6); p.on("rock:{}-8c8c98-snow", [t for t in p.at("rock") if t[0] < 18], 1.4); p.ground(("rock",), "snow", (0, 0, 17, 11))
+    for y in (2, 11): p.put("gloam/tower_b", 17.4, y, 3.0, foot=1.6)
+    p.put("gloam/tower_a", 17.5, 6, 3.1, foot=1); p.scatter(["tuft:dry", "tuft:pebbles", "tuft:snow"], "snow", 10, 1.0)
+
+
+def icegorge(p):  # one bridge over a gorge so deep there are trees at the bottom like moss
+    p.art = dict(region="frost", drop="cliff", rise=1.8, wallcolour=[150, 164, 184], river=[[13.6, -3], [14.6, 4], [13.3, 9], [14.4, 17]])
+    for x, y in p.at("rock"): p.g[y][x] = "cliff" if 12 <= x <= 15 else "rock" if y == 0 else "snow"
+    p.on("snowpine:{}", p.at("tree"), 2.1)
+    for x in np.arange(-2.5, p.w + 1, 1.5):
+        if not 9.7 < x < 15.8: p.put("rock:%d-c4d8ea-snow" % (int(x * 2) % 5 + 1), x, p.h - 1, p.r.uniform(1.4, 2.1), foot=.3); p.put("snowpine:%d" % (int(x) % 4 + 1), x + .4, p.h + 1.2, 1.8, foot=.3)
+    p.scatter(["tuft:snow", "tuft:pebbles"], "snow", 13, 1.0)
+
+
+def blacksand(p):  # basalt columns like an organ, icebergs in the lagoon, puffins on the ledge
+    p.art = dict(region="ember", rise=2.0, wallcolour=[70, 68, 74]); p.ground(("cliff",), "rock"); p.fill(3, 5, 9, 8, "sand")
+    for i, (x, w) in enumerate(((2.7, 2.9), (5.0, 3.1), (7.4, 2.8))): p.put(f"basalt:{i + 1}", x, 7 + (i % 2) * .9, w, foot=2)
+    p.put("basalt:2", 3.8, 8, 2.2, foot=1); p.put("basalt:3", 6.6, 8, 2.1, foot=1)
+    p.fill(22, 3, 32, 4, "grass"); p.on("rock:{}-5c5a62", [(x, y) for x, y in p.at("rock") if y in (3, 4) and (x + y) % 2 and x not in (29, 30)], 1.7, jit=.1); p.put("puffincliff", 23.3, 2.6, 3.2, flat=True); p.put("puffincliff", 29.7, 2.2, 2.7, flat=True)
+    for x, y in p.at("rock"):
+        if y > 14: p.g[y][x] = "water"; p.put("basalt:%d" % (x % 3 + 1), x - .3, y, 1.7)
+    for x, y in p.at("crate"): p.g[y][x] = "water"; p.put("rock:%d-dceefa" % (x % 5 + 1), x - .7, y, 2.4)
+    for x, y in ((20, 8), (30, 8), (20, 13), (30, 13), (20, 11), (25, 13)): p.put("rock:%d-5c5a62" % (x % 5 + 1), x - .2, y, 1.4)
+    p.put("rowboat:b8503c", 27.5, 16.4, 3.0, foot=1); p.scatter(["tuft:pebbles", "tuft:shells"], "sand", 13, 1.0); p.scatter(["tuft:dry", "tuft:grass"], "grass", 6, 1.2)
+
+
+def harbour(p):  # below Puddlebrook: net lofts, piers, rock pools and the sea arch
+    p.art = dict(region="puddle", rise=2.1, wallcolour=[136, 122, 106]); p.ground(("cliff",), "rock"); 
+    p.put("puddlebrook/netloft", 1.7, 4, 5.6); p.put("puddlebrook/salthut", 8.7, 4, 4.6); p.put("puddlebrook/fishmarket", 20.7, 4, 5.7)
+    p.on("rock:{}-8a7c6c", [(x, y) for x, y in p.at("rock") if x > 30], 1.8, jit=.1); p.ground(("rock",), "sand", (31, 3, 33, 6)); low = [(x, y) for x, y in p.at("rock") if y > 7]
+    for x, y in low: p.g[y][x] = "water" if y > 10 else "sand"
+    p.on("rock:{}-8a7c6c", low, 1.35)
+    for i, (x, y) in enumerate(p.at("crate")): wet = y > 10 and p.solid(x - 1, y) and p.solid(x + 1, y); p.put(("crate", "barrel:fish", "heap:net", "heap:rope")[i % 4], x, y, 1.0)
+    p.on("lamppost", p.at("flag"), 1.0); p.put("rowboat", 2.2, 12.6, 3.0, foot=1); p.put("rowboat:c0563e", 9.6, 13.2, 3.1, foot=1); p.put("rowboat:d8a640", 17.4, 12.2, 2.9, foot=1)
+    p.scatter(["tuft:shells", "tuft:pebbles", "tuft:reed", "tuft:shells"], "sand", 12, 1.0); p.scatter(["tuft:grass", "tuft:daisies"], "grass", 4, 1.2)
+
+
+def gloam(p):  # the city the colour went out of
+    p.art = dict(region="gloam", stone=dict(colour=(120, 120, 128), band=(78, 66, 98)), drop="cliff", river=[[22.4, -3], [23.1, 5], [22.2, 11], [23.0, 20]]); p.ground(("rock",), "cliff")
+    for x0, y0, x1, y1 in ((8, 2, 13, 7), (28, 5, 32, 10), (3, 3, 4, 4), (18, 3, 19, 4), (4, 9, 5, 9), (6, 13, 7, 14), (14, 14, 15, 15)): p.fill(x0, y0, x1, y1, "cobble")
+    p.put("gloam/tower_a", 11.3, 5, 3.0, foot=1.5); p.put("gloam/house", 7.7, 7, 6.0); p.put("gloam/tower_b", 28.0, 10, 5.0)
+    for i, (x, y) in enumerate(((3, 4), (18, 4), (6, 14), (14, 15))): p.put("gloam/house" + ("|flip=1" if i % 2 else ""), x - .35, y, 2.7)
+    p.put("rubble", 3.9, 9, 2.1); p.on("lamppost:0", p.at("flag"), 1.1); p.on("spring", p.at("well"), 1.4)
+    p.scatter(["tuft:dry", "tuft:pebbles"], "cobble", 24, .9)
+
+
+def spirecamp(p):  # everybody he went back for, in one camp under the Grey Spire
+    p.art = dict(region="gloam", stone=dict(colour=(120, 120, 128), band=(78, 66, 98)))
+    for i, (x, y) in enumerate(((2, 3), (6, 3), (17, 3), (21, 3), (2, 10), (21, 10))): p.put(("spirecamp/tent_a", "spirecamp/tent_b")[i % 2] + ("|flip=1" if i % 3 == 0 else ""), x - .35, y, 2.7)
+    p.on("firepit", p.at("campfire"), 1.7); p.put("cloudspire/cut_basin", 6.8, 11, 3.4)
+    for i, (x, y) in enumerate(p.at("flag")): p.put("pennant:" + ("e0b040", "4a8ac0", "c85040", "5a9a60", "e88a3a", "9a6ac0", "e0b040")[i % 7], x - .15, y, 1.2)
+    for x, y in ((4.2, 3.4), (19.3, 3.4), (4.4, 10.2)): p.put("glow", x, y, 2.6, flat=True)
+    p.scatter(["tuft:dry", "tuft:pebbles"], "cobble", 20, .9)
+
+
+def skyreef(p):  # islands on a string of planks, with rocks round the edges to keep the children on
+    p.art = dict(region="reef", rise=0); r = p.at("rock"); p.ground(("rock",), "grass")
+    p.put("frostmoor/storehouse", 13.7, 6, 3.4); p.put("frostmoor/storehouse|flip=1", 17.7, 6, 3.4)
+    for x, y in r: p.put("rock:%d-a09a8c" % (int(p.r.integers(5)) + 1) if (x * 3 + y * 5) % 4 else "bush:%d" % (x % 5), x - .2 + p.r.uniform(-.1, .1), y + p.r.uniform(-.1, .1), p.r.uniform(1.15, 1.5))
+    p.put("crate:straw", 26, 13, 1.0); p.on("lamppost", p.at("flag"), 1.0)
+    for x, y in p.at("flowers"): p.put("tuft:daisies", x - .1, y, 1.3, flat=True)
+    p.scatter(["tuft:grass", "tuft:daisies", "tuft:fern"], "grass", 5, 1.2)
+
+
+def ship(p):
+    p.art = dict(region="tide"); p.g = [["water"] * p.w for _ in range(p.h)]
+    p.put("deck", 0, 9, 20, dy=0, flat=True); p.put("mast", 8.1, 3, 2.8); p.put("capstan", 8.85, 6, 1.3); p.put("crate:veg", 5, 4, 1.05); p.put("barrel:fish", 14, 6, 1.0); p.put("wheel", 14.75, 4, 1.5)
+
+
+CAVE = dict(px=96, rise=1.7, sky=False)
+def springcave(p):
+    p.art = dict(CAVE, region="ember", wallcolour=[104, 92, 88], grade={"water": [[96, 206, 210], .8, 1.05], "cavefloor": [[150, 134, 122], .4, 1.35]}); p.ground(("boiler",), "cavefloor"); p.put("vents", 4.9, 1, 4.2, flat=True); p.put("barrel:water", 2, 6, 1.0); p.put("table1:towel", 11, 6, 1.1)
+    for x, y in ((4, 3), (9, 3), (4, 5), (9, 5)): p.put("rock:%d-6c6460" % (x % 5 + 1), x - .15, y, 1.25)
+    for x, y, c in ((2, .6, "ffa8c0"), (11.4, .5, "8fe0d0"), (.1, 4, "8fe0d0"), (12.7, 7, "ffa8c0")): p.put("mushrooms:" + c, x, y, 1.0, flat=True)
+    p.put("glow:90e8e0", 4.0, 5.6, 6, flat=True)
+
+
+def underroot(p):  # the Root Warden's hall, under the biggest pine there is
+    p.art = dict(CAVE, region="root", wallcolour=[92, 70, 50], grade={"rock": [[118, 88, 62], .8, .8], "cavefloor": [[156, 122, 86], .7, 1.15]}); p.put("roothall", .4, 1.9, 4.6, flat=True); p.put("roothall", 11.2, 1.9, 4.4, flat=True); p.put("bookcase3:jars", 5, 1, 3); p.put("bookcase3:books", 8, 1, 3)
+    p.put("spring", 6.7, 5, 1.6); p.put("glow:8ff0c8", 4.6, 6.2, 5.8, flat=True); p.put("rug:4a7a50", 5.4, 8.4, 4.2, flat=True)
+    for i, (x, y) in enumerate(p.at("tree")): p.put("mushrooms:" + ("7fe0c0", "ffb070", "c8a0f0", "7fe0c0")[i], x - .2, y, 1.45)
+    p.put("jars:5a7a4a", 2, 8, 1.0); p.put("barrel:apples", 13, 8, 1.0)
+
+
+def qanat(p):  # the old water road, dry overhead and running below
+    p.art = dict(CAVE, region="sun", wallcolour=[176, 132, 88], grade={"rock": [[196, 150, 100], .75, .85], "cavefloor": [[214, 176, 124], .7, 1.25], "water": [[70, 160, 180], .6, 1.05]}); p.put("jars:3a7a9a", 5, 3, 1.05); p.put("pillar:c8a070-lit", 12.9, 1.5, 1.2); p.put("glow:ffd890", 10.6, 2.8, 5, flat=True); p.put("glow:ffd890", 2.4, 3.6, 4, flat=True)
+
+
+OUT = {f.__name__: f for f in (eastroad, frozenlake, orchard, mangroves, greywall, icegorge, blacksand, harbour, gloam, spirecamp, skyreef, ship, springcave, underroot, qanat)}
+
+
+# ---------------------------------------------------------------- rooms
+VIEW = dict(puddle="sea", tide="sea", ember="snow", cloud="snow", sun="sand", clang="works", frost="snow", reef="reef", gloam="grey")
+RUG = dict(puddle="b4574a", tide="3f7f8c", ember="7a5a8a", cloud="a83a34", sun="2f6aa0", clang="8a5a3a", frost="a83a34", reef="4f7a9a", gloam="5a5668")
+QUILT = dict(puddle="4a78a8", tide="3a8a8a", ember="a8504a", cloud="b4683a", sun="c88a34", frost="8a3a4a", reef="5a7aa0", gloam="70707c")
+CASE = dict(puddle="mixed", tide="shells", ember="jars", cloud="cloth", sun="pots", clang="pots", reef="shells")
+HUNG = dict(puddle="pans", tide="net", ember="herbs", cloud="herbs", sun="herbs", clang="tools", reef="net")
+# what makes each room somebody's own: shelf, hung and table say what is on them; crate and hay what those are; more: (picture, x, y, width) lying flat
+ROOMS = {
+    "in-home": dict(shelf=["books"], table={(4, 1): "table1:mug", (8, 4): "armchair"}, crate="cot", window=[1.9, 6.6], frames=[(3.55, 2)], rug=(3.6, 6, 4.2), bed="2f4f8a", plant="1", glow=(6.6, 5.6)),
+    "in-grans": dict(shelf=["mixed"], table=["table1:pie"], window=[5.6], frames=[(4.4, 5)], bed="c86a8a", glow=(3.5, 4.4), hung=None),
+    "in-bakery": dict(shelf=["pots"], counter="pie", crate="crate:straw", window=[4.4], hung=(6.6, "pans"), rug=(3.7, 5.4, 3.6)),
+    "in-mayor": dict(shelf=["books"], table=["table2:book-clock"], frames=[(5.6, 3)], window=[], rug=(2.4, 5.3, 4.2)),
+    "in-gully": dict(shelf=["mixed"], table=["table1:mug"], window=[5.4], frames=[(2.6, 4)], bed="6a9a5a"),
+    "in-pottle": dict(crate=["heap:rope", "barrel", "crate:books", "heap:net", "crate", "barrel:fish"], table=["table1:mug"], bed="4a6a7a", window=[], hung=None, frames=[(7.1, 1)]),
+    "in-salt": dict(shelf=["mixed"], table=["table1:lamp"], window=[2.4], hung=(4.6, "net"), bed="3a5a80"),
+    "in-netloft": dict(hay="heap:net", table=["table1:towel"], crate=["heap:rope", "barrel:fish"], hung=(3.2, "net"), window=[5.0]),
+    "in-fishmarket": dict(counter="fish", crate=["barrel:fish", "crate:shut"], well="barrel:water", window=[], hung=(3.4, "shells")),
+    "in-mill": dict(hay="crate:straw", crate=["barrel", "crate:straw"], table=["table2:cog-mug"], window=[2.8], hung=(4.7, "tools")),
+    "in-ciderbarn": dict(crate=["barrel:apples", "barrel", "barrel:apples"], hay="heap:hay", table=["table2:mug-jar"], window=[4.1]),
+    "in-weaver": dict(shelf=["cloth"], crate="heap:fleece", table=["table2:towel-towel"], window=[2.2]), "in-monk": dict(window=[3.3], hung=(1.2, "herbs")),
+    "in-teafactory": dict(hay="heap:tea", table=["table3:mug-jar-mug"], window=[3.8], hung=None), "in-herder": dict(hay="heap:fleece", crate="crate:straw", bed="b4683a"),
+    "in-foundry": dict(fire="forge", shelf=["pots"], crate=["crate:coal", "crate:coal"], table=["anvil"], window=[], hung=None, rug=None), "in-workshop": dict(shelf=["pots"], crate=["crate", "barrel"], table=["table2:cog-iron"], hung=(3.2, "tools"), window=[], rug=None),
+    "in-reefhut": dict(shelf=["shells"], well="barrel:water", table=["table1:jar"]), "in-stilt1": dict(shelf=["mixed"], table=["table1:mug"]), "in-stilt2": dict(well=["barrel:water", "barrel:fish"], table=["table1:pie"], bed="c87a4a"),
+    "in-netmaker": dict(hay="heap:net", table=["table2:towel-jar"], hung=None, window=[4.0]), "in-ropehut": dict(hay="heap:rope", crate="barrel", table=["table1:mug"]), "in-birdhut": dict(hay="heap:hay", fire="firepit", hung=None),
+    "in-turf1": dict(shelf=["cloth"], bed="8a5a9a", rug=("c86a5a",)), "in-turf2": dict(shelf=["jars"], bed="4a8a7a", rug=("4a7a8a",)), "in-turf3": dict(shelf=["books"], bed="b8863a", rug=("7a8a4a",)), "in-hotbread": dict(shelf=["pots"], table=["table1:pie"], hung=(2.3, "pans"), window=[]),
+    "in-windtower": dict(well="spring", table=["table2:mug-lamp"], bed="3a7ab0"), "in-bluedoor": dict(shelf=["pots"], table=["table1:mug"], window=[3.0]), "in-brass": dict(shelf=["pots"], table=["table2:lamp-cog"], fire="forge", window=[], hung=None), "in-seedhouse": dict(shelf=["jars"], table=["table2:jar-book"]),
+    "in-grey1": dict(shelf=["books"], bed="8a7a9a"), "in-grey2": dict(shelf=["mixed"], bed="7a8a72"), "in-grey3": dict(shelf=["jars"], bed="a07a6a"), "in-grey4": dict(shelf=["books"], bed="6a84a4", table=["table1:clock"]),
+}
+
+
+def furnish(p, region):
+    """Every room by the same rules: what is on a tile decides the picture, the land decides its colours, ROOMS makes it somebody's."""
+    o = dict(dict(table=["table1:mug", "table1:pie"], counter="pie", crate="crate", hay="heap:hay", well="barrel:water", fire="hearth", shelf=[CASE.get(region, "mixed")], bed=QUILT.get(region, "4a78a8"), plant="1"), **ROOMS.get(p.name, {}))
+    p.art = dict(region=region, px=96, floor="plank" if any("plank" in r for r in p.g) else "cobble"); one = lambda v, i: v if isinstance(v, str) else v[i % len(v)]; used = set(); n = dict.fromkeys(("table", "shelf", "crate", "hay", "well", "stall", "bed", "campfire"), 0)
+    for y in range(p.h):
+        for x in range(p.w):
+            k = p.was[y][x]
+            if (x, y) in used or k not in n: continue
+            w = 1
+            while k in ("shelf", "table", "stall") and w < 3 and x + w < p.w and p.was[y][x + w] == k: w += 1
+            used |= {(x + i, y) for i in range(w)}; i = n[k]; n[k] += 1
+            if k == "shelf": p.put(f"bookcase{w}:{one(o['shelf'], i)}", x, y, w, dy=.04)
+            elif k == "stall": p.put(("counter%d:" % w) + "-".join([("pie", "pie", "jar"), ("jar", "towel", "jar")][o["counter"] == "fish"][:w]), x, y, w, dy=.06)
+            elif k == "table":
+                pic = o["table"][x, y] if isinstance(o["table"], dict) else one(o["table"], i)
+                if pic.startswith("table") and pic[5] != str(w): pic = f"table{w}:" + "-".join((pic.split(":")[1].split("-") * 3)[:w])
+                big = 1.35 if pic in ("armchair", "anvil") else 1; p.put(pic, x - (big - 1) / 2, y, w * big, dy=.06)
+            elif k == "bed": p.put("bed:" + o["bed"], x - .08, y, 1.16, dy=.16)
+            elif k == "campfire": f = o["fire"]; p.put(f, x - (.3 if f == "firepit" else .16), y, 1.6 if f == "firepit" else 1.3, dy=.05, foot=.9); p.put("glow:ffb060", x - .9, y + 1.4, 2.8, flat=True)
+            elif k == "crate": p.put(one(o["crate"], i), x - .03, y, 1.06, dy=.06)
+            elif k == "hay": p.put(o["hay"], x - .06, y, 1.12, dy=.06)
+            elif k == "well": p.put(one(o["well"], i), x - .05, y, 1.1, dy=.06)
+    for i, (x, y) in enumerate(p.at("flowers")): p.g[y][x] = p.art["floor"]; p.put(f"houseplant:{(i + int(o['plant'])) % 5}", x + .04, y, .92, dy=.04)
+    top = [x for x in range(1, p.w - 1)]; free = [x for x in top if p.was[1][x] not in ("shelf", "campfire", "boiler")]
+    wins = o.get("window", [free[len(free) // 2] - .2] if free else []); [p.put("cottagewindow:" + ("grey" if "grey" in p.name else "green" if p.name in ("in-grans", "in-ciderbarn", "in-mill") else VIEW.get(region, "sea")), x, 0, 1.4, dy=-.02, flat=True) for x in wins]
+    [p.put("frame:%d" % f, x, 0, .9, dy=-.25, flat=True) for x, f in o.get("frames", [])]
+    if "hung" in o:
+        if o["hung"]: p.put("hung:" + o["hung"][1], o["hung"][0], 0, 1.6, dy=-.05, flat=True)
+    else:
+        spot = [x for x in free if x + 1 in free and all(abs(x + .8 - (w + .7)) > 1.45 for w in wins)]
+        if spot: p.put("hung:" + HUNG.get(region, "herbs"), spot[0], 0, 1.6, dy=-.05, flat=True)
+    rug = o.get("rug", ())
+    if rug is not None:
+        col = rug[0] if len(rug) == 1 else RUG.get(region, "b4574a"); x, y, w = rug if len(rug) == 3 else ((p.w - 3.2) / 2, p.h - 1.75, 3.2); p.items.insert(0, dict(pic="made/rug:" + col, x=x, y=y, w=w, dy=0, flat=True))
+    for x in wins: p.put("glow:fff0c8", x - .6, 2.0, 2.6, flat=True)
+    if "glow" in o: p.put("glow:ffc878", o["glow"][0] - 1.6, o["glow"][1], 3.4, flat=True)
+
+
+def lamproom(p):  # the top of the lighthouse: the lamp itself, and the mirrors that bend it
+    p.art = dict(region="puddle", px=96, floor="plank"); p.put("greatlens", 4.75, 5, 3.5, dy=.05); p.put("bookcase3:books", 1, 1, 3, dy=.04); p.put("bed:e0a030", .95, 7, 1.12, dy=.16); p.put("barrel", 10, 2, 1.0); p.put("houseplant:1", 11, 7, .95)
+    p.on("mirror", [(4, 3), (8, 3), (4, 5), (8, 5)], .85); p.put("table1:lamp", 6, 2, 1); p.put("crate:books", 5, 6, 1); p.put("table1:cog", 7, 6, 1)
+    for x in (4.3, 6.9, 9.4): p.put("cottagewindow:sea", x, 0, 1.4, dy=-.02, flat=True); p.put("glow:fff0c8", x - .5, 2.2, 2.4, flat=True)
+    p.items.insert(0, dict(pic="made/rug:2f5f8a", x=3.0, y=8.3, w=7, dy=0, flat=True)); p.put("glow:ffd078", 3.2, 6.6, 6.6, flat=True)
+
+
+def bellhall(p):
+    p.art = dict(region="tide", px=96, floor="plank"); p.put("greatbell", 4.4, 4, 4.2, dy=.25); p.put("bookcase3:shells", 1, 1, 3, dy=.04); p.put("heap:rope", 2, 7, 1.1); p.put("barrel:water", 10, 7, 1.0)
+    for x in (4.6, 9.3): p.put("cottagewindow:sea", x, 0, 1.4, dy=-.02, flat=True); p.put("glow:c8f0f0", x - .5, 2.2, 2.6, flat=True)
+    p.put("hung:net", 6.6, 0, 1.6, dy=-.05, flat=True); p.items.insert(0, dict(pic="made/rug:2f7f86", x=3.6, y=8.2, w=5.8, dy=0, flat=True))
+
+
+def sunken(p):  # the library under the sea, shelves still standing
+    p.art = dict(region="sunk", px=96, floor="cobble")
+    for x, y in ((2, 2), (13, 2), (2, 5), (13, 5), (2, 8), (13, 8)): [p.put(f"bookcase3:drowned", x + i * 7 / 3, y, 7 / 3, dy=.04) for i in range(3)]
+    p.put("table2:lamp-book", 10, 4, 2, dy=.06); p.put("glow:a0f0e0", 8, 5.4, 6, flat=True); p.put("rubble:7a9a9a", 3, 11, 1.1); p.put("jars:3a7a7a", 18, 11, 1.0); p.items.insert(0, dict(pic="made/rug:2a6a78", x=8.0, y=7.6, w=6, dy=0, flat=True))
+    for x, y in ((1, 3), (19.6, 3.4), (1.2, 9.6), (15, 10.8), (6, 10.8), (12, 1.2)): p.put("tuft:reed", x, y, 1.3, flat=True); p.put("tuft:shells", x + .3, y + .5, 1.0, flat=True)
+
+
+def grim(p, things):  # Umbrax's own rooms: stone, purple, cold light
+    p.art = dict(region="gloam", px=96, floor="cobble", grade={"cobble": [[112, 110, 126], .5, .82]}); p.ground(("plank",), "cobble"); p.ground(("stonewall", "door", "well", "table", "flag"), "cobble"); [p.put(*t[:4], **t[4] if len(t) > 4 else {}) for t in things]
+
+
+def keep(p): grim(p, [("rug:4a3a78", 4.6, 10.4, 5.8, dict(flat=True)), ("throne", 5.4, 2, 4.2), ("greypool", 6.45, 6, 2.1, dict(flat=True))] + [("pillar:8c8a98-lit", x - .15, y, 1.3) for x, y in p.at("stonewall")] + [("banner", x, 0, .85, dict(flat=True, dy=0)) for x in (1.4, 3.9, 10.2, 12.6)] + [("glow:b8a8ff", x - 1.3, y + 1.2, 3.4, dict(flat=True)) for x, y in p.at("stonewall")])
+def spiretop(p): grim(p, [("rug:4a3a78", 4.6, 10.6, 5.8, dict(flat=True)), ("greatlens:1", 6.45, 3, 2.1), ("brazier:b090ff", 3.9, 2, 1.1), ("brazier:b090ff", 9.9, 2, 1.1)] + [("pillar:8c8a98-lit", x - .15, y, 1.3) for x, y in p.at("stonewall")] + [("glow:ffe0a0", 3.6, 5.6, 7.6, dict(flat=True))] + [("cottagewindow:grey", x, 0, 1.4, dict(flat=True, dy=-.02)) for x in (1.3, 12.2)] + [("banner", x, 0, .85, dict(flat=True, dy=0)) for x in (4.0, 10.1)])
+def doors(p):
+    cols = ("8a5a34", "3f6f9a", "8a3a3a", "4a7a4a", "7a5a8a", "b08030"); up = [t for t in p.at("door") if t[1] == 1]; down = [t for t in p.at("door") if t[1] == 7]
+    p.keep = set(); wall = p.at("door"); [p.g[y].__setitem__(x, "iwall") for x, y in up + down]; p.art = dict(region="gloam", px=96, floor="cobble", grade={"cobble": [[112, 110, 126], .5, .82]}); p.ground(("plank",), "cobble")
+    for i, (x, y) in enumerate(up): p.put("bigdoor:" + cols[i % 6], x, y, 1.0, dy=.02)
+    for i, (x, y) in enumerate(down): p.put("bigdoor:" + cols[(i + 3) % 6], x, y, 1.0, dy=.02)
+    p.g[4][14] = "cobble"; p.put("bigdoor:5a4a7a", 13.95, 4, 1.1, dy=.02); p.items.insert(0, dict(pic="made/rug:4a3a78", x=1.4, y=5.9, w=5.4, dy=0, flat=True)); p.items.insert(0, dict(pic="made/rug:4a3a78", x=7.6, y=5.9, w=5.4, dy=0, flat=True))
+    for pic, (x, y) in zip(("crate:books", "barrel", "crate"), p.at("crate")): p.put(pic, x, y, 1.0)
+    for x in (2.5, 6.5, 10.5): p.put("glow:c8b8ff", x, 4.4, 3, flat=True)
+
+
+OUT.update({f.__name__: f for f in (lamproom, bellhall, sunken, keep, spiretop, doors)}); REGIONS = json.load(open(os.path.join(HERE, "interiors.json")))
+def plan(name):
+    p = Place(name)
+    if name in OUT: OUT[name](p)
+    else: furnish(p, REGIONS["gl-" + name])
+    return p
+
+
+if __name__ == "__main__":
+    names = [a for a in sys.argv[1:] if a[0] != "-"] or list(OUT) + list(ROOMS); plans = {n: plan(n) for n in names}
+    for n, p in plans.items():
+        for o in p.odd: print("  WALKABLE", n, *o)
+    if "--check" in sys.argv: sys.exit()
+    import oldart  # noqa: F401  its pictures join the kit's
+    import collage as K
+    pats = K.harvest(); K.CITY.update({"gl-" + n: p.entry() for n, p in plans.items()}); K.REGION.update({"gl-" + n: (K.CITY["gl-" + n]["region"], []) for n in plans})
+    for k in pats:
+        if len(pats[k]) > 40: pats[k] = [pats[k][i] for i in K.RNG.choice(len(pats[k]), 40, replace=False)]
+    for n in plans: K.build("gl-" + n, pats)
