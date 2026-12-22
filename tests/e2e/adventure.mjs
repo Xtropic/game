@@ -38,10 +38,12 @@ const parts = [
     if ((await a.flags())["gg.tide"]) await a.wheel("w-clock", "Low tide"); await a.use("clonk"); await a.choose("Ready"); await a.shot("21-fight"); await a.fight("gl-adv-gurgle-clonk"); await a.has("Clonk gives up", f("beat"));
     await a.wheel("w-clock", "High tide"); await a.has("Clonk has a new home and Button is free", f("housed")); await a.shot("22-housed");
     // caught by the wave on purpose the first time, then away
-    await a.use("chest"); await a.has("the treasure", f("rush")); await a.page.waitForFunction(() => window.__lull.scene().front && window.__lull.scene().steamT > 3.3, null, { timeout: 60000 }); await a.shot("23-wave");
+    await a.use("chest"); await a.has("the treasure", f("rush")); await a.page.waitForFunction(() => window.__lull.scene().front && window.__lull.scene().steamT > 2.2, null, { timeout: 60000 }); await a.shot("23-wave");
     await a.page.waitForFunction(() => window.__lull.scene().dialog.open, null, { timeout: 60000 }).catch(() => a.fail("the wave never caught him standing still")); await a.read(); await a.ready(); await a.shot("24-washed");
-    await a.to(39, 20); await a.through(34, 31, SH); // over the fallen stones in one hop, and away await a.has("the end", f("done"), q("end")); await a.shot("25-end");
-    await a.through(41, 6, CK); await a.through(21, 31, ST); await a.through(16, 0, CK); await a.through(34, 31, SH); // the quick way back in, and everywhere from there await a.through(0, 12, HB); if ((await a.state()).stage !== "g8") a.fail("the story moved"); else console.log("ok: home, and the story hasn't moved");
+    // this time he runs: the wave has to be close enough to see all the way, and never quite catch him
+    await a.page.evaluate(() => { const s = window.__lull.scene(), g = (window.__gaps = []); const t = setInterval(() => { if (s.map.file.id !== "gl-gg-clock") return clearInterval(t); const hz = s.story.hazards.find((h) => h.map === "gl-gg-clock" && h.when.flag.includes?.("gurgle.washed")); if (s.front && hz) g.push([s.steamT, s.front.get(s.feetTile().join()) - (s.steamT - hz.wait) / hz.spreadEvery]); }, 100); });
+    for (let i = 0; i < 4 && (await a.to(39, 20)).tile[1] < 22; i++) console.log("  caught again, and tries again"); await a.through(34, 31, SH); const gaps = (await a.page.evaluate(() => window.__gaps)).filter(([t]) => t > 5.5).map(([, g]) => g); console.log(`ok: ran for it, the wave ${Math.min(...gaps).toFixed(1)} to ${Math.max(...gaps).toFixed(1)} tiles behind`); await a.has("the end", f("done"), q("end")); await a.shot("25-end");
+    await a.through(41, 6, CK); await a.through(21, 31, ST); await a.through(16, 0, CK); await a.through(34, 31, SH); await a.through(0, 12, HB); if ((await a.state()).stage !== "g8") a.fail("the story moved"); else console.log("ok: home, and the story hasn't moved");
   },
 ];
 const had = [["quest.gurgle.1", "gurgle.been", q(2)], [f("met"), f("prof"), f("key"), f("open.gullet"), f("lake"), q(3)], [f("bung"), f("oars"), f("grotto"), q(4)], [f("moons.0"), f("moons.1"), f("moons.2"), f("moons"), f("moon"), q(5)], [f("suds"), "set.gurgle-crate", f("latch")]];

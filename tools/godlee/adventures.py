@@ -53,6 +53,8 @@ HOW TO ADD AN ADVENTURE PLACE
        m.slippery(m.fill(...))                      ice or wet leaves he slides over until something stops him; stand rocks on it
        *A.ride([(x, y), ...], "<actor id>")         steps: a cart runs along a track with him in it (solo=True: without him)
        A.ladder("l", m, (x, y), (to x, to y), "Climb down?")    the way back, always there
+       A.look(x, y)                                 in a script: the camera goes there and stays while they talk. Show him everything the words describe
+       A.tunes[map id] = "gl-puddlebrook"           a map with a tune of its own
        A.rest(m, x, y)   a camp fire: everyone well again, game saved       A.fight(...)   a battle, easier early, harder late
        A.aim(m, cond, "What to do next", (x, y))    the goal line and needle: the FIRST whose condition holds. The hint within reach.
      Any of the city kit: A.person, A.thing, A.find, A.hat, A.charm, A.recruit...   m.prop(..., when=cond) is there only then.
@@ -117,7 +119,7 @@ class Cave(District):
     def __init__(s, A, id, name, w, h, start, dark=.72, lamp=4.6, open=False, music="town", px=72, face="8a7a68", top="4c4238", bed="6a7468", tall=1.7, vein=None, grade=None, fill="rock", cap=None):
         super().__init__(A, id, name, w, h, start, fill=fill, music=music, px=px, grade=grade)
         s.dark, s.lamp, s.floods, s.ledges, s.states, s.lights, s.aims, s.wet, s.bad, s.resets, s.shrouds, s.wade = dark, lamp, {}, [], [], [], [], set(), [], [], [], []; s.winds = []; s.pours = {}; s.slips = []; rgb = lambda c: [int(c[i:i + 2], 16) for i in (0, 2, 4)]
-        s.look = dict(face=rgb(face), top=rgb(top), bed=rgb(bed), tall=tall, open=open, vein=rgb(vein) if vein else None, decals=[]); s.look.update(dict(cap=rgb(cap)) if cap else {}); s.art["quality"] = 78
+        s.look = dict(face=rgb(face), top=rgb(top), bed=rgb(bed), tall=tall, open=open, vein=rgb(vein) if vein else None, decals=[], crag=True); s.look.update(dict(cap=rgb(cap)) if cap else {}); s.art["quality"] = 78
 
     floor = "o"  # what the stones and shoals count as underfoot
     def put(s, x, y, c):
@@ -269,7 +271,7 @@ def boxes(tiles):
 
 class Adventure(City):
     stuff = "water"
-    def place(A, id, name, land, region, music="gl-mystery"): super().place(id, name, land, region); A.music, A.lv, A.end, A.seen, A.quiet, A.apart, A.first = music, None, None, [], [], [], {"stage": "g8", "glStar": True}; A.say, A.n, A.iff, A.sett, A.toast, A.opt, A.choose, A.sfx = (A.G[k] for k in ("say", "n", "iff", "sett", "toast", "opt", "choose", "sfx"))
+    def place(A, id, name, land, region, music="gl-mystery"): super().place(id, name, land, region); A.music, A.lv, A.end, A.seen, A.quiet, A.apart, A.tunes, A.first = music, None, None, [], [], [], {}, {"stage": "g8", "glStar": True}; A.say, A.n, A.iff, A.sett, A.toast, A.opt, A.choose, A.sfx = (A.G[k] for k in ("say", "n", "iff", "sett", "toast", "opt", "choose", "sfx"))
     def outside(A, id, name, w, h, start, style="meadow", **kw):
         """An area in the open air, in daylight. style: OUTDOORS below (what lies round it, and its colours); change any of them with kw.
         "high" and "snowhigh" stand above the clouds: fill() or land() ground on the sky, and there is a view down on every side."""
@@ -380,9 +382,11 @@ class Adventure(City):
     def chute(A, m, at, to, text=None, when=None):
         """A slope he slides down: a leaf pile, a snowy bank, a polished root. One way: give him another way up."""
         for x, y in at: A.steps.append({"map": m.id, "at": [x, y], "do": A.lines(None, [text] if text else []) + [{"hop": {"x": to[0], "y": to[1], "how": "slide"}}], **({"when": when} if when else {})})
-    def ride(A, path, look, solo=False, then=(), soft=False):
-        """Steps for a talk or a script: a cart (an actor's id) runs along a list of tiles with Lee and Charlee in it, or by itself (solo). soft: somebody walking, not a cart."""
-        return [{"ride": dict(who=look, path=[list(p) for p in path], **({"solo": True} if solo else {}), **({"soft": True} if soft else {}))}, *A.lines(None, list(then))]
+    def look(A, x, y, secs=None): return {"look": dict(x=x, y=y, stay=True, **({"secs": secs} if secs else {}))}  # in a script: the camera goes there and stays while they talk, until the next look or the end
+    def ride(A, path, look, solo=False, then=(), float=False, soft=False):
+        """Steps for a talk or a script: a cart (an actor's id) runs along a list of tiles with Lee and Charlee in it, or by itself (solo).
+        float: drifting or swimming, slow and quiet (a raft, a duck, a seal). soft: somebody walking."""
+        return [{"ride": dict(who=look, path=[list(p) for p in path], **({"solo": True} if solo else {}), **({"float": True} if float else {}), **({"soft": True} if soft else {}))}, *A.lines(None, list(then))]
     def ladder(A, id, m, at, to, ask="Climb down the rope ladder?", name="A rope ladder", pic="made/ropeladder", w=1.0, when=None):
         m.items.append(dict(pic=pic, x=at[0] + .5 - w / 2, y=at[1], w=w, dy=.1, **({"when": when} if when else {}))); m._cover(*at, *at, "L"); return A.thing(id, m.id, *at, name, [A.choose(ask, A.opt("Yes", [{"hop": {"x": to[0], "y": to[1]}}]), A.opt("Not yet", []))], when=when)
     def crumble(A, m, at, text="The plank drops away behind him!"):
@@ -396,7 +400,7 @@ class Adventure(City):
         """A hidden way: stones across it until he looks closer (Charlee can smell it: it counts as something hidden)."""
         flag = f"found.{A.pid}.{id}"; m.items.append(dict(pic="made/rubble", x=x - .1, y=y, w=w + .2, dy=.05, when={"not": flag})); m.states.append(dict(when={"not": flag}, kind="stonewall", at=[[x, y, x + w - 1, y]], late=True))
         A.thing(f"loose-{id}", m.id, x + (w - 1) // 2, y, name, A.lines(None, talk) + [A.sett(**{flag: True}), A.sfx("clank")], when={"not": flag}); return flag
-    def chase(A, m, sources, when, fail, secs=.36, wait=2.5): A.G.setdefault("hazards", []).append(dict(map=m.id, when=when, kind="flood", sources=[list(p) for p in sources], spreadEvery=secs, spreadBy=0, max=0, on="", burn=0, wait=wait, fail=A.lines(None, fail)))
+    def chase(A, m, sources, when, fail, secs=.2, wait=3, heel=6.5): A.G.setdefault("hazards", []).append(dict(map=m.id, when=when, kind="flood", sources=[list(p) for p in sources], spreadEvery=secs, spreadBy=0, max=0, on="", burn=0, wait=wait, heel=heel, fail=A.lines(None, fail)))
     def rest(A, m, x, y, text="A little fire of dry driftwood. Lee and Charlee warm their toes and their paws."): m._cover(x, y, x, y, "F"); m.items.append(dict(pic="made/campfire", x=x - .1, y=y, w=1.2, dy=.05)); m.light(x, y, 4.2, "ffa040"); return A.thing("rest-" + m.id[6:], m.id, x, y, "Rest by the fire", A.lines(None, [text]) + [{"heal": True}, A.toast("Everyone feels better. Game saved.")])
 
     # ---- fights, hints, ways
@@ -426,7 +430,7 @@ class Adventure(City):
         """Saves the place (the city kit writes the maps and rooms), then its own list for the game."""
         A.folder = "adventures"; os.makedirs(os.path.join(DATA, "godlee", "adventures"), exist_ok=True); bad = [f"{m.id}: nothing can stand at {m.bad}\n{m.show()}" for m in A.maps.values() if m.bad]; assert not bad, "\n".join(bad)
         super().write(); p = os.path.join(DATA, "godlee", "cities", A.pid + ".json"); d = json.load(open(p)); os.remove(p)
-        d.update(music=A.music, goal=A.end, level=A.lv, quiet=A.quiet, apart=A.apart, first=A.first)
+        d.update(music=A.music, tunes=A.tunes, goal=A.end, level=A.lv, quiet=A.quiet, apart=A.apart, first=A.first)
         with open(os.path.join(DATA, "godlee", "adventures", A.pid + ".json"), "w") as f: json.dump(d, f, indent=1, ensure_ascii=False); f.write("\n")
 
 

@@ -134,6 +134,12 @@ def grade(a, kind, region):
     return a
 
 
+def plain(patches):
+    """The grass patches with nothing half cut off in them (the edge of a pale stone, a bit of a lamp): the plainest half."""
+    odd = lambda a: float(((a[..., 0] > 188) & (a[..., 1] > 180) & (a[..., 2] < 175)).mean())
+    return sorted(patches, key=odd)[: max(8, len(patches) // 2)]
+
+
 def quilt(H, W, patches, kind, region):
     """Fill H x W with feathered random patches."""
     acc = np.zeros((H, W, 3), np.float32); wsum = np.zeros((H, W, 1), np.float32)
@@ -473,6 +479,7 @@ def build(mid, pats):
         src = k if k in pats else {"snow": "sand", "iwall": "plank", "cavefloor": "rock", "cliff": "rock", "pines": "tree", "tree": "pines",
                                    "plank": "path", "cloud": "water", "sand": "path", "ice": "water"}.get(k, "grass")
         if src not in pats: src = "grass"
+        if src == "grass" and city and "cave" in city and len(pats[src]) > 12: pats = {**pats, src: plain(pats[src])}
         tex = planks(H, W, region) if k == "plank" else ice(H, W) if k == "ice" else quilt(H, W, pats[src], k, region)
         if city and k in city["grade"]:  # this place's own colour of stone, grass...
             c, t, mul = city["grade"][k]; tex = (tex * (1 - t) + np.array(c, np.float32) * tex.mean(-1, keepdims=True) / tex.mean() * t) * mul
@@ -492,7 +499,7 @@ def build(mid, pats):
     S = np.array([[k if k in SOLID else "" for k in r] for r in raw], object)
     if city:
         im = cityart.under(im, raw, city, A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region))
-        if "cave" in city: im = advart.cave(im, raw, city["cave"], A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), quilt(H, W, pats.get(turf) or pats["sand"], turf, region) if turf else None)
+        if "cave" in city: im = advart.cave(im, raw, city["cave"], A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), quilt(H, W, plain(pats[turf]) if turf == "grass" and len(pats.get(turf, [])) > 12 else pats.get(turf) or pats["sand"], turf, region) if turf else None)
         for x, y in city["covered"]: S[y, x] = ""  # drawn from the city's own list
     # walls: one seamless layer, bricks on a grid shared by every tile, light along exposed tops, shadow below
     WALL = {"iwall", "stonewall"}
@@ -685,7 +692,7 @@ def build(mid, pats):
                 m = int(PX * .5); sh = Image.new("RGBA", (w + 2 * m, int(PX * .6) + 2 * m), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((m + w * .03, m, m + w * .99, m + PX * .6), fill=(0, 0, 0, 100))
                 im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(PX * .15)), (max(0, X - m), int((it["y"] + 1 + A) * PX - PX * .38) - m))
             if not it.get("when"): im.alpha_composite(q, (max(0, X), max(0, Y)))
-            fronts.append((it["pic"], q, X, Y, Y + PX * .2 if it.get("flat") else (it["y"] + 1 + A) * PX, it.get("when")))  # flat: walked on, so always under his feet
+            fronts.append((it["pic"], q, X, Y, Y + PX * .2 if it.get("flat") else (it["y"] + 1 + A) * PX, it.get("when"), it.get("spin")))  # flat: walked on, so always under his feet
         ops.append(((it["y"] + 1 + A) * PX + (PX * .5 if it.get("hang") else 0), len(ops), place))
     for _, _, f in sorted(ops, key=lambda o: (o[0], o[1])): f()
     # write
@@ -703,7 +710,7 @@ def build(mid, pats):
         sheet = Image.new("RGBA", (2048, y + row), (0, 0, 0, 0))
         for key, q in seen.items(): sheet.paste(q, tuple(at[key][:2]))
         if seen: sheet.save(f"{OUT}/{dname}/sheet.webp", quality=84, method=4)
-        entry.update(sheet="sheet.webp", fronts=[{"r": at[(pic, q.size)], "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / SH, 6), **({"when": when[0]} if when and when[0] else {})} for pic, q, X, Y, foot, *when in fronts])
+        entry.update(sheet="sheet.webp", fronts=[{"r": at[(pic, q.size)], "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / SH, 6), **({"when": when[0]} if when and when[0] else {}), **({"spin": when[1]} if len(when) > 1 and when[1] else {})} for pic, q, X, Y, foot, *when in fronts])
         if "cave" in city: entry["cave"] = True
     im.convert("RGB").save(f"{OUT}/{dname}/ground.webp", quality=city.get("quality", 74) if city else 82, method=4)
     if os.path.exists(f"{OUT}/{dname}/fronts.json"): os.remove(f"{OUT}/{dname}/fronts.json")
