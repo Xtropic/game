@@ -87,7 +87,7 @@ class Engine {
   setLevels(music: number, effects: number): void {
     this.musicLevel = music; this.effectsLevel = effects;
     const a = this.ctx; if (!a) return;
-    this.sfxBus.gain.setTargetAtTime(0.8 * effects, a.currentTime, 0.05);
+    this.effects.gain.setTargetAtTime(0.8 * effects, a.currentTime, 0.05);
     if (this.bus && this.cur) { this.bus.gain.cancelScheduledValues(a.currentTime); this.bus.gain.setTargetAtTime((TRACKS[this.cur]?.vol ?? 0.5) * music, a.currentTime, 0.1); }
   }
 

@@ -12,6 +12,7 @@ import { MAPS, STORY } from "./world/content";
 import { bakeWorld } from "./art/worldTiles";
 import { WorldMap } from "./world/map";
 import { fromOldWorld } from "./world/oldWorld";
+import { GuideScene } from "./guide/guideScene";
 import { padState } from "./core/input";
 import { TRACK_NAMES, attachSound, audio, menuSound, sfx } from "./audio/music";
 import { settings, type Settings } from "./core/settings";
@@ -62,7 +63,7 @@ async function boot(): Promise<void> {
   attachSound(window); game.pads.onPress.push(() => audio.start());
   if (GODLEE) audio.start(); // straight away where the browser allows it (a new game loads the page afresh, and its first scene has music); otherwise the first press wakes it
   // every menu answers every press
-  const menuUp = (): boolean => { const t = game.scenes.top; return t === scene ? scene.panelUp : t instanceof BattleScene ? t.mode === "menu" || t.mode === "target" || t.mode === "over" : t instanceof TitleScene || t instanceof DuelScene; };
+  const menuUp = (): boolean => { const t = game.scenes.top; return t === scene ? scene.panelUp : t instanceof BattleScene ? t.mode === "menu" || t.mode === "target" || t.mode === "over" : t instanceof TitleScene || t instanceof DuelScene || t instanceof GuideScene || (t instanceof ArmyScene && t.phase === "over"); };
   let wasUp = false, wasPanel = false, asked = 0;
   if (GODLEE) { game.beforeStep = () => { wasUp = menuUp(); wasPanel = scene.panelUp; asked = audio.asked; }; game.afterStep = () => {
     if (game.scenes.top === scene && scene.panelUp !== wasPanel && asked === audio.asked) sfx.bump(); // a page opened or shut

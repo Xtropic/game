@@ -32,7 +32,7 @@ try {
   const settle = async () => { for (let i = 0; i < 200; i++) { const s = await ex(); if (!s.dialog && !s.fading && !s.busy) return; if (s.dialog) await page.keyboard.press("Enter"); await wait(100); } };
   const cur = () => page.evaluate(() => window.__lull.sound.cur);
   /** Every effect played from here on, as {kind, m, at}. */
-  const listen = () => page.evaluate(() => { const a = window.__lull.sound; if (!window.heard) { const real = a.voice.bind(a); a.voice = (k, m, t, d, v, o) => { if (o === a.sfxBus) window.heard.push({ k, m, at: performance.now() }); real(k, m, t, d, v, o); }; const c = a.ctx, mk = c.createOscillator.bind(c); c.createOscillator = () => { window.oscs = (window.oscs ?? 0) + 1; return mk(); }; } window.heard = []; });
+  const listen = () => page.evaluate(() => { const a = window.__lull.sound; if (!window.heard) { const real = a.voice.bind(a); a.voice = (k, m, t, d, v, o) => { if (o === a.effects) window.heard.push({ k, m, at: performance.now() }); real(k, m, t, d, v, o); }; const c = a.ctx, mk = c.createOscillator.bind(c); c.createOscillator = () => { window.oscs = (window.oscs ?? 0) + 1; return mk(); }; } window.heard = []; });
   const heard = (k) => page.evaluate((k) => window.heard.filter((h) => !k || h.k === k), k);
   await page.goto(url); await ready(); await page.evaluate(() => localStorage.clear()); await page.reload(); await ready();
   await settle();
@@ -56,6 +56,7 @@ try {
   // menus: every move and every way out is heard
   const tok = async (k, what) => { const n = await page.evaluate(() => window.__lull.sound.asked); await press(k); await wait(150); if ((await page.evaluate(() => window.__lull.sound.asked)) === n) fail(`${what}: silent`); else ok(`${what}: heard`); };
   await press("Escape"); await wait(300); for (const [k, w] of [["ArrowRight", "the menu's next page"], ["ArrowDown", "into the page"], ["ArrowDown", "down the page"], ["Escape", "leaving the menu"]]) await tok(k, w); await settle(); if (await page.evaluate(() => window.__lull.scene().panelUp)) await press("Escape");
+  await press("Escape"); await wait(300); await page.evaluate(() => { const m = window.__lull.scene().menu; m.goTab(7); m.focus = "list"; m.i = m.settingRows().findIndex((r) => r.label === "Text speed"); }); await tok("ArrowRight", "changing a setting"); await press("Escape"); await wait(200); if (await page.evaluate(() => window.__lull.scene().panelUp)) await press("Escape");
   await listen();
 
   // a scene asks for a feeling, then hands the place its theme back
@@ -66,6 +67,7 @@ try {
   await page.evaluate(() => window.__lull.startBattle("gl-crabs")); await wait(900);
   if ((await cur()) !== "gl-bandits") fail(`the crabs fight plays ${await cur()}`); else ok("a scrap plays the scrap theme");
   await page.waitForFunction(() => window.__lull.battle()?.mode === "menu", null, { timeout: 60000 }); await tok("ArrowDown", "moving in the fight's list");
+  await press("g"); await wait(300); await tok("ArrowDown", "moving in the guide"); await tok("Escape", "closing the guide"); await wait(200);
   await page.evaluate(() => { const b = window.__lull.battle(); b.autoBattle = true; b.autoTiming = true; for (const u of b.s.units) if (u.side === "foe") u.hp = 1; }); await listen();
   let over = false; for (let i = 0; i < 300 && !over; i++) { over = await page.evaluate(() => (window.__lull.battle()?.mode ?? "over") === "over"); if (!over) { await page.keyboard.press("Enter"); await wait(150); } }
   if (!over) fail(`the fight never ended: ${await page.evaluate(() => JSON.stringify([window.__lull.scene()?.constructor.name, window.__lull.battle()?.debug()]).slice(0, 900))}`); await wait(700);
