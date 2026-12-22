@@ -4773,7 +4773,7 @@
       "until": "foot>pike"
      },
      {
-      "say": "{next} till you've got the pipe gang. Spears beat riders: send them at the hobby horses!",
+      "say": "{next} till you've got the friend with spears. Spears beat riders: send them at the hobby horses!",
       "until": "pike>horse"
      },
      {

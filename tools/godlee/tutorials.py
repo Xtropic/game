@@ -61,7 +61,7 @@ ARMY = {
         coach=dict(by="Snooze", council="The war council. This is who's coming, and what beats what. Now press To battle!",
                    steps=[  # what finishes each step: src/army/army.ts, ArmyDef.coach
                        dict(say="Swords beat spears. Move the cursor onto the scarecrows with broomsticks, then {pick}!", until="foot>pike"),
-                       dict(say="{next} till you've got the pipe gang. Spears beat riders: send them at the hobby horses!", until="pike>horse"),
+                       dict(say="{next} till you've got the friend with spears. Spears beat riders: send them at the hobby horses!", until="pike>horse"),
                        dict(say="Now your trick: {trick}. You get it back after a while.", until="trick"),
                        dict(say="Last thing: {pause}. The clock stops while you think.", until="pause"),
                        dict(say="Stopped! Give all the orders you like, then {pause} again to carry on.", until="go")]),
