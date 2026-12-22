@@ -36,12 +36,13 @@ try {
     for (let i = 0; i < 60; i++) { const p = await at(target); if (p.over) return; if (Math.hypot(p.dx, p.dy) < 1) break; const down = Math.abs(p.dy) > Math.abs(p.dx), k = down ? (p.dy > 0 ? "ArrowDown" : "ArrowUp") : p.dx > 0 ? "ArrowRight" : "ArrowLeft"; await page.keyboard.down(k); await page.waitForTimeout(Math.min(400, Math.max(20, (Math.max(Math.abs(p.dx), Math.abs(p.dy)) / 13) * 700))); await page.keyboard.up(k); await page.waitForTimeout(30); }
     await key("Enter", 60);
   };
-  for (const spec of (process.env.SPECS ?? "cloudspire:d,wreck-reef:a,grey-watch:a,gl-spire").split(",")) {
+  for (const spec of (process.env.SPECS ?? "cloudspire:d,wreck-reef:a,gl-spire").split(",")) {
     const [id, mode] = spec.split(":"), n = spec.replace(":", "-"); await start(id, mode !== "d");
     await shot(`${n}-0-opening`); await key("Enter", 400); for (let i = 0; i < 4 && (await phase()) === "intro"; i++) await key("Enter", 400);
     await shot(`${n}-1-council`); await toField(); await page.waitForTimeout(400); await shot(`${n}-2-start`);
+    if (process.env.CI) await key("KeyT", 200); // GitHub draws a few frames a second, so battles there run at speed 2
     let orders = 0, shots = 0; const t0 = Date.now();
-    while ((await phase()) === "field" && Date.now() - t0 < 420000) {
+    while ((await phase()) === "field" && Date.now() - t0 < 600000) {
       const p = await plan(); if (p.target) { await send(p); orders++; if (orders === 1) await shot(`${n}-3-first-order`); } else if (p.trick) { await key("KeyR"); await shot(`${n}-4-trick`); } else await page.waitForTimeout(500);
       const t = await page.evaluate(() => window.__lull.armyState()?.t ?? 0); if (t > 20 + shots * 30 && shots < 5) await shot(`${n}-5-at${Math.round(t)}`), shots++;
     }

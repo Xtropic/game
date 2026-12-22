@@ -414,8 +414,8 @@ export class LeeArmyScene extends ArmyScene {
       this.face({ ...co, officer: this.officerOf[cd.id] }, x + 20, y + 4, rowH - 13); const g = new Graphics(); badge(g, cd.kind, x + rowH + 24, my2, 12, BLUE);
       const stars = Math.max(1, Math.min(5, Math.round((worth(co) / avg) * 3))); for (let k = 0; k < 5; k++) g.star(x + 16 + col - 92 + k * 18, my2, 5, 8, 3.6).fill({ color: k < stars ? GOLD : 0x4a3e28 });
       this.panel.addChild(g);
-      const who = i ? this.officerOf[cd.id] ? RECRUIT[this.officerOf[cd.id]]?.short ?? this.nameOf(this.officerOf[cd.id]) : "nobody yet" : "", room = col - rowH - 150, nm = this.fit(this.txt(cd.name, x + rowH + 42, my2 - 12, 18, 0xfff4dc), who && !cd.name.includes(who) ? room * 0.6 : room);
-      if (who && !cd.name.includes(who)) this.fit(this.txt(`led by ${who}`, x + rowH + 50 + nm.width, my2 - 10, 16, 0xbfae8e, false), room - nm.width - 8);
+      const who = i ? this.officerOf[cd.id] ? RECRUIT[this.officerOf[cd.id]]?.short ?? this.nameOf(this.officerOf[cd.id]) : "needs a leader" : "", room = col - rowH - 150, nm = this.fit(this.txt(cd.name, x + rowH + 42, my2 - 12, 18, 0xfff4dc), who && !cd.name.includes(who) ? room * 0.6 : room);
+      if (who && !cd.name.includes(who)) this.fit(this.txt(who === "needs a leader" ? who : `led by ${who}`, x + rowH + 50 + nm.width, my2 - 10, 16, 0xbfae8e, false), room - nm.width - 8);
       y += rowH;
     });
     // their side, the ground, and the trick
