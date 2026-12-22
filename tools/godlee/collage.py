@@ -428,7 +428,7 @@ def build(mid, pats):
     mid_now[0] = mid
     TREE = {"tree", "pines"}
     trees = [(x, y, raw[y][x]) for y in range(th) for x in range(tw) if raw[y][x] in TREE]
-    DEFAULT = {"frost": "snow", "sun": "sand", "gloam": "cobble", "sunk": "cobble", "reef": "grass"}.get(region, "grass")
+    DEFAULT = {"frost": "snow", "sun": "sand", "gloam": "cobble", "sunk": "cobble", "reef": "grass", "clang": "cobble"}.get(region, "grass")
     # lone rock tiles are boulders on the ground around them, not patches of rock
     boulders = []
     for y in range(th):

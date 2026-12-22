@@ -147,6 +147,22 @@ class City:
         with open(p, "w") as f: json.dump(d, f, indent=1); f.write("\n")
         if m not in C.froms: C.froms.append(m)
 
+    def dress(C, m, things, cover=(), **art):
+        """Dresses a map drawn elsewhere (maps.py) like one of the city's own: things as in m.prop, (picture, x, y, width[, across[, deep]]), with
+        "flat" or "hang" for across; cover: boxes (x0, y0, x1, y1) of solid tiles whose plain drawing one of the things replaces. Repaint it afterwards."""
+        try: was = json.load(open(os.path.join(HERE, "city_art", C.pid + ".json"))).get(m, {}).get("was", [])
+        except FileNotFoundError: was = []
+        if was: C.patch(m, {(x, y): k for x, y, k in was})  # as it was before the last time this ran
+        d = json.load(open(os.path.join(MAPS, m + ".json"))); was = []; solid, covered, items = {}, [[x, y] for x0, y0, x1, y1 in cover for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)], []
+        for pic, x, y, w, *n in things:
+            items.append(dict(pic=pic, x=x, y=y, w=w, dy=-1.6 if n[:1] == ["hang"] else 0 if n[:1] == ["flat"] else .12, **({n[0]: True} if n and isinstance(n[0], str) else {})))
+            for yy in range(y - (n[1] if len(n) > 1 else 1) + 1, y + 1) if n and not isinstance(n[0], str) else ():
+                for xx in range(int(x), int(x) + n[0]):
+                    assert d["legend"][d["rows"][yy][xx]] in WALK - {"door", "exit"}, (m, "something is already at", xx, yy); solid[xx, yy] = "stall"; covered.append([xx, yy]); was.append([xx, yy, d["legend"][d["rows"][yy][xx]]])
+        if solid: C.patch(m, solid)
+        full = {(a["x"], a["y"]) for a in C.actors if a["map"] == m}; assert not full & set(solid), (m, "a thing on top of somebody", full & set(solid))
+        C.roomart[m] = dict(dict(region=C.region, px=72, grade={}, cliff=2.2, covered=covered, sideways=[], items=items, was=was), **art)
+
     # ---------------- rooms ----------------
     def room(C, id, name, plan, region=None, rest=False, things=()):
         """A room behind the door of m.house(room=id). Its people: C.person(id, "in:<room id>", x, y, ...), counted inside the walls.
