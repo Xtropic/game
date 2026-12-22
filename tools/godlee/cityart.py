@@ -20,7 +20,12 @@ PROPS = os.environ.get("GODLEE_PROPS") or next((p for p in ("/mnt/project-files/
 STOREY = {"cloudspire/cut_house3": (.505, .68), "clanghammer/millhouse": (.56, .74), "frostmoor/storehouse": (.545, .70)}
 
 
-PATCHES = {"puddlebrook/fishmarket": [(.80, 0, .96, .24), (0, .10, .30, .50), (.04, .78, .30, 1), (.84, .74, 1, .9)], "puddlebrook/watermill": [(0, .78, .30, .97), (.66, 0, .8, .06)], "tidewhistle/belltower": [(.08, .365, .21, .44)]}
+PATCHES = {"puddlebrook/fishmarket": [(.80, 0, .96, .24), (0, .10, .30, .50), (.04, .78, .30, 1), (.84, .74, 1, .9)], "puddlebrook/watermill": [(0, .78, .30, .97), (.66, 0, .8, .06)], "tidewhistle/belltower": [(.08, .365, .21, .44)],
+           "tidewhistle/house_a": [(.955, .5, 1, .62), (.09, .1, .16, .16)], "tidewhistle/house_b": [(.905, .66, 1, .83), (.925, .28, 1, .5)], "tidewhistle/house_c": [(.80, .395, .90, .60), (.90, .30, 1, .42)], "lighthouse/keeper_cottage": [(.895, .29, .96, .50)]}
+SLABS = {"lighthouse/keeper_cottage": [(0, .84, .25, 1)]}  # a corner of blue ground left on
+# where the roof is, as shares of the picture, for the ones whose eaves slope
+ROOFS = {"tidewhistle/reefhut": [(.02, .29), (.59, .10), (.64, .08), (.985, .24), (.985, .29), (.74, .335), (.5, .335), (.345, .39), (.15, .345), (.02, .31)],
+         "tidewhistle/house_c": [(.0, .31), (.27, .25), (.29, .185), (.66, .15), (.70, .15), (.88, .25), (.98, .29), (.98, .315), (.5, .365), (.31, .4), (.0, .33)]}
 SIGNS = {"puddlebrook/fishmarket": [(.445, .737, .487, .785), (.632, .733, .712, .80), (.868, .685, .892, .76)]}
 
 
@@ -45,6 +50,8 @@ def cut(spec):
         H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; m = (b[..., :3].min(-1) > 196) & (np.ptp(b[..., :3], axis=-1) < 26); b[..., 3][ndi.binary_dilation(m, iterations=2)] = 0
     for x0, y0, x1, y1 in SIGNS.get(name, ()):  # a plain painted board, not made-up writing
         H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; b[..., :3] = (226, 200, 152); b[::9, :, :3] = (206, 176, 126)
+    for x0, y0, x1, y1 in SLABS.get(name, ()):
+        H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; m = b[..., 2] > b[..., 0] + 8; b[..., 3][ndi.binary_dilation(m, iterations=2)] = 0
     if name == "tidewhistle/belltower": a[: int(a.shape[0] * .065)] = 0  # just the dome
     # scraps of white left between a building and its flags and ropes
     lab, n = ndi.label((a[..., :3].min(-1) > 236) & (a[..., 3] > 0)); edge = ndi.binary_dilation(a[..., 3] < 40, iterations=3)
@@ -62,7 +69,9 @@ def cut(spec):
         if "stall" in name: red = np.maximum(red, np.arange(h)[:, None] < h * .30)
         red = ndi.gaussian_filter(red * np.clip((sat - .35) / .15, 0, 1), .8)[..., None]; rgb = rgb + (_hue(rgb, float(o["hue"])) - rgb) * red
     if "wall" in o: rgb = np.where(top & (name.startswith("cloudspire/cut_h") or name == "init/init_wide"), rgb, rgb * (1 - pale) + rgb * _hex(o["wall"]) / 235 * pale)
-    if "roof" in o: rgb = np.where(top, rgb * _hex(o["roof"]) / 190, rgb)
+    if "roof" in o and name in ROOFS:
+        k = Image.new("L", (a.shape[1], h), 0); ImageDraw.Draw(k).polygon([(x * a.shape[1], y * h) for x, y in ROOFS[name]], fill=255); k = (np.asarray(k.filter(ImageFilter.GaussianBlur(5))) / 255)[..., None]; rgb = rgb * (1 - k) + rgb * _hex(o["roof"]) / 190 * k
+    elif "roof" in o: rgb = np.where(top, rgb * _hex(o["roof"]) / 190, rgb)
     a[..., :3] = np.clip(rgb, 0, 255)
     im = Image.fromarray(a.astype(np.uint8), "RGBA")
     return ImageOps.mirror(im) if o.get("flip") else im
@@ -332,14 +341,16 @@ def under(im, raw, city, A, PX, rock):
     for x0, y0, x1, y1, dark in city.get("shade", []): d.rectangle(((x0 + A) * PX, (y0 + A) * PX, (x1 + A) * PX, (y1 + A) * PX), fill=(30, 24, 48, int(dark * 255)))
     la = np.array(lay.filter(ImageFilter.GaussianBlur(PX * .25))); la[..., 3] = np.where(land, la[..., 3], 0); im.alpha_composite(Image.fromarray(la)); d = ImageDraw.Draw(im, "RGBA")
     at = lambda x, y: raw[min(max(y, 0), th - 1)][min(max(x, 0), tw - 1)]
+    sr, sg, sb = city["grade"].get("steps", (180, 170, 154))  # a place's own stone
+    dk = (int(sr * .58), int(sg * .55), int(sb * .54))
     for y in range(-A, th + A):  # stairs: lit treads, dark risers, carrying on past the map's edge
         for x in range(-A, tw + A):
             if at(x, y) != "steps": continue
             X, Y = (x + A) * PX, (y + A) * PX; across = any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in city.get("sideways", []))
             for i in range(4):
                 o = i * PX / 4; v = int(r.integers(-7, 8))
-                if across: d.rectangle((X + o, Y, X + o + PX / 4, Y + PX), fill=(176 + v, 166 + v, 150 + v)); d.rectangle((X + o, Y, X + o + PX * .06, Y + PX), fill=(104, 94, 84))
-                else: d.rectangle((X, Y + o, X + PX, Y + o + PX / 4), fill=(182 + v, 172 + v, 156 + v)); d.rectangle((X, Y + o + PX * .18, X + PX, Y + o + PX / 4), fill=(104, 94, 84)); d.line((X, Y + o + 2, X + PX, Y + o + 2), fill=(222, 214, 200), width=3)
+                if across: d.rectangle((X + o, Y, X + o + PX / 4, Y + PX), fill=(sr - 4 + v, sg - 4 + v, sb - 4 + v)); d.rectangle((X + o, Y, X + o + PX * .06, Y + PX), fill=dk)
+                else: d.rectangle((X, Y + o, X + PX, Y + o + PX / 4), fill=(sr + 2 + v, sg + 2 + v, sb + 2 + v)); d.rectangle((X, Y + o + PX * .18, X + PX, Y + o + PX / 4), fill=dk); d.line((X, Y + o + 2, X + PX, Y + o + 2), fill=(min(255, sr + 42), min(255, sg + 44), min(255, sb + 46)), width=3)
             for dx, ox in ((-1, 0), (1, PX - 8)):
                 if not across and at(x + dx, y) != "steps": d.rectangle((X + ox, Y, X + ox + 8, Y + PX), fill=(84, 74, 66))
     return im

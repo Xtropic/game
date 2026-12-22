@@ -126,6 +126,14 @@ class City:
             else: out.append(say(who, t) if who else n(t))
         return out
 
+    def news(C, id, first=(), later=(), eve=(), won=()):
+        """What a townsperson says about the grey ships before anything else, as the story goes on. Put it first in C.person's talk:
+        first: from Lee's visit home (g30s); later: g40 to g70; eve: before the last battle (g100s); won: after it (g110)."""
+        out, G = [], C.G
+        for stages, talk in (([f"g{i}" for i in range(30, 40)], first), ([f"g{i}" for i in range(40, 73)], later), ([f"g{i}" for i in range(100, 108)], eve), (["g110"], won)):
+            if talk: out.append(G["iff"]({"stage": stages}, C.lines(f"{C.pid}-{id}" if id else None, list(talk)), []))
+        return out
+
     # ---------------- ways ----------------
     def way(C, m, x, y, to, tx, ty, face="down"): C.steps.append({"map": m, "at": [x, y], "do": [C.G["goto"](to, tx, ty, face)]})
     def patch(C, m, tiles):
