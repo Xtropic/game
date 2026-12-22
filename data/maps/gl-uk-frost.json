@@ -7,7 +7,8 @@
   "L": "stall",
   "R": "rock",
   "e": "exit",
-  "o": "cavefloor"
+  "o": "cavefloor",
+  "s": "steps"
  },
  "rows": [
   "RRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
@@ -16,16 +17,16 @@
   "RRRRRooRoooooRRRRRRooRRRRRRoooooooooooRRRRRRRR",
   "RRRRooooooooooRRRRRooRRRRRRRoooooooooooRRRRRRR",
   "RRRooooooooooLooRRRooRRRRRRoooooooooFoooRRRRRR",
-  "RRoLoooooooooooooooooooooooooooooooooooooRRRRR",
-  "RRoooooooooooooooooooooooooooooooooooooooRRRRR",
-  "RRooooooooooooLoooooooooooooooooooooooooLRRRRR",
+  "RRoLoooooooooooooooooooosooooooooooooooooRRRRR",
+  "RRoooooooooooooooooooooosooooooooooooooooRRRRR",
+  "RRooooooooooooLooooooooosoooooooooooooooLRRRRR",
   "RRRoLoooooooooooRRRooRRRRooooooooooooooooRRRRR",
   "RRRRoooooooooLoRRRRooRRRRooLoooooooooooooRRRRR",
   "RRRRRRRRRooooooooooooRRRRRoooooooooooooLoRRRRR",
   "RRRRRRRRRRRRoooooRRooRRRRRRRRoooooooooooRRRRRR",
   "RRRRRRRRRRRRoooooRRooRRRRRRRRRRRoooooRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRoooRRRRRRRRRRR",
-  "RRRRRRRRRRooooooooooRRRRRRRRRRRRoooRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRsssRRRRRRRRRRR",
+  "RRRRRRRRRRooooRRRRRRRRRRRRRRRRRRsssRRRRRRRRRRR",
   "RRRRRRRRRRoooooooooooooooooRRRoooooRRRRRRRRRRR",
   "RRRRRRRRooooooooooooooooooooooooooooooooooRRRR",
   "RRRRRRRRooooooooooooooooooooooLooooooooooooRRR",
@@ -185,7 +186,7 @@
    "at": [
     [
      14,
-     17,
+     16,
      14,
      21
     ]

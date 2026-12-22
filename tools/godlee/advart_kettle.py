@@ -1,0 +1,181 @@
+"""The Underkettle's own things (adv_kettle.py): basalt, ice, black glass, lamps, the watchers' bell, pump, tank and lift."""
+import math
+import numpy as np
+from PIL import ImageDraw
+from advart import BRASS, IRON, STONE, WOOD, _glow, _p
+from cityart import INK, rgbof, shade, thing
+
+BASALT, ICE, COPPER = (88, 86, 96), (168, 220, 240), (196, 112, 66)
+poly = lambda im, k, col, pts, d=.55, l=1.25, line=4: shade(im, (min(p[0] for p in pts) * k - 8, min(p[1] for p in pts) * k - 8, max(p[0] for p in pts) * k + 8, max(p[1] for p in pts) * k + 8), col, lambda m: m.polygon(_p(k, *pts), fill=255), d, l, line)
+def pillar(im, k, x, foot, w, h, col, top=1.3):
+    """A six-sided stone pillar: three faces and a flat top."""
+    a, b, c, dx, dy = x - w / 2, x - w * .2, x + w * .26, w / 2, w * .16; t = foot - h
+    for x0, x1, s, y0, y1 in ((a, b, .82, .0, .5), (b, c, 1.08, .5, .5), (c, x + w / 2, .6, .5, .0)): poly(im, k, tuple(min(255, v * s) for v in col), [(x0, t + dy * y0 * 2), (x1, t + dy * y1 * 2), (x1, foot - dy + dy * y1 * 2), (x0, foot - dy + dy * y0 * 2)], .7, 1.15, 3)
+    poly(im, k, tuple(min(255, v * top) for v in col), [(a, t), (x - w * .22, t - dy), (x + w * .28, t - dy), (x + w / 2, t), (c, t + dy), (b, t + dy)], .92, 1.12, 3)
+
+
+@thing(1.5, 2.1)
+def basalt(im, d, k, _="1"):
+    for x, f, w, h in ((.55, 1.5, .5, .9), (1.02, 1.55, .5, 1.25), (.3, 1.75, .46, .6), (.76, 1.85, .52, 1.0), (1.2, 1.88, .46, .5)): pillar(im, k, x, f, w, h, BASALT)
+
+
+@thing(1.05, 1.15)
+def basaltdrum(im, d, k, _="1"): pillar(im, k, .52, 1.08, .96, .72, (112, 110, 124), 1.35); q = ImageDraw.Draw(im); q.ellipse((.4 * k, .28 * k, .64 * k, .4 * k), outline=(70, 68, 80), width=8)
+
+
+@thing(1.1, 1.1)
+def hotstone(im, d, k, _="1"):
+    _glow(im, k, .55, .6, .5, (255, 130, 40), 130); shade(im, (.08 * k, .14 * k, 1.02 * k, 1.04 * k), (104, 70, 62), lambda m: m.ellipse((.12 * k, .18 * k, .98 * k, 1.0 * k), fill=255), .5, 1.35); q = ImageDraw.Draw(im)
+    for pts in (((.24, .5), (.42, .56), (.5, .44), (.7, .52), (.88, .44)), ((.42, .56), (.46, .78), (.62, .9)), ((.5, .44), (.46, .26)), ((.7, .52), (.76, .74))): q.line(_p(k, *pts), fill=(255, 120, 30), width=22, joint="curve"); q.line(_p(k, *pts), fill=(255, 220, 120), width=9, joint="curve")
+
+
+@thing(1.02, 1)
+def slab(im, d, k, _="1"): shade(im, (0, 0, 1.02 * k, 1 * k), (142, 128, 118), lambda m: m.rounded_rectangle((.03 * k, .05 * k, .99 * k, .95 * k), 22, fill=255), .75, 1.15)
+
+
+@thing(1.1, 1.9)
+def lavadrip(im, d, k, _="1"):  # a stump built up from drips of lava, like candle wax
+    r = np.random.default_rng(5)
+    for i, (y, w) in enumerate(((1.68, .42), (1.5, .36), (1.32, .33), (1.13, .27), (.94, .24), (.76, .19), (.58, .15), (.42, .1))): x = .55 + r.uniform(-.05, .05); shade(im, ((x - w) * k - 6, (y - .17) * k, (x + w) * k + 6, (y + .2) * k), (96 + i * 3, 74, 66), lambda m: m.ellipse(((x - w) * k, (y - .13) * k, (x + w) * k, (y + .15) * k), fill=255), .5, 1.35, 3)
+
+
+@thing(1.5, 1.6)
+def shutter(im, d, k, arg="0"):  # "1": wound up, with its crank on
+    for x in (.1, 1.2): shade(im, (x * k, .1 * k, (x + .25) * k, 1.58 * k), STONE, lambda m: m.rectangle(((x + .03) * k, .15 * k, (x + .19) * k, 1.54 * k), fill=255))
+    y0, y1 = (.1, .5) if arg == "1" else (.42, 1.45); shade(im, (.28 * k, y0 * k, 1.24 * k, (y1 + .06) * k), (150, 90, 62), lambda m: m.rectangle((.31 * k, (y0 + .03) * k, 1.2 * k, y1 * k), fill=255)); q = ImageDraw.Draw(im)
+    for i in range(1, 4): y = y0 + (y1 - y0) * i / 4; q.line(_p(k, (.33, y), (1.18, y)), fill=(92, 54, 40), width=9)
+    shade(im, (.6 * k, .1 * k, .92 * k, .42 * k), IRON, lambda m: m.ellipse((.64 * k, .14 * k, .88 * k, .38 * k), fill=255))
+    if arg == "1": q = ImageDraw.Draw(im); [q.line(_p(k, (.76, .26), (1.16, .5), (1.16, .74)), fill=c, width=int(w * k), joint="curve") for c, w in ((INK, .13), (BRASS, .08))]
+
+
+@thing(1.3, 3.1)
+def ringer(im, d, k, arg="1"):  # one stone of the stone organ: 1 the longest, 5 the shortest; "l": ringing
+    n = int(arg[0]); h = (2.55, 2.1, 1.65, 1.2, .78)[n - 1]; lit = arg.endswith("l")
+    if lit: _glow(im, k, .65, 2.9 - h * .55, .6, (190, 205, 255), 150)
+    pillar(im, k, .65, 2.98, .84, h, (150, 154, 190) if lit else (112, 114, 132), 1.35); q = ImageDraw.Draw(im); y = 2.98 - h * .5; c = (236, 240, 255) if lit else (62, 62, 78)
+    for i in range(3 if lit else 1): r = .13 + i * .1; q.arc(((.63 - r) * k, (y - r) * k, (.63 + r) * k, (y + r) * k), 300, 60, fill=c, width=9); q.arc(((.63 - r) * k, (y - r) * k, (.63 + r) * k, (y + r) * k), 120, 240, fill=c, width=9)
+
+
+@thing(2, 2.3)
+def slabdoor(im, d, k, _="1"):
+    shade(im, (0, .05 * k, 2 * k, 2.28 * k), (104, 104, 118), lambda m: m.rounded_rectangle((.04 * k, .1 * k, 1.96 * k, 2.22 * k), 30, fill=255), .6, 1.2, 5); q = ImageDraw.Draw(im); q.rounded_rectangle((.16 * k, .24 * k, 1.84 * k, 2.08 * k), 20, outline=(66, 66, 78), width=10)
+    for i in range(5): x = .3 + i * .29; h = (1.35, 1.1, .85, .6, .36)[i]; q.rectangle((x * k, (1.84 - h) * k, (x + .2) * k, 1.84 * k), fill=(206, 210, 236), outline=(60, 60, 74), width=6)
+
+
+@thing(2.2, 1.8)
+def stonegate(im, d, k, _="1"):  # holds the lava back
+    _glow(im, k, 1.1, .3, .6, (255, 120, 40), 120); shade(im, (.02 * k, .2 * k, 2.18 * k, 1.78 * k), (116, 98, 92), lambda m: m.rectangle((.08 * k, .28 * k, 2.12 * k, 1.72 * k), fill=255), .55, 1.2, 5); q = ImageDraw.Draw(im)
+    for x in (.55, 1.1, 1.65): q.line(_p(k, (x, .32), (x, 1.68)), fill=(66, 54, 52), width=10)
+    for y in (.62, 1.32): q.rectangle((.1 * k, y * k, 2.1 * k, (y + .14) * k), fill=IRON, outline=INK, width=5)
+
+
+def _ice(im, k, pts, seed):
+    poly(im, k, ICE, pts, .62, 1.3, 5); r = np.random.default_rng(seed); q = ImageDraw.Draw(im); x0, x1, y0, y1 = min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts)
+    for i in range(9): x, y = r.uniform(x0 + .15, x1 - .3), r.uniform(y0 + .3, y1 - .4); q.line(_p(k, (x, y), (x + r.uniform(.05, .2), y + r.uniform(.15, .4))), fill=(236, 250, 255), width=int(r.integers(5, 12)))
+    for i in range(5): x, y = r.uniform(x0 + .15, x1 - .3), r.uniform(y0 + .3, y1 - .4); q.line(_p(k, (x, y), (x + .16, y + .13), (x + .13, y + .35)), fill=(96, 164, 200), width=6)
+
+
+@thing(2, 3.9)
+def icewall(im, d, k, _="1"): _ice(im, k, [(.04, .5), (.3, .2), (.62, .42), (.95, .06), (1.3, .36), (1.62, .14), (1.96, .5), (1.96, 3.82), (.04, 3.82)], 3)
+
+
+@thing(3.4, 3.4)
+def icefall(im, d, k, arg="0"):  # a waterfall, frozen ("0") or running ("1")
+    if arg == "0":
+        for i, (x, w, h) in enumerate(((.4, .32, 2.5), (.95, .4, 3.0), (1.6, .46, 3.2), (2.25, .42, 2.9), (2.85, .36, 2.4))): _ice(im, k, [(x - w, .08), (x + w, .08), (x + w * .8, h * .6), (x + w * .3, h), (x - w * .1, h - .3), (x - w * .8, h * .5)], i + 7)
+        return
+    shade(im, (.06 * k, .05 * k, 3.34 * k, 3.3 * k), (96, 180, 214), lambda m: m.polygon(_p(k, (.15, .08), (3.25, .08), (3.1, 3.0), (2.4, 3.25), (1.0, 3.25), (.3, 3.0)), fill=255), .75, 1.25, 3); q = ImageDraw.Draw(im); r = np.random.default_rng(3)
+    for i in range(46): x, y, n = r.uniform(.28, 3.1), r.uniform(.1, 2.3), r.uniform(.3, .9); q.line(_p(k, (x, y), (x + r.uniform(-.03, .03), y + n)), fill=(226, 246, 255, 200), width=int(r.integers(5, 15)))
+    for i in range(20): x, z = r.uniform(.3, 3.1), r.uniform(.08, .2); q.ellipse(((x - z) * k, (3.12 - z * .7) * k, (x + z) * k, (3.12 + z * .7) * k), fill=(240, 251, 255, 220))
+
+
+@thing(1.1, 1.6)
+def icespike(im, d, k, _="1"):
+    for x, h, w in ((.28, .7, .16), (.8, .9, .17), (.54, 1.4, .22)): poly(im, k, ICE, [(x - w, 1.5), (x - w * .5, 1.5 - h * .6), (x, 1.5 - h), (x + w * .5, 1.5 - h * .55), (x + w, 1.5)], .6, 1.35, 3); ImageDraw.Draw(im).line(_p(k, (x - w * .2, 1.4), (x - .02, 1.6 - h)), fill=(240, 252, 255), width=9)
+
+
+@thing(2.4, 1.7)
+def hotspring(im, d, k, _="1"):
+    shade(im, (0, .3 * k, 2.4 * k, 1.68 * k), (214, 232, 240), lambda m: m.ellipse((.05 * k, .36 * k, 2.35 * k, 1.64 * k), fill=255), .75, 1.15); shade(im, (.25 * k, .5 * k, 2.15 * k, 1.5 * k), (74, 190, 196), lambda m: m.ellipse((.3 * k, .54 * k, 2.1 * k, 1.44 * k), fill=255), .7, 1.35, 3)
+    for x, y, r in ((.8, .5, .22), (1.3, .3, .28), (1.7, .55, .2), (1.0, .85, .16)): _glow(im, k, x, y, r, (255, 255, 255), 130)
+
+
+@thing(1, 1)
+def crust(im, d, k, _="1"):  # a thin skin of set lava, still bright in the cracks
+    shade(im, (0, 0, 1 * k, 1 * k), (74, 60, 58), lambda m: m.polygon(_p(k, (.04, .12), (.5, .02), (.97, .1), (.98, .88), (.55, .98), (.03, .9)), fill=255), .7, 1.2, 3); q = ImageDraw.Draw(im)
+    for pts in (((.04, .4), (.35, .48), (.5, .3), (.98, .42)), ((.35, .48), (.42, .97)), ((.5, .3), (.55, .02))): q.line(_p(k, *pts), fill=(240, 104, 34), width=13, joint="curve")
+
+
+@thing(1.8, 1.9)
+def glassrock(im, d, k, col="6a5a90"):  # obsidian: sharp, black, and full of reflections
+    c = rgbof(col)
+    for pts, s in (([(.1, 1.8), (.25, .9), (.6, .5), (.85, 1.1), (.8, 1.82)], .42), ([(.9, 1.82), (1.0, .8), (1.35, .3), (1.6, .95), (1.72, 1.8)], .5), ([(.5, 1.85), (.62, .8), (.95, .1), (1.2, .9), (1.25, 1.86)], .34)):
+        poly(im, k, tuple(v * s for v in c), pts, .5, 1.5, 4); x, y = pts[2]; a, b = pts[1]; q = ImageDraw.Draw(im); q.polygon(_p(k, (a + .05, b + .08), (x, y + .08), (x + .02, y + .5), (a + .12, b + .55)), fill=tuple(int(min(255, v * .7 + 70)) for v in c)); q.line(_p(k, (x, y + .06), (x + .06, pts[0][1] - .3)), fill=(230, 226, 250), width=7)
+
+
+@thing(1, 2)
+def watchlamp(im, d, k, arg="1"):
+    lit = arg.endswith("l")
+    if lit: _glow(im, k, .5, .75, .46, (255, 214, 120), 190)
+    shade(im, (.44 * k, 1.0 * k, .56 * k, 1.9 * k), IRON, lambda m: m.rectangle((.46 * k, 1.05 * k, .54 * k, 1.85 * k), fill=255)); poly(im, k, STONE, [(.26, 1.96), (.34, 1.74), (.66, 1.74), (.74, 1.96)])
+    shade(im, (.24 * k, .4 * k, .76 * k, 1.12 * k), (255, 224, 140) if lit else (84, 92, 104), lambda m: m.rounded_rectangle((.29 * k, .48 * k, .71 * k, 1.04 * k), 20, fill=255), .8, 1.2); poly(im, k, BRASS, [(.2, .5), (.36, .26), (.64, .26), (.8, .5)]); poly(im, k, BRASS, [(.24, 1.02), (.76, 1.02), (.7, 1.14), (.3, 1.14)]); q = ImageDraw.Draw(im); q.arc((.4 * k, .06 * k, .6 * k, .32 * k), 180, 360, fill=INK, width=12)
+    if lit: q.polygon(_p(k, (.42, .94), (.44, .76), (.5, .58), (.57, .76), (.58, .94)), fill=(255, 150, 50)); q.polygon(_p(k, (.46, .94), (.5, .74), (.54, .94)), fill=(255, 246, 200))
+
+
+@thing(2.4, 1.9)
+def tank(im, d, k, _="1"):
+    shade(im, (.03 * k, .2 * k, 2.37 * k, 1.88 * k), (140, 132, 128), lambda m: m.rectangle((.08 * k, .42 * k, 2.32 * k, 1.82 * k), fill=255), .55, 1.2); q = ImageDraw.Draw(im)
+    for y in (.8, 1.16, 1.5): q.line(_p(k, (.1, y), (2.3, y)), fill=(86, 80, 80), width=8)
+    for x, y in ((.6, .98), (1.3, .98), (1.95, .98), (.9, 1.33), (1.65, 1.33), (.5, 1.66), (1.25, 1.66), (1.9, 1.66)): q.line(_p(k, (x, y - .17), (x, y + .17)), fill=(86, 80, 80), width=8)
+    shade(im, (0, .15 * k, 2.4 * k, .62 * k), (176, 168, 162), lambda m: m.rectangle((.03 * k, .2 * k, 2.37 * k, .56 * k), fill=255), .85, 1.1); ImageDraw.Draw(im).rectangle((.2 * k, .28 * k, 2.2 * k, .48 * k), fill=(38, 58, 70))
+
+
+@thing(1.6, 1.8)
+def pump(im, d, k, _="1"):
+    shade(im, (.3 * k, 1.3 * k, 1.2 * k, 1.78 * k), STONE, lambda m: m.rounded_rectangle((.34 * k, 1.38 * k, 1.16 * k, 1.74 * k), 20, fill=255)); shade(im, (.5 * k, .4 * k, 1 * k, 1.5 * k), (58, 116, 168), lambda m: m.rounded_rectangle((.55 * k, .46 * k, .95 * k, 1.46 * k), 26, fill=255), .5, 1.35); q = ImageDraw.Draw(im)
+    for w, c in ((.17, INK), (.11, COPPER)): q.line(_p(k, (.9, .82), (1.28, .74), (1.44, .92)), fill=c, width=int(w * k), joint="curve")
+    for w, c in ((.13, INK), (.08, BRASS)): q.line(_p(k, (.75, .4), (.16, .14)), fill=c, width=int(w * k)); q.line(_p(k, (.75, .3), (.75, .6)), fill=c, width=int(w * k))
+    shade(im, (.05 * k, .03 * k, .3 * k, .28 * k), (196, 62, 48), lambda m: m.ellipse((.08 * k, .06 * k, .26 * k, .24 * k), fill=255))
+
+
+@thing(5.2, 4.7)
+def grumbridge(im, d, k, _="1"):  # Grumblecrust from above, fast asleep across the gap: his shell is the bridge
+    G = (92, 96, 92)
+    for x, y in ((.75, 1.3), (4.45, 1.3), (.75, 3.4), (4.45, 3.4)): shade(im, ((x - .5) * k, (y - .42) * k, (x + .5) * k, (y + .42) * k), (118, 104, 84), lambda m: m.ellipse(((x - .45) * k, (y - .36) * k, (x + .45) * k, (y + .36) * k), fill=255))
+    shade(im, (1.95 * k, 3.7 * k, 3.25 * k, 4.7 * k), (130, 114, 90), lambda m: m.ellipse((2.02 * k, 3.72 * k, 3.18 * k, 4.62 * k), fill=255)); q = ImageDraw.Draw(im); [q.arc((x * k, 4.16 * k, (x + .24) * k, 4.34 * k), 10, 170, fill=INK, width=12) for x in (2.2, 2.76)]
+    shade(im, (.6 * k, .05 * k, 4.6 * k, 4.15 * k), G, lambda m: m.ellipse((.68 * k, .1 * k, 4.52 * k, 4.08 * k), fill=255), .5, 1.35, 6); q = ImageDraw.Draw(im); s = .5
+    for i in range(-3, 4):
+        for j in range(-3, 4):
+            x, y = 2.6 + i * s * 1.5, 2.1 + (j + (i % 2) * .5) * s * 1.732
+            if ((x - 2.6) / 1.62) ** 2 + ((y - 2.1) / 1.68) ** 2 > 1: continue
+            v = 1 + .1 * math.sin(i * 7 + j * 3); poly(im, k, tuple(c * v * 1.12 for c in G), [(x + math.cos(a * math.pi / 3) * s * .92, y + math.sin(a * math.pi / 3) * s * .92) for a in range(6)], .75, 1.2, 4)
+    for x, y in ((1.05, 2.8), (1.4, 3.3), (4.0, 2.9), (3.6, 3.5), (1.2, 1.0)): shade(im, ((x - .25) * k, (y - .14) * k, (x + .25) * k, (y + .14) * k), (112, 144, 74), lambda m: m.ellipse(((x - .22) * k, (y - .11) * k, (x + .22) * k, (y + .11) * k), fill=255), .7, 1.2, 2)
+
+
+@thing(1.6, 1.5)
+def herring(im, d, k, _="1"):  # jars of pickled herring
+    for x, y in ((.4, .62), (.85, .55), (1.25, .64), (.6, 1.1), (1.08, 1.14)):
+        shade(im, ((x - .22) * k, (y - .32) * k, (x + .22) * k, (y + .34) * k), (166, 206, 206), lambda m: m.rounded_rectangle(((x - .18) * k, (y - .22) * k, (x + .18) * k, (y + .3) * k), 26, fill=255), .7, 1.25, 3); q = ImageDraw.Draw(im); q.rectangle(((x - .16) * k, (y - .32) * k, (x + .16) * k, (y - .2) * k), fill=(204, 74, 58), outline=INK, width=4); q.ellipse(((x - .13) * k, (y - .04) * k, (x + .06) * k, (y + .09) * k), fill=(112, 130, 160)); q.polygon(_p(k, (x + .04, y + .02), (x + .14, y - .06), (x + .14, y + .1)), fill=(112, 130, 160))
+
+
+@thing(2, 2.7)
+def watchbell(im, d, k, arg="0"):  # "1": with its new rope
+    for x in (.12, 1.7): shade(im, (x * k, .2 * k, (x + .2) * k, 2.68 * k), WOOD, lambda m: m.rectangle(((x + .02) * k, .26 * k, (x + .16) * k, 2.62 * k), fill=255))
+    shade(im, (0, .1 * k, 2 * k, .4 * k), WOOD, lambda m: m.rounded_rectangle((.04 * k, .14 * k, 1.96 * k, .34 * k), 14, fill=255)); q = ImageDraw.Draw(im); q.line(_p(k, (1, .34), (1, .52)), fill=INK, width=26)
+    if arg == "1": _glow(im, k, 1, 1.1, .75, (255, 220, 130), 110)
+    pts = [(.78, .56), (1.22, .56), (1.34, .8), (1.42, 1.32), (1.6, 1.62), (.4, 1.62), (.58, 1.32), (.66, .8)]; poly(im, k, (108, 150, 116) if arg == "0" else (190, 150, 74), pts, .5, 1.4, 5); q = ImageDraw.Draw(im); q.line(_p(k, (.56, 1.4), (1.44, 1.4)), fill=(60, 88, 70), width=9); q.ellipse((.88 * k, 1.56 * k, 1.12 * k, 1.8 * k), fill=(74, 70, 66), outline=INK, width=4)
+    end = 2.5 if arg == "1" else 1.98; q.line(_p(k, (1, 1.78), (1.02, end)), fill=(220, 194, 140), width=22)
+    if arg == "1": q.ellipse((.93 * k, 2.42 * k, 1.11 * k, 2.6 * k), fill=(196, 62, 48), outline=INK, width=4)
+    else: q.line(_p(k, (1.01, 1.9), (1.02, 2.0)), fill=(30, 26, 24), width=24)
+
+
+@thing(3, 3.6)
+def steamlift(im, d, k, _="1"):  # a basket on a rail over a steam pipe
+    for w, c in ((.42, INK), (.32, COPPER)): im_d = ImageDraw.Draw(im); im_d.line(_p(k, (2.45, .05), (2.45, 3.3)), fill=c, width=int(w * k))
+    ImageDraw.Draw(im).line(_p(k, (2.37, .08), (2.37, 3.2)), fill=(236, 168, 120), width=14)
+    for y in (.5, 1.6, 2.7): shade(im, (2.18 * k, y * k, 2.72 * k, (y + .18) * k), BRASS, lambda m: m.rectangle((2.21 * k, (y + .02) * k, 2.69 * k, (y + .15) * k), fill=255))
+    q = ImageDraw.Draw(im); [q.line(_p(k, (x, .05), (x, 2.1)), fill=(210, 184, 130), width=14) for x in (.5, 1.7)]
+    shade(im, (.12 * k, 1.9 * k, 2.1 * k, 3.4 * k), (176, 126, 74), lambda m: m.polygon(_p(k, (.18, 2.0), (2.02, 2.0), (1.86, 3.34), (.34, 3.34)), fill=255), .6, 1.2); q = ImageDraw.Draw(im)
+    for y in (2.3, 2.6, 2.9, 3.15): q.line(_p(k, (.26, y), (1.96, y)), fill=(120, 82, 46), width=9)
+    for x in range(8): a = .34 + x * .21; q.line(_p(k, (a, 2.05), (a + (.9 - a) * .1, 3.3)), fill=(134, 92, 52), width=7)
+    shade(im, (.06 * k, 1.84 * k, 2.14 * k, 2.12 * k), (206, 158, 98), lambda m: m.rounded_rectangle((.1 * k, 1.9 * k, 2.1 * k, 2.06 * k), 18, fill=255)); shade(im, (2.7 * k, 1.1 * k, 3 * k, 1.45 * k), (196, 62, 48), lambda m: m.ellipse((2.72 * k, 1.14 * k, 2.96 * k, 1.38 * k), fill=255))
