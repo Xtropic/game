@@ -10,7 +10,7 @@ await play("godlee9", async ({ fail, flags, choose, go, expect, fight, setUp }) 
   await expect("the Hall of Doors", (s) => s.map === "gl-doors" && s.stage === "g91");
   await go(4, 2, "up");
   await go(13, 4, "right"); await choose(0); await choose(0);
-  await fight("gl-cages");
+  await fight("gl-cages-k"); // forgiven, Kade fights beside Lee here
   await expect("together again, over the bridge next", (s) => s.map === "gl-gloam" && s.stage === "g93");
   await go(18, 8, "right"); await choose(0);
   await expect("Skye goes home; the keep", (s) => s.stage === "g95");

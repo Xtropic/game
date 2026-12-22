@@ -7,9 +7,9 @@ await play("godlee10", async ({ fail, shot, state, flags, tap, read, choose, go,
   await setUp({ flags: { glLight: 4, glGodLee: true, glSpark: true, glKind: "bugs", "chair.nan": true, glForgaveKade: true, glSkyeHome: true, glUmbraxSpark: true, glToldNan: true, ...LESSONS }, xp: 9000, start: "toSpire" });
   await expect("the realms' camp", (s) => s.map === "gl-spirecamp" && s.stage === "g100");
   await talk(9, 8, "down");
-  await talk(12, 6, "up"); await army("gl-spire");
+  await talk(13, 7, "up"); await army("gl-spire");
   await expect("the top of the Spire", (s) => s.map === "gl-spiretop" && s.stage === "g103");
-  await go(7, 7, "up"); await fight("gl-umbrax"); await choose(0);
+  await go(7, 7, "up"); await fight("gl-umbrax-k"); await choose(0);
   await expect("the second Lantern Night", (s) => s.map === "gl-puddlebrook" && s.stage === "g108");
   await shot("lanterns");
   await talk(16, 11, "up");

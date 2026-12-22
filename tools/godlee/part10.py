@@ -21,7 +21,7 @@ def add(G):
         "g109": "Something is happening in the old quarry.",
         "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames.",
     })
-    goals.update({"g100": {CAMP: [12, 7]}, "g103": {TOP: [7, 5]}, "g108": {PB + "?glBertramLit": [15, 17], PB: [16, 10]}, "g109": {QY: [9, 8]}})
+    goals.update({"g100": {CAMP: [13, 6]}, "g103": {TOP: [7, 5]}, "g108": {PB + "?glBertramLit": [15, 17], PB: [16, 10]}, "g109": {QY: [9, 8]}})
 
     # ---------------- the night before ----------------
     S["toSpire"] = [
@@ -198,7 +198,7 @@ def add(G):
     # ---------------- who stands where ----------------
     actors.extend([
         actor("dad-camp", CAMP, 9, 9, "dad", [run("omelette")], {"stage": "g100"}),
-        actor("nan-camp", CAMP, 12, 5, "nan", [run("council10")], {"stage": "g100"}),
+        actor("nan-camp", CAMP, 13, 6, "nan", [run("council10")], {"stage": "g100"}),
         actor("brakk-camp", CAMP, 18, 6, "brakk", [say("brakk", "Tomorrow, I'm going to hit SO many slabs.")], {"stage": "g100"}),
         actor("kade-camp", CAMP, 15, 8, "kade", [say("kade", "Pip's with Orla. She's teaching her about small print. Pip loves it. Pip's going to be a solicitor.")], {"stage": "g100", "flag": "glKadeWith"}),
         actor("skye-camp", CAMP, 20, 8, "skye", [say("skye", "Dad made me a cup of tea. He didn't say a word. Best tea I've ever had.")], {"stage": "g100", "flag": "glSkyeHome"}, "Skye"),

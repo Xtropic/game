@@ -76,7 +76,7 @@ try {
   await page.waitForTimeout(900); await shot("1-pillow");
   let said = await fight();
   console.log("  Daddy said:", said.join(" | "));
-  for (const [what, re] of [["menu", /Pick Wrench combo/], ["target", /choose me/], ["hit", /just as the ring closes/], ["brace", /blue ring to block/]])
+  for (const [what, re] of [["menu", /Pick Wrench combo/], ["target", /Now choose Sid/], ["hit", /just as the ring closes/], ["brace", /blue ring to block/]])
     if (!said.some((l) => re.test(l))) fail(`no ${what} prompt from Daddy`); else ok(`Daddy's ${what} prompt`);
   if (!said.every((l) => !/\{/.test(l))) fail("a prompt still has a {placeholder}");
   await settle((t) => t.id === "guide");
