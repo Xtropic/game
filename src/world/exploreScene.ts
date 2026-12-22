@@ -307,6 +307,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (file.rest && this.map && this.map.file.id !== id) queueMicrotask(() => this.rest(file.name));
     this.map = new WorldMap(withWorks(file, this.flags)); this.works = worksKey(this.flags);
     this.atmos.setMap(this.map); if (id === "gl-garden" && !this.flags.glQanat) this.atmos.dry();
+    if (inRoom(id)) this.banner.text = ""; // the street's name stays outside
     if (id === "thornwick" && raidDue(this.flags)) setTimeout(() => this.raidNow(), 1500);
     if (file.world) { const m = this.map; m.closed = (tx, ty) => closedAt(m, tx, ty, this.flags); }
     else {
@@ -351,6 +352,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.ground.visible = false;
       this.world.addChildAt(place.under, this.world.getChildIndex(this.ground) + 1);
       this.world.addChildAt(place.over, this.world.getChildIndex(this.people) + 1);
+      this.world.addChildAt(place.lit, this.world.getChildIndex(this.overlay));
       for (const d of place.depth) this.people.addChild(d.view);
       if (place.def.apron && this.screen.w) { this.zoom = this.zoomFor(this.screen.w, this.screen.h); this.world.scale.set(this.zoom); } // the apron changes what fills the screen
       this.refresh();
@@ -476,6 +478,19 @@ export class ExploreScene implements Scene, StoryHost {
     const info = REGIONS[r]; if (!info) return;
     if (info.kind === "hidden" && !this.flags[`found.${r}`]) { this.flags[`found.${r}`] = true; this.drawFog(); this.showBanner(`You have found ${info.name}\n${info.biome}`); this.save("auto"); }
     else this.showBanner(`${info.name}\n${info.biome}`);
+  }
+
+  /** God Lee: the house Lee is standing in front of, by the name of the room behind its door (and whether it's a shop). */
+  private houseBy(fx: number, fy: number): { name: string; x: number; y: number } | null {
+    const id = this.map.file.id; if (!GODLEE || inRoom(id) || this.runner.busy || this.banner.text) return null;
+    let best: { name: string; x: number; y: number } | null = null, near = TILE * 1.9;
+    for (const st of this.story.steps) {
+      if (st.map !== id) continue; const g = st.do[0]; if (!g || !("goto" in g) || !inRoom(g.goto.map)) continue;
+      const d = Math.hypot(st.at[0] * TILE + 8 - fx, (st.at[1] + 1) * TILE + 4 - fy); if (d >= near) continue;
+      const shop = this.story.actors.some((a) => a.map === g.goto.map && (a as Actor & { trader?: boolean }).trader);
+      near = d; best = { name: (this.maps[g.goto.map]?.name ?? "") + (shop ? " (shop)" : ""), x: st.at[0] * TILE + 8, y: st.at[1] * TILE };
+    }
+    return best;
   }
 
   private showBanner(text: string): void { this.banner.text = text; this.bannerTime = 3.2; }
@@ -1367,7 +1382,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.objBack.clear();
     if (GODLEE && this.objective.text && this.objective.visible) this.objBack.roundRect(6, 4, this.objective.x + this.objective.width + 12 - 6, Math.max(this.objective.height, 22) + 14, 8).fill({ color: 0x120c08, alpha: 0.55 });
     // and the same under messages and place names: pale letters can't be read on sand, snow or cloud
-    if (GODLEE) for (const [l, x, y] of [[this.toastLabel, this.toastLabel.x, this.toastLabel.y], [this.banner, this.banner.x - this.banner.width / 2, this.banner.y]] as [Text, number, number][])
+    if (GODLEE) for (const [l, x, y] of [[this.toastLabel, this.toastLabel.x, this.toastLabel.y], [this.banner, this.banner.x - this.banner.width / 2, this.banner.y], [this.placeLabel, this.placeLabel.x - this.placeLabel.width / 2, this.placeLabel.y - this.placeLabel.height]] as [Text, number, number][])
       if (l.text) this.objBack.roundRect(x - 10, y - 6, l.width + 20, l.height + 12, 8).fill({ color: 0x120c08, alpha: 0.62 * l.alpha });
     if (!goal) return;
     const [fx, fy] = this.feetTile(), dx = goal[0] - fx, dy = goal[1] - fy, near = Math.abs(dx) + Math.abs(dy) <= 1;
@@ -1648,6 +1663,8 @@ export class ExploreScene implements Scene, StoryHost {
         else { this.placeLabel.x = (near.pl.x * TILE + 8 - Math.round(cx)) * this.zoom; this.placeLabel.y = (near.pl.y * TILE - 2 - Math.round(cy)) * this.zoom; }
       }
     }
+    const house = this.houseBy(p.x + 6, p.y + 12);
+    if (house) { this.placeLabel.text = house.name; this.placeLabel.x = (house.x - Math.round(cx)) * this.zoom; this.placeLabel.y = (house.y - 6 - Math.round(cy)) * this.zoom; }
   }
 
   /** Draws the world in 3D when it is switched on (the default) and the browser can. Returns false to fall back to 2D. */

@@ -3432,6 +3432,23 @@
    "name": "A grey trooper"
   },
   {
+   "id": "qn3",
+   "map": "gl-qanat",
+   "x": 14,
+   "y": 4,
+   "look": "scout",
+   "talk": [
+    {
+     "say": "",
+     "text": "He's got two aces as well. Something funny is going on in this game."
+    }
+   ],
+   "when": {
+    "stage": "g61"
+   },
+   "name": "A grey trooper"
+  },
+  {
    "id": "qn2",
    "map": "gl-qanat",
    "x": 14,
@@ -3447,7 +3464,7 @@
    "id": "dn1",
    "map": "gl-sm-dunes",
    "x": 17,
-   "y": 8,
+   "y": 6,
    "look": "azar",
    "talk": [],
    "name": "Speedy Azar"
@@ -3456,7 +3473,7 @@
    "id": "dn2",
    "map": "gl-sm-dunes",
    "x": 13,
-   "y": 9,
+   "y": 6,
    "look": "kade",
    "talk": [],
    "name": "Kade"
@@ -15524,7 +15541,7 @@
              },
              "then": [
               {
-               "choose": "Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (the Lanes, left), and Nader the baker (Grand Bazaar, left).",
+               "choose": "Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (a pot on her sign, the Lanes, left), and Nader the baker (a loaf on his sign, Grand Bazaar, left).",
                "options": [
                 {
                  "label": "I'm on it",
@@ -15830,7 +15847,7 @@
    "map": "gl-sm-bazaar",
    "x": 24,
    "y": 16,
-   "look": "sm-elder1",
+   "look": "sm-elder2",
    "talk": [
     {
      "if": {
@@ -16059,7 +16076,7 @@
        ],
        "else": [
         {
-         "toast": "That's one. Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes)."
+         "toast": "That's one. Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House: a rose on its sign, the Lanes, top), and a song (the House That Hums: a lute on its sign, the Lanes, bottom left)."
         }
        ]
       }
@@ -16094,9 +16111,9 @@
   {
    "id": "sunmarch-carpetkid",
    "map": "gl-sm-bazaar",
-   "x": 17,
-   "y": 29,
-   "look": "sm-kid2",
+   "x": 19,
+   "y": 27,
+   "look": "sm-carpetkid",
    "talk": [
     {
      "say": "",
@@ -16584,7 +16601,7 @@
          ],
          "else": [
           {
-           "toast": "That's one. Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (the Lanes, left), and Nader the baker (Grand Bazaar, left)."
+           "toast": "That's one. Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (a pot on her sign, the Lanes, left), and Nader the baker (a loaf on his sign, Grand Bazaar, left)."
           }
          ]
         }
@@ -16705,7 +16722,7 @@
            ],
            "else": [
             {
-             "toast": "That's one. Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate)."
+             "toast": "That's one. Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (a horse on the sign, the Lanes, left), and the letter-writer (a letter on the sign, Caravan Gate, in the middle)."
             }
            ]
           }
@@ -17660,7 +17677,7 @@
        ],
        "else": [
         {
-         "toast": "That's one. Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes)."
+         "toast": "That's one. Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House: a rose on its sign, the Lanes, top), and a song (the House That Hums: a lute on its sign, the Lanes, bottom left)."
         }
        ]
       }
@@ -17789,7 +17806,7 @@
          ],
          "else": [
           {
-           "toast": "That's one. Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (the Lanes, left), and Nader the baker (Grand Bazaar, left)."
+           "toast": "That's one. Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (a pot on her sign, the Lanes, left), and Nader the baker (a loaf on his sign, Grand Bazaar, left)."
           }
          ]
         }
@@ -17894,7 +17911,7 @@
            ],
            "else": [
             {
-             "toast": "That's one. Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate)."
+             "toast": "That's one. Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (a horse on the sign, the Lanes, left), and the letter-writer (a letter on the sign, Caravan Gate, in the middle)."
             }
            ]
           }
@@ -18094,7 +18111,7 @@
        ],
        "else": [
         {
-         "toast": "That's one. Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes)."
+         "toast": "That's one. Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House: a rose on its sign, the Lanes, top), and a song (the House That Hums: a lute on its sign, the Lanes, bottom left)."
         }
        ]
       }
@@ -18720,7 +18737,7 @@
   {
    "id": "sunmarch-reader",
    "map": "gl-in-sunmarch-library",
-   "x": 8,
+   "x": 6,
    "y": 4,
    "look": "sm-kid2",
    "talk": [
@@ -18920,7 +18937,7 @@
              },
              "then": [
               {
-               "choose": "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate).",
+               "choose": "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (a horse on the sign, the Lanes, left), and the letter-writer (a letter on the sign, Caravan Gate, in the middle).",
                "options": [
                 {
                  "label": "I'm on it",
@@ -19078,7 +19095,7 @@
                }
               },
               {
-               "toast": "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate)."
+               "toast": "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (a horse on the sign, the Lanes, left), and the letter-writer (a letter on the sign, Caravan Gate, in the middle)."
               }
              ]
             },
@@ -19370,7 +19387,7 @@
       },
       {
        "say": "sunmarch-gazer",
-       "text": "\"Do you know the stars called Aldebaran, and Altair, and Deneb? Those are OUR words. \"The follower.\" \"The flying one.\" \"The tail.\"\""
+       "text": "\"Do you know the stars called Aldebaran, and Altair, and Deneb? Those are old desert words. \"The follower.\" \"The flying one.\" \"The tail.\"\""
       },
       {
        "say": "sunmarch-gazer",
@@ -19488,7 +19505,7 @@
        ],
        "else": [
         {
-         "toast": "That's one. Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (the Lanes, left), and Nader the baker (Grand Bazaar, left)."
+         "toast": "That's one. Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (a pot on her sign, the Lanes, left), and Nader the baker (a loaf on his sign, Grand Bazaar, left)."
         }
        ]
       }
@@ -20525,7 +20542,7 @@
            }
           },
           {
-           "toast": "Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (the Lanes, left), and Nader the baker (Grand Bazaar, left)."
+           "toast": "Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (a pot on her sign, the Lanes, left), and Nader the baker (a loaf on his sign, Grand Bazaar, left)."
           }
          ]
         }
@@ -20832,7 +20849,7 @@
            },
            "then": [
             {
-             "choose": "Take Pudding to the camel judge, in front of the tents.",
+             "choose": "It's time! Go to Pudding on the red carpet, in front of the judge (Caravan Gate).",
              "options": [
               {
                "label": "I'm on it",
@@ -20908,7 +20925,7 @@
                },
                "then": [
                 {
-                 "choose": "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes).",
+                 "choose": "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House: a rose on its sign, the Lanes, top), and a song (the House That Hums: a lute on its sign, the Lanes, bottom left).",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -20941,7 +20958,7 @@
                ],
                "else": [
                 {
-                 "toast": "Take Pudding to the camel judge, in front of the tents."
+                 "toast": "It's time! Go to Pudding on the red carpet, in front of the judge (Caravan Gate)."
                 }
                ]
               }
@@ -20975,7 +20992,7 @@
                }
               },
               {
-               "toast": "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes)."
+               "toast": "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House: a rose on its sign, the Lanes, top), and a song (the House That Hums: a lute on its sign, the Lanes, bottom left)."
               }
              ]
             },
@@ -21027,7 +21044,7 @@
        }
       },
       {
-       "toast": "Take Pudding to the camel judge, in front of the tents."
+       "toast": "It's time! Go to Pudding on the red carpet, in front of the judge (Caravan Gate)."
       }
      ],
      "else": [
@@ -21181,8 +21198,22 @@
      ],
      "else": [
       {
-       "say": "sunmarch-judge",
-       "text": "\"I have judged camels for forty years. I've been sneezed on by the very best.\""
+       "if": {
+        "flag": "quest.smcamel.3",
+        "not": "quest.smcamel.4"
+       },
+       "then": [
+        {
+         "say": "sunmarch-judge",
+         "text": "\"Is that her? On the carpet, in the hat? Oh my. Go and stand by her, and we'll begin.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-judge",
+         "text": "\"I have judged camels for forty years. I've been sneezed on by the very best.\""
+        }
+       ]
       }
      ]
     }
@@ -21210,8 +21241,8 @@
   {
    "id": "sunmarch-camelB",
    "map": "gl-sm-gate",
-   "x": 20,
-   "y": 19,
+   "x": 18,
+   "y": 18,
    "look": "sm-camel4",
    "talk": [
     {
@@ -21633,7 +21664,7 @@
            ],
            "else": [
             {
-             "toast": "That's one. Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate)."
+             "toast": "That's one. Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (a horse on the sign, the Lanes, left), and the letter-writer (a letter on the sign, Caravan Gate, in the middle)."
             }
            ]
           }
@@ -44168,7 +44199,7 @@
      },
      {
       "say": "",
-      "text": "Lee shows her. He sniffs the cup, sips, and nods once."
+      "text": "Lee shows him. He sniffs the cup, sips, and nods once."
      },
      {
       "say": "azar",
@@ -44413,7 +44444,7 @@
     "goto": {
      "map": "gl-sm-dunes",
      "x": 15,
-     "y": 8,
+     "y": 6,
      "facing": "right"
     }
    },
@@ -44426,11 +44457,11 @@
    },
    {
     "say": "kade",
-    "text": "\"Where's all the sand? I thought deserts were sand. This is all stones.\""
+    "text": "\"It's ALL sand! It goes on for ever! I bet the whole desert's sand, all the way to the edge.\""
    },
    {
     "say": "rhea",
-    "text": "\"Most deserts are mostly rock and gravel. In the Sahara, only about a quarter is sand dunes. The films just like dunes.\""
+    "text": "\"This bit is. Most deserts are mostly rock and gravel. In the Sahara, only about a quarter is sand dunes. The films just like dunes.\""
    },
    {
     "say": "azar",
@@ -44506,12 +44537,13 @@
    },
    {
     "set": {
-     "light": "day"
+     "light": "day",
+     "mirage.on": true
     }
    },
    {
     "say": "",
-    "text": "The sun climbs, the stones bake, and a shining lake appears ahead, wobbling in the distance. Kade whoops and starts running."
+    "text": "The sun climbs, the sand bakes, and a shining lake appears ahead, wobbling in the distance. Kade whoops and starts running."
    },
    {
     "choose": "Should they head for the lake?",
@@ -44579,8 +44611,13 @@
     ]
    },
    {
+    "set": {
+     "mirage.on": false
+    }
+   },
+   {
     "say": "",
-    "text": "Then, from behind a ridge of black rock, come three grey sand-sledges, sails up, skimming over the gravel. Troopers on every one."
+    "text": "Then, from behind a ridge of black rock, come three grey sand-sledges, sails up, skimming over the sand. Troopers on every one."
    },
    {
     "say": "azar",
@@ -44601,7 +44638,7 @@
    },
    {
     "say": "",
-    "text": "The sand-sledges tip over in a heap of sails. The troopers run off across the gravel, waving their arms."
+    "text": "The sand-sledges tip over in a heap of sails. The troopers run off across the sand, waving their arms."
    },
    {
     "fade": "Noon. The foot of the Frostmoor pass."

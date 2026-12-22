@@ -10,7 +10,7 @@ import { holds, type Cond, type Where } from "../story/story";
 import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
 
 interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number;
-  /** Only there while this holds (a fountain dry, then running). */ when?: Cond; /** Lies on the ground, under everybody. */ flat?: boolean }
+  /** Only there while this holds (a fountain dry, then running). */ when?: Cond; /** Lies on the ground, under everybody. */ flat?: boolean; /** Shines through the dark (a starry sky). */ lit?: boolean }
 export interface PaintedDef {
   dir: string; space: [number, number]; S: number; ground: string;
   fronts?: string | SheetFront[]; foliage?: string;
@@ -195,6 +195,7 @@ export class PaintedPlace {
   /** Where a map point (px) sits on the ground painting, 0..1 each way. */
   fracOf(x: number, y: number): [number, number] { const a = this.apronFrac; return [(x + a.ax) / (a.mw + 2 * a.ax), (y + a.ay) / (a.mh + 2 * a.ay)]; }
   readonly over = new Container();  // smoke, clouds, butterflies: above people
+  readonly lit = new Container();   // skies: over the dark
   readonly depth: Depth[] = [];      // fronts and props: sorted with people
   private anim: ((dt: number, t: number) => void)[] = [];
   private figTex: Record<string, Texture> = {};
@@ -249,7 +250,7 @@ export class PaintedPlace {
     if (sheet) for (const f of d.fronts as SheetFront[]) {
       const s = new Sprite(new Texture({ source: sheet.source, frame: new Rectangle(...f.r) })); s.position.set(f.x * wx, f.y * wy); s.scale.set(f.k * wx, f.k * wy);
       if (f.when) { s.visible = false; this.changing.push({ view: s, when: f.when }); }
-      if (f.flat) this.under.addChild(s); else this.depth.push({ view: s, feet: f.base * wy });
+      if (f.lit) this.lit.addChild(s); else if (f.flat) this.under.addChild(s); else this.depth.push({ view: s, feet: f.base * wy });
     }
     // the sea: the painting's own water, wobbling, with sparkles and surf along the cliff foot
     if (d.sea) {
@@ -350,7 +351,7 @@ export class PaintedPlace {
 
   update(dt: number, t: number): void { for (const a of this.anim) a(dt, t); }
 
-  destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
+  destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); this.lit.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
     // a city's pictures are big: let them go when Lee leaves, or walking round it would fill an Xbox's memory
     if (this.held) { this.held = false; for (const f of this.shared) release(BASE + this.def.dir + f); }
     this.own?.destroy(true); this.own = undefined;

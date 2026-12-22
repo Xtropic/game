@@ -260,6 +260,46 @@ def art(A, T, plaster, archpts, tiles, zig):
         shade(im, (.02 * k, .32 * k, 1.78 * k, .6 * k), (166, 112, 64), lambda m: m.rounded_rectangle((.06 * k, .36 * k, 1.74 * k, .56 * k), 20, fill=255), .7, 1.2); q = D(im); [q.line((x * k, .36 * k, (x + .05) * k, .56 * k), fill=(226, 196, 140), width=9) for x in (.72, .8, .88, .96)]; q.line((.9 * k, .5 * k, .9 * k, 1.06 * k), fill=(206, 172, 116), width=9)
         shade(im, (.7 * k, 1.0 * k, 1.1 * k, 1.42 * k), (150, 92, 50), lambda m: m.polygon([(.72 * k, 1.04 * k), (1.08 * k, 1.04 * k), (1.02 * k, 1.38 * k), (.78 * k, 1.38 * k)], fill=255), .7, 1.2); D(im).line((.73 * k, 1.16 * k, 1.07 * k, 1.16 * k), fill=GOLD, width=9)
 
+    @T(20, 4)
+    def sm_sky(im, d, k, what="night"):  # the desert's horizon: stars turning round the one that stays still; or a hot blue morning, with a lake that isn't there
+        W, H = im.size; night = what == "night"; y = np.linspace(0, 1, H)[:, None, None]; a, b = ((10, 14, 48), (58, 48, 104)) if night else ((120, 184, 222), (244, 226, 180)); im.paste(Image.fromarray(np.clip(np.array(a) * (1 - y) + np.array(b) * y + np.zeros((H, W, 3)), 0, 255).astype(np.uint8)), (0, 0)); q = D(im); r = np.random.default_rng(6)
+        if night:
+            px, py = 11.6 * k, 2.35 * k
+            for R in np.arange(.5, 9, .55): q.arc((px - R * k, py - R * k, px + R * k, py + R * k), 0, 360, fill=(70, 78, 140), width=3)
+            for _i in range(620): x, z, s_ = r.uniform(0, W), H * r.uniform(0, 1) ** 1.1, r.uniform(3, 9) * (2 if r.uniform() < .06 else 1); q.ellipse((x - s_, z - s_, x + s_, z + s_), fill=((255, 250, 226), (206, 222, 255), (255, 226, 190))[_i % 3])
+            pl = [(0, -3), (-.65, -2), (-.6, -1.4), (-.5, -.55), (.15, -.35), (.15, .75), (-.55, .8)]; P = [(px + (4.05 + a_) * .62 * k, py + (1.05 - b_) * .3 * k) for a_, b_ in pl]; q.line(P + [P[3]], fill=(120, 140, 200), width=5)  # the Plough, its last two stars in line with the still one
+            for (X, Y), s_ in [(p_, 24) for p_ in P] + [((px, py), 58)]: q.polygon([(X + math.cos(t * math.pi / 4) * (s_ if t % 2 == 0 else s_ * .34), Y + math.sin(t * math.pi / 4) * (s_ if t % 2 == 0 else s_ * .34)) for t in range(8)], fill=(255, 252, 226))
+        dune = [(0, H)] + [(x, H - (.34 + .16 * math.sin(x / k * .9) + .1 * math.sin(x / k * 2.3 + 1)) * k) for x in range(0, W + 1, 24)] + [(W, H)]
+        if what == "lake": q.ellipse((6.4 * k, H - .95 * k, 14.4 * k, H - .3 * k), fill=(150, 210, 232)); [q.line((x * k, H - z * k, (x + 1.1) * k, H - z * k), fill=(236, 250, 252), width=9) for x, z in ((7.6, .72), (9.4, .56), (11.2, .78), (12.4, .6), (8.6, .46))]; dune = [(x, max(z, H - .42 * k) if 0 < x < W else z) for x, z in dune]
+        q.polygon(dune, fill=(54, 42, 74) if night else (232, 184, 112)); q.line(dune[1:-1], fill=(96, 78, 116) if night else (252, 218, 150), width=9)
+
+    @T(1.05, 1.25)
+    def sm_shopsign(im, d, k, what="bread"):  # a picture sign on an iron arm
+        d.line((0, .1 * k, .95 * k, .1 * k), fill=INK, width=22); d.line((0, .1 * k, .95 * k, .1 * k), fill=(96, 84, 78), width=11); [d.line((x * k, .1 * k, x * k, .28 * k), fill=INK, width=9) for x in (.25, .8)]
+        shade(im, (.05 * k, .22 * k, 1.03 * k, 1.23 * k), (250, 236, 202), lambda m: m.rounded_rectangle((.09 * k, .26 * k, .99 * k, 1.19 * k), 34, fill=255), .9, 1.05); q = D(im); q.rounded_rectangle((.14 * k, .31 * k, .94 * k, 1.14 * k), 24, outline=(44, 98, 160), width=9); X, Y, S = .54 * k, 1.05 * k, .62 * k; r = np.random.default_rng(3)
+        if what in ("cloth", "jars", "tea", "pots", "bread", "weights", "copper", "lutes", "books", "paper", "glass", "bottles"): goods(im, what, 0 if what != "copper" else 1, X, Y, S, r)
+        elif what in ("cat", "camel"): t = A.made("sm-cat:d8a070" if what == "cat" else "sm-camel"); w_ = int(.7 * k); t = t.resize((w_, int(t.height * w_ / t.width)), Image.LANCZOS); im.alpha_composite(t, (int(X - w_ / 2), int(.73 * k - t.height / 2)))
+        elif what == "wind": [q.line([((.26 + i * .06) * k, (.52 + j * .17 + .05 * math.sin(i * 1.1 + j)) * k) for i in range(10)], fill=(56, 140, 176), width=17) for j in range(3)]
+        elif what == "rose": q.line((X, .7 * k, X, Y), fill=(62, 124, 62), width=16); q.ellipse((X - .22 * k, .4 * k, X + .22 * k, .84 * k), fill=(222, 82, 112), outline=INK, width=5); [q.arc((X - z * k, (.62 - z) * k, X + z * k, (.62 + z) * k), 30, 320, fill=(150, 40, 70), width=8) for z in (.14, .07)]; q.ellipse((X, .84 * k, X + .2 * k, .96 * k), fill=(84, 150, 74), outline=INK, width=3)
+        elif what == "soup": pot(im, X, Y, .6 * k, (208, 116, 62), .6, .75); q = D(im); [q.arc((X + z * k, .38 * k, X + (z + .1) * k, .56 * k), 90, 270, fill=(130, 120, 120), width=8) for z in (-.16, 0, .14)]
+        elif what == "knight": q.polygon([(X - .2 * k, Y), (X + .22 * k, Y), (X + .18 * k, .66 * k), (X + .04 * k, .42 * k), (X - .02 * k, .5 * k), (X - .26 * k, .68 * k), (X - .2 * k, .78 * k), (X - .04 * k, .74 * k)], fill=(74, 52, 44), outline=INK, width=4)
+        elif what == "quill": q.polygon([(X - .22 * k, Y), (X + .1 * k, .4 * k), (X + .26 * k, .42 * k), (X + .12 * k, .72 * k)], fill=(120, 90, 160), outline=INK, width=5); q.line((X - .24 * k, 1.07 * k, X + .2 * k, .46 * k), fill=INK, width=7)
+        elif what == "drop": q.polygon([(X, .38 * k), (X + .22 * k, .8 * k), (X - .22 * k, .8 * k)], fill=(62, 156, 190)); q.ellipse((X - .235 * k, .6 * k, X + .235 * k, 1.06 * k), fill=(62, 156, 190)); q.arc((X - .13 * k, .7 * k, X + .13 * k, .96 * k), 100, 180, fill=(236, 250, 252), width=11)
+        elif what == "star": q.polygon([(X + math.cos(t * math.pi / 5 - math.pi / 2) * (.32 if t % 2 == 0 else .13) * k, .74 * k + math.sin(t * math.pi / 5 - math.pi / 2) * (.32 if t % 2 == 0 else .13) * k) for t in range(10)], fill=(240, 184, 60), outline=INK, width=5)
+        elif what == "sum": q.text((X, .73 * k), "1+2", fill=(40, 74, 128), font=font(.38 * k), anchor="mm", stroke_width=4, stroke_fill=(40, 74, 128))
+        elif what == "bed": q.rectangle((.24 * k, .72 * k, .86 * k, .9 * k), fill=(196, 62, 48), outline=INK, width=5); q.rectangle((.24 * k, .6 * k, .42 * k, .76 * k), fill=(250, 246, 236), outline=INK, width=5); [q.line((x * k, .56 * k, x * k, 1.02 * k), fill=INK, width=13) for x in (.23, .87)]; q.text((.68 * k, .54 * k), "z z", fill=(60, 90, 150), font=font(.2 * k), anchor="mm")
+        elif what == "letter": q.rectangle((.24 * k, .52 * k, .84 * k, .96 * k), fill=(255, 252, 240), outline=INK, width=6); q.line((.24 * k, .52 * k, X, .78 * k, .84 * k, .52 * k), fill=INK, width=6); q.ellipse((X - .06 * k, .72 * k, X + .06 * k, .84 * k), fill=(196, 50, 48))
+
+    @T(.7, .5)
+    def sm_bowl(im, d, k, _="1"): shade(im, (.03 * k, .1 * k, .67 * k, .46 * k), (214, 122, 66), lambda m: m.pieslice((.06 * k, -.12 * k, .64 * k, .44 * k), 0, 180, fill=255), .7, 1.3); q = D(im); q.ellipse((.06 * k, .08 * k, .64 * k, .24 * k), fill=(120, 60, 36), outline=INK, width=4); q.ellipse((.16 * k, .13 * k, .54 * k, .23 * k), fill=(110, 200, 222))
+
+    @T(1.7, 1.35)
+    def sm_carpetwalk(im, d, k, _="1"):  # a carpet, going for a walk on somebody's feet
+        for x in (.62, 1.0): d.line((x * k, 1.0 * k, x * k, 1.24 * k), fill=INK, width=34); d.line((x * k, 1.0 * k, x * k, 1.24 * k), fill=(214, 164, 124), width=22); d.ellipse(((x - .16) * k, 1.18 * k, (x + .1) * k, 1.33 * k), fill=(150, 62, 46), outline=INK, width=4)
+        t = A.made("sm-rug:1").resize((int(1.6 * k), int(1.0 * k)), Image.LANCZOS); w_, h_ = t.size; a_ = np.array(t); out = Image.new("RGBA", (w_, h_ + int(.2 * k))); 
+        for x in range(0, w_, 4): z = int((.16 * abs(x / w_ - .5) ** 1.3 * 2.4) * k); out.alpha_composite(t.crop((x, 0, min(w_, x + 4), h_)), (x, min(z, int(.2 * k))))
+        im.alpha_composite(out, (int(.05 * k), int(.05 * k)))
+
     @T(1.6, .8)
     def sm_puddle(im, d, k, _="1"): d.ellipse((.1 * k, .15 * k, 1.1 * k, .7 * k), fill=(84, 160, 184, 150)); d.ellipse((.7 * k, .08 * k, 1.5 * k, .5 * k), fill=(84, 160, 184, 150)); d.arc((.3 * k, .25 * k, .8 * k, .45 * k), 190, 340, fill=(230, 246, 248, 220), width=6)
 

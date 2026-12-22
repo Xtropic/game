@@ -406,7 +406,7 @@ def art(A):
     @T(2.6, 1.8)
     def sm_jars(im, d, k, _="1"):  # tall clay water jars on a stand
         for x, y, s in ((.55, 1.3, 1.0), (1.35, 1.24, 1.1), (2.1, 1.32, .95)):
-            shade(im, ((x - .42) * k, (y - .95 * s) * k, (x + .42) * k, (y + .4) * k), (196, 124, 82), lambda m: (m.ellipse(((x - .36 * s) * k, (y - .62 * s) * k, (x + .36 * s) * k, (y + .34) * k), fill=255), m.rectangle(((x - .15 * s) * k, (y - .86 * s) * k, (x + .15 * s) * k, (y - .4 * s) * k), fill=255), m.ellipse(((x - .21 * s) * k, (y - .95 * s) * k, (x + .21 * s) * k, (y - .78 * s) * k), fill=255)), .58, 1.28); q = ImageDraw.Draw(im); q.arc(((x - .36 * s) * k, (y - .5 * s) * k, (x + .36 * s) * k, (y - .1 * s) * k), 15, 165, fill=(238, 214, 170), width=9); q.ellipse(((x - .15 * s) * k, (y - .92 * s) * k, (x + .15 * s) * k, (y - .82 * s) * k), fill=(74, 46, 34))
+            shade(im, ((x - .42) * k, (y - .95 * s) * k, (x + .42) * k, (y + .4) * k), (196, 124, 82), lambda m: (m.ellipse(((x - .36 * s) * k, (y - .62 * s) * k, (x + .36 * s) * k, (y + .34) * k), fill=255), m.rectangle(((x - .15 * s) * k, (y - .86 * s) * k, (x + .15 * s) * k, (y - .4 * s) * k), fill=255), m.ellipse(((x - .21 * s) * k, (y - .95 * s) * k, (x + .21 * s) * k, (y - .78 * s) * k), fill=255)), .58, 1.28); q = ImageDraw.Draw(im); q.arc(((x - .36 * s) * k, (y - .5 * s) * k, (x + .36 * s) * k, (y - .1 * s) * k), 15, 165, fill=(238, 214, 170), width=9); q.ellipse(((x - .15 * s) * k, (y - .92 * s) * k, (x + .15 * s) * k, (y - .82 * s) * k), fill=(110, 200, 222) if _ == "full" else (74, 46, 34)); [q.line(((x + .1 * s) * k, (y - .86 * s) * k, (x + .2 * s) * k, (y - .4 * s) * k), fill=(130, 210, 230), width=10)] if _ == "full" else None
 
     @T(2.8, 1.7)
     def sm_seat(im, d, k, col="1"):  # a wooden day-bed with a rug, cushions and tea
@@ -504,7 +504,7 @@ FOLK = {**{k.replace("_", "-"): v for k, v in dict(
     sm_gran1=dict(of="rc-nasrin", hue=235, light=.8, skinhue=(5, 30), skinmin=205, skinat=[(.28, .04, .68, .23), (.13, .5, .6, .64)], head=0), sm_gran2=dict(of="rc-shirin", hue=125, light=.95), sm_gran3=dict(of="rc-nasrin", hue=85, light=.8, skinhue=(5, 30), skinmin=205, skinat=[(.28, .04, .68, .23), (.13, .5, .6, .64)], head=0),
     sm_kid1=dict(of="rc-flick", hue=300, h=1.2), sm_kid2=dict(of="rc-flick", hue=165, h=1.2), sm_kid3=dict(of="rc-flick", hue=70, h=1.05), sm_kid4=dict(of="rc-flick", hue=0, h=1.15),
     sm_pouri=dict(of="rc-nasrin", hue=190, light=1.05, skinhue=(5, 30), skinmin=205, skinat=[(.28, .04, .68, .23), (.13, .5, .6, .64)], head=0, battle=True), sm_darya=dict(of="rc-shirin", hue=185, light=1.2, battle=True)).items()},
-    **{f"sm-{k}": dict(made="sm-" + p, h=h) for k, p, h in (("camel1", "camel", 2.7), ("camel2", "camel-sit", 2.25), ("camel3", "camel-pale", 2.7), ("camel4", "camel-dark", 2.25), ("camel5", "camel-hat", 2.4), ("cat1", "cat:d8a070", .72), ("cat2", "cat:e8dcc8", .72), ("cat3", "cat:6a6058", .72), ("jars", "jars", 1.1))},
+    **{f"sm-{k}": dict(made="sm-" + p, h=h) for k, p, h in (("camel1", "camel", 2.7), ("camel2", "camel-sit", 2.25), ("camel3", "camel-pale", 2.7), ("camel4", "camel-dark", 2.25), ("camel5", "camel-hat", 2.4), ("cat1", "cat:d8a070", .72), ("cat2", "cat:e8dcc8", .72), ("cat3", "cat:6a6058", .72), ("jars", "jars", 1.1), ("carpetkid", "carpetwalk", 1.35))},
     "sm-chest": dict(made="chest", h=.95)}
 
 
@@ -522,7 +522,7 @@ def build(C):
     C.charm("gl-camelbell", slot="charm", name="Camel bell", mods={"nerve": 1, "presence": 1}, note="Clonk. Clonk. So a caravan can find its own tail in the dark.")
     C.charm("gl-bluetile", slot="charm", name="Turquoise tile", mods={"heart": 2}, note="Glaze is a thin skin of glass, melted on in a kiln. The blue comes from copper.")
     C.charm("gl-paperbird", slot="charm", name="Folded paper bird", mods={"finesse": 2}, note="Made from an old shirt. No, really: the best paper starts as rags.")
-    bazaar(C); lanes(C); stars(C); gate(C); ways(C); lead(C); oldtown(C); grey(C); quests(C); remember(C); furnish(C)
+    bazaar(C); lanes(C); stars(C); gate(C); ways(C); lead(C); oldtown(C); signs(C); grey(C); quests(C); remember(C); furnish(C)
 
 
 def wet(C, who, yes, no):
@@ -569,7 +569,8 @@ def oldtown(C):
     # open desert for the night crossing: no houses, a gravel track, and Azar's camels in a line
     import cities
     m = cities.District(C, DN, "The open desert", 32, 16, (15, 8), fill="rock", edge="dunes", quality=76, grade={"rock": ((216, 160, 96), 1, 1.0), "path": ((214, 176, 124), .6, 1.0)})
-    m.land(4, 5, 28, 11, "%", 1.4, 4); m.rect(5, 7, 27, 9, "."); [m.prop("made/sm-" + p, x, y, w, solid=3) for p, x, y, w in (("camel", 19, 8, 3.1), ("camel-pale", 9, 8, 3.1), ("camel-sit", 23, 9, 2.9))]; [rock(m, x, y) for x, y in ((8, 10), (17, 6), (12, 11), (25, 6))]
+    m.land(4, 5, 28, 11, "%", 1.4, 4); m.rect(5, 6, 27, 8, "."); [m.prop("made/sm-" + p, x, y, w, solid=3) for p, x, y, w in (("camel", 18, 9, 3.1), ("camel-pale", 10, 9, 3.1), ("camel-sit", 23, 9, 2.9))]; [rock(m, x, y) for x, y in ((8, 10), (12, 11), (25, 6))]
+    for sky, w_ in (("night", {"eq": {"light": "night"}}), ("day", {"not": "mirage.on", "eq": {"light": "day"}}), ("lake", {"flag": "mirage.on", "eq": {"light": "day"}})): m.prop("made/sm-sky:" + sky, 5, 4, 20, solid=0, dy=.2, when=w_, lit=True, noshadow=True)  # the horizon, and what's over it
     m.write(); C.roomart[DN] = m.art
     trees = [(7, 6), (11, 6), (19, 6), (23, 6), (7, 14), (11, 14), (19, 14), (23, 14)]; gd = json.load(open(os.path.join(MAPS, GD + ".json"))); assert all(gd["legend"][gd["rows"][y][x]] == "tree" for x, y in trees)
     paint(GD, [*[I(f"wall:{1 + i % 3}", 4 + i * 4, 3, 4) for i in range(6)], I("yakhchal", 1.35, 10, 3.2), I("pigeontower", 27.8, 16, 2.4), *[I(f"{p}{s_}", *b, flat=fl, dy=dy, when=w_) for s_, w_ in ((":dry", {"not": "glQanat"}), ("", {"flag": "glQanat"})) for p, b, fl, dy in (("rill9", (5, 10, 9), True, .25), ("rill11", (16, 10, 11), True, .25), ("rillv6", (14.75, 9, 1.5), True, .1), ("rillv6", (14.75, 17, 1.5), True, .1), ("fountain", (14.55, 10, 1.9), False, .12))],
@@ -587,6 +588,9 @@ STAIR = ((226, 196, 146), (150, 106, 66), (250, 228, 184))  # sandstone treads, 
 def sign(m, text, x, y):
     """A signpost beside the road: <TEXT or TEXT> says which way."""
     m.prop("made/sm-sign:" + text, x - .7, y, 2.4, solid=0); m.put(x, y, "L"); m.covered.append([x, y])
+def jars(m, x, y):
+    """Street jars: empty, till Lee has got the water shared out."""
+    m.prop("made/sm-jars", x, y, 2.4, solid=2, when={"not": "sunmarch.done"}); m.prop("made/sm-jars:full", x, y, 2.4, solid=0, when={"flag": "sunmarch.done"})
 def rock(m, x, y): m.prop("made/sm-rocks", x - .2, y, 1.4, solid=0); m.put(x, y, "L"); m.covered.append([x, y])
 
 
@@ -612,13 +616,14 @@ def bazaar(C):
     for x, y in ((3, 14), (12, 14), (27, 14), (36, 14)): m.hang("made/sm-pennants:1", x, y + 3, 5, 2.8)
     m.hang("made/sm-arch", 21.5, 14, 5, 1.6); m.hang("made/sm-arch:white", 21.5, 23, 5, 1.6)
     m.prop("made/sm-fountain:dry", 22.6, 28, 2.8, solid=3, deep=2, when={"not": "glQanat"}); m.prop("made/sm-fountain", 22.6, 28, 2.8, solid=0, when={"flag": "glQanat"})
+    m.prop("made/sm-bowl", 22.75, 28, .7, solid=0, dy=-.42, when={"flag": "quest.smjars.4"}, noshadow=True)  # Behrooz's copper bowl, afloat
     # the carpet yard, bottom left; the copper yard, bottom right: each behind a wall
     for x0, x1, gaps in ((3, 20, (9, 10, 18)), (27, 44, (30, 38, 39))): [m.put(x, 28, "S") for x in range(x0, x1 + 1) if x not in gaps]
     [m.put(x, y, "S") for x in (20, 27) for y in (29, 30)]
     for x, y, s in ((3, 30, 1), (7, 30, 4), (11, 30, 2), (15, 30, 5)): m.prop(f"made/sm-rack:{s}", x, y, 3.3, solid=3)
     m.prop("made/sm-rolls", 7, 12, 2.2); m.prop("made/sm-seat:4", 40, 12, 2.7)
     for x, y in ((28, 30), (32, 30), (36, 30)): m.prop("made/sm-copper", x, y, 2.6)
-    m.prop("made/spices", 13, 12, 2); m.prop("made/sm-jars", 38, 12, 2.4, solid=2); m.prop("made/sm-sacks", 34, 12, 2.1); m.prop("made/crates", 41, 30, 2); m.rect(3, 31, 44, 31, "S")
+    m.prop("made/spices", 13, 12, 2); jars(m, 38, 12); m.prop("made/sm-sacks", 34, 12, 2.1); m.prop("made/crates", 41, 30, 2); m.rect(3, 31, 44, 31, "S")
     m.prop("made/sm-seat:1", 27, 12, 2.7); m.prop("made/sm-seat:0", 31, 12, 2.7)
     for x, y in ((21, 12), (26, 12), (22, 26), (25, 26), (5, 11), (43, 26), (22, 15), (25, 15)): m.prop("made/sm-lamp", x, y, 1)
     for x, y in ((8, 10), (36, 10), (14, 16), (33, 17), (11, 26), (33, 26), (22, 10), (25, 10)): m.prop("made/planter", x, y, 1)
@@ -633,10 +638,10 @@ def bazaar(C):
     P("pouri", BZ, 27, 10, "sm-pouri", "Pouri the trader", ["Everything in this street belongs to somebody else. It just doesn't know it yet."])
     P("saffron", BZ, 15, 12, "sm-woman1", "Laleh the spice-seller", ["Smell this one. Cumin! Now this. Cinnamon! That's tree bark, all rolled up. You've been eating a tree.", "L:And this one?", "That's my foot powder. Put it back."])
     P("soupman", BZ, 17, 12, "sm-man6", "Karim, who sells soup", ["A man stood here sniffing my soup all day. So I said, \"Pay me for the smell!\"", "*Karim folds his arms.", "And the judge said, \"Fair enough.\" She rattled some coins in her hand. \"There. The sound of money, for the smell of soup.\"", "I've been thinking about it for nine years."])
-    P("counter", BZ, 24, 16, "sm-elder1", "Grandfather Homayun, who sits in the middle", ["This spot has a name. It means \"four ways\". Sit here long enough, and everybody you know walks past.", "L:How long have you sat here?", "Since I was looking for my wife. She's over there. She knows where I am. We're both very happy."])
+    P("counter", BZ, 24, 16, "sm-elder2", "Grandfather Homayun, who sits in the middle", ["This spot has a name. It means \"four ways\". Sit here long enough, and everybody you know walks past.", "L:How long have you sat here?", "Since I was looking for my wife. She's over there. She knows where I am. We're both very happy."])
     P("mirab2", BZ, 22, 29, "sm-elder1", "Behrooz, the water-master", ["*A little copper bowl is floating in the fountain. It fills, slowly, slowly, and sinks. Bloop.", "That's the potters' turn over. Next! ...Forty years I've done this. I'd forgotten how much I like the bloop."], when={"flag": "quest.smjars.4"})
     P("knots", BZ, 6, 29, "sm-gran2", "Bibi Mahin the carpet-mender", ["Knot, knot, knot, snip. One big carpet can have a million knots, every one tied by hand. This one's older than me.", "The mice made this hole in one night. It'll take me till spring. I don't hate mice. I just think about them a lot."])
-    P("carpetkid", BZ, 17, 29, "sm-kid2", "Sohrab, who is under a carpet", ["*A carpet is walking about by itself. It has feet.", "I'm looking for the flying one. You have to try them ALL. It's science."], warm=True)
+    P("carpetkid", BZ, 19, 27, "sm-carpetkid", "Sohrab, who is under a carpet", ["*A carpet is walking about by itself. It has feet.", "I'm looking for the flying one. You have to try them ALL. It's science."], warm=True)
     P("tapper", BZ, 34, 29, "sm-man1", "Javad, who taps", ["*Tink tink tink. TONK. Tink tink tink. TONK.", "Every time you hit copper, it gets harder. Hit it too much and it cracks. So you warm it up, and it goes soft again.", "L:What are you making?", "WHAT?"])
     P("melonman", BZ, 7, 26, "sm-man2", "Farhad the melon man", ["A ripe melon sounds deep. Like this. *Donk.* Not ripe? *Dink.*", "*Lee taps the melon. Donk. He taps Charlee. Charlee is not ripe."])
     P("shopper", BZ, 40, 27, "sm-woman5", "Auntie Simin, with nine bags", ["I came out for one onion.", "*Lee looks at the nine bags.", "I forgot the onion."])
@@ -691,7 +696,7 @@ def lanes(C):
     m.prop("made/sm-seat:3", 18, 18, 2.7); m.prop("made/sm-seat:5", 27, 18, 2.7)
     for x, y, s in ((5, 14, 1), (17, 24, 3), (43, 15, 2)): m.prop(f"made/sm-pome:{s}", x, y, 2.1, solid=2)
     for x, y, s in ((2, 25, 1), (44, 25, 2), (31, 25, 3)): m.prop(f"made/sm-palm:{s}", x - .9, y, 2.8, solid=0); m.put(x, y, "L"); m.covered.append([x, y])
-    m.prop("made/sm-jars", 12, 14, 2.4, solid=2); m.prop("made/sm-jars", 36, 14, 2.4, solid=2); m.prop("made/sm-seat:1", 39, 25, 2.7); m.prop("made/sm-rack:3", 28, 31, 3.3, solid=3); m.prop("made/sm-sacks", 17, 31, 2.1); m.prop("made/crates", 42, 31, 2)
+    jars(m, 12, 14); jars(m, 36, 14); m.prop("made/sm-seat:1", 39, 25, 2.7); m.prop("made/sm-rack:3", 28, 31, 3.3, solid=3); m.prop("made/sm-sacks", 17, 31, 2.1); m.prop("made/crates", 42, 31, 2)
     for x, y in ((22, 21), (25, 25), (22, 29), (19, 11), (32, 11), (3, 11), (43, 21), (13, 21), (33, 21), (9, 25)): m.prop("made/sm-lamp", x, y, 1)
     for x, y in ((9, 14), (13, 15), (26, 14), (34, 14), (45, 14), (13, 24), (27, 24), (45, 28), (3, 24), (18, 14), (28, 14)): m.prop("made/planter", x, y, 1)
     m.hang("made/sm-arch", 21.1, 22, 5, 1.4); m.hang("made/sm-arch:white=OLD_SQUARE", 21.1, 31, 5, 1.0); m.hang("made/washing:21", 2.6, 13, 5, 1.9); m.hang("made/washing:22", 39.6, 23, 5, 1.7); m.hang("made/washing:23", 27, 24, 4.6, 1.8); m.hang("made/sm-pennants:1", 21.6, 13, 5, 2.4); m.hang("made/washing:24", 33.5, 12, 4.4, 1.8)
@@ -723,7 +728,7 @@ def lanes(C):
     P("poet", "in:poet", 2, 1, "sm-woman6", "Golnar the poet", ["In this city, everyone knows poems. The baker does. The judge does. If you forget a line, the whole street helps.", "I'm writing one now. It's about the moon. \"O moon, you are round.\" ...It gets better."])
     P("bathman", "in:bath", 1, 1, "sm-man6", "Bahman of the bath-house", ["The fire's under the FLOOR. Hot smoke runs through little tunnels under your feet. Warm toes in a stone house!", "See the glass eyes in the roof? They let the light in, and keep the heat in. And on a clear night, stars."])
     P("lute", "in:music", 3, 2, "sm-man4", "Behzad, who is tuning", ["A short string is high. A long string is low. A tight string is higher still. PING. ...And that's too tight.", "*He holds up two halves of a string, sadly. It's his ninth today."])
-    C.shop("gl-rose", "rosemaker", "The Rosewater House", "Smells nice. Even the cat.", [["sherbet", 11], ["salve", 13], ["willowbark", 9], ["gl-bluetile", 72], ["gl-paperbird", 68]], "Ziba sells rose sherbet and rose salve, and a few pretty things from round the city.")
+    C.shop("gl-rose", "rosemaker", "The Rosewater House", "Smells nice. Even the cat.", [["sherbet", 11], ["salve", 13], ["gl-bluetile", 72], ["gl-paperbird", 68]], "Ziba sells rose sherbet and rose salve, and a few pretty things from round the city.")
 
     C.board("lnboard", LN, 27, 21, ["*HOW NOT TO GET LOST: Keep one hand on the wall. If the wall ends, start again.", "*LOST: a small boy. Very good at hiding. Dinner is ready. FOUND: he smelled the dinner.", "*Please don't shout into the wind towers. We can hear you in the bath."])
     C.thing("pool", LN, 20, 16, "The pool of the Four Winds", [C.G["iff"]({"flag": "glQanat"}, C.lines(None, ["*The pool is full, and very still. When the wind comes over the water, it comes out cooler. The whole courtyard is breathing."]), C.lines(None, ["*There's only a hand's depth left in the pool. Somebody has put up a sign: FOR THE BIRDS."]))])
@@ -761,7 +766,7 @@ def stars(C):
     for x, y, s in ((6, 19, 1), (12, 19, 2), (39, 22, 3), (34, 19, 1)): m.prop(f"made/sm-pome:{s}", x, y, 2.1, solid=2)
     m.prop("made/sm-rings", 17, 17, 1.9, solid=2); m.prop("made/sm-rings", 28.1, 17, 1.9, solid=2)
     for x in (8, 13): m.prop("made/sm-paper", x, 31, 3.5, solid=4)
-    m.prop("made/sm-jars", 9, 27, 2.4, solid=2); m.prop("made/sm-seat:1", 33, 31, 2.7); m.prop("made/sm-seat:5", 28, 31, 2.7); m.prop("made/crates", 40, 31, 2)
+    jars(m, 9, 27); m.prop("made/sm-seat:1", 33, 31, 2.7); m.prop("made/sm-seat:5", 28, 31, 2.7); m.prop("made/crates", 40, 31, 2)
     for x, y in ((21, 24), (26, 24), (21, 29), (26, 29), (18, 21), (29, 22), (12, 10), (12, 14)): m.prop("made/sm-lamp", x, y, 1)
     # the star terrace: up the steps, top right, for looking at the sky
     m.rect(33, 3, 45, 6, ":"); m.wall(33, 7, 45, 7); m.rect(32, 3, 32, 7, "S"); m.stairs(40, 7, 41, 7); m.prop("made/sm-rings", 36, 5, 1.8, solid=2); m.prop("made/sm-seat:0", 42, 4, 2.7); m.prop("made/sm-lamp", 34, 4, 1); m.prop("made/sm-lamp", 39, 4, 1)
@@ -777,21 +782,21 @@ def stars(C):
     P("mahvash", "in:observatory", 4, 2, "sm-woman3", "Mahvash, Mistress of the Stars", ["Shh. The stars are asleep. They're up all night, you know."])
     P("starclerk", "in:observatory", 7, 4, "sm-man5", "Kourosh, who writes down stars", ["One thousand and twenty-two. That's how many stars there are in the great star book. I'm checking every single one, and how bright it is.", "This smudge isn't a star. It's a little cloud. We don't know what it is yet.", "L:I do! That's a galaxy. It's BILLIONS of stars, really, really far away.", "*Kourosh sits down on the floor for a bit."])
     P("librarian", "in:library", 4, 1, "sm-gran1", "Khanom Dana, who minds the books", ["We send people all over the world to borrow books. Then we copy them out, in our own words, and send them back.", "That's how a good idea stays alive. You pass it on. Like a cold. But better."])
-    P("reader", "in:library", 7, 3, "sm-kid2", "Omid, who has read the end first", ["Don't tell anyone, but I always read the last page first. In THIS one, they find it in the well."], warm=True)
+    P("reader", "in:library", 5, 3, "sm-kid2", "Omid, who has read the end first", ["Don't tell anyone, but I always read the last page first. In THIS one, they find it in the well."], warm=True)
     P("teacher", "in:school", 3, 1, "sm-woman4", "Mistress Farzaneh, who teaches numbers", ["When we don't know a number, we just call it \"the Thing\". Then we chase it till it's got nowhere to hide."])
     P("pupil", "in:school", 5, 3, "sm-kid3", "Arash the small, doing sums", ["If I have three pomegranates and I give you one, what have I got?", "L:Two?", "A sad face. I love pomegranates."], warm=True)
     P("yahya", "in:paper", 3, 1, "sm-elder1", "Master Yahya the paper maker", ["Old shirts! Torn sheets! Socks! We soak them, and bash them to mush, and scoop the mush up on a flat sieve. When it dries: paper.", "So be nice to your vest. One day it could be a poem."])
     P("lensgrinder", "in:lens", 3, 1, "sm-man3", "Haytham, who bends light", ["Light goes in straight lines. But push it through a fat bit of glass, and it bends.", "You don't see with a beam that comes OUT of your eyes, you know. People used to think so. Light bounces off things and comes IN.", "*Lee stares very hard at a biscuit. No beam. Fair enough."])
     P("dialman", OB, 28, 20, "sm-man1", "Iraj, who sweeps the sundial", ["The best clock in the world. It never needs winding up, and it's never once been wrong.", "L:What about at night?", "At night it has a rest. Like everybody else."])
-    P("gazer", OB, 38, 5, "sm-woman2", "Parvaneh, on the star terrace", ["Do you know the stars called Aldebaran, and Altair, and Deneb? Those are OUR words. \"The follower.\" \"The flying one.\" \"The tail.\"", "People here looked up, and gave them names, and the names went all round the world."])
+    P("gazer", OB, 38, 5, "sm-woman2", "Parvaneh, on the star terrace", ["Do you know the stars called Aldebaran, and Altair, and Deneb? Those are old desert words. \"The follower.\" \"The flying one.\" \"The tail.\"", "People here looked up, and gave them names, and the names went all round the world."])
     P("sleeper", OB, 44, 5, "sm-man6", "A star-gazer, fast asleep", ["*He's fast asleep with a telescope-shaped thing under his arm. It's a rolling pin. It has been a very long night."])
     P("dryer", OB, 12, 30, "sm-woman5", "Nargol, hanging up paper", ["Don't sneeze! That's two hundred pages. If the wind gets up, the whole city gets a letter with nothing in it.", "When it's dry, I rub each one with a smooth stone till it shines. Then the pen slides."])
     P("gardener2", OB, 10, 19, "sm-elder3", "Baba Rahim, who waters in straight lines", ["Straight lines, four corners, one stream in the middle. If you're lost in the desert, it's nice to come home to something tidy."])
     P("arguer1", OB, 18, 23, "sm-gran2", "A scholar", ["The earth is a ball! When there's an eclipse, its shadow on the moon is always round.", "And we've measured how big it is. With a mountain, a sunny day and some very careful sums."])
     P("arguer2", OB, 19, 23, "sm-man2", "Another scholar", ["I AGREE with her. I just like shouting."])
     P("bird", OB, 35, 30, "sm-kid4", "Taraneh, folding", ["I'm folding a hundred birds. This is a hundred and four. I can't stop."], warm=True)
-    C.shop("gl-paper", "yahya", "The Paper Makers", "Every sheet used to be somebody's trousers.", [["gl-paperbird", 65], ["gl-loupe", 60], ["sherbet", 12], ["salve", 15]], "Master Yahya sells paper birds and little lenses, and keeps sherbet for thirsty scholars.")
-    C.shop("gl-lenses", "lensgrinder", "The Bent-Light Workshop", "Mind the rainbows.", [["gl-lens", 68], ["gl-quartz", 108], ["gl-desertrose", 72], ["willowbark", 10]], "Haytham sells lenses, crystals, and desert roses that never need watering.")
+    C.shop("gl-paper", "yahya", "The Paper Makers", "Every sheet used to be somebody's trousers.", [["gl-paperbird", 65], ["gl-loupe", 60], ["sherbet", 12]], "Master Yahya sells paper birds and little lenses, and keeps sherbet for thirsty scholars.")
+    C.shop("gl-lenses", "lensgrinder", "The Bent-Light Workshop", "Mind the rainbows.", [["gl-lens", 68], ["gl-quartz", 108], ["gl-desertrose", 72]], "Haytham sells lenses, crystals, and desert roses that never need watering.")
 
     C.board("obboard", OB, 30, 24, ["*THE THREE SHADOW STONES. Look at the great sundial. Touch the stone its shadow points to. Then watch the sun go round, and do it again. And again.", "*A HINT, because people keep asking: a shadow always points AWAY from the sun.", "*Tonight: STARS. Tomorrow night: MORE STARS. Bring a cushion."])
     # the shadow stones: the sun comes up in the east, so the morning shadow points west; at noon, north; in the evening, east
@@ -829,7 +834,7 @@ def gate(C):
     [m.prop("made/sm-trough" + d_, x, y, 3.9, solid=n_, when=w_) for x, y in ((20, 12), (25, 21)) for d_, n_, w_ in ((":dry", 4, {"not": "glQanat"}), ("", 0, {"flag": "glQanat"}))]
     for x, y in ((9, 26), (22, 28), (30, 27)): m.prop("made/sm-fire", x - .15, y, 1.3, solid=0); m.put(x, y, "F"); m.covered.append([x, y])
     for i, (x, y) in enumerate(((20, 9), (28, 12), (29, 21), (14, 9))): m.prop(f"made/sm-hay:{i}", x - .1, y, 1.2, solid=0); m.put(x, y, "y"); m.covered.append([x, y])
-    m.prop("made/sm-sacks", 13, 13, 2.1); m.prop("made/sm-sacks", 32, 12, 2.1); m.prop("made/sm-sacks", 11, 29, 2.1); m.prop("made/sm-jars", 2, 14, 2.4, solid=2)
+    m.prop("made/sm-sacks", 13, 13, 2.1); m.prop("made/sm-sacks", 32, 12, 2.1); m.prop("made/sm-sacks", 11, 29, 2.1); jars(m, 2, 14)
     m.prop("made/sm-seat:1", 11, 27, 2.7); m.prop("made/sm-rack:2", 14, 30, 3.3, solid=3); m.prop("made/sm-rack:6", 19, 30, 3.3, solid=3); m.prop("made/sm-rolls:4", 31, 30, 2.2)
     for x, y, s in ((2, 5, 1), (29, 7, 2), (14, 21, 3), (33, 23, 1), (2, 30, 3), (33, 30, 2), (43, 15, 2)): m.prop(f"made/sm-palm:{s}", x - .9, y, 2.8, solid=0); m.put(x, y, "L"); m.covered.append([x, y])
     for x, y in ((29, 9), (32, 16), (34, 16), (34, 21), (7, 12), (17, 26), (12, 23)): m.prop("made/sm-lamp", x, y, 1)
@@ -858,9 +863,9 @@ def gate(C):
     P("fan2", CG, 24, 26, "sm-kid4", "A very small fan", ["PUDDING! PUDDING! PUDDING! ...I came for the pudding. What's everybody looking at?"], warm=True, when=on)
     P("fan3", CG, 25, 26, "sm-man1", "A nervous man", ["That's my hat she's looking at. Why is she looking at my hat?"], when=on)
     P("rival", CG, 18, 24, "sm-camel3", "Thursday, who also wants to win", ["*Thursday has come second eleven years in a row. There has never been a first."], warm=True, when=on)
-    P("judge", CG, 20, 26, "sm-gran3", "The camel judge", ["I have judged camels for forty years. I've been sneezed on by the very best."])
+    P("judge", CG, 20, 26, "sm-gran3", "The camel judge", [C.G["iff"](on, C.lines("sunmarch-judge", ["Is that her? On the carpet, in the hat? Oh my. Go and stand by her, and we'll begin."]), C.lines("sunmarch-judge", ["I have judged camels for forty years. I've been sneezed on by the very best."]))])
     P("camelA", CG, 23, 13, "sm-camel1", "A camel called Tuesday", ["*Camels walk both left legs first, then both right legs. So riding one feels like being in a small boat.", "*Tuesday sways, just standing still. She's practising."], warm=True)
-    P("camelB", CG, 20, 19, "sm-camel4", "A camel called Wednesday", ["*Wednesday has two rows of eyelashes, and can shut her nose. Both are for keeping out sand.", "*She is shutting her nose now. It may be because of Charlee."], warm=True)
+    P("camelB", CG, 18, 18, "sm-camel4", "A camel called Wednesday", ["*Wednesday has two rows of eyelashes, and can shut her nose. Both are for keeping out sand.", "*She is shutting her nose now. It may be because of Charlee."], warm=True)
     P("camelC", CG, 40, 16, "sm-camel3", "A camel ready to go", ["*Big, soft, flat feet. They spread out, so she doesn't sink in the sand. Snowshoes, for a desert."], warm=True)
     P("caravan", CG, 41, 20, "sm-woman1", "Banafsheh, packing for the desert", ["See the last camel? She wears the bell. While I can hear it, I know nobody's been left behind. If it stops, we ALL stop.", "Rule one: check your boots for scorpions. Rule two: check your BED for scorpions. There isn't a rule three. You're already awake."])
     P("zari", CG, 8, 26, "sm-gran1", "Maman Zari, who feeds the caravans", ["Barley, beans, herbs, noodles. One pot, forty drivers, no leftovers. Last week they ate the ladle."])
@@ -871,7 +876,7 @@ def gate(C):
     P("stablegirl", "in:stables", 4, 2, "sm-woman7", "Roxana, who runs the stables", ["Camels don't smell. YOU smell. That's what they told me to tell you."])
     P("doctor", "in:vet", 3, 1, "sm-woman2", "Doctor Mehri, camel doctor", ["Say aah. ...Not you. The camel. ...No, really not you.", "Camels chew their food, swallow it, then bring it back up and chew it again. So don't stand in front of one that's just had lunch."])
     P("writer", "in:letters", 3, 1, "sm-man4", "Faramarz, who writes other people's letters", ["People tell me what they want to say, and I write it down nicely. This one's from a camel driver to his mum.", "\"Dear Mum. Sand. Love, Yusuf.\" I've made it a bit longer."])
-    C.shop("gl-caravan", "zari", "Maman Zari's Cook-tent", "Eat now. The desert doesn't do lunch.", [["pebblebread", 16], ["dates", 9], ["salve", 15], ["bandage", 6], ["gl-robe", 135]], "Maman Zari sells food for the road, and loose robes to keep the sun off.")
+    C.shop("gl-caravan", "zari", "Maman Zari's Cook-tent", "Eat now. The desert doesn't do lunch.", [["pebblebread", 16], ["dates", 9], ["salve", 15], ["gl-robe", 135]], "Maman Zari sells food for the road, and loose robes to keep the sun off.")
     C.shop("gl-camel", "doctor", "The Camel Doctor", "It works on people too. Mostly.", [["salve", 13], ["willowbark", 9], ["bandage", 5], ["gl-camelbell", 52]], "Doctor Mehri sells salves, bandages and bells.")
     # words that depend on whether the qanat is running
     fix = lambda who, yes, no: next(a for a in C.actors if a["id"] == f"sunmarch-{who}")["talk"][0]["else"].insert(0, wet(C, who, yes, no))
@@ -901,6 +906,14 @@ def ships(C, who, dry, back, armada, after, only=False):
     (a["talk"][0]["else"] if "else" in a["talk"][0] else a["talk"]).insert(0, line)
 
 
+SIGN = {"carpets": "cloth", "spices": "jars", "teahouse": "tea", "potter": "pots", "bread": "bread", "scales": "weights", "coppers": "copper", "cats": "cat", "badgir": "wind", "rose": "rose", "granny": "soup", "chess": "knight", "poet": "quill", "bath": "drop", "music": "lutes", "observatory": "star",
+        "library": "books", "school": "sum", "paper": "paper", "lens": "glass", "inn": "bed", "stables": "camel", "vet": "bottles", "cistern": "drop", "letters": "letter"}
+def signs(C):
+    """A picture sign hung beside every door that opens."""
+    for room, (mid, x, y) in C.doors.items():
+        m = C.maps[mid]; far = 1.0 if room == "observatory" else .62; m.hang(f"made/sm-shopsign:{SIGN[room]}", x + far, y, 1.05, 1.15)
+
+
 def grey(C):
     ships(C, "wallman", ["A grey ship sat over the mountains for a whole week. It let something down on a rope. And then, no water."], ["It's gone! North, over the pass. It didn't even wave. I waved. I've been brought up properly."], ["Every grey ship I ever counted went over last night, going west. I ran out of fingers. Then I ran out of toes."], ["Nothing up there but birds. I count those now. They're much harder. They won't keep still."])
     ships(C, "counter", ["When the grey ships went over, the whole bazaar went quiet. In sixty years, I'd never heard it quiet."], ["Hear that? Shouting! Arguing! Somebody's dropped a tray! Isn't it LOVELY?"], ["Some people have packed their bags. Not me. If the grey comes, it'll find me here, in the middle, with a cup of tea."], ["Everybody I know has walked past today. Every one of them. I've been counting."])
@@ -923,7 +936,7 @@ def quests(C):
          dict(todo="Fill a cup with new water, for Behrooz. The camels' trough at the Caravan Gate has a spout, near the dark tent.", at=(CG, 24, 21), look="glint", name="The spout by the trough", talk=["*Clean, cold water is pouring out of the spout. It makes Lee's fingers ache. Four camels watch him fill the cup.", "*Then he carries it very, very slowly, with his tongue sticking out. One of the camels does the same."]),
          dict(todo="Take the cup to Behrooz, up on the city wall (Caravan Gate, south end).", who="mirab", talk=["*He sips it. He shuts his eyes. He doesn't say anything at all.", "Mountain water. ...Right. RIGHT! Where's my bowl?", "*It's a little copper bowl, with a tiny hole in the bottom. He floats it in a bucket. It fills up, slowly, slowly... and sinks. Bloop.", "One bloop, one turn. That's how we've always shared the water. Nobody can argue with a bowl. We've got twelve bloops before dark, and three thirsty streets."],
               ask=("Three streets, twelve bloops, and everybody gets the same. How many each?", "4", ["3", "12"], ["Four each! Twelve shared by three. Now go and tell them it's their turn. Tell them there's no need to push.", "I'll be at the big fountain, in the bazaar. That's where the bowl goes.", "*He picks up his chair. He looks at the steps for a moment. Then he goes down them.", {"fade": "Down off the wall, at last."}], "Hmm. Then somebody goes thirsty, or we run out of bloops. Share twelve out between three.")),
-         dict(todo="Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (the Lanes, left), and Nader the baker (Grand Bazaar, left).", parts=[
+         dict(todo="Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (a pot on her sign, the Lanes, left), and Nader the baker (a loaf on his sign, Grand Bazaar, left).", parts=[
             dict(who="baker", talk=["Four bloops? For us? I thought the big houses would take it all!", "I'll only need three. No, really. Give one to the camels. They've been very good about it."]),
             dict(who="bibigol", talk=["Behrooz is DOWN? Off the WALL? Has he eaten?", "*She fills a jar with water, and then a much bigger one with soup."]),
             dict(who="gardener2", talk=["Four bloops. Listen to it go! In at the top, and every tree gets a drink, one after another, all the way down.", "That's the clever bit. The first tree can't keep it. It has to let it go by."])]),
@@ -962,19 +975,19 @@ def quests(C):
     # ---- something silly with a camel ----
     C.hat("sm-bonnet", "A pink camel bonnet, with holes for the ears", "Sunmarch, the most beautiful camel in the world")
     C.quest("smcamel", "The most beautiful camel in the world", "hamid", ["There's a beauty contest. For CAMELS. It's real! People come from all over. And Pudding's going to win.", "*Lee looks at Pudding. There's a sock in her mouth. It isn't her sock.", "She just needs... a bit of help. She needs tassels, a wash that smells nice, and a song to walk in to. I can't leave her. She eats people's tents. Please?"],
-        [dict(todo="Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes).", parts=[
+        [dict(todo="Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House: a rose on its sign, the Lanes, top), and a song (the House That Hums: a lute on its sign, the Lanes, bottom left).", parts=[
             dict(who="knots", talk=["Tassels? For a camel? For PUDDING? She ate my chair!", "...Oh, all right. Red ones. And tell her I still want the chair back."]),
             dict(who="rosemaker", talk=["A whole CAMEL? You'll want the big bottle. You'll want the bucket.", "*She thinks a bit.", "You'll want the bucket and a very long brush."]),
             dict(who="lute", talk=["A song for a camel. Hmm. Camel drivers really do sing to their camels, you know. The camels walk in time to it.", "*He plays a slow, swaying tune. Clonk-a-clonk, clonk-a-clonk. Charlee walks round in a circle to it. It works!"])]),
          dict(todo="Give Pudding her wash, her tassels and her song. She's by the trough, next to Hamid.", who="pudding", talk=["*Lee scrubs. Hamid scrubs. Pudding smells of roses at one end. Nobody wants to do the other end. Charlee does the other end.", "*On go the tassels. On goes a hat. She looks in the trough and sees herself.", "*Pudding stops chewing. She lifts up her chin. She flutters both rows of eyelashes. She KNOWS."]),
-         dict(todo="Take Pudding to the camel judge, in front of the tents.", at=(CG, 23, 24), look="sm-camel5", name="Pudding, looking her best", talk=[{"mood": "funny"}, "*The music plays. Clonk-a-clonk. Pudding walks past the judge like a queen going to a very good party.", "*\"Lovely neck,\" says the judge. \"Good, droopy lips. Splendid feet. One last question, for the handler.\""],
+         dict(todo="It's time! Go to Pudding on the red carpet, in front of the judge (Caravan Gate).", at=(CG, 23, 24), look="sm-camel5", name="Pudding, looking her best", talk=[{"mood": "funny"}, "*The music plays. Clonk-a-clonk. Pudding walks past the judge like a queen going to a very good party.", "*\"Lovely neck,\" says the judge. \"Good, droopy lips. Splendid feet. One last question, for the handler.\""],
               ask=("\"Why does a camel have such long, beautiful eyelashes?\"", "To keep the sand out of her eyes", ["To flirt with other camels", "To sweep the floor"], ["*\"Correct! Beautiful AND useful. The best things are both.\" The judge pins a gold ribbon on Pudding.", "*Pudding eats the ribbon.", {"sfx": "burp"}, "*The judge pins on another ribbon. Pudding eats the judge's list of winners.", "*\"Well,\" says the judge. \"That settles it. There's nobody else on the list.\""], "*The judge raises one eyebrow. Pudding blinks at Lee, slowly, as if she's trying to help. There's a lot of sand about."))],
         ["SHE WON! Pudding won! She's the most beautiful camel in the WORLD!", "*Pudding burps. It smells of roses and ribbon.", "She won't wear the bonnet now. She says she doesn't need it. Well, she sat on me. Do you know anybody very small, who likes hats?"], [80, "hat.sm-bonnet"],
         ["She wants to be looked at ALL the time now. If you stop looking, she sits on you."], yes="Anything for Pudding")
 
     # ---- the missing Thing: a chase after a number ----
     C.quest("smthing", "The missing Thing", "teacher", ["Do you like hide and seek? This is hide and seek with NUMBERS.", "I've hidden three of them, all over the city. Three friends of mine will each give you a puzzle. In every puzzle there's a number missing. We call it the Thing.", "Find all three Things, and bring them back to me. Then you can open my box."],
-        [dict(todo="Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate).", parts=[
+        [dict(todo="Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (a horse on the sign, the Lanes, left), and the letter-writer (a letter on the sign, Caravan Gate, in the middle).", parts=[
             dict(who="weigher", talk=["Ah, Farzaneh sent you! Look at the scales. On this side: one bag of nuts, and 2 loose nuts. On that side: 7 nuts. It balances perfectly."],
                  ask=("How many nuts are in the bag?", "5", ["9", "7"], ["Yes! Take 2 off THIS side and 2 off THAT side, and it still balances. So the bag is 5. Whatever you do to one side, do to the other."], "Hmm. Then it would tip over. Take the 2 loose nuts off. Now, to be fair, take 2 off the other side...")),
             dict(who="chessman", talk=["A puzzle? Good. It's still his move, so I've got time. I took some of my brother's pieces. Then I took the same again. Now I've got 8 of them."],
