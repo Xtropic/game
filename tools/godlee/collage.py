@@ -19,6 +19,7 @@ import glob, json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from scipy.ndimage import gaussian_filter, map_coordinates, label as cc_label, find_objects
+from scipy import ndimage as ndi
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cityart  # noqa: E402
@@ -199,11 +200,13 @@ def draw_small(im, kind, x, y, w, h, region):
     """Paint one small solid thing in the box (pixels), on its own layer so shadows and highlights blend."""
     M, up = int(PX * 0.9), int(h * 1.3)
     layer = Image.new("RGBA", (int(w) + 2 * M, int(h) + 2 * M + up), (0, 0, 0, 0))
+    tree_at[0] = int(x / PX) * 7919 + int(y / PX) * 104729  # every tree its own size, lean and green
     _draw(ImageDraw.Draw(layer), kind, M, M + up, w, h, region)
     im.alpha_composite(layer, (int(x) - M, int(y) - M - up))
 
 
 mid_now = [""]
+tree_at = [0]
 
 
 def _draw(dr, kind, x, y, w, h, region):
@@ -252,7 +255,7 @@ def _draw(dr, kind, x, y, w, h, region):
         dr.ellipse((cx - w * 0.2, top, cx + w * 0.2, top + h * 0.2), fill=(196, 150, 76), outline=(96, 64, 24), width=3)
         dr.line((cx - w * 0.1, top + h * 0.25, cx - w * 0.22, bot - h * 0.2), fill=(240, 210, 140, 160), width=6)
     elif kind in ("tree", "pines"):
-        rr = np.random.default_rng(int(x * 7 + y * 13))
+        rr = np.random.default_rng(tree_at[0])
         k = rr.uniform(1.2, 1.75); cx, base_y = x + w / 2 + rr.uniform(-w * 0.32, w * 0.32), y + h * 0.9 + rr.uniform(-h * 0.25, h * 0.2)
         w, h = w * k, h * k
         tint = rr.uniform(0.82, 1.15)
@@ -482,7 +485,9 @@ def build(mid, pats):
     im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
     S = np.array([[k if k in SOLID else "" for k in r] for r in raw], object)
     if city:
-        im = cityart.under(im, raw, city, A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region))
+        wood = np.pad(np.array([[k in TREE for k in q] for q in raw]), A, mode="edge"); deep = gaussian_filter(np.kron(ndi.binary_erosion(wood, np.ones((3, 3)), border_value=1).astype(np.float32), np.ones((8, 8), np.float32)), 5)
+        deep = np.asarray(Image.fromarray(deep).resize(im.size, Image.BILINEAR))[..., None] * .9; a = np.asarray(im).astype(np.float32); a[..., :3] = a[..., :3] * (1 - deep) + np.array((36, 66, 34), np.float32) * (.6 + a[..., :3].mean(-1, keepdims=True) / 320) * deep  # leaf shade under thick woods
+        im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA"); im = cityart.under(im, raw, city, A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region))
         for x, y in city["covered"]: S[y, x] = ""  # drawn from the city's own list
     # walls: one seamless layer, bricks on a grid shared by every tile, light along exposed tops, shadow below
     WALL = {"iwall", "stonewall"}
