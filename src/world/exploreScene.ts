@@ -1,5 +1,6 @@
 import { landing } from "../core/landing";
 import { GODLEE, HERO, PARTNER } from "../edition/edition";
+import { Grey } from "./grey";
 import { CITIES } from "../edition/cities";
 import { capWorn, newCaps } from "../edition/caps";
 import { lastHat } from "../edition/hats";
@@ -149,7 +150,7 @@ export class ExploreScene implements Scene, StoryHost {
   private painted: PaintedPlace | null = null;
   private paintedId = "";
   /** Painted figures standing in for pixel sprites, by the sprite they replace. */
-  private figs = new Map<Sprite, PaintFig>();
+  private figs = new Map<Sprite, PaintFig>(); private grey = new Grey();
   private paintedAt = 0;
   /** An adventure place's water and dark, drawn over the painted ground (src/world/adventure.ts). */
   private floods = new Floods();
@@ -1941,6 +1942,7 @@ export class ExploreScene implements Scene, StoryHost {
         if (ball && (rolls || ball.over)) { const r = this.rail, hh = (ball.hpx ?? 16) / 2; let i = 1; if (r) while (i < r.len.length - 1 && r.len[i] < r.at) i++; const a = rolls && r ? (r.at / hh) * (r.pts[i] && r.pts[i][0] < r.pts[i - 1][0] ? -1 : 1) : 0; ball.over = rolls; ball.body.rotation = a; ball.body.position.set(-Math.sin(a) * hh, (Math.cos(a) - 1) * hh); }
         if (n.a.deck) depth[depth.length - 1].k = fy - 18; /* what he stands on is always behind him */ }
       for (const d of this.painted.depth) depth.push({ o: d.view, k: d.feet });
+      if (GODLEE) this.grey.update(this.map.file.id, this.flags, dt, [this.painted.under, ...this.painted.depth.map((d) => d.view)], this.shown.flatMap((n) => { const f = this.figs.get(n.sprite); return f ? [{ id: n.a.id, view: f.view as Container }] : []; }));
     }
     depth.sort((a, b) => a.k - b.k).forEach((d, i) => { if (d.o.parent === this.people) this.people.setChildIndex(d.o, i); });
     // camera: centre on the player, clamped to the map, whole pixels only
