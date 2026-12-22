@@ -24,3 +24,12 @@ it("haggling backwards: going up wins one pie, being sensible doesn't, and it on
 it("people notice when the clock is mended", () => {
   for (const id of ["gent", "gran", "board", "clockwork"]) expect(talk(who(id), {}), id).not.toBe(talk(who(id), { "quest.hgswap.end": true }));
 });
+
+it.each([["higglebridge", ["mayor", "bargee", "bridge", "miller"], "hgswap"], ["tidewhistle", ["oldgran", "captain", "eel"], "twbells"]] as const)("%s keeps up with the story, and helping it sets one done flag", (town, people, quest) => {
+  for (const id of people) {
+    const a = story.actors.find((q) => q.id === `${town}-${id}`)!, said = ["g50", "g100", "g110"].map((stage) => talk(a, { stage }, ["Just chat", "Just chat"]));
+    expect(new Set(said).size, id).toBe(3);
+  }
+  expect(JSON.stringify(story).split(`"${town}.done":true`).length, "set in one place").toBe(2);
+  const giver = story.actors.find((a) => JSON.stringify(a.talk ?? "").includes(`"${town}.done":true`))!; expect(JSON.stringify(giver.talk)).toContain(`quest.${quest}.end`);
+});

@@ -217,3 +217,49 @@ def strung(m, pic, x, y, w, up):
     """A line hung over the way between two thin poles: people walk under it, and past the poles."""
     m.hang(pic, x, y, w, up)
     for px in (x - .15, x + w - .15): m.prop("made/pole", px, y, .33, solid=0)
+
+
+# ---- more for Tidewhistle ----
+@thing(2.4, 1.9)
+def octopus(im, d, k, _="1"):  # in a rock pool, holding a tiny bell
+    ell(im, k, 1.2, 1.4, 1.12, .46, (150, 142, 132)); ell(im, k, 1.2, 1.36, .9, .33, (76, 160, 182), .85, 1.25); c = (214, 98, 84)
+    for s in (-1, 1):
+        for i, (dx, dy) in enumerate(((.78, .1), (.6, .28), (.34, .36))):
+            for col, g in ((INK, .17), (c, .12)):
+                for j in range(15): t = j / 14; x, y = 1.2 + s * (dx * t + .08 * math.sin(t * 6 + i)), 1.12 + dy * t + .1 * math.sin(t * 5); ImageDraw.Draw(im).ellipse(((x - g / 2) * k, (y - g / 2) * k, (x + g / 2) * k, (y + g / 2) * k), fill=col)
+    ell(im, k, 1.2, .72, .44, .5, c); eye(im, k, 1.04, .86, .075); eye(im, k, 1.36, .86, .075); d = ImageDraw.Draw(im); d.arc((1.1 * k, .92 * k, 1.3 * k, 1.06 * k), 20, 160, fill=INK, width=9)
+    poly(im, k, [(1.86, .98), (2.14, .98), (2.24, 1.3), (1.76, 1.3)], BRASS); ell(im, k, 2.0, 1.33, .05, .05, (120, 84, 40), line=2)
+
+
+@thing(2.6, 1.5)
+def potrow(im, d, k, _="1"):  # pots on a shelf, one of them wonky
+    box(im, k, .05, 1.2, 2.55, 1.42, WOOD)
+    for x, w, h, c in ((.36, .26, .62, (190, 104, 70)), (.98, .3, .82, (78, 132, 148)), (1.66, .26, .5, (212, 168, 92)), (2.2, .24, .72, (168, 84, 70))):
+        lean = .16 if x > 2 else 0; poly(im, k, [(x - w * .6 + lean, 1.2 - h), (x + w * .6 + lean, 1.2 - h), (x + w + lean * .6, 1.2 - h * .5), (x + w * .6, 1.2), (x - w * .6, 1.2), (x - w + lean * .6, 1.2 - h * .5)], c); ell(im, k, x + lean, 1.2 - h, w * .6, .06, (70, 48, 40), line=3)
+
+
+@thing(1.2, 1.9)
+def fiddle(im, d, k, _="1"):
+    c = (184, 98, 44); ell(im, k, .6, 1.4, .42, .4, c); ell(im, k, .6, .95, .32, .3, c); box(im, k, .53, .12, .67, .95, DARK); ell(im, k, .6, .12, .1, .09, DARK); d = ImageDraw.Draw(im)
+    for x in (.56, .6, .64): d.line((x * k, .2 * k, x * k, 1.6 * k), fill=(240, 232, 210), width=4)
+    box(im, k, .42, 1.5, .78, 1.58, DARK); d = ImageDraw.Draw(im); d.line((.98 * k, .2 * k, 1.1 * k, 1.8 * k), fill=INK, width=20); d.line((.98 * k, .2 * k, 1.1 * k, 1.8 * k), fill=(214, 172, 112), width=10)
+
+
+@thing(2, 1.3)
+def sponges(im, d, k, _="1"):
+    r = np.random.default_rng(5)
+    for x, y, w, c in ((.5, .85, .4, (238, 196, 92)), (1.45, .88, .44, (232, 150, 96)), (.98, .55, .4, (246, 214, 128))):
+        ell(im, k, x, y, w, w * .72, c); q = ImageDraw.Draw(im)
+        for _i in range(16): a, z = r.uniform(0, 6.28), r.uniform(0, .75); X, Y, s = x + math.cos(a) * w * z, y + math.sin(a) * w * .7 * z, r.uniform(.02, .05); q.ellipse(((X - s) * k, (Y - s) * k, (X + s) * k, (Y + s) * k), fill=tuple(int(v * .68) for v in c))
+
+
+@thing(1.8, 1.3)
+def parcels(im, d, k, _="1"):
+    for x0, y0, x1, y1, c in ((.1, .6, .95, 1.25, (206, 164, 108)), (.9, .7, 1.7, 1.25, (190, 142, 92)), (.45, .15, 1.2, .66, (220, 184, 130))):
+        box(im, k, x0, y0, x1, y1, c); q = ImageDraw.Draw(im); m = (x0 + x1) / 2; q.line((m * k, y0 * k, m * k, y1 * k), fill=(176, 58, 50), width=11); q.line((x0 * k, (y0 + y1) / 2 * k, x1 * k, (y0 + y1) / 2 * k), fill=(176, 58, 50), width=11)
+
+
+@thing(1.6, 1.3)
+def songboard(im, d, k, _="1"):  # the words of the Goodnight Tune
+    box(im, k, .05, .1, 1.55, 1.2, (84, 120, 140)); d = ImageDraw.Draw(im)
+    for y, x1 in ((.34, 1.3), (.58, 1.15), (.82, 1.36), (1.02, .9)): d.line((.24 * k, y * k, x1 * k, y * k), fill=(246, 238, 214), width=13)

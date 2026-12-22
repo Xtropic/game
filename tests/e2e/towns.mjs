@@ -12,11 +12,11 @@ const server = createServer(async (q, r) => { try { const p = join(root, decodeU
 let failed = false; const fail = (m) => { console.error("FAIL:", m); failed = true; process.exitCode = 1; }, ok = (m) => console.log("ok:", m);
 mkdirSync("test-results", { recursive: true });
 const TOWNS = {
-  higglebridge: { stage: "g9", from: ["gl-brookside", 5, 8], quests: {
+  higglebridge: { stage: "g31", from: ["gl-brookside", 5, 8], quests: {
     hgpumpkin: ["marrable", "I'll find out", ["q-hgpumpkin-1-find", "twin1", "angler", ["q-hgpumpkin-3-find", "Nobody. She rolled down the hill and floated away!"], "q-hgpumpkin-4-find"]],
     hgswap: ["tuppence", "I'll try", ["bargee", "goatherd", "bridge", "scrap", ["q-hgswap-5-find", "Move the weight up, so it's shorter"]]] } },
   tidewhistle: { stage: "g50", from: ["gl-tidewhistle", 16, 14], quests: {
-    twbells: ["tuner", "I'll find them", [["q-twbells-1a-find", "Find him a nice empty shell, a size bigger"], "boats", "potter", ["q-twbells-2-find", "The great big one"], ["q-twbells-3-find", "Big, then tiny, then middle"]]],
+    twbells: ["tuner", "I'll find them", [["q-twbells-1a-find", "Give her a puzzle she'll like more"], "boats", "potter", ["q-twbells-2-find", "The great big one"], "belllow", "bellhigh", "bellmid"]],
     twpost: ["limpet", "I'll help", [["fiddle", "The long thin one that goes PING"], ["cook", "The square one that smells of onions"], ["purl", "The round one that's snoring"], ["q-twpost-2-find", "Limpet!"]]] } },
 };
 const ID = process.env.CITY ?? "higglebridge", T = TOWNS[ID], PART = process.env.PART, meta = JSON.parse(await readFile(fileURLToPath(new URL(`../../data/godlee/cities/${ID}.json`, import.meta.url)), "utf8"));
@@ -26,7 +26,7 @@ const b = await chromium.launch();
 try {
   const page = await b.newPage({ viewport: { ...SMALL } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message)); page.setDefaultTimeout(60000);
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
-  const press = async (k, ms = 120) => { await page.keyboard.press(k); await page.waitForTimeout(ms); };
+  const press = async (k, ms = 120) => { await page.keyboard.press(k, { delay: k.startsWith("Arrow") ? 70 : 0 }); await page.waitForTimeout(ms); };
   const ex = () => page.evaluate(() => window.__lull.explore());
   const flags = () => page.evaluate(() => ({ ...window.__lull.game.flags }));
   const views = []; const shot = async (n) => { const d = await ex(); views.push([n, d.map, d.x, d.y, await flags()]); }; // photographed at the end, on a TV-sized page
@@ -103,7 +103,7 @@ try {
   if (want("rooms")) { await start(); for (const r of meta.rooms) { await go(r); await shot(r); for (const id of await page.evaluate(() => window.__lull.scene().shown.map((s) => s.a.id))) { const d = await talk(id); if (d.choosing) { await pick((await label()).at(-1)); } } const out = await page.evaluate((r) => window.__lull.scene().story.steps.find((s) => s.map === r && s.do[0]?.goto).do[0].goto.map, r); await go(out); } ok(`in and out of ${meta.rooms.length} rooms`); }
   for (const [q, [giver, yes, stops]] of Object.entries(T.quests)) if (want(q)) {
     await start(); const t0 = walked, who = `${ID}-${giver}`; await visit(who, yes); if (!(await flags())[`quest.${q}.1`]) fail(`${q} didn't start`);
-    let k = 0; for (const s of stops) { const [id, answer] = [s].flat(), n = Object.keys(await flags()).length; await visit(id.startsWith("q-") ? id : `${ID}-${id}`, answer); k++; if (Object.keys(await flags()).length <= n) fail(`${q}: ${id} changed nothing`); else ok(`${q}: stop ${k}, ${id}`); }
+    let k = 0; for (const s of stops) { const [id, answer] = [s].flat(), n = JSON.stringify(await flags()); await visit(id.startsWith("q-") ? id : `${ID}-${id}`, answer); k++; if (JSON.stringify(await flags()) === n) fail(`${q}: ${id} changed nothing`); else ok(`${q}: stop ${k}, ${id}`); }
     await visit(who); const f = await flags(); if (!f[`quest.${q}.end`]) fail(`${q} didn't end`); else ok(`QUEST DONE: ${q}, ${Math.round(walked - t0)} s of running`);
     if (f.stage !== T.stage) fail(`the story moved to ${f.stage}`);
   }

@@ -727,6 +727,7 @@ export const TRACK_NAMES = (): string[] => [...Object.keys(TRACKS), ...Object.ke
  *  CLIP_FROM/CLIP_TO trim it (seconds; 0 = the whole clip). */
 const CLIP_FROM = 0, CLIP_TO = 0;
 let clipEl: HTMLAudioElement | undefined;
+const ring = (notes: [number, number][], dur: number, vel = 0.25): void => { const a = audio.ctx; if (a) for (const [m, wait] of notes) audio.voice("bell", m, a.currentTime + wait, dur, vel, audio.sfxBus); };
 export const FUNNY = {
   nothingleft(): void {
     const a = audio.ctx; if (!a) return;
@@ -767,6 +768,10 @@ export const FUNNY = {
   ding(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [76, 83, 88].forEach((m, i) => audio.voice("bell", m, t + i * 0.08, 0.5, 0.07, audio.sfxBus)); },
   /** Something dropping into water. */
   splash(): void { sfx.water(); },
+  /** The bells of the medium towns: Tidewhistle's three, every porch answering, and Higglebridge's town clock. */
+  belllow(): void { ring([[50, 0]], 1.8); }, bellmid(): void { ring([[57, 0]], 1.4); }, bellhigh(): void { ring([[69, 0]], 0.9); },
+  porchbells(): void { ring([[50, 0], [69, 0.7], [57, 1.4], [74, 2.1], [69, 2.35], [77, 2.6], [81, 2.85], [74, 3.1]], 1.4); },
+  bong(): void { ring([[38, 0], [38, 1.1], [38, 2.2]], 2.4, 0.4); },
   /** A long, low, wobbling burp. */
   burp(): void {
     const a = audio.ctx; if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain(), f = a.createBiquadFilter(), v = a.createOscillator(), vg = a.createGain();
