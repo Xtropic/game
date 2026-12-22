@@ -71,14 +71,14 @@ async function boot(): Promise<void> {
   // a controller picked up (or put down for the keyboard or a finger): redraw, so every prompt names the right buttons
   device.onChange(() => game.scenes.resize(game.width, game.height));
   audio.onChange((on) => { game.voices.muted = !on; if (!on) game.voices.stop(); scene.toast(on ? "Sound on (N)" : "Sound off (N)"); });
-  let fightOver: BattleScene | null = null;
+  let fight: BattleScene | null = null, rung: BattleScene | null = null;
   setInterval(() => {
     const top = [...game.scenes.all].reverse().find((s) => s.id !== "guide"); // the Guide keeps the music of whatever it's over
     // God Lee: a fight that ends says so, and the place's own music comes back while the result is on screen
-    const ended = GODLEE && top instanceof BattleScene && top.mode === "over" ? top : null;
-    if (ended && ended !== fightOver && !ended.s.escaped) (ended.s.phase === "won" ? sfx.win : sfx.lose)();
-    fightOver = ended;
-    if (ended) return audio.track(scene.musicNow());
+    if (GODLEE && top instanceof BattleScene) fight = top;
+    if (fight && fight !== rung && fight.mode === "over") { rung = fight; if (!fight.s.escaped) (fight.s.phase === "won" ? sfx.win : sfx.lose)(); } // heard even if the result was hurried past
+    if (fight === rung && top !== fight) fight = rung = null;
+    if (GODLEE && top === fight && fight?.mode === "over") return audio.track(scene.musicNow());
     audio.track(top instanceof DuelScene ? "duel" : top instanceof ArmyScene ? top.music : (top as { music?: string } | undefined)?.music ?? scene.musicNow());
   }, 300);
   // Saved without being asked: every half minute if anything has changed, and whenever the page is put away. Never in the middle
