@@ -17,7 +17,7 @@ FOLK = {k.replace("_", "-"): v for k, v in dict(
     fm_batu=dict(of="rc-yangchen", hue=170, battle=True), fm_nomin=dict(of="rc-solongo", hue=195), fm_tsend=dict(of="rc-tenzin", hue=-25, light=.85), fm_cook=dict(of="rc-lhamo", hue=-20),
     fm_sukh=dict(of="azar", hue=20), fm_singer=dict(of="rc-herder", hue=200), fm_carver=dict(of="rc-herder", hue=100, light=.85), fm_granny1=dict(of="oyun", hue=160), fm_granny2=dict(of="oyun", hue=265),
     fm_woman1=dict(of="rc-sonam", hue=-20, light=.9), fm_woman2=dict(of="rc-shirin", hue=190), fm_felter=dict(of="rc-lhamo", hue=130), fm_trader=dict(of="azar", hue=-60), fm_lama=dict(of="rc-lungten", hue=0),
-    fm_eagler1=dict(of="pasang", hue=-20, light=.9), fm_eagler2=dict(of="rc-eagler", hue=-15, light=.9), fm_herder1=dict(of="rc-temur", hue=180), fm_herder2=dict(of="rc-kaveh", hue=170), fm_horse=dict(of="rc-herder", hue=-30),
+    fm_eagler1=dict(of="rc-kaveh", hue=-35, light=.9), fm_eagler2=dict(of="rc-eagler", hue=-15, light=.9), fm_herder1=dict(of="pasang", hue=90), fm_herder2=dict(of="rc-kaveh", hue=170), fm_horse=dict(of="rc-herder", hue=-30),
     fm_kid1=dict(of="rc-kiteboy", hue=0, h=1.25), fm_kid2=dict(of="rc-yangchen", hue=-70, h=1.25), fm_kid3=dict(of="rc-flick", hue=140, h=1.2), fm_boy=dict(of="rc-yangchen", hue=70, h=1.5), fm_saran=dict(of="rc-saran", hue=0, light=1.15),
     fm_yak=dict(of="cs-yak", hue=-5, light=.75, head=0, h=1.6), fm_calf=dict(of="cs-yak", hue=8, light=1.25, head=0, h=.95), fm_goat=dict(of="cs-goat", h=1.1), fm_chest=dict(of="cs-chest")).items()}
 
