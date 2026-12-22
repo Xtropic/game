@@ -78,7 +78,7 @@ async function armyWin() {
 }
 
 // Part 5 is over. This run seals the Light with Nan's bracelet.
-await flags({ glLight: 2, glSpark: true, glBrakkFair: true, glClashDone: true, glKind: "bugs", "chair.nan": true, "chair.clatter": true, "chair.panic": true, glPageSon: true, glToldNan: true });
+await flags({ glLight: 2, glSpark: true, glBrakkFair: true, glClashDone: true, glKind: "bugs", "chair.nan": true, "chair.clatter": true, "chair.panic": true, glPageSon: true, glToldNan: true, "tut.ledger": true });
 await page.evaluate(() => window.__lull.game.giveXp("rhea", 2400));
 await run("toSunmarch"); await read();
 await expect("at the lighthouse", (s) => s.map === "gl-lighthouse" && s.stage === "g60");
