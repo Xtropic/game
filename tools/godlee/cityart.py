@@ -15,7 +15,7 @@ from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from scipy import ndimage as ndi
 
-PROPS = os.environ.get("GODLEE_PROPS") or next((p for p in ("/mnt/project-files/god-lee/props/", os.path.expanduser("~/code/god-lee-private/god-lee/props/")) if os.path.isdir(p)), "")
+PROPS = os.environ.get("GODLEE_PROPS") or next((p for p in ("/mnt/project-files/god-lee/props/", os.path.expanduser("~/code/god-lee-private/god-lee/props/"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "props", "")) if os.path.isdir(p)), "")  # the last is in the repo (Mathew 2026-12-22), so anyone can paint
 # floors that can be repeated to make a building taller (from, to: shares of its height)
 STOREY = {"cloudspire/cut_house3": (.505, .68), "clanghammer/millhouse": (.56, .74), "frostmoor/storehouse": (.545, .70)}
 
