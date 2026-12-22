@@ -58,7 +58,7 @@ export interface BaseHost {
   /** God Lee: a friend's attributes as a garrison officer. */
   officer?(id: string): Attrs;
   /** God Lee: Lee leads a kingdom battle himself (closes the ledger); `done` gets the result. */
-  lead?(realm: string, attack: boolean, done: (won: boolean) => void): void;
+  lead?(realm: string, attack: boolean, done: (won: boolean) => void, back?: () => void): void;
 }
 
 import { GODLEE } from "../edition/edition";
@@ -66,7 +66,7 @@ import { RECRUIT, compatWith, critterLook, critterSkills } from "../edition/comp
 import { PAL_COVER, compatHearts, compatPower, compatWord, lovesOf } from "../kith/compat";
 import SKILL_BOOK from "../../data/battle/skills.json";
 import { fogTexture, mapSeen } from "./mapFog";
-import { MAP_AT, MARCH_COST, LANDS, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, canBetray, defence, garrisonOf, heldBy, hold, kingdomOpen, marchOf, need, owner, siegeFought, strength, wallOf, type Realm } from "../edition/kingdom";
+import { MAP_AT, MARCH_COST, LANDS, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, canBetray, defence, garrisonOf, heldBy, hold, kingdomOpen, marchOf, need, owner, siegeFought, strength, the, wallOf, type Realm } from "../edition/kingdom";
 import { CRITTERS, critterName } from "../edition/critters";
 import { LORE, PET_NAMES, familyLore, kindLore } from "../kith/lore";
 import { FOOD } from "../kith/befriend";
@@ -174,7 +174,8 @@ export class BasePanel {
     } else if (this.sub === "realm") {
       const acts = this.realmActs(); const m = Math.max(1, acts.length);
       if (up) this.part = (this.part + m - 1) % m; else if (down) this.part = (this.part + 1) % m;
-      else if (ok || left || right) acts[this.part]?.do(left ? -1 : 1); else if (back) this.sub = "list";
+      else if (ok || ((left || right) && acts[this.part]?.label.startsWith("On guard"))) acts[this.part]?.do(left ? -1 : 1); else if (back) this.sub = "list"; // only choosing a guard goes sideways: nothing else is bought, sent or broken by a nudge
+      if (!ok) this.breaking = "";
     } else if (this.sub === "branch") {
       const k = KEEPSAKES[this.host.armed()[this.i]]; const m = k?.branches.length ?? 0;
       if (up) this.part = (this.part + m - 1) % Math.max(1, m); else if (down) this.part = (this.part + 1) % Math.max(1, m);
@@ -443,11 +444,11 @@ export class BasePanel {
         if (betray && !this.reallyBreak(r)) return;
         if (g.coin < MARCH_COST) { this.msg = `A march costs ${MARCH_COST} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
         g.coin -= MARCH_COST; const lead = this.host.lead!; this.close();
-        lead(r.id, true, (won) => { const res = attackResult(this.host.game.flags, r.id, won); this.host.game.coin += res.coin; this.host.game.flags["kd.lastNews"] = res.line; }); } });
-      if (best && best.p >= 0.05) out.push({ label: `Send ${this.name(best.id)} to take it: ${MARCH_COST} coin (${Math.round(best.p * 100)}% chance)`, note: `Settled at once, without Lee.${warn}`, do: () => {
+        lead(r.id, true, (won) => { const res = attackResult(this.host.game.flags, r.id, won); this.host.game.coin += res.coin; this.host.game.flags["kd.lastNews"] = res.line; }, () => { this.host.game.coin += MARCH_COST; }); } });
+      if (best && best.p >= 0.05) out.push({ label: `Send ${this.name(best.id)} to take it: ${MARCH_COST} coin (${Math.round(best.p * 100)}% chance)`, note: `Settled at once, without Lee, for half the coin he'd find.${warn}`, do: () => {
         if (betray && !this.reallyBreak(r)) return;
         if (g.coin < MARCH_COST) { this.msg = `A march costs ${MARCH_COST} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
-        g.coin -= MARCH_COST; const res = attackResult(f, r.id, this.host.rng() < best.p); g.coin += res.coin; this.msg = res.line; sfx.bump(); } });
+        g.coin -= MARCH_COST; const res = attackResult(f, r.id, this.host.rng() < best.p, true); g.coin += res.coin; this.msg = res.line; sfx.bump(); } });
     }
     return out;
   }
@@ -475,6 +476,8 @@ export class BasePanel {
       if (m) { const [ax, ay] = at(m.from), [bx, by] = at(m.to); g.moveTo(ax, ay).lineTo(bx, by).stroke({ color: 0xd04020, width: 4, alpha: 0.9 }); }
       for (const q of rs) { if (!mapSeen(f, MAP_AT[q.id]?.[0] ?? 0.5, MAP_AT[q.id]?.[1] ?? 0.5)) continue; const [px, py] = at(q.id), o = owner(f, q.id); g.circle(px, py, q.fort || q.wild ? 5 : 7).fill({ color: o === "lee" ? 0xf0c040 : o === "wild" ? 0x8a7a5a : o === "rival" ? 0x8a50c0 : 0xc03020 }).stroke({ color: 0x1a1208, width: 2 }); if (q.id === r.id) g.circle(px, py, 12).stroke({ color: 0xffffff, width: 3 }); }
       this.view.addChild(g);
+      // the key to the map, where there is room beside it
+      const kx = x + mw + 18; if (w - mw > 200) [["Lee's side", 0xf0c040], ["The Armada", 0xc03020], ["Bandits", 0x8a7a5a], ...(rs.some((q) => owner(f, q.id) === "rival") ? [["Fell out with Lee", 0x8a50c0]] : []), ...(m ? [["A march: red line", 0xd04020]] : [])].forEach(([t, col], k) => { g.circle(kx, y + 14 + k * (fs + 12), 7).fill({ color: col as number }).stroke({ color: 0x1a1208, width: 2 }); this.text(t as string, kx + 16, y + 14 + k * (fs + 12) - fs * 0.62, fs - 2, "#d8ccb4"); });
     } else if (!KINGDOM_LOADING) { KINGDOM_LOADING = true; Assets.load<Texture>(`${import.meta.env.BASE_URL}map/haloria.webp`).then((t) => { KINGDOM_MAP = t; if (this.open) this.draw(); }).catch(() => {}); }
     y += mh + 8;
     y += this.text(r.name, x, y, fs + 5, "#fff4dc", true, w).height + 4;
@@ -485,7 +488,7 @@ export class BasePanel {
       const nd = need(f, r.id), gd = garrisonOf(f, r.id), hd = hold(f, r.id, gd ? this.host.officer?.(gd) : undefined);
       if (nd) y += this.text(hd >= nd ? `Held firmly (needs ${nd}, has ${Math.round(hd)}).` : `Not held firmly enough: needs ${nd}, has ${Math.round(hd)}. Build walls or put a stronger friend on guard, or it may rise up.`, x, y, fs - 1, hd >= nd ? "#b8d0a0" : "#e8b8a0", hd < nd, w).height + 4;
       if (f[`kd.rift.${r.land}`] && !f[`kd.broken.${r.land}`] && !f[`kd.own.${r.id}`]) y += this.text(`A rift with ${LANDS[r.land]}: make peace, or march on them (it breaks the alliance).`, x, y, fs - 1, "#e8c890", true, w).height + 4;
-      if (m && m.to === r.id) y += this.text(`The Armada from ${REALM[m.from].name} arrives in ${m.left} day${m.left === 1 ? "" : "s"} (strength ${strength(f, m.from)}).`, x, y, fs - 1, "#e8b8a0", true, w).height + 4;
+      if (m && m.to === r.id) y += this.text(`The Armada from ${the(m.from)} arrives in ${m.left} day${m.left === 1 ? "" : "s"} (strength ${strength(f, m.from)}).`, x, y, fs - 1, "#e8b8a0", true, w).height + 4;
     } else y += this.text(`Held by ${heldBy(f, r.id)}: strength ${strength(f, r.id)}. ${canAttack(f, r.id) ? `Take it and it sends ${r.income} coin a day, but it must be held.` : owner(f, r.id) === "rival" ? `Lee can only march on ${LANDS[r.land]} after the Gloam is beaten. Talking to them first is better.` : "Lee needs a region next to it before he can march on it."}`, x, y, fs - 1, "#e8b8a0", false, w).height + 4;
     y += 6;
     const acts = this.realmActs();
@@ -620,8 +623,8 @@ export class BasePanel {
     const teachTab: Partial<Record<(typeof ALL_TABS)[number], string>> = { Forge: "gear", Pens: "pens", Train: "training", Roads: "roads" };
     const lesson = teachTab[TABS[this.tab]]; if (lesson) teach(this.host.game, lesson);
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
-    const w = this.w, h = this.h, tall = h > w, W = Math.min(780, w - 16), H = Math.min(tall ? 1100 : GODLEE ? 600 : 480, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
-    const small = W < 620, touch = device.touch, fs = small ? (touch ? 14 : 13) : 15, g = this.host.game;
+    const w = this.w, h = this.h, tall = h > w, W = Math.min(device.tv ? 1140 : 780, w - 16), H = Math.min(tall ? 1100 : device.tv ? 648 : GODLEE ? 600 : 480, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
+    const small = W < 620, touch = device.touch, fs = small ? (touch ? 14 : 13) : device.tv ? 18 : 15, g = this.host.game;
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0, alpha: 0.6 }); dim.eventMode = "static"; this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
     // title: what this is

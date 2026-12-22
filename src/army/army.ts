@@ -59,6 +59,11 @@ export interface ArmyDef {
   /** God Lee's rules (see the top of the file). */ simple?: boolean;
   /** simple: how many companies a side has on the field at once (the rest wait their turn). */ most?: number;
   /** simple: how much harder (above 1) or easier than usual the foe is. */ hard?: number;
+  /** simple: how many of their companies the story has already sent home (nobody takes their place). */ fewer?: number;
+  /** simple: who won't come: the land being fought is their home. */ away?: string[];
+  /** simple: leaves the war council without a fight. */ back?: () => void;
+  /** simple: what is lost by giving up after a defeat. */ stake?: string;
+  /** simple: harder by this much for each friend's company waiting at camp (a bigger choice of who to send is worth a lot). */ grow?: number;
   /** simple: one line on what this ground does. */ tip?: string;
   /** simple: who they are, for how they dress and what they're called on the bar. */ foe?: "armada" | "gloam" | "bandits" | "land"; foeName?: string;
   /** simple: the button for giving up after a loss, where "Go home" doesn't fit. */ quit?: string;
@@ -88,7 +93,7 @@ export const brings = (def: ArmyDef): number => (def.most ?? 5) + 3;
 /** simple: as many of theirs as of ours, so a big company of friends makes a bigger battle, not a walkover. */
 function matchNumbers(def: ArmyDef): ArmyDef {
   const ours = def.ours.slice(0, brings(def)), n = def.theirs.length;
-  const theirs = [...def.theirs]; for (let i = 0; !def.coach && theirs.length < ours.length; i++) { const c = def.theirs[i % n]; theirs.push({ ...c, id: `${c.id}-more${Math.floor(i / n) || ""}`, name: /^(more|the other) /i.test(c.name) ? c.name : `More ${c.name.replace(/^The /, "").replace(/^[A-Z](?=[a-z])(?!rmada|loam|loudspire|langhammer|merglen|unmarch|uddlebrook|idewhistle|rostmoor|ramble)/, (x) => x.toLowerCase())}` }); }
+  const theirs = [...def.theirs]; for (let i = 0; !def.coach && theirs.length < ours.length - (def.fewer ?? 0); i++) { const c = def.theirs[i % n]; theirs.push({ ...c, id: `${c.id}-more${Math.floor(i / n) || ""}`, name: /^(more|the other) /i.test(c.name) ? c.name : `More ${c.name.replace(/^The /, "").replace(/^[A-Z](?=[a-z])(?!rmada|loam|loudspire|langhammer|mberglen|unmarch|uddlebrook|idewhistle|rostmoor|ramble)/, (x) => x.toLowerCase())}` }); }
   return { ...def, ours, theirs };
 }
 
@@ -124,9 +129,10 @@ export const worth = (c: Company): number => c.max * c.maxMorale * clamp(command
  *  easily but never without trying; then sends the companies past def.most to wait their turn. */
 function evenUp(s: ArmyState): void {
   const sum = (side: string) => s.cos.filter((c) => c.side === side).reduce((n, c) => n + worth(c), 0), raw = sum("theirs") / sum("ours");
-  const f = (clamp(Math.pow(raw, 0.3), 0.85, 1.2) * (s.def.hard ?? 1)) / raw;
+  // more soldiers both hit harder and last longer, so numbers count twice over: hence the square root
+  const most = s.def.most ?? 5, extra = Math.max(0, s.cos.filter((c) => c.side === "ours").length - most);
+  const f = Math.sqrt((clamp(Math.pow(raw, 0.3), 0.95, 1.2) * (s.def.hard ?? 1) * (1 + (s.def.grow ?? 0) * extra)) / raw);
   for (const c of s.cos) if (c.side === "theirs") c.men = c.max = Math.max(8, Math.round(c.max * f));
-  const most = s.def.most ?? 5;
   for (const side of ["ours", "theirs"] as const) for (const c of s.cos.filter((q) => q.side === side).slice(most)) { s.waiting.push(c); s.cos.splice(s.cos.indexOf(c), 1); }
 }
 /** simple: plays the trick, if it is ready. */
@@ -388,5 +394,5 @@ export function withoutAbsent(def: ArmyDef, flags: Record<string, unknown>): Arm
   const uses = (st: ArmyDef["stratagems"][number]) => [...(st.effect.hide ?? []), ...Object.keys(st.effect.move ?? {})].some((id) => gone.has(id));
   // an enemy company that never came takes its orders with it
   const plan = def.plan.map((p) => ({ ...p, orders: p.orders.filter((o) => !gone.has(o.company)) })).filter((p) => p.orders.length);
-  return { ...def, ours: def.ours.filter((c) => !gone.has(c.id)), theirs: def.theirs.filter((c) => !gone.has(c.id)), plan, stratagems: def.stratagems.filter((st) => !uses(st)) };
+  return { ...def, ours: def.ours.filter((c) => !gone.has(c.id)), theirs: def.theirs.filter((c) => !gone.has(c.id)), ...(def.simple ? { fewer: def.theirs.filter((c) => gone.has(c.id)).length } : {}), plan, stratagems: def.stratagems.filter((st) => !uses(st)) };
 }

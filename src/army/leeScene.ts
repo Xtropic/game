@@ -21,7 +21,7 @@ const BLUE = 0x3a78e0, RED = 0xd83a2a, GOOD = 0x6fe06a, BAD = 0xff6a50, GOLD = 0
 const font = (size: number, fill: number | string, bold = true) => ({ fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? ("bold" as const) : ("normal" as const) });
 const barColour = (hp: number): number => (hp > 0.5 ? 0x6fd06a : hp > 0.25 ? 0xf0b030 : 0xf04a30);
 /** How a company looks between frames. */
-interface Seen { ang: number; state: string; cheer: number; shown: number; shot: number; mark: string; }
+interface Seen { ang: number; state: string; cheer: number; shown: number; shot: number; mark: string; /** 0 to 1: how far our bar has risen above their heads, out of a scrum. */ lift: number; }
 interface Bit { kind: "arrow" | "puff" | "word" | "paper" | "star"; t: number; life: number; x: number; y: number; dx: number; dy: number; col: number; text?: Text; }
 interface Spot { x: number; y: number; w: number; h: number; on: () => void; alt?: () => void; }
 
@@ -142,12 +142,15 @@ export class LeeArmyScene extends ArmyScene {
     if (this.focus < 0 || this.focus >= n) { this.focus = this.phase === "over" ? 0 : n - 1; this.key = ""; }
     const f = this.spots[this.focus];
     if (inp.wasPressed("confirm")) { f.on(); this.key = ""; return; }
+    if (inp.wasPressed("cancel") && this.phase === "council" && this.def.back) { this.leave(); return; }
     if (inp.wasPressed("sing") && f.alt) { f.alt(); this.key = ""; return; }
     const v = inp.wasPressed("up") ? [0, -1] : inp.wasPressed("down") ? [0, 1] : inp.wasPressed("left") ? [-1, 0] : inp.wasPressed("right") ? [1, 0] : null; if (!v) return;
     let best = -1, bd = Infinity;
     this.spots.forEach((o, i) => { if (i === this.focus) return; const dx = o.x + o.w / 2 - f.x - f.w / 2, dy = o.y + o.h / 2 - f.y - f.h / 2, on = dx * v[0] + dy * v[1], off = Math.abs(dx * v[1]) + Math.abs(dy * v[0]); if (on > 4 && on + off * 0.6 < bd) { bd = on + off * 0.6; best = i; } });
     if (best >= 0) { this.focus = best; sfx.bump(); this.key = ""; }
   }
+  /** Not now: nothing has happened yet. After a loss he came back from, it counts as going home. */
+  private leave(): void { sfx.bump(); if (this.tried) { this.finish(); return; } this.game.scenes.pop(); this.def.back?.(); }
   protected override next(): void { this.introAt++; if (this.introAt >= this.def.intro.length) { this.phase = "council"; this.focus = -1; this.spots = []; } this.key = ""; sfx.bump(); }
   /** To the field (the browser tests call this too). */
   protected override toField(): void {
@@ -155,7 +158,8 @@ export class LeeArmyScene extends ArmyScene {
     const c = this.s.cos.find((q) => q.id === this.sel); this.cur = { x: c?.x ?? 0, y: c?.y ?? 0, on: !device.taps };
     sfx.count(true); if (!this.def.coach) this.shout(this.def.attack ? "Break them all!" : "Hold them off!", GOLD);
   }
-  private again(): void { this.clear(); this.phase = "council"; this.focus = -1; this.spots = []; this.s = this.build(); this.key = ""; sfx.choose(); }
+  private tried = false;
+  private again(): void { this.tried = true; this.clear(); this.phase = "council"; this.focus = -1; this.spots = []; this.s = this.build(); this.key = ""; sfx.choose(); }
   private clear(): void {
     for (const b of this.bits) b.text?.destroy();
     for (const m of [this.figures, this.names]) { for (const x of m.values()) x.destroy(); m.clear(); }
@@ -172,7 +176,7 @@ export class LeeArmyScene extends ArmyScene {
   }
   private lesson(did: string): void {
     const st = this.step(); if (!st) return;
-    if (st.until === did) { this.stepNo++; sfx.good(this.stepNo); } else if (did.includes(">") && st.until.includes(">")) { this.shout("Look again: which ones do they beat?", 0xffffff); sfx.miss(); }
+    if (st.until === did) { this.stepNo++; sfx.good(this.stepNo); if (this.step()?.until === "trick") this.s.ready = 0; } else if (did.includes(">") && st.until.includes(">")) { this.shout("Look again: which ones do they beat?", 0xffffff); sfx.miss(); }
     this.key = "";
   }
   private drawLesson(): void {
@@ -222,7 +226,7 @@ export class LeeArmyScene extends ArmyScene {
     const placed: { x: number; y: number; hw: number }[] = [];
     const won = this.phase === "over" && s.over === "won", me = live(s, "ours").find((q) => q.id === this.sel);
     for (const co of s.cos) {
-      let v = this.seen.get(co.id); if (!v || (v.state === "gone" && co.state === "ok")) { v = { ang: co.facing, state: co.state, cheer: 0, shown: 0, shot: 0, mark: "" }; this.seen.set(co.id, v); }
+      let v = this.seen.get(co.id); if (!v || (v.state === "gone" && co.state === "ok")) { v = { ang: co.facing, state: co.state, cheer: 0, shown: 0, shot: 0, mark: "", lift: 0 }; this.seen.set(co.id, v); }
       if (v.state === "ok" && co.state === "routing") this.ran(co);
       v.state = co.state; if (co.state === "gone") continue;
       const foes = live(s, co.side === "ours" ? "theirs" : "ours").map((e) => ({ e, d: Math.hypot(e.x - co.x, e.y - co.y) })).sort((a, b) => a.d - b.d);
@@ -269,7 +273,8 @@ export class LeeArmyScene extends ArmyScene {
         if (to) { const dx = to[0] - co.x, dy = to[1] - co.y, d = Math.hypot(dx, dy); for (let k = 1.7; k < d - 0.9; k += 0.8) u.circle((co.x + (dx * k) / d) * c, (co.y + (dy * k) / d) * c, 3).fill({ color: GOLD }); if (!tg) u.circle(to[0] * c, to[1] * c, c * 0.4).stroke({ color: GOLD, width: 3 }); }
       }
       // the badge, how they are bearing up, and who they are
-      const w = c * 2.1, x0 = co.x * c - w / 2 + c * 0.35, y0 = co.y * c + c * 0.85, hp = heart(co);
+      v.lift += ((co.side === "ours" && co.engaged > 0 ? 1 : 0) - v.lift) * Math.min(1, dt * 5);
+      const w = c * 2.1, x0 = co.x * c - w / 2 + c * 0.35, y0 = co.y * c + c * (0.85 - v.lift * (L ? 3 : 2.5)), hp = heart(co);
       o.roundRect(x0 - 1.5, y0 - 1.5, w + 3, 9, 4).fill({ color: 0x1a120c }).roundRect(x0, y0, Math.max(3, w * hp), 6, 3).fill({ color: barColour(hp) });
       badge(o, co.kind, x0 - c * 0.2, y0 + 3, c * 0.42, co.side === "ours" ? BLUE : RED);
       if (me && co.side === "theirs" && this.phase === "field") { // who the one picked beats (green, up), and who beats it (red, down)
@@ -277,7 +282,7 @@ export class LeeArmyScene extends ArmyScene {
         if (m > 0) o.poly([ax - 9, ay + 5, ax, ay - 8, ax + 9, ay + 5]).fill({ color: GOOD }).stroke({ color: 0x1a120c, width: 2 }); else if (m < 0) o.poly([ax - 9, ay - 6, ax, ay + 7, ax + 9, ay - 6]).fill({ color: BAD }).stroke({ color: 0x1a120c, width: 2 });
       }
       let t = this.names.get(co.id); if (!t) { t = new Text({ text: this.whoIs(co), style: { ...font(16, co.side === "ours" ? 0xe4f0ff : 0xffe0d4), stroke: { color: 0x1a120c, width: 4 } } }); t.anchor.set(0.5, 0); this.words.addChildAt(t, 0); this.names.set(co.id, t); }
-      t.x = co.x * c; t.y = y0 + 8; // in a crowd, only the names there is room for
+      t.x = co.x * c; t.y = v.lift > 0.5 ? y0 - 24 : y0 + 8; // in a crowd, only the names there is room for
       const hw = t.width / 2, hit = placed.some((q) => Math.abs(q.x - t!.x) < q.hw + hw && Math.abs(q.y - t!.y) < 16); t.visible = !hit; if (!hit) placed.push({ x: t.x, y: t.y, hw });
     }
     if (this.phase === "field" && this.cur.on) this.drawCursor(o, now, me);
@@ -301,7 +306,7 @@ export class LeeArmyScene extends ArmyScene {
     o.circle(x, y, r).stroke({ color: 0x000000, width: 6, alpha: 0.5 }).circle(x, y, r).stroke({ color: col, width: 3.5, alpha: 0.75 + 0.25 * Math.sin(now * 6) });
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) o.moveTo(x + dx * r * 0.6, y + dy * r * 0.6).lineTo(x + dx * r * 1.4, y + dy * r * 1.4).stroke({ color: col, width: 3.5 });
     if (!this.tipText) { this.tipText = new Text({ text: "", style: { ...font(17, "#ffffff"), stroke: { color: 0x1a120c, width: 5 } } }); this.tipText.anchor.set(0.5); this.words.addChild(this.tipText); }
-    const q = this.tipText; q.visible = true; if (q.text !== say) q.text = say; q.tint = col; const half = q.width / 2 + 4; q.x = Math.max(half, Math.min(this.def.terrain[0].length * c - half, x)); q.y = y - r - 16 < 8 ? y + r + 18 : y - r - 16;
+    const q = this.tipText; q.visible = true; if (q.text !== say) q.text = say; q.tint = col; const half = q.width / 2 + 4; q.x = Math.max(half, Math.min(this.def.terrain[0].length * c - half, x)); q.y = near && near.engaged > 0 ? this.box.fh - 14 : y - r - 16 < 8 ? y + r + 18 : y - r - 16; // in a scrum the words go to the foot of the field
   }
 
   private drawBits(dt: number): void {
@@ -334,6 +339,7 @@ export class LeeArmyScene extends ArmyScene {
 
   // ---------------- the panel, the council and the result ----------------
   private status(co: Company): [string, number] {
+    if (this.phase === "over") return this.s.over === "won" ? ["Hooray!", GOLD] : ["Getting their puff back", 0xffe39a];
     if (co.shaken > 0) return ["Frightened!", BAD];
     if (heart(co) < 0.28) return ["Nearly done in!", BAD];
     if (co.engaged > 0) { const e = live(this.s, "theirs").sort((a, b) => Math.hypot(a.x - co.x, a.y - co.y) - Math.hypot(b.x - co.x, b.y - co.y))[0], m = e ? matchUp(co.kind, e.kind) : 0; return m > 0 ? ["Good fight", GOOD] : m < 0 ? ["In a bad fight!", 0xffb060] : ["Fighting", 0xffffff]; }
@@ -362,9 +368,9 @@ export class LeeArmyScene extends ArmyScene {
   }
   /** What beats what, as a little row. */
   private chart(x: number, y: number, w: number): void {
-    const g = new Graphics(), ks: Kind[] = ["foot", "pike", "horse", "bow", "foot"], d = (w - 30) / 4; this.panel.addChild(g);
-    ks.forEach((k, i) => { badge(g, k, x + 15 + i * d, y + 15, 14, 0x5a6a80); if (i < 4) { const a = x + 15 + i * d + 19, b = a + d - 38; g.moveTo(a, y + 15).lineTo(b, y + 15).stroke({ color: GOOD, width: 3 }).poly([b - 1, y + 9, b + 7, y + 15, b - 1, y + 21]).fill({ color: GOOD }); } });
-    ks.forEach((k, i) => { const t = this.fit(this.txt(KIND_WORD[k], 0, y + 31, 16, 0xd8ccb4), d - 6); t.x = Math.max(x, Math.min(x + w - t.width, x + 15 + i * d - t.width / 2)); });
+    const g = new Graphics(), ks: Kind[] = ["foot", "pike", "horse", "bow", "foot"], slim = w < 340, x1 = x + (slim ? 28 : 15), d = (w - (slim ? 43 : 30)) / 4; this.panel.addChild(g); // slim: the second Swords needs no word
+    ks.forEach((k, i) => { badge(g, k, x1 + i * d, y + 15, 14, 0x5a6a80); if (i < 4) { const a = x1 + i * d + 19, b = a + d - 38; g.moveTo(a, y + 15).lineTo(b, y + 15).stroke({ color: GOOD, width: 3 }).poly([b - 1, y + 9, b + 7, y + 15, b - 1, y + 21]).fill({ color: GOOD }); } });
+    ks.forEach((k, i) => { if (slim && i === 4) return; const t = this.fit(this.txt(KIND_WORD[k], 0, y + 31, 16, 0xd8ccb4, !slim), d - 5); t.x = Math.max(x, Math.min(x + w - t.width, x1 + i * d - t.width / 2)); });
   }
 
   private drawCards(ours: Company[], left: number): void {
@@ -419,9 +425,9 @@ export class LeeArmyScene extends ArmyScene {
       y += rowH;
     });
     // their side, the ground, and the trick
-    let ry = one ? y + 10 : y0 + 50; this.txt(this.armada ? "The Armada's side" : "Their side", rx, ry, 19, 0xff9a86); ry += 29;
+    let ry = one ? y + 10 : y0 + 50; this.txt(this.them === "gloam" ? "The Gloam's side" : this.armada ? "The Armada's side" : "Their side", rx, ry, 19, 0xff9a86); ry += 29;
     const g = new Graphics(); this.panel.addChild(g); let tx = rx + 14;
-    for (const k of ["foot", "pike", "horse", "bow"] as Kind[]) { const n = all.filter((c) => c.side === "theirs" && c.kind === k).length; if (!n) continue; badge(g, k, tx, ry + 13, 13, RED); const t = this.txt(`${n} ${KIND_WORD[k].toLowerCase()}`, tx + 19, ry + 2, 17, 0xfff4dc); tx += t.width + 42; } ry += 36;
+    for (const k of ["foot", "pike", "horse", "bow"] as Kind[]) { const n = all.filter((c) => c.side === "theirs" && c.kind === k).length; if (!n) continue; badge(g, k, tx, ry + 13, 13, RED); const t = this.txt(`${n} ${n === 1 ? { foot: "sword", pike: "spear", bow: "bow", horse: "rider" }[k] : KIND_WORD[k].toLowerCase()}`, tx + 19, ry + 2, 17, 0xfff4dc); tx += t.width + 42; } ry += 36;
     this.txt("What beats what", rx, ry, 17, GOOD); ry += 25; this.chart(rx, ry, Math.min(rw, 420)); ry += 62;
     if (this.def.tip) ry += this.txt(`The ground: ${this.def.tip}`, rx, ry, 17, 0xcfe8b0, false, rw).height + 10;
     this.txt("Pick a trick to play in the battle", rx, ry, 19, GOLD); ry += 29;
@@ -429,6 +435,7 @@ export class LeeArmyScene extends ArmyScene {
       const on = this.stratagem.includes(st.id), H = on ? 124 : 42; this.button("", rx, ry, rw, H, () => { this.stratagem = [st.id]; this.s = this.build(); sfx.choose(); }, on); this.fit(this.txt(st.name, rx + 14, ry + 8, 19, on ? GOLD : 0xf2e3c4), rw - 28);
       if (on) { const a = this.txt(st.text, rx + 14, ry + 34, 16, 0xd8ccb4, false, rw - 28); if (a.height > 60) a.scale.set(60 / a.height); this.fit(this.txt(st.effect.power?.does ?? "", rx + 14, ry + 97, 16, 0xffe39a), rw - 28); } ry += H + 8;
     }
+    if (this.def.back) this.button(device.taps ? this.tried ? "Go home" : "Not now" : `${padState.used ? "B" : "Esc"}: ${this.tried ? "Go home" : "Not now"}`, x + bw - 234 - 186, foot - 60, 170, 46, () => this.leave());
     this.button(device.taps ? "To battle!" : `${padState.used ? "A" : "Enter"}: To battle!`, x + bw - 234, foot - 60, 210, 46, () => this.toField(), true);
   }
   /** Swaps a company with one waiting (or one waiting with the last that starts). */
@@ -439,12 +446,12 @@ export class LeeArmyScene extends ArmyScene {
   }
 
   private drawOver(): void {
-    const { mx, fw, h } = this.box, s = this.s, won = s.over === "won", bw = Math.min(640, fw - 20), x = mx + (fw - bw) / 2, bh = won ? 268 : 290, y = (h - bh) / 2;
+    const { mx, fw, h } = this.box, s = this.s, won = s.over === "won", bw = Math.min(640, fw - 20), x = mx + (fw - bw) / 2, bh = won ? 268 : this.def.stake ? 340 : 290, y = (h - bh) / 2;
     this.frame(x, y, bw, bh); const mid = (t: string, yy: number, size: number, fill: number, bold = false) => { const o = this.txt(t, 0, yy, size, fill, bold, bw - 50); o.style.align = "center"; o.x = x + (bw - o.width) / 2; return o.height; };
     let yy = y + 14; yy += mid(won ? "VICTORY!" : "Everyone fall back!", yy, won ? 54 : 34, won ? GOLD : 0xffc8b8, true) + 4;
     yy += mid(won ? `${this.def.won}. ${this.def.wonNote ?? ""}` : `${this.def.lost}. Nobody is hurt, only out of puff.`, yy, 20, 0xf2e3c4) + 8;
     if (won) { const star = [...s.cos, ...s.waiting].filter((c) => c.side === "ours").sort((a, b) => b.broke * 100 + b.kills - a.broke * 100 - a.kills)[0]; if (star) mid(`Star of the battle: ${star.name}${star.broke ? `, who sent ${star.broke} running` : ""}!`, yy, 20, GOLD, true); }
-    else mid(`Tip: ${this.tip()}`, yy, 19, 0xcfe8b0);
+    else { yy += mid(`Tip: ${this.tip()}`, yy, 19, 0xcfe8b0) + 8; if (this.def.stake) mid(this.def.stake, yy, 19, 0xffc8b8, true); }
     if (this.clock - this.overAt <= 1) return; // a moment to see it, so a button being mashed doesn't skip it
     if (won) this.button("Hooray!", x + bw / 2 - 90, y + bh - 60, 180, 44, () => this.finish(), true);
     else { this.button("Try again", x + bw / 2 - 210, y + bh - 60, 200, 44, () => this.again(), true); this.button(this.def.quit ?? "Go home", x + bw / 2 + 10, y + bh - 60, 200, 44, () => this.finish()); }

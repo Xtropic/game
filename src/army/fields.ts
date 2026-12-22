@@ -4,7 +4,7 @@ import data from "../../data/godlee/battlefields.json";
 import type { ArmyDef, CompanyDef, Kind, PlanStep, Stratagem } from "./army";
 
 interface Side { terrain: string[]; cross: [number, number][]; at: [number, number][]; }
-export interface Field { type: string; look: string; tip: string; trick: Stratagem; bandits: { name: string; kind: Kind }[]; attack: Side; defend: Side; }
+export interface Field { type: string; look: string; tip: string; /** What the ground means when Lee is the one attacking. */ go: string; trick: Stratagem; bandits: { name: string; kind: Kind }[]; attack: Side; defend: Side; }
 export const FIELDS = data as unknown as Record<string, Field>;
 export type Holder = "armada" | "bandits" | "land";
 
@@ -33,9 +33,9 @@ export function regionBattle(region: { id: string; name: string }, attack: boole
   const place = region.name.replace(/^The /, "the "); // in the middle of a sentence
   const who = holder === "bandits" ? them[0].name : holder === "land" ? `${land}'s home guard` : "The Armada";
   return {
-    ...base, foe: holder, hard: attack ? (holder === "armada" ? 0.88 : 0.96) : 1.06, ...(holder === "bandits" ? { foeName: "Bandits" } : holder === "land" ? { foeName: land } : {}), name: `${attack ? "March on" : "Defend"} ${place}`, look: f.look, tip: f.tip, terrain: side.terrain, theirs, plan, stratagems: [f.trick, ...base.stratagems],
+    ...base, foe: holder, hard: attack ? (holder === "armada" ? 1 : 1.12) : 1.06, grow: attack ? (holder === "armada" ? 0 : 0.08) : 0.1, ...(holder === "bandits" ? { foeName: "Bandits" } : holder === "land" ? { foeName: land } : {}), name: `${attack ? "March on" : "Defend"} ${place}`, look: f.look, tip: attack ? f.go : f.tip, terrain: side.terrain, theirs, plan, stratagems: [f.trick, ...base.stratagems],
     commander: { ...base.commander, name: holder === "bandits" ? "Their chief" : base.commander.name, level },
     intro: attack ? [`${who} ${/s$/.test(who) && holder === "bandits" ? "hold" : "holds"} ${place}. ${base.intro[1]}`] : [`The Grey Armada has marched on ${place}. ${base.intro[1]}`],
-    ...(attack ? { won: `${region.name} is won`, lost: "Driven back to camp", wonNote: holder === "armada" ? base.wonNote : `${region.name} is Lee's now.`, lostNote: "Everyone gets back to camp. Try again." } : {}),
+    ...(attack ? { won: `${region.name} is won`, lost: "Driven back to camp", wonNote: "It's Lee's now.", lostNote: "Everyone gets back to camp. Try again." } : {}),
   };
 }
