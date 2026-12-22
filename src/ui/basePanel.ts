@@ -246,7 +246,7 @@ export class BasePanel {
       case "Train": if (this.host.kithHere()[this.i]) { this.sub = "train"; this.part = 0; } return;
       case "Buddies": this.cycleBuddy(); return;
       case "Book": return;
-      case "Kingdom": if (this.realms()[this.i]) { if (this.realmActs().length) { this.sub = "realm"; this.part = 0; } else { this.msg = "Nothing to do here yet."; sfx.bump(); } } return;
+      case "Kingdom": if (this.realms()[this.i]) { if (this.realmActs().length) { this.sub = "realm"; this.part = 0; this.breaking = ""; } else { this.msg = "Nothing to do here yet."; sfx.bump(); } } return;
       case "Roads": {
         if (!this.host.kithHere().length) { this.msg = "No kith are staying at Thornwick to send."; sfx.bump(); return; }
         this.sub = "road"; this.part = 0; return;
@@ -440,21 +440,29 @@ export class BasePanel {
       const betray = canBetray(f, r.id), warn = betray ? ` This breaks Lee's alliance with ${LANDS[r.land]}, win or lose, and changes how the story ends.` : "";
       const best = this.guards(r.id).map((id) => ({ id, p: attackOdds(f, r.id, this.host.officer?.(id)) })).sort((a, b) => b.p - a.p)[0];
       if (this.host.lead) out.push({ label: `${betray ? `Break with ${LANDS[r.land]}: march on it` : "March on it"}, Lee leading: ${MARCH_COST} coin`, note: `An army battle against ${heldBy(f, r.id)}: you command every company.${warn}`, do: () => {
+        if (betray && !this.reallyBreak(r)) return;
         if (g.coin < MARCH_COST) { this.msg = `A march costs ${MARCH_COST} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
         g.coin -= MARCH_COST; const lead = this.host.lead!; this.close();
         lead(r.id, true, (won) => { const res = attackResult(this.host.game.flags, r.id, won); this.host.game.coin += res.coin; this.host.game.flags["kd.lastNews"] = res.line; }); } });
       if (best && best.p >= 0.05) out.push({ label: `Send ${this.name(best.id)} to take it: ${MARCH_COST} coin (${Math.round(best.p * 100)}% chance)`, note: `Settled at once, without Lee.${warn}`, do: () => {
+        if (betray && !this.reallyBreak(r)) return;
         if (g.coin < MARCH_COST) { this.msg = `A march costs ${MARCH_COST} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
         g.coin -= MARCH_COST; const res = attackResult(f, r.id, this.host.rng() < best.p); g.coin += res.coin; this.msg = res.line; sfx.bump(); } });
     }
     return out;
+  }
+  private breaking = "";
+  /** Marching on a friend is asked twice, so one stray press never breaks an alliance. */
+  private reallyBreak(r: Realm): boolean {
+    const id = `${r.id}${this.part}`; if (this.breaking === id) { this.breaking = ""; return true; }
+    this.breaking = id; this.msg = `Really march on ${LANDS[r.land]}? They're Lee's friends. Press again if you mean it.`; sfx.bump(); return false;
   }
   private drawKingdom(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const f = this.f, rs = this.realms(), m = marchOf(f);
     const word = (id: string) => { const o = owner(f, id), who = o === "grey" ? "Armada" : o === "wild" ? "Bandits" : o === "rival" ? LANDS[REALM[id].land] : "";
       if (o !== "lee") return `${who}${canAttack(f, id) ? " · can march on it" : ""}`;
       const ally = LANDS[REALM[id].land] && !f[`kd.own.${id}`] ? `${LANDS[REALM[id].land]} (ally)` : "Ours";
-      return `${ally}${f[`kd.rift.${REALM[id].land}`] && !f[`kd.own.${id}`] ? " · rift!" : ""}${f[`kd.unrest.${id}`] ? " · unrest!" : ""}${wallOf(f, id) ? ` · walls ${wallOf(f, id)}` : ""}${garrisonOf(f, id) ? ` · ${this.name(garrisonOf(f, id)!)}` : ""}`; };
+      return `${ally}${f[`kd.rift.${REALM[id].land}`] && !f[`kd.own.${id}`] ? " · rift!" : ""}${f[`kd.unrest.${id}`] ? " · unrest!" : ""}${wallOf(f, id) ? ` · walls ${wallOf(f, id)}` : ""}${garrisonOf(f, id) ? ` · ${RECRUIT[garrisonOf(f, id)!]?.short ?? this.name(garrisonOf(f, id)!)}` : ""}`; };
     this.list(rs.map((r) => ({ label: `${m && m.to === r.id ? "\u26a0 " : ""}${r.name}`, sub: word(r.id) })), b, listW, fs, "No regions stand with the lighthouse yet.");
     const r = rs[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!r) return;
     let y = b.y;
