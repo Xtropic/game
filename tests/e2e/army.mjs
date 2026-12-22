@@ -41,10 +41,10 @@ try {
     await shot(`${n}-0-opening`); await key("Enter", 400); for (let i = 0; i < 4 && (await phase()) === "intro"; i++) await key("Enter", 400);
     await shot(`${n}-1-council`); await toField(); await page.waitForTimeout(400); await shot(`${n}-2-start`);
     // GitHub draws only a frame or two a second, so there the battle is moved on by hand between orders, a little at a time
-    const on = () => process.env.CI ? page.evaluate(() => { const t = window.__lull.game.scenes.top; for (let i = 0; i < 12 && t.phase === "field"; i++) t.update(0.1); }) : page.waitForTimeout(400);
+    const on = () => process.env.CI ? page.evaluate(() => { const t = window.__lull.game.scenes.top; for (let i = 0; i < 25 && t.phase === "field"; i++) t.update(0.1); }) : page.waitForTimeout(400);
     console.log(`  ${n}: ${await page.evaluate(async () => { const t = window.__lull.game.scenes.top; const f = async () => { let n = 0; const a = performance.now(); while (performance.now() - a < 3000) { await new Promise(requestAnimationFrame); n++; } return (n / 3).toFixed(1); }; const all = await f(), a = performance.now(); for (let i = 0; i < 50; i++) t.render(); return `${all} frames a second here; drawing the scene takes ${((performance.now() - a) / 50).toFixed(2)} ms of script`; })}`);
     let orders = 0, shots = 0; const t0 = Date.now();
-    while ((await phase()) === "field" && Date.now() - t0 < 600000) {
+    while ((await phase()) === "field" && Date.now() - t0 < 720000) {
       const p = await plan(); if (p.target) { await send(p); await on(); orders++; if (orders === 1) await shot(`${n}-3-first-order`); } else if (p.trick) { await key("KeyR"); await shot(`${n}-4-trick`); } else await on();
       const t = await page.evaluate(() => window.__lull.armyState()?.t ?? 0); if (t > 20 + shots * 30 && shots < 5) await shot(`${n}-5-at${Math.round(t)}`), shots++;
     }

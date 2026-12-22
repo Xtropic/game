@@ -381,7 +381,7 @@ export class LeeArmyScene extends ArmyScene {
     this.frame(x, y0, pw, H); let y = y0 + 10; const st = this.s.trick, ready = this.s.ready <= 0, k = (kb: string, pd: string) => (device.taps ? "" : `${pad ? pd : kb}: `);
     if (!wide) { this.button(this.paused ? "Go!" : "Pause", x + 10, y, 90, 40, () => this.stop()); if (st) this.button(ready ? st.name : "Getting ready...", x + 110, y, pw - 120, 40, () => this.trick(), ready); y += 50; ours.slice(0, Math.floor((H - 70) / 44)).forEach((c) => { this.card(c, x + 8, y, pw - 16, 40); y += 44; }); return; }
     const t = this.fit(this.txt(this.def.name, x + 14, y, 20, 0xfff4dc), pw - 28); y += t.height + 2;
-    this.txt(this.def.coach ? "Practice" : `${left >= 60 ? `${Math.floor(left / 60)} min ` : ""}${left % 60 ? `${left % 60} sec ` : ""}till ${this.def.hold ? "dark" : "sunset"}`, x + 14, y, 16, 0xe0c070); y += 25;
+    this.txt(this.def.coach ? "Practice" : left <= 0 ? "Time's up" : `${left >= 60 ? `${Math.floor(left / 60)} min ` : ""}${left % 60 ? `${left % 60} sec ` : ""}till ${this.def.hold ? "dark" : "sunset"}`, x + 14, y, 16, 0xe0c070); y += 25;
     for (const c of ours) { this.card(c, x + 8, y, pw - 16, 49); y += 54; }
     const rest = this.s.waiting.filter((c) => c.side === "ours"); if (rest.length) this.txt(`Waiting at camp: ${rest.length}`, x + 14, y + 2, 16, 0xbfd4f0);
     // from the bottom up: the chart, the buttons, the trick
@@ -390,7 +390,7 @@ export class LeeArmyScene extends ArmyScene {
     if (st) { b -= 92; this.button("", x + 10, b, pw - 20, 84, () => this.trick(), ready); this.trickBar = { x: x + 18, y: b + 72, w: pw - 36, h: 7 };
       this.fit(this.txt(`${k("R", "Y")}${st.name}`, x + 20, b + 5, 19, ready ? GOLD : 0xa89878), pw - 40); const d = this.txt(this.s.power > 0 ? "It's working!" : ready ? st.effect.power!.does : "Getting ready again...", x + 20, b + 28, 16, ready || this.s.power > 0 ? 0xf2e3c4 : 0xa89878, false, pw - 40); d.style.lineHeight = 19; }
     if (this.paused && this.phase === "field") { const p = this.txt("PAUSED: give your orders, then carry on", 0, fy + fh - 44, 24, 0xffffff, true, 0, 6); p.x = mx + fw / 2 - p.width / 2; }
-    if (this.phase === "field") { const hint = this.fit(this.txt(pad ? "Stick: move     A: pick, attack or go     RB: next company     Y: trick     X: pause" : device.taps ? "Tap a blue company, then where it should go, or who to attack" : "Arrows: move     Enter: pick, attack or go     Tab: next company     R: trick     Space: pause", 0, h - my - 24, 17, 0xfff4dc, true, 0, 4), fw - 10); hint.x = mx + fw / 2 - hint.width / 2; }
+    if (this.phase === "field") { const hint = this.fit(this.txt(pad ? "Stick: move     A: pick, attack or go     RB: next company     Y: trick     X: pause" : device.taps ? "Tap a blue company, then where it should go, or who to attack" : "Arrows: move     Enter: pick, attack or go     Tab: next company     R: trick     Space: pause", 0, h - my - 24, 17, 0xfff4dc, true, 0, 4), fw - 10); hint.x = mx + fw / 2 - hint.width / 2; this.panel.addChildAt(new Graphics().roundRect(hint.x - 10, hint.y - 3, hint.width + 20, hint.height + 6, 8).fill({ color: 0x1a120c, alpha: 0.72 }), 0); }
   }
   private card(c: Company, x: number, y: number, w: number, h: number): void {
     const on = c.id === this.sel, g = new Graphics().roundRect(x, y, w, h, 9).fill({ color: on ? 0x5a4420 : 0x241c14 }).stroke({ color: on ? GOLD : 0x5a4a2c, width: on ? 3 : 1.5 }); g.eventMode = "static"; g.cursor = "pointer";
