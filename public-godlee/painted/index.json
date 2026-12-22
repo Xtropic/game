@@ -480,7 +480,7 @@
     "r": [
      0,
      0,
-     283,
+     286,
      330
     ]
    },
@@ -489,9 +489,9 @@
     "still": true,
     "file": "humdrum-folk.webp",
     "r": [
-     285,
+     288,
      0,
-     283,
+     274,
      330
     ]
    },
@@ -500,7 +500,7 @@
     "still": true,
     "file": "humdrum-folk.webp",
     "r": [
-     852,
+     886,
      0,
      288,
      297
@@ -511,7 +511,7 @@
     "still": true,
     "file": "humdrum-folk.webp",
     "r": [
-     1336,
+     1370,
      0,
      105,
      110
@@ -522,9 +522,9 @@
     "still": true,
     "file": "humdrum-folk.webp",
     "r": [
-     570,
+     564,
      0,
-     280,
+     320,
      330
     ]
    },
@@ -532,10 +532,10 @@
     "file": "gurgle-folk.webp",
     "h": 1.4,
     "r": [
-     1273,
      0,
-     158,
-     422
+     0,
+     124,
+     330
     ]
    },
    "gg-prof": {
@@ -548,8 +548,8 @@
     "still": true,
     "file": "gurgle-folk.webp",
     "r": [
-     995,
-     510,
+     560,
+     332,
      192,
      174
     ]
@@ -559,8 +559,8 @@
     "still": true,
     "file": "gurgle-folk.webp",
     "r": [
-     1189,
-     510,
+     754,
+     332,
      249,
      144
     ]
@@ -570,8 +570,8 @@
     "still": true,
     "file": "gurgle-folk.webp",
     "r": [
-     1440,
-     510,
+     1005,
+     332,
      100,
      110
     ]
@@ -596,10 +596,10 @@
     "still": true,
     "file": "gurgle-folk.webp",
     "r": [
-     1433,
+     692,
      0,
-     307,
-     249
+     412,
+     330
     ]
    },
    "gg-sealmum": {
@@ -607,8 +607,8 @@
     "still": true,
     "file": "gurgle-folk.webp",
     "r": [
-     309,
-     510,
+     0,
+     332,
      307,
      249
     ]
@@ -618,10 +618,10 @@
     "still": true,
     "file": "gurgle-folk.webp",
     "r": [
-     618,
-     510,
-     124,
-     201
+     1520,
+     0,
+     313,
+     330
     ]
    },
    "mw-twig": {
@@ -633,10 +633,10 @@
     "still": true,
     "file": "muddlewood-folk.webp",
     "r": [
-     1167,
      0,
-     326,
-     230
+     0,
+     340,
+     330
     ]
    },
    "mw-whisper": {
@@ -644,17 +644,17 @@
     "still": true,
     "file": "muddlewood-folk.webp",
     "r": [
+     691,
      0,
-     332,
-     240,
-     211
+     287,
+     330
     ]
    },
    "mw-nutter": {
     "file": "muddlewood-folk.webp",
     "h": 1.85,
     "r": [
-     316,
+     1296,
      0,
      153,
      320
@@ -664,7 +664,7 @@
     "file": "muddlewood-folk.webp",
     "h": 1.7,
     "r": [
-     172,
+     1152,
      0,
      142,
      330
@@ -675,7 +675,7 @@
     "still": true,
     "file": "humdrum-folk.webp",
     "r": [
-     1142,
+     1176,
      0,
      192,
      230
@@ -686,10 +686,10 @@
     "still": true,
     "file": "muddlewood-folk.webp",
     "r": [
-     1495,
+     342,
      0,
-     326,
-     230
+     347,
+     330
     ]
    },
    "mw-post": {
@@ -697,8 +697,8 @@
     "still": true,
     "file": "muddlewood-folk.webp",
     "r": [
-     1823,
-     0,
+     232,
+     332,
      192,
      230
     ]
@@ -707,7 +707,7 @@
     "file": "muddlewood-folk.webp",
     "h": 1.35,
     "r": [
-     0,
+     980,
      0,
      170,
      330
@@ -718,7 +718,7 @@
     "still": true,
     "file": "muddlewood-folk.webp",
     "r": [
-     242,
+     426,
      332,
      249,
      153
@@ -729,7 +729,7 @@
     "still": true,
     "file": "muddlewood-folk.webp",
     "r": [
-     493,
+     677,
      332,
      249,
      153
@@ -740,7 +740,7 @@
     "still": true,
     "file": "muddlewood-folk.webp",
     "r": [
-     471,
+     1451,
      0,
      230,
      288
@@ -751,7 +751,7 @@
     "still": true,
     "file": "muddlewood-folk.webp",
     "r": [
-     703,
+     1683,
      0,
      230,
      288
@@ -762,8 +762,8 @@
     "still": true,
     "file": "muddlewood-folk.webp",
     "r": [
-     935,
      0,
+     332,
      230,
      288
     ]
@@ -3350,10 +3350,10 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     330,
      0,
-     363,
-     420
+     0,
+     285,
+     330
     ]
    },
    "bd-grumbleice": {
@@ -3361,10 +3361,10 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     695,
+     287,
      0,
-     363,
-     420
+     422,
+     330
     ]
    },
    "bd-moss": {
@@ -3372,10 +3372,10 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     391,
-     424,
-     367,
-     407
+     711,
+     0,
+     318,
+     330
     ]
    },
    "bd-moth": {
@@ -3383,10 +3383,10 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     1060,
+     1031,
      0,
-     408,
-     420
+     372,
+     330
     ]
    },
    "bd-wing": {
@@ -3394,10 +3394,10 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     1470,
+     1405,
      0,
-     434,
-     420
+     257,
+     330
     ]
    },
    "bd-beetle": {
@@ -3405,10 +3405,10 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
+     1664,
      0,
-     424,
-     389,
-     420
+     368,
+     330
     ]
    },
    "bd-sledge": {
@@ -3416,8 +3416,8 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     1050,
-     424,
+     549,
+     332,
      172,
      115
     ]
@@ -3427,8 +3427,8 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     760,
-     424,
+     259,
+     332,
      288,
      163
     ]
@@ -3438,10 +3438,10 @@
     "still": true,
     "file": "glitterway-folk.webp",
     "r": [
-     123,
-     0,
-     205,
-     422
+     97,
+     332,
+     160,
+     330
     ]
    },
    "bd-cutter": {
@@ -3449,9 +3449,9 @@
     "h": 1.9,
     "r": [
      0,
-     0,
-     121,
-     422
+     332,
+     95,
+     330
     ]
    },
    "hs-winnie": {
@@ -3610,7 +3610,7 @@
     "r": [
      1211,
      0,
-     324,
+     264,
      330
     ]
    },
@@ -3619,7 +3619,7 @@
     "still": true,
     "file": "kettle-folk.webp",
     "r": [
-     1537,
+     1477,
      0,
      321,
      330
@@ -3632,7 +3632,7 @@
     "r": [
      0,
      332,
-     352,
+     311,
      330
     ]
    },
@@ -3641,7 +3641,7 @@
     "still": true,
     "file": "kettle-folk.webp",
     "r": [
-     637,
+     596,
      332,
      275,
      330
@@ -3652,7 +3652,7 @@
     "still": true,
     "file": "kettle-folk.webp",
     "r": [
-     1108,
+     1067,
      332,
      100,
      110
@@ -3663,7 +3663,7 @@
     "still": true,
     "file": "kettle-folk.webp",
     "r": [
-     1210,
+     1169,
      332,
      105,
      105
@@ -3673,7 +3673,7 @@
     "file": "kettle-folk.webp",
     "h": 1.85,
     "r": [
-     354,
+     313,
      332,
      118,
      330
@@ -3683,7 +3683,7 @@
     "file": "kettle-folk.webp",
     "h": 1.85,
     "r": [
-     474,
+     433,
      332,
      161,
      330
@@ -4151,10 +4151,10 @@
     "still": true,
     "file": "gurgle-folk.webp",
     "r": [
-     501,
+     126,
      0,
-     384,
-     451
+     281,
+     330
     ]
    },
    "gg-wicklit": {
@@ -4162,10 +4162,10 @@
     "still": true,
     "file": "gurgle-folk.webp",
     "r": [
-     887,
+     409,
      0,
-     384,
-     451
+     281,
+     330
     ]
    },
    "mm-mahin": {
@@ -4207,10 +4207,10 @@
     "still": true,
     "file": "morning-folk.webp",
     "r": [
-     1306,
+     459,
      0,
-     288,
-     288
+     292,
+     330
     ]
    },
    "mm-simurgh": {
@@ -4218,7 +4218,7 @@
     "still": true,
     "file": "morning-folk.webp",
     "r": [
-     459,
+     753,
      0,
      276,
      330
@@ -4229,7 +4229,7 @@
     "still": true,
     "file": "morning-folk.webp",
     "r": [
-     737,
+     1031,
      0,
      290,
      330
@@ -4240,10 +4240,10 @@
     "still": true,
     "file": "morning-folk.webp",
     "r": [
-     1596,
+     1323,
      0,
-     288,
-     288
+     275,
+     330
     ]
    },
    "mm-mirrorback": {
@@ -4251,10 +4251,10 @@
     "still": true,
     "file": "morning-folk.webp",
     "r": [
+     1600,
      0,
-     332,
-     288,
-     230
+     398,
+     330
     ]
    },
    "mm-cart": {
@@ -4262,7 +4262,7 @@
     "still": true,
     "file": "morning-folk.webp",
     "r": [
-     416,
+     403,
      332,
      100,
      134
@@ -4273,8 +4273,8 @@
     "still": true,
     "file": "morning-folk.webp",
     "r": [
-     1029,
      0,
+     332,
      275,
      330
     ]
@@ -4306,7 +4306,7 @@
     "still": true,
     "file": "kettle-folk.webp",
     "r": [
-     914,
+     873,
      332,
      192,
      172
@@ -4317,8 +4317,8 @@
     "still": true,
     "file": "gurgle-folk.webp",
     "r": [
-     744,
-     510,
+     309,
+     332,
      249,
      192
     ]
@@ -4353,7 +4353,7 @@
     "still": true,
     "file": "morning-folk.webp",
     "r": [
-     290,
+     277,
      332,
      124,
      192
@@ -4364,10 +4364,10 @@
     "still": true,
     "file": "gurgle-folk.webp",
     "r": [
+     1106,
      0,
-     510,
-     307,
-     249
+     412,
+     330
     ]
    },
    "gc-bootle": {
@@ -4375,10 +4375,10 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     570,
      0,
-     462,
-     589
+     0,
+     352,
+     330
     ]
    },
    "gc-crew": {
@@ -4386,10 +4386,10 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     1034,
+     354,
      0,
-     462,
-     589
+     352,
+     330
     ]
    },
    "gc-crew2": {
@@ -4397,10 +4397,10 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     1498,
+     708,
      0,
-     462,
-     589
+     352,
+     330
     ]
    },
    "gc-captain": {
@@ -4408,10 +4408,10 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
+     1062,
      0,
-     0,
-     568,
-     600
+     312,
+     330
     ]
    },
    "gc-parrot": {
@@ -4419,10 +4419,10 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
+     1376,
      0,
-     602,
-     434,
-     420
+     282,
+     330
     ]
    },
    "gc-globe": {
@@ -4430,8 +4430,8 @@
     "still": true,
     "file": "countess-folk.webp",
     "r": [
-     436,
-     602,
+     1660,
+     0,
      144,
      163
     ]
@@ -4501,6 +4501,11 @@
      249,
      211
     ]
+   },
+   "bd-mammoth": {
+    "file": "bd-mammoth.webp",
+    "h": 5.6,
+    "still": true
    }
   }
  },

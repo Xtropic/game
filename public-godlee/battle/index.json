@@ -722,7 +722,8 @@
  "bd-rimewing": {
   "file": "bd-rimewing.webp",
   "rig": "beast",
-  "h": 30
+  "h": 30,
+  "left": true
  },
  "bd-rimebeetle": {
   "file": "bd-rimebeetle.webp",
@@ -1181,10 +1182,9 @@
   "h": 26,
   "left": true
  },
- "mm-beetle": {
-  "file": "mm-beetle.webp",
+ "mm-dustling": {
+  "file": "mm-dustling.webp",
   "rig": "beast",
-  "h": 24,
-  "left": true
+  "h": 30
  }
 }
