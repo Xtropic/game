@@ -82,6 +82,8 @@ export class Input {
 
   press(a: Action): void { if (!this.held.has(a)) this.queued.add(a); this.held.add(a); }
   release(a: Action): void { this.held.delete(a); }
+  /** Still held down (after the page lost sight of it for a moment): no fresh press. */
+  hold(a: Action): void { this.held.add(a); }
   /** A held button repeating (a pad's direction held down in a list): counts as a fresh press, stays held. */
   repeat(a: Action): void { this.queued.add(a); this.held.add(a); }
 

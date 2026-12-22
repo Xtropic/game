@@ -106,16 +106,17 @@ export class Atmosphere {
   setMap(map: WorldMap): void {
     this.map = map; this.motes = [];
     this.lamps = []; this.fires = []; this.warmWater = []; this.water = []; this.grass = [];
-    const warm = WARM.has(map.file.id);
+    const warm = WARM.has(map.file.id) || !!map.file.warm; for (const v of map.file.vents ?? []) for (let i = 0; i < 9; i++) this.warmWater.push(v);
     for (let ty = 0; ty < map.height; ty++) for (let tx = 0; tx < map.width; tx++) {
-      const k = map.kindAt(tx, ty); if (!k) continue;
-      const l = LAMPS[k];
+      const k = map.file.states ? map.baseAt(tx, ty) : map.kindAt(tx, ty); if (!k) continue; // an adventure place's lava and floods are drawn (and glint) by themselves
+      const l = k === "boiler" && map.file.id.startsWith("gl-eg-") ? undefined : LAMPS[k]; // Emberglen's hot pools steam, but they don't glow
       if (l && !(k === "townground" && !map.file.world) && !(k === "cave" && !UNDER.has(map.file.id))) {
         // a lit window sits just above its door; everything else glows from its middle
         this.lamps.push({ ...l, x: tx * TILE + 8, y: ty * TILE + (k === "door" ? 2 : 8), seed: hash(tx, ty) * 100 });
       }
       if (k === "campfire" || k === "fire") this.fires.push([tx, ty]);
       if (WATER.has(k)) { this.water.push([tx, ty]); if (warm) this.warmWater.push([tx, ty]); }
+      if (k === "boiler" && /^gl-(ch|eg)-/.test(map.file.id)) this.warmWater.push([tx, ty]); // Clanghammer's vents and kettles, Emberglen's hot pools
       if (k === "wetfloor" && warm && hash(tx, ty) > 0.85) this.warmWater.push([tx, ty]);
       if (GRASSY.has(k)) this.grass.push([tx, ty]);
     }
@@ -138,6 +139,9 @@ export class Atmosphere {
   }
 
   private lamp = 0;
+  /** Nothing glints: the channels here are dry. */
+  dry(): void { this.water = []; this.warmWater = []; }
+
   /** The story's light for this map, re-read on every refresh. */
   setLight(light: string): void {
     const id = this.map?.file.id ?? "";
@@ -155,7 +159,7 @@ export class Atmosphere {
   /** Each frame: the lamps flicker, the air moves, the darkness is redrawn around the camera. */
   update(dt: number, t: number, renderer: Renderer, hero: { x: number; y: number }, view: { x: number; y: number; w: number; h: number }): void {
     const map = this.map; if (!map) return;
-    const pad = map.file.dark ? EDGE : 0, W = map.width * TILE + 2 * pad, H = map.height * TILE + 2 * pad, d = this.mode.dark; // a cave's painting goes on past its edges, and so must the dark
+    const pad = map.file.dark ? EDGE : map.file.id.startsWith("gl-") ? 4 * TILE : 0, W = map.width * TILE + 2 * pad, H = map.height * TILE + 2 * pad, d = this.mode.dark; // a painted place goes on past its edges, and so must the dark
     this.vignette.alpha = d ? 0.35 + d.alpha * 0.45 : this.mode.outdoor ? 0.22 : 0.4;
     // ---- the dark, with a hole for every lamp ----
     if (d) {
@@ -216,7 +220,7 @@ export class Atmosphere {
     const a = this.air.clear(), s = this.sparks.clear();
     // the tint of day, snow or ash
     const tint = this.mode.tint;
-    if (tint && this.map) a.rect(0, 0, this.map.width * TILE, this.map.height * TILE).fill({ color: tint.color, alpha: tint.alpha });
+    if (tint && this.map) a.rect(-64, -64, this.map.width * TILE + 128, this.map.height * TILE + 128).fill({ color: tint.color, alpha: tint.alpha });
     // glints on open water, where the camera is
     const night = !!this.mode.dark && this.mode.dark.alpha > 0.5;
     for (const [tx, ty] of this.water) {

@@ -1,5 +1,8 @@
+import { landing } from "../core/landing";
 import { GODLEE, HERO, PARTNER } from "../edition/edition";
+import { CITIES } from "../edition/cities";
 import { capWorn, newCaps } from "../edition/caps";
+import { lastHat } from "../edition/hats";
 // Exploring: the pixel-art world at 320 x 180 scaled by a whole number, with the dialogue box and HUD drawn in
 // HD on top. What happens here comes from the story data: who is where, what they say, what stepping on a door
 // or singing near a kith does. The scene only moves people about and shows things; StoryRunner decides.
@@ -9,10 +12,11 @@ import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { FUNNY, sfx, trackFor } from "../audio/music";
 import { CompanyPanel, JoinCards, glKindOf, joinerFor } from "../ui/joinCard";
 import { LORE, PET_NAMES } from "../kith/lore";
+import { PAL_COVER, foughtTogether } from "../kith/compat";
 import companions from "../../data/kith/companions.json";
 import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
-import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
+import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, compatWith, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
 import { paintedHeight, paintedImage, paintedLeft } from "../battle/painted";
 import { hqBattle, hqLevel, syncHq, towerScouting, yardBonus } from "../edition/hq";
 import { LANDS, REALM, REALMS, canBetray, garrisonOf, kingdomDay, kingdomOpen, owner, spireArmy, strength } from "../edition/kingdom";
@@ -28,7 +32,7 @@ import { bakeMap } from "../art/tiles";
 import { pixelTexture } from "../art/pixel";
 import { arrival, closedAt, findsNow, wayAt, wayBlocker, wayOpen, wayWhy } from "./gates";
 import { MAPS } from "./content";
-import { Floods, aimNow, distances, placed, pushTo, resetPlace, slideFrom, slippery, statesOn } from "./adventure";
+import { Aurora, Beams, Floods, aimNow, distances, placed, pushTo, resetPlace, slideFrom, slideTo, slippery, statesOn } from "./adventure";
 import { Winds } from "./wind";
 
 /** Where a town's map stands on the world map (its place there shares the map's id, less any "town-"), for its 3D surroundings. */
@@ -57,6 +61,8 @@ import { BasePanel } from "../ui/basePanel";
 import { TrainingScene } from "../ui/trainingScene";
 import { DerbyScene } from "../ui/derbyScene";
 import { LeafScene, LightScene, PottleScene, ShadowScene, WhyScene } from "../ui/miniScenes";
+import { CraneScene } from "../ui/craneScene";
+import { OrganScene } from "../ui/organScene";
 import { MINIGAMES } from "../edition/minigames";
 import { IslandScene, MILESTONES } from "../ui/islandScene";
 import { FIELD_NOTES } from "../edition/fieldNotes";
@@ -65,7 +71,8 @@ import { TOWN, isTown } from "./town";
 import { train } from "../kith/training";
 import { ShopPanel } from "../ui/shopPanel";
 import { TourneyPanel } from "../ui/tourneyPanel";
-import { champions, roundBattle, type Tourney } from "../kith/tourney";
+import { NAME_MOST, NamePanel } from "../ui/namePanel";
+import { ringsClosing, rivalNews, champions, roundBattle, type Tourney } from "../kith/tourney";
 import { away as awayOn, expeditionDay } from "../kith/expedition";
 import type { Kith } from "../kith/kith";
 import { DuelScene } from "../battle/duelScene";
@@ -81,6 +88,7 @@ import { settings } from "../core/settings";
 import { CutsceneScene } from "../cutscene/cutsceneScene";
 import { CUTSCENES } from "../cutscene/scenes";
 import { newTerm } from "../story/terms";
+import { safe } from "../ui/safe";
 import { NotesPanel } from "../ui/notesPanel";
 import { GameMenu } from "../ui/gameMenu";
 import type { Slot } from "../core/save";
@@ -94,6 +102,9 @@ const WAIT_DAYS = 3;
 export const VIEW_W = 320, VIEW_H = 180;
 const WALK = 60, RUN = 104; // pixels per second
 const NO_ANCHOR = { x: 0, y: 0 };
+/** Rooms behind doors (gl-in-...), and the quarters of every city (their old town included). */
+const inRoom = (id?: string): boolean => !!id?.startsWith("gl-in-");
+const CITY_MAPS = new Set(CITIES.flatMap((c) => [...c.maps, ...c.from]));
 /** Most travelling companions beside Rhea (Ash not counted): the battle line has six places. */
 const MAX_TRAVEL = 5;
 /** Story companions who fight with their own battle moves. */
@@ -142,20 +153,28 @@ export class ExploreScene implements Scene, StoryHost {
   private paintedAt = 0;
   /** An adventure place's water and dark, drawn over the painted ground (src/world/adventure.ts). */
   private floods = new Floods();
+  private aurora = new Aurora();
   /** Wind you can see, and the blanket it carries Lee on (src/world/wind.ts). */
-  private winds = new Winds(); private windMap = "";
+  private beams = new Beams(); private winds = new Winds(); private windMap = "";
   /** Lee hopping off a ledge, riding a boat, or shoving a block: everything in `who` moves together, then done runs. */
-  private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; done: () => void } | null = null;
-  private shoving = 0;
+  private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; even?: boolean; done: () => void } | null = null;
+  private shoving = 0; private landed: [number, number] | null = null; // which way a boat was going, till they are ashore
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
-  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; sprite?: Sprite; clack: number; done: () => void } | null = null;
+  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; float: boolean; soft: boolean; who: string; clack: number; jump?: [number, number]; done: () => void } | null = null;
+  /** Seconds of shaking left after a cart lands. */ private jolt = 0;
+  /** How far the picture is tipped over just now (a map that leans). */
+  private tilt = 0;
   private eye: { x: number; y: number; back: boolean } | null = null;
+  /** After each slide on the ice, a breath before the next; which way the last one went; and when he last bumped. */
+  private iceRest = 0; private iceAcross = false; private iceBump = 0;
   /** How far each tile is from where a chasing flood starts, worked out as the chase begins. */
   private front: Map<string, number> | null = null;
   private people = new Container();
   private overlay = new Graphics();
   /** A small gold needle by the objective that points at the goal tile on this map. */
   private needle = new Graphics();
+  private paws = new Graphics();
+  private pawLine: { x: number; y: number; a: number; n: number; at: number } | null = null;
   private steamLayer = new Graphics();
   /** Light and air: lamps in the dark, embers, steam, snow, the vignette. */
   private atmos = new Atmosphere();
@@ -167,7 +186,7 @@ export class ExploreScene implements Scene, StoryHost {
   private fogCells: [number, number][] = [];
   private airAt = 0;
   private hud = new Container();
-  private wounds = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 13, fill: "#e8b8a0", lineHeight: 17, dropShadow: { color: "#000000", alpha: 0.9, blur: 3, distance: 1, angle: Math.PI / 2 } } });
+  private wounds = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 16, fill: "#e8b8a0", lineHeight: 21, dropShadow: { color: "#000000", alpha: 0.9, blur: 3, distance: 1, angle: Math.PI / 2 } } });
   private joins = new JoinCards();
   /** New critters waiting for Lee to name them (askName). */
   private nameQueue: string[] = [];
@@ -177,14 +196,15 @@ export class ExploreScene implements Scene, StoryHost {
   private base = new BasePanel();
   private shop = new ShopPanel();
   private ring = new TourneyPanel();
+  private namer = new NamePanel();
   private baseStage = "";
   /** The Guide: always on screen, glowing with a count while there's a page the player hasn't read. */
   private guideButton = new Container();
   private guideButtonBg = new Graphics();
-  private guideButtonLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 15, fontWeight: "bold", fill: "#2a1a08" } });
+  private guideButtonLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 16, fontWeight: "bold", fill: "#2a1a08" } });
   private guideShown = "";
   private teachAt = 0;
-  private menuButton = new Text({ text: "☰ Menu", style: { fontFamily: "Georgia, serif", fontSize: 15, fill: "#f2e3c4", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
+  private menuButton = new Text({ text: "☰ Menu", style: { fontFamily: "Georgia, serif", fontSize: 16, fill: "#f2e3c4", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
   private map!: WorldMap;
   private game!: Game;
   private zoom = 1;
@@ -199,7 +219,7 @@ export class ExploreScene implements Scene, StoryHost {
   private lineDone: (() => void) | null = null;
   private choiceDone: ((i: number) => void) | null = null;
   private runner!: StoryRunner;
-  private toastLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 16, fill: "#f2e3c4", wordWrap: true, wordWrapWidth: 520, dropShadow: { color: 0, distance: 1, blur: 2, alpha: 0.8 } } });
+  private toastLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: GODLEE ? 18 : 16, fill: GODLEE ? "#fff6e0" : "#f2e3c4", ...(GODLEE ? { stroke: { color: 0x2a1a08, width: 4 } } : {}), wordWrap: true, wordWrapWidth: 520, dropShadow: { color: 0, distance: 1, blur: 2, alpha: 0.8 } } });
   private toastTime = 0;
   private openKey = "";
   private objective = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: GODLEE ? 16 : 14, fill: GODLEE ? "#fff6e0" : "#e8dcc0", wordWrap: true, wordWrapWidth: 420, dropShadow: { color: 0, distance: 1, blur: 2, alpha: 0.9 } } });
@@ -211,6 +231,9 @@ export class ExploreScene implements Scene, StoryHost {
   private ended: Container | null = null;
   private lastTile = "";
   private zonesIn = new Set<number>();
+  /** Someone bounding from one place to another in a chase. */
+  private bound: { id: string; t: number; d: number; dx: number; dy: number } | null = null;
+  private hopMap: WorldMap | null = null;
   private steam = new Set<string>();
   private steamT = 0;
   private hp = 100;
@@ -224,12 +247,29 @@ export class ExploreScene implements Scene, StoryHost {
     // God Lee's painted maps are high-definition art, so the zoom needn't be a whole number: show about 9 tiles
     // of height in landscape and about 7 tiles of width in portrait, so Lee stays big on a phone as well as a TV.
     if (GODLEE && !this.map?.file.world) {
-      const z = Math.max(1, h > w ? w / (7 * TILE) : h / ((h < 500 ? 7 : isTown(this.map?.file.id ?? "") ? TOWN.tilesHigh : 9) * TILE)); // a phone on its side: closer still
+      const z = Math.max(1, h > w ? w / (7 * TILE) : h / ((h < 500 ? 7 : isTown(this.map?.file.id ?? "") ? TOWN.tilesHigh : 9) * TILE)) / (this.map?.file.wide ?? 1); // a phone on its side: closer still
       // never any dead space past a place's edges (Mathew 2026-12-11): a small room is zoomed until it fills the screen
-      const m = this.map, ap = this.painted?.apronPx ?? { x: 0, y: 0 };
+      const m = this.map, ap = this.painted?.apronPx ?? { x: 0, y: 0 }, b = this.roomBox();
+      if (b && w >= h) return Math.min(w / b.w, h / b.h, h / (6.5 * TILE)); // a room that fits is shown whole: its back wall, everyone in it and its door
       return m ? Math.max(z, w / (m.width * TILE + 2 * ap.x), h / (m.height * TILE + 2 * ap.y)) : z;
     }
     const z = h > w ? Math.max(1, Math.round(w / 190)) : Math.max(1, Math.floor(Math.min(w / VIEW_W, h / VIEW_H))); return this.map?.file.world ? Math.max(1, z - 1) : z; }
+  private roomOf: WorldMap | null = null;
+  private roomBounds: { x: number; y: number; w: number; h: number } | null = null;
+  /** The walls and floor of a small painted room, in map pixels; null outdoors, and in a hall too big to show whole. */
+  private roomBox(): { x: number; y: number; w: number; h: number } | null {
+    if (!GODLEE || !this.map || !this.painted?.apronPx.y) return null;
+    if (this.roomOf !== this.map) {
+      this.roomOf = this.map; this.roomBounds = null; const m = this.map;
+      if (Object.values(m.file.legend).includes("iwall")) {
+        let x0 = m.width, x1 = 0, y0 = m.height, y1 = 0;
+        for (let y = 1; y < m.height - 1; y++) for (let x = 1; x < m.width - 1; x++) if (m.kindAt(x, y) !== "iwall") { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+        const w = x1 - x0 + 3, h = y1 - y0 + 4; // a wall each side, two tiles of back wall, and the doorway
+        if (x1 >= x0 && w <= 18 && h <= 11.5) this.roomBounds = { x: (x0 - 1) * TILE, y: (y0 - 2) * TILE, w: w * TILE, h: h * TILE };
+      }
+    }
+    return this.roomBounds;
+  }
   private regionNow: string | null = null;
   private untilEncounter = 0;
   private fog = new Graphics();
@@ -241,9 +281,9 @@ export class ExploreScene implements Scene, StoryHost {
   /** Always on screen once Thornwick is Rhea's: a big gold Ledger button (L), pulsing until she first opens it. */
   private ledgerButton = new Container();
   private ledgerButtonBg = new Graphics();
-  private ledgerButtonLabel = new Text({ text: "\u{1F4D6} Ledger [L]", style: { fontFamily: "Georgia, serif", fontSize: 13, fontWeight: "bold", fill: "#2a1a08" } });
-  private ledgerNew = new Text({ text: "NEW", style: { fontFamily: "Georgia, serif", fontSize: 10, fontWeight: "bold", fill: "#ffffff", stroke: { color: 0xa02010, width: 3 } } });
-  private placeLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 15, fill: "#f6ecd4", fontStyle: "italic", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 1 } } });
+  private ledgerButtonLabel = new Text({ text: "\u{1F4D6} Ledger [L]", style: { fontFamily: "Georgia, serif", fontSize: 16, fontWeight: "bold", fill: "#2a1a08" } });
+  private ledgerNew = new Text({ text: "NEW", style: { fontFamily: "Georgia, serif", fontSize: 12, fontWeight: "bold", fill: "#ffffff", stroke: { color: 0xa02010, width: 3 } } });
+  private placeLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 15, fill: "#fff6e0", fontStyle: "italic", ...(GODLEE ? { stroke: { color: 0x2a1a08, width: 4 } } : {}), dropShadow: { color: 0, distance: 1, blur: 3, alpha: 1 } } });
   private banner = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 20, fill: "#f2e3c4", align: "center", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
   private bannerTime = 0;
   /** Random numbers for chance meetings; tests can replace it to make them predictable. */
@@ -263,10 +303,10 @@ export class ExploreScene implements Scene, StoryHost {
     this.game = game;
     this.runner = new StoryRunner(this.story, this);
     if (!this.flags.stage) this.beginStory();
-    this.world.addChild(this.ground, this.floods.under, this.steamLayer, this.people, this.floods.over, this.winds.view, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
-    this.view.addChild(this.world, this.hud);
+    this.world.addChild(this.ground, this.floods.under, this.steamLayer, this.paws, this.people, this.floods.over, this.beams.view, this.winds.view, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
+    this.view.addChild(this.world, this.aurora.view, this.hud);
     this.dialog = new DialogueBox(game.voices, (id) => game.buildFor(id));
-    this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view);
+    this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view, this.namer.view);
     this.hud.addChild(this.joins.view); // a new friend's card shows over the ledger too (a baby born in the pens)
     this.menuButton.eventMode = "static"; this.menuButton.cursor = "pointer"; this.menuButton.alpha = 0.8;
     this.menuButton.on("pointertap", () => { if (this.free()) this.openMenu(); });
@@ -291,6 +331,7 @@ export class ExploreScene implements Scene, StoryHost {
     const s = this.start ?? {};
     const sp = this.story.start;
     this.load(s.map && this.maps[s.map] ? s.map : sp.map, s.x, s.y, s.facing ?? sp.facing);
+    if (s.x != null && s.y != null) Object.assign(this.player, landing(this.map, s.x, s.y, BOX, this.map.file.world ? null : [...this.story.zones.filter((z) => z.map === s.map).map((z) => z.area), ...this.story.steps.filter((q) => q.map === s.map).map((q) => [...q.at, ...q.at])])); // the place may have been redrawn since this save
     const fl = String(this.flags.follow ?? ""); if (fl) this.follow(fl.split(","));
     this.checkJoins(true);
     // a save made at the old end of the prologue carries straight on into the story, as it would now
@@ -313,11 +354,11 @@ export class ExploreScene implements Scene, StoryHost {
   /** Puts the player on a map, at pixel x, y (or the map's spawn), and rebuilds what's shown. */
   private load(id: string, x?: number, y?: number, facing?: Facing): void {
     const file = this.maps[id]; if (!file) throw new Error(`no map ${id}`);
-    if (this.map && this.map.file.id !== id) sfx.door();
+    const from = this.map?.file.id; if (from && from !== id) sfx.door();
     if (file.rest && this.map && this.map.file.id !== id) queueMicrotask(() => this.rest(file.name));
     this.map = new WorldMap(withWorks(file, this.flags)); this.works = worksKey(this.flags);
-    resetPlace(file, this.story.actors, this.flags); this.slip = slippery(file); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.front = null;
-    this.atmos.setMap(this.map);
+    if (this.loaded) resetPlace(file, this.story.actors, this.flags); this.loaded = true; /* not when a saved game opens: his cart, raft or crate must be just where he left it, or he could be stranded */ this.slip = slippery(file); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.looking = null; this.front = null;
+    this.atmos.setMap(this.map); if (id === "gl-garden" && !this.flags.glQanat) this.atmos.dry();
     if (id === "thornwick" && raidDue(this.flags)) setTimeout(() => this.raidNow(), 1500);
     if (file.world) { const m = this.map; m.closed = (tx, ty) => closedAt(m, tx, ty, this.flags); }
     else {
@@ -331,9 +372,9 @@ export class ExploreScene implements Scene, StoryHost {
     this.ground.texture?.destroy(true);
     this.ground.texture = pixelTexture(bakeMap(this.map, { burnt: id === "larkfold" && !!this.flags.ash }));
     this.setPainted(id);
-    this.trail = []; this.steam.clear(); this.hp = 100; this.zonesIn.clear(); this.settle = true;
+    this.runaways.clear(); this.trail = []; this.pawLine = null; this.steam.clear(); this.hp = 100; this.zonesIn.clear(); this.settle = true;
     this.regionNow = this.currentRegion();
-    if (file.world && this.game?.flags) this.showBanner(file.name);
+    if ((file.world || (from !== id && !inRoom(from) && CITY_MAPS.has(id))) && this.game?.flags) this.showBanner(file.name); // each quarter of a city says its name as Lee walks in
     if (this.regionNow && this.game?.flags && REGIONS[this.regionNow]?.kind === "hidden") this.enterRegion(this.regionNow); // arriving straight into a hidden land finds it
     if (this.untilEncounter <= 0) this.untilEncounter = this.encounterGap();
     this.lastTile = this.tileKey();
@@ -343,14 +384,16 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   /** God Lee: swap the baked tiles for the place's painting once its pictures have loaded. */
-  private setPainted(id: string): void {
+  private setPainted(id: string, again = 0): void {
     this.clearFigs();
+    const def = GODLEE ? paintedMap(id) : undefined;
     if (this.painted?.ready && this.paintedId === id) return; // the same place again (caught by the wave, back to the start): its painting is still up
     this.paintedId = id;
     if (this.painted) { this.painted.destroy(); this.painted = null; }
     this.ground.visible = true; this.world.renderable = true;
-    const def = GODLEE ? paintedMap(id) : undefined; if (!def) return;
-    const place = new PaintedPlace(def, this.map.width * TILE, this.map.height * TILE); this.painted = place;
+    if (!def) return;
+    const sky = def.sky !== false && !def.cave && !Object.values(this.map.file.legend).includes("iwall"); // no cloud shadows in a room or under the ground
+    const place = new PaintedPlace(def, this.map.width * TILE, this.map.height * TILE, sky); this.painted = place;
     if (isTown(id)) place.people = TOWN.people;
     // never flash the old pixel tiles while the painting loads (Mathew 2026-12-11): the world stays dark until it's ready
     // (or, if a picture never arrives, the tiles come back after a while rather than leaving a black screen)
@@ -364,9 +407,11 @@ export class ExploreScene implements Scene, StoryHost {
       this.world.addChildAt(place.under, this.world.getChildIndex(this.ground) + 1);
       this.world.addChildAt(place.over, this.world.getChildIndex(this.people) + 1);
       for (const d of place.depth) this.people.addChild(d.view);
+      if (this.roomBox()) place.under.addChildAt(new Graphics().rect(-2000, -2000, 6000, 6000).fill(0x16110e), 0); // the dark of the rest of the house, as far as the screen goes
+      { const b = this.roomBox(); if (b) place.carryWalls(b); }
       if (place.def.apron && this.screen.w) { this.zoom = this.zoomFor(this.screen.w, this.screen.h); this.world.scale.set(this.zoom); } // the apron changes what fills the screen
       this.refresh();
-    }).catch(() => { clearTimeout(giveUp); if (this.painted === place) { this.painted = null; this.world.renderable = true; } });
+    }).catch(() => { clearTimeout(giveUp); if (this.painted !== place) return; this.painted = null; if (again < 2) { setTimeout(() => { if (!this.painted && this.map.file.id === id) this.setPainted(id, again + 1); }, 400); return; } this.world.renderable = true; }); // a picture that failed gets another try before the old tiles are shown
   }
   private dropFig(sp: Sprite): void { const f = this.figs.get(sp); if (f) { f.view.destroy({ children: true }); this.figs.delete(sp); } }
   private clearFigs(): void { for (const [sp, f] of this.figs) { f.view.destroy({ children: true }); sp.renderable = true; } this.figs.clear(); }
@@ -402,6 +447,7 @@ export class ExploreScene implements Scene, StoryHost {
   private restate(): void {
     const f = this.map.file, on = statesOn(f, this.where());
     this.map.apply(on); if (this.floods.show(this.map, on)) sfx.water();
+    if (this.beams.show((f.beams ?? []).filter((q) => holds(q.when, this.where())), f.id)) FUNNY.ding?.();
     if (this.winds.show((f.winds ?? []).filter((q) => holds(q.when, this.where())), this.windMap !== f.id)) FUNNY.wind(); this.windMap = f.id;
     this.painted?.setSome((c) => holds(c, this.where())); this.atmos.lit((f.lights ?? []).filter((l) => holds(l.when, this.where())));
     if (!f.states?.length) return;
@@ -418,19 +464,22 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && this.flags.glGodLee && (this.game.gear.rhea?.tier ?? 0) < NAMED) {
       const l = this.game.gear.rhea ?? { tier: 0 }; this.game.gear.rhea = { ...l, tier: NAMED, branch: l.branch ?? "reaper" };
     }
+    const were = new Set(this.shown.map((s) => s.a.id)), here = this.hopMap === this.map; this.hopMap = this.map; // on this same map a moment ago
     for (const s of this.shown) { this.dropFig(s.sprite); s.sprite.destroy(); }
     this.shown = [];
     for (const t of this.shopSigns) t.destroy(); this.shopSigns = [];
     const staged = new Set<string>(); // party members a scene has placed somewhere on this map (brannoc-dawn): their follower steps aside
     for (const a0 of [...this.story.actors, ...this.findActors()]) {
-      const a = placed(a0, this.flags);
-      if (a.map !== this.map.file.id || !holds(a.when, this.where())) continue;
+      const a1 = placed(a0, this.flags);
+      if (a1.map !== this.map.file.id || !holds(a1.when, this.where())) continue;
+      const a = a1.flee ? { ...a1, ...this.runaway(a1).at } : a1;
       if (this.followers.some((f) => f.id === a.id)) continue;
       staged.add(a.id.split("-")[0]);
       const frames = this.sheet(a.look === "glint" ? "elder" : a.look);
       const sprite = new Sprite(a.look === "note" ? this.noteTex : a.look === "glint" ? this.glintTex : frames.down[0]);
       this.placeActor(sprite, a);
       this.people.addChild(sprite); this.shown.push({ a, sprite, frames });
+      if (a.from && here && !were.has(a.id)) { const dx = (a.from[0] - a.x) * TILE, dy = (a.from[1] - a.y) * TILE; this.bound = { id: a.id, t: 0, d: Math.max(0.5, Math.hypot(dx, dy) / 190), dx, dy }; }
       if (GODLEE && (a as Actor & { trader?: boolean }).trader) {
         const sign = new Text({ text: "SHOP", style: { fontFamily: "Georgia, serif", fontSize: 6, fontWeight: "bold", fill: "#ffd451", stroke: { color: 0x3a2208, width: 2 } }, resolution: 8 });
         sign.anchor.set(0.5, 1); sign.x = a.x * TILE + TILE / 2; sign.y = a.y * TILE - TILE * 0.88; sign.zIndex = 1e6;
@@ -441,9 +490,9 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.player.sprite.parent) this.people.addChild(this.player.sprite);
     const stage = String(this.flags.stage ?? "");
     this.objective.text = this.objectiveFor(stage);
-    const aim = aimNow(this.map.file, this.where()); this.goal = aim ? aim.at ?? null : goalFor(this.story, this.where()); // an adventure place points at what to try next
+    const aim = aimNow(this.map.file, this.where()); this.goal = aim ? aim.at ?? null : goalFor(this.story, this.where()); // an adventure place says what to try next
     this.chapter.text = this.flags.rank && this.flags.hero !== "corran" ? String(this.flags.rank) : "";
-    if (this.game.width) this.chapter.x = this.game.width - this.chapter.width - 16;
+    if (this.game.width) this.chapter.x = this.game.width - this.chapter.width - this.edge.x - 8;
     this.atmos.setLight(String(this.flags.light ?? "day"));
     this.restate();
     this.drawFog();
@@ -559,29 +608,36 @@ export class ExploreScene implements Scene, StoryHost {
     this.atmos.resize(w, h);
     this.w3?.resize(w, h);
     this.dialog.resize(w, h); this.joins.resize(w, h);
-    this.objective.x = 16; this.objective.y = 12; this.objective.style.wordWrapWidth = Math.min(420, w - 180);
-    this.chapter.x = w - this.chapter.width - 16; this.chapter.y = 12;
-    this.meter.x = w - 160; this.meter.y = 34;
-    this.toastLabel.x = 16; this.toastLabel.y = 56; this.toastLabel.style.wordWrapWidth = Math.min(520, w - 32);
-    this.wounds.x = 16; this.wounds.y = h - 44;
-    this.menuButton.x = w - this.menuButton.width - 16; this.menuButton.y = h - 32;
-    this.guideShown = ""; // re-place the Guide button
-    this.ledgerButton.x = w - this.ledgerButtonBg.width - 16; this.ledgerButton.y = h - 66;
-    this.menu.resize(w, h); this.base.resize(w, h); this.shop.resize(w, h); this.ring.resize(w, h);
+    this.placeHud();
+    this.menu.resize(w, h); this.base.resize(w, h); this.shop.resize(w, h); this.ring.resize(w, h); this.namer.resize(w, h);
     this.banner.x = w / 2; this.banner.y = 64;
     this.cover.clear().rect(0, 0, w, h).fill(0x000000); this.cover.alpha = 0;
     this.caption.style.wordWrapWidth = Math.min(640, w - 40); this.caption.anchor.set(0.5); this.caption.x = w / 2; this.caption.y = h / 2; this.caption.alpha = 0;
     if (this.ended instanceof Text) { this.ended.x = w / 2; this.ended.y = h / 2; }
   }
 
+  /** The words over the map, clear of the edges a TV may cut off (src/ui/safe.ts). */
+  private placeHud(): void {
+    const { w, h } = this.screen, m = this.edge = safe(w, h), x = m.x + 8, right = w - x;
+    this.objective.y = m.y + 4; this.objective.style.wordWrapWidth = Math.min(420, w - 180);
+    this.chapter.x = right - this.chapter.width; this.chapter.y = m.y + 4;
+    this.meter.x = w - m.x - 152; this.meter.y = m.y + 26;
+    this.toastLabel.x = x; this.toastLabel.style.wordWrapWidth = Math.min(520, right - x);
+    this.wounds.x = x; this.wounds.y = h - m.y - 46;
+    this.menuButton.x = right - this.menuButton.width; this.menuButton.y = h - m.y - 24;
+    this.ledgerButton.x = right - this.ledgerButtonBg.width; this.ledgerButton.y = h - m.y - 64;
+    this.guideShown = ""; // re-place the Guide button
+  }
+  private edge = { x: 8, y: 8 };
+
   /** The music that fits where the hero is now. */
-  musicNow(): string { return this.ended ? "home" : trackFor(this.map.file.id, this.map.file.music, String(this.flags.scene ?? ""), this.story.moods?.stages[String(this.flags.stage ?? "")], this.flags); }
+  musicNow(): string { return this.ended ? "home" : trackFor(this.map.file.id, this.map.file.music, this.front ? "skirmish" : String(this.flags.scene ?? ""), this.story.moods?.stages[String(this.flags.stage ?? "")], this.flags); }
 
   snapshot(): ExploreState { return { map: this.map.file.id, x: this.player.x, y: this.player.y, facing: this.player.facing }; }
 
   /** The goal line for a stage. "<stage>?<flag>" (first set flag wins) and "<stage>@<map>" refine the plain one. */
   private objectiveFor(stage: string): string {
-    const aim = aimNow(this.map.file, this.where()); if (aim) return aim.text; // an adventure place says what to try next
+    const aim = aimNow(this.map.file, this.where()); if (aim) return aim.text.replace("{confirm}", keyFor("confirm")); // an adventure place says what to try next
     const o = this.story.objectives;
     for (const k of Object.keys(o)) if (k.startsWith(stage + "?") && this.flags[k.slice(stage.length + 1)]) return o[k];
     return o[`${stage}@${this.map.file.id}`] ?? o[stage] ?? "";
@@ -602,6 +658,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   line(who: string, name: string, text: string, done: () => void): void {
     this.lineDone = done;
+    if (GODLEE) text = text.replace("{hat}", () => lastHat(this.flags));
     // the story itself explains new words as they come up; Rhea's notebook (J) quietly keeps a note of each one
     const t = newTerm(text, (id) => !!this.flags[`learned.${id}`]);
     if (t) { this.flags[`learned.${t.id}`] = true; if (GODLEE) this.toast(`New field note: ${t.name}`); }
@@ -630,6 +687,8 @@ export class ExploreScene implements Scene, StoryHost {
       return;
     }
     if (id === "leaves") { this.game.scenes.push(new LeafScene(this.rng, (n) => { this.flags.glLeaves = n; done(); })); return; }
+    if (id === "crane") { this.game.scenes.push(new CraneScene((won) => { if (won) this.flags["won.crane"] = true; done(); })); return; }
+    if (id === "organ") { this.game.scenes.push(new OrganScene((won) => { if (won) this.flags["won.organ"] = true; done(); })); return; }
     const game = MINIGAMES.find((m) => m.id === id);
     if (!game) { done(); return; }
     const best = Number(this.flags[`rank.${id}`] ?? 0);
@@ -672,7 +731,7 @@ export class ExploreScene implements Scene, StoryHost {
     else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Left stick to walk, RT to run, A to talk. Follow the gold needle.";
     if (padState.used) t = padWords(t.replace(/\bQ \(X on a controller\)/g, "X"));
     this.toastLabel.text = t; this.toastTime = Math.max(2.6, t.length / 14); if (t.startsWith("Found")) sfx.pickup(); }
-  changed(): void { this.settled = !!this.map.file.states; if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
+  changed(): void { this.settled = !!this.map.file.states; if (this.settled) this.sceneRan = true; /* a lever pulled is kept too */ if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
 
   /** Each time the story moves on: the rank's pay and what pacts and held nations send in. A promotion says what it opens. */
   private commandTick(): void {
@@ -717,6 +776,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE) syncHq(f);
     this.save("auto"); setTimeout(() => this.rebuildWorks(), 0);
     if (raid) return [...back, raid].join(" ");
+    if (GODLEE && back.length) return [...back, out.lines.slice(0, 3).join(" ")].filter(Boolean).join("\n"); // each traveller's postcard or news on its own line, first
     const said = [...back, out.lines.length ? out.lines.slice(0, 3).join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
     return said;
   }
@@ -728,7 +788,7 @@ export class ExploreScene implements Scene, StoryHost {
       const [gs, gn] = String(f["base.waited"] ?? "").split(":"), done = gs === String(f.stage ?? "") ? Number(gn) || 0 : 0;
       if (done >= WAIT_DAYS && f.stage !== "g110") return "That's enough waiting for now. The lighthouse keeps working while Lee is away: a day passes each time the story moves on.";
       f["base.waited"] = `${String(f.stage ?? "")}:${done + 1}`;
-      return `A day passes at the lighthouse. ${this.baseWork()}`.trim();
+      return `A day passes at the lighthouse.\n${this.baseWork()}`.trim();
     }
     if (here !== "thornwick" && !here.startsWith("thornwick-")) return "You can only wait out a day at Thornwick. On the road, days pass as you travel.";
     const st = String(f.stage ?? ""), [ws, wn] = String(f["base.waited"] ?? "").split(":"), waited = ws === st ? Number(wn) || 0 : 0;
@@ -785,6 +845,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (have.includes(id) || id === "rhea" || id === "corran" && f.hero === "corran") continue;
       have.push(id);
       if (!quiet && id !== "ash") this.joins.push(joinerFor(id, game.kith, this.story.cast));
+      if (GODLEE && game.kith[id] && id !== "ash" && !equippedOf(f, "rhea") && !f["buddy.first"]) { f["buddy.first"] = true; f["buddy.rhea"] = id; } // Lee's first critter goes with him straight away
       if (GODLEE && !quiet && game.kith[id] && id !== "ash" && (!LORE.named[id] || id === "gl-starter") && !f[`named.${id}`]) this.nameQueue.push(id); // Lee names a new critter once its card has been seen
     }
     f.company = have.join(",");
@@ -795,7 +856,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** Nothing else is on screen or running: the menu can open. */
   /** The player can walk about now (for the phone's tilt and stick). */
   canWalk(): boolean { return this.free() && !this.ended; }
-  private free(): boolean { return !this.dialog.open && !this.runner.busy && !this.fading && !this.ended && !this.joins.showing && !this.company.open && !this.notes.open && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open && this.game.scenes.top === this; }
+  private free(): boolean { return !this.dialog.open && !this.runner.busy && !this.fading && !this.ended && !this.joins.showing && !this.company.open && !this.notes.open && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open && !this.namer.open && this.game.scenes.top === this; }
 
   openMenu(tab?: string): void {
     this.menu.show({
@@ -803,6 +864,7 @@ export class ExploreScene implements Scene, StoryHost {
       march: (id) => this.march(id),
       ledger: () => this.openLedger(),
       guide: (at) => openGuide(this.game, at),
+      objective: () => this.objective.text, needle: () => this.needle.width > 0, here: () => this.map.file.id,
       game: this.game, names: this.story.cast,
       travelling: () => [this.hero(), ...this.followers.map((f) => f.id)],
       inParty: () => partyOf(this.flags),
@@ -810,10 +872,12 @@ export class ExploreScene implements Scene, StoryHost {
       company: () => this.joinedIds(),
       health: () => this.health(), setHealth: (h) => this.setHealth(h),
       save: (slot) => this.save(slot),
-      load: (slot) => { const d = this.game.saves.read(slot); if (!d) return; const { version: _v, savedAt: _s, ...rest } = d; this.game.saves.write("auto", rest); location.reload(); },
+      load: (slot) => { const d = this.game.saves.read(slot); if (!d) return; const { version: _v, savedAt: _s, ...rest } = d; if (slot !== "auto") { this.save("auto"); this.game.saves.shelve(); } /* the game being played is kept too */ this.game.saves.write("auto", rest); this.game.leaving = true; void this.game.saves.settled().then(() => location.reload()); },
     }, this.screen.w, this.screen.h, tab);
   }
 
+  /** A page over the map: the buttons under it wait. */
+  private get pageUp(): boolean { return this.menu.open || this.notes.open || this.shop.open || this.company.open; }
   private toggleNotes(): void { this.notes.toggle((id) => !!this.flags[`learned.${id}`], this.screen.w, this.screen.h, this.flags); }
 
   /** Whoever is walking with the hero now, as battle sees them: kith carry their species and level. */
@@ -868,8 +932,8 @@ export class ExploreScene implements Scene, StoryHost {
     return `${name} travels with Lee${critter ? "" : " and fights beside him"}!`;
   }
 
-  /** God Lee: a new critter's name. Three friendly names to pick from, its kind's name, or Lee types one (the
-   *  on-screen keyboard on a console). The choice lands in flag name.<id>, which applyNames turns into its name. */
+  /** God Lee: a new critter's name. Three friendly names to pick from, its kind's name, or Lee spells one
+   *  out on the letter pad (ui/namePanel.ts). The choice lands in flag name.<id>, which applyNames turns into its name. */
   private askName(id: string): void {
     const k = this.game.kith[id]; if (!k) return;
     if (this.base.open) this.base.close(); // name it now, while it's new (a baby born in the pens)
@@ -881,7 +945,7 @@ export class ExploreScene implements Scene, StoryHost {
       ...picks.map((nm) => ({ label: nm, do: [{ set: { [`name.${id}`]: nm } }] })),
       ...(k.name !== Kind ? [{ label: `Keep "${k.name}"`, do: [] }] : []),
       { label: `Just "${Kind}"`, do: [{ set: { [`name.${id}`]: Kind } }] },
-      { label: "Type a name of my own", do: [{ set: { [`name.${id}`]: "?type" } }] },
+      { label: "Spell out a name of my own", do: [{ set: { [`name.${id}`]: "?type" } }] },
     ] }]);
   }
   /** Gives critters the names Lee chose (askName). */
@@ -890,9 +954,12 @@ export class ExploreScene implements Scene, StoryHost {
       if (!key.startsWith("name.")) continue;
       const id = key.slice(5), k = this.game.kith[id], v = String(this.flags[key]); delete this.flags[key];
       if (!k) continue;
-      const typed = v === "?type" ? (typeof window !== "undefined" && window.prompt ? window.prompt(`A name for ${k.name}:`, k.name) : null) : v;
-      const nm = (typed ?? "").replace(/[^A-Za-z0-9' -]/g, "").trim().slice(0, 14);
-      if (nm) { k.name = nm[0].toUpperCase() + nm.slice(1); this.toast(`Welcome, ${k.name}!`); this.save("auto"); }
+      const give = (typed: string): void => {
+        const nm = typed.replace(/[^A-Za-z0-9' -]/g, "").trim().slice(0, NAME_MOST);
+        if (nm) { k.name = nm[0].toUpperCase() + nm.slice(1); this.toast(`Welcome, ${k.name}!`); this.save("auto"); }
+      };
+      if (v === "?type") this.namer.show(glKindOf(id, k.species), this.screen.w, this.screen.h, (nm) => (nm ? give(nm) : this.askName(id))); // backed out: the choice of names again
+      else give(v);
     }
   }
 
@@ -905,7 +972,7 @@ export class ExploreScene implements Scene, StoryHost {
     let swapped = "";
     if (next) { const had = equippedOf(f, next); if (had && this.game.kith[had]) swapped = ` ${this.game.kith[had].name} goes back to the kennel.`; f[`buddy.${next}`] = id; }
     this.save("auto"); sfx.pickup();
-    return next ? `${name} is with ${who(next)} now: it fights right beside them as a team.${swapped}` : `${name} rests at the lighthouse kennel.`;
+    return next ? `${name} is with ${who(next)} now (compatibility ${compatWith(f, next, this.game.kith[id]).pct}%): it fights right beside ${next === "rhea" ? "him" : "them"} as a team.${swapped}` : `${name} rests at the lighthouse kennel.`;
   }
   /** God Lee, older saves: a critter that was in the party is equipped to Lee instead (critters take no party place). */
   private glCritterOutOfParty(): void {
@@ -1064,7 +1131,12 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** Puts a battle over the map; on a win, records it, shares out experience, and continues the story. */
   startBattle(which: string | BattleDef, onWin?: () => void, onLose?: () => void): void {
-    if (GODLEE) { if (this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } else battleBg.src = null; }
+    const spot = this.painted?.def.fight, whole = this.painted?.photo;
+    if (GODLEE && spot && this.painted?.ready && whole) { // in a city: a close view of open ground, not a slice of rooftops (paintBattleBg shows .42 of the width it's given)
+      const d = this.painted.def, a = d.apron ?? 0, k = whole.w / (d.space[0] + 2 * a), w = 11 * k, h = (w * 9) / 16, c = document.createElement("canvas"); c.width = Math.round(w); c.height = Math.round(h);
+      c.getContext("2d")!.drawImage(whole.src, (spot[0] + a) * k - w / 2, (spot[1] + a) * k - h / 2, w, h, 0, 0, c.width, c.height);
+      battleBg.src = c; battleBg.w = c.width / 0.42; battleBg.h = c.height; battleBg.fx = 0; battleBg.fy = 0;
+    } else if (GODLEE) { if (this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } else battleBg.src = null; }
     const found = typeof which === "string" ? BATTLES[which] : which; if (!found) throw new Error(`no battle ${String(which)}`);
     if (GODLEE) for (const u of found.units) if (u.side === "foe" && u.species) this.flags[`seen.${u.species}`] = true; // the Critter Book notes every kind Lee meets
     // a written fight with "party": whoever is travelling with the hero fights it, against the foes it names
@@ -1072,10 +1144,11 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && !found.practice && found.units.some((u) => u.id === "rhea" && u.side === "ally") && found.units.some((u) => u.id === "ash" && u.side === "ally")) { // Lee's travelling friends fight beside him, each with any critter they have equipped
       const trav = this.travellers();
       const friends = trav.filter((t) => !t.kith && RECRUIT[t.id]).map((t) => t.id), lee = this.game.levels().rhea ?? 1;
-      const critters: Equipped[] = ["rhea", ...friends].map((owner) => { const c = this.game.kith[equippedOf(this.flags, owner) ?? ""]; return c && !awayOn(this.flags, c.id) ? { owner, id: c.id, name: c.name, species: c.species, look: critterLook(c.id, c.species), level: critterFightLevel(this.flags, c.level, lee) } : undefined; }).filter((x): x is Equipped => !!x);
+      const critters: Equipped[] = ["rhea", ...friends].map((owner) => { const c = this.game.kith[equippedOf(this.flags, owner) ?? ""]; return c && !awayOn(this.flags, c.id) ? { owner, id: c.id, name: c.name, species: c.species, look: critterLook(c.id, c.species), level: critterFightLevel(this.flags, c.level, lee), compat: compatWith(this.flags, owner, c).pct } as Equipped : undefined; }).filter((x): x is Equipped => !!x);
       const extra = companyUnits(def, friends, critters, lee + yardBonus(this.flags));
       if (extra.length) def = { ...def, units: [...def.units, ...extra] };
     }
+    if (def.units.some((u) => "states" in u)) def = { ...def, units: def.units.map((u) => { const c = structuredClone(u), st = (c as { states?: object }).states; return st ? Object.defineProperty(c, "states", { enumerable: true, get: () => ({ ...st }) }) : c; }) }; // foes that start wet or cold: a fresh copy each time the fight is set up, so a retry starts the same
     const id = def.id;
     this.game.scenes.push(new BattleScene(def, SKILLS, {
       levels: this.game.levels(),
@@ -1100,15 +1173,22 @@ export class ExploreScene implements Scene, StoryHost {
         const purse = def.practice ? 0 : s.units.filter((u) => u.side === "foe").reduce((n, u) => n + coinForFoe(u.stats ? u.level : undefined, !!u.species || !!u.kith), 0);
         if (purse) { this.game.coin += purse; ups.push(`You take ${purse} coin from the field.`); }
         // owned kith that fought learn from what they did, and grow
+        const pals: string[] = [], great: string[] = [];
+        if (GODLEE) for (const u of s.units) if (u.side === "ally" && u.compat !== undefined && u.bonded && this.game.kith[u.id]) { // side by side: a little closer each fight, and Lee sees it grow
+          const k = this.game.kith[u.id], was = compatWith(this.flags, u.bonded, k).pct; foughtTogether(this.flags, u.bonded, u.id);
+          const pct = compatWith(this.flags, u.bonded, k).pct, who = u.bonded === "rhea" ? "Lee" : RECRUIT[u.bonded]?.short ?? u.bonded;
+          if (pct > was) pals.push(`${who} and ${k.name} ${pct}% \u2665${was < PAL_COVER && pct >= PAL_COVER ? " Great friends!" : ""}`);
+          if (was < PAL_COVER && pct >= PAL_COVER) great.push(`${who} and ${k.name} are great friends now! ${k.name} will jump in front of any blow for ${u.bonded === "rhea" ? "him" : "them"}, even a piercing one.`);
+        }
         for (const u of s.units) if (u.side === "ally" && u.kith && this.game.kith[u.id]) ups.push(...this.game.kithFought(u.id, s.deeds[u.id], xp));
         // Wardens carry field dressings; now and then one is left on the road
         if (id.startsWith("patrol-") && this.rng() < 0.35) { this.game.flags["have.bandage"] = Number(this.game.flags["have.bandage"] ?? 0) + 1; ups.push("A roll of clean bandages lies where one of the Wardens fell. You take it."); }
         this.refresh();
         if (GODLEE) { // one short line straight away, not a list of numbers after the story has moved on
-          const lv = ups.map((t) => t.match(/^(.+?) reaches level (\d+)/)).filter((m): m is RegExpMatchArray => !!m).map((m) => `${m[1]} is now level ${m[2]}!`);
-          const line = [purse ? `+${purse} coin` : "", ...lv].filter(Boolean).join("  ·  ");
+          const lv = ups.map((t) => t.match(/^(.+?) reaches level (\d+)/)).filter((m): m is RegExpMatchArray => !!m).map((m) => [m[1], m[2]]), same = lv.length > 2 && lv.every((m) => m[1] === lv[0][1]);
+          const line = [pals.join("  ·  "), [purse ? `+${purse} coin` : "", ...(same ? [`Everyone is now level ${lv[0][1]}!`] : lv.map(([who, n]) => `${who} is now level ${n}!`))].filter(Boolean).join("  ·  ")].filter(Boolean).join("\n"); // the hearts first, on their own line
           if (line) this.toast(line);
-          ups.length = 0;
+          ups.length = 0; ups.push(...great);
         }
         onWin?.();
         this.runner.run([...ups.map((text) => ({ say: "", text })), ...this.befriendSteps(s)]);
@@ -1128,17 +1208,21 @@ export class ExploreScene implements Scene, StoryHost {
     const name = k.name.toLowerCase();
     if (GODLEE) { // Lee's words, his treats, and the critter keeps its Haloria name
       gift.name = k.name;
-      const treats: [string, string][] = [["a fishy biscuit", "dried fish"], ["a beetle cake", "beetle cake"], ["a lick of salt", "salt lick"], ["honey bread", "honey bread"], ["a handful of pond weed", "pond weed"], ["grubs", "grubs"],
+      const treats: [string, string][] = [["some dried fish", "dried fish"], ["a beetle cake", "beetle cake"], ["a salt lick", "salt lick"], ["honey bread", "honey bread"], ["a handful of pond weed", "pond weed"], ["grubs", "grubs"],
         ["a strip of kelp", "kelp"], ["sticky dates", "dates"], ["a clump of cave moss", "cave moss"], ["sweet hay", "sweet hay"], ["root mash", "root mash"], ["a cloudfruit", "cloudfruit"]]; // one each family likes best (kith/befriend.ts FOOD)
       const right = foodFor(k.species!), others = treats.filter((t) => t[1] !== right).sort(() => this.rng() - 0.5), offers = [treats.find((t) => t[1] === right) ?? treats[3], ...others].slice(0, 4).sort((p, q) => p[0].localeCompare(q[0]));
+      const joinSteps = (label: string): Step[] => [{ say: "", text: `Lee crouches, holds out ${label} and keeps very still. The ${name} comes one step at a time, and takes it from his hand.` }, { kith: gift }, { toast: `The ${name} joins! It waits at the lighthouse kennel. Menu > Party: equip it to Lee or a friend.` }];
+      // two goes with the treats: a refusal the first time leaves it still watching (critter audit 10: one refusal cost a whole new fight)
+      const offer = (go: number, list: [string, string][], r: number): Step => ({ choose: go === 1 ? `Offer the ${name} a treat?` : `One more try?`, options: [
+        ...list.map(([label, food]) => ({ label: `Hold out ${label}`, do: r < trustChance(k.species!, k.temperament, food, heart, k.soothe) + (this.flags["have.tr-honeycomb"] ? 0.15 : 0) + (go === 2 ? 0.1 : 0)
+          ? joinSteps(label)
+          : go === 1 ? [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and backs off a step. ${food === right ? "It loves that, but it's still too shy to come close. Try again!" : "But it's still watching. Maybe it likes something else."}` }, offer(2, food === right ? list : list.filter((t) => t[0] !== label), this.rng())]
+          : [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and trots off into the grass. Maybe next time.` }] })),
+        { label: "Let it go", do: [{ say: "", text: `Lee leaves the ${name} be. It watches him out of sight.` }] },
+      ] });
       return [
         { say: "", text: `The ${name} hasn't gone far. It watches Lee. ${({ "dried fish": "Its nose twitches at something fishy.", "beetle cake": "It snaps at a passing beetle.", "salt lick": "It licks at a salty stone.", "honey bread": "It sniffs at the sweet air.", "pond weed": "It nibbles a bit of green weed.", grubs: "It scratches at the soil for grubs.", kelp: "It sniffs at a tangle of seaweed.", dates: "It noses at something sweet and sticky.", "cave moss": "It picks at a patch of damp moss.", "sweet hay": "It chews on a stalk of dry grass.", "root mash": "It digs at a fat root.", cloudfruit: "It gazes up at the fruit in a tree." } as Record<string, string>)[right] ?? ""}`.trim() },
-        { choose: `Offer the ${name} a treat?`, options: [
-          ...offers.map(([label, food]) => ({ label: `Hold out ${label}`, do: roll < trustChance(k.species!, k.temperament, food, heart, k.soothe) + (this.flags["have.tr-honeycomb"] ? 0.15 : 0)
-            ? [{ say: "", text: `Lee crouches, holds out ${label} and keeps very still. The ${name} comes one step at a time, and takes it from his hand.` }, { kith: gift }, { toast: `The ${name} joins! It waits at the lighthouse kennel. Menu > Party: choose a critter to travel with Lee.` }]
-            : [{ say: "", text: `Lee holds out ${label}. The ${name} sniffs, and turns away. Maybe it likes something else.` }] })),
-          { label: "Let it go", do: [{ say: "", text: `Lee leaves the ${name} be. It watches him out of sight.` }] },
-        ] },
+        offer(1, offers, roll),
       ];
     }
     return [
@@ -1177,15 +1261,22 @@ export class ExploreScene implements Scene, StoryHost {
   private runTourney(t: Tourney, team: Kith[]): void {
     this.game.coin -= t.fee;
     for (const k of team) delete this.flags[`health.${k.id}`];
+    const rival = (when: "before" | "after") => (t.rival ? [["", t.rival[when][0]], [t.rival.who, t.rival[when][1]]] : []).filter(([, text]) => text).map(([say, text]) => ({ say, text }));
     const round = (i: number): void => {
       if (i >= t.rounds.length) {
         const c = champions(this.flags, t, team); this.game.coin += c.coin;
         sfx.join(); this.save("auto");
-        this.runner.run([{ say: "", text: `${t.name}: your kith win it. The crowd is on its feet.` }, ...c.lines.map((text) => ({ say: "", text }))]);
+        this.runner.run([{ say: "", text: `${t.name}: your kith win it. The crowd is on its feet.` }, ...c.lines.map((text) => ({ say: "", text })), ...rival("after")]);
         return;
       }
-      setTimeout(() => this.startBattle(roundBattle(t, i, team, () => this.rng()), () => setTimeout(() => round(i + 1), 400),
-        () => { this.runner.run([{ say: "", text: `Out in the ${t.rounds[i].name.toLowerCase()}. Your kith limp out of the ring to a little applause.` }]); }), i ? 600 : 200);
+      const top = Math.max(...t.rounds[i].foes.map((x) => x.level));
+      const fight = () => this.startBattle(roundBattle(t, i, team, () => this.rng()), () => setTimeout(() => round(i + 1), 400),
+        () => { this.runner.run([{ say: "", text: `Out in the ${t.rounds[i].name.toLowerCase()}. Your kith limp out of the ring to a little applause.` },
+          ...(GODLEE ? [{ say: "", text: `${top > Math.max(...team.map((k) => k.level)) ? `They were level ${top}. ` : ""}A few drills first will help (lighthouse ledger: Training). Good timing helps too.` }] : [])]); });
+      if (t.rival && i === t.rounds.length - 1) { // the rival has her say before the final
+        const wait = (): void => { if (this.runner.busy) setTimeout(wait, 150); else fight(); };
+        setTimeout(() => { const news = rivalNews(String(this.flags.stage ?? "")); this.runner.run([...rival("before"), ...(news ? [{ say: t.rival!.who, text: news }] : [])]); wait(); }, 600);
+      } else setTimeout(fight, i ? 600 : 200);
     };
     round(0);
   }
@@ -1258,7 +1349,7 @@ export class ExploreScene implements Scene, StoryHost {
   private drawWounds(): void {
     const h = this.health(), names: Record<string, string> = { rhea: HERO, tam: "Tamsin", ash: PARTNER, brannoc: "Brannoc", ferris: "Ferris", ketti: "Ketti", corran: "Corran", oakes: "Oakes" };
     const parts = Object.entries(h).filter(([, v]) => v < (GODLEE ? 0.9 : 0.995)).map(([id, v]) => `${names[id] ?? this.game.kith[id]?.name ?? RECRUIT[id]?.short ?? this.story.cast[id] ?? id} ${Math.round(v * 100)}%`);
-    this.wounds.text = parts.length ? `Wounded: ${parts.join("  ·  ")}\n${GODLEE ? "Sleep in a bed at home or at a friend's to heal." : "Rest in a town or camp to heal fully."}` : "";
+    this.wounds.text = parts.length ? `Wounded: ${parts.join("  ·  ")}\n${GODLEE ? this.map?.file.states ? "Rest by a camp fire, or sleep in a bed at home, to heal." : "Sleep in a bed at home or at a friend's to heal." : "Rest in a town or camp to heal fully."}` : "";
   }
 
   // ---- input and movement ----
@@ -1276,7 +1367,7 @@ export class ExploreScene implements Scene, StoryHost {
     const cx = this.player.x + BOX.ox + BOX.w / 2, cy = this.player.y + BOX.oy + BOX.h / 2;
     const d = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] }[this.player.facing];
     const fx = cx + d[0] * 10, fy = cy + d[1] * 10;
-    let best: Shown | undefined, bd = 20;
+    let best: Shown | undefined, bd = this.map.file.states ? 25 : 20; // in an adventure place, standing right beside a thing is enough, whichever way he faces
     for (const s of this.shown) { if (!s.a.talk) continue; const ax = s.a.x * TILE + 8, ay = s.a.y * TILE + 8, dist = Math.min(Math.hypot(ax - fx, ay - fy), Math.hypot(ax - cx, ay - cy) + 4); if (dist < bd) { bd = dist; best = s; } }
     return best;
   }
@@ -1286,7 +1377,8 @@ export class ExploreScene implements Scene, StoryHost {
   private teachNow(dt: number): boolean {
     this.teachAt -= dt; if (this.teachAt > 0) return false; this.teachAt = 0.5;
     const f = this.flags, ids = ["basics"];
-    if (Object.keys(f).some((k) => k.startsWith("won.")) || Object.keys(this.game.party).length) ids.push("wounds", "levels");
+    if (Object.keys(f).some((k) => k.startsWith("won.")) || Object.keys(this.game.party).length) ids.push("levels");
+    if (this.wounds.text) ids.push("wounds"); // once somebody is hurt, not on top of the first fight's own card
     if (this.joinedIds().some((id) => id !== "ash" && !this.game.kith[id])) ids.push("company");
     if (Object.keys(ITEMS).some((id) => Number(f[`have.${id}`] ?? 0) > 0 && !ITEMS[id].battle)) ids.push("items");
     if (baseOpen(f)) ids.push("thornwick", "gear");
@@ -1322,7 +1414,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   private interact(): void {
     const s = this.facingActor();
-    if (s) { if (s.a.pickup) { this.dropFig(s.sprite); s.sprite.destroy(); this.shown = this.shown.filter((x) => x !== s); } this.runner.run(s.a.talk!); return; }
+    if (s) { if (s.a.pickup) { this.dropFig(s.sprite); s.sprite.destroy(); this.shown = this.shown.filter((x) => x !== s); } if (s.a.flee) this.runaway(s.a).shy = 1.8; this.runner.run(s.a.talk!); return; }
     const k = this.facingTile().kind;
     const look = this.story.looks.find((l) => l.tile === k && (!l.map || l.map === this.map.file.id) && holds(l.when, this.where()));
     if (look) this.runner.run(look.do);
@@ -1370,7 +1462,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.followers.some((f) => f.id === "ash")) return false;
     const px = this.player.x + 6, py = this.player.y + 12;
     const notFlag = (x: Shown): string | undefined => { const n = (x.a.when as { not?: string | string[] } | undefined)?.not; return Array.isArray(n) ? n[0] : n; };
-    const finds = this.shown.filter((x) => x.sprite.visible && x.a.look === "glint" && (/^wild-|^q-.*-find$/.test(x.a.id) || (!!notFlag(x) && !this.flags[notFlag(x)!]))) // things that go once found (their 'not' flag still unset), never scenery
+    const finds = this.shown.filter((x) => x.sprite.visible && x.a.look === "glint" && (/^wild-|^q-.*-find$/.test(x.a.id) || (!!notFlag(x) && !this.flags[notFlag(x)!] && /^(hat\.|have\.tr-|glFossil)/.test(notFlag(x)!)))) // hats, treasure, the fossil, quest finds and critters: never scenery, chores or story props
       .map((x) => ({ x, d: Math.hypot(x.a.x * TILE + 8 - px, x.a.y * TILE + 8 - py) })).sort((p, q) => p.d - q.d);
     sfx.bump();
     if (!finds.length) { this.toast(`${PARTNER} sniffs all around... nothing here. He wags at Lee anyway.`); return true; }
@@ -1378,7 +1470,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (steps <= 1) { this.toast(`${PARTNER} sits and stares at the spot right in front of Lee. It's right here!`); return true; }
     const ns = Math.abs(dy) > Math.abs(dx) * 0.4 ? (dy < 0 ? "north" : "south") : "", ew = Math.abs(dx) > Math.abs(dy) * 0.4 ? (dx < 0 ? "west" : "east") : "";
     const way = `${ns}${ns && ew ? "-" : ""}${ew}`;
-    const nf = notFlag(f) ?? "", what = f.a.id.startsWith("wild-") ? "a wild critter, rustling" : f.a.id.startsWith("q-") ? "the thing a friend asked Lee to find" : nf.startsWith("hat.") ? "a lost hat" : nf.startsWith("have.tr-") ? "old treasure" : /fossil/i.test(nf) ? "something buried in the rock" : "something hidden";
+    const nf = notFlag(f) ?? "", what = f.a.id.startsWith("wild-") ? "a wild critter, rustling" : f.a.id.startsWith("q-") ? "something a friend asked Lee about" : nf.startsWith("hat.") ? "a lost hat" : nf.startsWith("have.tr-") ? "old treasure" : /fossil/i.test(nf) ? "something buried in the rock" : "something hidden";
+    this.pawLine = { x: px, y: py, a: Math.atan2(dy, dx), n: Math.min(7, steps), at: performance.now() }; // paw prints lead off the right way, too
     this.toast(`${PARTNER} sniffs, then points his nose. He smells ${what}, about ${steps} steps ${way}!`);
     return true;
   }
@@ -1386,17 +1479,36 @@ export class ExploreScene implements Scene, StoryHost {
   private tileKey(): string { const [tx, ty] = this.feetTile(); return `${this.map.file.id}:${tx},${ty}`; }
   /** Where the goal needle points (worked out when the story changes, not every frame). */
   private goal: [number, number] | null = null;
+  private lift = 0;
   private objBack = new Graphics();
+  /** Glowing paw prints from Lee's feet towards what Charlee smells: they appear one by one, then fade. */
+  private drawPaws(): void {
+    const g = this.paws, l = this.pawLine; g.clear(); if (!l) return;
+    const t = (performance.now() - l.at) / 1000; if (t > 4.5) { this.pawLine = null; return; }
+    const ux = Math.cos(l.a), uy = Math.sin(l.a);
+    for (let i = 0; i < l.n; i++) {
+      const alpha = Math.min(1, Math.max(0, (t - i * 0.18) * 5)) * Math.min(1, (4.5 - t) * 1.2); if (alpha <= 0) continue;
+      const side = i % 2 ? 2.5 : -2.5, d = 16 + i * 13, x = l.x + ux * d - uy * side, y = l.y + uy * d + ux * side;
+      const paw = (grow: number, fill: number): void => { g.circle(x, y, 2.4 + grow).fill({ color: fill, alpha }); for (const k of [-0.75, 0, 0.75]) g.circle(x + Math.cos(l.a + k) * 3.9, y + Math.sin(l.a + k) * 3.9, 1.15 + grow).fill({ color: fill, alpha }); };
+      paw(0.8, 0x3a2408); paw(0, 0xffd860);
+    }
+  }
   private drawNeedle(): void {
     const n = this.needle; n.clear();
     const goal = this.objective.text && !this.runner.busy ? this.goal : null;
-    this.objective.x = goal ? 46 : 16;
+    if (safe(this.screen.w, this.screen.h).x !== this.edge.x) this.placeHud(); // a pad has just been picked up
+    const ox = this.edge.x, oy = this.edge.y;
+    this.objective.x = ox + (goal ? 38 : 8);
+    this.toastLabel.y = oy + Math.max(48, this.objective.height + 26); // under the goal, however long that is
     // God Lee: a dark backing so the goal reads from the sofa over sky, snow or sand
     this.objBack.clear();
-    if (GODLEE && this.objective.text && this.objective.visible) this.objBack.roundRect(6, 4, this.objective.x + this.objective.width + 12 - 6, Math.max(this.objective.height, 22) + 14, 8).fill({ color: 0x120c08, alpha: 0.55 });
+    if (GODLEE && this.objective.text && this.objective.visible) this.objBack.roundRect(ox - 2, oy - 4, this.objective.x + this.objective.width + 14 - ox, Math.max(this.objective.height, 22) + 14, 8).fill({ color: 0x120c08, alpha: 0.55 });
+    if (GODLEE && this.toastLabel.text && this.toastLabel.visible) this.objBack.roundRect(ox - 2, this.toastLabel.y - 6, this.toastLabel.width + 20, this.toastLabel.height + 12, 8).fill({ color: 0x120c08, alpha: 0.55 });
+    if (GODLEE && this.wounds.text && this.wounds.visible) this.objBack.roundRect(ox - 2, this.wounds.y - 6, this.wounds.width + 20, this.wounds.height + 12, 8).fill({ color: 0x120c08, alpha: 0.55 });
+    if (GODLEE && this.menuButton.visible) this.objBack.roundRect(this.menuButton.x - 8, this.menuButton.y - 5, this.menuButton.width + 16, this.menuButton.height + 10, 8).fill({ color: 0x120c08, alpha: 0.55 });
     if (!goal) return;
     const [fx, fy] = this.feetTile(), dx = goal[0] - fx, dy = goal[1] - fy, near = Math.abs(dx) + Math.abs(dy) <= 1;
-    const cx = 26, cy = 12 + Math.min(this.objective.height, 18) / 2 + 1, r = 11;
+    const cx = ox + 18, cy = oy + 4 + Math.min(this.objective.height, 18) / 2 + 1, r = 11;
     n.circle(cx, cy, r + 2).fill({ color: 0x1a1612, alpha: 0.75 }).stroke({ color: 0xc8a050, width: 1.5 });
     if (near) { n.circle(cx, cy, 4 + Math.sin(performance.now() / 180) * 1.5).fill(0xf2c94c); n.position.set(0, 0); n.rotation = 0; return; }
     const a = Math.atan2(dy, dx), ux = Math.cos(a), uy = Math.sin(a), px = -uy, py = ux;
@@ -1406,6 +1518,8 @@ export class ExploreScene implements Scene, StoryHost {
   }
   private feetTile(): [number, number] { return [Math.floor((this.player.x + BOX.ox + BOX.w / 2) / TILE), Math.floor((this.player.y + BOX.oy + BOX.h / 2) / TILE)]; }
 
+  /** A map has been walked into since this scene began (the first one is where a save was made). */
+  private loaded = false;
   private slip = new Set<string>();
   /** On ice or wet leaves Lee can't stop: he slides on the way he was going, with Charlee spinning along behind. */
   private slide(tx: number, ty: number): boolean {
@@ -1456,7 +1570,25 @@ export class ExploreScene implements Scene, StoryHost {
     this.shoving += dt; if (this.shoving < 0.18) return;
     this.shoving = 0; const dx = Math.sign(ax), dy = Math.sign(ay), to = pushTo(this.map, (x, y) => this.shown.some(({ a }) => a !== s.a && a.x === x && a.y === y), s.a.x, s.a.y, dx, dy);
     if (!to) { sfx.bump(); this.shoving = -0.4; return; }
-    sfx.bump(); this.glide = { t: 0, dur: 0.26, arc: 0, who: [{ o: p, x: p.x, y: p.y, dx: s.a.x * TILE + 2 - p.x, dy: s.a.y * TILE - 2 - p.y }, { o: s.sprite, x: s.sprite.x, y: s.sprite.y }], dx: dx * TILE, dy: dy * TILE, ride: false, done: () => { this.flags[`at.${s.a.id}`] = to.join(); this.changed(); this.runner.run(s.a.push!); } };
+    const alone = this.map.kindAt(s.a.x + dx, s.a.y + dy) === "ice", far = Math.abs(to[0] - s.a.x) + Math.abs(to[1] - s.a.y); // on ice it shoots off by itself
+    sfx.bump(); this.glide = { t: 0, dur: alone ? 0.1 + far * 0.09 : 0.26, arc: 0, even: alone, who: [...(alone ? [] : [{ o: p, x: p.x, y: p.y, dx: s.a.x * TILE + 2 - p.x, dy: s.a.y * TILE - 2 - p.y }]), { o: s.sprite, x: s.sprite.x, y: s.sprite.y }], dx: dx * (alone ? far : 1) * TILE, dy: dy * (alone ? far : 1) * TILE, ride: false, done: () => { this.flags[`at.${s.a.id}`] = to.join(); this.changed(); this.runner.run(s.a.push!); } };
+  }
+  /** Sets Lee sliding from ice tile x, y (he is on it, or has just stepped onto it), to come to rest exactly on a tile. */
+  private iceSlide(x: number, y: number, dx: number, dy: number): boolean {
+    const p = this.player, [tx, ty] = slideTo(this.map, (u, v) => this.shown.some(({ a }) => !a.pickup && a.x === u && a.y === v), x, y, dx, dy), gx = tx * TILE + 2 - p.x, gy = ty * TILE - 2 - p.y, far = Math.hypot(gx, gy);
+    if (far < 1) return false;
+    if (far > TILE) sfx.swing();
+    this.iceAcross = dx !== 0; this.shoving = 0;
+    this.glide = { t: 0, dur: Math.max(0.06, far / 150), arc: 0, even: true, who: [{ o: p, x: p.x, y: p.y }], dx: gx, dy: gy, ride: false, done: () => { this.iceRest = 0.09; this.lastTile = ""; this.arrived(); } };
+    return true;
+  }
+  /** Standing on ice: a push off in one of four directions. */
+  private onIce(ax: number, ay: number, dt: number): void {
+    this.iceBump -= dt; if ((this.iceRest -= dt) > 0) return;
+    const [tx, ty] = this.feetTile(), ways: [number, number][] = [[Math.sign(ax), 0], [0, Math.sign(ay)]]; if (this.iceAcross) ways.reverse(); // both keys held: the one he isn't already going
+    for (const [dx, dy] of ways) if ((dx || dy) && this.iceSlide(tx, ty, dx, dy)) { this.player.facing = dx ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up"; return; }
+    if (!ax !== !ay) this.shove(ax, ay, dt);
+    if (this.iceBump <= 0 && !this.glide) { sfx.bump(); this.iceBump = 0.5; }
   }
   private seen = { x: 0, y: 0, t: 0 };
   /** Where the camera looks: at Lee, or at a cart he has sent off by itself, sliding there and back rather than jumping. */
@@ -1467,40 +1599,44 @@ export class ExploreScene implements Scene, StoryHost {
     if (e.back && Math.hypot(p.x - s.x, p.y - s.y) < 1.5) this.eye = null;
     return s;
   }
-  /** The view slides to a tile, or back to Lee (the look step). */
-  look(at: { x: number; y: number } | null): void { if (at) this.eye = { x: at.x * TILE, y: at.y * TILE, back: false }; else if (this.eye) this.eye.back = true; }
+  private looking: { t: number; stay: boolean; done: () => void } | null = null;
+  /** The camera slides away to show Lee what he has just done, then comes back to him. */
+  lookAt(x: number, y: number, secs: number, done: () => void, stay = false): void { this.eye = { x: x * TILE + 2, y: y * TILE - 2, back: false }; this.looking = { t: secs, stay, done }; }
   /** Runs a cart along a path of tiles: quick on the straight, slowing for the end, Lee and Charlee peering over the front. */
-  roll(who: string, path: [number, number][], solo: boolean, done: () => void): void {
+  roll(who: string, path: [number, number][], solo: boolean, done: () => void, float = false, jump?: [number, number], soft = false): void {
     const pts = path.map(([x, y]) => [x * TILE + 2, y * TILE - 2] as [number, number]), len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     if (!solo) for (const f of this.followers) f.sprite.visible = f.id === "ash";
-    this.rail = { pts, len, at: 0, v: 14, solo, sprite: this.shown.find((s) => s.a.id === who)?.sprite, clack: 0, done }; FUNNY.clank();
+    this.rail = { pts, len, at: 0, v: 14, solo, who, clack: 0, float, soft, jump, done }; if (float) sfx.water(); else if (!soft) FUNNY.clank();
   }
   private rollOn(dt: number): void {
-    const r = this.rail!, end = r.len[r.len.length - 1], top = 150; r.v = Math.max(18, Math.min(r.v + 130 * dt, top, 24 + (end - r.at) * 2.6)); r.at = Math.min(end, r.at + r.v * dt);
+    if (this.painted && !this.painted.ready && this.world.renderable === false) return; // a ride on a new map waits for its picture
+    const r = this.rail!, end = r.len[r.len.length - 1], top = r.soft ? 44 : r.float ? 62 : 150; r.v = Math.max(18, Math.min(r.v + 130 * dt, top, 24 + (end - r.at) * 2.6)); r.at = Math.min(end, r.at + r.v * dt);
     let i = 1; while (i < r.len.length - 1 && r.len[i] < r.at) i++;
     const [ax, ay] = r.pts[i - 1] ?? r.pts[0], [bx, by] = r.pts[i] ?? r.pts[0], k = r.len.length > 1 ? (r.at - r.len[i - 1]) / Math.max(0.01, r.len[i] - r.len[i - 1]) : 1, x = ax + (bx - ax) * k, y = ay + (by - ay) * k, p = this.player;
-    if ((r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
-    const sway = Math.sin(r.at * 0.24) * 0.5 * (r.v / top); if (r.sprite) { r.sprite.x = x; r.sprite.y = y + sway; }
+    const from = r.jump ? r.len[r.jump[0]] : 0, fly = r.jump ? (r.at - from) / (r.len[r.jump[1]] - from) : -1, air = fly > 0 && fly < 1, up = air ? Math.sin(fly * Math.PI) * 26 : 0; if (air && r.clack < 900) { r.clack = 900; sfx.swing(); } else if (!air && r.clack >= 900) { r.clack = 0; FUNNY.clank(); this.jolt = 0.45; }
+    if (!r.float && !r.soft && !air && (r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
+    const sway = Math.sin(r.at * (r.float ? 0.13 : 0.24)) * (r.float ? 1.6 : 0.5) * (r.v / top) - up; const cart = this.shown.find((s) => s.a.id === r.who)?.sprite; /* looked up every time: everybody is made afresh when a late picture arrives */ if (cart) { cart.x = x; cart.y = y + sway; }
     if (r.solo) this.eye = { x, y, back: false };
     else {
       if (Math.abs(bx - ax) > Math.abs(by - ay)) p.facing = bx > ax ? "right" : "left"; else if (by !== ay) p.facing = by > ay ? "down" : "up";
-      p.x = x; p.y = y - 4 + sway; this.trail = []; for (const f of this.followers) if (f.id === "ash") { f.sprite.x = x + (p.facing === "left" ? -7 : 7); f.sprite.y = y - 3 + sway; }
+      p.x = x; p.y = y - 4 + sway; this.trail = []; for (const f of this.followers) if (f.id === "ash") { f.sprite.x = x + (p.facing === "left" ? -3 : 3); f.sprite.y = y - 1 + sway; }
     }
     if (r.at < end) return;
-    this.rail = null; if (this.eye) this.eye.back = true;
+    this.rail = null; this.sceneRan = true; /* the camera comes back when the scene ends, or goes on to the next look */ if (this.eye && !this.runner.busy) this.eye.back = true;
     if (!r.solo) { p.y = y; for (const f of this.followers) { f.sprite.x = p.x; f.sprite.y = p.y; f.sprite.visible = true; } this.lastTile = this.tileKey(); }
     r.done();
   }
   private glideOn(dt: number): void {
-    const g = this.glide!; g.t = Math.min(g.dur, g.t + dt); const k = g.ride ? g.t / g.dur : 0.5 - 0.5 * Math.cos((g.t / g.dur) * Math.PI);
-    for (const w of g.who) { w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
+    const g = this.glide!; g.t = Math.min(g.dur, g.t + dt); const k = g.ride || g.even ? g.t / g.dur : 0.5 - 0.5 * Math.cos((g.t / g.dur) * Math.PI);
+    for (const w of g.who) { if ((w.o as Partial<Sprite>).destroyed) continue; w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
     if (g.fly) { this.trail = []; for (const f of this.followers) { f.sprite.x = this.player.x + (g.dx < 0 ? -15 : 15); f.sprite.y = this.player.y + (isBeast(f.look) ? 6 : 0); } } // whoever is with him flies too, hanging on beside him
     else if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
     if (!g.ride) for (const o of [this.player.sprite, ...this.followers.map((f) => f.sprite)]) { // his shadow stays on the ground, small and faint, while he's up in the air
       const sh = this.figs.get(o)?.view.children[0], up = g.t < g.dur ? Math.sin(k * Math.PI) : 0; if (sh) { sh.y = Math.min(32, g.arc + (g.fly ? 14 : 0)) * up; sh.alpha = 0.8 - 0.15 * up; }
     }
     if (g.t < g.dur) return;
-    this.glide = null; if (g.ride) for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; }
+    this.glide = null; if (g.ride) { this.landed = [Math.sign(Math.round(g.dx / TILE)), Math.sign(Math.round(g.dy / TILE))]; for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; } }
+    else if (this.landed) { const [lx, ly] = this.landed; this.landed = null; this.trail = []; for (const f of this.followers) { f.sprite.x = this.player.x + lx * 15; f.sprite.y = this.player.y + (lx ? 2 : ly * 14); } } // off the boat: they land on the bank with him, not in the water
     this.lastTile = this.tileKey(); if (g.ride) this.refresh(); if (g.fly || g.arc === 30) this.beside(); this.settled = !!this.map.file.states; g.done(); // whatever waits where he lands starts at once
   }
 
@@ -1510,20 +1646,66 @@ export class ExploreScene implements Scene, StoryHost {
     this.trail = []; for (const f of this.followers) { f.sprite.x = this.player.x + at[0] * TILE; f.sprite.y = this.player.y + at[1] * TILE + (isBeast(f.look) ? 6 : 0); }
   }
 
+  private runaways = new Map<string, { at: { x: number; y: number }; to: [number, number]; ran: number; puffed: number; shy: number; dodges: number; path: [number, number][] }>();
+  private runaway(a: Actor) { let r = this.runaways.get(a.id); if (!r) this.runaways.set(a.id, r = { at: { x: a.x, y: a.y }, to: [a.x, a.y], ran: 0, puffed: 0, shy: 0, dodges: 0, path: [] }); return r; }
+  /** Those who run away (Actor.flee): off when Lee comes near, always to the neighbouring tile furthest from him, a little slower than he runs. Cornered, they
+   *  shoot past him, twice at most; and every few seconds they stop for breath, so nobody is ever too quick to catch. Touching one starts its talk; if it still wants to run after that, it gets a head start. */
+  private runAway(dt: number): void {
+    for (const s of this.shown) {
+      const box = s.a.flee; if (!box) continue;
+      const r = this.runaway(s.a), [fx, fy] = this.feetTile(), far = Math.hypot(r.at.x - fx, r.at.y - fy);
+      if (r.shy > 0) r.shy -= dt;
+      else if (!r.path.length && Math.hypot(r.at.x * TILE + 8 - (this.player.x + 6), r.at.y * TILE + 8 - (this.player.y + 14)) < 15) { r.shy = 1.8; r.puffed = 0; r.ran = 0; if (s.a.flee) this.runaway(s.a).shy = 1.8; this.runner.run(s.a.talk!); return; }
+      if (r.puffed > 0) { r.puffed -= dt; continue; }
+      const [tx, ty] = r.to, gap = Math.hypot(tx - r.at.x, ty - r.at.y), go = dt * (r.shy > 0 || r.path.length ? 8.5 : 5);
+      if (gap > go) { r.at.x += ((tx - r.at.x) / gap) * go; r.at.y += ((ty - r.at.y) / gap) * go; r.ran += dt; }
+      else {
+        r.at.x = tx; r.at.y = ty;
+        if (r.path.length) r.to = r.path.shift()!;
+        else if (r.ran > 5 && r.shy <= 0) { r.ran = 0; r.puffed = 2.4; this.toast(`${s.a.name ?? "It"} has run out of puff. Now!`); }
+        else if (far < 5 || r.shy > 0) {
+          const open = (x: number, y: number) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && !this.map.solidAt(x, y) && !["door", "exit"].includes(this.map.kindAt(x, y) ?? "") && !this.shown.some((o) => o !== s && o.a.x === x && o.a.y === y);
+          if (r.shy <= 0 && far < 2.6 && r.dodges < 2 && ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => open(tx + dx, ty + dy) && Math.hypot(tx + dx - fx, ty + dy - fy) > far + 0.2)) {
+            const from = new Map<string, [number, number] | null>([[`${tx},${ty}`, null]]), all: [number, number][] = [[tx, ty]]; // every tile it could get to: off to the far end, straight past him
+            for (const [x, y] of all) for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { const k = `${x + dx},${y + dy}`; if (!from.has(k) && open(x + dx, y + dy)) { from.set(k, [x, y]); all.push([x + dx, y + dy]); } }
+            for (let at: [number, number] | null = all[Math.floor(all.length * 0.8)]; at; at = from.get(`${at[0]},${at[1]}`)!) r.path.unshift(at);
+            r.dodges++; this.sound("squeal"); this.toast("TOOT! Straight between Lee's legs!"); continue;
+          }
+          const steps = new Map<string, number>([[`${fx},${fy}`, 0]]), todo: [number, number][] = [[fx, fy]];
+          for (const [x, y] of todo) for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { const k = `${x + dx},${y + dy}`; if (!steps.has(k) && open(x + dx, y + dy)) { steps.set(k, steps.get(`${x},${y}`)! + 1); todo.push([x + dx, y + dy]); } }
+          let best = steps.get(`${tx},${ty}`) ?? -1;
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const d = steps.get(`${tx + dx},${ty + dy}`); if (d !== undefined && d > best) { best = d; r.to = [tx + dx, ty + dy]; } }
+        }
+      }
+      s.a.x = r.at.x; s.a.y = r.at.y; this.placeActor(s.sprite, s.a);
+    }
+  }
+
   /** Actors block like walls, except notes lying on the ground. Someone the player is already standing in never blocks
    *  (a story step can put a person where he is), so he can always walk out of them. */
   private blockedByActor(x: number, y: number): boolean {
-    return this.shown.some(({ a }) => { if (a.pickup) return false; if (a.push) return x < a.x * TILE + 15 && x + BOX.w > a.x * TILE + 1 && y < a.y * TILE + 15 && y + BOX.h > a.y * TILE + 1; /* a crate fills its tile, so he can't brush past it */ return blockedBy([a], x, y, this.player.x + BOX.ox, this.player.y + BOX.oy); });
+    return blockedBy(this.shown.map((s) => s.a), x, y, this.player.x + BOX.ox, this.player.y + BOX.oy);
   }
 
   /** Water coming down the passages behind Lee: a rounded front with foam at its lip. Caught, he's washed back to try again. */
   private chase(hz: Hazard, dt: number): void {
     if (!this.front) { this.front = distances(this.map, hz.sources); this.steamT = 0; sfx.water(); }
-    this.steamT += dt; const reach = (this.steamT - (hz.wait ?? 0)) / hz.spreadEvery, t = this.game.playSeconds, g = this.steamLayer, wet: [number, number, number][] = [];
+    this.steamT += dt; const lee = this.front.get(this.feetTile().join()), lag = lee === undefined || !hz.heel || this.steamT < (hz.wait ?? 0) ? 0 : lee - hz.heel - (this.steamT - (hz.wait ?? 0)) / hz.spreadEvery;
+    if (lag > 0) this.steamT += Math.min(lag * hz.spreadEvery, dt * 1.6); // it never falls far behind him: he can always see it coming
+    const reach = (this.steamT - (hz.wait ?? 0)) / hz.spreadEvery, t = this.game.playSeconds, g = this.steamLayer, wet: [number, number, number][] = [];
     for (const [k, d] of this.front) if (d < reach) { const [x, y] = k.split(",").map(Number); wet.push([x * TILE + 8, y * TILE + 8, Math.min(1, reach - d)]); }
     for (const [x, y, s] of wet) g.circle(x + Math.sin(t * 5 + y) * 0.8, y, 14.5 * s).fill(0xe4fbff);
     for (const [x, y, s] of wet) g.circle(x + Math.sin(t * 5 + y) * 0.8, y, 12.5 * s).fill(0x2f93ad);
     for (const [x, y, s] of wet) if (s === 1 && Math.sin(t * 6 + x * 1.3 + y * 0.7) > 0.5) g.ellipse(x + Math.sin(t * 3 + y) * 4, y + Math.cos(t * 2 + x) * 3, 4, 1).fill({ color: 0xd8f6ff, alpha: 0.8 });
+    // what the wave has picked up on its way: soap, socks, bubbles, all tumbling along at its lip
+    for (const [x, y, s] of wet) {
+      const h = Math.abs(Math.sin(x * 12.9 + y * 78.2) * 43758.5) % 1, near = this.front.get(`${(x - 8) / TILE},${(y - 8) / TILE}`)! > reach - 5; if (!near || h > 0.75) continue;
+      const a = t * (3 + h * 5) + h * 9, cx = x + Math.sin(t * 4 + h * 20) * 5, cy = y + Math.cos(t * 5 + h * 30) * 4, col = [0xf4a0be, 0xaadcd2, 0xf6e296, 0xbeb4e8, 0xe8823c][Math.floor(h * 50) % 5], u = Math.cos(a), v = Math.sin(a);
+      if (h < 0.3) g.poly([[-4, -2.5], [4, -2.5], [4, 2.5], [-4, 2.5]].flatMap(([p, q]) => [cx + p * u - q * v, cy + p * v + q * u])).fill(col).stroke({ color: 0x3e2618, width: 0.5 });
+      else if (h < 0.42) g.poly([[-4, -4], [0, -4], [0, 1], [5, 1], [5, 4], [-4, 4]].flatMap(([p, q]) => [cx + p * u - q * v, cy + p * v + q * u])).fill(col).stroke({ color: 0x3e2618, width: 0.5 });
+      else g.circle(cx, cy - 2 * s, 1.5 + h * 3).fill({ color: 0xffffff, alpha: 0.45 }).stroke({ color: 0xffffff, width: 0.5 });
+    }
+    if (reach > 0 && Math.floor(this.steamT / 0.8) !== Math.floor((this.steamT - dt) / 0.8)) sfx.water();
     const [tx, ty] = this.feetTile(), d = this.front.get(`${tx},${ty}`);
     if (d !== undefined && d + 0.6 < reach) { this.front = null; g.clear(); this.runner.run(hz.fail); }
   }
@@ -1562,7 +1744,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.map.file.world) { const k = this.accessKey(); if (k !== this.openKey) { this.openKey = k; this.drawFog(); } }
     if (this.toastTime > 0) { this.toastTime -= dt; if (this.toastTime <= 0) this.toastLabel.text = ""; }
     if (this.bannerTime > 0) { this.bannerTime -= dt; this.banner.alpha = Math.min(1, this.bannerTime / 0.6); if (this.bannerTime <= 0) this.banner.text = ""; }
-    this.drawNeedle();
+    this.drawNeedle(); this.drawPaws();
     this.player.moving = false;
     if (this.fading) {
       const f = this.fading; f.t += dt;
@@ -1572,17 +1754,21 @@ export class ExploreScene implements Scene, StoryHost {
       if (f.t >= 2.5) { this.fading = null; this.cover.alpha = 0; this.caption.alpha = 0; }
       return;
     }
-    if (this.rail) { this.rollOn(dt); return; }
+    if (this.rail) { if (!this.rail.solo && inp.wasPressed("confirm")) FUNNY.ding(); this.rollOn(dt); return; } // a bell to ring on the way
+    if (this.looking) { const l = this.looking; if ((l.t -= dt) <= 0) { this.looking = null; if (this.eye && !l.stay) this.eye.back = true; l.done(); } return; }
+    if (this.eye && !this.eye.back && !this.runner.busy) this.eye.back = true; // the scene is over: back to Lee
     if (this.glide) { this.glideOn(dt); return; }
     this.joins.update(dt);
     if (this.joins.showing) { if (this.joins.canClose && (inp.wasPressed("confirm") || inp.wasPressed("cancel"))) this.joins.close(); return; }
     if (GODLEE) this.applyNames();
-    if (GODLEE && !this.flags["tip.sniff"] && this.followers.some((f) => f.id === "ash") && this.free()) { this.flags["tip.sniff"] = true; this.toast(`New: press ${keyFor("sing")} and ${PARTNER} sniffs out treasure, things to find and hiding critters nearby.`); }
+    if (this.namer.open) { if (!this.namer.update(inp)) this.settle = true; return; }
+    if (GODLEE && this.flags.stage === "g67" && !this.flags["tip.rings"] && this.flags["won.tourney.puddle-show"] && this.free()) { this.flags["tip.rings"] = true; const c = ringsClosing(this.flags); if (c) this.toast(`The Critter League: ${c}`); }
+    if (GODLEE && !this.flags["tip.sniff"] && this.flags.stage !== "g1" && this.followers.some((f) => f.id === "ash") && this.free()) { this.flags["tip.sniff"] = true; this.toast(`New: press ${keyFor("sing")} and ${PARTNER} sniffs out treasure, things to find and hiding critters nearby.`); }
     if (GODLEE && this.nameQueue.length && !this.runner.busy && !this.dialog.open && !this.menu.open && this.game.scenes.top === this) this.askName(this.nameQueue.shift()!);
     if (inp.wasPressed("guide")) { openGuide(this.game, this.base.open ? "thornwick" : this.shop.open ? "items" : this.ring.open ? "tourney" : undefined); return; }
     if (this.company.open) { if (inp.wasPressed("cancel") || inp.wasPressed("company")) this.toggleCompany(); else if (inp.wasPressed("up")) this.company.scroll(-1); else if (inp.wasPressed("down")) this.company.scroll(1); return; }
     if (this.notes.open) { if (!this.notes.update(inp)) this.toggleNotes(); return; }
-    if (this.pageWait && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open) { const d = this.pageWait; this.pageWait = null; d(); }
+    if (this.pageWait && !this.menu.open && !this.base.open && !this.shop.open && !this.ring.open && !this.namer.open) { const d = this.pageWait; this.pageWait = null; d(); }
     if (this.menu.open) { if (!this.menu.update(inp)) this.settle = true; return; }
     if (this.base.open) { if (!this.base.update(inp)) this.settle = true; return; }
     if (this.shop.open) { if (!this.shop.update(inp)) this.settle = true; return; }
@@ -1603,6 +1789,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && this.sceneRan && !this.fading && !this.ended) { this.sceneRan = false; this.pendingAuto = true; }
     if (this.settled) { this.settled = false; this.zones(); if (this.runner.busy) return; } // God Lee: every finished scene is kept, so a reload never repeats it
     if (this.pendingAuto && !this.fading) { this.pendingAuto = false; this.save("auto"); }
+    this.runAway(dt); if (this.runner.busy) return;
+    if (!this.world.renderable) { if (inp.wasPressed("menu") || inp.wasPressed("cancel")) this.openMenu(); return; } // the painting hasn't arrived: nobody walks about in the dark
     this.hazard(dt);
     if (this.runner.busy) return;
     if (this.teachNow(dt)) return;
@@ -1618,6 +1806,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.player.moving = a.x !== 0 || a.y !== 0;
     if (!this.player.moving) return;
     if (a.x) this.player.facing = a.x > 0 ? "right" : "left"; else this.player.facing = a.y > 0 ? "down" : "up";
+    const [ix, iy] = this.feetTile(); if (this.map.kindAt(ix, iy) === "ice") { this.player.moving = false; this.onIce(a.x, a.y, dt); return; }
     const len = Math.hypot(a.x, a.y), sp = (inp.isHeld("run") ? RUN : WALK) * dt * (this.map.file.world ? WORLD_PACE : 1);
     const bx = this.player.x + BOX.ox, by = this.player.y + BOX.oy;
     const moved = this.map.move(bx, by, BOX.w, BOX.h, (a.x / len) * sp, (a.y / len) * sp);
@@ -1645,6 +1834,11 @@ export class ExploreScene implements Scene, StoryHost {
       this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
       if (this.trail.length > 200) this.trail.length = 200;
     }
+    const [jx, jy] = this.feetTile();
+    if (this.map.kindAt(jx, jy) === "ice") { // stepped onto the ice: off he goes, the way he stepped
+      if (jx !== ix && jy !== iy) { this.player.x = was.x; this.player.y = was.y; return; }
+      if (this.iceSlide(jx, jy, jx - ix, jy - iy)) return;
+    }
     this.arrived();
   }
 
@@ -1671,18 +1865,20 @@ export class ExploreScene implements Scene, StoryHost {
     });
     // idle actors breathe: kith shift their weight now and then
     const t = this.game.playSeconds;
+    for (const s of this.shown) if (s.a.look === "glint") s.sprite.alpha = this.flags[`seen.${s.a.id}`] ? 0.3 : 1; // looked at already
     for (const s of this.shown) if (isBeast(s.a.look)) s.sprite.texture = s.frames.down[Math.floor(t * 1.5 + s.a.x) % 2];
     // depth: things lower on screen draw in front
     const feetOf = (x: number, y: number): [number, number] => [x + BOX.ox + BOX.w / 2, y + BOX.oy + BOX.h];
     const depth: { o: Container; k: number }[] = [p.sprite, ...this.shown.map((n) => n.sprite), ...this.followers.map((f) => f.sprite)].map((o) => ({ o, k: o.y + o.height }));
-    this.winds.update(t, { x: -this.world.x / this.zoom, y: -this.world.y / this.zoom, w: this.game.width / this.zoom, h: this.game.height / this.zoom }); this.winds.carry(this.glide?.fly ? { x: p.x + BOX.ox + BOX.w / 2, y: p.y - 6 } : null, t);
+    this.beams.update(Math.max(0, Math.min(0.1, t - this.airAt)), t); this.winds.update(t, { x: -this.world.x / this.zoom, y: -this.world.y / this.zoom, w: this.game.width / this.zoom, h: this.game.height / this.zoom }); this.winds.carry(this.glide?.fly ? { x: p.x + BOX.ox + BOX.w / 2, y: p.y - 6 } : null, t);
     this.floods.update(Math.max(0, Math.min(0.1, t - this.airAt)), t);
+    this.aurora.update(!!this.map.file.aurora && holds(this.map.file.aurora, this.where()), Math.max(0, Math.min(0.1, t - this.airAt)), t, this.screen.w, this.screen.h, p.x);
     if (this.painted?.ready) {
       const dt = Math.max(0, Math.min(0.1, t - this.paintedAt)); this.paintedAt = t;
       this.painted.update(dt, t);
       const stage = String(this.flags.stage ?? ""), lit = this.flags.light === "dusk" || this.flags.light === "night";
       this.painted.setWellBroken(!!this.flags.glWellBroken);
-      this.painted.setBuilt((k) => !!this.flags[k]);
+      this.painted.setBuilt((k) => (k[0] === "!" ? !this.flags[k.slice(1)] : !!this.flags[k])); this.painted.setSome((c) => holds(c, this.where())); // "!flag": there until it's set
       this.painted.setFestival(lit && ["g3", "g4", "g5", "g6", "g7", "g108"].includes(stage), lit && (stage === "g3" || stage === "g108")); // g108: the second Lantern Night
       const place = (sp: Sprite, look: string, fx: number, fy: number, facing: Facing, moving: boolean): void => {
         const f = this.figFor(sp, look); if (!f) return;
@@ -1691,20 +1887,27 @@ export class ExploreScene implements Scene, StoryHost {
         poseFig(f, fx, fy, first || dist > 12 ? 0 : dist, moving && dist > 0.01, facing === "left" ? -1 : facing === "right" ? 1 : 0, dt);
         depth.push({ o: f.view, k: fy });
       };
-      const [px, py] = feetOf(p.x, p.y); place(p.sprite, this.hero(), px, py, p.facing, p.moving);
+      const deck = this.glide?.ride ? this.shown.find((s) => s.a.deck && Math.hypot(s.sprite.x - p.x, s.sprite.y - p.y) < 12)?.a.deck ?? 0 : 0; const [px, py0] = feetOf(p.x, p.y), py = py0 - deck; place(p.sprite, this.hero(), px, py, p.facing, p.moving);
       if (GODLEE) { // God Lee for good: a soft gold light round him wherever he walks
         const pf = this.figs.get(p.sprite) as (PaintFig & { glow?: Graphics }) | undefined, on = !!this.flags.glGodLee;
         if (pf && on && !pf.glow) { const g = new Graphics(), hp = pf.hpx ?? 24; for (let k = 6; k >= 1; k--) g.ellipse(0, -hp * 0.45, hp * 0.22 * k / 3, hp * 0.36 * k / 3).fill({ color: 0xffd860, alpha: 0.16 }); pf.glow = g; pf.view.addChildAt(g, 0); }
         if (pf?.glow) { pf.glow.visible = on; pf.body.tint = on ? 0xfff2c4 : 0xffffff; pf.glow.alpha = 0.8 + Math.sin(performance.now() / 400) * 0.2; }
       }
+      const stood: [number, number][] = []; // two followers never stand on the same spot (they did until Lee had walked far enough to string them out)
       for (const f of this.followers) {
         const beast = isBeast(f.look); let [fx, fy] = feetOf(f.sprite.x + (beast ? 2 : 0), f.sprite.y - (beast ? 6 : 0));
         // never stand right behind Lee's head: a follower just north of him steps to his side
-        if (GODLEE && Math.abs(fx - px) < 14 && py - fy > -2 && py - fy < 22) { fx = px + (fx >= px ? 15 : -15); fy = Math.max(fy, py - 4); }
-        place(f.sprite, f.look, fx, fy, f.facing, p.moving);
+        const aboard = !!this.rail && !this.rail.solo; // in the cart with Lee: peering over the front, his feet and his shadow out of sight
+        if (GODLEE && !aboard && Math.abs(fx - px) < 14 && py - fy > -2 && py - fy < 22) { fx = px + (fx >= px ? 15 : -15); fy = Math.max(fy, py - 4); }
+        if (GODLEE && !aboard) { const side = fx >= px ? 14 : -14; for (let i = 0; i < 4 && stood.some(([x, y]) => Math.abs(x - fx) < 12 && Math.abs(y - fy) < 10); i++) fx += side; stood.push([fx, fy]); }
+        place(f.sprite, f.look, fx, fy, aboard ? p.facing : f.facing, !aboard && p.moving);
+        const fig = this.figs.get(f.sprite); if (fig?.dog && fig.view.children[0]) fig.view.children[0].visible = !aboard;
       }
       if (GODLEE) this.placePet(px, py, p.facing, p.moving, dt, depth);
-      for (const n of this.shown) { const [fx, fy] = feetOf(n.sprite.x, n.sprite.y); place(n.sprite, n.a.look, fx, fy, "down", false); }
+      const h = this.bound; if (h) { h.t += dt; if (h.t >= h.d) this.bound = null; }
+      for (const n of this.shown) { let [fx, fy] = feetOf(n.sprite.x, n.sprite.y);
+        if (h && h.id === n.a.id && h.t < h.d) { const k = h.t / h.d, hops = Math.max(2, Math.round(Math.hypot(h.dx, h.dy) / 40)); fx += h.dx * (1 - k); fy += h.dy * (1 - k) - Math.abs(Math.sin(k * Math.PI * hops)) * 14; } // bounding along to its new place
+        place(n.sprite, n.a.look, fx, fy, "down", false); if (n.a.deck) depth[depth.length - 1].k = fy - 18; /* what he stands on is always behind him */ }
       for (const d of this.painted.depth) depth.push({ o: d.view, k: d.feet });
     }
     depth.sort((a, b) => a.k - b.k).forEach((d, i) => { if (d.o.parent === this.people) this.people.setChildIndex(d.o, i); });
@@ -1714,25 +1917,35 @@ export class ExploreScene implements Scene, StoryHost {
     const ap = this.painted?.apronPx ?? { x: 0, y: 0 };
     const mw = this.map.width * TILE + 2 * ap.x, mh = this.map.height * TILE + 2 * ap.y;
     const see = this.watch(p);
-    const cx = (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, see.x + ap.x + 6 - vw / 2))) - ap.x;
-    const cy = (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + ap.y + 9 - vh / 2))) - ap.y;
+    const rb = this.roomBox();
+    const cx = rb && rb.w <= vw + 1 ? rb.x + (rb.w - vw) / 2 : (mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, see.x + ap.x + 6 - vw / 2))) - ap.x;
+    let cy = rb && rb.h <= vh + 1 ? rb.y + (rb.h - vh) / 2 : (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + ap.y + 9 - (this.map.file.lift ?? 0) * TILE - vh / 2))) - ap.y;
+    const airDt = Math.max(0, Math.min(0.1, t - this.airAt)); this.airAt = t;
+    // something very tall (a geyser going off): the view slides up to show it, and back down after. "view.up" is in tiles
+    this.lift += (Number(this.flags["view.up"] ?? 0) * TILE - this.lift) * Math.min(1, airDt * 3); if (Math.abs(this.lift) < 0.05) this.lift = 0;
+    cy = Math.max(Math.min(cy, -ap.y), cy - this.lift);
     // whole SCREEN pixels, not whole map pixels: at zoom 5 map-pixel snapping moved the view in 5 px jumps, and walking
     // diagonally the two axes snapped on different frames, so the screen shook
-    this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom);
-    const airDt = Math.max(0, Math.min(0.1, t - this.airAt)); this.airAt = t;
+    this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom); if (this.jolt > 0) { this.jolt -= 1 / 60; this.world.y += Math.round(Math.sin(this.jolt * 70) * this.jolt * 14); }
+    const leans = this.map.file.leans; // aboard a ship that leans, the picture tips with her, about the middle of the screen (and a touch bigger, so no corner shows)
+    if (leans || this.tilt) {
+      const to = leans ? (Number(this.flags[leans] ?? 0) - 1) * 0.026 : 0; this.tilt = leans ? this.tilt + (to - this.tilt) * Math.min(1, 0.05) : 0;
+      const r = this.tilt, k = 1 + Math.abs(r) * 1.9, mx = this.game.width / 2, my = this.game.height / 2, dx = (this.world.x - mx) * k, dy = (this.world.y - my) * k;
+      this.world.rotation = r; this.world.scale.set(this.zoom * k); this.world.position.set(mx + dx * Math.cos(r) - dy * Math.sin(r), my + dx * Math.sin(r) + dy * Math.cos(r));
+    }
     const in3d = this.render3d(airDt, t);
     if (!in3d) this.atmos.update(airDt, t, this.game.app.renderer, p, { x: cx, y: cy, w: vw, h: vh });
     // Thornwick's ledger: a sign over Dorrit's crates, bobbing, so nobody has to hunt for it
     this.ledgerSign.text = ""; this.ledgerMark.clear();
     const owns = baseOpen(this.flags) && this.hero() === "rhea";
-    this.ledgerButton.visible = owns && this.game.scenes.top === this && !this.menu.open && !this.base.open && !this.dialog.open;
+    this.ledgerButton.visible = owns && this.game.scenes.top === this && !this.menu.open && !this.base.open && !this.dialog.open && !this.pageUp;
     this.wounds.visible = !this.dialog.open;
     if (this.joins.showing) this.dialog.view.visible = false; else if (this.dialog.open) this.dialog.view.visible = true;
     if (this.ledgerButton.visible) {
       const fresh = !this.flags.ledgerSeen, pulse = fresh ? 0.5 + 0.5 * Math.sin(this.game.playSeconds * 5) : 0;
       this.ledgerNew.visible = fresh;
       const lbl = device.taps ? "\u{1F4D6} Ledger" : `\u{1F4D6} Ledger [${keyFor("ledger")}]`;
-      if (this.ledgerButtonLabel.text !== lbl) { this.ledgerButtonLabel.text = lbl; this.ledgerButtonBg.clear().roundRect(0, 0, this.ledgerButtonLabel.width + 18, 26, 7).fill(0xf0c060).stroke({ color: 0x6a4410, width: 2 }); this.ledgerNew.x = this.ledgerButtonLabel.width - 22; this.ledgerButton.x = this.screen.w - this.ledgerButtonBg.width - 16; }
+      if (this.ledgerButtonLabel.text !== lbl) { this.ledgerButtonLabel.text = lbl; this.ledgerButtonBg.clear().roundRect(0, 0, this.ledgerButtonLabel.width + 18, 26, 7).fill(0xf0c060).stroke({ color: 0x6a4410, width: 2 }); this.ledgerNew.x = this.ledgerButtonLabel.width - 22; this.ledgerButton.x = this.screen.w - this.ledgerButtonBg.width - this.edge.x - 8; }
       this.ledgerButton.scale.set(1 + pulse * 0.06);
       this.ledgerButtonBg.tint = fresh ? (pulse > 0.5 ? 0xffffff : 0xffe8b0) : 0xffffff;
     }
@@ -1742,10 +1955,10 @@ export class ExploreScene implements Scene, StoryHost {
       this.guideShown = gl; this.guideButtonLabel.text = gl;
       this.guideButtonLabel.style.fill = unread ? "#2a1a08" : "#f2e3c4";
       this.guideButtonBg.clear().roundRect(0, 0, this.guideButtonLabel.width + 24, this.guideButtonLabel.height + 12, 8).fill(unread ? 0xf0c060 : 0x1a140e).stroke({ color: unread ? 0x6a4410 : 0xe0c070, width: 2 });
-      this.guideButton.x = this.menuButton.x - this.guideButtonBg.width - 14; this.guideButton.y = this.screen.h - this.guideButtonBg.height - 10;
+      this.guideButton.x = this.menuButton.x - this.guideButtonBg.width - 14; this.guideButton.y = this.screen.h - this.guideButtonBg.height - this.edge.y - 2;
     }
-    this.guideButton.visible = this.game.scenes.top === this && !this.menu.open && !this.ended && !this.dialog.open;
-    this.menuButton.visible = !this.dialog.open;
+    this.guideButton.visible = this.game.scenes.top === this && !this.menu.open && !this.ended && !this.dialog.open && !this.pageUp;
+    this.menuButton.visible = !this.dialog.open && !this.pageUp;
     const gp = unread ? 0.5 + 0.5 * Math.sin(this.game.playSeconds * 4) : 0;
     this.guideButtonBg.tint = unread ? (gp > 0.5 ? 0xffffff : 0xffe0a0) : 0xffffff; this.guideButton.alpha = unread ? 1 : 0.85;
     const lc = this.ledgerCell();
@@ -1818,13 +2031,13 @@ export class ExploreScene implements Scene, StoryHost {
   /** Back (Edge on Xbox, Android): on the open world (nothing else showing) it opens the menu; anywhere else it is Esc. */
   backOpensMenu(): boolean {
     return this.game.scenes.top === this && !this.fading && !this.joins.showing && !this.company.open && !this.notes.open && !this.menu.open
-      && !this.base.open && !this.shop.open && !this.ring.open && !this.ended && !this.dialog.open && !this.runner.busy;
+      && !this.base.open && !this.shop.open && !this.ring.open && !this.namer.open && !this.ended && !this.dialog.open && !this.runner.busy;
   }
 
   /** Read-only view for tests and debugging. */
   debug() {
     return { three: this.w3 && !this.world.visible ? this.w3.moodNow : null, map: this.map.file.id, x: this.player.x, y: this.player.y, facing: this.player.facing, dialog: this.dialog.text, note: this.dialog.noteShown, choosing: this.dialog.choosing, speaking: this.dialog.speaking, zoom: this.zoom,
-      region: this.map.regionAt(...this.feetTile()), stage: String(this.flags.stage ?? ""), objective: this.objective.text, followers: this.followers.map((f) => f.id), seen: this.followers.filter((f) => f.sprite.visible).map((f) => f.id), busy: this.runner.busy, fading: !!this.fading, ended: !!this.ended, hp: this.hp, joining: this.joins.showing };
+      region: this.map.regionAt(...this.feetTile()), stage: String(this.flags.stage ?? ""), objective: this.objective.text, followers: this.followers.map((f) => f.id), seen: this.followers.filter((f) => f.sprite.visible).map((f) => f.id), busy: this.runner.busy || !this.world.renderable, fading: !!this.fading, ended: !!this.ended, hp: this.hp, joining: this.joins.showing };
   }
 }
 

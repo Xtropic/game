@@ -1,0 +1,90 @@
+{
+ "id": "morning",
+ "name": "The House of a Thousand Mornings",
+ "land": "sunmarch",
+ "maps": [
+  "gl-mm-roofs",
+  "gl-mm-oranges",
+  "gl-mm-pools",
+  "gl-mm-windows",
+  "gl-mm-mirrors",
+  "gl-mm-dawn"
+ ],
+ "rooms": [],
+ "hats": [
+  {
+   "id": "turban",
+   "name": "A very small turban with a very large feather",
+   "from": "The House of a Thousand Mornings, up on the high roof"
+  },
+  {
+   "id": "teacosy2",
+   "name": "A mirrored cap that throws sparkles at everybody",
+   "from": "The House of a Thousand Mornings, behind the Mirror Hall"
+  }
+ ],
+ "quests": [
+  {
+   "id": "morning",
+   "name": "A Thousand and One Mornings",
+   "giver": "morning-mahin",
+   "steps": [
+    "Turn the mirrors on the Rooftops, over the dunes east of the Garden of Four Streams.",
+    "Send the beam round the Court of Oranges.",
+    "Light both suns by the Still Pools.",
+    "Match the colours in the Hall of Windows.",
+    "Light two suns at once in the Mirror Hall.",
+    "Meet the Simurgh in the Hall of Mornings."
+   ]
+  }
+ ],
+ "finds": [
+  "hat.turban",
+  "found.morning.roofcoins",
+  "found.morning.orangebox",
+  "found.morning.poolcoins",
+  "found.morning.poolpurse",
+  "found.morning.lostlens",
+  "hat.teacosy2",
+  "found.morning.rosecoins"
+ ],
+ "people": [
+  "morning-mahin",
+  "morning-farid",
+  "morning-hodhod-roofs",
+  "morning-golnar",
+  "morning-hodhod-oranges",
+  "morning-hodhod-pools",
+  "morning-parvaneh",
+  "morning-hodhod-windows",
+  "morning-hodhod-mirrors",
+  "morning-simurghlit",
+  "morning-simurgh",
+  "morning-parvaneh2",
+  "morning-golnar2",
+  "morning-kitten",
+  "morning-hodhod-dawn"
+ ],
+ "from": [
+  "gl-garden"
+ ],
+ "music": "gl-mornings",
+ "tunes": {},
+ "goal": "morning.done",
+ "level": "morning.none",
+ "quiet": [
+  "morning.kitten",
+  "morning.mirror",
+  "morning.still",
+  "morning.been",
+  "morning.parv",
+  "morning.sent"
+ ],
+ "apart": [],
+ "first": {
+  "stage": "g61",
+  "glStar": true,
+  "glKind": true,
+  "chair.nan": true
+ }
+}

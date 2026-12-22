@@ -1,0 +1,38 @@
+{
+ "id": "gl-in-sunmarch-library",
+ "name": "The House of Borrowed Books",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "###########",
+  "#kkkk_kkkk#",
+  "#_________#",
+  "#_tt___tt_#",
+  "#_________#",
+  "#kk_____kk#",
+  "#_________#",
+  "#_________#",
+  "#####e#####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 7
+  }
+ ]
+}

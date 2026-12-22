@@ -1285,6 +1285,228 @@
    },
    "note": "Splashed by six dye pots at once. Nobody could do it again if they tried."
   },
+  "gl-pulley": {
+   "slot": "charm",
+   "name": "Little brass pulley",
+   "mods": {
+    "might": 2
+   },
+   "note": "A wheel with a groove for a rope. With two of them you can lift something twice as heavy as you could on your own."
+  },
+  "gl-tick": {
+   "slot": "charm",
+   "name": "Clock with one hand",
+   "mods": {
+    "finesse": 2
+   },
+   "note": "It only shows the hours. The clockmaker says that's quite enough to worry about."
+  },
+  "gl-minerlamp": {
+   "slot": "charm",
+   "name": "Miner's lamp",
+   "mods": {
+    "nerve": 2
+   },
+   "note": "Fine wire mesh all round the flame. The metal soaks up the heat, so the flame can't get out."
+  },
+  "gl-hotbrick": {
+   "slot": "charm",
+   "name": "Pocket brick",
+   "mods": {
+    "grit": 2
+   },
+   "note": "Leave it by the forge all day and it keeps your hands warm all night. Brick lets its heat go slowly."
+  },
+  "gl-astrolabe": {
+   "slot": "charm",
+   "name": "Pocket astrolabe",
+   "mods": {
+    "wits": 2,
+    "finesse": 1
+   },
+   "note": "A brass map of the sky that turns. Point it at a star, and it tells you the time."
+  },
+  "gl-starlamp": {
+   "slot": "charm",
+   "name": "Star-hole lantern",
+   "mods": {
+    "presence": 2,
+    "heart": 1
+   },
+   "note": "Hundreds of tiny star-shaped holes. Light it, and the whole room is full of sky."
+  },
+  "gl-claycup": {
+   "slot": "charm",
+   "name": "Sweating clay cup",
+   "mods": {
+    "grit": 2,
+    "wits": 1
+   },
+   "note": "It leaks a tiny bit, on purpose. That's what keeps your drink cool."
+  },
+  "gl-scales": {
+   "slot": "charm",
+   "name": "Little brass scales",
+   "mods": {
+    "wits": 2
+   },
+   "note": "Whatever you do to one side, do to the other. That's most of algebra."
+  },
+  "gl-desertrose": {
+   "slot": "charm",
+   "name": "Desert rose",
+   "mods": {
+    "grit": 2
+   },
+   "note": "It's not a flower. It's a crystal called gypsum that grew in wet sand, in the shape of petals."
+  },
+  "gl-camelbell": {
+   "slot": "charm",
+   "name": "Camel bell",
+   "mods": {
+    "nerve": 1,
+    "presence": 1
+   },
+   "note": "Clonk. Clonk. So a caravan can find its own tail in the dark."
+  },
+  "gl-bluetile": {
+   "slot": "charm",
+   "name": "Turquoise tile",
+   "mods": {
+    "heart": 2
+   },
+   "note": "Glaze is a thin skin of glass, melted on in a kiln. The blue comes from copper."
+  },
+  "gl-paperbird": {
+   "slot": "charm",
+   "name": "Folded paper bird",
+   "mods": {
+    "finesse": 2
+   },
+   "note": "Made from an old shirt. No, really: the best paper starts as rags."
+  },
+  "gl-abacus": {
+   "slot": "charm",
+   "name": "Pocket abacus",
+   "mods": {
+    "wits": 1,
+    "presence": 1
+   },
+   "note": "Beads on wires, for doing sums by sliding. People were using counting frames long before there were calculators."
+  },
+  "gl-rosette": {
+   "slot": "charm",
+   "name": "Best in Show rosette",
+   "mods": {
+    "heart": 1,
+    "presence": 1
+   },
+   "note": "It says BEST IN SHOW. Somebody has added, in pencil: (AND DUCKS)."
+  },
+  "gl-bobweight": {
+   "slot": "charm",
+   "name": "Little brass pendulum",
+   "mods": {
+    "grit": 1,
+    "wits": 1
+   },
+   "note": "A short pendulum swings quickly and a long one swings slowly. Making it heavier hardly changes it at all."
+  },
+  "gl-conch": {
+   "slot": "charm",
+   "name": "Listening shell",
+   "mods": {
+    "wits": 1,
+    "heart": 1
+   },
+   "note": "That isn't the sea you can hear inside. It's the little noises all round you, bouncing about in the shell."
+  },
+  "gl-tuner": {
+   "slot": "charm",
+   "name": "Tuning fork",
+   "mods": {
+    "presence": 1,
+    "wits": 1
+   },
+   "note": "Tap it and it always hums the same note. The two prongs shake hundreds of times a second."
+  },
+  "gl-postbadge": {
+   "slot": "charm",
+   "name": "Tidewhistle post badge",
+   "mods": {
+    "nerve": 1,
+    "finesse": 1
+   },
+   "note": "It says: THE POST GETS THROUGH. Somebody has scratched underneath: BUT IT MIGHT BE DAMP."
+  },
+  "gl-olivine": {
+   "slot": "charm",
+   "name": "Green lava gem",
+   "mods": {
+    "finesse": 1,
+    "heart": 1
+   },
+   "note": "Olivine: green crystals that grew deep down in the melted rock, and rode up inside the lava."
+  },
+  "gl-pumice": {
+   "slot": "charm",
+   "name": "Floating stone",
+   "mods": {
+    "nerve": 2
+   },
+   "note": "Pumice is rock froth. It's so full of bubbles that it floats in the bath."
+  },
+  "gl-tafl": {
+   "slot": "charm",
+   "name": "The king from the longest game",
+   "mods": {
+    "wits": 1,
+    "heart": 1
+   },
+   "note": "He spent forty years trying to get to the edge of the board."
+  },
+  "gl-steamwatch": {
+   "slot": "charm",
+   "name": "Una's geyser watch",
+   "mods": {
+    "wits": 2
+   },
+   "note": "It has no numbers. It just says NOT YET, NOT YET, NOT YET, and RUN."
+  },
+  "gl-anklebone": {
+   "slot": "charm",
+   "name": "Lucky ankle bone",
+   "mods": {
+    "finesse": 1,
+    "nerve": 1
+   },
+   "note": "A sheep's ankle bone has four sides: horse, camel, sheep and goat. Horse is the lucky one."
+  },
+  "gl-khadag": {
+   "slot": "charm",
+   "name": "Blue silk scarf",
+   "mods": {
+    "presence": 1,
+    "heart": 1
+   },
+   "note": "Blue like the sky. You give it with both hands, to show you mean it."
+  },
+  "gl-horsehair": {
+   "slot": "charm",
+   "name": "Horsehair bow string",
+   "mods": {
+    "heart": 2
+   },
+   "note": "It sang to a yak once, and she listened."
+  },
+  "gl-postbell": {
+   "slot": "charm",
+   "name": "The post rider's spare bell",
+   "mods": {
+    "finesse": 2
+   },
+   "note": "Ting, ting, ting. It means: somebody's coming, and they're in a hurry. Put the kettle on."
+  },
   "gl-tidecog": {
    "slot": "charm",
    "name": "Moon cog",
@@ -1293,6 +1515,43 @@
     "nerve": 1
    },
    "note": "A little brass wheel from the tide clock. It turns once every 12 hours and 25 minutes: the time from one high tide to the next."
+  },
+  "gl-bluecoat": {
+   "slot": "outfit",
+   "name": "Sarnai's glacier coat",
+   "hp": 30,
+   "mods": {
+    "grit": 2,
+    "nerve": 1
+   },
+   "note": "Felt outside, fur inside. Warm coats don't make heat. They trap still air, and stop you losing yours."
+  },
+  "gl-slitgoggles": {
+   "slot": "charm",
+   "name": "Wooden snow goggles",
+   "mods": {
+    "finesse": 2,
+    "nerve": 1
+   },
+   "note": "Bright snow can burn your eyes. Two thin slits let in just enough light to see by. People in the far north have made goggles like these for about two thousand years."
+  },
+  "gl-goldneedle": {
+   "slot": "charm",
+   "name": "The Weighmaster's needle",
+   "mods": {
+    "might": 2,
+    "wits": 2
+   },
+   "note": "The gold needle from a very old weighing machine. It always knows when things are in balance."
+  },
+  "gl-heartglass": {
+   "slot": "charm",
+   "name": "Heart of the Kettle",
+   "mods": {
+    "might": 2,
+    "nerve": 2
+   },
+   "note": "A drop of black volcanic glass, as smooth as water. Obsidian is thick, sticky lava that cooled before it could grow crystals."
   },
   "gl-humstone": {
    "slot": "charm",
@@ -1311,6 +1570,24 @@
     "wits": 1
    },
    "note": "An acorn from the Grandfather Oak. One tree can live for a thousand years, and it starts out this size."
+  },
+  "gl-morningglass": {
+   "slot": "charm",
+   "name": "Morning glass",
+   "mods": {
+    "heart": 2,
+    "wits": 2
+   },
+   "note": "A little round mirror that has seen a thousand mornings. A mirror keeps none of the light it's given. It passes it all on."
+  },
+  "gl-bosuncall": {
+   "slot": "charm",
+   "name": "Silver bosun's call",
+   "mods": {
+    "presence": 2,
+    "heart": 2
+   },
+   "note": "A little silver whistle. On a noisy ship, everybody could hear it and know what to do."
   }
  }
 }

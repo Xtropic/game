@@ -7,14 +7,14 @@
   "Pinchy, Mrs Haddock's crab. He steals fish. He hates smells."
  ],
  "won": "Pinchy scuttles off",
- "lost": "Pinchy keeps the fish. For now.",
+ "lost": "Pinchy keeps the fish!",
  "pack": {
   "sock": 1
  },
  "coach": {
   "by": "Mrs Haddock",
   "pack": "Your pack is at the end of the list. Throw the smelly sock at Pinchy!",
-  "run": "Ha! Now pick Run, right at the end. That's how you leave a fight.",
+  "run": "Ha! Now pick Run. That's how you leave a fight.",
   "brace": "Pinchy's coming! Press {space} on the blue ring to block!"
  },
  "units": [

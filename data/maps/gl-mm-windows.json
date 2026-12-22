@@ -1,0 +1,464 @@
+{
+ "id": "gl-mm-windows",
+ "name": "The Hall of Windows",
+ "music": "town",
+ "legend": {
+  ":": "cobble",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRR:::LL:::::LL::::::::::::LL:::::LL:::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR:::::::::::::::::::L::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::RRRRRRRR::::::RRRR",
+  "RRRR::::::::::::::::::::::::RRRRRRRR:L::::RRRR",
+  "e:::::::::::::::::::::::::::RRRRRRRR:::::::::e",
+  "e::::L:::::L:::::::::::L::::RRRRRRRR:::::::::e",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR:::::::RRRRRRRR:::::::::::::::::::::::RRRR",
+  "RRRR::LL:::RRRRRRRR:::::::::::::::::::::::RRRR",
+  "RRRR:::::::RRRRRRRR:::::::L:::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR:::::L:::::::::::::L:::::::::::::L::::RRRR",
+  "RRRR::::::::::::::::::::::::::::::::::::::RRRR",
+  "RRRR::::::::::::::::::::::::RRRRR:::::::::RRRR",
+  "RRRR:L::::::::::::::L:::::::RRRRR:::::::::RRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 15
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": "morning.w.all"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     41,
+     15,
+     41,
+     16
+    ]
+   ]
+  }
+ ],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "flag": "morning.w.all",
+    "not": "morning.done"
+   },
+   "text": "Every window is alight. Go on, to the right.",
+   "at": [
+    43,
+    15
+   ]
+  },
+  {
+   "when": {
+    "not": "morning.w.gold",
+    "flag": [
+     "morning.w.blue",
+     "morning.w.red"
+    ]
+   },
+   "text": "Two lit! Only the gold stone sun left, down on the right.",
+   "at": [
+    37,
+    25
+   ]
+  },
+  {
+   "when": {
+    "not": "morning.w.red",
+    "flag": [
+     "morning.w.blue",
+     "morning.w.gold"
+    ]
+   },
+   "text": "Two lit! Only the red stone sun left, down on the left.",
+   "at": [
+    9,
+    25
+   ]
+  },
+  {
+   "when": {
+    "not": "morning.w.blue",
+    "flag": [
+     "morning.w.red",
+     "morning.w.gold"
+    ]
+   },
+   "text": "Two lit! Only the blue stone sun left, at the top.",
+   "at": [
+    23,
+    9
+   ]
+  },
+  {
+   "when": {
+    "not": "morning.done"
+   },
+   "text": "Three stone suns, and each wants its own colour of light. Light all three.",
+   "at": [
+    11,
+    17
+   ]
+  }
+ ],
+ "beams": [
+  {
+   "pts": [
+    [
+     5,
+     16
+    ],
+    [
+     11,
+     16
+    ]
+   ],
+   "color": 16764732
+  },
+  {
+   "pts": [
+    [
+     11,
+     16
+    ],
+    [
+     23,
+     16
+    ]
+   ],
+   "color": 16734792,
+   "when": {
+    "not": [
+     "morning.w.pane"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     23,
+     16
+    ],
+    [
+     23,
+     8
+    ]
+   ],
+   "color": 16734792,
+   "when": {
+    "not": [
+     "morning.w.pane",
+     "morning.w.up"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     23,
+     16
+    ],
+    [
+     23,
+     24
+    ]
+   ],
+   "color": 16734792,
+   "when": {
+    "flag": [
+     "morning.w.up"
+    ],
+    "not": [
+     "morning.w.pane"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     23,
+     24
+    ],
+    [
+     9,
+     24
+    ]
+   ],
+   "color": 16734792,
+   "when": {
+    "flag": [
+     "morning.w.up"
+    ],
+    "not": [
+     "morning.w.pane",
+     "morning.w.side"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     23,
+     24
+    ],
+    [
+     37,
+     24
+    ]
+   ],
+   "color": 16734792,
+   "when": {
+    "flag": [
+     "morning.w.up",
+     "morning.w.side"
+    ],
+    "not": [
+     "morning.w.pane"
+    ]
+   }
+  },
+  {
+   "pts": [
+    [
+     11,
+     16
+    ],
+    [
+     23,
+     16
+    ]
+   ],
+   "color": 5808383,
+   "when": {
+    "eq": {
+     "morning.w.pane": 1
+    }
+   }
+  },
+  {
+   "pts": [
+    [
+     23,
+     16
+    ],
+    [
+     23,
+     8
+    ]
+   ],
+   "color": 5808383,
+   "when": {
+    "not": [
+     "morning.w.up"
+    ],
+    "eq": {
+     "morning.w.pane": 1
+    }
+   }
+  },
+  {
+   "pts": [
+    [
+     23,
+     16
+    ],
+    [
+     23,
+     24
+    ]
+   ],
+   "color": 5808383,
+   "when": {
+    "flag": [
+     "morning.w.up"
+    ],
+    "eq": {
+     "morning.w.pane": 1
+    }
+   }
+  },
+  {
+   "pts": [
+    [
+     23,
+     24
+    ],
+    [
+     9,
+     24
+    ]
+   ],
+   "color": 5808383,
+   "when": {
+    "flag": [
+     "morning.w.up"
+    ],
+    "not": [
+     "morning.w.side"
+    ],
+    "eq": {
+     "morning.w.pane": 1
+    }
+   }
+  },
+  {
+   "pts": [
+    [
+     23,
+     24
+    ],
+    [
+     37,
+     24
+    ]
+   ],
+   "color": 5808383,
+   "when": {
+    "flag": [
+     "morning.w.up",
+     "morning.w.side"
+    ],
+    "eq": {
+     "morning.w.pane": 1
+    }
+   }
+  },
+  {
+   "pts": [
+    [
+     11,
+     16
+    ],
+    [
+     23,
+     16
+    ]
+   ],
+   "color": 16752152,
+   "when": {
+    "eq": {
+     "morning.w.pane": 2
+    }
+   }
+  },
+  {
+   "pts": [
+    [
+     23,
+     16
+    ],
+    [
+     23,
+     8
+    ]
+   ],
+   "color": 16752152,
+   "when": {
+    "not": [
+     "morning.w.up"
+    ],
+    "eq": {
+     "morning.w.pane": 2
+    }
+   }
+  },
+  {
+   "pts": [
+    [
+     23,
+     16
+    ],
+    [
+     23,
+     24
+    ]
+   ],
+   "color": 16752152,
+   "when": {
+    "flag": [
+     "morning.w.up"
+    ],
+    "eq": {
+     "morning.w.pane": 2
+    }
+   }
+  },
+  {
+   "pts": [
+    [
+     23,
+     24
+    ],
+    [
+     9,
+     24
+    ]
+   ],
+   "color": 16752152,
+   "when": {
+    "flag": [
+     "morning.w.up"
+    ],
+    "not": [
+     "morning.w.side"
+    ],
+    "eq": {
+     "morning.w.pane": 2
+    }
+   }
+  },
+  {
+   "pts": [
+    [
+     23,
+     24
+    ],
+    [
+     37,
+     24
+    ]
+   ],
+   "color": 16752152,
+   "when": {
+    "flag": [
+     "morning.w.up",
+     "morning.w.side"
+    ],
+    "eq": {
+     "morning.w.pane": 2
+    }
+   }
+  }
+ ]
+}

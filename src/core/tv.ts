@@ -12,13 +12,17 @@ interface BackHost { backOpensMenu(): boolean; }
 
 export function setupTv(game: Game, scene: BackHost): void {
   if (typeof window === "undefined") return;
-  // Back -> B, while a controller is about or on a TV
-  let trapped = false;
+  // Back -> B, while a controller is about or on a TV. Chromium skips history entries made without a real press, and after
+  // each Back it won't count new ones until the next press, so a stack of them is made on each press, ready for several Backs.
+  let trapped = false, depth = 0;
+  const fill = () => { try { while (depth < 8) history.pushState({ lull: ++depth }, ""); } catch { /* fine */ } };
   const trap = () => {
     if (trapped) return; trapped = true;
-    try { history.pushState({ lull: 1 }, ""); } catch { return; }
-    window.addEventListener("popstate", () => {
-      try { history.pushState({ lull: 1 }, ""); } catch { /* fine */ }
+    depth = (history.state as { lull?: number } | null)?.lull ?? 0; fill();
+    game.pads.onPress.push(fill); for (const ev of ["pointerup", "keydown"]) window.addEventListener(ev, fill, true);
+    window.addEventListener("popstate", (e) => {
+      depth = (e.state as { lull?: number } | null)?.lull ?? 0; if (depth < 2) fill();
+      if (performance.now() - game.pads.backAt < 700) return; // the game has already had this press as B
       const a = game.scenes.top === (scene as unknown) && scene.backOpensMenu() ? "menu" : "cancel";
       game.input.press(a); setTimeout(() => game.input.release(a), 90);
     });
@@ -27,19 +31,27 @@ export function setupTv(game: Game, scene: BackHost): void {
   window.addEventListener("gamepadconnected", trap);
   padState.listeners.push(trap);
 
-  // full screen on the first press, on a TV
-  if (device.tv) {
-    const once = () => { if (!document.fullscreenElement) toggleFullscreen(); window.removeEventListener("pointerup", once, true); window.removeEventListener("keyup", once, true); };
-    window.addEventListener("pointerup", once, true); window.addEventListener("keyup", once, true);
-    padState.listeners.push(() => { if (!document.fullscreenElement) toggleFullscreen(); });
-  }
+  if (!device.tv) return;
+  // full screen on the first press that's allowed it, and again if B took it away (up to a few times, then it's left alone)
+  let tries = 6, full = false;
+  const goFull = () => { if (!full && tries > 0 && !document.fullscreenElement) { tries--; toggleFullscreen(); } };
+  document.addEventListener("fullscreenchange", () => { full = !!document.fullscreenElement || performance.now() - game.pads.backAt > 700; });
+  // keep the screen from dimming through a long talk or a cutscene, where the browser can
+  let awake: { released: boolean } | null = null;
+  const stayAwake = () => { if (awake && !awake.released) return; void navigator.wakeLock?.request("screen").then((l) => { awake = l; }).catch(() => undefined); };
+  const press = () => { goFull(); stayAwake(); };
+  game.pads.onPress.push(press); for (const ev of ["pointerup", "keyup"]) window.addEventListener(ev, press, true);
 
-  // Xbox: how to hand the controller to the game
-  if (device.tv && /Xbox/i.test(navigator.userAgent)) {
+  // Xbox: how to hand the controller to the game. It shows until a real button press gets through, and again if the
+  // controller is ever handed back to Edge (its cursor clicks, and no buttons arrive).
+  if (/Xbox/i.test(navigator.userAgent)) {
     const d = document.createElement("div");
     d.innerHTML = "<b>Using an Xbox controller?</b><br>Hold the <b>&#8801; Menu</b> button for a moment, then choose <b>Use game controls</b>.<br><span style='opacity:.75;font-size:85%'>To get back to Edge later, hold &#8801; Menu again.</span>";
-    Object.assign(d.style, { position: "fixed", left: "50%", bottom: "6%", transform: "translateX(-50%)", maxWidth: "min(90vw, 760px)", padding: "16px 24px", borderRadius: "14px", background: "rgba(20,16,12,0.95)", border: "3px solid #e0c070", color: "#fff4dc", font: "26px Georgia, serif", lineHeight: "1.4", textAlign: "center", zIndex: "70", pointerEvents: "none", transition: "opacity .5s" });
-    const show = setTimeout(() => { if (!padState.used) document.body.appendChild(d); }, 1500);
-    padState.listeners.push(() => { clearTimeout(show); d.style.opacity = "0"; setTimeout(() => d.remove(), 600); });
+    Object.assign(d.style, { position: "fixed", left: "50%", bottom: "7%", transform: "translateX(-50%)", width: "max-content", maxWidth: "80vw", padding: "16px 24px", borderRadius: "14px", background: "rgba(20,16,12,0.95)", border: "3px solid #e0c070", color: "#fff4dc", font: `${Math.round(innerHeight / 40)}px Georgia, serif`, lineHeight: "1.4", textAlign: "center", zIndex: "70", pointerEvents: "none", transition: "opacity .5s" });
+    let t = 0;
+    const show = (ms: number) => { clearTimeout(t); t = window.setTimeout(() => { d.style.opacity = "1"; document.body.appendChild(d); }, ms); };
+    show(1500);
+    game.pads.onPress.push(() => { clearTimeout(t); d.remove(); });
+    window.addEventListener("pointerdown", (e) => { if (e.isTrusted) show(1500); }, true);
   }
 }

@@ -4,7 +4,7 @@ import { play } from "./lib/godlee.mjs";
 
 await play("godlee2", async ({ page, fail, wait, shot, state, flags, tap, read, choose, go, talk, expect, fight, setUp }) => {
   // Part 1 is over (godlee.mjs plays it)
-  await setUp({ flags: { glLight: 1, "tut.spar": true }, start: "toFerry" });
+  await setUp({ flags: { glLight: 1, "tut.spar": true, "tut.gear": true }, start: "toFerry" });
   await expect("on the sky-ferry", (s) => s.map === "gl-ferry" && s.stage === "g20");
   await talk(11, 4, "right");
   await go(14, 4, "right"); await choose(0);

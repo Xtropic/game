@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-emberglen-wool",
+ "name": "The Wool Room",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#######",
+  "#ss__s#",
+  "#_____#",
+  "#_____#",
+  "#sss__#",
+  "#k___m#",
+  "#_____#",
+  "###e###"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 6
+  }
+ ]
+}

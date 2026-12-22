@@ -35,10 +35,13 @@ export interface Settings {
   reduceFx: boolean;
   /** How big the game is drawn: 0 = auto (bigger on a TV), else a multiplier (1 = as the browser lays it out). */
   screenSize: number;
+  /** How far the picture is drawn in from the edges, in hundredths of the screen, for a TV that cuts its edges off. */
+  screenEdges: number;
 }
 
-export const DEFAULTS: Settings = { music: 0.8, effects: 0.8, voices: 1, textSpeed: 1, battleSpeed: 1, autoTiming: false, autoBattle: false, alwaysRun: false, world3d: true, tilt: true, tutorials: true, cutscenes: true, moveCutIns: true, difficulty: 1, reduceFx: false, screenSize: 0 };
+export const DEFAULTS: Settings = { music: 0.8, effects: 0.8, voices: 1, textSpeed: 1, battleSpeed: 1, autoTiming: false, autoBattle: false, alwaysRun: false, world3d: true, tilt: true, tutorials: true, cutscenes: true, moveCutIns: true, difficulty: 1, reduceFx: false, screenEdges: 0, screenSize: 0 };
 export const SCREEN_SIZES = [0, 1, 1.25, 1.5, 1.75, 2];
+export const SCREEN_EDGES = [0, 2, 3, 4, 5];
 export const TEXT_SPEEDS = [0.6, 1, 1.6, 3];
 export const BATTLE_SPEEDS = [1, 1.5, 2];
 
@@ -69,6 +72,7 @@ export function parseSettings(raw: string | null, oldAuto: string | null = null)
     difficulty: o.difficulty === 0 || o.difficulty === 1 || o.difficulty === 2 ? o.difficulty : DEFAULTS.difficulty,
     reduceFx: typeof o.reduceFx === "boolean" ? o.reduceFx : DEFAULTS.reduceFx,
     screenSize: oneOf(o.screenSize, SCREEN_SIZES, DEFAULTS.screenSize),
+    screenEdges: oneOf(o.screenEdges, SCREEN_EDGES, DEFAULTS.screenEdges),
   };
 }
 
@@ -82,6 +86,13 @@ class SettingsStore {
     const s = store();
     try { s?.setItem(KEY, JSON.stringify(this.value)); if (k === "autoTiming") s?.setItem(OLD_AUTO, v ? "1" : "0"); } catch { /* storage may be blocked */ }
     for (const l of this.listeners) l(this.value);
+  }
+  /** Keeps a second copy beside the saves, and starts from it if the first is gone. */
+  copy(kv: Store): void {
+    const k = "godlee.save.settings", s = store();
+    let mine: string | null = null; try { mine = s?.getItem(KEY) ?? null; } catch { /* blocked */ }
+    const kept = kv.getItem(k); if (!mine && kept) this.value = parseSettings(kept, null);
+    this.onChange((v) => { try { kv.setItem(k, JSON.stringify(v)); } catch { /* nowhere to keep it */ } });
   }
   onChange(fn: (s: Settings) => void): void { this.listeners.push(fn); }
 }

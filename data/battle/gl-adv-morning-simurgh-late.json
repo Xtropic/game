@@ -1,0 +1,75 @@
+{
+ "id": "gl-adv-morning-simurgh-late",
+ "name": "The Simurgh of the Mirrors",
+ "backdrop": "sand",
+ "intro": [
+  "She isn't angry. She wants to see what you do.",
+  "The Simurgh of the Mirrors. Plain blows slide off her mirrors. Put two different tricks together and make a reaction: that cracks her shield."
+ ],
+ "won": "The Simurgh folds her wings",
+ "lost": "Dazzled",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    188,
+    106
+   ],
+   "kith": true,
+   "name": "The Simurgh of the Mirrors",
+   "look": "mm-simurgh",
+   "skills": [
+    "c.sting",
+    "c.gust",
+    "c.glim"
+   ],
+   "hp": 399,
+   "shield": true,
+   "level": 18
+  }
+ ],
+ "boss": true
+}

@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-clanghammer-allotment",
+ "name": "Mr Leek's Glasshouse",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#########",
+  "#sss_sss#",
+  "#_______#",
+  "#m_m_m_m#",
+  "#_______#",
+  "#m_mwm__#",
+  "#_______#",
+  "####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 6
+  }
+ ]
+}
