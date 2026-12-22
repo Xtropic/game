@@ -2,6 +2,7 @@
 // first; DIST=<folder> plays another build). At early stages it stands Lee on each way out of a land (doors, edges,
 // story zones) and talks to the boats (Kade's, Captain Ami's), and checks he never ends up in a land that isn't open yet;
 // then that an open route still works. tests/unit/travel.test.ts checks every goto in the story without a browser.
+import { onlyInTheLight } from "./lib/lit.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
@@ -12,7 +13,7 @@ const fail = (m) => { console.error("FAIL:", m); process.exitCode = 1; }, ok = (
 mkdirSync("test-results", { recursive: true });
 const b = await chromium.launch();
 try {
-  const page = await b.newPage({ viewport: { width: 1280, height: 720 } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  const page = await b.newPage({ viewport: { width: 1280, height: 720 } }); onlyInTheLight(page); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
   const key = async (k, ms = 300) => { await page.keyboard.press(k); await page.waitForTimeout(ms); };
   const ex = () => page.evaluate(() => window.__lull.explore());
