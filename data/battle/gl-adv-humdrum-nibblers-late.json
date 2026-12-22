@@ -60,7 +60,7 @@
    ],
    "kith": true,
    "name": "Sock beetle",
-   "look": "glass-delver:#d08a5a",
+   "look": "hd-beetle",
    "skills": [
     "nip",
     "c.sting"
@@ -78,7 +78,7 @@
    ],
    "kith": true,
    "name": "Sock beetle",
-   "look": "glass-delver:#d08a5a",
+   "look": "hd-beetle",
    "skills": [
     "nip",
     "c.sting"
@@ -96,7 +96,7 @@
    ],
    "kith": true,
    "name": "Very full sock beetle",
-   "look": "glass-delver:#e0a060",
+   "look": "hd-beetle",
    "skills": [
     "nip",
     "c.sting"

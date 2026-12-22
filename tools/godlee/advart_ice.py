@@ -274,46 +274,9 @@ def wedge(im, d, k, _="1"):  # an ice wedge: a crack in frozen ground that has f
 
 @thing(9.6, 5.6)
 def mammoth(im, d, k, _="1"):
-    """She stands in clear old ice, seen from the side: long hair, a high domed head, a hump, small ears, great curling tusks."""
-    r = np.random.default_rng(14); W, H = im.size; frame = [(.1, 5.5), (.05, 2.2), (.5, .9), (1.6, .3), (3.4, .08), (5.6, .05), (7.6, .25), (9.0, .9), (9.55, 2.3), (9.5, 5.5)]
-    M = Image.new("L", im.size, 0); ImageDraw.Draw(M).polygon(P(k, *frame), fill=255); M = M.filter(ImageFilter.GaussianBlur(k * .1)).point(lambda v: 255 if v > 127 else 0)
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); x, y = xx / k, yy / k; glow = np.exp(-(((x - 4.7) / 3.9) ** 2 + ((y - 2.7) / 2.5) ** 2)); small = lambda s, z: np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 12, W // 12)), s).astype(np.float32)).resize((W, H), Image.BICUBIC)) * z
-    lo, hi, sun = np.array((44, 138, 190), np.float32), np.array((188, 244, 250), np.float32), np.array((255, 240, 176), np.float32); gold = np.exp(-(((x - 2.6) / 2.4) ** 2 + ((y - .9) / 1.7) ** 2))[..., None]  # the sun is behind it, up to the left
-    a = lo + (hi - lo) * (glow[..., None] * .95); a = a + (sun - a) * gold * .85 + (small(9, 150) + small(3, 26))[..., None]
-    base = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
-    L = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(L); hair, dark, lite = (96, 60, 38, 255), (62, 38, 28, 255), (146, 98, 60, 255)
-    body = [(1.55, 4.95), (1.5, 3.4), (1.62, 2.6), (2.1, 2.02), (3.0, 1.75), (4.0, 1.5), (4.75, 1.18), (5.2, 1.3), (5.5, 1.42), (5.75, 1.0), (6.15, .72), (6.6, .78), (6.95, 1.15), (7.12, 1.75), (7.2, 2.4), (7.0, 2.9), (6.5, 3.15), (6.2, 3.7), (6.1, 4.95), (5.2, 4.95), (5.1, 4.2), (4.4, 4.35), (3.2, 4.3), (2.6, 4.2), (2.5, 4.95)]
-    def smooth(pts, n=6):
-        out = []; N = len(pts)
-        for i in range(N):
-            p0, p1, p2, p3 = (np.array(pts[(i + j - 1) % N]) for j in range(4))
-            for t in np.linspace(0, 1, n, endpoint=False): out.append(tuple(.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3)))
-        return out
-    q.polygon(P(k, *smooth(body)), fill=hair)
-    trunk = [(6.85, 2.2), (7.25, 2.9), (7.35, 3.6), (7.2, 4.25), (7.35, 4.65), (7.7, 4.7)]
-    for i in range(len(trunk) - 1):
-        for t in np.linspace(0, 1, 14): X, Y = (trunk[i][j] + (trunk[i + 1][j] - trunk[i][j]) * t for j in (0, 1)); z = .34 - .045 * (i + t); q.ellipse(((X - z) * k, (Y - z) * k, (X + z) * k, (Y + z) * k), fill=hair)
-    B = np.asarray(L)[..., 3] > 0  # long hair, strand over strand, hanging in a skirt
-    for i in range(1500):
-        X, Y = r.uniform(1.5, 7.3), r.uniform(.8, 4.3); 
-        if not B[min(H - 1, int(Y * k)), min(W - 1, int(X * k))]: continue
-        n = r.uniform(.35, .8) * (1.15 if Y > 3 else .8); s = r.uniform(-.1, .05) - (.12 if X < 2.2 else 0); c = [dark, hair, lite, (122, 78, 48, 255)][int(r.integers(4))]; q.line(P(k, (X, Y), (X + s * .4, Y + n * .5), (X + s, Y + n)), fill=c, width=int(r.integers(5, 14)), joint="curve")
-    q.ellipse(P(k, (5.95, 1.72), (6.32, 2.3))[0] + P(k, (5.95, 1.72), (6.32, 2.3))[1], fill=dark); q.arc(P(k, (5.95, 1.72), (6.32, 2.3))[0] + P(k, (5.95, 1.72), (6.32, 2.3))[1], 90, 300, fill=lite, width=14)  # a small ear
-    q.arc(P(k, (6.62, 1.72), (6.9, 1.96))[0] + P(k, (6.62, 1.72), (6.9, 1.96))[1], 10, 170, fill=(30, 20, 18, 255), width=14)  # her eye is shut
-    for off, tone in ((.28, (206, 196, 168)), (0, (250, 240, 212))):
-        c = [(6.75 + off, 2.65), (7.0 + off, 3.4), (7.55 + off, 3.98), (8.25 + off * .6, 3.95), (8.6 + off * .3, 3.35), (8.45, 2.75)]; pts = []
-        for t in np.linspace(0, 1, 70):
-            v = [np.array(p, float) for p in c]
-            while len(v) > 1: v = [v[i] * (1 - t) + v[i + 1] * t for i in range(len(v) - 1)]
-            pts.append((v[0], .17 * (1 - t) ** .6 + .02))
-        for grow, f in ((.035, (70, 52, 40, 255)), (0, (*tone, 255))):
-            for (X, Y), z in pts: q.ellipse(((X - z - grow) * k, (Y - z - grow) * k, (X + z + grow) * k, (Y + z + grow) * k), fill=f)
-    for X in (1.75, 2.15, 5.35, 5.75): q.ellipse(((X - .2) * k, 4.82 * k, (X + .26) * k, 5.05 * k), fill=(74, 50, 38, 255))
-    L = L.filter(ImageFilter.GaussianBlur(k * .012)); m = np.asarray(L).astype(np.float32); t = np.clip(.74 - .3 * np.abs(small(8, 6)) - .16 * np.clip((y - 3.6) / 1.6, 0, 1), .4, .8); veil = np.asarray(base).astype(np.float32); m[..., :3] = m[..., :3] * t[..., None] + veil[..., :3] * (1 - t)[..., None]
-    base.alpha_composite(Image.fromarray(m.astype(np.uint8), "RGBA"))
-    over(base, lambda q: [q.line(P(k, *p), fill=(255, 255, 255, 120), width=9) for p in (((.6, 1.9), (1.3, 2.7), (1.1, 3.9)), ((3.0, .3), (3.4, 1.0), (4.1, 1.15)), ((8.3, .8), (8.8, 1.6), (8.7, 2.5)), ((2.9, 4.6), (3.7, 5.1), (4.7, 4.9)))], 3)
-    over(base, lambda q: [q.ellipse(((X - z) * k, (Y - z) * k, (X + z) * k, (Y + z) * k), outline=(236, 252, 255, 190), width=5) for X, Y, z in zip(r.uniform(.3, 9.3, 60), r.uniform(.4, 5.2, 60), r.uniform(.02, .07, 60))]); [over(base, lambda q: q.polygon(P(k, (2.3 + i * .5, .2), (2.7 + i * .5, .2), (.4 + i * 2.1, 5.5), (-.5 + i * 2.1, 5.5)), fill=(255, 248, 206, 46)), k * .08) for i in range(4)]
-    rim = np.asarray(M.filter(ImageFilter.MinFilter(31))).astype(np.int16); ring = (np.asarray(M).astype(np.int16) - rim) > 0; b = np.asarray(base).copy(); b[ring, :3] = (b[ring, :3] * .35 + np.array((206, 236, 246)) * .65).astype(np.uint8); b[..., 3] = np.asarray(M); im.alpha_composite(Image.fromarray(b, "RGBA"))
+    """She lies in clear old ice, asleep: painted (props/frostmoor/bd-mammoth.webp). Only the bare ice at each end is stretched, to fill her wall."""
+    q = Image.open(PROPS + "bd-mammoth.webp").convert("RGBA"); W, H = im.size; u = H / q.height; ends = (76, 716); body = round((ends[1] - ends[0]) * u); left = round((W - body) * ends[0] / (ends[0] + q.width - ends[1]))
+    for x0, x1, at, w in ((0, ends[0], 0, left), (*ends, left, body), (ends[1], q.width, left + body, W - left - body)): im.paste(q.resize((w, H), Image.LANCZOS, (x0, 0, x1, q.height)), (at, 0))
 
 
 @thing(9.6, 5.6)
@@ -340,19 +303,6 @@ def icedoor(im, d, k, _="1"):  # a door of ice in an iron frame
     poly(im, k, [(.03, .05), (1.12, .05), (1.12, 2.05), (.03, 2.05)], (96, 104, 118), .6, 1.2, 5); poly(im, k, [(.16, .2), (.99, .2), (.99, 2.0), (.16, 2.0)], ICE, .7, 1.25); shine(im, k, [(.3, .25), (.5, .25), (.36, 1.9), (.2, 1.9)], 130); q = ImageDraw.Draw(im); [q.line(P(k, (.16, y), (.99, y)), fill=(96, 104, 118), width=18) for y in (.75, 1.4)]
 
 
-@thing(1.6, 1.4)
-def mossroller(im, d, k, _="1"):  # a little round critter with a coat of living moss
-    r = np.random.default_rng(6); q = ImageDraw.Draw(im)
-    for x in (.52, 1.02): oval(im, k, x, 1.24, .17, .1, (150, 104, 74))
-    R = .56; oval(im, k, .78, .72, R, R * .96, (92, 144, 66), .5, 1.35, 5)
-    for i in range(330): a, z = r.uniform(0, 6.283), math.sqrt(r.uniform(0, 1)) * R * .97; X, Y = .78 + math.cos(a) * z, .72 + math.sin(a) * z * .96; ImageDraw.Draw(im).line(P(k, (X, Y), (X + (X - .78) * .14, Y + (Y - .72) * .14 - .03)), fill=((60, 104, 48), (128, 178, 84), (170, 208, 112), (100, 152, 70))[int(r.integers(4))], width=int(r.integers(5, 11)))
-    oval(im, k, .52, .78, .32, .28, (240, 220, 186), .85, 1.06, 4)
-    for x in (.38, .64): oval(im, k, x, .72, .078, .095, (38, 28, 30), 1, 1, 1); q = ImageDraw.Draw(im); q.ellipse(((x - .045) * k, .645 * k, (x + .005) * k, .7 * k), fill=(255, 255, 255))
-    q = ImageDraw.Draw(im); q.ellipse((.46 * k, .81 * k, .56 * k, .875 * k), fill=(214, 110, 100)); q.arc((.42 * k, .83 * k, .6 * k, .95 * k), 20, 160, fill=(94, 58, 50), width=9)
-    for x in (.27, .75): over(im, lambda g: g.ellipse(((x - .06) * k, .82 * k, (x + .06) * k, .9 * k), fill=(240, 130, 120, 130)), 4)
-    for x, y, l in ((.7, .2, -.1), (.86, .18, .12)): q = ImageDraw.Draw(im); q.line(P(k, (x, y + .04), (x + l * .5, y - .1)), fill=(74, 116, 50), width=14); oval(im, k, x + l * .6, y - .12, .055, .05, (250, 214, 90), .8, 1.1, 3)
-
-
 from cityart import MADE  # noqa: E402
 def _mirror(name): w, h, fn = MADE[name]; MADE[name + "_m"] = (w, h, lambda im, d, k, *a: (fn(im, d, k, *a), im.paste(im.transpose(Image.FLIP_LEFT_RIGHT)))[1])
 for _n in ("iceflower", "serac", "iceridge", "crevasse", "snowpine", "fern", "peak", "icefall"): _mirror(_n)  # the same thing the other way round, so a field of them isn't one shape stamped out
@@ -367,21 +317,6 @@ def _tint(a, col, much, light=1.0):
 def _im(a): return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
 
 
-def rimewing(): a = _pic("mistwing"); r, b = a[..., 0], a[..., 2]; m = np.clip((b - r - 20) / 40, 0, 1)[..., None]; c = _tint(a, (170, 160, 236), .85, 1.05); a[..., :3] = a[..., :3] * (1 - m) + c[..., :3] * m; return _im(a)
-def rimebeetle(): return _im(_tint(_pic("gl-clay-beetle"), (96, 190, 226), .82, 1.18))
-def frostmoth(): a = _pic("gl-gloamer"); s = a[..., :3].max(-1) - a[..., :3].min(-1); m = np.clip((s - 30) / 40, 0, 1)[..., None]; c = _tint(a, (104, 200, 224), .9, 1.1); a[..., :3] = a[..., :3] * (1 - m) + c[..., :3] * m; return _im(a)
-def grumble(): return _im(_tint(_pic("gl-bellower"), (186, 196, 214), .72, 1.04))
-def grumbleice():
-    """Old Grumble with three weeks of ice on him: a crust on his back, icicles off his fringe, his eyes shut."""
-    im = grumble(); w, h = im.size; a = np.asarray(im); al = a[..., 3] > 100; crust = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(crust); r = np.random.default_rng(4); x0, x1 = int(w * .40), int(w * .985)
-    tops = [(x, int(np.argmax(al[:, x]))) for x in range(x0, x1, 5) if al[:, x].any()]; part = lambda x: math.sin(max(0, min(1, (x - x0) / (x1 - x0))) * math.pi) ** .45
-    low = [(x, y + int(h * part(x) * (.24 + .07 * math.sin(x * .05) + .03 * math.sin(x * .17)))) for x, y in tops][::-1]; q.polygon([(x, y + 1) for x, y in tops] + low, fill=(178, 222, 246, 235)); q.line(low, fill=(74, 132, 184, 255), width=4)
-    for x, y in low[6:-4:8]: n = r.uniform(.08, .2) * h * part(x); z = w * .017; q.polygon([(x - z, y - 8), (x + z, y - 8), (x, y + n)], fill=(214, 241, 255, 245), outline=(74, 132, 184, 255))
-    for i in range(18): x, y = tops[int(r.integers(8, len(tops) - 8))]; q.line([(x, y + 14), (x + r.uniform(-12, 12), y + 14 + h * r.uniform(.04, .1))], fill=(255, 255, 255, 235), width=4)
-    crust = np.array(crust); crust[..., 3] = np.where(al | (np.arange(h)[:, None] > h * .3), crust[..., 3], 0); im.alpha_composite(Image.fromarray(crust, "RGBA")); q = ImageDraw.Draw(im)
-    ex, ey = int(w * .325), int(h * .375); lid = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(lid).ellipse((ex - w * .046, ey - h * .046, ex + w * .046, ey + h * .042), fill=(176, 174, 180, 255)); im.alpha_composite(lid.filter(ImageFilter.GaussianBlur(3))); q = ImageDraw.Draw(im); q.arc((ex - w * .044, ey - h * .05, ex + w * .044, ey + h * .03), 15, 165, fill=(56, 50, 58), width=5)
-    for fx, fy, n in ((.10, .585, .09), (.15, .60, .16), (.20, .595, .10), (.255, .58, .17), (.31, .56, .11)): x, y = w * fx, h * fy; q.polygon([(x - w * .017, y), (x + w * .017, y), (x, y + h * n)], fill=(214, 241, 255, 250), outline=(74, 132, 184, 255))
-    return im
 def nergui():
     """Nergui, who measures the glacier: an orange hat with ear flaps, wooden snow goggles (two thin slits keep out the glare), and a moustache with frost on it."""
     from cityart import _hue
@@ -402,13 +337,11 @@ def tuya():
     """A herder's girl for the snow: the Cloudspire girl's figure with thick woollen leggings instead of bare knees."""
     pi = json.load(open("public-godlee/painted/index.json"))["_people"]["figs"]["cs-girl1"]; x, y, w, h = pi["r"]; a = np.array(Image.open("public-godlee/painted/people/" + pi["file"]).convert("RGBA").crop((x, y, x + w, y + h))).astype(np.float32); r, g, b = a[..., 0], a[..., 1], a[..., 2]; Y = np.arange(h)[:, None] / h
     m = ((Y > .74) & (r > 165) & (r > g + 12) & (g > b))[..., None]; a[..., :3] = np.where(m, a[..., :3].mean(-1, keepdims=True) * np.array((.52, .36, .30)), a[..., :3]); return _im(a)
-def mossy(): im = Image.new("RGBA", (480, 420), (0, 0, 0, 0)); __import__("cityart").MADE["mossroller"][2](im, ImageDraw.Draw(im), 300); return im.crop(im.getbbox())
-LOOKS = {"bd-tuya": (tuya, None), "bd-nergui": (nergui, dict(rig="person", h=54)), "bd-rimewing": (rimewing, dict(rig="beast", h=30)), "bd-rimebeetle": (rimebeetle, dict(rig="beast", h=24, left=True)), "bd-frostmoth": (frostmoth, dict(rig="beast", h=30, left=True)),
-         "bd-grumble": (grumble, dict(rig="beast", h=66, left=True)), "bd-grumbleice": (grumbleice, None), "bd-mossroller": (mossy, dict(rig="beast", h=22, left=True))}
+LOOKS = {"bd-tuya": (tuya, None), "bd-nergui": (nergui, dict(rig="person", h=54))}  # the creatures are painted: public-godlee/battle/bd-*.webp
 
 
 def figures():
-    """Writes them all as battle pictures (public-godlee/battle), and lists them."""
+    """Writes the people as pictures (the creatures are paintings, and are not written from here), and lists them."""
     ix = json.load(open(BATTLE + "index.json"))
     for name, (fn, how) in LOOKS.items():
         im = fn()

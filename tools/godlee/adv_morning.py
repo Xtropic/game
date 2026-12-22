@@ -16,7 +16,7 @@ import advbeams, critters, lore
 
 RF, CO, PO, WI, MI, DA, GD = "gl-mm-roofs", "gl-mm-oranges", "gl-mm-pools", "gl-mm-windows", "gl-mm-mirrors", "gl-mm-dawn", "gl-garden"
 FOLK = {"mm-mahin": dict(of="rc-lhamo", hue=165, light=1.12), "mm-parvaneh": dict(of="rc-shirin", hue=150, battle=True), "mm-gardener": dict(of="rc-hesketh", hue=-18), "mm-digger": dict(of="rc-kaveh", hue=-25, light=1.1),
-        "mm-hodhod": dict(made="hodhod", h=1.15), "mm-post": dict(made="clothpost", h=1.8), "mm-simurgh": dict(src="public-godlee/battle/mm-simurgh.webp", h=4.2, still=True, head=1), "mm-simurghlit": dict(src="tools/godlee/props/morning/simurgh-lit.png", h=5.4, still=True, head=1), "mm-glintcat": dict(made="glintcat", h=1.0), "mm-mirrorback": dict(made="mirrorback", h=.9),
+        "mm-hodhod": dict(src="tools/godlee/props/morning/mm-hodhod.webp", h=1.15, still=True, head=1), "mm-post": dict(made="clothpost", h=1.8), "mm-simurgh": dict(src="public-godlee/battle/mm-simurgh.webp", h=4.2, still=True, head=1), "mm-simurghlit": dict(src="tools/godlee/props/morning/simurgh-lit.png", h=5.4, still=True, head=1), "mm-glintcat": dict(src="public-godlee/battle/mm-glintcat.webp", h=1.0, still=True, head=1), "mm-mirrorback": dict(src="public-godlee/battle/mm-mirrorback.webp", h=.9, still=True, head=1),
         "mm-cart": dict(made="mirrorcart", h=1.25), "mm-lift": dict(made="waterlift", h=3.0)}
 Q = lambda k: f"quest.morning.{k}"
 F = lambda k: f"morning.{k}"
