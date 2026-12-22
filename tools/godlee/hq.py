@@ -26,7 +26,7 @@ BUILDINGS = [
     ("garden", "Herb garden", ["Pick 20 coin of herbs each time Lee's story moves on.", "40 coin and a salve.", "60 coin and two salves."],
      [(50, 1), (120, 4), (220, 7)], (22, 4)),
     ("dock", "Ami's dock", ["Captain Ami's boat sails Lee to any land he has been to, and back."],
-     [(120, 3)], (16, 18)),
+     [(120, 3)], (18, 19)), # on the wide end of the jetty: at (16, 18) it shut the only way to Kade's boat
 ]
 
 # jobs done at each building (src/cast/attributes.ts JOBS), a line about it, and days of building work per level
@@ -105,4 +105,5 @@ def add(G):
     S["hqDock"] = [say("marisol", "Where to, mate? She's quick as, and she never gets seasick. I do, but she doesn't."), choose("Where should Ami's boat go?", *dests)]
     S["hqDockBack"] = [say("marisol", "Back to the lighthouse, mate?"), choose("Sail home?", opt("Yes, back to the lighthouse", [fade("Back across the water to the lighthouse."), goto(LH, 16, 17, "up")]), opt("Not yet", []))]
     for m, name, x, y, after in DOCK:
-        actors.append(actor(f"hq-boat-{m}", m, x + 1, y, "glint", [run("hqDockBack")], {"stage": HQ_STAGES, "flag": "hq.dock1"}, "Ami's boat"))
+        side = -1 if m == "gl-tidewhistle" else 1  # Tidewhistle's jetty is one tile wide: the boat waits on its sea side, or Lee can never get ashore
+        actors.append(actor(f"hq-boat-{m}", m, x + side, y, "glint", [run("hqDockBack")], {"stage": HQ_STAGES, "flag": "hq.dock1"}, "Ami's boat"))

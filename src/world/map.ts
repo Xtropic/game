@@ -3,6 +3,17 @@ import type { Aim, MapLight, MapState } from "./adventure";
 import type { MapWind } from "./wind";
 
 export const TILE = 16; // pixels per tile in the 320 x 180 world
+export const BOX = { w: 10, h: 6, ox: 1, oy: 11 }; // player's collision box at the feet, relative to the sprite's top-left
+
+/** Whether anyone (at tile x, y) stops the player's feet moving from one spot to another. Notes on the ground don't, nor
+ *  does anyone he is already standing in: without that, arriving on top of somebody would trap him for good. */
+export function blockedBy(people: { x: number; y: number; pickup?: boolean }[], x: number, y: number, fromX: number, fromY: number): boolean {
+  return people.some((a) => {
+    if (a.pickup) return false;
+    const ax = a.x * TILE + 2 + BOX.ox, ay = a.y * TILE - 2 + BOX.oy, on = (px: number, py: number): boolean => px < ax + BOX.w && px + BOX.w > ax && py < ay + BOX.h && py + BOX.h > ay;
+    return on(x, y) && !on(fromX, fromY);
+  });
+}
 
 export type TileKind =
   | "grass" | "path" | "flag" | "wall" | "roof" | "water" | "tree" | "fence" | "door" | "flowers" | "cliff"

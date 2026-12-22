@@ -30,7 +30,7 @@ def add(G):
     goals.update({
         "g20": {FY: [12, 4], FY + "?glEgg": [15, 4]},
         "g21": {CS: [8, 11], TS: [5, 3]},
-        "g22": {TS: [2, 5], CS: [3, 21], TR: [15, 6]},
+        "g22": {TS + "?!glChoreSweep": [2, 6], TS + "?!glChorePour": [8, 3], TS: [5, 7], CS + "?glChoreLeaves": [8, 11], CS: [3, 21], TR + "?glChoreLeaves": [0, 6], TR: [15, 6]},
         "g23": {TS: [5, 7], CS: [3, 14]},
         "g24": {TS: [5, 7], CS: [30, 12]},
         "g25": {TS: [5, 7], CS: [3, 21], TR: [29, 6]},
@@ -474,7 +474,6 @@ def add(G):
         toast("Lee can become Spark: a chosen form, stronger and steady."),
         n("Across the fire, Kade sits with his knees up and his face hidden."),
         say(LEE, "Kade. We'll find Pip. I promise. We'll get her back."),
-        n("Kade looks up. He doesn't quite look at Lee. He looks at the sand."),
         say("kade", "She's... she's all right. She's with our aunt. She ran to our aunt's. She does that."),
         say(LEE, "Oh! Oh, thank goodness. That's brilliant."),
         say("kade", "Yeah. Brilliant."),
