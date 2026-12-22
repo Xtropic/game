@@ -116,7 +116,7 @@ power = lambda kind: dict(power=dict(kind=kind, secs=POWERS[kind][0], does=POWER
 
 # id -> (draws it, trick: id, name, what happens, what Lee says, which power; what this ground does). True facts only.
 TYPES = {
-    "coast": (coast, ("tide", "Come in with the tide", "The boats bring everyone up the beach behind a sea mist. They only see Lee at the last moment.", "The Moon pulls the sea up the beach twice a day. We just need to be on time.", "blind"), "The wall has one gap. Whoever holds the gap is hard to shift."),
+    "coast": (coast, ("tide", "Come in with the tide", "A sea mist rolls in with the tide, and Lee's side walks out of it. They only see him at the last moment.", "The Moon pulls the sea up the beach twice a day. We just need to be on time.", "blind"), "The wall has one gap. Whoever holds the gap is hard to shift."),
     "downs": (downs, ("hedges", "Creep along the hedges", "Everyone crawls behind the hedges and pops up shouting. It's very hard to be brave when a hedge shouts at you.", "Some hedges are older than castles. Good hedges. Prickly, though.", "charge"), "Hedges stop most arrows. Stay behind one until you're close."),
     "terraces": (terraces, ("echo", "Shout off the mountain", "Everyone shouts at the cliff together. The echo comes back sounding like a thousand people.", "Sound bounces off rock like a ball. We'll sound like loads.", "scare"), "Walls everywhere, with a few steps. Wait at the steps and catch them there."),
     "snowpass": (snowpass, ("snow", "White sheets", "Everyone wears a white sheet and walks out of the snow. Several people on the other side scream.", "Snow hares go white in winter so nobody spots them. Same trick.", "scare"), "Fallen rocks split the pass in two. Watch both sides."),

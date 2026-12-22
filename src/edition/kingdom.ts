@@ -38,8 +38,8 @@ const LIST: R[] = [
   { id: "cloudspire", name: "Cloudspire", land: "cloudspire", from: 29, income: 10, blurb: "Terraces and tea above the clouds." },
   { id: "kite-meadow", name: "The Kite Meadow", land: "cloudspire", from: 29, income: 6, blurb: "Windy grass where Cloudspire flies its kites." },
   { id: "yak-pass", name: "Yak Pass", land: "wild", wild: 7, foe: "snow bandits", income: 5, blurb: "A high pass where snow bandits rob the tea carts. Cloudspire's yaks graze here in summer." },
-  { id: "clanghammer", name: "Clanghammer", land: "clanghammer", from: 37, income: 12, blurb: "The cliff mill town and its great engine." },
-  { id: "lower-works", name: "The Lower Works", land: "clanghammer", from: 37, income: 8, blurb: "Foundries and coal sheds under the cliff." },
+  { id: "clanghammer", name: "Clanghammer", land: "clanghammer", from: 35, income: 12, blurb: "The cliff mill town and its great engine." },
+  { id: "lower-works", name: "The Lower Works", land: "clanghammer", from: 35, income: 8, blurb: "Foundries and coal sheds under the cliff." },
   { id: "slag-hills", name: "The Slag Hills", land: "wild", wild: 8, foe: "scrap raiders", income: 6, blurb: "Heaps of old slag where scrap raiders strip anything metal." },
   { id: "tidewhistle", name: "Tidewhistle", land: "tidewhistle", from: 49, income: 12, blurb: "Stilt houses and the tide bell." },
   { id: "mangroves", name: "The Mangroves", land: "tidewhistle", from: 49, income: 7, blurb: "Tangled roots and quiet channels full of crabs." },
@@ -127,7 +127,7 @@ export function strength(f: Flags, id: string): number { const r = REALM[id]; re
 
 /** How much holding a region Lee took needs (walls and a guard): bandit country settles fast; a region another land held for years may revolt. It eases as the days go by. */
 export function need(f: Flags, id: string): number {
-  const was = f[`kd.was.${id}`]; if (typeof was !== "string" || (was === "grey" && !REALM[id]?.fort && !REALM[id]?.wild)) return 0; // a friend's own town won back from the Armada is glad to be free: it never rises up
+  const was = f[`kd.was.${id}`]; if (typeof was !== "string" || !was /* given back when Lee made amends */ || (was === "grey" && !REALM[id]?.fort && !REALM[id]?.wild)) return 0; // a friend's own town won back from the Armada is glad to be free: it never rises up
   const base = was === "wild" ? 3 : was === "grey" ? 5 : 9, held = num(f, "kd.day") - num(f, `kd.taken.${id}`);
   return Math.max(0, base - Math.floor(held / 8));
 }
@@ -172,10 +172,12 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
   // the Armada sets out from a fort next to one of Lee's realms, against the weakest realm it can reach
   // (never Puddlebrook, where Lee's from, and never while it already holds two of his friends' regions: a player who leaves the ledger alone doesn't lose the lot)
   const lost = REALMS.filter((r) => !r.fort && !r.wild && owner(f, r.id) === "grey").length;
-  const targets = lost >= 2 ? [] : REALMS.filter((r) => owner(f, r.id) === "grey").flatMap((g) => g.next.filter((n) => owner(f, n) === "lee" && n !== "puddlebrook").map((to) => ({ from: g.id, to })));
+  const ready = !!f["tut.drill"] || stageNum(f) >= 37; // no marches till Snooze has shown him how an army battle works
+  const targets = lost >= 2 || !ready ? [] : REALMS.filter((r) => owner(f, r.id) === "grey").flatMap((g) => g.next.filter((n) => owner(f, n) === "lee" && n !== "puddlebrook").map((to) => ({ from: g.id, to })));
   if (targets.length && rng() < 0.3) {
-    targets.sort((a, b) => defence(f, a.to, officer(a.to)) - defence(f, b.to, officer(b.to)));
-    const t = targets[0], warn = 2 + Math.min(4, tower); // watchtower levels, plus one for the compass
+    // the weakest place it can reach, or any one of them where several are as weak
+    const weak = (t: { to: string }): number => defence(f, t.to, officer(t.to)), least = Math.min(...targets.map(weak)), open = targets.filter((t) => weak(t) < least + 1);
+    const t = open[Math.min(open.length - 1, Math.floor(rng() * open.length))], warn = 2 + Math.min(4, tower); // watchtower levels, plus one for the compass
     f["kd.march"] = `${t.from}>${t.to}:${warn}`;
     lines.push(`Scouts: the Armada is marching from ${the(t.from)} on ${the(t.to)}. It arrives in ${warn} days. (Ledger: Kingdom)`);
   }
@@ -213,7 +215,7 @@ export function attackResult(f: Flags, id: string, won: boolean, sent = false): 
   const keep = !need(f, id) ? "" : ` Now hold it: walls and a friend on guard, or it may rise up against Lee.`;
   if (o === "wild") return { coin, line: `${r.name} is cleared of ${r.foe ?? "bandits"}! ${coin} coin from their hideout.${keep}` };
   if (o === "grey") return { coin, line: `${r.name} is free! ${first ? `The Armada left its war chest behind: ${coin} coin.` : `${coin} coin from the stores they left.`} It sends coin each day now.${keep}` };
-  return { coin, line: `${r.name} is Lee's now, but its people have been ${LANDS[r.land]}'s for a very long time. It will take strong walls and a good guard to keep it.${broke}` };
+  return { coin, line: `${r.name} is Lee's now, but its people have run things their own way for a very long time. It will take strong walls and a good guard to keep it.${broke}` };
 }
 /** The chance a friend leading the march takes a place (without Lee). */
 export const attackOdds = (f: Flags, id: string, officer?: Attrs): number => odds(2 + officerPower(officer) + (f["have.tr-atlas"] ? 1 : 0), strength(f, id));

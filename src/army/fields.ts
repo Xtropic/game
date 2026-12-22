@@ -33,7 +33,7 @@ export function regionBattle(region: { id: string; name: string }, attack: boole
   const place = region.name.replace(/^The /, "the "); // in the middle of a sentence
   const who = holder === "bandits" ? them[0].name : holder === "land" ? `${land}'s home guard` : "The Armada";
   return {
-    ...base, foe: holder, hard: attack ? (holder === "armada" ? 0.97 : 1.08) : 1, grow: attack ? (holder === "armada" ? 0 : 0.08) : 0.12, ...(holder === "bandits" ? { foeName: "Bandits" } : holder === "land" ? { foeName: land } : {}), name: `${attack ? "March on" : "Defend"} ${place}`, look: f.look, tip: attack ? f.go : f.tip, terrain: side.terrain, theirs, plan, stratagems: [f.trick, ...base.stratagems],
+    ...base, foe: holder, hard: attack ? (holder === "armada" ? 0.95 : 1.05) : 0.97, grow: attack ? (holder === "armada" ? 0 : 0.08) : 0.07, ...(holder === "bandits" ? { foeName: "Bandits" } : holder === "land" ? { foeName: land } : {}), name: `${attack ? "March on" : "Defend"} ${place}`, look: f.look, tip: attack ? f.go : f.tip, terrain: side.terrain, theirs, plan, stratagems: [f.trick, ...base.stratagems],
     commander: { ...base.commander, name: holder === "bandits" ? "Their chief" : base.commander.name, level },
     intro: attack ? [`${who} ${/s$/.test(who) && holder === "bandits" ? "hold" : "holds"} ${place}. ${base.intro[1]}`] : [`The Grey Armada has marched on ${place}. ${base.intro[1]}`],
     ...(attack ? { won: `${region.name} is won`, lost: "Driven back to camp", wonNote: "It's Lee's now.", lostNote: "Everyone gets back to camp. Try again." } : {}),

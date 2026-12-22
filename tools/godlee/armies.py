@@ -98,7 +98,7 @@ KINGDOM_OURS = [
 
 ARMIES = {
     "gl-headland": dict(
-        simple=True, foe="armada", hard=1.5, grow=0.08, quit="Carry on", tip="One gap in the wall. Hold it, and watch the rocks on the right.",
+        simple=True, foe="armada", hard=1.27, grow=0.13, quit="Carry on", tip="One gap in the wall. Hold it, and watch the rocks on the right.",
         name="The lighthouse headland", hold=140, look="coast",
         intro=["Armada troopers are climbing the cliff path to the lighthouse. Lee's family is still out on the grass.",
                "Pick a company, then send it somewhere or at an enemy. Hold the wall gap till dark, and be the side that's doing better!"],
@@ -147,7 +147,7 @@ ARMIES = {
     ),
 
     "gl-pass": dict(
-        simple=True, foe="armada", hard=1.52, quit="Have a rest", tip="One bridge over the stream. Hit them while they're crossing.",
+        simple=True, foe="armada", hard=1.27, quit="Have a rest", tip="One bridge over the stream. Hit them while they're crossing.",
         name="The Clanghammer pass", hold=150, look="rock",
         intro=["Grey Armada troopers are marching up the pass to take Clanghammer's engine.",
                "Pick a company, then send it somewhere or at an enemy. Hold on till dark, and be the side that's doing better!"],

@@ -78,7 +78,7 @@ export interface Company {
   id: string; name: string; side: "ours" | "theirs"; kind: Kind; officer?: string; attrs: Attrs;
   x: number; y: number; facing: number; men: number; max: number; morale: number; maxMorale: number; fatigue: number;
   order: Order; pending: { order: Order; in: number } | null; state: "ok" | "routing" | "gone"; hidden: boolean; engaged: number; firstBlow: boolean; flanked: number; kills: number;
-  /** simple: seconds left of a fright (it runs back and can't fight), and how much hurt it took from a kind that beats it. */ shaken: number; badHurt: number; hitAt: number; broke: number;
+  /** simple: seconds left of a fright (it runs back and can't fight), and how much hurt it took from a kind that beats it. */ shaken: number; badHurt: number; hitAt: number; broke: number; /** simple: when it was last given an order. */ told: number;
 }
 export interface ArmyState { def: ArmyDef; t: number; cos: Company[]; planDone: number[]; stakes?: [number, number, number, number]; log: string[]; over: null | "won" | "lost"; intel: 0 | 1 | 2;
   /** simple: companies waiting their turn, and when the next may march on. */ waiting: Company[]; nextIn: { ours: number; theirs: number };
@@ -86,7 +86,7 @@ export interface ArmyState { def: ArmyDef; t: number; cos: Company[]; planDone: 
 }
 
 const clamp = (x: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, x));
-export const terrainAt = (s: ArmyState, x: number, y: number): Terrain => { const r = s.def.terrain[Math.floor(y)]; return r ? s.def.legend[r[Math.floor(x)]] ?? "open" : "water"; };
+export const terrainAt = (s: ArmyState, x: number, y: number): Terrain => { const k = s.def.terrain[Math.floor(y)]?.[Math.floor(x)]; return k == null ? "water" : s.def.legend[k] ?? "open"; };
 
 /** simple: how many companies a side can bring in all (the ones past def.most wait their turn). */
 export const brings = (def: ArmyDef): number => (def.most ?? 5) + 3;
@@ -105,7 +105,7 @@ export function createArmy(def: ArmyDef, officers: Record<string, { attrs: Attrs
   const make = (c: CompanyDef, side: "ours" | "theirs"): Company => {
     const a = officers[c.id]?.attrs ?? attrsAt(c.officer ?? "warden", c.level ?? 6), k = KINDS[c.kind];
     const men = Math.round(command.unitSize(a) * k.men), mor = command.morale(a);
-    return { id: c.id, name: c.name, side, kind: c.kind, officer: c.officer, attrs: a, x: c.at[0], y: c.at[1], facing: c.facing ?? (side === "ours" ? Math.PI / 2 : -Math.PI / 2), men, max: men, morale: mor, maxMorale: mor, fatigue: 0, order: { kind: "hold" }, pending: null, state: "ok", hidden: false, engaged: 0, firstBlow: false, flanked: 0, kills: 0, shaken: 0, badHurt: 0, hitAt: -9, broke: 0 };
+    return { id: c.id, name: c.name, side, kind: c.kind, officer: c.officer, attrs: a, x: c.at[0], y: c.at[1], facing: c.facing ?? (side === "ours" ? Math.PI / 2 : -Math.PI / 2), men, max: men, morale: mor, maxMorale: mor, fatigue: 0, order: { kind: "hold" }, pending: null, told: -Infinity, state: "ok", hidden: false, engaged: 0, firstBlow: false, flanked: 0, kills: 0, shaken: 0, badHurt: 0, hitAt: -9, broke: 0 };
   };
   const s: ArmyState = { def, t: 0, cos: [...def.ours.map((c) => make(c, "ours")), ...def.theirs.map((c) => make(c, "theirs"))], planDone: [], log: [], over: null, intel: 0, waiting: [], nextIn: { ours: 0, theirs: 0 }, rested: false, nudge: 12, ready: 0, power: 0 };
   const cmd = attrsAt(def.commander.cast, def.commander.level);
@@ -144,6 +144,8 @@ export function playTrick(s: ArmyState): boolean {
   return true;
 }
 const working = (s: ArmyState, k: PowerKind): boolean => s.power > 0 && s.trick?.effect.power?.kind === k;
+/** simple: whether a company is following an order of Lee's. One left to itself fights half-heartedly, so a battle can't be won by watching. */
+export const led = (s: ArmyState, c: Company): boolean => !!s.def.coach || s.t - c.told < 45;
 /** simple: how a company is bearing up, 1 fresh to 0 about to run (it runs when its nerve goes or too few are left). */
 export const heart = (c: Company): number => clamp(Math.min(c.morale / c.maxMorale, (c.men / c.max - 0.12) / 0.88), 0, 1);
 /** simple: how each side is doing, 0 to 1 (1: everybody fresh, the ones waiting too). */
@@ -161,7 +163,7 @@ export function orderDelay(s: ArmyState, c: Company): number {
 }
 export function give(s: ArmyState, id: string, order: Order): number {
   const c = s.cos.find((q) => q.id === id); if (!c || c.state !== "ok") return 0;
-  const d = orderDelay(s, c); c.pending = { order, in: d }; if (c.side === "ours") s.nudge = Infinity; return d;
+  const d = orderDelay(s, c); c.told = s.t; c.pending = { order, in: d }; if (c.side === "ours") s.nudge = Infinity; return d;
 }
 
 /** The plan steps not yet set going, in order. */
@@ -206,7 +208,7 @@ const dist = (a: Company, b: Company): number => Math.hypot(a.x - b.x, a.y - b.y
 const angDiff = (a: number, b: number): number => { let d = Math.abs(a - b) % (Math.PI * 2); return d > Math.PI ? Math.PI * 2 - d : d; };
 
 /** simple: a good match-up, a bad one, what a company does to those it's touching but not fighting, the room friends and foes keep, and how near counts as touching. */
-const T = { up: 2.3, down: 0.35, spill: 0.3, room: 2, foe: 1.4, touch: 1.6 };
+const T = { up: 2.3, down: 0.35, spill: 0.3, room: 2, foe: 1.4, touch: 1.6, alone: 0.78 };
 /** Advances the battle by dt seconds. */
 export function tick(s: ArmyState, dt: number, rng: () => number): void {
   if (s.over) return;
@@ -240,6 +242,7 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
       const y = c.y + (c.side === "ours" ? -1 : 1) * dt * 0.8; if (y > 0.5 && y < s.def.terrain.length - 0.5 && TER[terrainAt(s, c.x, y)].pass) c.y = y;
       c.facing = c.side === "ours" ? Math.PI / 2 : -Math.PI / 2; continue;
     }
+    if (s.def.simple && !s.def.attack && c.side === "theirs" && s.t < 6) continue; // a moment to look round and give the first orders
     let tx: number | undefined, ty: number | undefined;
     const tgt = c.order.target ? s.cos.find((q) => q.id === c.order.target && q.state === "ok") : undefined;
     if (c.order.kind === "attack" && !tgt) c.order = { kind: "hold" };
@@ -281,8 +284,8 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
         if (shoot && a.side === "theirs" && working(s, "blind")) continue;
         const m = matchUp(a.kind, b.kind), ter = terrainAt(s, b.x, b.y), side = angDiff(Math.atan2(a.y - b.y, a.x - b.x), b.facing);
         const back = melee && side > 1.9 ? 1.35 : 1; if (back > 1) b.flanked = Math.max(b.flanked, 0.3);
-        const ground = ter === "ford" ? 1.4 : ter === "hill" ? 0.75 : ter === "woods" ? (shoot ? 0.45 : 0.8) : ter === "gate" || ter === "yard" ? 0.85 : 1;
-        const k = pow * (m > 0 ? T.up : m < 0 ? T.down : 1) * (melee && a.order.target && a.order.target !== b.id ? T.spill : 1) * ground * back * (b.order.dig && b.order.kind === "hold" ? 0.8 : 1) * (b.shaken > 0 ? 1.4 : 1) * (a.kind === "bow" ? command.volley(a.attrs) * (melee ? 0.6 : 0.95) : command.attack(a.attrs));
+        const ground = ter === "ford" ? 1.7 : ter === "hill" ? 0.62 : ter === "woods" ? (shoot ? 0.45 : 0.8) : ter === "gate" || ter === "yard" ? 0.85 : 1;
+        const k = pow * (m > 0 ? T.up : m < 0 ? T.down : 1) * (melee && a.order.target && a.order.target !== b.id ? T.spill : 1) * ground * back * (b.order.dig && b.order.kind === "hold" ? 0.8 : 1) * (b.shaken > 0 ? 1.4 : 1) * (a.side === "ours" && !led(s, a) ? T.alone : 1) * (a.kind === "bow" ? command.volley(a.attrs) * (melee ? 0.6 : 0.95) : command.attack(a.attrs));
         const n = a.men * 0.0115 * k * dt * (0.8 + rng() * 0.4);
         hurt(b, n, a); b.hitAt = s.t; if (m > 0) b.badHurt += n;
         if (melee) { a.engaged = b.engaged = 1; } else { a.facing = Math.atan2(b.y - a.y, b.x - a.x); a.engaged = Math.max(a.engaged, 0.1); }
@@ -343,7 +346,7 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
   const more = (side: string) => s.waiting.some((c) => c.side === side);
   if (!live(s, "theirs").length && !more("theirs")) s.over = "won";
   else if (s.def.simple ? !live(s, "ours").length && !more("ours") : !live(s, "ours").length || s.cos.find((q) => q.id === s.def.ours[0].id)?.state !== "ok") s.over = "lost"; // God Lee: only when everybody has run
-  else if (s.def.simple) { if (timeLeft(s) <= 0) s.over = standing(s, "ours") > standing(s, "theirs") && !(s.def.attack && s.nudge < Infinity) ? "won" : "lost"; } // out of time: the longer half of the bar wins (but nobody takes a fort by sitting in front of it)
+  else if (s.def.simple) { if (timeLeft(s) <= 0) s.over = standing(s, "ours") > standing(s, "theirs") && !(s.nudge < Infinity && !s.def.coach) ? "won" : "lost"; } // out of time: the longer half of the bar wins (but nobody wins by sitting and watching)
   else if (s.def.hold && s.t >= s.def.hold) s.over = "won";
   else if (s.def.attack && s.t >= attackLimit(s.def)) s.over = "lost";
 }
@@ -369,13 +372,14 @@ function sensible(s: ArmyState, dt: number): void {
     const best = foes.map((o) => ({ o, d: dist(o, c) })).filter((q) => q.d < reach).sort((a, b) => a.d - 3 * matchUp(c.kind, a.o.kind) * (c.side === "theirs" ? 1 : 0) - (b.d - 3 * matchUp(c.kind, b.o.kind) * (c.side === "theirs" ? 1 : 0)))[0];
     if (best && !(c.order.dig && best.d > T.touch)) c.order = { kind: "attack", target: best.o.id };
   }
-  if (s.def.attack && !s.def.coach && s.t > s.nudge) { s.nudge = s.t + 15; s.log.push("They won't come to you. Send someone at them!"); }
+  if (!s.def.coach && s.t > s.nudge) { s.nudge = s.t + 15; s.log.push(s.def.attack ? "They won't come to you. Send someone at them!" : "Your friends fight harder when Lee tells them who to fight!"); }
   for (const side of ["ours", "theirs"] as const) {
     const next = s.waiting.find((c) => c.side === side); s.nextIn[side] = Math.max(0, s.nextIn[side] - dt);
     if (!next || live(s, side).length >= most) { s.nextIn[side] = 4; continue; }
     if (s.nextIn[side] > 0) continue;
     s.waiting.splice(s.waiting.indexOf(next), 1); s.cos.push(next); s.nextIn[side] = 4;
-    const y = side === "ours" ? 0.8 : H - 0.8; let x = side === "ours" ? s.def.ours[0].at[0] : s.def.terrain[0].length / 2;
+    let x = side === "ours" ? s.def.ours[0].at[0] : s.def.terrain[0].length / 2;
+    let y = side === "ours" ? 0.8 : H - 0.8; for (let up = 0; up < H / 2 && !s.def.terrain[0].split("").some((_, i) => TER[terrainAt(s, i + 0.5, y)].pass); up++) y += side === "ours" ? 1 : -1; // the first row from their edge that isn't all sea or wall
     for (let k = 0; k < 40; k++) { const q = x + (k % 2 ? 1 : -1) * Math.ceil(k / 2); if (TER[terrainAt(s, q, y)].pass && !live(s).some((o) => Math.hypot(o.x - q, o.y - y) < 1.6)) { x = q; break; } }
     next.x = x; next.y = y; s.log.push(side === "ours" ? `${next.name} march on to help!` : `Here come more: ${next.name.replace(/^More /, "")}!`);
   }

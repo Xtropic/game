@@ -792,8 +792,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE) syncHq(f);
     this.save("auto"); setTimeout(() => this.rebuildWorks(), 0);
     if (raid) return [...back, raid].join(" ");
-    if (GODLEE && back.length) return [...back, out.lines.slice(0, 3).join(" ")].filter(Boolean).join("\n"); // each traveller's postcard or news on its own line, first
-    const said = [...back, out.lines.length ? out.lines.slice(0, 3).join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
+    if (GODLEE && back.length) return [...back, out.lines.slice(0, GODLEE ? 2 : 3).join(" ")].filter(Boolean).join("\n"); // each traveller's postcard or news on its own line, first
+    const said = [...back, out.lines.length ? out.lines.slice(0, GODLEE ? 2 : 3).join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
     return said;
   }
   /** "Let a day pass": only at Thornwick, a few days per turn of the story, and every idle day eats the stores. */
@@ -831,7 +831,7 @@ export class ExploreScene implements Scene, StoryHost {
         const r = REALM[realm], str = attack ? strength(this.flags, realm) : strength(this.flags, String(this.flags["kd.march"] ?? "").split(">")[0] || realm), lv = Math.max(6, Math.round(str * 1.1) + 2);
         const id = attack ? "gl-assault" : "gl-defend", held = owner(this.flags, realm), holder = held === "wild" ? "bandits" : held === "rival" || canBetray(this.flags, realm) ? "land" : "armada";
         this.army(id, (won) => { done(won); const news = String(this.flags["kd.lastNews"] ?? ""); if (news) this.runner.run([{ say: "", text: news }]); this.save("auto"); },
-          { ...regionBattle(r, attack, attack ? holder : "armada", lv, ARMY_BATTLES[id], LANDS[r.land] ?? r.name), back, ...(attack ? { ...(holder === "land" ? { away: HOME_OF[r.land], stake: canBetray(this.flags, realm) ? `Win or lose, ${LANDS[r.land]} isn't Lee's friend any more.` : undefined } : {}) } : { hard: 1 - 0.06 * wallOf(this.flags, realm) /* walls help the ones behind them */, stake: realm === "lighthouse" ? "If you go home now, they pull down one of the lighthouse's walls." : `If you go home now, ${the(realm)} falls to the Armada.` }) });
+          { ...regionBattle(r, attack, attack ? holder : "armada", lv, ARMY_BATTLES[id], LANDS[r.land] ?? r.name), back, ...(attack ? { ...(holder === "land" ? { away: HOME_OF[r.land], stake: canBetray(this.flags, realm) ? `Win or lose, ${LANDS[r.land]} isn't Lee's friend any more.` : undefined } : {}) } : { hard: 0.97 - 0.06 * wallOf(this.flags, realm) /* walls help the ones behind them */, stake: realm === "lighthouse" ? "If you go home now, they pull down one of the lighthouse's walls." : `If you go home now, ${the(realm)} falls to the Armada.` }) });
       }, 200) }, this.screen.w, this.screen.h, tab);
   }
 

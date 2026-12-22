@@ -188,7 +188,7 @@ def add(G):
     def mend(key, gave):
         regions = {f"kd.{f}.{r}": "" for r in REGIONS[key] for f in ("own", "was", "taken", "unrest")}
         extra = {"kd.grazing.cloudspire": True} if key == "cloudspire" else {}  # the yaks get their summer grass too
-        return [sett(**{f"kd.broken.{key}": False, f"kd.rift.{key}": False, f"kd.mended.{key}": True}, **regions, **extra),
+        return [sett(**{f"kd.broken.{key}": False, f"kd.rift.{key}": False, f"kd.mended.{key}": True, "kd.lastNews": f"{NAME[key]} and Lee are friends again."}, **regions, **extra),
                 toast(f"Friends with {NAME[key]} again." + (f" Every region of {NAME[key]} Lee held has been given back." if gave else ""))]
     def chance(key, i, gave):
         """One chance, worded for whether Lee took any of the land's regions (gave) or only sent soldiers."""

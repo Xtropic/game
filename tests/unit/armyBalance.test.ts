@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import story from "../../data/godlee/story.json";
 import { attrsAt } from "../../src/cast/attributes";
 import { seeded } from "../../src/battle/rules";
-import { ARMY_BATTLES, createArmy, give, live, matchUp, playTrick, tick, withoutAbsent, type ArmyDef, type ArmyState, type Company } from "../../src/army/army";
+import { ARMY_BATTLES, createArmy, give, live, matchUp, playTrick, terrainAt, tick, withoutAbsent, type ArmyDef, type ArmyState, type Company } from "../../src/army/army";
 import { regionBattle } from "../../src/army/fields";
 import { LANDS, REALMS, spireArmy } from "../../src/edition/kingdom";
 import { holds, type Flags, type Step, type Story } from "../../src/story/story";
@@ -21,6 +21,8 @@ const pick = (good: number): Way => (s, i) => {
   const val = (c: Company, t: Company): number => far(t, c) * 0.5 - good * matchUp(c.kind, t.kind) + 2 * live(s, "ours").filter((o) => o !== c && o.order.target === t.id).length;
   for (const c of live(s, "ours")) { if (c.pending) continue; const now = th.find((t) => t.id === c.order.target), t = [...th].sort((a, b) => val(c, a) - val(c, b))[0]; if (t && (!now || val(c, t) < val(c, now) - 4)) { give(s, c.id, { kind: "attack", target: t.id }); return; } }
 };
+/** Gives no orders at all, and only plays the trick. */
+const watch: Way = (s) => { if (s.ready <= 0 && live(s, "theirs").some((t) => t.engaged > 0)) playTrick(s); };
 const think = pick(7), nearest = pick(0), wrong = pick(-7);
 const FEW: Flags = { "chair.brakk": true, "chair.marisol": true, "chair.snooze": true };
 const MANY: Flags = { ...FEW, "chair.clatter": true, "recruited.hetty": true, "recruited.founder": true, "recruited.grimma": true, "recruited.azar": true, "recruited.tashi": true };
@@ -51,8 +53,10 @@ describe("God Lee's army battles", () => {
     for (const attack of [true, false]) {
       const fs = FIELDS.filter((f) => !!f.def.attack === attack), share = (way: Way) => fs.filter((f) => play(f.def, f.flags, f.level, way, 2).won).length / fs.length, r = share(think), n = share(nearest), w = share(wrong);
       console.log(`${attack ? "marching" : "defending"}: right match-ups ${r.toFixed(2)}, whoever is nearest ${n.toFixed(2)}, wrong match-ups ${w.toFixed(2)}`);
+      expect(fs.filter((f) => play(f.def, f.flags, f.level, watch, 2).won).length / fs.length, "only pressing the trick").toBeLessThan(0.1);
       expect(r).toBeGreaterThan(0.88); expect(n).toBeLessThan(r); expect(w).toBeLessThan(r - 0.25);
     }
+    for (const id of ["gl-pass", "gl-headland", "gl-spire"]) for (const lv of [8, 14, 20, 30]) for (const who of [FEW, MANY]) expect(play(ARMY_BATTLES[id], who, lv, watch, 1).won, `${id} at level ${lv} by only pressing the trick`).toBe(false);
     for (const lv of [5, 8, 11, 17]) { const w = [1, 2, 3, 4].filter((seed) => play(ARMY_BATTLES["gl-pass"], FEW, lv, wrong, seed).won).length; expect(w, `the pass by the wrong match-ups, level ${lv}`).toBeLessThan(2); expect(play(ARMY_BATTLES["gl-pass"], FEW, lv, idle, 1).won, "sitting still at the pass").toBe(false); }
   });
   it("the story's own battles can be won by thinking, however strong Lee has grown", () => {
@@ -67,6 +71,12 @@ describe("God Lee's army battles", () => {
       console.log(`${flags === FEW ? "few" : "many"} L${lv}: think ${t.toFixed(2)} charge ${c.toFixed(2)} idle ${i.toFixed(2)}`); expect(t).toBeGreaterThan(0.85); expect(c, "charging blindly").toBeLessThan(0.95); expect(i, "sitting still").toBeLessThan(0.3);
     }
   }, 60000);
+  it("whoever marches on late comes onto dry land, in reach", () => {
+    for (const d of [...FIELDS.map((f) => f.def), ...["gl-pass", "gl-headland", "gl-spire"].map((id) => ARMY_BATTLES[id])]) {
+      const def = withoutAbsent(d, MANY), s = createArmy(def, Object.fromEntries(def.ours.filter((c, i) => !i || c.officer).map((c) => [c.id, { attrs: attrsAt("rhea", 16) }])), def.stratagems[0].id, 10), rng = seeded(3), was = new Set(s.cos.map((c) => c.id));
+      for (let i = 0; !s.over && i < 1500; i++) { think(s, i); tick(s, 0.1, rng); for (const c of s.cos) if (!was.has(c.id)) { was.add(c.id); expect(["water", "wall"], `${c.name} in ${d.name}`).not.toContain(terrainAt(s, c.x, c.y)); expect(c.x, `${c.name} in ${d.name}`).toBeLessThan(d.terrain[0].length); } }
+    }
+  });
   it("doing what Snooze says wins the drill, and Lee's own company stands", () => {
     for (let lv = 3; lv <= 15; lv += 3) for (const seed of [1, 2, 3]) {
       const d = ARMY_BATTLES["gl-drill"], s = createArmy(d, { hq: { attrs: attrsAt("rhea", lv) }, riveters: { attrs: attrsAt("rhea", lv) } }, d.stratagems[0].id, 10), rng = seeded(seed), foe = (k: string) => s.cos.find((c) => c.side === "theirs" && c.kind === k)!.id;

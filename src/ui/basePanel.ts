@@ -412,7 +412,7 @@ export class BasePanel {
   }
 
   // ---- God Lee's kingdom (src/edition/kingdom.ts) ----------------------------------------------------------
-  private realms(): Realm[] { return REALMS.filter((r) => r.fort ? r.next.some((n) => owner(this.f, n) === "lee" || REALM[n].fort === undefined && owner(this.f, n) === "grey") : owner(this.f, r.id) !== "far"); } // forts show once they border Lee's banner
+  private realms(): Realm[] { return REALMS.filter((r) => r.fort ? r.next.some((n) => owner(this.f, n) === "lee" || REALM[n].fort === undefined && owner(this.f, n) === "grey") : owner(this.f, r.id) !== "far").filter((r) => mapSeen(this.f, ...MAP_AT[r.id])); } // only what the map shows; forts show once they border Lee's banner
   /** Friends who could guard a realm: at the lighthouse, not travelling, not guarding somewhere else. */
   private guards(realm: string): string[] {
     const elsewhere = new Set(REALMS.filter((r) => r.id !== realm).map((r) => garrisonOf(this.f, r.id)).filter(Boolean));
@@ -685,7 +685,7 @@ export class BasePanel {
     const coachH = this.drawCoach(x0, fy, W, fs); // the Try it box sits in the footer's own room, never over the page
     if (coachOn && this.f[`coach.${TABS[this.tab]}`]) { this.draw(); return; } // the lesson has just ended: give its room back to the page
     if (this.msg) this.text(this.msg, x0 + 16, fy + coachH, fs, "#cfe8b0", false, W - 32);
-    const keys = this.text(padState.used ? "LB/RB or D-pad Left/Right: page · Up/Down: move · A: choose · B: close" : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tap a page, tap a row" : "Left/Right: change page · Up/Down: move · Enter: choose · Esc: close", 0, fy + coachH + (touch ? 32 : 22) + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) : 0), device.small(12), "#8a7e68"); keys.x = x0 + W - keys.width - 16; // below the message, never across it
+    const keys = this.text(padState.used ? "LB/RB or D-pad Left/Right: page · Up/Down: move · A: choose · B: close" : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tap a page, tap a row" : "Left/Right: change page · Up/Down: move · Enter: choose · Esc: close", 0, fy + coachH + (touch ? 32 : 22) + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) : 0), device.tv ? 16 : device.small(12), device.tv ? "#b8ac92" : "#8a7e68"); keys.x = x0 + W - keys.width - 16; // below the message, never across it
     if (touch && (keys.x < x0 + 16 || short)) keys.visible = false;
     const close = new Container(); close.x = x0 + W - (small ? 70 : 96); close.y = y0 + 8;
     if (!small) { sub.y = y0 + 16; sub.x = close.x - sub.width - 14; } else sub.visible = false;

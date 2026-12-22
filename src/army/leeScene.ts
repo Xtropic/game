@@ -12,7 +12,7 @@ import { sfx } from "../audio/music";
 import { teach } from "../guide/guideScene";
 import { RECRUIT } from "../edition/company";
 import { ArmyScene } from "./armyScene";
-import { BEATS, TRICK_WAIT, brings, give, heart, live, matchUp, playTrick, standing, terrainAt, tick, timeLeft, worth, type Company, type Kind, type PowerKind } from "./army";
+import { BEATS, TRICK_WAIT, brings, give, heart, led, live, matchUp, playTrick, standing, terrainAt, tick, timeLeft, worth, type Company, type Kind, type PowerKind } from "./army";
 import { LOOKS, PLAIN } from "./looks";
 import { paintGround } from "./ground";
 import { FOOT, KIND_WORD, TALL, badge, leader, soldier, type Troop } from "./troops";
@@ -80,7 +80,8 @@ export class LeeArmyScene extends ArmyScene {
         const front = at(Math.max(0, Math.min(r.length - 1, x)), y + 1) !== "wall"; // the bottom row of a wall shows its stones; behind it is its flat top
         if (front) g.rect(X, Y + c * 0.7, c + 0.5, c * 0.5).fill({ color: 0x000000, alpha: 0.18 });
         g.rect(X, Y, c + 0.5, c + 0.5).fill({ color: L.edge.wall }); if (front) g.rect(X, Y + c * 0.36, c + 0.5, c * 0.64).fill({ color: L.ground.wall }); else if (n % 3 === 0) g.roundRect(X + c * 0.2, Y + c * (0.2 + (n % 5) * 0.1), c * 0.5, c * 0.16, 2).fill({ color: L.ground.wall, alpha: 0.4 });
-        if (front) for (const [bx, by] of [[0.1, 0.45], [0.58, 0.45], [0.34, 0.7], [0.82, 0.7]]) g.rect(X + bx * c, Y + by * c, c * (bx > 0.7 ? 0.18 : 0.34), c * 0.18).fill({ color: L.edge.wall, alpha: 0.28 });
+        if (front && this.def.look === "reef") for (const by of [0.44, 0.62, 0.8]) g.rect(X, Y + by * c, c + 0.5, 2).fill({ color: 0x3a2818, alpha: 0.6 }); // planks: an old hull
+        else if (front) for (const [bx, by] of [[0.1, 0.45], [0.58, 0.45], [0.34, 0.7], [0.82, 0.7]]) g.rect(X + bx * c, Y + by * c, c * (bx > 0.7 ? 0.18 : 0.34), c * 0.18).fill({ color: L.edge.wall, alpha: 0.28 });
         if (at(Math.max(0, Math.min(r.length - 1, x)), y - 1) !== "wall" && (n & 1)) g.rect(X + c * 0.15, Y - c * 0.2, c * 0.6, c * 0.28).fill({ color: L.edge.wall });
       } else if (k === "gate" && inside) g.rect(X, Y, c * 0.14, c).rect(X + c * 0.86, Y, c * 0.14, c).fill({ color: 0x4a3018 });
       else if (k === "woods") for (let i = 0; i < 2; i++) this.growth(g, L, X + c * (0.25 + 0.5 * ((n >> (i * 4)) & 1)), Y + c * (0.35 + 0.35 * ((n >> (i * 4 + 2)) & 1)), c * 0.42);
@@ -321,7 +322,7 @@ export class LeeArmyScene extends ArmyScene {
     o.circle(x, y, r).stroke({ color: 0x000000, width: 6, alpha: 0.5 }).circle(x, y, r).stroke({ color: col, width: 3.5, alpha: 0.75 + 0.25 * Math.sin(now * 6) });
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) o.moveTo(x + dx * r * 0.6, y + dy * r * 0.6).lineTo(x + dx * r * 1.4, y + dy * r * 1.4).stroke({ color: col, width: 3.5 });
     if (!this.tipText) { this.tipText = new Text({ text: "", style: { ...font(17, "#ffffff"), stroke: { color: 0x1a120c, width: 5 } } }); this.tipText.anchor.set(0.5); this.words.addChild(this.tipText); }
-    const q = this.tipText; q.visible = true; if (q.text !== say) q.text = say; q.tint = col; const half = q.width / 2 + 4; q.x = Math.max(half, Math.min(this.def.terrain[0].length * c - half, x)); q.y = near && near.engaged > 0 ? this.box.fh - 14 : y - r - 16 < 8 ? y + r + 18 : y - r - 16; // in a scrum the words go to the foot of the field
+    const q = this.tipText; q.visible = !(near?.side === "ours" && near.engaged > 0); if (q.text !== say) q.text = say; q.tint = col; const half = q.width / 2 + 4; q.x = Math.max(half, Math.min(this.def.terrain[0].length * c - half, x)); q.y = near && near.engaged > 0 ? this.box.fh - 14 : y - r - 16 < 8 ? y + r + 18 : y - r - 16; // in a scrum the words go to the foot of the field
   }
 
   private drawBits(dt: number): void {
@@ -357,6 +358,7 @@ export class LeeArmyScene extends ArmyScene {
     if (this.phase === "over") return this.s.over === "won" ? ["Hooray!", GOLD] : ["Getting their puff back", 0xffe39a];
     if (co.shaken > 0) return ["Frightened!", BAD];
     if (heart(co) < 0.28) return ["Nearly done in!", BAD];
+    if (co.engaged > 0 && !led(this.s, co)) return ["Needs an order!", 0xffb060];
     if (co.engaged > 0) { const e = live(this.s, "theirs").sort((a, b) => Math.hypot(a.x - co.x, a.y - co.y) - Math.hypot(b.x - co.x, b.y - co.y))[0], m = e ? matchUp(co.kind, e.kind) : 0; return m > 0 ? ["Good fight", GOOD] : m < 0 ? ["In a bad fight!", 0xffb060] : ["Fighting", 0xffffff]; }
     return co.order.dig ? ["Dug in", GOLD] : co.order.kind === "hold" ? ["Waiting for you", 0xffe39a] : ["On the way", 0xb8d8ff];
   }

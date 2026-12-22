@@ -7,7 +7,7 @@
   "trick": {
    "id": "tide",
    "name": "Come in with the tide",
-   "text": "The boats bring everyone up the beach behind a sea mist. They only see Lee at the last moment.",
+   "text": "A sea mist rolls in with the tide, and Lee's side walks out of it. They only see him at the last moment.",
    "opinions": {
     "hero": "\"The Moon pulls the sea up the beach twice a day. We just need to be on time.\""
    },
@@ -141,7 +141,7 @@
   "trick": {
    "id": "tide",
    "name": "Come in with the tide",
-   "text": "The boats bring everyone up the beach behind a sea mist. They only see Lee at the last moment.",
+   "text": "A sea mist rolls in with the tide, and Lee's side walks out of it. They only see him at the last moment.",
    "opinions": {
     "hero": "\"The Moon pulls the sea up the beach twice a day. We just need to be on time.\""
    },
@@ -292,7 +292,7 @@
   "trick": {
    "id": "tide",
    "name": "Come in with the tide",
-   "text": "The boats bring everyone up the beach behind a sea mist. They only see Lee at the last moment.",
+   "text": "A sea mist rolls in with the tide, and Lee's side walks out of it. They only see him at the last moment.",
    "opinions": {
     "hero": "\"The Moon pulls the sea up the beach twice a day. We just need to be on time.\""
    },
