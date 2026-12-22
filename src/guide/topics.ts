@@ -200,7 +200,7 @@ const GL_TOPICS: GuideTopic[] = [
   ] },
   { id: "pens", group: "Kith", title: "Critter pens and breeding", pages: [
     { head: "Pens", text: "Pick what each critter eats, where it sleeps and what it does. That shapes how it grows." },
-    { head: "Breeding", text: "Two critters can have a baby, once a day. Then the parents leave to live in the wild meadows." },
+    { head: "Breeding", text: "Two critters of level 8 or more can have a baby, once a day. Then the parents go off to the wild meadows." },
     { head: "Better babies", more: true, text: "The more its parents were trained, the more a baby can grow. Different families can make a new kind." },
   ] },
   { id: "training", group: "Kith", title: "Care and training", pages: [
@@ -214,7 +214,7 @@ const GL_TOPICS: GuideTopic[] = [
   ] },
   { id: "tourney", group: "Kith", title: "Tournaments", pages: [
     { head: "Ranks", text: "Critters climb one rank at a time: Grub, Sprout, Flyer, Champion, Legend. Win a ring to go up." },
-    { head: "Into the ring", text: "The critters fight without Lee, and stay hurt between rounds. Win every round to win the prize." },
+    { head: "Into the ring", text: "Lee calls the moves from outside the ring. Critters stay hurt between rounds. Win them all for the prize." },
   ] },
   // the hands-on tutorials end on these (Nan's ledger, the Kingdom page, the army drill)
   { id: "thornwick", group: "Your company", title: "Nan's ledger", pages: [

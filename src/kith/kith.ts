@@ -246,7 +246,7 @@ export function hybridFor(famA: string, famB: string): string | undefined {
 export function canBreed(a: Kith, b: Kith): { ok: boolean; why?: string } {
   if (a.id === b.id) return { ok: false, why: "A kith can't breed with itself." };
   if (GODLEE ? a.level < 8 || b.level < 8 : stageOf(a.level) === "foal" || stageOf(a.level) === "yearling" || stageOf(b.level) === "foal" || stageOf(b.level) === "yearling") return { ok: false, why: GODLEE ? "Both need to be level 8 or more." : "Both need to be grown." }; // God Lee: critters grow up faster
-  if (SPECIES[a.species].kind === "legend" || SPECIES[b.species].kind === "legend") return { ok: false, why: "A legend only ever sires one heir, and only after its quest." };
+  if (SPECIES[a.species].kind === "legend" || SPECIES[b.species].kind === "legend") return { ok: false, why: GODLEE ? "Legends are one of a kind, so they don't have babies." : "A legend only ever sires one heir, and only after its quest." };
   // any two families will cross: every pair of families has its hybrid, and a hybrid crossed with a third family
   // gives a hybrid of that family and one of its own
   return { ok: true };

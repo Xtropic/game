@@ -291,7 +291,7 @@ export const FOES = {
   /** Wild and quest critters (often Lee alone early on), and 0.2 more for each friend with him; League rings set their own (BattleDef.tough). */
   wild: 1.3,
   /** Fights that jump too far on Hard: the share of Hard's extra health and blows they take. */
-  hard: { "gl-greyford": 0.4, "gl-road8c": 0.4 } as Record<string, number>,
+  hard: { "gl-greyford": 0.4, "gl-road8c": 0.4, "gl-raiders": 0.5, "gl-lhraid": 0.7 } as Record<string, number>,
   /** How fast nerve goes against the foes' total health: higher, and they run with more health left. */
   nerve: 80,
 };

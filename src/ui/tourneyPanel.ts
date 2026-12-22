@@ -43,6 +43,7 @@ export class TourneyPanel {
     if (!this.open) return false;
     if (inp.wasPressed("menu") || inp.wasPressed("cancel")) { this.close(); return false; }
     const n = this.able().length + 1;
+    if (inp.wasPressed("up") || inp.wasPressed("down")) this.msg = ""; // a warning goes once he moves on
     if (inp.wasPressed("up")) this.i = (this.i + n - 1) % n;
     else if (inp.wasPressed("down")) this.i = (this.i + 1) % n;
     else if (inp.wasPressed("confirm")) this.pick(this.i);

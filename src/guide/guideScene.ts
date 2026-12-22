@@ -13,6 +13,7 @@ import { readable, safe, sofa } from "../ui/safe";
 import { settings } from "../core/settings";
 import { sfx } from "../audio/music";
 import { GROUPS, GROUP_NAME, QUIET, TOPICS, topic, type GuideTopic } from "./topics";
+import { GODLEE } from "../edition/edition";
 
 type Flags = Record<string, boolean | number | string>;
 const GOLD = 0xe0c070, INK = 0x14100c, SEL = 0x3a2c18;
@@ -247,7 +248,7 @@ export class GuideScene implements Scene {
       y += rowH + 2;
     }
     const left = TOPICS.length - ps.length;
-    if (left > 0) { const more = new Text({ text: `${left} more page${left > 1 ? "s" : ""} open as you meet new things.`, style: serif(readable(fs - 3), "#8a7e68", false, listW - 8) }); more.x = x0 + 18; more.y = y + 8; this.view.addChild(more); }
+    if (left > 0) { const more = new Text({ text: GODLEE ? `${left} more to find!` : `${left} more page${left > 1 ? "s" : ""} open as you meet new things.`, style: serif(readable(fs - 3), "#8a7e68", false, listW - 8) }); more.x = x0 + 18; more.y = y + 8; this.view.addChild(more); }
     this.listScroll.wrap(this.view, listFrom, { x: x0 + 8, y: top - 2, w: listW + 8, h: listH + 2 });
     if (this.sel !== this.shownSel) this.listScroll.show(selY, selH);
     this.shownSel = this.sel;
