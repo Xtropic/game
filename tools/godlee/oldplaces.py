@@ -161,6 +161,7 @@ def harbour(p):  # below Puddlebrook: net lofts, piers, rock pools and the sea a
     for i, (x, y) in enumerate(p.at("crate")): wet = y > 10 and p.solid(x - 1, y) and p.solid(x + 1, y); p.put(("crate", "barrel:fish", "heap:net", "heap:rope")[i % 4], x, y, 1.0)
     p.on("lamppost", p.at("flag"), 1.0); p.put("rowboat", 2.2, 12.6, 3.0, foot=1); p.put("rowboat:c0563e", 9.6, 13.2, 3.1, foot=1); p.put("rowboat:d8a640", 17.4, 12.2, 2.9, foot=1)
     p.scatter(["tuft:shells", "tuft:pebbles", "tuft:reed", "tuft:shells"], "sand", 12, 1.0); p.scatter(["tuft:grass", "tuft:daisies"], "grass", 4, 1.2)
+    for n, x, y, w in (("drynet", 13.6, 7, 3.4), ("drynet:b8683a", 4.4, 8, 2.7), ("drynet:5a6a9a", 21.2, 8, 3.0)): p.put(n, x, y, w, flat=True)
 
 
 def gloam(p):  # the city the colour went out of
@@ -221,11 +222,11 @@ CASE = dict(puddle="mixed", tide="shells", ember="jars", cloud="cloth", sun="pot
 HUNG = dict(puddle="pans", tide="net", ember="herbs", cloud="herbs", sun="herbs", clang="tools", reef="net")
 # what makes each room somebody's own: shelf, hung and table say what is on them; crate and hay what those are; more: (picture, x, y, width) lying flat
 ROOMS = {
-    "shed": dict(shelf=["pots", "mixed", "books"], table=["table3:cog-lamp-iron"], crate=["crate:books", "barrel"], bed="b8443a", window=[5.6], hung=(3.2, "tools"), frames=[(1.6, 2), (7.6, 4)], rug=(3.4, 5.6, 3.6), glow=(5.0, 4.6)),
+    "shed": dict(shelf=["pots", "mixed", "books"], table=["table3:cog-lamp-iron"], crate=["crate:books", "barrel"], bed="b8443a", window=[], hung=None, frames=[(1.6, 2), (7.6, 4)], rug=(3.4, 5.6, 3.6), glow=(5.0, 4.6)),
     "in-home": dict(shelf=["books"], table={(4, 1): "table1:mug", (8, 4): "armchair"}, crate="cot", window=[1.9, 6.6], frames=[(3.9, 2)], hung=(4.9, "pans"), rug=(3.6, 6, 4.2), bed="2f4f8a", plant="1", glow=(6.6, 5.6)),
     "in-grans": dict(shelf=["mixed"], table=["table1:pie"], window=[5.6], frames=[(4.4, 5)], bed="c86a8a", glow=(3.5, 4.4), hung=None),
-    "in-bakery": dict(shelf=["pots"], counter="pie", crate="crate:straw", window=[4.4], hung=(6.6, "pans"), rug=(3.7, 5.4, 3.6)),
-    "in-mayor": dict(shelf=["books"], table=["table2:book-clock"], frames=[(5.6, 3)], window=[], rug=(2.4, 5.3, 4.2)),
+    "in-bakery": dict(shelf=["pots"], counter="pie", crate="crate:straw", window=[4.7], hung=(6.6, "pans"), rug=(3.7, 5.4, 3.6)),
+    "in-mayor": dict(shelf=["books"], table=["table2:book-clock"], window=[], rug=(2.4, 5.3, 4.2)),
     "in-gully": dict(shelf=["mixed"], table=["table1:mug"], window=[5.4], hung=None, frames=[(2.6, 4)], bed="6a9a5a"),
     "in-pottle": dict(crate=["heap:rope", "barrel", "crate:books", "heap:net", "crate", "barrel:fish"], table=["table1:mug"], bed="4a6a7a", window=[], hung=None, frames=[(7.1, 1)]),
     "in-salt": dict(shelf=["mixed"], table=["table1:lamp"], window=[2.4], hung=(4.6, "net"), bed="3a5a80"),
@@ -298,7 +299,7 @@ def bellhall(p):
 def sunken(p):  # the library under the sea, shelves still standing
     p.art = dict(region="sunk", px=96, floor="cobble")
     for x, y in ((2, 2), (13, 2), (2, 5), (13, 5), (2, 8), (13, 8)): [p.put(f"bookcase3:drowned", x + i * 7 / 3, y, 7 / 3, dy=.04) for i in range(3)]
-    p.put("table2:lamp-book", 10, 4, 2, dy=.06); p.put("glow:a0f0e0", 8, 5.4, 6, flat=True); p.put("rubble:7a9a9a", 3, 11, 1.1); p.put("barrel:water", 18, 11, 1.0); p.items.insert(0, dict(pic="made/rug:2a6a78-1", x=8.0, y=7.6, w=6, dy=0, flat=True))
+    p.put("table2:lamp-book", 10, 4, 2, dy=.06); p.put("glow:a0f0e0", 8, 5.4, 6, flat=True); p.put("rubble:7a9a9a", 3, 11, 1.1); p.put("barrel:water", 18, 11, 1.0); p.items.insert(0, dict(pic="made/rug:2a6a78-1", x=9.05, y=7.4, w=3.9, dy=0, flat=True))
     for x, y in ((1, 3), (19.6, 3.4), (1.2, 9.6), (15, 10.8), (6, 10.8), (12, 1.2)): p.put("tuft:reed", x, y, 1.3, flat=True); p.put("tuft:shells", x + .3, y + .5, 1.0, flat=True)
 
 

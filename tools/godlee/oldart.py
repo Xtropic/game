@@ -533,6 +533,17 @@ def seaarch(im, d, k, _="1"):  # two legs of rock with the sky between them: he 
     im.paste(Image.alpha_composite(im, L), (0, 0), m)
 
 
+@thing(4, 2.4)
+def drynet(im, d, k, col="3f7f8a"):  # a fishing net spread on the sand to dry, corks along one edge
+    c = rgbof(col); L = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(L); at = lambda u, v: ((.25 + 3.5 * u + .22 * math.sin(v * 5 + 1) + .1 * math.sin(u * 9)) * k, (.3 + 1.75 * v + .2 * math.sin(u * 5.5) + .06 * math.sin(v * 11 + u * 4)) * k)
+    for i in range(0, 25):
+        for a, b in ((0, 1), (1, 0)): pts = [at(i / 24 + (t if a == 0 else -t) * .5, t) for t in np.linspace(0, 1, 18) if 0 <= i / 24 + (t if a == 0 else -t) * .5 <= 1]; len(pts) > 1 and q.line(pts, fill=c + (215,), width=max(2, int(k * .025)))
+    for v in (0, 1): q.line([at(u, v) for u in np.linspace(0, 1, 40)], fill=(214, 190, 140, 255), width=int(k * .06))
+    for u in (0, 1): q.line([at(u, v) for v in np.linspace(0, 1, 30)], fill=(214, 190, 140, 255), width=int(k * .045))
+    for u in np.linspace(.04, .96, 9): x, y = at(u, 0); q.ellipse((x - k * .11, y - k * .08, x + k * .11, y + k * .09), fill=(216, 112, 62, 255), outline=(120, 56, 34, 255), width=max(1, int(k * .02)))
+    sh = Image.new("RGBA", im.size, (70, 48, 26, 0)); sh.putalpha(L.getchannel("A").point(lambda v: v // 3)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(k * .03)), (0, int(k * .06))); im.alpha_composite(L)
+
+
 OURS = {n: v for n, v in A.MADE.items() if getattr(v[2], "__module__", "") == __name__}
 
 
