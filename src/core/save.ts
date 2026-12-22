@@ -5,8 +5,8 @@ import type { Kith } from "../kith/kith";
 export interface KV { getItem(k: string): string | null; setItem(k: string, v: string): void; removeItem(k: string): void; readonly kept?: boolean; settled?(): Promise<void>; }
 
 export const SAVE_VERSION = 4;
-/** "old" is the longest game that a New Game has replaced: the title screen puts it there, so a wrong press never loses one. */
-export const SLOTS = ["auto", "1", "2", "3", "old"] as const;
+/** Games that New Game or a load took the place of, so a wrong press never loses one: "old" is the longest, "last" the latest of the rest. */
+export const SLOTS = ["auto", "1", "2", "3", "old", "last"] as const;
 export type Slot = (typeof SLOTS)[number];
 
 export interface SaveData {
@@ -70,10 +70,11 @@ export class SaveStore {
   /** A slot, or its spare copy if the slot itself is damaged. */
   read(slot: Slot): SaveData | null { return this.parse(this.kv.getItem(this.prefix + slot)) ?? this.parse(this.kv.getItem(`${this.prefix}${slot}.spare`)); }
 
-  /** New Game: the autosave steps aside into "old" (unless a longer game is already there). */
+  /** New Game, or another save about to be loaded: the game being played steps aside into "old" or "last". */
   shelve(): void {
-    const d = this.read("auto"), o = this.read("old");
-    if (d && (!o || d.playSeconds >= o.playSeconds)) this.write("old", d, new Date(d.savedAt || Date.now()));
+    const d = this.read("auto"), o = this.read("old"), at = (x: SaveData) => new Date(x.savedAt || Date.now());
+    if (d && (!o || d.playSeconds >= o.playSeconds)) { if (o) this.write("last", o, at(o)); this.write("old", d, at(d)); }
+    else if (d && (d.playSeconds >= 60 || !this.read("last"))) this.write("last", d, at(d)); // under a minute isn't worth losing another for
     if (!this.failed || !d) this.remove("auto");
   }
 

@@ -521,8 +521,8 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   /** How far the words on the screen keep from its sides, and from its top and bottom. */
-  private get mx(): number { return device.tv ? Math.round(this.screen.w * 0.04) : 16; }
-  private get my(): number { return device.tv ? Math.round(this.screen.h * 0.04) : 10; }
+  private get mx(): number { return device.tv ? Math.round(this.screen.w * 0.05) : 16; }
+  private get my(): number { return device.tv ? Math.round(this.screen.h * 0.05) : 10; }
   resize(w: number, h: number): void {
     this.screen = { w, h };
     this.zoom = this.zoomFor(w, h);
@@ -779,7 +779,7 @@ export class ExploreScene implements Scene, StoryHost {
       company: () => this.joinedIds(),
       health: () => this.health(), setHealth: (h) => this.setHealth(h),
       save: (slot) => this.save(slot),
-      load: (slot) => { const d = this.game.saves.read(slot); if (!d) return; const { version: _v, savedAt: _s, ...rest } = d; this.game.saves.write("auto", rest); this.game.leaving = true; void this.game.saves.settled().then(() => location.reload()); },
+      load: (slot) => { const d = this.game.saves.read(slot); if (!d) return; const { version: _v, savedAt: _s, ...rest } = d; if (slot !== "auto") { this.save("auto"); this.game.saves.shelve(); } /* the game being played is kept too */ this.game.saves.write("auto", rest); this.game.leaving = true; void this.game.saves.settled().then(() => location.reload()); },
     }, this.screen.w, this.screen.h, tab);
   }
 
