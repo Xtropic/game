@@ -4200,7 +4200,6 @@
    },
    "simple": true,
    "foe": "gloam",
-   "hard": 1.08,
    "quit": "Have a rest",
    "most": 6,
    "tip": "The ridge is high ground. Let them climb up to you.",
@@ -4660,6 +4659,7 @@
    "attack": true,
    "look": "rock",
    "limit": 240,
+   "quit": "Carry on",
    "intro": [
     "Snooze's drill. The enemy is a field of scarecrows in old Armada helmets."
    ],

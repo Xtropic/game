@@ -197,27 +197,38 @@ try {
     for (let i = 0; i < 6 && (await army()).phase === "intro"; i++) await key("Enter", 300);
     a = await army(); await shot("10-drill-council");
     if (a.phase !== "council" || !/war council/.test(a.coach)) fail(`no council prompt (${JSON.stringify(a)})`); else ok(`council prompt: ${a.coach}`);
-    await key("Enter", 500); // "To the field" has the focus
+    await key("Enter", 500); // "To battle!" has the focus
     a = await army();
-    if (a.phase !== "field" || !/onto the red scarecrows/.test(a.coach)) fail(`no order prompt (${JSON.stringify(a)})`); else ok(`order prompt: ${a.coach}`);
-    // the cursor goes onto the nearer scarecrows, as Snooze asks (only a charge at them counts as the order): held
-    // while they are far off, then tapped, because a slow browser moves the cursor a long way in one frame
-    const straw = () => page.evaluate(() => { const t = window.__lull.game.scenes.top, c = t.s.cos.filter((q) => q.side === "theirs")[0], sel = t.s.cos.find((q) => q.id === t.sel), at = t.cur.on ? t.cur : sel; return { dx: c.x - at.x, dy: c.y - at.y }; });
-    for (let i = 0; i < 200; i++) {
-      const { dx, dy } = await straw(); if (Math.hypot(dx, dy) < 0.9) break;
-      const down = Math.abs(dy) > Math.abs(dx), far = Math.max(Math.abs(dx), Math.abs(dy)) > 4, k = down ? (dy > 0 ? "ArrowDown" : "ArrowUp") : (dx > 0 ? "ArrowRight" : "ArrowLeft");
-      await page.keyboard.down(k); await page.waitForTimeout(far ? 120 : 20); await page.keyboard.up(k); await page.waitForTimeout(80);
-    }
-    await key("Enter", 400); // order the chosen company there
+    if (a.phase !== "field" || !/Swords beat spears/.test(a.coach)) fail(`no first order prompt (${JSON.stringify(a)})`); else ok(`order prompt: ${a.coach}`);
+    // the cursor goes onto the scarecrows Snooze names (only the right match-up counts), and Enter sends the picked
+    // company at them: held while they are far off, then tapped, because a slow browser moves the cursor a long way in one frame
+    const send = async (kind) => {
+      const straw = () => page.evaluate((k) => { const t = window.__lull.game.scenes.top, c = t.s.cos.find((q) => q.side === "theirs" && q.kind === k), sel = t.s.cos.find((q) => q.id === t.sel), at = t.cur.on ? t.cur : sel; return { dx: c.x - at.x, dy: c.y - at.y }; }, kind);
+      for (let i = 0; i < 200; i++) {
+        const { dx, dy } = await straw(); if (Math.hypot(dx, dy) < 0.9) break;
+        const down = Math.abs(dy) > Math.abs(dx), far = Math.max(Math.abs(dx), Math.abs(dy)) > 4, k = down ? (dy > 0 ? "ArrowDown" : "ArrowUp") : (dx > 0 ? "ArrowRight" : "ArrowLeft");
+        await page.keyboard.down(k); await page.waitForTimeout(far ? 120 : 20); await page.keyboard.up(k); await page.waitForTimeout(80);
+      }
+      await key("Enter", 400);
+    };
+    await send("pike");
     a = await army(); await shot("11-drill-order");
-    if (!/press Space/.test(a.coach)) fail(`no pause prompt after the order (${a.coach})`); else ok(`pause prompt: ${a.coach}`);
+    if (!/Spears beat riders/.test(a.coach)) fail(`no second order prompt (${a.coach})`); else ok(`next prompt: ${a.coach}`);
+    const picked = () => page.evaluate(() => { const t = window.__lull.game.scenes.top; return t.s.cos.find((q) => q.id === t.sel)?.kind; });
+    for (let i = 0; i < 4 && (await picked()) !== "pike"; i++) await key("Tab", 200);
+    await send("horse");
+    a = await army();
+    if (!/press R/.test(a.coach)) fail(`no trick prompt (${a.coach})`); else ok(`trick prompt: ${a.coach}`);
+    await key("KeyR", 400);
+    a = await army();
+    if (!/press Space/.test(a.coach)) fail(`no pause prompt after the trick (${a.coach})`); else ok(`pause prompt: ${a.coach}`);
     await key("Space", 400);
     a = await army();
     if (!a.paused || !/Stopped!/.test(a.coach)) fail(`pause not taught (${JSON.stringify(a)})`); else ok(`paused: ${a.coach}`);
     await key("Space", 400);
     a = await army(); if (a.paused || a.coach) fail(`still paused or prompting (${JSON.stringify(a)})`); else ok("carried on; the drill prompts are done");
     await page.evaluate(() => { const top = window.__lull.game.scenes.top; top.s.over = "won"; top.phase = "over"; }); // the scarecrows' rout itself isn't the lesson
-    for (let i = 0; i < 10 && (await top()).id === "army"; i++) await key("Enter", 600);
+    for (let i = 0; i < 14 && (await top()).id === "army"; i++) await key("Enter", 600);
   }
   await settle((t) => t.id === "guide"); await shot("12-drill-card"); await settle();
   f = await F();

@@ -40,7 +40,7 @@ def _drill_field(g):
 
 ARMY = {
     "gl-drill": dict(
-        name="Drill: the scarecrow army", simple=True, attack=True, look="rock", limit=240,
+        name="Drill: the scarecrow army", simple=True, attack=True, look="rock", limit=240, quit="Carry on",
         intro=["Snooze's drill. The enemy is a field of scarecrows in old Armada helmets."],
         terrain=None, field=(20, 12, _drill_field),
         commander=dict(name="A scarecrow", cast="warden", level=1),
