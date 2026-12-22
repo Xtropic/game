@@ -268,6 +268,7 @@ class City:
           dict(at=(map, x, y), look=, name=, talk=[...])          someone or something that turns up there while it's wanted
           dict(who="person id", talk=[...])                       someone who lives here: they say this instead
           dict(parts=[step, step, ...])                           several of those, in any order
+        an at= step may have chase=[((x, y), "what Lee sees"), ...]: they wait at each spot on that map in turn and bound off to the next as he gets close.
         a part may have left="the monastery": then Lee is told only what is still to do.
         any of them may have ask=(question, right, [wrong, wrong], right reply, wrong reply): only the right answer moves on.
         recruit: they join the lighthouse at the end (line `join`); before Lee has one, they say `join_later` and wait.
@@ -296,8 +297,14 @@ class City:
                     b = next(b for b in C.actors if b["id"] == f"{C.pid}-{p['who']}")
                     b["talk"] = [iff({"flag": q(k), "not": stop}, C.lines(b["id"], p["talk"]) + asked(b["id"], p, mine), b["talk"])]
                 else:
+                    run, prev = p.get("chase", ()), None
+                    for i, ((cx, cy), seen) in enumerate(run):
+                        go = [sett(**{f"{q(k)}.run{i + 1}": True}), {"sfx": "hop"}, toast(seen)]; when = {"flag": [q(k), *([f"{q(k)}.run{i}"] if i else [])], "not": [f"{q(k)}.run{i + 1}", *stop, f"recruited.{id}"]}
+                        r_ = G["actor"](f"q-{id}-{k}run{i}-find", p["at"][0], cx, cy, p["look"], go, when, p.get("name", "Look here")); C.cast[r_["id"]] = p.get("name", "Someone"); r_.update({"from": prev} if prev else {}); C.actors.append(r_); prev = [cx, cy]
+                        G["zones"].append({"map": p["at"][0], "area": [cx - 2, cy - 2, cx + 2, cy + 2], "when": when, "do": go})
                     m, x, y = C.at(*p["at"]); aid = f"q-{id}-{k}{'abcdef'[j] if len(parts) > 1 else ''}-find"; C.cast[aid] = p.get("name", "Someone"); speaks = aid if p.get("look", "glint") != "glint" else None
-                    C.actors.append(G["actor"](aid, m, x, y, p.get("look", "glint"), C.lines(speaks, p["talk"]) + asked(speaks, p, mine), {"flag": [q(k)], "not": stop + [f"recruited.{id}"]}, p.get("name", "Look here")))
+                    C.actors.append(G["actor"](aid, m, x, y, p.get("look", "glint"), C.lines(speaks, p["talk"]) + asked(speaks, p, mine), {"flag": [q(k), *([f"{q(k)}.run{len(run)}"] if run else [])], "not": stop + [f"recruited.{id}"]}, p.get("name", "Look here")))
+                    if prev: C.actors[-1]["from"] = prev
         end = [iff({"flag": "chair.nan"}, joins, C.lines(cid, after))] if recruit else C.lines(cid, after)
         busy = [toast(steps[-1]["todo"])]  # the newest step outermost, or the reminder would always be the first one
         for k in range(1, len(steps) + 1): busy = [iff({"flag": q(k)}, a["talk"] if any(p.get("who") == giver for p in steps[k - 1].get("parts", [steps[k - 1]])) else [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
