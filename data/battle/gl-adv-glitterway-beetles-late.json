@@ -1,0 +1,96 @@
+{
+ "id": "gl-adv-glitterway-beetles-late",
+ "name": "The Rime beetles",
+ "backdrop": "snow",
+ "intro": [
+  "Two rime beetles. Their shells are as shiny as a teapot.",
+  "They've been sitting under the drips, so they're soaking wet. What does electricity do to wet things?"
+ ],
+ "won": "The beetles wander off",
+ "lost": "Bumped by beetles",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Rime beetle",
+   "look": "bd-rimebeetle",
+   "skills": [
+    "nip",
+    "c.sting"
+   ],
+   "hp": 77,
+   "states": {
+    "wet": 3
+   },
+   "level": 12
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Rime beetle",
+   "look": "bd-rimebeetle",
+   "skills": [
+    "nip",
+    "c.shell"
+   ],
+   "hp": 90,
+   "states": {
+    "wet": 3
+   },
+   "level": 12
+  }
+ ]
+}

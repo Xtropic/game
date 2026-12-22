@@ -1,3 +1,5 @@
+import { companyUnits } from "../../src/edition/company";
+import { wildKith } from "../../src/kith/kith";
 import { describe, expect, it } from "vitest";
 import skills from "../../data/battle/skills.json";
 import b0 from "../../data/battle/gl-clash1.json";
@@ -30,7 +32,10 @@ const book = skills as unknown as SkillBook;
 const DEFS: Record<string, unknown> = { "gl-clash1": b0, "gl-brakk": b1, "gl-armada": b2, "gl-greyford": b3, "gl-bell": b4, "gl-flood": b5, "gl-crabs": b6, "gl-brakk2": b7, "gl-vent": b8, "gl-steamwings": b9, "gl-qanat": c0, "gl-raiders": c1, "gl-gorge": c2, "gl-dunebeetles": c3, "gl-lhraid": c4, "gl-road8": c5, "gl-road8c": c6, "gl-wall": c7, "gl-wallc": c8, "gl-cages": d0, "gl-cages-k": d1, "gl-skarra9": d2, "gl-umbrax": d3, "gl-umbrax-k": d4 };
 const def = (id: string) => DEFS[id] as BattleDef;
 function play(d: BattleDef, level: number, seed: number, light = 2) {
-  const rng = seeded(seed), s = createBattle(d, book, rng, { rhea: level, ash: level });
+  // Changed 21 Dec 2026: Charlee only steps in to save Lee now (Mathew), and Wren's gift, Lee's first critter, is equipped to him from the start
+  const rng = seeded(seed), lee = d.units.some((u) => u.id === "rhea" && u.side === "ally"), pet = { ...wildKith("reedcat", Math.max(2, level - 2), rng), id: "gl-starter", temperament: "curious" as const };
+  const full = lee ? { ...d, units: [...d.units, ...companyUnits(d, [], [{ owner: "rhea", id: pet.id, name: "Bramble", look: "gl-thornpup", level: pet.level, species: pet.species, compat: 85 }], level)] } : d;
+  const s = createBattle(full, book, rng, { rhea: level, ash: level }, {}, lee ? { [pet.id]: pet } : {});
   s.spark = { stage: light, meter: 0, burst: 0, dizzy: false, hero: "rhea" };
   setDifficulty(s, 1);
   for (let i = 0; i < 600 && s.phase !== "won" && s.phase !== "lost"; i++) {

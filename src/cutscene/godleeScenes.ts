@@ -1,5 +1,6 @@
 // God Lee's cut scenes, painted live over the game's own place paintings: the lantern rising on Lantern Night and
 // the star falling into the quarry. Wordless, like the others: the lines that follow carry the words.
+import { Image } from "../core/files";
 import { sfx } from "../audio/music";
 import type { CutDef, Layer } from "./cutsceneScene";
 import { VH, VW, glow, orb, sky, stars, type G } from "./kit";

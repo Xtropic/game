@@ -392,7 +392,7 @@ def add(G):
         "______",
         "__t___",
         "______"],
-        [("in-lute", 2, 1, "fisher", run("inBlueDoor"), None, "The lute player")]))
+        [("in-lute", 2, 1, "sm-man2", run("inBlueDoor"), None, "The lute player")]))
     ROOMS.append((SM, (5, 15), "brass", "The brass-maker's house", "sun", [
         "kkk__c",
         "______",
@@ -404,7 +404,7 @@ def add(G):
         "______",
         "__tt__",
         "______"],
-        [("in-gardener", 4, 3, "hettymum", run("inGardenHouse"), None, "Shirin the seed-keeper")]))
+        [("in-gardener", 4, 3, "sm-woman5", run("inGardenHouse"), None, "Shirin the seed-keeper")]))
 
     # ======================================================== Skyreef
     S["inRopeHut"] = [say("rope", "My cousin does the walking. I do the rope. Twist the fibres one way to make a strand, then twist three strands together the other way."),

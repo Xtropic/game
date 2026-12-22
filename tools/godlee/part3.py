@@ -24,7 +24,7 @@ def add(G):
         "g32": "Greyford has gone grey. Find out why.",
         "g33": "Look through the map room shelves, top of the tower.",
         "g34": "Fly to Clanghammer and get the great engine going.",
-        "g34?glEngine": "The Armada is at the pass. Talk to Snooze, by the engine hall, to try again.",
+        "g34?glEngine": "The engine's running! Talk to Forewoman Snooze when you're ready to hold the gate.",
         "g34?glWater": "The boiler is full. Back to the engine hall (north).",
         "g34?glGears": "The boiler needs water. Fill buckets at the pool by the south houses.",
         "g35": "Fog round the headland. Someone's ringing a ship's bell (the jetty).",
@@ -107,6 +107,7 @@ def add(G):
                 n("Lee pokes the island. Nothing happens. Charlee sniffs the water and sneezes."),
             ], [
                 n("The stone basin by the window. The tiny island. The one tiny tree. MAKE, says the rim."),
+                n("Nan says it's where every Lightkeeper has practised, since the lighthouse was built."),
                 n("This time Lee doesn't poke it. He lets a little of the Old Light run down his fingers into the water."),
                 mood("wonder"), n("The water shivers. The island rises a hair's breadth, and a tiny cloud forms over its tree."),
                 n("Under MAKE, in smaller letters Lee hadn't noticed before: WHAT YOU MAKE HERE KEEPS THE RULES OF THE WORLD. BE KIND TO IT."),
@@ -120,8 +121,10 @@ def add(G):
             mood("mystery"),
             n("The shelves are crammed with rolled-up maps: hundreds of them, brown and crackly, tied with faded ribbon."),
             n("Lee unrolls the torn page from Nan's journal next to them. In Nan's handwriting, it lists three places, each with a little star."),
+            n("Under the third one, the page stops. Somebody has ripped the bottom off."),
             say(LEE, "\"Lightwells. Greyford, the small one, in the well. Clanghammer, the great one, under the engine. Tidewhistle, the tide bell.\""),
             say("nan", "Lightwells. Places where the Old Light pools, like rainwater in a dip. I wrote that list fifty years ago."),
+            say("nan", "There were more, further down. I was young, and I walked a long way."),
             say(LEE, "And they've got your journal. They're going down the list. Greyford was first."),
             n("Lee finds an old map of the mountains below Cloudspire. A road zig-zags down to a town built into a cliff, all chimneys: Clanghammer."),
             say(LEE, "Then Clanghammer's next. Kade, can your boat get there?"),
@@ -305,6 +308,7 @@ def add(G):
                        sett(glKeptLight=True),
                    ])),
             sett(glHettyDone=True),
+            say("kade", "That page has little stars on it, like places on a map. And there's a whole room full of maps at the top of your tower."),
             stage("g33"),
             mood(""),
         ], [
@@ -420,10 +424,23 @@ def add(G):
         stage("g35"),
         mood(""),
     ]
+    # yes or no; ch.settled (finished, or turned down for now) is what her next job waits for, so she never hands out two at once
+    coldAsk = [choose("Go and see why the Old Workings are cold?", opt("I'll go", [say("snooze", "Good. Take a scarf."), sett(**{"quest.chcold.1": True}), toast("New in Favours: find out why the Old Workings are still cold.")]),
+                      opt("Not just now", [say("snooze", "Fair enough. They've got blankets. Ask me again when you've got a minute."), sett(**{"ch.settled": True})]))]
     S["snoozeTalk"] = [
         iff({"stage": "g34", "flag": "glEngine"}, [say("snooze", "Ready to try them again?"), run("passPrep")], [
             iff({"stage": "g34"}, [say("snooze", "Engine hall. Gears, water, valve. Go!")],
-                [say("snooze", "Stores are full, bolts are counted, kettle's hot. I'll never sleep, so I might as well be useful.")]),
+                [iff({"flag": "ch.warm", "not": "ch.thanked"}, [  # Clanghammer's part of the thread (docs/threads/clanghammer.md): she sends him below, if he hasn't been already
+                    say("snooze", "I've had a letter from the Old Workings. The heat's come back on! They say it was one shut valve, and a boy with a dog."),
+                    say("snooze", "We were so busy on the gate that nobody went down to tell them. I walked past the top of that stair twice, Lee, and I didn't go down. You did."),
+                    say("snooze", "It just says WARM, and it's got forty names on it. I'm keeping it with the good bolts."), sett(**{"ch.thanked": True, "ch.sent": True, "ch.settled": True, "quest.chcold.end": True})],
+                  [iff({"not": "ch.warm"}, [iff({"not": "ch.sent"}, [
+                      say("snooze", "Lee. It's been bothering me all night. Well, everything does. The engine's running, but I've had a letter from the folk down in the Old Workings. They're STILL cold."),
+                      say("snooze", "They don't know why it stopped. They don't know it's mended. We were so busy on the gate that nobody went down to tell them."),
+                      say("snooze", "Would you go? In Clanghammer, go through the gap in the rocks on the right, into the Hammer Yards, then the stair at the bottom. And see why the heat's not getting there."), sett(**{"ch.sent": True}), *coldAsk],
+                    [iff({"flag": "quest.chcold.1"}, [say("snooze", "The Old Workings are still cold, Lee. In Clanghammer, go through the gap in the rocks on the right, into the Hammer Yards, then the stair at the bottom. Somebody down there will know why.")],
+                      [say("snooze", "The Old Workings are still cold, Lee. Have you got time for them now?"), *coldAsk])])],
+                  [say("snooze", "Stores are full, bolts are counted, kettle's hot. I'll never sleep, so I might as well be useful.")])])]),
         ]),
     ]
     S["clangLeave"] = [
@@ -470,10 +487,7 @@ def add(G):
     ]
 
     # ---------------- Brakk's three trials ----------------
-    S["brakkLH"] = [
-        iff({"flag": "glBrakkFair", "not": "chair.brakk"}, [
-            mood("hope"),
-            say("brakk", "Lightbulb! I hear you need a guard captain. You beat me fair at the Clash. But the champion of Cloudspire doesn't follow just anybody."),
+    S["brakkTrials"] = [
             say("brakk", "Three trials. Beat me in two and I'm yours."),
             n("Trial one: arm-wrestling. Lee puts his elbow on the barrel. Brakk puts his elbow on the barrel. There is a short, sad thump."),
             say("brakk", "One to me. Trial two: move that boulder off the path. I can do it. Can you?"),
@@ -503,12 +517,24 @@ def add(G):
             chair("brakk"),
             toast("Brakk takes the guard captain's chair."),
             mood(""),
-        ], [
-            iff({"flag": "glBrakkTrick"}, [
+    ]
+    # fair at the Clash, or a trick there and a fair fight in Emberglen (glBrakkSoft): either way he'll come
+    S["brakkLH"] = [
+        iff({"flag": "chair.brakk"}, [say("brakk", "Nobody gets past me. Nobody. Unless they've got pulleys.")], [
+            iff({"flag": "glBrakkFair"}, [
+                mood("hope"),
+                say("brakk", "Lightbulb! I hear you need a guard captain. You beat me fair at the Clash. But the champion of Cloudspire doesn't follow just anybody."),
+                run("brakkTrials"),
+            ], [iff({"flag": "glBrakkSoft"}, [
+                mood("hope"),
+                say("brakk", "Lightbulb. I hear you need a guard captain. You tricked me at the Clash. But you beat me fair at the spring. And I gave you a bun, so that's that."),
+                say("brakk", "I'm still the champion of Cloudspire, though. I don't follow just anybody."),
+                run("brakkTrials"),
+            ], [
                 say("brakk", "You tricked me at the Clash, lightbulb. With a rope. In front of everyone."),
                 n("He folds his arms and looks out at the sea."),
                 say("brakk", "I'm not working for someone who wins like that. Not yet, anyway."),
-            ], [say("brakk", "Nobody gets past me. Nobody. Unless they've got pulleys.")]),
+            ])]),
         ]),
     ]
 
@@ -542,13 +568,14 @@ def add(G):
 
     S["bench"] = [
         n("A workbench full of spare mirrors and beam splitters from the lamp."),
+        n("There's a card propped against them, in Nan's handwriting: \"LIGHTKEEPER'S PRACTICE. IT'S HARDER THAN IT LOOKS.\""),
         say(LEE, "Light bounces off a mirror at the same angle it hits it. I can steer it anywhere with enough of these."),
         choose("Play with the mirrors?",
                opt("Play Light Bender", [{"minigame": "light"}]),
                opt("Not now", [])),
     ]
     S["curvedwall"] = [
-        n("The lamp throws big shadows of the clutter onto the curved white wall."),
+        n("The lamp throws big shadows of the clutter onto the curved white wall. Somebody has pencilled scores in the corner. Nan's is the highest."),
         say(LEE, "Like Nan's story about Plato's cave. People who only ever saw shadows, and thought the shadows were the real things."),
         say(LEE, "Bet I can tell what something is just from its shadow."),
         choose("Guess shapes from their shadows?",
@@ -567,7 +594,7 @@ def add(G):
         actor("mayor-lh", LH, 14, 8, "mayor", [say("mayor", "ANNOUNCING... the weather! It's nice!")], {"flag": "chair.mayor"}),
         actor("snooze-lh", LH, 19, 7, "snooze", [run("snoozeTalk")], {"flag": "chair.snooze"}),
         actor("marisol-lh", LH, 14, 19, "marisol", [say("marisol", "The sea's that way, mate. Probably.")], {"flag": "chair.marisol"}),
-        actor("brakk-lh", LH, 21, 9, "brakk", [run("brakkLH")], {"stage": ["g35", "g36"]}),
+        actor("brakk-lh", LH, 21, 9, "brakk", [run("brakkLH")], {"stage": ["g35", "g36", "g60"]}),
         # home
         actor("mum-v", PB, 13, 12, "mum", [say("mum", "Eat something green. I'll know if you don't.")], {"stage": "g31"}),
         actor("dad-v", PB, 19, 12, "dad", [say("dad", "Any giant eggs up there? Asking for a friend. The friend is me.")], {"stage": "g31"}),
@@ -599,8 +626,8 @@ def add(G):
         {"map": CH, "at": [15, 7], "do": [run("engine")]},
         {"map": CH, "at": [16, 7], "do": [run("engine")]},
         {"map": CH, "at": [0, 11], "do": [run("clangLeave")]},
-        {"map": CH, "at": [31, 11], "do": [n("The road down the pass. Armada country. Not that way.")]},
-        {"map": CH, "at": [5, 17], "do": [n("A riveter's cottage. Through the window, a family is huddled round a stove.")]},
+        {"map": CH, "at": [31, 11], "do": [iff({"stage": ["g108", "g109", "g110"]}, [n("The road down the pass. Somebody has swept it, and put out two flower pots.")], [n("The road down the pass. Armada country. Not that way.")])]},
+        {"map": CH, "at": [5, 17], "do": [iff({"flag": "glEngine"}, [n("A riveter's cottage. The windows are wide open, and a family is dancing round a stove that nobody needs to light.")], [n("A riveter's cottage. Through the window, a family is huddled round a stove.")])]},
         {"map": CH, "at": [25, 17], "do": [n("Locked. A sign says: GONE TO FIX THINGS.")]},
     ])
     G["looks"].extend([
@@ -630,7 +657,8 @@ def add(G):
     ]
     news = [say("mayor", "Hear ye, hear ye! I've put up a notice board. It's mostly notices about the notice board.")]
     for part, line in PART_NEWS:
-        news.append(iff({"stage": [f"g{part}{i}" for i in range(10)]}, [n(line)]))
+        news.append(iff({"stage": ["g34"] if part == 3 else [f"g{part}{i}" for i in range(10)]}, [n(line)]))
+    news.append(iff({"stage": ["g30", "g31", "g32", "g33", "g35", "g36"]}, [n("News from the herald: the lighthouse is lit, and the council still has empty chairs. Find people worth having.")]))  # not a word about Clanghammer before Lee has read the list (g33), nor once its engine runs
     news.append(iff({"stage": ["g108", "g109", "g110"]}, [n("News from the herald: Haloria is safe. Loughlan has been seen wearing a hat that belongs to the Mayor. The Mayor would like it back.")]))
     S["hqNews"] = news
     S["hqSpy"] = [

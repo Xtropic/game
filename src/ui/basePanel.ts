@@ -62,7 +62,8 @@ export interface BaseHost {
 }
 
 import { GODLEE } from "../edition/edition";
-import { RECRUIT, critterLook, critterSkills } from "../edition/company";
+import { RECRUIT, compatWith, critterLook, critterSkills } from "../edition/company";
+import { PAL_COVER, compatHearts, compatPower, compatWord, lovesOf } from "../kith/compat";
 import SKILL_BOOK from "../../data/battle/skills.json";
 import { fogTexture, mapSeen } from "./mapFog";
 import { MAP_AT, MARCH_COST, LANDS, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, canBetray, defence, garrisonOf, heldBy, hold, kingdomOpen, marchOf, need, owner, siegeFought, strength, wallOf, type Realm } from "../edition/kingdom";
@@ -350,7 +351,7 @@ export class BasePanel {
     if (!st) { // not found yet: a hint of where to look, or what to breed
       y += this.text("???", x, y, fs + 6, "#8a7e68", true).height + 6;
       const sec = SECRETS.find((x) => x.id === sp);
-      const hint = sec ? `A secret critter. Only breeding can make one, and only rarely. ${sec.hint}` : where ? `Lives in ${where.join(" and ")}. Look for rustling grass there.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
+      const hint = sec ? `A secret critter. Only breeding can make one, and only rarely. ${sec.hint}` : where ? `Lives in ${where.join(" and ")}. Look for rustling grass there${FOOD[CRITTERS[sp]?.family ?? ""] ? `, and take ${FOOD[CRITTERS[sp].family]} as a treat` : ""}.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
       this.text(hint, x, y, fs - 1, "#bfae8e", false, w); return;
     }
     // its painting, its name, its lore
@@ -382,21 +383,29 @@ export class BasePanel {
     const next = list[(list.indexOf(now) + 1) % list.length];
     const from = next && taken.has(next) ? Object.keys(this.f).find((x) => x.startsWith("buddy.") && this.f[x] === next) : undefined; if (from) delete this.f[from]; // moved straight from another owner
     if (next) this.f[`buddy.${id}`] = next; else delete this.f[`buddy.${id}`];
-    this.msg = next ? `${g.kith[next].name} is with ${this.name(id)} now, and fights right beside them as a team.` : `${this.name(id)} has no critter now.`; sfx.bump();
+    this.msg = next ? `${g.kith[next].name} is with ${this.name(id)} now, and fights right beside ${id === "rhea" ? "him" : "them"} as a team.` : `${this.name(id)} has no critter now.`; sfx.bump();
   }
   private drawBuddies(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const ids = this.buddyFriends(), g = this.host.game;
-    this.list(ids.map((id) => ({ label: this.name(id), sub: this.buddyOf(id) ? `Critter: ${g.kith[this.buddyOf(id)!].name}` : "No critter" })), b, listW, fs, "Nobody yet.");
+    this.list(ids.map((id) => ({ label: this.name(id), sub: this.buddyOf(id) ? `${g.kith[this.buddyOf(id)!].name} \u00b7 ${compatWith(this.f, id, g.kith[this.buddyOf(id)!]).pct}%` : "No critter" })), b, listW, fs, "Nobody yet.");
     const id = ids[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!id) return;
     let y = b.y;
     y += this.text(this.name(id), x, y, fs + 5, "#fff4dc", true, w).height + 4;
     const k = this.buddyOf(id) ? g.kith[this.buddyOf(id)!] : undefined;
     if (k) { const sk = critterSkills(k.id, k.species)[0], s = (SKILL_BOOK as Record<string, { name: string; note: string }>)[sk];
       y += this.text(`Critter: ${k.name} (${spName(k.species) ?? "critter"}, level ${k.level}).`, x, y, fs, "#e0c070", true, w).height + 4;
+      const c = compatWith(this.f, id, k), harder = Math.round((compatPower(c.pct) - 1) * 100);
+      y += this.text(`Compatibility ${c.pct}%  ${compatHearts(c.pct)}  ${compatWord(c.pct)}`, x, y, fs, c.pct >= 60 ? "#ff9ab0" : "#d8c0b0", true, w).height + 3;
+      y += this.text(`${c.why.length ? `${cap(c.why.join(". "))}. ` : ""}${harder > 0 ? `${k.name} hits ${harder}% harder beside ${this.name(id)}` : harder < 0 ? `${k.name} hits ${-harder}% softer beside ${this.name(id)}` : `${k.name} hits as hard as usual`}${c.pct >= PAL_COVER ? ", and jumps in front of any blow, even a piercing one" : ""}. Fighting side by side brings them closer.`, x, y, fs - 2, "#d8ccb4", false, w).height + 6;
       const mv = critterSkills(k.id, k.species).map((m) => (SKILL_BOOK as Record<string, { name: string; note: string }>)[m]).filter(Boolean);
-      y += this.text(`It doesn't take a place in the party: it stands beside ${this.name(id)} and fights right beside them as a team. Every time ${this.name(id)} attacks, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
+      y += this.text(`Every time ${this.name(id)} attacks, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
       if (mv.length) y += this.text(`${this.name(id)} can also order its own moves in a fight: ${mv.map((m) => `${m.name}: ${m.note.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase())}`).join("; ")}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6; }
     else y += this.text("No critter yet. Critters wait at the kennel until you give one to someone.", x, y, fs - 1, "#d8ccb4", false, w).height + 6;
+    const best = Object.values(g.kith).filter((q) => q.id !== "ash" && q.id !== k?.id).map((q) => ({ q, p: compatWith(this.f, id, q).pct })).sort((p, q) => q.p - p.p).slice(0, 3);
+    const loves = lovesOf(this.f, id).map((x) => LORE.families[x]?.name.toLowerCase()).filter(Boolean);
+    if (loves.length) y += this.text(`${this.name(id)} gets on best with ${loves.join(", ").replace(/, ([^,]*)$/, " and $1")}.`, x, y, fs - 1, "#ffb8c8", false, w).height + 4;
+    if (best.length) y += this.text(`${k ? "Others" : "Best"} for ${this.name(id)}: ${best.map(({ q, p }) => `${q.name} ${p}%`).join(", ")}.`, x, y, fs - 1, "#ffb8c8", false, w).height + 6;
+    if (!this.f[`coach.${TABS[this.tab]}`]) return; // the lesson box below says what to do, and needs the room
     if (this.i === ids.length - 1) y += this.text("Only Lee and the friends travelling with him are listed: take a friend along (Menu > Party) to give them a critter.", x, y, fs - 2, "#a8c0d8", false, w).height + 6;
     this.text(say("Enter to choose the next critter. Equipped critters travel with their owner, so they can't train or breed until you take them back.", "Tap again to choose the next critter."), x, y + 4, fs - 2, "#9a8e78", false, w);
   }
@@ -662,6 +671,7 @@ export class BasePanel {
     const fy = y0 + H - footH + 4;
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
     const coachH = this.drawCoach(x0, fy, W, fs); // the Try it box sits in the footer's own room, never over the page
+    if (coachOn && this.f[`coach.${TABS[this.tab]}`]) { this.draw(); return; } // the lesson has just ended: give its room back to the page
     if (this.msg) this.text(this.msg, x0 + 16, fy + coachH, fs, "#cfe8b0", false, W - 32);
     const keys = this.text(padState.used ? "LB/RB or D-pad Left/Right: page · Up/Down: move · A: choose · B: close" : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tap a page, tap a row" : "Left/Right: change page · Up/Down: move · Enter: choose · Esc: close", 0, fy + coachH + (touch ? 32 : 22) + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) : 0), device.small(12), "#8a7e68"); keys.x = x0 + W - keys.width - 16; // below the message, never across it
     if (touch && (keys.x < x0 + 16 || short)) keys.visible = false;
@@ -795,6 +805,7 @@ export class BasePanel {
         if (secret) y += this.text("Likely baby: ???  Something about these two feels special...", x + 10, y, fs - 2, "#e8c8ff", true, w - 20).height + 4; // a secret critter is possible: say nothing more (Mathew 21 Dec)
         else y += this.text(`Likely baby: ${nm(o.likely)}${pct < 100 ? ` (about ${pct} in 100)` : ""}${fresh ? ". NEW KIND!" : "."}${o.or.length ? ` Or: ${o.or.map(nm).join(", ")}.` : ""}`, x + 10, y, fs - 2, fresh ? "#b8e0a0" : "#d8ccb4", fresh, w - 20).height + 4;
         y += this.text(GODLEE ? "A baby's stars come from both parents, and the more they were trained, the more it can grow." : "A baby's stars come from both parents, so breed your best.", x + 10, y, fs - 3, "#9a8e78", false, w - 20).height + 6;
+        if (onM && this.focusSpan) this.focusSpan[1] = y - this.focusSpan[0]; // choosing a partner scrolls the likely baby into view too
       }
       const onB = this.sub === "part" && this.part === 4;
       this.hit(x, y, w, fs + 16, () => { this.sub = "part"; this.part = 4; this.breedNow(); }, onB);

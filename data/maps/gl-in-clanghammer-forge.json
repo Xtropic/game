@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-clanghammer-forge",
+ "name": "The Red Door Forge",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "##########",
+  "#sss_sss_#",
+  "#________#",
+  "#_t_st__x#",
+  "#________#",
+  "#xx____w_#",
+  "#________#",
+  "#####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 6
+  }
+ ]
+}

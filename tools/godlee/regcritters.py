@@ -17,7 +17,9 @@ SPECIES = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "data/kith/spec
 # how tall each kind stands in battle (people are 54): heavy kinds bigger, small flyers smaller
 BIG = ("ironback", "bellower", "brineback", "loftbuck")
 # paintings that came out facing right despite the prompt (checked by eye): not flagged "left"
-RIGHT = {"dunehorn"}
+RIGHT = {"heir-matriarch", "dune-leaper", "fen-lantern", "smugglers-ghost", "glowburrow", "marsh-bellow", "roarcat", "thunder-runner"}
+# paintings rejected by eye: not used until repainted
+REJECT = set()
 
 redo = set(sys.argv[sys.argv.index("--redo") + 1].split(",")) if "--redo" in sys.argv else set()
 index = json.load(open(INDEX))
@@ -25,7 +27,7 @@ new = []
 for f in sorted(os.listdir(SRC)):
     if not f.endswith(".png"): continue
     sid = f[:-4]
-    if sid not in SPECIES: continue
+    if sid not in SPECIES or sid in REJECT: continue
     out = os.path.join(BATTLE, sid + ".webp")
     if os.path.exists(out) and sid in index and sid not in redo: continue
     r = subprocess.run([PY, CUT, os.path.join(SRC, f), out], capture_output=True, text=True)

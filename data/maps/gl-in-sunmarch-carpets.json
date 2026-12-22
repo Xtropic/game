@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-sunmarch-carpets",
+ "name": "The Carpet Hall",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "cobble",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "##########",
+  "#kkk__kkk#",
+  "#________#",
+  "#_s____s_#",
+  "#________#",
+  "#_s____s_#",
+  "#________#",
+  "#####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 6
+  }
+ ]
+}

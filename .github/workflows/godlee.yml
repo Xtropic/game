@@ -20,8 +20,11 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx vitest run
-      - run: echo '{}' > public-godlee/vo/index.json # the family voices are private: this build has none, and must not ask for them
+      # God Lee's own rules and balance (the plain run above is The Lull's, where these are skipped)
+      - run: npx vitest run --mode godlee tests/unit/{namePanel,partyBalance,league,leaguePace,soloBalance,critterBalance,compat,charlee,critterBreeding,battles2,battles3,godleeBattles,godleeLater,godleeGoals,critter-card,company,battlefields}.test.ts
+      - run: echo '{}' > public-godlee/vo/index.json && echo '{}' > public-godlee/vo/packs.json # the family voices are private: this build has none, and must not ask for them
       - run: npx vite build --mode godlee
+      - run: node tools/pack.mjs # fails if the build has too many files, or a picture is in no pack
       - uses: actions/upload-artifact@v4
         with: { name: dist, path: dist-godlee, retention-days: 1 }
       - id: pick
@@ -35,13 +38,13 @@ jobs:
           fi
           node -e '
             const fs = require("fs"), have = fs.readdirSync("tests/e2e").filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4));
-            const usual = ["kingdom", "travel", "tutorials", "lighthouse", "league", "critters", "battlefields", "city", "adventure", "godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10", "godlee-whole"];
+            const usual = ["kingdom", "travel", "tutorials", "lighthouse", "league", "critters", "battlefields", "adventure", "adv-hurtle", "adv-countess", "adventure-glitterway", "adventure-humdrum", "adventure-kettle", "adventure-muddlewood", "adventure-morning", "godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10", "godlee-whole", "clanghammer", "clanghammer2", "city-cloudspire", "city-sunmarch", "towns", "town", "league-loss"];
             const want = [...new Set((process.env.ASKED || "").split(",").map((s) => s.trim()).filter(Boolean))];
             fs.appendFileSync(process.env.GITHUB_OUTPUT, "tests=" + JSON.stringify((want.length ? want : usual).filter((t) => have.includes(t))) + "\n");'
   play:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ matrix.test == 'godlee-whole' && 180 || 45 }} # the whole story in one go takes about two hours here
+    timeout-minutes: ${{ matrix.test == 'godlee-whole' && 240 || 45 }} # the whole story in one go takes about two hours here
     strategy: { fail-fast: false, matrix: { test: "${{ fromJson(needs.build.outputs.tests) }}" } }
     steps:
       - uses: actions/checkout@v4
@@ -50,7 +53,21 @@ jobs:
       - run: npm ci && npm i --no-save playwright && npx playwright install --with-deps chromium
       - uses: actions/download-artifact@v4
         with: { name: dist, path: dist-godlee }
-      - run: node tests/e2e/${{ matrix.test }}.mjs
+      - run: t=${{ matrix.test }}; case $t in towns) for c in higglebridge tidewhistle; do CITY=$c node tests/e2e/towns.mjs || bad=1; done; exit ${bad:-0};; city-*) CITY=${t#city-} node tests/e2e/city.mjs;; *) node tests/e2e/$t.mjs;; esac  # city-<id>: that city's own walk
+        timeout-minutes: 225 # stops before the job does, so the pictures and the log are kept
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.test }}", path: test-results, retention-days: 3, if-no-files-found: ignore }
+  maps: # walks every map of the packed build: no picture missing, nothing asked for that isn't there
+    if: ${{ contains(fromJson('["mac/godlee", "cloud/all", "cloud/pack"]'), github.ref_name) }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm i --no-save playwright && npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist-godlee }
+      - run: node tests/e2e/everymap.mjs

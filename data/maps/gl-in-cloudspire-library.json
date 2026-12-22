@@ -1,0 +1,39 @@
+{
+ "id": "gl-in-cloudspire-library",
+ "name": "The Monastery Library",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#############",
+  "#ssskk_kksss#",
+  "#___________#",
+  "#_tt_____tt_#",
+  "#___________#",
+  "#k___ttt___k#",
+  "#___________#",
+  "#m_________m#",
+  "#___________#",
+  "######e######"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 6,
+   "y": 8
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-frostmoor-elder",
+ "name": "The Big Ger",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#########",
+  "#__kkk__#",
+  "#_______#",
+  "#_______#",
+  "#b_sss_b#",
+  "#_______#",
+  "#ss____s#",
+  "####e####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 6
+  }
+ ]
+}
