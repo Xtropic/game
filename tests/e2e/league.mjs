@@ -39,11 +39,12 @@ try {
   if (open) {
     await key("Enter", 300); await key("ArrowDown", 300); await key("Enter", 300); // pick both critters
     await key("ArrowDown", 300); await shot("2-team"); await key("Enter", 900);    // into the ring
-    let rounds = 0;
+    let rounds = 0; const posy = new Set(); // she speaks for herself, before the final and after Lee wins it
+    const listen = async () => { const w = await page.evaluate(() => { const d = window.__lull.game.scenes.top.dialog; return d?.open && d.line?.who === "posy" ? d.line.text : null; }); if (w && !posy.has(w)) { posy.add(w); await page.waitForTimeout(900); await shot(`posy-${posy.size}`); } };
     for (let i = 0; i < 1500; i++) {
       const d = await page.evaluate(() => { const bt = window.__lull.battle(); return bt ? bt.debug() : null; });
       if (d) { await page.evaluate(() => { const bt = window.__lull.battle(); bt.autoTiming = true; bt.autoBattle = true; }); if (d.mode === "over") { rounds++; await key("Enter", 400); } else await page.waitForTimeout(150); continue; }
-      const e = await ex(); if (e.dialog) { await key("Enter", 400); continue; }
+      const e = await ex(); if (e.dialog) { await listen(); await key("Enter", 400); continue; }
       if (await page.evaluate(() => (window.__lull.game.flags["krank.gl-starter"] ?? 0) >= 1 || window.__lull.game.flags["won.tourney.puddle-show"])) break;
       await page.waitForTimeout(250);
       if (i > 60 && rounds === 0) break;
@@ -51,6 +52,8 @@ try {
     const f = await page.evaluate(() => ({ rank: window.__lull.game.flags["krank.gl-starter"], won: window.__lull.game.flags["won.tourney.puddle-show"], coin: window.__lull.game.coin }));
     console.log("  rounds fought:", rounds, JSON.stringify(f));
     if (!f.won) fail("the Pet Show was not won with two level 8-9 critters"); else ok(`Pet Show won: rank ${f.rank}, coin ${f.coin}`);
+    for (let i = 0; i < 20 && (await ex()).dialog; i++) { await listen(); await key("Enter", 400); }
+    if (posy.size === 2) ok("Posy speaks before the final and after it: " + [...posy].join(" / ")); else fail(`Posy spoke ${posy.size} times, not 2: ${[...posy].join(" / ")}`);
     await shot("3-after");
   }
   // a training trip from the ledger
