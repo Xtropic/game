@@ -4,7 +4,7 @@ import { Gamepads } from "./gamepad";
 import type { TouchControls } from "./touch";
 import { SceneStack } from "./scene";
 import { device } from "./device";
-import { SaveStore, browserKV } from "./save";
+import { SaveStore, type KV } from "./save";
 import { Voices } from "../audio/voice";
 import { addXp, gains, person, type Attr, type Progress } from "../cast/attributes";
 import type { Loadout } from "../gear/weapons";
@@ -23,10 +23,13 @@ export class Game {
   /** On-screen controls and tilt walking on phones and tablets (set at boot on touch screens). */
   touch?: TouchControls;
   readonly pads = new Gamepads(this.input, () => this.app.canvas as HTMLCanvasElement | undefined);
-  readonly saves = new SaveStore(browserKV());
+  readonly saves: SaveStore;
   readonly scenes = new SceneStack(this);
   readonly stage = new Container();
   readonly voices = new Voices();
+  constructor(kv: KV) { this.saves = new SaveStore(kv); }
+  /** The page is about to start again on another save (New Game, Load): this game must not be saved over it on the way out. */
+  leaving = false;
   playSeconds = 0;
   /** Story and world state that goes into save files. */
   flags: Record<string, boolean | number | string> = {};
@@ -88,7 +91,8 @@ export class Game {
     const key = `${z}:${innerWidth}x${innerHeight}`; if (key === this.zoomKey) return; this.zoomKey = key; device.zoom = z;
     Object.assign(host.style, z === 1 ? { width: "", height: "", right: "", bottom: "", transform: "", transformOrigin: "" }
       : { width: `${innerWidth / z}px`, height: `${innerHeight / z}px`, right: "auto", bottom: "auto", transform: `scale(${z})`, transformOrigin: "0 0" });
-    this.app.renderer.resolution = Math.min(4, this.baseRes * z);
+    // never finer than 1080 lines on a TV: an Xbox gives a web page little memory, and a 4K picture takes four times as much
+    this.app.renderer.resolution = Math.min(4, this.baseRes * z, device.tv ? 1080 / (innerHeight / z) : 4);
     this.app.resize();
   }
 
@@ -101,12 +105,18 @@ export class Game {
     this.app.stage.addChild(this.stage);
     this.input.attach(window);
     this.app.renderer.on("resize", (w: number, h: number) => this.scenes.resize(w, h));
+    // The console took the graphics back (short of memory, or after a long sleep). PixiJS redraws everything when they return;
+    // if they don't, start the page again from the last save.
+    let gone = 0;
+    this.app.canvas.addEventListener("webglcontextlost", () => { clearTimeout(gone); gone = window.setTimeout(() => location.reload(), 6000); });
+    this.app.canvas.addEventListener("webglcontextrestored", () => clearTimeout(gone));
     this.app.ticker.add((t) => this.frame(t.deltaMS / 1000));
   }
 
   /** Advance by real elapsed seconds: fixed-step updates, then one render pass. */
   frame(elapsed: number): void {
     this.pads.poll(Math.min(elapsed, 0.1));
+    if (this.pads.away) { this.scenes.render(0); return; } // no controller: everything waits
     this.touch?.poll();
     this.acc += Math.min(elapsed, 0.25);
     while (this.acc >= STEP) {

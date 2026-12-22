@@ -1,3 +1,5 @@
+import { landing } from "../core/landing";
+import { NameScene } from "../core/nameScene";
 import { GODLEE, HERO, PARTNER } from "../edition/edition";
 import { capWorn, newCaps } from "../edition/caps";
 // Exploring: the pixel-art world at 320 x 180 scaled by a whole number, with the dialogue box and HUD drawn in
@@ -276,6 +278,7 @@ export class ExploreScene implements Scene, StoryHost {
     const s = this.start ?? {};
     const sp = this.story.start;
     this.load(s.map && this.maps[s.map] ? s.map : sp.map, s.x, s.y, s.facing ?? sp.facing);
+    if (s.x != null && s.y != null) Object.assign(this.player, landing(this.map, s.x, s.y, BOX, this.map.file.world ? null : [...this.story.zones.filter((z) => z.map === s.map).map((z) => z.area), ...this.story.steps.filter((q) => q.map === s.map).map((q) => [...q.at, ...q.at])])); // the place may have been redrawn since this save
     const fl = String(this.flags.follow ?? ""); if (fl) this.follow(fl.split(","));
     this.checkJoins(true);
     // a save made at the old end of the prologue carries straight on into the story, as it would now
@@ -770,7 +773,7 @@ export class ExploreScene implements Scene, StoryHost {
       company: () => this.joinedIds(),
       health: () => this.health(), setHealth: (h) => this.setHealth(h),
       save: (slot) => this.save(slot),
-      load: (slot) => { const d = this.game.saves.read(slot); if (!d) return; const { version: _v, savedAt: _s, ...rest } = d; this.game.saves.write("auto", rest); location.reload(); },
+      load: (slot) => { const d = this.game.saves.read(slot); if (!d) return; const { version: _v, savedAt: _s, ...rest } = d; this.game.saves.write("auto", rest); this.game.leaving = true; void this.game.saves.settled().then(() => location.reload()); },
     }, this.screen.w, this.screen.h, tab);
   }
 
@@ -850,8 +853,8 @@ export class ExploreScene implements Scene, StoryHost {
       if (!key.startsWith("name.")) continue;
       const id = key.slice(5), k = this.game.kith[id], v = String(this.flags[key]); delete this.flags[key];
       if (!k) continue;
-      const typed = v === "?type" ? (typeof window !== "undefined" && window.prompt ? window.prompt(`A name for ${k.name}:`, k.name) : null) : v;
-      const nm = (typed ?? "").replace(/[^A-Za-z0-9' -]/g, "").trim().slice(0, 14);
+      if (v === "?type") { this.game.scenes.push(new NameScene(`What will Lee call ${k.name}?`, (n) => { this.flags[key] = n; })); return; }
+      const nm = v.replace(/[^A-Za-z0-9' -]/g, "").trim().slice(0, 14);
       if (nm) { k.name = nm[0].toUpperCase() + nm.slice(1); this.toast(`Welcome, ${k.name}!`); this.save("auto"); }
     }
   }

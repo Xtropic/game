@@ -11,6 +11,8 @@ import { markPad, type Action, type Input } from "./input";
 const BUTTONS: Partial<Record<number, Action>> = { 0: "confirm", 1: "cancel", 2: "sing", 3: "company", 4: "notes", 5: "ledger", 6: "timing", 7: "run", 8: "auto", 9: "menu", 12: "up", 13: "down", 14: "left", 15: "right" };
 const DIRS: Action[] = ["up", "down", "left", "right"];
 const DEAD = 0.25;
+/** A stick lying still this long, this far off centre, is a worn one: that's its middle now. */
+const WORN_AFTER = 2.5, WORN_MOST = 0.65;
 const REPEAT_AFTER = 0.38, REPEAT_EVERY = 0.11;
 const POINTER_SHOWS = 3.5;
 
@@ -24,11 +26,41 @@ export class Gamepads {
   private hint?: HTMLDivElement;
   /** True once any pad has pressed something: lets the game show pad prompts. */
   used = false;
+  /** Called on every fresh press of a pad button (which browsers count as a press: sound and full screen may start from it). */
+  onPress: (() => void)[] = [];
+  /** The controller in use has gone (asleep, flat or unplugged): the game waits until a button or key is pressed. */
+  away = false;
+  /** When B was last down, so the browser's own Back for the same press isn't counted twice. */
+  backAt = -1e9;
+  private active = -1;
+  private panel?: HTMLDivElement;
+  private sticks = new Map<string, { x: number; y: number; still: number; rx: number; ry: number }>();
+
+  /** Where a stick points, less the lean of a worn one. */
+  private stick(id: string, x: number, y: number, dt: number): [number, number] {
+    let s = this.sticks.get(id); if (!s) this.sticks.set(id, s = { x, y, still: 0, rx: 0, ry: 0 });
+    s.still = Math.hypot(x - s.x, y - s.y) < 0.02 ? s.still + dt : 0;
+    if (!s.still) { s.x = x; s.y = y; }
+    if (s.still > WORN_AFTER && Math.hypot(x, y) < WORN_MOST) { s.rx = x; s.ry = y; }
+    return [x - s.rx, y - s.ry];
+  }
+
+  private lost(): void {
+    this.releaseAll(); this.away = true; this.active = -1; this.sticks.clear();
+    if (typeof document === "undefined") return;
+    const d = this.panel ??= document.createElement("div");
+    d.innerHTML = "<b>Your controller has gone to sleep</b><br>Press the round <b>Xbox button</b> in the middle of it to wake it up, then press <b>A</b>.<br><span style='opacity:.8;font-size:80%'>The game is waiting for you. If it won't wake, it needs new batteries or its cable.</span>";
+    Object.assign(d.style, { position: "fixed", inset: "0", display: "flex", flexDirection: "column", justifyContent: "center", textAlign: "center", padding: "0 12%", background: "rgba(12,9,6,0.88)", color: "#fff4dc", font: `${Math.max(18, Math.round(innerHeight / 34))}px Georgia, serif`, lineHeight: "1.6", zIndex: "80" });
+    document.body.appendChild(d);
+  }
+  /** Something was pressed: on with the game. */
+  private back(): void { this.away = false; this.panel?.remove(); }
 
   constructor(private input: Input, private target: () => HTMLCanvasElement | undefined) {
     if (typeof window === "undefined") return;
     window.addEventListener("gamepadconnected", (e) => this.say(`Controller connected: ${(e as GamepadEvent).gamepad.id.split("(")[0].trim() || "game pad"}. Right stick moves a pointer; A clicks with it.`));
-    window.addEventListener("gamepaddisconnected", () => { this.say("Controller disconnected."); this.releaseAll(); });
+    // a keyboard, mouse or finger takes over from a controller that has gone; that press does nothing else
+    for (const ev of ["keydown", "pointerdown"]) window.addEventListener(ev, (e) => { if (this.away) { e.preventDefault(); e.stopImmediatePropagation(); this.back(); } }, true);
   }
 
   /** Read every connected pad. Call once per rendered frame with the seconds since the last call. */
@@ -36,17 +68,25 @@ export class Gamepads {
     this.clock += dt;
     let pads: Gamepad[] = [];
     try { pads = typeof navigator !== "undefined" && navigator.getGamepads ? [...navigator.getGamepads()].filter((p): p is Gamepad => !!p && p.connected) : []; } catch { /* a page that may not read pads (a frame's permissions) */ }
+    if (this.active >= 0 && !pads.some((p) => p.index === this.active)) this.lost();
     if (!pads.length) { if (this.down.size) this.releaseAll(); return; }
     const want = new Map<string, boolean>();
     let rx = 0, ry = 0, rsClick = false;
     for (const p of pads) {
-      p.buttons.forEach((b, i) => { if (b.pressed || b.value > 0.5) want.set(`b${i}`, true); });
-      const [lx = 0, ly = 0, ax = 0, ay = 0] = p.axes;
-      if (ly < -0.5) want.set("sup", true); if (ly > 0.5) want.set("sdown", true);
-      if (lx < -0.5) want.set("sleft", true); if (lx > 0.5) want.set("sright", true);
+      p.buttons.forEach((b, i) => { if (b.pressed || b.value > 0.5) { want.set(`b${i}`, true); this.active = p.index; } });
+      const [lx, ly] = this.stick(`${p.index}l`, p.axes[0] ?? 0, p.axes[1] ?? 0, dt), [ax, ay] = this.stick(`${p.index}r`, p.axes[2] ?? 0, p.axes[3] ?? 0, dt);
+      // once pushed over, a stick has to come most of the way back to count as let go, so a shaky thumb doesn't stutter
+      const lean = (v: number, dir: Action) => { if (v > (this.down.has(`s${dir}`) ? 0.35 : 0.5)) want.set(`s${dir}`, true); };
+      lean(-ly, "up"); lean(ly, "down"); lean(-lx, "left"); lean(lx, "right");
       if (Math.hypot(ax, ay) > DEAD) { rx += ax; ry += ay; }
       if (p.buttons[11]?.pressed) rsClick = true;
     }
+    if (want.get("b1")) this.backAt = performance.now();
+    if ([...want.keys()].some((k) => k[0] === "b" && !this.down.has(k))) {
+      for (const f of this.onPress) f();
+      if (this.away) { this.back(); this.down = want; return; } // waking the game up is all this press does
+    }
+    if (this.away) return;
     // right stick: the pointer
     if (rx || ry) {
       const r = this.target()?.getBoundingClientRect(); const w = r?.width || innerWidth, h = r?.height || innerHeight; // screen pixels, so a zoomed screen moves the same
@@ -73,6 +113,7 @@ export class Gamepads {
     for (const k of this.down.keys()) { const a = k[0] === "b" ? BUTTONS[Number(k.slice(1))] : k[0] === "s" ? (k.slice(1) as Action) : undefined; if (a) before.add(a); }
     for (const a of actions) {
       if (!before.has(a)) { this.input.press(a); this.heldFor.set(a, 0); this.used = true; markPad(); continue; }
+      this.input.hold(a);
       if (!DIRS.includes(a)) continue;
       // held direction repeats, so menus and battle lists can be scrolled
       const t = (this.heldFor.get(a) ?? 0) + dt; this.heldFor.set(a, t);
@@ -112,7 +153,7 @@ export class Gamepads {
     if (typeof document === "undefined") return;
     if (!this.hint) {
       const d = document.createElement("div");
-      Object.assign(d.style, { position: "fixed", left: "50%", top: "14px", transform: "translateX(-50%)", maxWidth: "min(92vw, 620px)", padding: "10px 16px", borderRadius: "10px", background: "rgba(20,16,12,0.94)", border: "2px solid #e0c070", color: "#fff4dc", font: "15px Georgia, serif", textAlign: "center", zIndex: "60", pointerEvents: "none", transition: "opacity .4s" });
+      Object.assign(d.style, { position: "fixed", left: "50%", top: "5%", transform: "translateX(-50%)", maxWidth: "min(92vw, 620px)", padding: "10px 16px", borderRadius: "10px", background: "rgba(20,16,12,0.94)", border: "2px solid #e0c070", color: "#fff4dc", font: `${Math.max(15, Math.round(innerHeight / 45))}px Georgia, serif`, textAlign: "center", zIndex: "60", pointerEvents: "none", transition: "opacity .4s" });
       document.body.appendChild(d); this.hint = d;
     }
     this.hint.textContent = t; this.hint.style.opacity = "1";

@@ -476,12 +476,12 @@ export class GameMenu {
       const go = () => { this.host.save(s); if (g.saves.failed) { this.msg = `Couldn't save to slot ${s}: this browser isn't keeping saves (private window, or storage full).`; sfx.bump(); } else { this.msg = `Saved to slot ${s}.`; sfx.pickup(); } };
       if (list.some((x) => x.slot === s)) { this.confirm = { text: `Save over slot ${s}?${say(" Enter to confirm, Esc to keep it.", "")}`, yes: go }; this.focus = "confirm"; } else go();
     } });
-    for (const s of ["1", "2", "3", "auto"] as Slot[]) if (list.some((x) => x.slot === s)) rows.push({ label: s === "auto" ? "Load the last autosave" : `Load slot ${s}`, sub: info(s), act: () => {
-      this.confirm = { text: `Load ${s === "auto" ? "the autosave" : `slot ${s}`}? Anything since your last save is lost.${say(" Enter to confirm.", "")}`, yes: () => this.host.load(s) }; this.focus = "confirm";
+    for (const s of ["1", "2", "3", "auto", "old"] as Slot[]) if (list.some((x) => x.slot === s)) rows.push({ label: s === "auto" ? "Load the last autosave" : s === "old" ? "Load the game from before New Game" : `Load slot ${s}`, sub: info(s), act: () => {
+      this.confirm = { text: `Load ${s === "auto" ? "the autosave" : s === "old" ? "the game from before New Game" : `slot ${s}`}? Anything since your last save is lost.${say(" Enter to confirm.", "")}`, yes: () => this.host.load(s) }; this.focus = "confirm";
     } });
     // Backups: a save kept in the browser can be lost if site data is cleared, so it can go to a file too.
     if (typeof document !== "undefined") {
-      rows.push({ label: "Back up to a file", sub: "Saves now, then downloads the save as a file", act: () => {
+      if (self === top) rows.push({ label: "Back up to a file", sub: "Saves now, then downloads the save as a file", act: () => {
         this.host.save("auto");
         const text = g.saves.exportText("auto"); if (!text) { sfx.bump(); return; }
         const a = document.createElement("a"), stamp = new Date().toISOString().slice(0, 10);
