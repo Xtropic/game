@@ -184,22 +184,6 @@ def mwroots(im, d, k, _="1"):  # a gate of living roots, knotted shut
     for x, y in ((.4, .5), (1.3, .9), (.8, 1.4), (1.6, 1.5)): _oval(im, k, x - .12, y - .07, x + .12, y + .07, (232, 120, 44), .8, 1.1, 2)
 
 
-@thing(3.4, 2.4)
-def mwbadger(im, d, k, arg="0"):  # Bramblebeard, the guardian: a badger as big as a cart, with moss on his back. "1": in his spectacles
-    from scipy import ndimage as ndi
-    _figure(im, k, "battle/ottercat.webp", .05, .02, 2.75, sat=.12, light=.95); a = np.asarray(im).astype(np.float32).copy(); rgb = a[..., :3]; lum = rgb.mean(-1); H, W = lum.shape; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); X, Y = (xx / k - .05) / 2.75, (yy / k - .02) / 2.75; body = a[..., 3] > 60
-    # a badger's face: white, with a dark stripe from the nose through the eye to the ear
-    soft = lambda m, s=.02: ndi.gaussian_filter(m.astype(np.float32), s * k)[..., None]; head = body & (((X - .13) / .19) ** 2 + ((Y - .13) / .13) ** 2 < 1); band = np.abs(Y - (.175 - X * .42)) < .030 + X * .03; w = soft(head & ~band, .035); b = soft(head & band & (X > .02), .02)
-    a[..., :3] = rgb * (1 - w) + np.clip(lum[..., None] * .6 + 118, 0, 255) * w; a[..., :3] = a[..., :3] * (1 - b * .72)
-    im.paste(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))); r = np.random.default_rng(2); al = np.asarray(im)[..., 3]
-    for i in range(90):
-        x = r.uniform(.95, 2.45); col = np.nonzero(al[:, int(x * k)] > 200)[0]
-        if not len(col): continue
-        y = col[0] / k + abs(r.normal(0, .16)); z = r.uniform(.05, .12); _oval(im, k, x - z, y - z * .5, x + z, y + z * .6, (int(r.uniform(84, 130)), int(r.uniform(140, 180)), 66), .75, 1.15, 1)
-    for x, c in ((1.3, "e04634"), (1.9, "f2b632")): col = np.nonzero(al[:, int(x * k)] > 200)[0]; y = col[0] / k; _box(im, k, x - .03, y - .16, x + .03, y + .04, (244, 232, 210), .01, .9, 1.1, 2); shade(im, _rect(k, x - .15, y - .32, x + .15, y - .02), rgbof(c), lambda m: m.pieslice(_rect(k, x - .13, y - .28, x + .13, y + .02), 180, 360, fill=255), .8, 1.15, 2)
-    if arg == "1": q = cityart.made("mwspecs"); q = q.resize((int(.62 * k), int(.31 * k)), Image.LANCZOS).rotate(18, expand=True, resample=Image.BICUBIC); im.alpha_composite(q, (int(.12 * k), int(.14 * k)))
-
-
 @thing(1.6, 1.7)
 def mwbasket(im, d, k, _="1"):  # big enough for a boy and a dog
     q = ImageDraw.Draw(im); [q.line(_p(k, (.8, .04), (x, .85)), fill=(214, 184, 128), width=int(.06 * k)) for x in (.2, 1.4)]
@@ -210,12 +194,6 @@ def mwbasket(im, d, k, _="1"):  # big enough for a boy and a dog
 def mwleaves(im, d, k, arg="0"):  # a few fallen leaves
     r = np.random.default_rng(int(arg) + 20); q = ImageDraw.Draw(im)
     for i in range(7): x, y, t, z = r.uniform(.2, 1.3), r.uniform(.2, .8), r.uniform(0, 3.14), r.uniform(.07, .12); cs, sn = math.cos(t) * z, math.sin(t) * z; q.polygon(_p(k, (x - cs, y - sn), (x + sn * .5, y - cs * .5), (x + cs, y + sn), (x - sn * .5, y + cs * .5)), fill=rgbof(LEAF[int(r.integers(6))]), outline=(120, 50, 26))
-
-
-@thing(2.5, 2.2)
-def mwwhisper(im, d, k, _="1"):  # a whisperling: russet fur, a feathery tail and ears like leaves
-    _figure(im, k, "battle/gl-treeloper.webp", .05, .1, 2.35, hue=-38, sat=1.15, light=1.15); q = ImageDraw.Draw(im)
-    for x, y, t, z in ((.30, .20, -.5, .30), (.66, .16, .5, .30)): pts = [(x + math.sin(t) * z * u + math.cos(t) * w * z, y + .12 - math.cos(t) * z * u + math.sin(t) * w * z) for u, w in ((-.2, 0), (.3, .42), (.8, .3), (1.15, 0), (.8, -.3), (.3, -.42))]; shade(im, (0, 0, 1.2 * k, .7 * k), (240, 150, 50), lambda m: m.polygon(_p(k, *pts), fill=255), .8, 1.15, 3); q = ImageDraw.Draw(im); q.line(_p(k, pts[0], pts[3]), fill=(170, 80, 34), width=int(.02 * k))
 
 
 @thing(1.6, .8)
@@ -233,8 +211,3 @@ def mwfrogs(im, d, k, arg="5"):  # frogs on a lily pad
         _oval(im, k, x - .2, y - .16, x + .2, y + .14, (126, 206, 74), .75, 1.2, 3)
         for s in (-1, 1): _oval(im, k, x + s * .1 - .065, y - .26, x + s * .1 + .065, y - .12, (150, 222, 96), .9, 1.1, 2); q = ImageDraw.Draw(im); q.ellipse(_rect(k, x + s * .1 - .026, y - .22, x + s * .1 + .026, y - .16), fill=(30, 26, 40))
         q.arc(_rect(k, x - .1, y - .1, x + .1, y + .06), 20, 160, fill=(40, 60, 30), width=max(2, int(.02 * k)))
-
-
-if __name__ == "__main__":  # python3 tools/godlee/advart_muddlewood.py battle: Bramblebeard's picture for the fight
-    import json
-    B = "public-godlee/battle/"; q = cityart.made("mwbadger"); q = q.crop(q.getbbox()); q.save(B + "mw-guardian.webp", quality=88, method=4); i = json.load(open(B + "index.json")); i["mw-guardian"] = {"file": "mw-guardian.webp", "rig": "beast", "h": 92, "left": True}; json.dump(i, open(B + "index.json", "w"), indent=1); print(q.size)

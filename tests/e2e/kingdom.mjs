@@ -2,6 +2,7 @@
 // Opens the ledger's Kingdom page in Part 4, builds walls and sets a guard at Cloudspire, lets days pass until the
 // Armada marches, leads the defence (army battle, result forced), sends a friend against the Grey Watch, and leads
 // an assault on it. Screens to test-results/kingdom-*.png.
+import { onlyInTheLight } from "./lib/lit.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
@@ -12,7 +13,7 @@ let failed = false; const fail = (m) => { console.error("FAIL:", m); failed = tr
 mkdirSync("test-results", { recursive: true });
 const b = await chromium.launch();
 try {
-  const page = await b.newPage({ viewport: { width: 1920, height: 1080 } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  const page = await b.newPage({ viewport: { width: 1920, height: 1080 } }); onlyInTheLight(page); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
   const key = async (k, ms = 400) => { await page.keyboard.press(k); await page.waitForTimeout(ms); };
   const shot = (n) => page.screenshot({ path: `test-results/kingdom-${n}.png` });

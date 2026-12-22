@@ -8,6 +8,7 @@
 //   3b a friend who has just joined: pick them on the Party page                            card: company
 //   4 Snooze's drill before the Clanghammer pass: council, an order, pause                   card: army
 // Screens to test-results/tutorials-*.png.
+import { onlyInTheLight } from "./lib/lit.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
@@ -18,7 +19,7 @@ let failed = false; const fail = (m) => { console.error("FAIL:", m); failed = tr
 mkdirSync("test-results", { recursive: true });
 const b = await chromium.launch();
 try {
-  const page = await b.newPage({ viewport: { width: 1280, height: 720 } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  const page = await b.newPage({ viewport: { width: 1280, height: 720 } }); onlyInTheLight(page); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   await page.goto(`http://127.0.0.1:${server.address().port}/?guide`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
   const key = async (k, ms = 250) => { await page.keyboard.press(k); await page.waitForTimeout(ms); };
   const shot = (n) => page.screenshot({ path: `test-results/tutorials-${n}.png` });

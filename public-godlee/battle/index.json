@@ -722,7 +722,8 @@
  "bd-rimewing": {
   "file": "bd-rimewing.webp",
   "rig": "beast",
-  "h": 30
+  "h": 30,
+  "left": true
  },
  "bd-rimebeetle": {
   "file": "bd-rimebeetle.webp",
@@ -759,14 +760,14 @@
   "file": "gg-prof.webp"
  },
  "gl-lampcrab": {
-  "file": "gl-lampcrab.webp",
   "rig": "beast",
-  "h": 28,
-  "left": true
+  "h": 30,
+  "left": true,
+  "file": "gl-lampcrab.webp"
  },
  "gg-clonk": {
   "rig": "beast",
-  "h": 52,
+  "h": 72,
   "file": "gg-clonk.webp"
  },
  "gl-lampmoth": {
@@ -788,10 +789,10 @@
   "left": true
  },
  "gl-weighmaster": {
+  "file": "gl-weighmaster.webp",
   "rig": "beast",
   "h": 84,
-  "left": true,
-  "file": "gl-weighmaster.webp"
+  "left": true
  },
  "hs-magnus": {
   "file": "hs-magnus.webp",
@@ -1118,18 +1119,20 @@
  "gl-bootcrab": {
   "file": "gl-bootcrab.webp",
   "rig": "beast",
-  "h": 24,
+  "h": 26,
   "left": true
  },
  "gl-bossparrot": {
   "file": "gl-bossparrot.webp",
   "rig": "beast",
-  "h": 30
+  "h": 28,
+  "left": true
  },
  "gl-coralnewt": {
   "file": "gl-coralnewt.webp",
   "rig": "beast",
-  "h": 26
+  "h": 26,
+  "left": true
  },
  "heir-bell-bearer": {
   "file": "heir-bell-bearer.webp",
@@ -1159,6 +1162,35 @@
   "file": "hearthbull.webp",
   "rig": "beast",
   "h": 34,
+  "left": true
+ },
+ "uk-clinker": {
+  "file": "uk-clinker.webp",
+  "rig": "beast",
+  "h": 26,
+  "left": true
+ },
+ "uk-clinkerback": {
+  "file": "uk-clinkerback.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "uk-moth": {
+  "file": "uk-moth.webp",
+  "rig": "beast",
+  "h": 26,
+  "left": true
+ },
+ "mm-dustling": {
+  "file": "mm-dustling.webp",
+  "rig": "beast",
+  "h": 30
+ },
+ "gl-tingull": {
+  "file": "gl-tingull.webp",
+  "rig": "beast",
+  "h": 60,
   "left": true
  }
 }

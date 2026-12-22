@@ -32,7 +32,9 @@
     "Get across the Sunny Deck.",
     "Find the hatch handle, up in the Rigging.",
     "Cross the Orange Garden.",
-    "Roll the globe home, and talk to the Captain."
+    "Roll the brass globe home.",
+    "See who's knocking, behind the golden doors.",
+    "Tell Bosun Bootle what the Captain was really saying. He's by the golden doors."
    ]
   }
  ],
@@ -50,6 +52,7 @@
  ],
  "people": [
   "countess-bootle-lagoon",
+  "countess-sentry",
   "countess-crew0",
   "countess-crew1",
   "countess-crew2",
@@ -57,6 +60,7 @@
   "countess-nparrot",
   "countess-captain",
   "countess-bootle-ballroom",
+  "countess-bootle-stove",
   "countess-party0",
   "countess-party1",
   "countess-party2",
@@ -77,7 +81,7 @@
   "countess.asked",
   "countess.friend",
   "countess.first.winch",
-  "countess.first.cap1",
+  "countess.first.cap2",
   "countess.first.sail1",
   "countess.first.sail3",
   "countess.first.ball1",
