@@ -10,6 +10,7 @@ caves or out of them. Low, Lee walks along the bottom; high, rafts and boats flo
 True things: tides are the Moon's pull, two high tides about every 25 hours; hermit crabs must find bigger shells as they grow and
 queue up by size to swap; water holds things up; grey seal pups are born in autumn and winter with a white coat."""
 import company, critters, interiors  # noqa: F401
+from cities import LETTERS
 
 SH, GU, LK, GR, ST, CK, HB = "gl-gg-shore", "gl-gg-gullet", "gl-gg-lake", "gl-gg-grotto", "gl-gg-store", "gl-gg-clock", "gl-harbour"
 FOLK = {"gg-pearl": dict(of="rc-beachkid", hue=22, light=1.35, h=1.4), "gg-prof": dict(made="plunge", h=2.1, still=True, battle=dict(rig="person", h=58)), "gg-profstuck": dict(made="plunge", h=.95, still=True, crop=.40),
@@ -26,6 +27,8 @@ def build(A):
     A.hat("souwester", "A yellow knitted sou'wester", "The Gurgles, behind loose stones in the Gullet"); A.hat("suds", "Nettie Suds' smuggling hat (smells of lavender)", "The Gurgles, across the rotten planks")
     A.charm("gl-tidecog", slot="charm", name="Moon cog", mods={"wits": 2, "nerve": 1}, note="A little brass wheel from the tide clock. It turns once every 12 hours and 25 minutes: the time from one high tide to the next.")
     mood = lambda m: {"mood": m}
+    def shaft(m, x, y, w=3.4, r=4.2, when=None): m.items.append(dict(pic="made/lightshaft", x=x - w / 2 + .5, y=y, w=w, dy=.2, hang=True)); m.light(x, y, r, "fff0c0")  # daylight through a hole in the roof
+    PINK, ORANGE, GOLD, LILAC = "ff7a9c", "ff9a4c", "ffd05a", "c48cf0"
 
     # ================================================================ 1. Rock-Pool Shore
     m = A.cave(SH, "Rock-Pool Shore", 46, 24, (1, 12), dark=None, open=True, px=72, face="a08c74", top="7c7468", tall=2.3, bed="8f9a86", grade={"rock": [[122, 114, 104], .5, 1.0]})
@@ -67,7 +70,7 @@ def build(A):
     A.aim(m, {"flag": "glStar", "not": Q(1)}, "Somebody is calling from the rocks. Talk to the girl in the yellow jumper.", (6, 12))
 
     # ================================================================ 2. The Gullet
-    m = A.cave(GU, "The Gullet", 42, 34, (20, 31), dark=.70, lamp=5, face="a07c5c", top="5a4636", bed="6f7a68", grade={"cavefloor": [[150, 118, 86], .6, 1.0]})
+    m = A.cave(GU, "The Gullet", 42, 34, (20, 31), dark=.30, lamp=5, face="e8957c", top="8a3f4a", bed="5fb4ac", grade={"cavefloor": [[232, 172, 134], .8, 1.02]})
     m.tunnel([(20, 28), (20, 33)]); m.room(21, 26, 6, 4); m.tunnel([(15, 27), (9, 27)]); sump = m.tunnel([(7, 27), (15, 27)]) + m.tunnel([(7, 20), (7, 27)]); m.flood(1, sump); m.room(8, 16, 5, 4); m.tunnel([(7, 8), (7, 12)]); m.room(7, 7, 3, 2)
     m.tunnel([(27, 26), (28, 26)]); m.room(32, 25, 5, 4); m.flood(1, m.fill(31, 17, 33, 19, "w")); m.ledge(2, m.fill(31, 13, 33, 16, "o")); m.raft(32, 17, 3, up=True); m.fill(31, 20, 33, 22, "o"); m.room(32, 11, 6, 2)
     m.tunnel([(20, 11), (27, 11)]); m.tunnel([(20, 0), (20, 16)]); m.room(21, 12, 3, 2); m.fill(20, 17, 21, 17, "o"); m.flood(1, m.room(13, 31, 3, 1)); m.flood(1, m.fill(12, 28, 13, 30, "w"))
@@ -76,6 +79,10 @@ def build(A):
     for x, y in ((25, 24), (35, 27), (12, 14), (27, 12)): m.prop("made/stalagmite", x, y, 1.1, solid=1)
     for x, y, c in ((5, 15, "f0b060"), (36, 11, "8fd8f0")): m.prop(f"made/crystals:{c}", x, y, 1.4, solid=1); m.light(x, y, 2.6, c)
     m.light(21, 32, 3.2, "cfe4ff"); m.light(21, 15, 2.4, "ffd9a0"); m.decal("made/starfish", 8.2, 24, .55); m.prop("made/lantern2", 21, 22, 1, solid=1); m.light(21, 22, 3, "ffc870"); m.prop("made/nets", 33, 28, 3, solid=3); m.prop("made/lantern2", 30, 11, 1, solid=1); m.light(30, 11, 3, "ffc870"); m.decal("made/starfish:d8566a", 13, 30.6, .55)
+    for x, y, w, c in ((17, 28, 1.8, PINK), (26, 28, 1.6, ORANGE), (36, 23, 1.8, PINK), (5, 14, 1.6, ORANGE), (12, 18, 1.5, GOLD), (37, 12, 1.6, PINK), (28, 10, 1.4, ORANGE), (4, 18, 1.4, PINK), (23, 10, 1.3, PINK)):
+        if LETTERS[m.g[y][x]] == "cavefloor": m.prop(f"made/coral:{c}", x - .3, y, w, solid=1)
+    shaft(m, 21, 27); shaft(m, 8, 16); shaft(m, 32, 26)
+    for x, y in ((9.2, 26.4), (13.2, 27.3), (7.4, 22.2), (12.4, 31.1)): m.decal("made/glowshell", x, y, .7)
     A.thing("drips", GU, 25, 24, "A stalagmite", ["*Drip. A drop falls from the roof, right on the point of the stone. Drip.", "L:Every drop leaves a tiny speck of rock behind. That's a stalagmite. It might grow the width of a fingernail in a hundred years.", "*Charlee sits down to watch it grow. After four seconds, he gives up."])
     A.thing("mark", GU, 23, 23, "Chalk on the wall", ["*Somebody has chalked an arrow, and a poem.", "*\"WHEN SHE'S IN, YOU FLOAT ABOUT. YOU CAN WALK WHEN SHE GOES OUT. MIND YOUR HEAD. N. SUDS.\"", "L:She. The sea! In, you float. Out, you walk."])
     # the Professor, stuck
@@ -106,12 +113,16 @@ def build(A):
     go({"not": F("open.gullet"), **lo(2)}, "Got the key! Turn a wheel to fill the cave, then ride up on the raft.", (29, 23)); go({"not": F("open.gullet")}, "Up over the raft and round to the iron gate.", (20, 8)); go({"not": F("done")}, "Through the iron gate and on.", (20, 1))
 
     # ================================================================ 3. The Sleeping Lake
-    m = A.cave(LK, "The Sleeping Lake", 50, 34, (8, 31), dark=.60, lamp=5, face="6d7890", top="363c50", bed="5f7476", grade={"cavefloor": [[112, 118, 134], .7, 1.0]}, tall=2.1)
+    m = A.cave(LK, "The Sleeping Lake", 50, 34, (8, 31), dark=.14, lamp=5, face="7fb0d0", top="2c5678", bed="74c8bc", grade={"cavefloor": [[158, 186, 200], .8, 1.0]}, tall=2.1)
     lake = m.room(26, 17, 15, 10); m.flood(1, lake); m.room(8, 25, 6, 4); m.room(7, 17, 5, 6); m.tunnel([(8, 28), (8, 33)]); m.tunnel([(6, 0), (6, 12)]); m.room(45, 15, 3, 7); m.fill(43, 13, 49, 16, "o"); m.fill(12, 14, 13, 22, "o"); m.ledge(2, m.fill(40, 11, 42, 19, "o")); isle = m.room(26, 14, 3, 1.6); m.ledge(1, isle)
     m.stones(*[(x, 15) for x in range(14, 25) if (x, 15) in m.floods]); A.door(m, [(8, 33), (9, 33)], (GU, 20, 2), "down")
     A.wheel("w-lake1", m, 11, 24, [0, 1, 2], first=[]); A.wheel("w-lake2", m, 45, 19, [0, 1, 2]); m.light(26, 13, 4.6, "d6e8ff"); m.items.append(dict(pic="made/lightshaft", x=24.6, y=14, w=3.4, dy=0, hang=True)); m.light(8, 32, 2.6, "ffd9a0")
     m.prop("made/stalagmite", 3, 24, 1.1, solid=1); m.prop("made/stalagmite", 4, 13, 1.2, solid=1); m.prop("made/crystals:9fb8ff", 46, 10, 1.6, solid=1); m.light(46, 10, 3, "9fb8ff"); m.prop("made/barrels", 47, 20, 1.6, solid=1); m.prop("made/weed", 20, 24, 1.1, solid=1); m.prop("made/weed", 34, 10, 1.1, solid=1); m.prop("made/anchor", 34, 23, 1.6, solid=1); m.prop("made/crates", 2, 19, 1.9); m.prop("made/nets", 6, 14, 3); m.light(7, 14, 2.4, "ffd9a0"); m.prop("made/driftwood", 36, 21, 3)
     for x, y in ((18, 11), (23, 21), (31, 19), (36, 14), (17, 19)): m.decal("made/starfish", x, y, .6)
+    shaft(m, 33, 17, 5, 5.5); shaft(m, 7, 17, 4, 4.6); shaft(m, 19, 21, 4.4, 5); shaft(m, 46, 14, 3.6, 4.4)
+    for x, y, w, c in ((2, 16, 1.7, PINK), (9, 13, 1.6, ORANGE), (47, 12, 1.6, PINK), (17, 23, 1.8, ORANGE), (35, 12, 2, PINK), (30, 25, 1.8, GOLD), (22, 9, 1.8, PINK), (38, 20, 1.6, LILAC)):
+        if m.g[y][x] in "ow": m.prop(f"made/coral:{c}", x - .3, y, w, solid=1)
+    for x, y in ((18.2, 18.1), (29.3, 22.2), (34.4, 18.4), (23.1, 12.2), (36.2, 16.6)): m.decal("made/glowshell", x, y, .75)
     m.prop("made/wreck", 24, 23, 6, deep=2)
     A.rest(m, 6, 26, "*A fire of dry driftwood, crackling away. The Professor has a pan of sausages on it. Lee and Charlee warm their toes and their paws.")
     A.person("prof2", LK, 8, 26, "gg-prof", "Professor Plunge", [iff({"flag": F("grotto")}, A.lines(PF, ["I shall guard the sausages. It's dangerous work. Your dog has been looking at them."]), [iff({"flag": [F("bung"), F("oars")]}, A.lines(PF, ["A bung AND oars? Then fill the lake to the very top and that boat's as good as a ship!"]), [iff({"flag": F("oars")}, A.lines(PF, ["Oars! Splendid. Now, a hole in a boat wants a bung in it. That old wreck must have had one. Let the water ALL the way out and go and look."]),
@@ -131,12 +142,14 @@ def build(A):
     go({"not": F("grotto"), **lo(2)}, "A bung and two oars! Now fill the lake: high tide.", (11, 24)); go({"not": F("grotto"), **boatat}, "The far shore! Go right, into the glow.", (48, 14)); go({"not": F("grotto")}, "The boat floats! Row across.", (13, 19)); go({"not": F("latch")}, "Over the water and on, into the glow.", (48, 14)); go({"not": F("done")}, "The Soap Store door is open now (top left).", (6, 1))
 
     # ================================================================ 4. The Glimmer Grotto
-    m = A.cave(GR, "The Glimmer Grotto", 40, 30, (2, 15), dark=.74, lamp=4.4, face="6a5a94", top="342c52", bed="54648a", vein="a8f0f0", grade={"cavefloor": [[108, 98, 146], .8, .95]})
+    m = A.cave(GR, "The Glimmer Grotto", 40, 30, (2, 15), dark=.60, lamp=4.6, face="9a6ad0", top="4a2f78", bed="5a78c0", vein="a8f0f0", grade={"cavefloor": [[150, 120, 196], .8, 1.1]})
     m.tunnel([(0, 15), (9, 15)]); m.room(15, 15, 7, 4); m.tunnel([(14, 18), (14, 20)]); basin = m.room(15, 23, 6, 3); m.flood(1, basin); m.fill(14, 19, 15, 20, "o"); m.room(25, 24, 3, 2); m.tunnel([(20, 23), (23, 23)])
     m.tunnel([(20, 12), (20, 9)], 3); m.flood(1, m.fill(20, 7, 22, 9, "w")); m.ledge(2, m.fill(20, 5, 22, 6, "o")); m.raft(21, 7, 3, up=True); m.room(21, 3, 3, 1.6); m.tunnel([(20, 15), (27, 15)]); m.tunnel([(28, 10), (28, 15)]); m.room(32, 8, 6, 4); m.tunnel([(35, 0), (35, 5)])
     A.door(m, [(0, 15), (0, 16)], (LK, 47, 14), "left"); A.wheel("w-grotto", m, 11, 14, [0, 2], look="made/wheel:7a58c8")
     m.prop("made/mural", 14, 11, 3.4, solid=3); m.items.append(dict(pic="made/glowthreads", x=12, y=15, w=4.4, dy=-1.9, hang=True)); m.items.append(dict(pic="made/glowthreads:a8b8ff", x=29.6, y=8, w=5, dy=-1.6, hang=True)); m.items.append(dict(pic="made/glowthreads", x=2, y=16, w=4, dy=-1.6, hang=True)); m.light(14, 13, 3.6, "7fe8e0"); m.light(4, 15, 2.8, "7fe8e0"); m.light(32, 7, 4.4, "a8b8ff", {"flag": F("moons")})
     for x, y, c in ((10, 17, "c08cf0"), (21, 18, "8fd8f0"), (10, 24, "f0a0d0"), (27, 25, "c08cf0"), (37, 10, "8fd8f0"), (27, 7, "f0a0d0")): m.prop(f"made/crystals:{c}", x, y, 1.5, solid=1); m.light(x, y, 2.6, c)
+    for x, y, c in ((8, 16, "ffd6f0"), (19, 17, "c8f6ff"), (16, 12, "ffd6f0"), (24, 16, "d8ffd8"), (23, 25, "ffd6f0"), (22, 4, "c8f6ff"), (34, 11, "ffe8b0"), (30, 6, "ffd6f0")):
+        if LETTERS[m.g[y][x]] == "cavefloor": m.prop(f"made/glowshell:{c}", x + .1, y, .8, solid=0); m.light(x, y, 2.4, c)
     m.shroud(25, 3, 38, 11, until={"flag": F("moons")})
     A.lamps("moons", m, [(18, 13, "1"), (25, 23, "2"), (21, 3, "3")], [mood("wonder"), "*The third lamp catches. All three shine out together, thin Moon, half Moon, full Moon.", "*Somewhere behind the rock there's a deep, slow click. And then the dark on the far side of the grotto simply lifts, like a curtain.", "L:They grow! That's the order. A thin Moon, then half, then full. It takes about two weeks.", toast("The iron gate on the right has opened!"), mood("")],
             ["*The lamp flares up green, burps, and goes out. So do all the others.", {"sfx": "burp"}, "L:Wrong order. The picture on the wall must mean something."])
@@ -155,11 +168,13 @@ def build(A):
     go({"not": F("moon")}, "The gate is open. Go and see what's shining.", (32, 8)); go({"not": F("done")}, "Up through the top of the glowing cave.", (35, 1))
 
     # ================================================================ 5. The Soap Store
-    m = A.cave(ST, "The Soap Store", 40, 24, (34, 21), dark=.50, lamp=5.4, face="7a5c40", top="3e2e22", bed="70705e", grade={"cavefloor": [[142, 112, 82], .6, 1.0]})
+    m = A.cave(ST, "The Soap Store", 40, 24, (34, 21), dark=.16, lamp=5.4, face="d89a50", top="7a4a24", bed="b0a070", grade={"cavefloor": [[214, 168, 108], .8, 1.02]})
     m.tunnel([(34, 18), (34, 23)]); m.fill(28, 12, 37, 18, "_"); m.fill(8, 7, 24, 11, "_"); m.fill(24, 13, 28, 14, "_"); m.fill(8, 12, 24, 17, "_"); low = m.fill(9, 13, 23, 17, "o"); m.flood(1, low); m.fill(8, 12, 8, 17, "_"); m.fill(24, 7, 24, 17, "_"); m.tunnel([(0, 14), (7, 14)]); m.tunnel([(16, 0), (16, 6)])
     m.fill(12, 18, 13, 20, "o"); m.fill(2, 18, 5, 21, "o"); m.fill(6, 20, 11, 20, "-"); m.tunnel([(3, 16), (3, 18)], 1); planks = [(x, 20) for x in range(11, 5, -1)]; A.crumble(m, planks); m.put(3, 15, "o")
     A.door(m, [(34, 23), (35, 23)], (GR, 35, 2), "down"); A.wheel("w-store", m, 30, 13, [0, 2]); m.light(30, 12, 3, "ffc870"); m.light(16, 8, 4.4, "ffc870"); m.light(10, 9, 3, "ffc870"); m.light(34, 14, 3.6, "ffc870"); m.light(4, 20, 2.8, "ffd9a0"); m.light(22, 15, 3, "ffc870")
     for p, x, y, w, s_ in (("made/soapbars", 32, 13, 2.4, 2), ("made/barrels", 36, 13, 1.8, 2), ("made/crates", 35, 17, 2, 2), ("made/barrels", 9, 8, 1.8, 2), ("made/soapbars", 12, 8, 2.4, 2), ("made/crates", 20, 8, 2, 2), ("made/barrels", 22, 10, 1.8, 2)): m.prop(p, x, y, w, solid=s_)
+    for x, y, n_ in ((9, 9, 1), (18, 9, 2), (30, 14, 3), (12, 13, 4)): m.hang(f"made/washing:{n_}", x, y, 5, 1.9)  # everything Nettie ever washed
+    shaft(m, 16, 10, 4, 5); shaft(m, 33, 16, 4, 5); shaft(m, 4, 20, 2.6, 3)
     A.thing("log", ST, 13, 8, "Nettie's log book", ["*THE LOG OF NETTIE SUDS, SMUGGLER.", "*\"Monday. The King has put a tax on soap. SOAP! So I shall bring it in by night, and Puddlebrook shall be clean.\"", "L:That's true, you know. Soap really was taxed, for more than a hundred years. People really did smuggle it.", "*\"Friday. My old crab, Clonk, sits on the sluice and guards the clock. He has grown again. He won't fit that bell for ever. I must find him something bigger before I go.\"", "*There aren't any more pages after that.", sett(**{F("log"): True})])
     fight3 = A.fight("suds", "The soapy crabs", [crab("Soapy crab", 22, 2), crab("Soapy crab", 22, 2), crab("Very clean crab", 28, 2, back=True)], ["These crabs have been in the soap. They smell lovely. They are furious.", "Slippery, wet and soapy: perfect for the Zap glove."], "The crabs slide away, squeaking", "Slipped on the soap")
     A.zone(m, (28, 14, 37, 18), {"not": F("suds")}, [mood("funny"), "*A bubble floats past. Then another. Something giggles, or squeaks, behind the crates.", "*Three crabs come skidding out sideways on bars of pink soap, bump into each other, and blame Lee.", fight3([sett(**{F("suds"): True}), "*The crabs slide off across the floor, still spinning, leaving a trail of bubbles.", "*Charlee has eaten a bubble. He looks as if he'd like to discuss it."]), mood("")])
@@ -175,13 +190,16 @@ def build(A):
     go({**shut, **hi(1)}, "The lower floor is flooded and the crates are floating. Let the water out.", (30, 13)); go(shut, "Push the soap crate onto the Moon slab: walk into it and keep walking.", (20, 14)); go({"not": F("done")}, "The gate is up! Go through, at the top.", (16, 1))
 
     # ================================================================ 6. The Tide Clock
-    m = A.cave(CK, "The Tide Clock", 44, 32, (21, 29), dark=.52, lamp=5, face="5e7480", top="2e3a44", bed="58706e", vein="e8c878", grade={"cavefloor": [[112, 122, 126], .7, 1.0]}, tall=2.4)
+    m = A.cave(CK, "The Tide Clock", 44, 32, (21, 29), dark=.18, lamp=5, face="3f9a90", top="1c5a5c", bed="4fb0b8", vein="ffd860", grade={"cavefloor": [[224, 198, 146], .8, 1.04]}, tall=2.4)
     m.tunnel([(21, 25), (21, 31)]); m.room(22, 16, 12, 9); m.flood(1, m.room(22, 17, 5, 3)); m.tunnel([(9, 11), (13, 11)]); m.flood(1, m.room(7, 11, 2, 1)); m.tunnel([(33, 11), (36, 11)]); m.room(38, 9, 3, 3); side = m.fill(26, 19, 32, 21, "w"); m.flood(1, side)
     m.tunnel([(33, 17), (39, 17)]); m.tunnel([(39, 17), (39, 24)]); m.tunnel([(31, 25), (39, 25)]); m.tunnel([(31, 25), (31, 28)]); m.tunnel([(31, 28), (34, 28)]); m.fill(34, 28, 35, 31, "o")
     rush = {"flag": F("rush"), "not": F("out")}; A.door(m, [(21, 31), (22, 31)], (ST, 16, 2), "down", when={"not": F("rush")}, shut=["*Water is boiling up through the lower gate. Not that way!"]); A.door(m, [(34, 31), (35, 31)], (SH, 41, 8), "down", do=[sett(**{F("out"): True})])
     m.prop("made/tideclock:0", 19, 8, 6, deep=2, when={"not": F("running")}); m.prop("made/tideclock:1", 19, 8, 6, deep=2, when={"flag": F("running")}); m.light(22, 6, 5, "ffd890", {"flag": F("running")}); m.light(22, 7, 3, "a8c8e8", {"not": F("running")}); m.light(22, 16, 3.4, "9fd8e8"); m.light(38, 9, 3.4, "ffd890"); m.light(8, 11, 3, "cfe4ff"); m.light(36, 17, 2.6, "ffc870"); m.light(40, 22, 2.6, "ffc870"); m.light(33, 26, 2.6, "ffc870"); m.light(35, 30, 3, "e8f4ff")
     for x, y in ((12, 19), (31, 10), (15, 23), (28, 23)): m.prop("made/stalagmite:88929a", x, y, 1.1, solid=1)
     for x, y, w, c in ((29, 11, 2, "b88a44"), (12, 16, 1.6, "8a7a5c"), (25, 24, 1.8, "a87c3c")): m.prop(f"made/cog:{c}", x, y, w, solid=2)
+    shaft(m, 22, 17, 6, 6.5); shaft(m, 14, 20, 3.6, 4.4); shaft(m, 31, 14, 3.6, 4.4); shaft(m, 38, 9, 3, 4)
+    for x, y, w, c in ((19, 25, 1.6, GOLD), (16, 22, 1.6, PINK), (29, 18, 1.6, ORANGE), (33, 15, 1.5, PINK), (11, 14, 1.5, LILAC)):
+        if LETTERS[m.g[y][x]] == "cavefloor": m.prop(f"made/coral:{c}", x - .3, y, w, solid=1)
     m.prop("made/soapbars", 16, 24, 2.2, solid=2); m.prop("made/crates", 31, 13, 1.8, solid=2); m.prop("made/lantern2", 17, 11, 1, solid=1); m.light(17, 11, 3.2, "ffc870"); m.prop("made/lantern2", 28, 10, 1, solid=1); m.light(28, 10, 3.2, "ffc870"); m.prop("made/barrels", 40, 11, 1.6, solid=1); m.prop("made/soapbars", 36, 8, 2, solid=2)
     A.wheel("w-clock", m, 14, 14, [0, 1, 2], look="made/wheel:d8a840", when={"flag": F("running")}, need=["*A big brass wheel, joined to the clock by a chain. It won't budge. The clock has stopped, so the wheel has too."])
     A.thing("clock", CK, 21, 8, "The Tide Clock", [iff({"flag": F("running")}, A.lines(None, ["*Tock. Tock. The brass Moon creeps round the dial. It'll take twelve hours and twenty-five minutes to get back to where it started.", "L:From one high tide to the next."]), [iff({"flag": F("moon")}, [mood("wonder"), *A.lines(None, ["*Lee holds up the brass Moon. It fits into the empty hole with a soft, satisfied click.", "*For a moment, nothing. Then: tock.", "*Tock. Tock. Dust pours off a hundred cogs. The whole cave starts to hum.", sett(**{F("running"): True}), toast("The clock is running! The brass wheel will turn now.")]), mood("")], A.lines(None, ["*A clock as big as a house, with the sea painted on its face. The hands are stopped. There's a round, dark hole where the Moon should be."]))])])

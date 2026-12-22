@@ -74,7 +74,7 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
   const shove = async (name, dx, dy, n) => {
     for (let k = 0; k < n; k++) {
       const [x, y] = await actor(name); await to(x - dx, y - dy); await frame(2); await page.keyboard.down(KEY[`${dx},${dy}`]);
-      await page.waitForFunction(([id, x, y]) => { const s = window.__lull.scene(), a = s.shown.find((q) => q.a.id === id)?.a; return s.runner.busy || s.dialog.open || (!s.glide && a && (a.x !== x || a.y !== y)); }, [`${id}-${name}`, x, y], { timeout: 20000 }).catch(() => fail(`${name} wouldn't move from ${x},${y}`));
+      await page.waitForFunction(([id, x, y]) => { const s = window.__lull.scene(), a = s.shown.find((q) => q.a.id === id)?.a; return s.runner.busy || s.dialog.open || (!s.glide && a && (a.x !== x || a.y !== y)); }, [`${id}-${name}`, x, y], { timeout: 20000 }).catch(async () => fail(`${name} wouldn't move from ${x},${y}: ${await page.evaluate(() => { const s = window.__lull.scene(); return JSON.stringify([s.player.x, s.player.y, s.player.facing, s.feetTile(), s.shoving, s.settle, s.glide && 1, window.__lull.game.input.axis()]); })}`));
       await page.keyboard.up(KEY[`${dx},${dy}`]); await p.read();
     }
   };

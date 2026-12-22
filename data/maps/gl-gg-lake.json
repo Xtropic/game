@@ -20,23 +20,23 @@
   "RRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRRooRRRRRRRRRRRRRRRRRRRRRRwwwwRRRRRRRRRRRRRRRR",
   "RRRRRRooRRRRRRRRRRRwwwwwwwwwwwwwwwwwwRRRRRRRRooRRR",
-  "RRRRRRooRRRRRRRRRwwwwwwwwwwwwwwwwwwwwwRRRRRRooooRR",
+  "RRRRRRooRRRRRRRRRwwwwLwwwwwwwwwwwwwwwwRRRRRRooooRR",
   "RRRRRRooRRRRRRRwwwwwwwwwwwwwwwwwwwLwwwwRRRRRooLoRR",
   "RRRRRoooRRRRRRwwwwwwwwwwwwwwwwwwwwwwwwwRooooooooRR",
-  "RRRRooooooRRRwwwwwwwwwwwwwwwwwwwwwwwwwwwoooooooooR",
-  "RRRoLooooooRwwwwwwwwwwwoooooowwwwwwwwwwwoooooooooo",
+  "RRRRooooooRRRwwwwwwwwwwwwwwwwwwwwwLwwwwwooooooLooR",
+  "RRRoLoooLooRwwwwwwwwwwwoooooowwwwwwwwwwwoooooooooo",
   "RRRoooLLLooooowwwwwwwwwooooooowwwwwwwwwwoooooooooe",
   "RRRooooooooooowwwwwwwwwwooooowwwwwwwwwwwoooooooooe",
   "RRRooooooooooowwwwwwwwwwwwwwwwwwwwwwwwwwoooooooooo",
   "RRoooooooooooowwwwwwwwwwwwwwwwwwwwwwwwwwooooooooRR",
   "RRoooooooooooowwwwwwwwwwwwwwwwwwwwwwwwwwoooooooooR",
   "RRLLoooooooooowwwwwwwwwwwwwwwwwwwwwwwwwwoooooLoooR",
-  "RRRooooooooooowwwwwwwwwwwwwwwwwwwwwwwwwwRRRooooLRR",
+  "RRRooooooooooowwwwwwwwwwwwwwwwwwwwwwwLwwRRRooooLRR",
   "RRRooooooooooowwwwwwwwwwwwwwwwwwwwwwLLLwRRRRooooRR",
   "RRRRoooooooooowwwwwwwwwwLLLLLLwwwwwwwwwRRRRRRooRRR",
-  "RRRoooooooooooRwwwwwwwwwLLLLLLwwwwLwwwwRRRRRRRRRRR",
+  "RRRoooooooooooRwLwwwwwwwLLLLLLwwwwLwwwwRRRRRRRRRRR",
   "RRoLoooooooLooRRRwwwLwwwwwwwwwwwwwwwwwRRRRRRRRRRRR",
-  "RRooooooooooooRRRRRRwwwwwwwwwwwwwwwwRRRRRRRRRRRRRR",
+  "RRooooooooooooRRRRRRwwwwwwwwwLwwwwwwRRRRRRRRRRRRRR",
   "RRooooFoooooooRRRRRRRwwwwwwwwwwwwwRRRRRRRRRRRRRRRR",
   "RRRoooooooooooRRRRRRRRRwwwwwwwwRRRRRRRRRRRRRRRRRRR",
   "RRRRRooooooooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
@@ -303,6 +303,30 @@
    "color": 16767392
   },
   {
+   "x": 33,
+   "y": 17,
+   "r": 5.5,
+   "color": 16773312
+  },
+  {
+   "x": 7,
+   "y": 17,
+   "r": 4.6,
+   "color": 16773312
+  },
+  {
+   "x": 19,
+   "y": 21,
+   "r": 5,
+   "color": 16773312
+  },
+  {
+   "x": 46,
+   "y": 14,
+   "r": 4.4,
+   "color": 16773312
+  },
+  {
    "x": 6,
    "y": 26,
    "r": 4.2,
@@ -435,7 +459,7 @@
   }
  ],
  "dark": {
-  "alpha": 0.6,
+  "alpha": 0.14,
   "lamp": 5
  }
 }

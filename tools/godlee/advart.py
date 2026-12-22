@@ -80,7 +80,7 @@ def cave(im, raw, art, A, PX, rock, turf=None):
     fc = np.array(art["face"], np.float32) * tex ** .8 * (.50 + .62 * t + .055 * streak + .07 * np.sin(below / PX * 13 + big * 1.6))[..., None]
     if art.get("vein"): v = np.clip(1 - np.abs(np.sin(X * 1.1 + below / PX * 2.6 + big * 1.4)) * 9, 0, 1)[..., None]; fc = fc * (1 - v * .7) + np.array(art["vein"], np.float32) * v * .7  # a seam of something that shines
     dist = near(wall); tp = np.array(art["top"], np.float32) * tex * (1 + .06 * grain[..., None])
-    tp = turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.16 + .84 * np.exp(-np.maximum(0, dist - .35) * 1.15))[..., None]
+    tp = turf * .97 * (1 + .05 * big[..., None]) if art.get("open") else tp * (.40 + .60 * np.exp(-np.maximum(0, dist - .35) * .9))[..., None]
     a = np.where(wall[..., None], np.where(face[..., None], fc, tp), a)
     rim = wall & (np.abs(below - tall) < PX * .05); lip = wall & ~face & (above < PX * .07); a = np.where((rim | lip)[..., None], np.minimum(255, np.array(art["face"], np.float32) * 1.42), a)
     foot = wall & (below < PX * .12); a = np.where(foot[..., None], a * .62, a)
@@ -269,8 +269,9 @@ def soapbars(im, d, k, _="1"):  # a neat stack of posh soap
 
 
 @thing(3, 5)
-def lightshaft(im, d, k, _="1"):  # daylight down a crack in the roof
-    g = Image.new("RGBA", im.size, (255, 246, 206, 0)); q = ImageDraw.Draw(g); q.polygon(_p(k, (1.1, 0), (1.7, 0), (2.8, 4.8), (.3, 4.8)), fill=(255, 246, 206, 74)); q.polygon(_p(k, (1.25, 0), (1.55, 0), (2.1, 4.8), (1.0, 4.8)), fill=(255, 250, 226, 70)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(k * .10)))
+def lightshaft(im, d, k, _="1"):  # daylight down a crack in the roof, melting into a soft pool where it lands
+    w, h = im.size; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); u, v = (xx / k - 1.45) , yy / k / 4.9; half = .28 + .95 * v; e = np.clip(1 - np.abs(u - .1 * v) / half, 0, 1); e = e * e * (3 - 2 * e)
+    al = 105 * e * np.clip(v * 7, 0, 1) * np.clip((1 - v) / .42, 0, 1); a = np.zeros((h, w, 4), np.float32); a[..., :3] = (255, 246, 206); a[..., 3] = al; im.alpha_composite(Image.fromarray(a.astype(np.uint8)))
 
 
 @thing(1.4, 1.2)
