@@ -168,10 +168,10 @@ export class ExploreScene implements Scene, StoryHost {
   /** The Guide: always on screen, glowing with a count while there's a page the player hasn't read. */
   private guideButton = new Container();
   private guideButtonBg = new Graphics();
-  private guideButtonLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 15, fontWeight: "bold", fill: "#2a1a08" } });
+  private guideButtonLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 16, fontWeight: "bold", fill: "#2a1a08" } });
   private guideShown = "";
   private teachAt = 0;
-  private menuButton = new Text({ text: "☰ Menu", style: { fontFamily: "Georgia, serif", fontSize: 15, fill: "#f2e3c4", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
+  private menuButton = new Text({ text: "☰ Menu", style: { fontFamily: "Georgia, serif", fontSize: 16, fill: "#f2e3c4", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
   private map!: WorldMap;
   private game!: Game;
   private zoom = 1;
@@ -228,8 +228,8 @@ export class ExploreScene implements Scene, StoryHost {
   /** Always on screen once Thornwick is Rhea's: a big gold Ledger button (L), pulsing until she first opens it. */
   private ledgerButton = new Container();
   private ledgerButtonBg = new Graphics();
-  private ledgerButtonLabel = new Text({ text: "\u{1F4D6} Ledger [L]", style: { fontFamily: "Georgia, serif", fontSize: 13, fontWeight: "bold", fill: "#2a1a08" } });
-  private ledgerNew = new Text({ text: "NEW", style: { fontFamily: "Georgia, serif", fontSize: 10, fontWeight: "bold", fill: "#ffffff", stroke: { color: 0xa02010, width: 3 } } });
+  private ledgerButtonLabel = new Text({ text: "\u{1F4D6} Ledger [L]", style: { fontFamily: "Georgia, serif", fontSize: 16, fontWeight: "bold", fill: "#2a1a08" } });
+  private ledgerNew = new Text({ text: "NEW", style: { fontFamily: "Georgia, serif", fontSize: 12, fontWeight: "bold", fill: "#ffffff", stroke: { color: 0xa02010, width: 3 } } });
   private placeLabel = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 15, fill: "#f6ecd4", fontStyle: "italic", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 1 } } });
   private banner = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 20, fill: "#f2e3c4", align: "center", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
   private bannerTime = 0;
@@ -542,7 +542,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.toastLabel.x = x; this.toastLabel.style.wordWrapWidth = Math.min(520, right - x);
     this.wounds.x = x; this.wounds.y = h - m.y - 36;
     this.menuButton.x = right - this.menuButton.width; this.menuButton.y = h - m.y - 24;
-    this.ledgerButton.x = right - this.ledgerButtonBg.width; this.ledgerButton.y = h - m.y - 58;
+    this.ledgerButton.x = right - this.ledgerButtonBg.width; this.ledgerButton.y = h - m.y - 64;
     this.guideShown = ""; // re-place the Guide button
   }
   private edge = { x: 8, y: 8 };
@@ -785,6 +785,8 @@ export class ExploreScene implements Scene, StoryHost {
     }, this.screen.w, this.screen.h, tab);
   }
 
+  /** A page over the map: the buttons under it wait. */
+  private get pageUp(): boolean { return this.menu.open || this.notes.open || this.shop.open || this.company.open; }
   private toggleNotes(): void { this.notes.toggle((id) => !!this.flags[`learned.${id}`], this.screen.w, this.screen.h, this.flags); }
 
   /** Whoever is walking with the hero now, as battle sees them: kith carry their species and level. */
@@ -1599,7 +1601,7 @@ export class ExploreScene implements Scene, StoryHost {
     // Thornwick's ledger: a sign over Dorrit's crates, bobbing, so nobody has to hunt for it
     this.ledgerSign.text = ""; this.ledgerMark.clear();
     const owns = baseOpen(this.flags) && this.hero() === "rhea";
-    this.ledgerButton.visible = owns && this.game.scenes.top === this && !this.menu.open && !this.base.open && !this.dialog.open;
+    this.ledgerButton.visible = owns && this.game.scenes.top === this && !this.menu.open && !this.base.open && !this.dialog.open && !this.pageUp;
     this.wounds.visible = !this.dialog.open;
     if (this.joins.showing) this.dialog.view.visible = false; else if (this.dialog.open) this.dialog.view.visible = true;
     if (this.ledgerButton.visible) {
@@ -1618,8 +1620,8 @@ export class ExploreScene implements Scene, StoryHost {
       this.guideButtonBg.clear().roundRect(0, 0, this.guideButtonLabel.width + 24, this.guideButtonLabel.height + 12, 8).fill(unread ? 0xf0c060 : 0x1a140e).stroke({ color: unread ? 0x6a4410 : 0xe0c070, width: 2 });
       this.guideButton.x = this.menuButton.x - this.guideButtonBg.width - 14; this.guideButton.y = this.screen.h - this.guideButtonBg.height - this.edge.y - 2;
     }
-    this.guideButton.visible = this.game.scenes.top === this && !this.menu.open && !this.ended && !this.dialog.open;
-    this.menuButton.visible = !this.dialog.open;
+    this.guideButton.visible = this.game.scenes.top === this && !this.menu.open && !this.ended && !this.dialog.open && !this.pageUp;
+    this.menuButton.visible = !this.dialog.open && !this.pageUp;
     const gp = unread ? 0.5 + 0.5 * Math.sin(this.game.playSeconds * 4) : 0;
     this.guideButtonBg.tint = unread ? (gp > 0.5 ? 0xffffff : 0xffe0a0) : 0xffffff; this.guideButton.alpha = unread ? 1 : 0.85;
     const lc = this.ledgerCell();
