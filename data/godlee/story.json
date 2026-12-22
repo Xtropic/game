@@ -250,6 +250,34 @@
   "q-hgpumpkin-4-find": "Something very big and orange",
   "tuppence": "Tuppence",
   "q-hgswap-5-find": "Old Backwards",
+  "tidewhistle-limpet": "Limpet",
+  "tidewhistle-tuner": "Bellamy Brine, bell-tuner",
+  "tidewhistle-eel": "Marlow, who is watching the sea",
+  "tidewhistle-diver": "Coral, a diver",
+  "tidewhistle-netkid": "A boy with a fishing net",
+  "tidewhistle-oldgran": "Granny Kelp",
+  "tidewhistle-captain": "Captain Nod",
+  "tidewhistle-crab": "A very small crab",
+  "tidewhistle-chowder": "Ma Ladle",
+  "tidewhistle-sponge": "Tolly, sponge-sorter",
+  "tidewhistle-netter": "Little Sprat",
+  "tidewhistle-boats": "Joiner Tarn",
+  "tidewhistle-fiddle": "Finn Reedy, fiddler",
+  "tidewhistle-ridgekid": "A girl spinning round and round",
+  "tidewhistle-wall": "Isla, who paints the shell",
+  "tidewhistle-sleeper": "Mr Driftwood",
+  "tidewhistle-thinend": "Old Samphire, at the Thin End",
+  "tidewhistle-tourist": "A man with a map",
+  "tidewhistle-purl": "Mrs Purl",
+  "tidewhistle-cook": "Cook Dollop",
+  "tidewhistle-stars": "Pia, who watches the stars",
+  "tidewhistle-limpetman": "Dr Whelk, who studies very small things",
+  "tidewhistle-potter": "Clay Dabber",
+  "q-twbells-1a-find": "Something jingling",
+  "q-twbells-2-find": "Three empty hooks",
+  "q-twbells-3-find": "Three bell ropes",
+  "limpet": "Limpet",
+  "q-twpost-2-find": "The last parcel",
   "tashi": "Champion Tashi",
   "roya": "Gardener Roya",
   "saran": "Old Saran",
@@ -17286,6 +17314,2334 @@
    "name": "Old Backwards"
   },
   {
+   "id": "tidewhistle-limpet",
+   "map": "gl-tw-stilts",
+   "x": 22,
+   "y": 18,
+   "look": "th-limpet",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.twpost.end"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "chair.nan"
+       },
+       "then": [
+        {
+         "say": "limpet",
+         "text": "\"Do you know how many people write to a lighthouse? And who's bringing it to you? A GULL? No, no, no. You need a proper post runner. I'm coming. I've got the boots for it.\""
+        },
+        {
+         "set": {
+          "met.limpet": true
+         }
+        },
+        {
+         "toast": "Limpet joins the lighthouse! Menu > Party: choose who travels with Lee."
+        },
+        {
+         "if": {
+          "not": "tut.party"
+         },
+         "then": [
+          {
+           "run": "tutParty.limpet"
+          }
+         ]
+        },
+        {
+         "if": {
+          "not": "tut.party"
+         },
+         "then": [
+          {
+           "run": "tutParty.limpet"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "say": "tidewhistle-limpet",
+         "text": "\"Dry feet! DRY FEET! I've been in six puddles just to check.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.twpost.3"
+       },
+       "then": [
+        {
+         "say": "tidewhistle-limpet",
+         "text": "\"All delivered? ALL of them? Oh, thank goodness. That's everybody.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Nearly everybody. This one's for you.\""
+        },
+        {
+         "say": "",
+         "text": "Limpet looks at the label for a long time. For once, she isn't in a hurry."
+        },
+        {
+         "say": "tidewhistle-limpet",
+         "text": "\"For me? I've never... Nobody's ever... Hang on. I've got something in my eye. It's the onions.\""
+        },
+        {
+         "say": "",
+         "text": "It's a pair of bright red waterproof boots. They fit perfectly. Everybody in town had measured her footprints."
+        },
+        {
+         "say": "tidewhistle-limpet",
+         "text": "\"I've got something for you, too. It's my spare badge. The post gets through, Lee. It got through because of you.\""
+        },
+        {
+         "set": {
+          "quest.twpost.end": true
+         }
+        },
+        {
+         "pay": -70,
+         "then": []
+        },
+        {
+         "toast": "Found: 70 coin"
+        },
+        {
+         "add": {
+          "have.gl-postbadge": 1
+         }
+        },
+        {
+         "toast": "Found: Tidewhistle post badge"
+        },
+        {
+         "if": {
+          "flag": "chair.nan"
+         },
+         "then": [
+          {
+           "say": "limpet",
+           "text": "\"Do you know how many people write to a lighthouse? And who's bringing it to you? A GULL? No, no, no. You need a proper post runner. I'm coming. I've got the boots for it.\""
+          },
+          {
+           "set": {
+            "met.limpet": true
+           }
+          },
+          {
+           "toast": "Limpet joins the lighthouse! Menu > Party: choose who travels with Lee."
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.limpet"
+            }
+           ]
+          },
+          {
+           "if": {
+            "not": "tut.party"
+           },
+           "then": [
+            {
+             "run": "tutParty.limpet"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "tidewhistle-limpet",
+           "text": "\"If you ever live somewhere with a letterbox, tell me. I'll run your post to the end of the world and back. In these boots, twice.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.twpost.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.twpost.1"
+           },
+           "then": [
+            {
+             "choose": "Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in).",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "kd.broken.tidewhistle"
+                 },
+                 "then": [
+                  {
+                   "say": "tidewhistle-limpet",
+                   "text": "\"The bells went quiet when you came round the corner. So did I.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "tidewhistle-limpet",
+                   "text": "\"Post! Mind your toes! Post!\""
+                  },
+                  {
+                   "say": "tidewhistle-limpet",
+                   "text": "\"They call me Limpet because I never let go. A limpet holds on to its rock so tightly that a big wave can't shift it. That's me, with a letter.\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.twpost.2"
+             },
+             "then": [
+              {
+               "choose": "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label.",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.tidewhistle"
+                   },
+                   "then": [
+                    {
+                     "say": "tidewhistle-limpet",
+                     "text": "\"The bells went quiet when you came round the corner. So did I.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "tidewhistle-limpet",
+                     "text": "\"Post! Mind your toes! Post!\""
+                    },
+                    {
+                     "say": "tidewhistle-limpet",
+                     "text": "\"They call me Limpet because I never let go. A limpet holds on to its rock so tightly that a big wave can't shift it. That's me, with a letter.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label."
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "tidewhistle-limpet",
+           "text": "\"Disaster! A wave got in my bag, and all the labels have washed off! Three parcels, and I don't know whose is whose!\""
+          },
+          {
+           "say": "tidewhistle-limpet",
+           "text": "\"One's LONG and THIN, and it goes PING. One's SQUARE and HEAVY, and it smells of onions. And one's ROUND and SOFT, and... I think it's snoring.\""
+          },
+          {
+           "say": "tidewhistle-limpet",
+           "text": "\"I've never lost a letter. Not one! Will you help? Just listen to what people need. Then work it out.\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "I'll help",
+             "do": [
+              {
+               "set": {
+                "quest.twpost.1": true
+               }
+              },
+              {
+               "toast": "Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in)."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Limpet",
+   "when": {
+    "not": [
+     "recruited.limpet",
+     "met.limpet"
+    ]
+   }
+  },
+  {
+   "id": "tidewhistle-tuner",
+   "map": "gl-tw-stilts",
+   "x": 26,
+   "y": 21,
+   "look": "th-tuner",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.twbells.end"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-tuner",
+       "text": "\"Every evening I think: that's Lee's tune. Then I think: mind the edge, Bellamy.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.twbells.4"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "Bellamy isn't saying anything. He's just listening, with his eyes shut and a great big smile."
+        },
+        {
+         "say": "tidewhistle-tuner",
+         "text": "\"There. No holes in it. Did you see the boats? Every one of them turned round.\""
+        },
+        {
+         "say": "tidewhistle-tuner",
+         "text": "\"This is my first tuning fork. One tap, and it always tells you the truth. You've got the ears for it, lad.\""
+        },
+        {
+         "set": {
+          "quest.twbells.end": true
+         }
+        },
+        {
+         "pay": -65,
+         "then": []
+        },
+        {
+         "toast": "Found: 65 coin"
+        },
+        {
+         "add": {
+          "have.gl-tuner": 1
+         }
+        },
+        {
+         "toast": "Found: Tuning fork"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.twbells.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.twbells.1"
+           },
+           "then": [
+            {
+             "choose": "Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge.",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "kd.broken.tidewhistle"
+                 },
+                 "then": [
+                  {
+                   "say": "tidewhistle-tuner",
+                   "text": "\"You saved this town. Then you marched on it. I can't make those two go together.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "tidewhistle-tuner",
+                   "text": "\"Hear that? DING. That's Mrs Purl's porch. And dong? That's the fish stall.\""
+                  },
+                  {
+                   "say": "tidewhistle-tuner",
+                   "text": "\"Every porch has its bell, and every bell has its note. I can walk home with my eyes shut. I've fallen in twice. But I COULD.\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.twbells.2"
+             },
+             "then": [
+              {
+               "choose": "Carry the three bells to the Bell Room at the Tip, right in the middle of the Ridge.",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.tidewhistle"
+                   },
+                   "then": [
+                    {
+                     "say": "tidewhistle-tuner",
+                     "text": "\"You saved this town. Then you marched on it. I can't make those two go together.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "tidewhistle-tuner",
+                     "text": "\"Hear that? DING. That's Mrs Purl's porch. And dong? That's the fish stall.\""
+                    },
+                    {
+                     "say": "tidewhistle-tuner",
+                     "text": "\"Every porch has its bell, and every bell has its note. I can walk home with my eyes shut. I've fallen in twice. But I COULD.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.twbells.3"
+               },
+               "then": [
+                {
+                 "choose": "Play the Goodnight Tune. The words are on the wall of the Bell Room.",
+                 "options": [
+                  {
+                   "label": "I'm on it",
+                   "do": []
+                  },
+                  {
+                   "label": "Just chat",
+                   "do": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.tidewhistle"
+                     },
+                     "then": [
+                      {
+                       "say": "tidewhistle-tuner",
+                       "text": "\"You saved this town. Then you marched on it. I can't make those two go together.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "tidewhistle-tuner",
+                       "text": "\"Hear that? DING. That's Mrs Purl's porch. And dong? That's the fish stall.\""
+                      },
+                      {
+                       "say": "tidewhistle-tuner",
+                       "text": "\"Every porch has its bell, and every bell has its note. I can walk home with my eyes shut. I've fallen in twice. But I COULD.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Play the Goodnight Tune. The words are on the wall of the Bell Room."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "tidewhistle-tuner",
+           "text": "\"When the big bell went quiet, the shell was sitting low, and the sea came right over the walkways. It took three of my porch bells: a tiny one, a middle one and a great big one.\""
+          },
+          {
+           "say": "tidewhistle-tuner",
+           "text": "\"Without them the Goodnight Tune's got three holes in it. We play it from the Tip every evening, so the boats know the way home.\""
+          },
+          {
+           "say": "tidewhistle-tuner",
+           "text": "\"I'd look myself. But I've only got ears for it, not legs.\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "I'll find them",
+             "do": [
+              {
+               "set": {
+                "quest.twbells.1": true
+               }
+              },
+              {
+               "toast": "Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Bellamy Brine, bell-tuner"
+  },
+  {
+   "id": "tidewhistle-eel",
+   "map": "gl-tw-stilts",
+   "x": 9,
+   "y": 31,
+   "look": "th-eel",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.tidewhistle"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-eel",
+       "text": "\"Not today, Lee.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "tidewhistle-eel",
+       "text": "\"The Moon's pulling on the sea, you know. All the time. That's most of what makes the tide.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Is it pulling on us?\""
+      },
+      {
+       "say": "tidewhistle-eel",
+       "text": "\"A bit. Not enough to get me up in the morning.\""
+      }
+     ]
+    }
+   ],
+   "name": "Marlow, who is watching the sea"
+  },
+  {
+   "id": "tidewhistle-diver",
+   "map": "gl-tw-stilts",
+   "x": 37,
+   "y": 12,
+   "look": "th-diver",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.tidewhistle"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-diver",
+       "text": "\"The tide goes out. Maybe you should too.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "tidewhistle-diver",
+       "text": "\"It's noisy down there! Shrimps snapping, fish grunting. Sound goes more than four times faster in water than in air.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"What do the fish say?\""
+      },
+      {
+       "say": "tidewhistle-diver",
+       "text": "\"Mostly: \"Who's that enormous lady?\"\""
+      }
+     ]
+    }
+   ],
+   "name": "Coral, a diver"
+  },
+  {
+   "id": "tidewhistle-netkid",
+   "map": "gl-tw-stilts",
+   "x": 11,
+   "y": 9,
+   "look": "th-netkid",
+   "talk": [
+    {
+     "say": "tidewhistle-netkid",
+     "text": "\"I caught a boot. Then I caught another boot. If I catch a pair of trousers I'm going to stop.\""
+    }
+   ],
+   "name": "A boy with a fishing net"
+  },
+  {
+   "id": "tidewhistle-oldgran",
+   "map": "gl-tw-stilts",
+   "x": 34,
+   "y": 26,
+   "look": "th-granny",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.tidewhistle"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-oldgran",
+       "text": "\"The bells went quiet when you came round the corner. So did I.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "tidewhistle-oldgran",
+       "text": "\"My front step's DRY. My FRONT step! First time in weeks.\""
+      },
+      {
+       "say": "tidewhistle-oldgran",
+       "text": "\"I sat on it all morning. I'm going to sit on it again after dinner.\""
+      }
+     ]
+    }
+   ],
+   "name": "Granny Kelp"
+  },
+  {
+   "id": "tidewhistle-captain",
+   "map": "gl-tw-stilts",
+   "x": 40,
+   "y": 18,
+   "look": "th-captain",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.tidewhistle"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-captain",
+       "text": "\"You saved this town. Then you marched on it. I can't make those two go together.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "tidewhistle-captain",
+       "text": "\"Built this boat myself. Every plank.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Where's the front?\""
+      },
+      {
+       "say": "",
+       "text": "Captain Nod looks at the boat. He looks at it from the other end. He goes a bit pink."
+      },
+      {
+       "say": "tidewhistle-captain",
+       "text": "\"Pass me that saw.\""
+      }
+     ]
+    }
+   ],
+   "name": "Captain Nod"
+  },
+  {
+   "id": "tidewhistle-crab",
+   "map": "gl-tw-stilts",
+   "x": 4,
+   "y": 18,
+   "look": "th-crab",
+   "talk": [
+    {
+     "say": "",
+     "text": "The crab holds up both claws. It's either a fight or a hug."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Which is it?\""
+    },
+    {
+     "say": "",
+     "text": "The crab thinks about it, and walks off sideways. They can walk forwards. They're just much quicker at sideways."
+    }
+   ],
+   "name": "A very small crab"
+  },
+  {
+   "id": "tidewhistle-chowder",
+   "map": "gl-in-tidewhistle-chowder",
+   "x": 4,
+   "y": 2,
+   "look": "th-chowder",
+   "talk": [
+    {
+     "choose": "Ma Ladle sells chowder by the bucket, and whatever came up in the nets. Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-stiltshop"
+        }
+       ]
+      },
+      {
+       "label": "Just chat",
+       "do": [
+        {
+         "if": {
+          "flag": "kd.broken.tidewhistle"
+         },
+         "then": [
+          {
+           "say": "tidewhistle-chowder",
+           "text": "\"Not today, Lee.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "tidewhistle-chowder",
+           "text": "\"This pot's never been empty. My gran started it. I just keep adding.\""
+          },
+          {
+           "say": "rhea",
+           "text": "\"So some of this soup is... old?\""
+          },
+          {
+           "say": "tidewhistle-chowder",
+           "text": "\"One spoonful, maybe. We call it the lucky spoonful.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "Ma Ladle",
+   "trader": true
+  },
+  {
+   "id": "tidewhistle-sponge",
+   "map": "gl-in-tidewhistle-sponges",
+   "x": 3,
+   "y": 2,
+   "look": "th-sponge",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.tidewhistle"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-sponge",
+       "text": "\"The tide goes out. Maybe you should too.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "tidewhistle-sponge",
+       "text": "\"Sponge isn't a plant. It's an animal! No eyes, no tummy, no brain. It just sits there, and lets the sea bring dinner.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"My brother Jude's a bit like that.\""
+      },
+      {
+       "say": "tidewhistle-sponge",
+       "text": "\"Does he soak up water?\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Only if it's fizzy.\""
+      }
+     ]
+    }
+   ],
+   "name": "Tolly, sponge-sorter"
+  },
+  {
+   "id": "tidewhistle-netter",
+   "map": "gl-in-tidewhistle-nets",
+   "x": 4,
+   "y": 2,
+   "look": "th-twin",
+   "talk": [
+    {
+     "say": "tidewhistle-netter",
+     "text": "\"I can tie eleven knots. I can untie nine.\""
+    },
+    {
+     "say": "",
+     "text": "Two of the chairs are tied to the bed. So is one of Little Sprat's shoes."
+    }
+   ],
+   "name": "Little Sprat"
+  },
+  {
+   "id": "tidewhistle-boats",
+   "map": "gl-in-tidewhistle-boats",
+   "x": 4,
+   "y": 2,
+   "look": "th-keeper",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.twbells.1",
+      "not": [
+       "quest.twbells.2",
+       "quest.twbells.1.1"
+      ]
+     },
+     "then": [
+      {
+       "say": "tidewhistle-boats",
+       "text": "\"Middle-sized bell? Ah. Um. Yes. I've been wearing it.\""
+      },
+      {
+       "say": "",
+       "text": "He lifts his hat. There's a bell under it."
+      },
+      {
+       "say": "tidewhistle-boats",
+       "text": "\"Things fall on you in a boatyard. It works a treat. But every time I nod, everybody thinks it's dinner time. Go on, take it.\""
+      },
+      {
+       "set": {
+        "quest.twbells.1.1": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.twbells.1.0",
+         "quest.twbells.1.1",
+         "quest.twbells.1.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.twbells.2": true
+         }
+        },
+        {
+         "toast": "Carry the three bells to the Bell Room at the Tip, right in the middle of the Ridge."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.tidewhistle"
+       },
+       "then": [
+        {
+         "say": "tidewhistle-boats",
+         "text": "\"The bells went quiet when you came round the corner. So did I.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "tidewhistle-boats",
+         "text": "\"Wood floats because it's lighter than the water it pushes out of the way. Iron ships float too. You've just got to put enough air in the middle.\""
+        },
+        {
+         "say": "tidewhistle-boats",
+         "text": "\"The trick's keeping the air IN and the sea OUT. That's the whole job, really.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Joiner Tarn"
+  },
+  {
+   "id": "tidewhistle-fiddle",
+   "map": "gl-in-tidewhistle-fiddle",
+   "x": 4,
+   "y": 2,
+   "look": "th-fiddler",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.twpost.1",
+      "not": [
+       "quest.twpost.2",
+       "quest.twpost.1.0"
+      ]
+     },
+     "then": [
+      {
+       "say": "tidewhistle-fiddle",
+       "text": "\"Post? For me? Oh, I do hope it's come. I can't play a note without it. Diddle-iddle-iddle-nothing.\""
+      },
+      {
+       "choose": "Which parcel is for Finn Reedy?",
+       "options": [
+        {
+         "label": "The round one that's snoring",
+         "do": [
+          {
+           "say": "",
+           "text": "Finn holds it up to his ear. He shakes his head. \"I don't think I can play this, lad.\""
+          }
+         ]
+        },
+        {
+         "label": "The long thin one that goes PING",
+         "do": [
+          {
+           "say": "tidewhistle-fiddle",
+           "text": "\"Fiddle strings! Diddle-iddle-iddle-PING! And this time it's MEANT to go ping!\""
+          },
+          {
+           "set": {
+            "quest.twpost.1.0": true
+           }
+          },
+          {
+           "if": {
+            "flag": [
+             "quest.twpost.1.0",
+             "quest.twpost.1.1",
+             "quest.twpost.1.2"
+            ]
+           },
+           "then": [
+            {
+             "set": {
+              "quest.twpost.2": true
+             }
+            },
+            {
+             "toast": "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label."
+            }
+           ],
+           "else": [
+            {
+             "toast": "That's one. Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in)."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "The square one that smells of onions",
+         "do": [
+          {
+           "say": "",
+           "text": "Finn holds it up to his ear. He shakes his head. \"I don't think I can play this, lad.\""
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.tidewhistle"
+       },
+       "then": [
+        {
+         "say": "tidewhistle-fiddle",
+         "text": "\"You saved this town. Then you marched on it. I can't make those two go together.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "tidewhistle-fiddle",
+         "text": "\"A tight string plays high and a loose string plays low. I had a lovely tune ready for Bell Night. It goes: diddle-iddle-iddle-PING.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"What's the ping?\""
+        },
+        {
+         "say": "tidewhistle-fiddle",
+         "text": "\"That's where the string broke.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Finn Reedy, fiddler"
+  },
+  {
+   "id": "tidewhistle-board",
+   "map": "gl-tw-stilts",
+   "x": 28,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "FOUND: one oar. LOST: one oar. We've told them both, but they aren't speaking."
+    },
+    {
+     "say": "",
+     "text": "SWIMMING LESSONS. Bring a towel. Bring a friend. Never go in without a grown-up watching."
+    },
+    {
+     "say": "",
+     "text": "Whoever put a bell on my goose: thank you. It was the only way to know. Signed, Everyone."
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "tidewhistle-seasign",
+   "map": "gl-tw-stilts",
+   "x": 22,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "NORTH: the square. SOUTH: Low Row, then the sea, then more sea. WEST: Crab Garden, and the way round to the Ridge. EAST: boatyard. DOWN: wet."
+    }
+   ],
+   "name": "A signpost"
+  },
+  {
+   "id": "tidewhistle-find-gullhat",
+   "map": "gl-tw-stilts",
+   "x": 32,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "At the very end of the back walk, on top of a post, is a hat with a seagull on it. Lee picks it up. The seagull looks at him. The seagull stays where it is. It comes with the hat."
+    },
+    {
+     "set": {
+      "hat.tw-gull": true
+     }
+    },
+    {
+     "set": {
+      "hat.tw-gull": true
+     }
+    },
+    {
+     "toast": "Hat found: A hat with a seagull on it (it might just be a seagull)"
+    }
+   ],
+   "when": {
+    "not": "hat.tw-gull"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "tidewhistle-find-backwalk",
+   "map": "gl-tw-stilts",
+   "x": 9,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind Bobbing Row, tied under the boards where only a fish would look, there's a net bag. Inside are coins and one very surprised prawn. Lee lets the prawn go."
+    },
+    {
+     "set": {
+      "found.tidewhistle.backwalk": true
+     }
+    },
+    {
+     "pay": -35,
+     "then": []
+    },
+    {
+     "toast": "Found: 35 coin"
+    }
+   ],
+   "when": {
+    "not": "found.tidewhistle.backwalk"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "tidewhistle-find-sandisle",
+   "map": "gl-tw-stilts",
+   "x": 38,
+   "y": 31,
+   "look": "th-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "An island with nothing on it. Except a cross made of shells. Under the cross: a chest. Somebody was not very good at secrets."
+    },
+    {
+     "set": {
+      "found.tidewhistle.sandisle": true
+     }
+    },
+    {
+     "pay": -60,
+     "then": []
+    },
+    {
+     "toast": "Found: 60 coin"
+    }
+   ],
+   "when": {
+    "not": "found.tidewhistle.sandisle"
+   },
+   "name": "A chest in the sand"
+  },
+  {
+   "id": "tidewhistle-find-underjetty",
+   "map": "gl-tw-stilts",
+   "x": 24,
+   "y": 30,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Round the back of Low Row, at the end of the crooked little bridge, a jar is bobbing on a string. SEAWEED CRISPS, it says. KEEP DRY."
+    },
+    {
+     "set": {
+      "found.tidewhistle.underjetty": true
+     }
+    },
+    {
+     "add": {
+      "have.seacrisps": 1
+     }
+    },
+    {
+     "toast": "Found: Seaweed crisps"
+    }
+   ],
+   "when": {
+    "not": "found.tidewhistle.underjetty"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "tidewhistle-find-yardend",
+   "map": "gl-tw-stilts",
+   "x": 44,
+   "y": 22,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the boatyard, in a coil of old rope: a honey salve. Rope burn is no joke."
+    },
+    {
+     "set": {
+      "found.tidewhistle.yardend": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.tidewhistle.yardend"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "tidewhistle-find-jettyend",
+   "map": "gl-tw-stilts",
+   "x": 33,
+   "y": 30,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Something is winking on the last plank. A pearl! A grain of something got into an oyster once, and the oyster wrapped it up, layer after layer, till it was smooth."
+    },
+    {
+     "set": {
+      "found.tidewhistle.jettyend": true
+     }
+    },
+    {
+     "add": {
+      "have.gl-pearl": 1
+     }
+    },
+    {
+     "toast": "Found: Tidewhistle pearl"
+    }
+   ],
+   "when": {
+    "not": "found.tidewhistle.jettyend"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "tidewhistle-find-shed",
+   "map": "gl-in-tidewhistle-boats",
+   "x": 1,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under the workbench, in the sawdust: twenty-two coins, and a note in Captain Nod's writing. FOR A NEW TAPE MEASURE."
+    },
+    {
+     "set": {
+      "found.tidewhistle.shed": true
+     }
+    },
+    {
+     "pay": -22,
+     "then": []
+    },
+    {
+     "toast": "Found: 22 coin"
+    }
+   ],
+   "when": {
+    "not": "found.tidewhistle.shed"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "tidewhistle-ridgekid",
+   "map": "gl-tw-ridge",
+   "x": 26,
+   "y": 28,
+   "look": "th-twin",
+   "talk": [
+    {
+     "say": "tidewhistle-ridgekid",
+     "text": "\"This street goes round, and round, and ROUND, and then you're at the Tip.\""
+    },
+    {
+     "say": "tidewhistle-ridgekid",
+     "text": "\"Then you turn round, and it goes round, and round, and I feel sick.\""
+    }
+   ],
+   "name": "A girl spinning round and round"
+  },
+  {
+   "id": "tidewhistle-wall",
+   "map": "gl-tw-ridge",
+   "x": 7,
+   "y": 18,
+   "look": "th-painter",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.tidewhistle"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-wall",
+       "text": "\"Not today, Lee.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "tidewhistle-wall",
+       "text": "\"A shell only grows at its open end. Bit by bit, round and round. So the tiny curl at the Tip is the oldest part.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"So that's the baby bit?\""
+      },
+      {
+       "say": "tidewhistle-wall",
+       "text": "\"That's right. Once, that was the whole house.\""
+      }
+     ]
+    }
+   ],
+   "name": "Isla, who paints the shell"
+  },
+  {
+   "id": "tidewhistle-sleeper",
+   "map": "gl-tw-ridge",
+   "x": 34,
+   "y": 13,
+   "look": "th-sleeper",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.tidewhistle"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-sleeper",
+       "text": "\"The tide goes out. Maybe you should too.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Mr Driftwood is asleep standing up."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Hello?\""
+      },
+      {
+       "say": "",
+       "text": "\"Low tide at four,\" says Mr Driftwood, and goes on snoring."
+      }
+     ]
+    }
+   ],
+   "name": "Mr Driftwood"
+  },
+  {
+   "id": "tidewhistle-thinend",
+   "map": "gl-tw-ridge",
+   "x": 46,
+   "y": 21,
+   "look": "th-granny",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.tidewhistle"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-thinend",
+       "text": "\"The bells went quiet when you came round the corner. So did I.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "tidewhistle-thinend",
+       "text": "\"You came all the way down here? Nobody comes down here! There's nothing here but me and the view.\""
+      },
+      {
+       "say": "",
+       "text": "They look at the view. A gull goes by. It's a very good view."
+      },
+      {
+       "say": "tidewhistle-thinend",
+       "text": "\"Gulls can drink the sea, did you know? The salt drips out of their noses. I think that's why they look so cross.\""
+      }
+     ]
+    }
+   ],
+   "name": "Old Samphire, at the Thin End"
+  },
+  {
+   "id": "tidewhistle-tourist",
+   "map": "gl-tw-ridge",
+   "x": 20,
+   "y": 21,
+   "look": "th-captain",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.tidewhistle"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-tourist",
+       "text": "\"You saved this town. Then you marched on it. I can't make those two go together.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "tidewhistle-tourist",
+       "text": "\"I've been round four times. I keep meeting you.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"We've never met.\""
+      },
+      {
+       "say": "tidewhistle-tourist",
+       "text": "\"Then I keep meeting somebody ELSE. That's worse.\""
+      }
+     ]
+    }
+   ],
+   "name": "A man with a map"
+  },
+  {
+   "id": "tidewhistle-purl",
+   "map": "gl-in-tidewhistle-purl",
+   "x": 4,
+   "y": 2,
+   "look": "th-purl",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.twpost.1",
+      "not": [
+       "quest.twpost.2",
+       "quest.twpost.1.2"
+      ]
+     },
+     "then": [
+      {
+       "say": "tidewhistle-purl",
+       "text": "\"I can't stop now, dear. My Biscuit-Paws has gone missing. He was asleep in my wool basket. Then I wrapped up the basket to post to my sister. Then I couldn't find him ANYWHERE.\""
+      },
+      {
+       "choose": "Which parcel is for Mrs Purl?",
+       "options": [
+        {
+         "label": "The long thin one that goes PING",
+         "do": [
+          {
+           "say": "tidewhistle-purl",
+           "text": "\"That's very kind, dear, but it isn't what I'm missing. What I'm missing is warm, and furry, and eats a lot.\""
+          }
+         ]
+        },
+        {
+         "label": "The square one that smells of onions",
+         "do": [
+          {
+           "say": "tidewhistle-purl",
+           "text": "\"That's very kind, dear, but it isn't what I'm missing. What I'm missing is warm, and furry, and eats a lot.\""
+          }
+         ]
+        },
+        {
+         "label": "The round one that's snoring",
+         "do": [
+          {
+           "say": "",
+           "text": "Mrs Purl opens the paper. Inside is a ball of wool. Inside the wool is a big ginger cat. He opens one eye."
+          },
+          {
+           "say": "tidewhistle-purl",
+           "text": "\"BISCUIT-PAWS! You've been in the POST!\""
+          },
+          {
+           "say": "",
+           "text": "Biscuit-Paws yawns. He'd been to the post office and back. He gives it four stars."
+          },
+          {
+           "set": {
+            "quest.twpost.1.2": true
+           }
+          },
+          {
+           "if": {
+            "flag": [
+             "quest.twpost.1.0",
+             "quest.twpost.1.1",
+             "quest.twpost.1.2"
+            ]
+           },
+           "then": [
+            {
+             "set": {
+              "quest.twpost.2": true
+             }
+            },
+            {
+             "toast": "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label."
+            }
+           ],
+           "else": [
+            {
+             "toast": "That's one. Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in)."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.tidewhistle"
+       },
+       "then": [
+        {
+         "say": "tidewhistle-purl",
+         "text": "\"Not today, Lee.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "tidewhistle-purl",
+         "text": "\"I'm knitting my cat a jumper. He's already got a jumper. He was born in it. But it's the thought.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Mrs Purl"
+  },
+  {
+   "id": "tidewhistle-cook",
+   "map": "gl-in-tidewhistle-cook",
+   "x": 3,
+   "y": 2,
+   "look": "th-cook",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.twpost.1",
+      "not": [
+       "quest.twpost.2",
+       "quest.twpost.1.1"
+      ]
+     },
+     "then": [
+      {
+       "say": "tidewhistle-cook",
+       "text": "\"Taste this. Go on. What does it taste of?\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"...Hot water.\""
+      },
+      {
+       "say": "tidewhistle-cook",
+       "text": "\"HOT WATER! Because I'm waiting for the most important bit! Twenty hungry pupils, and nothing to make them cry!\""
+      },
+      {
+       "choose": "Which parcel is for Cook Dollop?",
+       "options": [
+        {
+         "label": "The square one that smells of onions",
+         "do": [
+          {
+           "say": "tidewhistle-cook",
+           "text": "\"ONIONS! Beautiful onions! When you cut one, it lets off a gas that stings your eyes. It's the only vegetable that fights back!\""
+          },
+          {
+           "say": "",
+           "text": "Twenty pupils start to sniff. They've never been so happy."
+          },
+          {
+           "set": {
+            "quest.twpost.1.1": true
+           }
+          },
+          {
+           "if": {
+            "flag": [
+             "quest.twpost.1.0",
+             "quest.twpost.1.1",
+             "quest.twpost.1.2"
+            ]
+           },
+           "then": [
+            {
+             "set": {
+              "quest.twpost.2": true
+             }
+            },
+            {
+             "toast": "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label."
+            }
+           ],
+           "else": [
+            {
+             "toast": "That's one. Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in)."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "The long thin one that goes PING",
+         "do": [
+          {
+           "say": "tidewhistle-cook",
+           "text": "\"Hmm. You can't put THAT in soup. Well, you can. Once.\""
+          }
+         ]
+        },
+        {
+         "label": "The round one that's snoring",
+         "do": [
+          {
+           "say": "tidewhistle-cook",
+           "text": "\"Hmm. You can't put THAT in soup. Well, you can. Once.\""
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.tidewhistle"
+       },
+       "then": [
+        {
+         "say": "tidewhistle-cook",
+         "text": "\"The tide goes out. Maybe you should too.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "tidewhistle-cook",
+         "text": "\"Lesson one: never cook with SEA water. Far too salty. Your tummy would send it straight back.\""
+        },
+        {
+         "say": "tidewhistle-cook",
+         "text": "\"Lesson two: always taste it. Lesson three: always leave some for other people. I'm still on lesson two.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Cook Dollop"
+  },
+  {
+   "id": "tidewhistle-stars",
+   "map": "gl-in-tidewhistle-stars",
+   "x": 4,
+   "y": 2,
+   "look": "th-stargirl",
+   "talk": [
+    {
+     "say": "tidewhistle-stars",
+     "text": "\"Everybody says, mend the roof, Pia. But then how would I see out?\""
+    },
+    {
+     "say": "tidewhistle-stars",
+     "text": "\"Starfish aren't fish. And they haven't got a brain, or any blood. They've just got arms, and a plan.\""
+    }
+   ],
+   "name": "Pia, who watches the stars"
+  },
+  {
+   "id": "tidewhistle-limpetman",
+   "map": "gl-in-tidewhistle-limpets",
+   "x": 4,
+   "y": 2,
+   "look": "th-limpets",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.tidewhistle"
+     },
+     "then": [
+      {
+       "say": "tidewhistle-limpetman",
+       "text": "\"The bells went quiet when you came round the corner. So did I.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "tidewhistle-limpetman",
+       "text": "\"A barnacle stands on its head, all its life, and kicks its dinner into its mouth with its feet.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"I'm not allowed to do that.\""
+      },
+      {
+       "say": "tidewhistle-limpetman",
+       "text": "\"And a limpet's teeth! They're the strongest stuff any living thing has ever been found to make. It scrapes its dinner off solid rock.\""
+      }
+     ]
+    }
+   ],
+   "name": "Dr Whelk, who studies very small things"
+  },
+  {
+   "id": "tidewhistle-potter",
+   "map": "gl-in-tidewhistle-potter",
+   "x": 3,
+   "y": 2,
+   "look": "th-potter",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.twbells.1",
+      "not": [
+       "quest.twbells.2",
+       "quest.twbells.1.2"
+      ]
+     },
+     "then": [
+      {
+       "say": "tidewhistle-potter",
+       "text": "\"The great BIG bell? I found it in my garden, upside down. I planted a cabbage in it. He's called Gerald.\""
+      },
+      {
+       "say": "",
+       "text": "Clay lifts Gerald out, very gently, and pops him in a pot."
+      },
+      {
+       "say": "tidewhistle-potter",
+       "text": "\"There. Gerald needed more room for his roots anyway.\""
+      },
+      {
+       "set": {
+        "quest.twbells.1.2": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.twbells.1.0",
+         "quest.twbells.1.1",
+         "quest.twbells.1.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.twbells.2": true
+         }
+        },
+        {
+         "toast": "Carry the three bells to the Bell Room at the Tip, right in the middle of the Ridge."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.tidewhistle"
+       },
+       "then": [
+        {
+         "say": "tidewhistle-potter",
+         "text": "\"You saved this town. Then you marched on it. I can't make those two go together.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "tidewhistle-potter",
+         "text": "\"Clay's just very, very fine mud. Squash it, spin it, bake it hard. A pot is mud that went to school.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Clay Dabber"
+  },
+  {
+   "id": "tidewhistle-tipsign",
+   "map": "gl-tw-ridge",
+   "x": 25,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "THE TIP. The oldest bit of the shell. It was here before the town, before the bells, and before anybody thought of soup."
+    }
+   ],
+   "name": "A brass plate"
+  },
+  {
+   "id": "tidewhistle-board2",
+   "map": "gl-tw-ridge",
+   "x": 19,
+   "y": 30,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "THIS WAY ROUND: the Tip. THAT WAY ROUND: the Thin End. STAIRS: for cheats and people with shopping."
+    },
+    {
+     "say": "",
+     "text": "PLEASE don't slide down the shell. Signed, the Mayor. (It's brilliant. Signed, the Mayor's children.)"
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "tidewhistle-find-thinend",
+   "map": "gl-tw-ridge",
+   "x": 39,
+   "y": 27,
+   "look": "th-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "Right down at the Thin End, where the shell runs out, a chest is wedged in a crack. It must have been there for years. There's a drawing of a dog inside, and fifty coins."
+    },
+    {
+     "set": {
+      "found.tidewhistle.thinend": true
+     }
+    },
+    {
+     "pay": -50,
+     "then": []
+    },
+    {
+     "toast": "Found: 50 coin"
+    }
+   ],
+   "when": {
+    "not": "found.tidewhistle.thinend"
+   },
+   "name": "A chest in a crack"
+  },
+  {
+   "id": "tidewhistle-find-goldcurl",
+   "map": "gl-tw-ridge",
+   "x": 21,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "In the very last curl of the shell there's a hollow just big enough for a hand. Lee's hand finds coins. And, a bit further in, somebody else's sandwich."
+    },
+    {
+     "set": {
+      "found.tidewhistle.goldcurl": true
+     }
+    },
+    {
+     "pay": -40,
+     "then": []
+    },
+    {
+     "toast": "Found: 40 coin"
+    }
+   ],
+   "when": {
+    "not": "found.tidewhistle.goldcurl"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "tidewhistle-find-westside",
+   "map": "gl-tw-ridge",
+   "x": 2,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the grass-roofed house, a bucket. In the bucket, a smaller bucket. In that one, a cup. In the cup: twenty coins. That's a very careful person."
+    },
+    {
+     "set": {
+      "found.tidewhistle.westside": true
+     }
+    },
+    {
+     "pay": -20,
+     "then": []
+    },
+    {
+     "toast": "Found: 20 coin"
+    }
+   ],
+   "when": {
+    "not": "found.tidewhistle.westside"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "tidewhistle-find-ledge",
+   "map": "gl-tw-ridge",
+   "x": 22,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A dead end between the ridges. Somebody left a pot of chowder to cool, and then forgot which dead end it was."
+    },
+    {
+     "set": {
+      "found.tidewhistle.ledge": true
+     }
+    },
+    {
+     "add": {
+      "have.chowder": 1
+     }
+    },
+    {
+     "toast": "Found: Bucket of chowder"
+    }
+   ],
+   "when": {
+    "not": "found.tidewhistle.ledge"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "tidewhistle-find-topwalk",
+   "map": "gl-tw-ridge",
+   "x": 34,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "High on the outside of the shell, the wind is so strong that Charlee's ears are flying. Stuck in a crack: a honey salve."
+    },
+    {
+     "set": {
+      "found.tidewhistle.topwalk": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.tidewhistle.topwalk"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "tidewhistle-find-pots",
+   "map": "gl-in-tidewhistle-potter",
+   "x": 5,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "In the wonkiest pot on the floor: eighteen coins. Clay says nobody ever looks in the wonky ones. It's their loss."
+    },
+    {
+     "set": {
+      "found.tidewhistle.pots": true
+     }
+    },
+    {
+     "pay": -18,
+     "then": []
+    },
+    {
+     "toast": "Found: 18 coin"
+    }
+   ],
+   "when": {
+    "not": "found.tidewhistle.pots"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "q-twbells-1a-find",
+   "map": "gl-tw-stilts",
+   "x": 6,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Jingle. Jingle. A hermit crab is scuttling about in the TINY bell. It's wearing it like a hat, a coat and a house."
+    },
+    {
+     "say": "rhea",
+     "text": "\"That's his home now. I can't just take it.\""
+    },
+    {
+     "choose": "How does Lee get the bell back?",
+     "options": [
+      {
+       "label": "Pull him out",
+       "do": [
+        {
+         "say": "",
+         "text": "The crab tucks himself right in and shuts the door with his claw. Being frightened won't make him move. What would make him WANT to?"
+        }
+       ]
+      },
+      {
+       "label": "Shout until he moves",
+       "do": [
+        {
+         "say": "",
+         "text": "The crab tucks himself right in and shuts the door with his claw. Being frightened won't make him move. What would make him WANT to?"
+        }
+       ]
+      },
+      {
+       "label": "Find him a nice empty shell, a size bigger",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee puts a big, clean, empty shell on the sand, and backs away. The crab stops. He measures it with his claws. He looks both ways. POP! Out of the bell and into the shell."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Hermit crabs borrow empty shells, and when they grow they need a bigger one. He's moved house!\""
+        },
+        {
+         "say": "",
+         "text": "He waves a claw. It's a much better house."
+        },
+        {
+         "set": {
+          "quest.twbells.1.0": true
+         }
+        },
+        {
+         "if": {
+          "flag": [
+           "quest.twbells.1.0",
+           "quest.twbells.1.1",
+           "quest.twbells.1.2"
+          ]
+         },
+         "then": [
+          {
+           "set": {
+            "quest.twbells.2": true
+           }
+          },
+          {
+           "toast": "Carry the three bells to the Bell Room at the Tip, right in the middle of the Ridge."
+          }
+         ],
+         "else": [
+          {
+           "toast": "That's one. Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.twbells.1"
+    ],
+    "not": [
+     "quest.twbells.2",
+     "quest.twbells.1.0",
+     "recruited.twbells"
+    ]
+   },
+   "name": "Something jingling"
+  },
+  {
+   "id": "q-twbells-2-find",
+   "map": "gl-in-tidewhistle-tip",
+   "x": 2,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Three empty hooks, with three labels: LOW, MIDDLE and HIGH."
+    },
+    {
+     "say": "",
+     "text": "Lee taps the tiny bell. Tinnng! It shakes so fast it's nearly a squeak. He taps the great big one. Dommmm. It shakes slowly, and he can feel it in his tummy."
+    },
+    {
+     "choose": "Which bell goes on the hook marked LOW?",
+     "options": [
+      {
+       "label": "The great big one",
+       "do": [
+        {
+         "say": "rhea",
+         "text": "\"Big things shake slowly, and that makes a low note. Little things shake fast, and that makes a high one.\""
+        },
+        {
+         "say": "",
+         "text": "Up they go. Big one on LOW. Middle one on MIDDLE. Tiny one on HIGH."
+        },
+        {
+         "set": {
+          "quest.twbells.3": true
+         }
+        },
+        {
+         "toast": "Play the Goodnight Tune. The words are on the wall of the Bell Room."
+        }
+       ]
+      },
+      {
+       "label": "The tiny one",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee hangs it up and gives it a tap. That's not low! He takes it down again and listens to the others."
+        }
+       ]
+      },
+      {
+       "label": "The middle one",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee hangs it up and gives it a tap. That's not low! He takes it down again and listens to the others."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.twbells.2"
+    ],
+    "not": [
+     "quest.twbells.3",
+     "recruited.twbells"
+    ]
+   },
+   "name": "Three empty hooks"
+  },
+  {
+   "id": "q-twbells-3-find",
+   "map": "gl-in-tidewhistle-tip",
+   "x": 2,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Words are painted on the wall: DOWN goes the sun. UP comes the moon. And in between, we'll all be home soon."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Down, up, in between. It isn't just a song. It's telling me which bells to ring!\""
+    },
+    {
+     "choose": "Which bells does Lee ring?",
+     "options": [
+      {
+       "label": "Tiny, then middle, then big",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee rings them. It's nice. But it isn't the tune. DOWN, then UP, then IN BETWEEN. Which bell is down?"
+        }
+       ]
+      },
+      {
+       "label": "Big, then middle, then tiny",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee rings them. It's nice. But it isn't the tune. DOWN, then UP, then IN BETWEEN. Which bell is down?"
+        }
+       ]
+      },
+      {
+       "label": "Big, then tiny, then middle",
+       "do": [
+        {
+         "say": "",
+         "text": "DOMMMM. Tinnng. Donnng."
+        },
+        {
+         "say": "",
+         "text": "It rolls down the Ridge and over the rooftops. A porch bell answers. Then another. Then all of them, all the way down to the sea."
+        },
+        {
+         "say": "",
+         "text": "Far out on the water, one little light turns round and starts for home."
+        },
+        {
+         "set": {
+          "quest.twbells.4": true
+         }
+        },
+        {
+         "toast": "Go back to Bellamy Brine, bell-tuner."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.twbells.3"
+    ],
+    "not": [
+     "quest.twbells.4",
+     "recruited.twbells"
+    ]
+   },
+   "name": "Three bell ropes"
+  },
+  {
+   "id": "q-twpost-2-find",
+   "map": "gl-in-tidewhistle-post",
+   "x": 3,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Lee holds the last parcel near the lamp. Slowly, the ink comes back."
+    },
+    {
+     "say": "",
+     "text": "TO THE ONE WHO CARRIES EVERYBODY'S POST, AND NEVER GETS ANY."
+    },
+    {
+     "say": "",
+     "text": "On the back, there are names. Granny Kelp. Bellamy. Ma Ladle. Little Sprat. It's nearly the whole town."
+    },
+    {
+     "choose": "Who is it for?",
+     "options": [
+      {
+       "label": "Mrs Purl's cat",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee reads it again. Who carries everybody's post? Not that one. Though he did come in the post."
+        }
+       ]
+      },
+      {
+       "label": "The seagull",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee reads it again. Who carries everybody's post? Not that one. Though he did come in the post."
+        }
+       ]
+      },
+      {
+       "label": "Limpet!",
+       "do": [
+        {
+         "say": "rhea",
+         "text": "\"It's for LIMPET! She's been carrying her own present round all day, and she never knew!\""
+        },
+        {
+         "say": "ash",
+         "text": "\"Wuff!\""
+        },
+        {
+         "set": {
+          "quest.twpost.3": true
+         }
+        },
+        {
+         "toast": "Go back to Limpet."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.twpost.2"
+    ],
+    "not": [
+     "quest.twpost.3",
+     "recruited.twpost"
+    ]
+   },
+   "name": "The last parcel"
+  },
+  {
    "id": "treasure-tr-compass",
    "map": "gl-skytrail",
    "x": 18,
@@ -17512,7 +19868,7 @@
   {
    "id": "wild-tidewhistle",
    "map": "gl-tidewhistle",
-   "x": 17,
+   "x": 15,
    "y": 8,
    "look": "glint",
    "talk": [
@@ -17710,6 +20066,22 @@
    "talk": [
     {
      "run": "wild.hg-wharf"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-tw-ridge",
+   "map": "gl-tw-ridge",
+   "x": 11,
+   "y": 26,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.tw-ridge"
     }
    ],
    "when": {
@@ -18094,7 +20466,7 @@
   {
    "id": "q-oona",
    "map": "gl-tidewhistle",
-   "x": 19,
+   "x": 20,
    "y": 17,
    "look": "rc-oona",
    "talk": [
@@ -28248,6 +30620,869 @@
       "map": "gl-hg-wharf",
       "x": 41,
       "y": 24,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    12,
+    7
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A bucket on a string comes down from the window. In it is a note: NOT IN. The bucket goes back up."
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    28,
+    7
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Somebody is teaching a parrot to say \"Good morning.\" \"SHAN'T,\" says the parrot."
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    33,
+    7
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "This house has a doorbell. And a windowbell, a chairbell, and a bell on the other bell."
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    30,
+    16
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A swimming school. The first lesson is written on the door: DON'T BE FRIGHTENED. The second is: DON'T SWIM ALONE."
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    9,
+    25
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A sign says: BEWARE OF THE CAT. Under it is another, much smaller sign, in fish bones: YES."
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    28,
+    25
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "\"Who is it?\" \"Lee.\" \"Lee who?\" \"Just Lee.\" \"Oh. I thought it was a joke.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    41,
+    25
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The door is only as high as Lee's knee. A second door, higher up, says: HIGH TIDE."
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    33,
+    25
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The ice house. In summer they pack fish in ice. The ice comes all the way from Frostmoor, and it's very glad to lie down."
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    23,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tidewhistle",
+      "x": 16,
+      "y": 20,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    24,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tidewhistle",
+      "x": 16,
+      "y": 20,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    0,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-ridge",
+      "x": 2,
+      "y": 15,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    0,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-ridge",
+      "x": 2,
+      "y": 15,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    5,
+    13
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A shell-polisher's. \"It's a big shell,\" sighs a voice. \"I started when I was nine.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    5,
+    20
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A roof of real grass, to keep the warm in. Somebody inside is mowing the ceiling. No: the roof. They're on the roof."
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    7,
+    24
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "\"We've run out!\" shouts someone. Of what? \"Of EVERYTHING! It's marvellous! There's so much room!\""
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    40,
+    21
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A house full of clocks. None of them tick. \"They're sundials,\" says a sad voice. \"I didn't think it through.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    36,
+    10
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Lee knocks. Something inside knocks back. Lee knocks twice. It knocks twice. This could go on all day."
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    22,
+    8
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A tailor's. In the window is a tiny coat with eight sleeves. It says: SOLD."
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    19,
+    8
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Round house, round door, round windows. The table inside is square. It's all anyone here ever talks about."
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    14,
+    20
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "\"Shh!\" says a voice. \"The baby's asleep!\" \"WAAAAH!\" says the baby. \"Well, she WAS.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    23,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tidewhistle",
+      "x": 21,
+      "y": 3,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    24,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tidewhistle",
+      "x": 21,
+      "y": 3,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    0,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-stilts",
+      "x": 2,
+      "y": 9,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    16,
+    22
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-stilts",
+      "x": 23,
+      "y": 1,
+      "facing": "down"
+     }
+    }
+   ],
+   "when": {
+    "stage": [
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g70",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g110"
+    ]
+   }
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    16,
+    22
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A rope across the way says: SLIPPERY! COME BACK WHEN IT'S DRY."
+    }
+   ]
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    21,
+    1
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-ridge",
+      "x": 23,
+      "y": 31,
+      "facing": "up"
+     }
+    }
+   ],
+   "when": {
+    "stage": [
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g70",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g110"
+    ]
+   }
+  },
+  {
+   "map": "gl-tidewhistle",
+   "at": [
+    21,
+    1
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A rope across the way says: SLIPPERY! COME BACK WHEN IT'S DRY."
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    19,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-tidewhistle-post",
+      "x": 3,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-tidewhistle-post",
+   "at": [
+    3,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-stilts",
+      "x": 19,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-tidewhistle-sponges",
+      "x": 4,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-tidewhistle-sponges",
+   "at": [
+    4,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-stilts",
+      "x": 5,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    18,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-tidewhistle-chowder",
+      "x": 4,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-tidewhistle-chowder",
+   "at": [
+    4,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-stilts",
+      "x": 18,
+      "y": 17,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    41,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-tidewhistle-nets",
+      "x": 3,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-tidewhistle-nets",
+   "at": [
+    3,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-stilts",
+      "x": 41,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    41,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-tidewhistle-boats",
+      "x": 4,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-tidewhistle-boats",
+   "at": [
+    4,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-stilts",
+      "x": 41,
+      "y": 17,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-stilts",
+   "at": [
+    19,
+    25
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-tidewhistle-fiddle",
+      "x": 3,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-tidewhistle-fiddle",
+   "at": [
+    3,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-stilts",
+      "x": 19,
+      "y": 26,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    17,
+    27
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-tidewhistle-purl",
+      "x": 3,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-tidewhistle-purl",
+   "at": [
+    3,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-ridge",
+      "x": 17,
+      "y": 28,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    33,
+    25
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-tidewhistle-cook",
+      "x": 3,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-tidewhistle-cook",
+   "at": [
+    3,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-ridge",
+      "x": 33,
+      "y": 26,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    40,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-tidewhistle-stars",
+      "x": 3,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-tidewhistle-stars",
+   "at": [
+    3,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-ridge",
+      "x": 40,
+      "y": 17,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    28,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-tidewhistle-limpets",
+      "x": 3,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-tidewhistle-limpets",
+   "at": [
+    3,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-ridge",
+      "x": 28,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    13,
+    14
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-tidewhistle-potter",
+      "x": 3,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-tidewhistle-potter",
+   "at": [
+    3,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-ridge",
+      "x": 13,
+      "y": 15,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-tw-ridge",
+   "at": [
+    23,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-tidewhistle-tip",
+      "x": 2,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-tidewhistle-tip",
+   "at": [
+    2,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-tw-ridge",
+      "x": 23,
+      "y": 16,
       "facing": "down"
      }
     }
@@ -46786,6 +50021,36 @@
     ]
    }
   ],
+  "wild.tw-ridge": [
+   {
+    "say": "",
+    "text": "Something rustles. A tide newt? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-tw-ridge",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
   "ring.puddle-show": [
    {
     "say": "",
@@ -54462,6 +57727,44 @@
     "else": [
      {
       "say": "tuppence",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.limpet": [
+   {
+    "say": "limpet",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.limpet"
+    },
+    "then": [
+     {
+      "say": "limpet",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "limpet",
       "text": "\"No worries. Pick me any time: Menu, then Party.\""
      }
     ]

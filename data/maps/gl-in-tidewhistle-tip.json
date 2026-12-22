@@ -1,0 +1,35 @@
+{
+ "id": "gl-in-tidewhistle-tip",
+ "name": "The Bell Room at the Tip",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#####",
+  "#k_k#",
+  "#___#",
+  "#___#",
+  "#___#",
+  "##e##"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 2,
+   "y": 4
+  }
+ ]
+}

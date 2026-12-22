@@ -879,5 +879,24 @@
    "Take the hammer to the clock tower, in the square in the Haggle."
   ],
   "city": true
+ },
+ "twbells": {
+  "name": "Bellamy Brine, bell-tuner",
+  "where": "The Stilt Rows",
+  "steps": [
+   "Find three bells. Something is jingling in the Crab Garden (west side of the Stilt Rows). Joiner Tarn in the boatyard has seen one, and so has Clay the potter, up on the Ridge.",
+   "Carry the three bells to the Bell Room at the Tip, right in the middle of the Ridge.",
+   "Play the Goodnight Tune. The words are on the wall of the Bell Room."
+  ],
+  "city": true
+ },
+ "twpost": {
+  "name": "Limpet",
+  "where": "The Stilt Rows",
+  "steps": [
+   "Give the three parcels to the right people: Finn Reedy the fiddler (Low Row), Cook Dollop (the Ridge, east side) and Mrs Purl (the Ridge, near the way in).",
+   "One more thing fell out of the bag. Take it to the Wet Post Office on Bobbing Row and dry out the label."
+  ],
+  "city": true
  }
 }

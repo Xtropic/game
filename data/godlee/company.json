@@ -1313,5 +1313,28 @@
   "down": [
    "might"
   ]
+ },
+ {
+  "id": "limpet",
+  "name": "Limpet",
+  "role": "Post Runner",
+  "row": "back",
+  "skills": [
+   "r.dash",
+   "r.patch"
+  ],
+  "job": "scout",
+  "look": "th-limpet",
+  "short": "Limpet",
+  "when": {
+   "flag": "met.limpet"
+  },
+  "arch": "skirmisher",
+  "up": [
+   "finesse"
+  ],
+  "down": [
+   "might"
+  ]
  }
 ]

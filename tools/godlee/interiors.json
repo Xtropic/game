@@ -64,5 +64,17 @@
  "gl-in-higglebridge-scrap": "puddle",
  "gl-in-higglebridge-ducks": "puddle",
  "gl-in-higglebridge-paint": "puddle",
- "gl-in-higglebridge-rope": "puddle"
+ "gl-in-higglebridge-rope": "puddle",
+ "gl-in-tidewhistle-post": "tide",
+ "gl-in-tidewhistle-sponges": "tide",
+ "gl-in-tidewhistle-chowder": "tide",
+ "gl-in-tidewhistle-nets": "tide",
+ "gl-in-tidewhistle-boats": "tide",
+ "gl-in-tidewhistle-fiddle": "tide",
+ "gl-in-tidewhistle-purl": "tide",
+ "gl-in-tidewhistle-cook": "tide",
+ "gl-in-tidewhistle-stars": "tide",
+ "gl-in-tidewhistle-limpets": "tide",
+ "gl-in-tidewhistle-potter": "tide",
+ "gl-in-tidewhistle-tip": "tide"
 }

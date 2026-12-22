@@ -618,5 +618,10 @@
   "file": "hg-tuppence.webp",
   "rig": "person",
   "h": 54
+ },
+ "th-limpet": {
+  "file": "th-limpet.webp",
+  "rig": "person",
+  "h": 54
  }
 }

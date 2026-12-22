@@ -112,6 +112,18 @@
       "name": "Jar of pickles",
       "heal": 0.25,
       "text": "Vinegar is too sour for the germs that make food go bad, so pickles keep for months. Eating one makes your ears wiggle."
+    },
+    "chowder": {
+      "who": "one",
+      "name": "Bucket of chowder",
+      "heal": 0.45,
+      "text": "Potatoes, cream and whatever the sea was giving away today. Comes with a spoon the size of an oar."
+    },
+    "seacrisps": {
+      "who": "one",
+      "name": "Seaweed crisps",
+      "heal": 0.25,
+      "text": "Salty, green and very crunchy. Seaweed isn't really a plant like the ones on land. It has no roots: it just holds on."
     }
   }
 }

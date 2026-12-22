@@ -510,6 +510,36 @@
      30
     ]
    ]
+  },
+  "gl-stiltshop": {
+   "name": "The Bottomless Pot",
+   "note": "Hot from the pot, and a shelf of things that were stuck in the nets.",
+   "wares": [
+    [
+     "chowder",
+     17
+    ],
+    [
+     "seacrisps",
+     7
+    ],
+    [
+     "salve",
+     15
+    ],
+    [
+     "bandage",
+     6
+    ],
+    [
+     "gl-conch",
+     50
+    ],
+    [
+     "gl-pearl",
+     45
+    ]
+   ]
   }
  }
 }
