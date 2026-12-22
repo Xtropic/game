@@ -221,10 +221,10 @@ class City:
             elif stay[who]:
                 a["talk"] = [C.G["iff"]({"flag": flag}, C.lines(a["id"], stay[who]), a["talk"])]
                 if a["id"] in C.chill: C.chill[a["id"]] = (C.chill[a["id"]][0], a["talk"])  # still their plain chat: no second cold line
-    def afterwards(C, who, talk):
-        """What someone says, once, when Lee has put things right here (<place>.done)."""
+    def afterwards(C, who, talk, flag=None):
+        """What someone says, once, when Lee has put things right here (<place>.done, or another flag)."""
         a = next(a for a in C.actors if a["id"] == f"{C.pid}-{who}"); told = f"told.{a['id']}"
-        a["talk"] = [C.G["iff"]({"flag": f"{C.pid}.done", "not": told}, [C.G["sett"](**{told: True}), *C.lines(a["id"], talk)], a["talk"])]
+        a["talk"] = [C.G["iff"]({"flag": flag or f"{C.pid}.done", "not": told}, [C.G["sett"](**{told: True}), *C.lines(a["id"], talk)], a["talk"])]
     def thing(C, id, m, x, y, name, talk, look="glint", when=None):
         """Something to look at. Its sparkle fades once Lee has looked, so what he hasn't found yet stands out (exploreScene.ts)."""
         m, x, y = C.at(m, x, y); seen = [] if id.startswith("find-") else [C.G["sett"](**{f"seen.{C.pid}-{id}": True})]; a = C.G["actor"](f"{C.pid}-{id}", m, x, y, look, seen + C.lines(None, talk), when, name); C.actors.append(a); return a
@@ -316,7 +316,7 @@ class City:
                     for i, ((cx, cy), seen) in enumerate(run):
                         go = [sett(**{f"{q(k)}.run{i + 1}": True}), {"sfx": "hop"}, toast(seen)]; when = {"flag": [q(k), *([f"{q(k)}.run{i}"] if i else [])], "not": [f"{q(k)}.run{i + 1}", *stop, f"recruited.{id}"]}
                         r_ = G["actor"](f"q-{id}-{k}run{i}-find", p["at"][0], cx, cy, p["look"], go, when, p.get("name", "Look here")); C.cast[r_["id"]] = p.get("name", "Someone"); r_.update({"from": prev} if prev else {}); C.actors.append(r_); prev = [cx, cy]
-                        G["zones"].append({"map": p["at"][0], "area": [cx - 2, cy - 2, cx + 2, cy + 2], "when": when, "do": go})
+                        G["zones"].append({"map": p["at"][0], "area": [cx - 1, cy - 1, cx + 1, cy + 1], "when": when, "do": go})
                     m, x, y = C.at(*p["at"]); aid = f"q-{id}-{k}{'abcdef'[j] if len(parts) > 1 else ''}-find"; C.cast[aid] = p.get("name", "Someone"); speaks = aid if p.get("look", "glint") != "glint" else None
                     C.actors.append(G["actor"](aid, m, x, y, p.get("look", "glint"), C.lines(speaks, p["talk"]) + asked(speaks, p, mine), {"flag": [q(k), *([f"{q(k)}.run{len(run)}"] if run else [])], "not": stop + [f"recruited.{id}"]}, p.get("name", "Look here")))
                     if prev: C.actors[-1]["from"] = prev

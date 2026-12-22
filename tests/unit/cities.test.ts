@@ -101,7 +101,7 @@ describe.each(CITIES.map((c) => [c.name, c] as const))("%s", (_name, c) => {
       talk(giver, flags, yes); expect(flags[`quest.${q.id}.1`], "the giver asks").toBe(true);
       const wants = (a: Actor): boolean => JSON.stringify(a.talk).includes(`quest.${q.id}.`);
       for (let k = 1; k <= q.steps.length; k++) {
-        for (let hop = 0; hop < 16; hop++) { const runner = shown().find((a) => /run\d+-find$/.test(a.id) && a.id.startsWith(`q-${q.id}-`)); if (!runner) break; talk(runner, flags); } // a chase: from spot to spot
+        for (let hop = 0; hop < 20; hop++) { const runner = shown().find((a) => /run\d+-find$/.test(a.id) && a.id.startsWith(`q-${q.id}-`)); if (!runner) break; talk(runner, flags); } // a chase: from spot to spot
         for (const a of shown().filter((a) => wants(a) && (a.id !== giver.id || JSON.stringify(a.talk).includes(`"quest.${q.id}.${k + 1}":true`)))) {
           if (flags[`quest.${q.id}.${k + 1}`]) break;
           for (let t = 0; t < 4 && !flags[`quest.${q.id}.${k + 1}`]; t++) talk(a, flags, (l, i) => (l === "Just chat" ? 50 : ((i + 3 - t) % 3))); // try each answer in turn

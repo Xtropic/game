@@ -217,10 +217,13 @@
   "q-csthief-1run6-find": "The thief",
   "q-csthief-1run7-find": "The thief",
   "q-csthief-1run8-find": "The thief",
+  "q-csthief-1run9-find": "The thief",
+  "q-csthief-1run10-find": "The thief",
   "q-csthief-1-find": "The thief",
   "q-csthief-2run0-find": "The thief",
   "q-csthief-2run1-find": "The thief",
   "q-csthief-2run2-find": "The thief",
+  "q-csthief-2run3-find": "The thief",
   "q-csthief-2-find": "The thief",
   "q-csthief-3-find": "The thief",
   "tsering": "Tsering",
@@ -10321,7 +10324,7 @@
     },
     {
      "if": {
-      "flag": "cloudspire.done",
+      "flag": "quest.csbell.4",
       "not": "told.cloudspire-warden"
      },
      "then": [
@@ -10565,7 +10568,7 @@
      "then": [
       {
        "say": "",
-       "text": "The Deputy Mayor is the only one left on the street. She has not run away. She has, however, eaten the evacuation notice."
+       "text": "The Deputy Mayor is still at her post. She has not run away. She has, however, eaten the evacuation notice."
       }
      ],
      "else": [
@@ -10928,7 +10931,7 @@
     },
     {
      "if": {
-      "flag": "cloudspire.done",
+      "flag": "quest.csbell.4",
       "not": "told.cloudspire-teakeep"
      },
      "then": [
@@ -13685,7 +13688,7 @@
     },
     {
      "if": {
-      "flag": "cloudspire.done",
+      "flag": "quest.csbell.4",
       "not": "told.cloudspire-toys"
      },
      "then": [
@@ -14857,7 +14860,7 @@
    "talk": [
     {
      "if": {
-      "flag": "cloudspire.done",
+      "flag": "quest.csbell.4",
       "not": "told.cloudspire-sweeper"
      },
      "then": [
@@ -16415,7 +16418,7 @@
     },
     {
      "if": {
-      "flag": "cloudspire.done",
+      "flag": "quest.csbell.4",
       "not": "told.cloudspire-nima"
      },
      "then": [
@@ -17044,6 +17047,72 @@
    "name": "A covered stall"
   },
   {
+   "id": "cloudspire-cover11",
+   "map": "gl-cs-market",
+   "x": 11,
+   "y": 19,
+   "look": "cs-stallcover",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-cover11": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Covered up and tied down. There's a note pinned to it: BACK WHEN THE SKY IS."
+    }
+   ],
+   "when": {
+    "flag": "cloudspire.hush"
+   },
+   "name": "A covered stall"
+  },
+  {
+   "id": "cloudspire-cover14",
+   "map": "gl-cs-market",
+   "x": 14,
+   "y": 19,
+   "look": "cs-stallcover",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-cover14": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Covered up and tied down. There's a note pinned to it: BACK WHEN THE SKY IS."
+    }
+   ],
+   "when": {
+    "flag": "cloudspire.hush"
+   },
+   "name": "A covered stall"
+  },
+  {
+   "id": "cloudspire-cover35",
+   "map": "gl-cs-market",
+   "x": 35,
+   "y": 19,
+   "look": "cs-stallcover",
+   "talk": [
+    {
+     "set": {
+      "seen.cloudspire-cover35": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Covered up and tied down. There's a note pinned to it: BACK WHEN THE SKY IS."
+    }
+   ],
+   "when": {
+    "flag": "cloudspire.hush"
+   },
+   "name": "A covered stall"
+  },
+  {
    "id": "q-csthief-1run0-find",
    "map": "gl-cs-market",
    "x": 9,
@@ -17185,8 +17254,8 @@
   {
    "id": "q-csthief-1run4-find",
    "map": "gl-cs-market",
-   "x": 30,
-   "y": 16,
+   "x": 28,
+   "y": 17,
    "look": "cs-thief",
    "talk": [
     {
@@ -17221,8 +17290,8 @@
   {
    "id": "q-csthief-1run5-find",
    "map": "gl-cs-market",
-   "x": 34,
-   "y": 18,
+   "x": 32,
+   "y": 17,
    "look": "cs-thief",
    "talk": [
     {
@@ -17250,15 +17319,15 @@
    },
    "name": "The thief",
    "from": [
-    30,
-    16
+    28,
+    17
    ]
   },
   {
    "id": "q-csthief-1run6-find",
    "map": "gl-cs-market",
-   "x": 35,
-   "y": 23,
+   "x": 36,
+   "y": 20,
    "look": "cs-thief",
    "talk": [
     {
@@ -17270,7 +17339,7 @@
      "sfx": "hop"
     },
     {
-     "toast": "Down the steps, and along the bottom street!"
+     "toast": "Down it goes!"
     }
    ],
    "when": {
@@ -17286,14 +17355,14 @@
    },
    "name": "The thief",
    "from": [
-    34,
-    18
+    32,
+    17
    ]
   },
   {
    "id": "q-csthief-1run7-find",
    "map": "gl-cs-market",
-   "x": 30,
+   "x": 35,
    "y": 23,
    "look": "cs-thief",
    "talk": [
@@ -17306,7 +17375,7 @@
      "sfx": "hop"
     },
     {
-     "toast": "Boing!"
+     "toast": "Down the steps, and along the bottom street!"
     }
    ],
    "when": {
@@ -17322,15 +17391,15 @@
    },
    "name": "The thief",
    "from": [
-    35,
-    23
+    36,
+    20
    ]
   },
   {
    "id": "q-csthief-1run8-find",
    "map": "gl-cs-market",
-   "x": 25,
-   "y": 24,
+   "x": 31,
+   "y": 23,
    "look": "cs-thief",
    "talk": [
     {
@@ -17342,7 +17411,7 @@
      "sfx": "hop"
     },
     {
-     "toast": "It's slowing down..."
+     "toast": "Boing!"
     }
    ],
    "when": {
@@ -17358,7 +17427,79 @@
    },
    "name": "The thief",
    "from": [
-    30,
+    35,
+    23
+   ]
+  },
+  {
+   "id": "q-csthief-1run9-find",
+   "map": "gl-cs-market",
+   "x": 27,
+   "y": 23,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.1.run10": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Boing!"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run9"
+    ],
+    "not": [
+     "quest.csthief.1.run10",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief",
+   "from": [
+    31,
+    23
+   ]
+  },
+  {
+   "id": "q-csthief-1run10-find",
+   "map": "gl-cs-market",
+   "x": 23,
+   "y": 24,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.1.run11": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "It's slowing down..."
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run10"
+    ],
+    "not": [
+     "quest.csthief.1.run11",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief",
+   "from": [
+    27,
     23
    ]
   },
@@ -17393,7 +17534,7 @@
    "when": {
     "flag": [
      "quest.csthief.1",
-     "quest.csthief.1.run9"
+     "quest.csthief.1.run11"
     ],
     "not": [
      "quest.csthief.2",
@@ -17402,7 +17543,7 @@
    },
    "name": "The thief",
    "from": [
-    25,
+    23,
     24
    ]
   },
@@ -17440,8 +17581,8 @@
   {
    "id": "q-csthief-2run1-find",
    "map": "gl-cs-weavers",
-   "x": 22,
-   "y": 14,
+   "x": 24,
+   "y": 12,
    "look": "cs-thief",
    "talk": [
     {
@@ -17453,7 +17594,7 @@
      "sfx": "hop"
     },
     {
-     "toast": "Round the corner!"
+     "toast": "Boing!"
     }
    ],
    "when": {
@@ -17476,13 +17617,49 @@
   {
    "id": "q-csthief-2run2-find",
    "map": "gl-cs-weavers",
+   "x": 22,
+   "y": 14,
+   "look": "cs-thief",
+   "talk": [
+    {
+     "set": {
+      "quest.csthief.2.run3": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Round the corner!"
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.2",
+     "quest.csthief.2.run2"
+    ],
+    "not": [
+     "quest.csthief.2.run3",
+     "quest.csthief.3",
+     "recruited.csthief"
+    ]
+   },
+   "name": "The thief",
+   "from": [
+    24,
+    12
+   ]
+  },
+  {
+   "id": "q-csthief-2run3-find",
+   "map": "gl-cs-weavers",
    "x": 18,
    "y": 16,
    "look": "cs-thief",
    "talk": [
     {
      "set": {
-      "quest.csthief.2.run3": true
+      "quest.csthief.2.run4": true
      }
     },
     {
@@ -17495,10 +17672,10 @@
    "when": {
     "flag": [
      "quest.csthief.2",
-     "quest.csthief.2.run2"
+     "quest.csthief.2.run3"
     ],
     "not": [
-     "quest.csthief.2.run3",
+     "quest.csthief.2.run4",
      "quest.csthief.3",
      "recruited.csthief"
     ]
@@ -17572,7 +17749,7 @@
    "when": {
     "flag": [
      "quest.csthief.2",
-     "quest.csthief.2.run3"
+     "quest.csthief.2.run4"
     ],
     "not": [
      "quest.csthief.3",
@@ -19528,7 +19705,7 @@
   {
    "id": "wild-cs-market",
    "map": "gl-cs-market",
-   "x": 34,
+   "x": 35,
    "y": 27,
    "look": "glint",
    "talk": [
@@ -29524,10 +29701,10 @@
   {
    "map": "gl-cs-market",
    "area": [
-    7,
-    14,
-    11,
-    18
+    8,
+    15,
+    10,
+    17
    ],
    "when": {
     "flag": [
@@ -29556,10 +29733,10 @@
   {
    "map": "gl-cs-market",
    "area": [
-    12,
-    15,
+    13,
     16,
-    19
+    15,
+    18
    ],
    "when": {
     "flag": [
@@ -29589,10 +29766,10 @@
   {
    "map": "gl-cs-market",
    "area": [
-    17,
-    13,
-    21,
-    17
+    18,
+    14,
+    20,
+    16
    ],
    "when": {
     "flag": [
@@ -29622,10 +29799,10 @@
   {
    "map": "gl-cs-market",
    "area": [
-    23,
-    13,
-    27,
-    17
+    24,
+    14,
+    26,
+    16
    ],
    "when": {
     "flag": [
@@ -29655,9 +29832,9 @@
   {
    "map": "gl-cs-market",
    "area": [
-    28,
-    14,
-    32,
+    27,
+    16,
+    29,
     18
    ],
    "when": {
@@ -29688,10 +29865,10 @@
   {
    "map": "gl-cs-market",
    "area": [
-    32,
+    31,
     16,
-    36,
-    20
+    33,
+    18
    ],
    "when": {
     "flag": [
@@ -29721,10 +29898,10 @@
   {
    "map": "gl-cs-market",
    "area": [
-    33,
-    21,
+    35,
+    19,
     37,
-    25
+    21
    ],
    "when": {
     "flag": [
@@ -29747,17 +29924,17 @@
      "sfx": "hop"
     },
     {
-     "toast": "Down the steps, and along the bottom street!"
+     "toast": "Down it goes!"
     }
    ]
   },
   {
    "map": "gl-cs-market",
    "area": [
-    28,
-    21,
-    32,
-    25
+    34,
+    22,
+    36,
+    24
    ],
    "when": {
     "flag": [
@@ -29780,17 +29957,17 @@
      "sfx": "hop"
     },
     {
-     "toast": "Boing!"
+     "toast": "Down the steps, and along the bottom street!"
     }
    ]
   },
   {
    "map": "gl-cs-market",
    "area": [
-    23,
+    30,
     22,
-    27,
-    26
+    32,
+    24
    ],
    "when": {
     "flag": [
@@ -29813,6 +29990,72 @@
      "sfx": "hop"
     },
     {
+     "toast": "Boing!"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-market",
+   "area": [
+    26,
+    22,
+    28,
+    24
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run9"
+    ],
+    "not": [
+     "quest.csthief.1.run10",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.1.run10": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Boing!"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-market",
+   "area": [
+    22,
+    23,
+    24,
+    25
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.1",
+     "quest.csthief.1.run10"
+    ],
+    "not": [
+     "quest.csthief.1.run11",
+     "quest.csthief.2",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.1.run11": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
      "toast": "It's slowing down..."
     }
    ]
@@ -29820,10 +30063,10 @@
   {
    "map": "gl-cs-weavers",
    "area": [
-    23,
-    7,
-    27,
-    11
+    24,
+    8,
+    26,
+    10
    ],
    "when": {
     "flag": [
@@ -29852,10 +30095,10 @@
   {
    "map": "gl-cs-weavers",
    "area": [
-    20,
-    12,
-    24,
-    16
+    23,
+    11,
+    25,
+    13
    ],
    "when": {
     "flag": [
@@ -29878,17 +30121,17 @@
      "sfx": "hop"
     },
     {
-     "toast": "Round the corner!"
+     "toast": "Boing!"
     }
    ]
   },
   {
    "map": "gl-cs-weavers",
    "area": [
-    16,
-    14,
-    20,
-    18
+    21,
+    13,
+    23,
+    15
    ],
    "when": {
     "flag": [
@@ -29905,6 +30148,39 @@
     {
      "set": {
       "quest.csthief.2.run3": true
+     }
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "toast": "Round the corner!"
+    }
+   ]
+  },
+  {
+   "map": "gl-cs-weavers",
+   "area": [
+    17,
+    15,
+    19,
+    17
+   ],
+   "when": {
+    "flag": [
+     "quest.csthief.2",
+     "quest.csthief.2.run3"
+    ],
+    "not": [
+     "quest.csthief.2.run4",
+     "quest.csthief.3",
+     "recruited.csthief"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "quest.csthief.2.run4": true
      }
     },
     {
