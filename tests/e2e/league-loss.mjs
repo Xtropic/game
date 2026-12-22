@@ -1,5 +1,6 @@
 // Losing a Critter League round ends the contest and says what to do next (critter audit 13: it used to offer endless
 // free retries). A lone level 1 critter enters the Pet Show and no press is timed. DIST=<build> node tests/e2e/league-loss.mjs
+import { onlyInTheLight } from "./lib/lit.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path";
@@ -11,7 +12,7 @@ mkdirSync("test-results", { recursive: true });
 const SMALL = { width: 640, height: 360 }, TV = { width: 1920, height: 1080 };
 const b = await chromium.launch();
 try {
-  const page = await b.newPage({ viewport: { ...SMALL } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  const page = await b.newPage({ viewport: { ...SMALL } }); onlyInTheLight(page); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   await page.addInitScript(() => { Element.prototype.requestFullscreen = () => Promise.resolve(); }); // a full-screen window can't change size for the photographs
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.waitForFunction(() => window.__lull?.explore, null, { timeout: 120000 });
   const key = async (k, ms = 400) => { await page.keyboard.press(k); await page.waitForTimeout(ms); }, shot = async (n) => { await page.setViewportSize(TV); await page.waitForTimeout(600); await page.screenshot({ path: `test-results/league-loss-${n}.png` }); await page.setViewportSize(SMALL); await page.waitForTimeout(200); };

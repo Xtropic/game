@@ -2,6 +2,7 @@
 // Talks to Nan's ledger, starts a building, lets days pass until it stands, checks the story's hq.* flags follow,
 // changes a job, opens the ledger from the menu, and carries over a save from before the ledger. Screens to
 // test-results/lighthouse-*.png.
+import { onlyInTheLight } from "./lib/lit.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http";
@@ -24,7 +25,7 @@ mkdirSync("test-results", { recursive: true });
 
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } }); onlyInTheLight(page);
   const errors = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.goto(url); await page.evaluate(() => localStorage.clear()); await page.reload();
   await page.waitForFunction(() => window.__lull?.explore);
