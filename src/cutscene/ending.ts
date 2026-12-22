@@ -29,6 +29,12 @@ const land = (id: string, fx: number, fy: number, z: number, big: string, small:
   L(1, (g) => { place(g, id, fx, fy, z, sad ? "saturate(0.35) brightness(0.8)" : "saturate(1.1)"); for (const [w, x, y, h] of who) fig(g, w, x, y, h, { flip: x > 160 }); }),
 ]);
 
+/** The ones in the far places, whom nobody had come for until Lee did. */
+const WENT: [string, string][] = [["gurgle", "Old Clonk has a home that fits"], ["humdrum", "Thrum called, and you climbed up"], ["hurtle", "Magnus got home from the mine"], ["countess", "The boot crabs found their captain"], ["kettle", "The All's Well bell rings again"], ["morning", "The Thousand Mornings are shining"], ["glitterway", "Old Grumble has stopped waiting"], ["muddlewood", "Bramblebeard knows his friends now"]];
+/** A list on the wall of the shed, a lantern lighting beside each line. */
+const list = (title: string, lines: string[]): Shot => ({ dur: 3 + lines.length * 0.6, from: C(160, 90, 1.02), to: C(160, 90, 1.05), ease: "linear", into: "dissolve", vignette: 0.4, cues: lines.map((_, i) => [0.5 + i * 0.5, () => sfx.pickup()] as [number, () => void]), layers: [L(0.4, (g) => { place(g, "shed", 0.5, 0.4, 1.5, "brightness(0.5)"); })],
+  over: (g, fr) => { g.textAlign = "left"; g.lineJoin = "round"; const gap = lines.length > 6 ? 13.5 : 17, y0 = 96 - ((lines.length - 1) * gap) / 2; words(g, fr.t, title, "", 160, y0 - 18, 13); lines.forEach((s, i) => { const a = clamp01((fr.t - 0.5 - i * 0.5) / 0.25); g.globalAlpha = a; g.font = `bold 9.5px ${F}`; const y = y0 + i * gap + 3; g.strokeStyle = "rgba(10,6,16,0.9)"; g.lineWidth = 2; lantern(g, 56, y - 3, 1.1); g.textAlign = "left"; g.strokeText(s, 68, y); g.fillStyle = "#fff4dc"; g.fillText(s, 68, y); }); g.globalAlpha = 1; } });
+
 /** What Lee did, one picture at a time. */
 export function remember(f: Flags, pets: Pet[]): CutDef {
   const shots: Shot[] = [page("It started with a bang.", "", [
@@ -65,7 +71,7 @@ export function remember(f: Flags, pets: Pet[]): CutDef {
   const who = friendsOf(f), n = who.length;
   if (n) { const step = 17, span = n * step; shots.push(page(n === 1 ? "One friend came to stay at the lighthouse." : `${n} friends came to stay at the lighthouse.`, "They came because you asked.", [
     L(0, (g) => { sky(g, [[0, "#3a7ac8"], [0.7, "#a8d8f0"], [1, "#fff0d0"]]); }), L(0.2, (g) => ridge(g, 3, 96, 22, "#5a8ab0", "#a8c8d8", "rgba(255,255,255,0.7)")),
-    L(1, (g, fr) => { g.fillStyle = "#6a9a48"; g.fillRect(-120, 112, VW + 240, 120); g.fillStyle = "#d8b880"; g.fillRect(-120, 118, VW + 240, 9); const from = Math.min(150, 300 - 40), x0 = n > 14 ? from - (fr.t / Math.min(10, 2.5 + n * 0.17)) * (span - 200) : 160 - span / 2 + step / 2; who.forEach((id, i) => { const x = x0 + i * step - (n > 14 ? 110 : 0); if (x > -60 && x < VW + 60) fig(g, id, x, 122 + (i % 2) * 4 - Math.abs(Math.sin(fr.T * 6 + i)) * 1.4, 56); }); }),
+    L(1, (g, fr) => { g.fillStyle = "#6a9a48"; g.fillRect(-120, 104, VW + 240, 120); g.fillStyle = "#d8b880"; g.fillRect(-120, 110, VW + 240, 9); const from = Math.min(150, 300 - 40), x0 = n > 14 ? from - (fr.t / Math.min(10, 2.5 + n * 0.17)) * (span - 200) : 160 - span / 2 + step / 2; who.forEach((id, i) => { const x = x0 + i * step - (n > 14 ? 110 : 0); if (x > -60 && x < VW + 60) fig(g, id, x, 114 + (i % 2) * 4 - Math.abs(Math.sin(fr.T * 6 + i)) * 1.4, 56); }); }),
   ], { dur: Math.min(10, 3.4 + n * 0.17), from: C(160, 88, 1), to: C(160, 88, 1.02) })); }
 
   // every critter, with the name it was given
@@ -76,9 +82,11 @@ export function remember(f: Flags, pets: Pet[]): CutDef {
 
   // the other things he got up to
   const N = (k: string) => Number(f[k] ?? 0), held = REALMS.filter((r) => owner(f, r.id) === "lee").length, hats = hatsOwned(f).length;
-  const also = [held > 1 ? `${held} places fly your lantern on the map` : "", N("rank.derby") >= 4 ? "Bap is the fastest isopod in Puddlebrook" : "", N("rank.pottle") >= 4 ? "Mr Pottle said \"Hmm!\" and meant it" : "", N("rank.why") >= 4 ? "Jude ran out of whys" : "", hats ? `${hats} woolly hat${hats > 1 ? "s" : ""} for Loughlan's cold head` : "", N("isl.species") ? `${N("isl.species")} kinds of life on your own island` : "", N("glLeaves") ? `${N("glLeaves")} leaves for Nan` : "", Object.keys(f).some((k) => k.startsWith("won.tourney.") && f[k]) ? "A cup from the Critter League" : ""].filter(Boolean).slice(0, 6);
-  if (also.length > 1) shots.push({ dur: 3 + also.length * 0.6, from: C(160, 90, 1.02), to: C(160, 90, 1.08), ease: "linear", into: "dissolve", vignette: 0.4, cues: also.map((_, i) => [0.5 + i * 0.5, () => sfx.pickup()] as [number, () => void]), layers: [L(0.4, (g) => { place(g, "shed", 0.5, 0.4, 1.5, "brightness(0.5)"); })],
-    over: (g, fr) => { g.textAlign = "left"; g.lineJoin = "round"; const y0 = 92 - ((also.length - 1) * 17) / 2; words(g, fr.t, "And don't forget:", "", 160, y0 - 18, 13); also.forEach((s, i) => { const a = clamp01((fr.t - 0.5 - i * 0.5) / 0.25); g.globalAlpha = a; g.font = `bold 9.5px ${F}`; const y = y0 + i * 17 + 3; g.strokeStyle = "rgba(10,6,16,0.9)"; g.lineWidth = 2; lantern(g, 46, y - 3, 1.1); g.strokeText(s, 58, y); g.fillStyle = "#fff4dc"; g.fillText(s, 58, y); }); g.globalAlpha = 1; } });
+  const also = [held > 1 ? `${held} places fly your lantern on the map` : "", N("rank.derby") >= 4 ? "Bap is the fastest isopod in Puddlebrook" : "", N("rank.pottle") >= 4 ? "Mr Pottle said \"Hmm!\" and meant it" : "", N("rank.why") >= 4 ? "Jude ran out of whys" : "", hats ? `${hats} woolly hat${hats > 1 ? "s" : ""} for Loughlan's cold head` : "", N("isl.species") ? `${N("isl.species")} kinds of life on your own island` : "", N("glLeaves") ? `${N("glLeaves")} leaves for Nan` : "", Object.keys(f).some((k) => k.startsWith("won.tourney.") && f[k]) ? "A cup from the Critter League" : ""].filter(Boolean);
+  const went = WENT.filter(([k]) => f[`${k}.done`]).map(([, s]) => s);
+  if (went.length === 1) also.unshift(went[0]);
+  if (went.length > 1) shots.push(list("Somebody went back for them:", went));
+  if (also.length > 1) shots.push(list("And don't forget:", also.slice(0, 6)));
 
   // home
   shots.push(page("And every single time, you came home.", "", [
@@ -92,7 +100,7 @@ export function remember(f: Flags, pets: Pet[]): CutDef {
 /** The family, one at a time, then everyone. */
 const CAST: [string, string, string, number, string, string][] = [
   ["b/glgod", "LEE", "The one and only. Inventor. God Lee.", 150, "#ffc93a", "#c85a1e"],
-  ["charlee", "CHARLEE", "Best dog in the world", 92, "#4ab8c8", "#1e5a8a"],
+  ["charlee", "CHARLEE", "Best dog in the world", 84, "#4ab8c8", "#1e5a8a"],
   ["mum", "ORLA", "Always reads the small print", 150, "#5a78c0", "#28366e"],
   ["dad", "DADDY", "Two dreams. Both came true, sort of.", 150, "#4a9a68", "#1c5038"],
   ["jude", "JUDE", "Fuses, sparklers and commentary", 140, "#e85a4a", "#8a2030"],
@@ -107,10 +115,10 @@ export function credits(f: Flags): CutDef {
     L(0, (g, fr) => { sky(g, [[0, "#20265e"], [0.55, "#8a4a8a"], [1, "#ffb870"]]); rays(g, 160, 96, fr.T, "rgba(255,240,190,0.6)", 14, 240); }), L(0.4, (g, fr) => lanterns(g, 30, fr.T + 6)),
     L(1, (g) => { fig(g, "b/glgod", 160, 158, 96, { shadow: false }); fig(g, "charlee", 218, 156, 44, { flip: true, shadow: false }); fig(g, "b/starwing", 92, 122, 50, { shadow: false }); }),
   ], over: (g, fr) => words(g, fr.t, "GOD LEE", how, 160, 50, 34, { smallSize: 12, gap: 17 }) }];
-  CAST.forEach(([who, name, what, h, a, b], i) => { const left = i % 2 === 0, x = left ? 96 : 224, tx = left ? 214 : 106; shots.push({ dur: 2.7, from: C(160, 90, 1), to: C(160, 90, 1.03), ease: "linear", into: "cut", vignette: 0.25, bloom: 0.5, bars: 0.06, cues: [[0.02, () => sfx.next()]], layers: [
+  CAST.forEach(([who, name, what, h, a, b], i) => { const left = i % 2 === 0, x = left ? 92 : 232, tx = left ? 222 : 92; shots.push({ dur: 2.7, from: C(160, 90, 1), to: C(160, 90, 1.03), ease: "linear", into: "cut", vignette: 0.25, bloom: 0.5, bars: 0.06, cues: [[0.02, () => sfx.next()]], layers: [
     L(0, (g, fr) => { const gr = g.createLinearGradient(0, 0, VW, VH); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(-60, -60, VW + 120, VH + 120); g.globalAlpha = 0.35; lanterns(g, 14, fr.T + i * 3, true); g.globalAlpha = 1; }),
     L(1, (g, fr) => { const k = 1 - (1 - clamp01(fr.t / 0.3)) ** 3; fig(g, who, x + (1 - k) * (left ? -120 : 120), 92 + h / 2, h, { flip: !left && who !== "loughlan", shadow: false }); }),
-  ], over: (g, fr) => { const s = Math.min(30, 250 / name.length); words(g, fr.t, name, "", tx, 88, s); const c = clamp01((fr.t - 0.5) / 0.3); g.globalAlpha = c; g.textAlign = "center"; let z = 9.5; g.font = `italic ${z}px ${F}`; const w = g.measureText(what).width; if (w > 172) { z *= 172 / w; g.font = `italic ${z}px ${F}`; } g.lineJoin = "round"; g.lineWidth = 2.2; g.strokeStyle = "rgba(20,10,20,0.75)"; g.strokeText(what, tx, 105); g.fillStyle = "#fff8ea"; g.fillText(what, tx, 105); } }); });
+  ], over: (g, fr) => { g.font = `bold 30px ${F}`; const s = Math.min(30, (30 * 140) / g.measureText(name).width); words(g, fr.t, name, "", tx, 88, s); const c = clamp01((fr.t - 0.5) / 0.3); g.globalAlpha = c; g.textAlign = "center"; let z = 9.5; g.font = `italic ${z}px ${F}`; const w = g.measureText(what).width; if (w > 146) { z *= 146 / w; g.font = `italic ${z}px ${F}`; } g.lineJoin = "round"; g.lineWidth = 2.2; g.strokeStyle = "rgba(20,10,20,0.75)"; g.strokeText(what, tx, 105); g.fillStyle = "#fff8ea"; g.fillText(what, tx, 105); } }); });
   // the dedication: Mathew's words, nothing else on the screen
   shots.push({ dur: 6, from: C(160, 100, 1.12), to: C(160, 84, 1), into: "fade", bloom: 0.95, cues: [[0.6, () => sfx.heal()], [2, () => sfx.pickup()]], layers: [
     L(0.1, (g, fr) => { sky(g, [[0, "#0c0e30"], [0.5, "#33306e"], [1, "#a8607a"]]); stars(g, 110, fr.T, 1, 130); }), L(0.4, (g, fr) => lanterns(g, 34, fr.T + 9)),

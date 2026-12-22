@@ -419,12 +419,12 @@ export class LeafScene extends MiniScene {
       this.dimAll(0); this.intro("LEAF CATCH", "Catch the leaves in the basket before they land.\nThey swing as they fall, so go to where a leaf is GOING to be.");
       this.place();
       if (this.ok()) { this.phase = "play"; sfx.join(); }
-      if (this.inp.wasPressed("cancel")) { this.phase = "play"; this.left = 0; }
+      if (this.inp.wasPressed("cancel")) this.finish(0);
       return;
     }
     this.dimAll(0);
     if (this.phase === "play") {
-      this.t += dt; this.left -= dt;
+      this.t += dt; this.left -= dt; if (this.inp.wasPressed("cancel")) this.left = 0; // enough leaves: straight to the count
       const sp = 0.75 * dt;
       if (this.inp.isHeld("left")) this.x = Math.max(0.06, this.x - sp);
       if (this.inp.isHeld("right")) this.x = Math.min(0.94, this.x + sp);
@@ -455,10 +455,10 @@ export class LeafScene extends MiniScene {
     this.g.ellipse(bx, byy, bw, H * 0.012).fill(0x6a4618);
     if (this.phase === "play") {
       this.hud.text = `Leaves caught: ${this.caught}     Time: ${Math.ceil(Math.max(0, this.left))}`;
-      this.foot.text = `${keyFor("left")} / ${keyFor("right")}: move the basket`;
+      this.foot.text = `${keyFor("left")} / ${keyFor("right")}: move the basket   ·   ${keyFor("cancel")}: stop`;
     } else {
       this.dimAll(0.55);
-      this.hud.text = `Time's up!\n\nLee caught ${this.caught} leaves.${this.caught >= 20 ? " Nan's twenty, and more!" : this.caught >= 12 ? " Not bad at all." : " The rest blew off the mountain."}\n\n${this.press()} to carry on`;
+      this.hud.text = `${this.t >= 24.9 ? "Time's up!" : "That's plenty."}\n\nLee caught ${this.caught} leaves.${this.caught >= 20 ? " Nan's twenty, and more!" : this.caught >= 12 ? " Not bad at all." : " The rest blew off the mountain."}\n\n${this.press()} to carry on`;
       this.foot.text = "";
       if (this.ok() || this.inp.wasPressed("cancel")) { this.finish(this.caught); return; }
     }
