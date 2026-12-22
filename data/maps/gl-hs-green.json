@@ -1,6 +1,6 @@
 {
  "id": "gl-hs-green",
- "name": "The Green Deep",
+ "name": "The Copper Falls",
  "music": "town",
  "legend": {
   "-": "water",
@@ -21,9 +21,9 @@
   "RRRRRRRRoooooRRRRRR---RRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRRooooooooRRRRR---RRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRoooooooooooRRRR---LLLLLLLLLLLLLLLRRRRRRRRRRR",
-  "RRRoLLLLLLLLLLLoRRR---RRRRRRoooooooooooRRRRRRRRR",
-  "RRoooooooooooooooRR---RRRRRooooooooooooooRRRRRRR",
-  "RoooLooooooooLoooRR---RRoooLoLoooooooooLLoRRRRRR",
+  "RRRoLLLLLLLLLLLoRRR---RRRRRRooo----ooooRRRRRRRRR",
+  "RRoooooooooooooooRR---RRRRRoooo----ooooooRRRRRRR",
+  "RoooLooooooooLoooRR---RRoooLoLooo-oooooLLoRRRRRR",
   "RooooooooooooooLoRR---RRoLooooooooooLooooooRRRRR",
   "eooooooooooooooooRR---RRooooooooooooooooooooRRRR",
   "eoooooooooooooooooo---ooooooooooooooooooooooRRRR",
@@ -87,7 +87,7 @@
   },
   {
    "when": {
-    "not": "found.hurtle.wire"
+    "not": "found.hurtle.wirehole"
    },
    "kind": "stonewall",
    "at": [
@@ -331,9 +331,5 @@
   "hurtle.gr.c",
   "hurtle.gr.l",
   "hurtle.far3"
- ],
- "dark": {
-  "alpha": 0.46,
-  "lamp": 5
- }
+ ]
 }

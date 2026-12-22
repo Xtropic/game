@@ -31,7 +31,7 @@ def litter(im, raw, A, PX, art):
             if r.random() < (.55 if edge else .10):
                 X, Y = x + r.uniform(.15, .85), y + r.uniform(.2, .8)
                 for _ in range(int(r.integers(1, 6 if edge else 3))): pebble(X + r.normal(0, .22), Y + r.normal(0, .14), r.uniform(.03, .10 if edge else .06))
-            if k == "sand" and r.random() < .10:  # a shell
+            if k == "sand" and art.get("shells", True) and r.random() < .10:  # a shell
                 px, py = at(x + r.uniform(.2, .8), y + r.uniform(.2, .8)); z = PX * r.uniform(.06, .09); c = ((250, 226, 206), (244, 196, 186), (236, 214, 170))[int(r.integers(3))]; q.pieslice((px - z, py - z, px + z, py + z), 200, 340, fill=c, outline=(150, 110, 90)); [q.line((px, py, px + math.cos(g) * z, py + math.sin(g) * z), fill=(170, 124, 104)) for g in (3.9, 4.3, 4.71, 5.1, 5.5)]
             if k != "sand" and r.random() < .05:  # a crack
                 px, py = at(x + r.uniform(.2, .8), y + r.uniform(.2, .8)); g = r.uniform(0, 6.3); pts = [(px, py)]

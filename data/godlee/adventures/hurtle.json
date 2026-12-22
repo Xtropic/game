@@ -20,7 +20,7 @@
   {
    "id": "lamphelmet",
    "name": "A miner's helmet with a (switched off) lamp",
-   "from": "The Hurtlestone Mine, down the wrong track in the Lamp Galleries"
+   "from": "The Hurtlestone Mine, down the wrong track in the Red Canyon"
   }
  ],
  "quests": [
@@ -30,10 +30,10 @@
    "giver": "hurtle-winnie",
    "steps": [
     "Ride the cart up to the Hurtlestone Mine.",
-    "Get past the two sets of points in the Lamp Galleries.",
-    "Cross the gap in the Green Deep, and open the gate.",
-    "Share out the river in the Wheel Hall.",
-    "Send Magnus into the hay at the Glitter Sidings.",
+    "Get past the two sets of points in the Red Canyon.",
+    "Cross the gap at the Copper Falls, and open the gate.",
+    "Share out the river in Wheelwater Meadow.",
+    "Send Magnus into the hay at the Crystal Hollow.",
     "Make a cart that weighs exactly eight, and see to the Weighmaster."
    ]
   }
@@ -85,7 +85,8 @@
   "hurtle.met6",
   "hurtle.tried",
   "hurtle.been",
-  "hurtle.zoom"
+  "hurtle.zoom",
+  "hurtle.grand"
  ],
  "apart": [],
  "opens": "g35"

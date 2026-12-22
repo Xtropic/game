@@ -1,6 +1,6 @@
 {
  "id": "gl-hs-glitter",
- "name": "The Glitter Sidings",
+ "name": "The Crystal Hollow",
  "music": "town",
  "legend": {
   "-": "water",
@@ -35,9 +35,9 @@
   "RRRoLoooooooooooooo-----oooooooooooooooooooooooooe",
   "RRRRooooooooooooooo-----oooooooooooooooooooooooooe",
   "RRRRRoooooLoooooooo-----RoooooooooooooLoooooooooRR",
-  "RRRRRRooooooooooooo-----RoooooooooooooooooooooooRR",
+  "RRRRRRooooooooooooo-----RooooooooooooooooLLoooooRR",
   "RRRRRRRRRoooooooooo-----ooooLooooLoooooooooooooRRR",
-  "RRRRRRRRRoooooooooo-----ooLooooooooooooooLooooRRRR",
+  "RRRRRRRRRLLoooooooo-----ooLooooooooooooooLooooRRRR",
   "RRRRRRRRRRRRRRRRRRR-----RRRRRRooooooooooooooRRRRRR",
   "RRRRRRRRRRRRRRRRRRR-----RRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRR-----RRRRRRRRRRRRRRRRRRRRRRRRRR",
@@ -199,7 +199,7 @@
     ],
     "not": "hurtle.done"
    },
-   "text": "On to the Weighhouse, at the far end.",
+   "text": "On up to the Summit, at the far end.",
    "at": [
     47,
     22
@@ -420,9 +420,5 @@
   "hurtle.gl.l",
   "hurtle.isle5",
   "hurtle.far5"
- ],
- "dark": {
-  "alpha": 0.44,
-  "lamp": 5
- }
+ ]
 }

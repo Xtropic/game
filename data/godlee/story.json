@@ -18733,6 +18733,24 @@
    "name": "The cart bell"
   },
   {
+   "id": "hurtle-station",
+   "map": "gl-hs-halt",
+   "x": 14,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A painted station with a red roof and flowers in every window. The clock over the door has stopped at tea time."
+    },
+    {
+     "say": "",
+     "text": "A list of prices is pinned to the door. SINGLE: ONE COIN. RETURN: ONE COIN. DOGS: ONE SAUSAGE, PAYABLE TO THE DOG."
+    }
+   ],
+   "name": "The station house"
+  },
+  {
    "id": "hurtle-sign",
    "map": "gl-hs-halt",
    "x": 8,
@@ -18857,7 +18875,7 @@
       },
       {
        "say": "hurtle-winnie",
-       "text": "\"The Express is at the end of the platform. All the way down and all the way back, no changes. Hold on to your dog.\""
+       "text": "\"The Express is at the end of the platform. All the way up, no changes, and then all the way back DOWN. Hold on to your dog.\""
       }
      ],
      "else": [
@@ -19029,7 +19047,7 @@
        "sfx": "clank"
       },
       {
-       "toast": "The far points swing: straight on, to the deep mine!"
+       "toast": "The far points swing: straight on, over the river, and hold on!"
       }
      ]
     }
@@ -19168,6 +19186,10 @@
                 35,
                 14
                ]
+              ],
+              "jump": [
+               14,
+               19
               ]
              }
             },
@@ -19741,6 +19763,10 @@
             14,
             14
            ]
+          ],
+          "jump": [
+           2,
+           7
           ]
          }
         },
@@ -19790,26 +19816,30 @@
    "name": "A shelf of lamps"
   },
   {
-   "id": "hurtle-props",
+   "id": "hurtle-arch",
    "map": "gl-hs-lamps",
-   "x": 4,
+   "x": 40,
    "y": 18,
    "look": "glint",
    "talk": [
     {
      "say": "",
-     "text": "A fat wooden post, holding up the roof. Somebody has carved a face on it. It looks tired."
+     "text": "A bridge of red rock, taller than a house, with nothing at all underneath it but sky."
     },
     {
      "say": "rhea",
-     "text": "\"Miners liked wooden props because wood creaks before it breaks. It warns you.\""
+     "text": "\"Nobody built that! Rain gets into the cracks and freezes. Ice takes up more room than water does, so it pushes, and a bit falls off.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Do that every winter for thousands and thousands of years, and you get an arch.\""
     },
     {
      "say": "",
-     "text": "The prop says nothing at all. Good."
+     "text": "Charlee walks under it very fast, just in case today is the day."
     }
    ],
-   "name": "A pit prop"
+   "name": "A great red arch"
   },
   {
    "id": "hurtle-trough",
@@ -19943,7 +19973,7 @@
      "then": [
       {
        "say": "hurtle-winnie",
-       "text": "\"Bing bong! This is the Lamp Galleries. Change here for the Lamp Galleries.\""
+       "text": "\"Bing bong! This is the Red Canyon. Change here for the Red Canyon.\""
       },
       {
        "say": "rhea",
@@ -20614,7 +20644,7 @@
               },
               {
                "say": "",
-               "text": "CLUNK. The iron plate sinks under the weight, a chain rattles, and across the cave a gate goes up. A latch snaps shut to hold it there."
+               "text": "CLUNK. The iron plate sinks under the weight, a chain rattles, and across the terrace a gate goes up. A latch snaps shut to hold it there."
               },
               {
                "say": "rhea",
@@ -21449,7 +21479,7 @@
               },
               {
                "say": "",
-               "text": "CLUNK. The iron plate sinks under the weight, a chain rattles, and across the cave a gate goes up. A latch snaps shut to hold it there."
+               "text": "CLUNK. The iron plate sinks under the weight, a chain rattles, and across the terrace a gate goes up. A latch snaps shut to hold it there."
               },
               {
                "say": "rhea",
@@ -21825,7 +21855,7 @@
           },
           {
            "say": "",
-           "text": "Lee pulls the chain. Across the cave: rumble, rumble, CRASH. The cart under the hopper is full of stone."
+           "text": "Lee pulls the chain. Across the water: rumble, rumble, CRASH. The cart under the hopper is full of stone."
           }
          ]
         }
@@ -21946,7 +21976,7 @@
    "name": "Something glinting"
   },
   {
-   "id": "hurtle-loose-wire",
+   "id": "hurtle-loose-wirehole",
    "map": "gl-hs-green",
    "x": 34,
    "y": 27,
@@ -21958,7 +21988,7 @@
     },
     {
      "set": {
-      "found.hurtle.wire": true
+      "found.hurtle.wirehole": true
      }
     },
     {
@@ -21966,7 +21996,7 @@
     }
    ],
    "when": {
-    "not": "found.hurtle.wire"
+    "not": "found.hurtle.wirehole"
    },
    "name": "Loose stones"
   },
@@ -22025,7 +22055,7 @@
        "then": [
         {
          "say": "hurtle-winnie",
-         "text": "\"Bing bong! This is the Green Deep. The bridge is out. We are sorry for any splashing.\""
+         "text": "\"Bing bong! This is the Copper Falls. The bridge is out. We are sorry for any splashing.\""
         },
         {
          "set": {
@@ -22046,6 +22076,32 @@
     }
    ],
    "name": "Winnie Wagstaff"
+  },
+  {
+   "id": "hurtle-rainbow",
+   "map": "gl-hs-green",
+   "x": 33,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The river jumps off the green cliff, straight over the railway line, and into a pool. There's a rainbow standing in the spray."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Sunlight's all the colours mixed up. Every drop of water bends it and splits them out again.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"And you only ever see one with the sun BEHIND you. Try it with a hosepipe.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee tries to eat the rainbow. It keeps moving."
+    }
+   ],
+   "name": "The falls"
   },
   {
    "id": "hurtle-sluice",
@@ -22221,7 +22277,7 @@
      "else": [
       {
        "say": "",
-       "text": "A little lift on a very steep track. It's joined by a rope, over a wheel in the roof, to a block of stone just a bit heavier than it is."
+       "text": "A little lift on a very steep track. It's joined by a rope, over a wheel on the clifftop, to a block of stone just a bit heavier than it is."
       },
       {
        "say": "rhea",
@@ -22399,7 +22455,7 @@
       },
       {
        "say": "",
-       "text": "The stone block drops onto the plate. Behind the wall something heavy rolls over, and the door at the end of the tunnel slides up."
+       "text": "The stone block drops onto the plate. Under the grass something heavy rolls over, and the gate on the path slides up."
       },
       {
        "say": "rhea",
@@ -22553,7 +22609,7 @@
    "talk": [
     {
      "say": "",
-     "text": "The secret biscuits! They're thirty years old. They're harder than the wall. But the tin is full of wages."
+     "text": "The secret biscuits! They're thirty years old. They're harder than the cliff. But the tin is full of wages."
     },
     {
      "set": {
@@ -22587,7 +22643,7 @@
      "then": [
       {
        "say": "hurtle-winnie",
-       "text": "\"Bing bong! That door hasn't opened since I was minus twenty. Off you go. Up the tunnel!\""
+       "text": "\"Bing bong! That door hasn't opened since I was minus twenty. Off you go. Up the path!\""
       }
      ],
      "else": [
@@ -22617,7 +22673,7 @@
       },
       {
        "say": "hurtle-winnie",
-       "text": "\"See the square plate in the floor, by the tunnel? Something heavy goes on that. There's a stone block just there.\""
+       "text": "\"See the square plate in the grass, by the path? Something heavy goes on that. There's a stone block just there.\""
       }
      ]
     }
@@ -26200,11 +26256,11 @@
        "then": [
         {
          "say": "hurtle-winnie",
-         "text": "\"Bing bong! This is the Glitter Sidings, the prettiest station on the line. Please don't lick the walls.\""
+         "text": "\"Bing bong! This is the Crystal Hollow, the prettiest station on the line. Please don't lick the crystals.\""
         },
         {
          "say": "",
-         "text": "Charlee stops licking the wall."
+         "text": "Charlee stops licking a crystal."
         },
         {
          "set": {
@@ -26488,7 +26544,7 @@
    "talk": [
     {
      "say": "",
-     "text": "A round brass door, as thick as Lee is tall. A label says: OPENS WHEN THE WORK IS DONE."
+     "text": "A round brass door in the rock, as thick as Lee is tall. A label says: OPENS WHEN THE WORK IS DONE."
     }
    ],
    "when": {
@@ -26557,7 +26613,7 @@
      "then": [
       {
        "say": "hurtle-winnie",
-       "text": "\"Bing bong! This is the Weighhouse. Change here for up.\""
+       "text": "\"Bing bong! This is the Summit. Change here for down.\""
       }
      ],
      "else": [
@@ -26607,7 +26663,7 @@
          "else": [
           {
            "say": "hurtle-winnie",
-           "text": "\"Bing bong. This is the Weighhouse. Please don't shout, it can hear us.\""
+           "text": "\"Bing bong. This is the Summit. Please don't shout, it can hear us.\""
           },
           {
            "say": "hurtle-winnie",
@@ -26635,21 +26691,13 @@
      },
      "then": [
       {
-       "choose": "The Express: all the way up to the Halt?",
+       "choose": "Ride the whole line, all the way down to the Halt?",
        "options": [
         {
          "label": "All aboard!",
          "do": [
           {
-           "fade": "Clickety-clack, clickety-clack, all the way up."
-          },
-          {
-           "goto": {
-            "map": "gl-hs-halt",
-            "x": 20,
-            "y": 19,
-            "facing": "down"
-           }
+           "run": "hurtle.home"
           }
          ]
         },
@@ -26678,13 +26726,13 @@
    "look": "hs-express",
    "talk": [
     {
-     "choose": "The Express: all the way down to the Weighhouse?",
+     "choose": "The Express: all the way up to the Summit?",
      "options": [
       {
        "label": "All aboard!",
        "do": [
         {
-         "fade": "Clickety-clack, clickety-clack, WHEEEEE."
+         "fade": "Clickety-clack, clickety-clack, all the way up."
         },
         {
          "goto": {
@@ -26705,6 +26753,72 @@
    ],
    "when": {
     "flag": "hurtle.done"
+   },
+   "name": "The Express"
+  },
+  {
+   "id": "hurtle-ride0",
+   "map": "gl-hs-weigh",
+   "x": 32,
+   "y": 17,
+   "look": "hs-express",
+   "when": {
+    "flag": "hurtle.grand"
+   },
+   "name": "The Express"
+  },
+  {
+   "id": "hurtle-ride1",
+   "map": "gl-hs-glitter",
+   "x": 48,
+   "y": 4,
+   "look": "hs-express",
+   "when": {
+    "flag": "hurtle.grand"
+   },
+   "name": "The Express"
+  },
+  {
+   "id": "hurtle-ride2",
+   "map": "gl-hs-wheel",
+   "x": 9,
+   "y": 12,
+   "look": "hs-express",
+   "when": {
+    "flag": "hurtle.grand"
+   },
+   "name": "The Express"
+  },
+  {
+   "id": "hurtle-ride3",
+   "map": "gl-hs-green",
+   "x": 36,
+   "y": 10,
+   "look": "hs-express",
+   "when": {
+    "flag": "hurtle.grand"
+   },
+   "name": "The Express"
+  },
+  {
+   "id": "hurtle-ride4",
+   "map": "gl-hs-lamps",
+   "x": 35,
+   "y": 14,
+   "look": "hs-express",
+   "when": {
+    "flag": "hurtle.grand"
+   },
+   "name": "The Express"
+  },
+  {
+   "id": "hurtle-ride5",
+   "map": "gl-hs-halt",
+   "x": 26,
+   "y": 7,
+   "look": "hs-express",
+   "when": {
+    "flag": "hurtle.grand"
    },
    "name": "The Express"
   },
@@ -39401,7 +39515,7 @@
     },
     {
      "say": "",
-     "text": "...and he's gone. The tunnel says \"eet y, eet y, eet y\" for quite a long time."
+     "text": "...and he's gone. The canyon says \"eet y, eet y, eet y\" for quite a long time."
     },
     {
      "say": "rhea",
@@ -39429,7 +39543,7 @@
     },
     {
      "say": "",
-     "text": "Shelves and shelves of old miners' lamps. They ought to be dark. They aren't. Every single one is glowing."
+     "text": "Shelves and shelves of old miners' lamps. They haven't been lit for thirty years. So why is every single one of them glowing?"
     },
     {
      "say": "",
@@ -39756,7 +39870,7 @@
     },
     {
      "say": "",
-     "text": "Something black and feathery drops out of the dark. Then another. Then a very big one."
+     "text": "Something black and feathery drops off the big wheel. Then another. Then a very big one."
     },
     {
      "say": "rhea",
@@ -39889,11 +40003,11 @@
     },
     {
      "say": "",
-     "text": "The biggest crystal in the cave stands up. It has claws."
+     "text": "The biggest crystal in the garden stands up. It has claws."
     },
     {
      "say": "rhea",
-     "text": "\"Why does EVERYTHING down here turn out to have legs?\""
+     "text": "\"Why does EVERYTHING up here turn out to have legs?\""
     },
     {
      "if": {
@@ -57710,7 +57824,7 @@
    },
    {
     "say": "hurtle-magnus",
-    "text": "\"The WEIGHMASTER! It's a machine, the size of a house, right at the bottom. Its job is to weigh every cart. Full ones go home. Light ones get sent back to be filled.\""
+    "text": "\"The WEIGHMASTER! It's a machine, the size of a house, right at the very top. Its job is to weigh every cart. Full ones go home. Light ones get sent back to be filled.\""
    },
    {
     "say": "hurtle-magnus",
@@ -57731,7 +57845,7 @@
     }
    },
    {
-    "toast": "The way to the Weighhouse is open."
+    "toast": "The way up to the Summit is open."
    }
   ],
   "hurtle.send": [
@@ -59129,12 +59243,733 @@
     "text": "\"And Aunt Bea says well done, and it's teatime. ALL ABOARD!\""
    },
    {
-    "fade": "All the way up, and nobody gets off till the top."
+    "run": "hurtle.home"
    },
    {
     "set": {
      "hurtle.done": true,
      "quest.hurtle.end": true
+    }
+   },
+   {
+    "say": "",
+    "text": "The cart rolls into the Halt and stops, exactly at the platform. It's a while before anybody can speak. Charlee's ears are inside out."
+   },
+   {
+    "say": "rhea",
+    "text": "\"...AGAIN!\""
+   },
+   {
+    "toast": "The Hurtlestone Mine is finished! The Express at the Halt goes all the way up and back."
+   },
+   {
+    "mood": ""
+   }
+  ],
+  "hurtle.home": [
+   {
+    "set": {
+     "hurtle.grand": true
+    }
+   },
+   {
+    "toast": "\"NEXT STOP: EVERYWHERE!\""
+   },
+   {
+    "hop": {
+     "x": 32,
+     "y": 17
+    }
+   },
+   {
+    "ride": {
+     "who": "hurtle-ride0",
+     "path": [
+      [
+       32,
+       17
+      ],
+      [
+       31,
+       17
+      ],
+      [
+       30,
+       17
+      ],
+      [
+       29,
+       17
+      ],
+      [
+       28,
+       17
+      ],
+      [
+       27,
+       17
+      ],
+      [
+       27,
+       18
+      ],
+      [
+       27,
+       19
+      ],
+      [
+       27,
+       20
+      ],
+      [
+       26,
+       20
+      ],
+      [
+       25,
+       20
+      ],
+      [
+       24,
+       20
+      ],
+      [
+       23,
+       20
+      ],
+      [
+       22,
+       20
+      ],
+      [
+       21,
+       20
+      ],
+      [
+       21,
+       19
+      ],
+      [
+       21,
+       18
+      ],
+      [
+       21,
+       17
+      ],
+      [
+       20,
+       17
+      ],
+      [
+       19,
+       17
+      ],
+      [
+       18,
+       17
+      ],
+      [
+       18,
+       18
+      ],
+      [
+       18,
+       19
+      ],
+      [
+       18,
+       20
+      ],
+      [
+       17,
+       20
+      ],
+      [
+       16,
+       20
+      ],
+      [
+       15,
+       20
+      ],
+      [
+       14,
+       20
+      ],
+      [
+       13,
+       20
+      ],
+      [
+       12,
+       20
+      ],
+      [
+       12,
+       19
+      ],
+      [
+       12,
+       18
+      ],
+      [
+       12,
+       17
+      ],
+      [
+       11,
+       17
+      ],
+      [
+       10,
+       17
+      ],
+      [
+       9,
+       17
+      ],
+      [
+       8,
+       17
+      ]
+     ]
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-hs-glitter",
+     "x": 48,
+     "y": 4,
+     "facing": "down"
+    }
+   },
+   {
+    "toast": "Round the top of the Crystal Hollow, with rainbows on everybody's faces..."
+   },
+   {
+    "hop": {
+     "x": 48,
+     "y": 4
+    }
+   },
+   {
+    "ride": {
+     "who": "hurtle-ride1",
+     "path": [
+      [
+       48,
+       4
+      ],
+      [
+       47,
+       4
+      ],
+      [
+       46,
+       4
+      ],
+      [
+       45,
+       4
+      ],
+      [
+       44,
+       4
+      ],
+      [
+       43,
+       4
+      ],
+      [
+       42,
+       4
+      ],
+      [
+       41,
+       4
+      ],
+      [
+       40,
+       4
+      ],
+      [
+       39,
+       4
+      ],
+      [
+       38,
+       4
+      ],
+      [
+       38,
+       5
+      ],
+      [
+       38,
+       6
+      ],
+      [
+       38,
+       7
+      ],
+      [
+       38,
+       8
+      ],
+      [
+       38,
+       9
+      ],
+      [
+       39,
+       9
+      ],
+      [
+       40,
+       9
+      ],
+      [
+       41,
+       9
+      ],
+      [
+       42,
+       9
+      ],
+      [
+       43,
+       9
+      ],
+      [
+       44,
+       9
+      ],
+      [
+       45,
+       9
+      ],
+      [
+       46,
+       9
+      ],
+      [
+       47,
+       9
+      ],
+      [
+       48,
+       9
+      ]
+     ]
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-hs-wheel",
+     "x": 9,
+     "y": 12,
+     "facing": "down"
+    }
+   },
+   {
+    "toast": "...straight DOWN the cliff at Wheelwater..."
+   },
+   {
+    "hop": {
+     "x": 9,
+     "y": 12
+    }
+   },
+   {
+    "ride": {
+     "who": "hurtle-ride2",
+     "path": [
+      [
+       9,
+       12
+      ],
+      [
+       9,
+       13
+      ],
+      [
+       9,
+       14
+      ],
+      [
+       9,
+       15
+      ],
+      [
+       9,
+       16
+      ],
+      [
+       9,
+       17
+      ],
+      [
+       9,
+       18
+      ],
+      [
+       9,
+       19
+      ],
+      [
+       9,
+       20
+      ]
+     ]
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-hs-green",
+     "x": 36,
+     "y": 10,
+     "facing": "down"
+    }
+   },
+   {
+    "toast": "...SPLASH, through the waterfall..."
+   },
+   {
+    "hop": {
+     "x": 36,
+     "y": 10
+    }
+   },
+   {
+    "ride": {
+     "who": "hurtle-ride3",
+     "path": [
+      [
+       36,
+       10
+      ],
+      [
+       35,
+       10
+      ],
+      [
+       34,
+       10
+      ],
+      [
+       33,
+       10
+      ],
+      [
+       32,
+       10
+      ],
+      [
+       31,
+       10
+      ],
+      [
+       30,
+       10
+      ],
+      [
+       29,
+       10
+      ],
+      [
+       28,
+       10
+      ],
+      [
+       27,
+       10
+      ],
+      [
+       26,
+       10
+      ],
+      [
+       25,
+       10
+      ],
+      [
+       24,
+       10
+      ],
+      [
+       23,
+       10
+      ],
+      [
+       22,
+       10
+      ],
+      [
+       21,
+       10
+      ],
+      [
+       20,
+       10
+      ],
+      [
+       20,
+       11
+      ],
+      [
+       20,
+       12
+      ],
+      [
+       20,
+       13
+      ],
+      [
+       20,
+       14
+      ],
+      [
+       20,
+       15
+      ]
+     ]
+    }
+   },
+   {
+    "sfx": "splash"
+   },
+   {
+    "goto": {
+     "map": "gl-hs-lamps",
+     "x": 35,
+     "y": 14,
+     "facing": "down"
+    }
+   },
+   {
+    "toast": "...and here comes the JUMP..."
+   },
+   {
+    "hop": {
+     "x": 35,
+     "y": 14
+    }
+   },
+   {
+    "ride": {
+     "who": "hurtle-ride4",
+     "path": [
+      [
+       35,
+       14
+      ],
+      [
+       34,
+       14
+      ],
+      [
+       33,
+       14
+      ],
+      [
+       32,
+       14
+      ],
+      [
+       31,
+       14
+      ],
+      [
+       30,
+       14
+      ],
+      [
+       29,
+       14
+      ],
+      [
+       28,
+       14
+      ],
+      [
+       27,
+       14
+      ],
+      [
+       26,
+       14
+      ],
+      [
+       25,
+       14
+      ],
+      [
+       24,
+       14
+      ],
+      [
+       23,
+       14
+      ],
+      [
+       22,
+       14
+      ],
+      [
+       21,
+       14
+      ],
+      [
+       20,
+       14
+      ],
+      [
+       19,
+       14
+      ],
+      [
+       18,
+       14
+      ],
+      [
+       17,
+       14
+      ],
+      [
+       16,
+       14
+      ],
+      [
+       15,
+       14
+      ],
+      [
+       14,
+       14
+      ]
+     ],
+     "jump": [
+      2,
+      7
+     ]
+    }
+   },
+   {
+    "goto": {
+     "map": "gl-hs-halt",
+     "x": 26,
+     "y": 7,
+     "facing": "down"
+    }
+   },
+   {
+    "toast": "...and down through the heather to the Halt!"
+   },
+   {
+    "hop": {
+     "x": 26,
+     "y": 7
+    }
+   },
+   {
+    "ride": {
+     "who": "hurtle-ride5",
+     "path": [
+      [
+       26,
+       7
+      ],
+      [
+       25,
+       7
+      ],
+      [
+       24,
+       7
+      ],
+      [
+       23,
+       7
+      ],
+      [
+       22,
+       7
+      ],
+      [
+       22,
+       8
+      ],
+      [
+       22,
+       9
+      ],
+      [
+       22,
+       10
+      ],
+      [
+       22,
+       11
+      ],
+      [
+       22,
+       12
+      ],
+      [
+       22,
+       13
+      ],
+      [
+       22,
+       14
+      ],
+      [
+       22,
+       15
+      ],
+      [
+       22,
+       16
+      ],
+      [
+       21,
+       16
+      ],
+      [
+       20,
+       16
+      ],
+      [
+       19,
+       16
+      ],
+      [
+       18,
+       16
+      ],
+      [
+       17,
+       16
+      ],
+      [
+       16,
+       16
+      ],
+      [
+       15,
+       16
+      ],
+      [
+       14,
+       16
+      ]
+     ]
+    }
+   },
+   {
+    "set": {
+     "hurtle.grand": 0
     }
    },
    {
@@ -59144,16 +59979,6 @@
      "y": 19,
      "facing": "down"
     }
-   },
-   {
-    "say": "",
-    "text": "They come out into the evening light. The hills are purple with heather, and Charlee's ears are still blowing about."
-   },
-   {
-    "toast": "The Hurtlestone Mine is finished! The Express at the Halt goes all the way down and back."
-   },
-   {
-    "mood": ""
    }
   ],
   "find.tr-compass": [

@@ -653,5 +653,10 @@
   "h": 84,
   "left": true,
   "file": "gl-weighmaster.webp"
+ },
+ "hs-magnus": {
+  "file": "hs-magnus.webp",
+  "rig": "person",
+  "h": 54
  }
 }
