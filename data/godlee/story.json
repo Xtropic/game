@@ -22927,6 +22927,27 @@
    "name": "Zimba, keeper of the shutters"
   },
   {
+   "id": "muddlewood-post",
+   "map": "gl-orchard",
+   "x": 28,
+   "y": 9,
+   "look": "mw-post",
+   "talk": [
+    {
+     "say": "",
+     "text": "A bright new signpost. THE MUDDLEWOOD, it says, and it points left, at a duck."
+    },
+    {
+     "say": "rhea",
+     "text": "\"But the wood's on the RIGHT. I can see it from here.\""
+    }
+   ],
+   "when": {
+    "flag": "glNeedle"
+   },
+   "name": "A signpost"
+  },
+  {
    "id": "muddlewood-twig",
    "map": "gl-mw-gate",
    "x": 9,
@@ -22935,111 +22956,98 @@
    "talk": [
     {
      "if": {
-      "flag": "muddlewood.done"
+      "flag": "quest.muddlewood.1"
      },
      "then": [
       {
        "say": "muddlewood-twig",
-       "text": "\"They're whispering again. Listen! \"Left.\" You see? They say left. I'd have said right.\""
+       "text": "\"Four round toes and a leafy heel! Down the path they go. Or is it up? It's one of those.\""
       }
      ],
      "else": [
       {
-       "if": {
-        "flag": "quest.muddlewood.1"
-       },
-       "then": [
+       "mood": "funny"
+      },
+      {
+       "say": "muddlewood-twig",
+       "text": "\"Halt! Wait. Hold still. I'm on the tricky bit.\""
+      },
+      {
+       "say": "",
+       "text": "A long, thin man is painting an arrow on a signpost, with his tongue sticking out."
+      },
+      {
+       "say": "muddlewood-twig",
+       "text": "\"There! Barnaby Twig, Official Painter of Signs. Welcome to the Muddlewood! I did every sign in it. People say they've never seen anything like them.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Which way is the path to the middle?\""
+      },
+      {
+       "say": "muddlewood-twig",
+       "text": "\"Ah. Well. You USED to just ask the whisperlings. Little furry things, ears like leaves. They'd whisper you the way.\""
+      },
+      {
+       "say": "muddlewood-twig",
+       "text": "\"But the night Greyford went grey, the grey blew along the edge of the wood. You can still see it on the bark. And the whisperlings hid.\""
+      },
+      {
+       "say": "muddlewood-twig",
+       "text": "\"And old Bramblebeard, the badger who looks after the place, has been charging at everybody ever since. The postwoman. The miller. ME! He's known me since I was a brushstroke!\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Has anyone asked him why?\""
+      },
+      {
+       "say": "muddlewood-twig",
+       "text": "\"One doesn't ask, when he's going at that speed. One climbs.\""
+      },
+      {
+       "choose": "Go into the Muddlewood and find out what's wrong?",
+       "options": [
         {
-         "say": "muddlewood-twig",
-         "text": "\"Four round toes and a leafy heel! Down the path they go. Or is it up? It's one of those.\""
-        }
-       ],
-       "else": [
-        {
-         "mood": "funny"
-        },
-        {
-         "say": "muddlewood-twig",
-         "text": "\"Halt! Wait. Hold still. I'm on the tricky bit.\""
-        },
-        {
-         "say": "",
-         "text": "A long, thin man is painting an arrow on a signpost, with his tongue sticking out."
-        },
-        {
-         "say": "muddlewood-twig",
-         "text": "\"There! Barnaby Twig, Official Painter of Signs. Welcome to the Muddlewood! I did every sign in it. People say they've never seen anything like them.\""
-        },
-        {
-         "say": "rhea",
-         "text": "\"Which way is the path to the middle?\""
-        },
-        {
-         "say": "muddlewood-twig",
-         "text": "\"Ah. Well. You USED to just ask the whisperlings. Little furry things, ears like leaves. They'd whisper you the way.\""
-        },
-        {
-         "say": "muddlewood-twig",
-         "text": "\"But the night Greyford went grey, the grey blew along the edge of the wood. You can still see it on the bark. And the whisperlings hid.\""
-        },
-        {
-         "say": "muddlewood-twig",
-         "text": "\"And old Bramblebeard, the badger who looks after the place, has been charging at everybody ever since. The postwoman. The vicar. ME! He's known me since I was a brushstroke!\""
-        },
-        {
-         "say": "rhea",
-         "text": "\"Has anyone asked him why?\""
-        },
-        {
-         "say": "muddlewood-twig",
-         "text": "\"One doesn't ask, when he's going at that speed. One climbs.\""
-        },
-        {
-         "choose": "Go into the Muddlewood and find out what's wrong?",
-         "options": [
+         "label": "We'll find out",
+         "do": [
           {
-           "label": "We'll find out",
-           "do": [
-            {
-             "set": {
-              "quest.muddlewood.1": true
-             }
-            },
-            {
-             "say": "muddlewood-twig",
-             "text": "\"You'll go in? Splendid! You'll want to read tracks. Tracks can't tell fibs. Whisperlings have four round toes, and a heel like a little leaf.\""
-            },
-            {
-             "say": "muddlewood-twig",
-             "text": "\"And of course, you'll have my signs!\""
-            },
-            {
-             "toast": "Look at the ground. Whisperling tracks: four round toes and a leaf-shaped heel."
-            }
-           ]
+           "set": {
+            "quest.muddlewood.1": true
+           }
           },
           {
-           "label": "Not yet",
-           "do": [
-            {
-             "say": "muddlewood-twig",
-             "text": "\"Quite right. Never rush a wood.\""
-            }
-           ]
+           "say": "muddlewood-twig",
+           "text": "\"You'll go in? Splendid! You'll want to read tracks. Tracks can't tell fibs. Whisperlings have four round toes, and a heel like a little leaf.\""
+          },
+          {
+           "say": "muddlewood-twig",
+           "text": "\"And of course, you'll have my signs!\""
+          },
+          {
+           "toast": "Look at the ground. Whisperling tracks: four round toes and a leaf-shaped heel."
           }
          ]
         },
         {
-         "mood": ""
+         "label": "Not yet",
+         "do": [
+          {
+           "say": "muddlewood-twig",
+           "text": "\"Quite right. Never rush a wood.\""
+          }
+         ]
         }
        ]
+      },
+      {
+       "mood": ""
       }
      ]
     }
    ],
    "when": {
     "not": [
-     "muddlewood.out",
+     "quest.muddlewood.2",
      "recruited.twig"
     ]
    },
@@ -23326,7 +23334,11 @@
     }
    ],
    "when": {
-    "not": "muddlewood.out"
+    "flag": "quest.muddlewood.2",
+    "not": [
+     "muddlewood.out",
+     "recruited.twig"
+    ]
    },
    "name": "Barnaby Twig"
   },
@@ -23698,7 +23710,7 @@
      "text": "Lee and Charlee stand still, and shut their eyes."
     },
     {
-     "sfx": "clank"
+     "sfx": "knock"
     },
     {
      "say": "",
@@ -23726,7 +23738,7 @@
      "text": "Lee and Charlee stand still, and shut their eyes."
     },
     {
-     "sfx": "clank"
+     "sfx": "knock"
     },
     {
      "say": "",
@@ -23781,7 +23793,7 @@
      "text": "Lee and Charlee stand still, and shut their eyes."
     },
     {
-     "sfx": "clank"
+     "sfx": "knock"
     },
     {
      "say": "",
@@ -23806,7 +23818,7 @@
      "text": "Lee and Charlee stand still, and shut their eyes."
     },
     {
-     "sfx": "clank"
+     "sfx": "knock"
     },
     {
      "say": "",
@@ -25143,7 +25155,7 @@
      ],
      "else": [
       {
-       "sfx": "clank"
+       "sfx": "knock"
       },
       {
        "if": {
@@ -25217,7 +25229,7 @@
      ],
      "else": [
       {
-       "sfx": "clank"
+       "sfx": "knock"
       },
       {
        "if": {
@@ -25291,7 +25303,7 @@
      ],
      "else": [
       {
-       "sfx": "clank"
+       "sfx": "knock"
       },
       {
        "if": {
@@ -25390,7 +25402,7 @@
    "map": "gl-mw-oak",
    "x": 25,
    "y": 13,
-   "look": "mw-guardian",
+   "look": "mw-friend",
    "talk": [
     {
      "say": "",
@@ -25638,11 +25650,11 @@
    "talk": [
     {
      "say": "",
-     "text": "It would take fifteen people holding hands to reach all the way round."
+     "text": "It would take eight people, holding hands, to reach all the way round."
     },
     {
      "say": "rhea",
-     "text": "\"A tree puts on a new ring every year. Wide ring, good year. Thin ring, hard one. This one's been keeping a diary since before there were kings.\""
+     "text": "\"A tree puts on a new ring every year. Wide ring, good year. Thin ring, hard one. This one's been keeping a diary since before Greyford had a name.\""
     }
    ],
    "name": "The trunk of the Grandfather Oak"
@@ -26006,34 +26018,47 @@
      },
      "then": [
       {
-       "say": "twig",
-       "text": "\"A lighthouse with no signs? Not ONE? My dear boy, how does anybody find the stairs? I'll fetch my brushes!\""
-      },
-      {
-       "set": {
-        "met.twig": true
-       }
-      },
-      {
-       "toast": "Barnaby Twig joins the lighthouse! Menu > Party: choose who travels with Lee."
-      },
-      {
        "if": {
-        "not": "tut.party"
+        "flag": "chair.nan"
        },
        "then": [
         {
-         "run": "tutParty.twig"
+         "say": "twig",
+         "text": "\"A lighthouse with no signs? Not ONE? My dear boy, how does anybody find the stairs? I'll fetch my brushes!\""
+        },
+        {
+         "set": {
+          "met.twig": true
+         }
+        },
+        {
+         "toast": "Barnaby Twig joins the lighthouse! Menu > Party: choose who travels with Lee."
+        },
+        {
+         "if": {
+          "not": "tut.party"
+         },
+         "then": [
+          {
+           "run": "tutParty.twig"
+          }
+         ]
+        },
+        {
+         "if": {
+          "not": "tut.party"
+         },
+         "then": [
+          {
+           "run": "tutParty.twig"
+          }
+         ]
         }
-       ]
-      },
-      {
-       "if": {
-        "not": "tut.party"
-       },
-       "then": [
+       ],
+       "else": [
         {
-         "run": "tutParty.twig"
+         "say": "muddlewood-twig",
+         "text": "\"If you ever have a place that needs signs, send for me! I'll be there at once. If I can find it.\""
         }
        ]
       }
@@ -26041,13 +26066,13 @@
      "else": [
       {
        "say": "muddlewood-twig",
-       "text": "\"If you ever have a place that needs signs, send for me! I'll be there at once. If I can find it.\""
+       "text": "\"They're whispering again. Listen! \"Left.\" You see? They say left. I'd have said right.\""
       }
      ]
     }
    ],
    "when": {
-    "flag": "muddlewood.done",
+    "flag": "muddlewood.out",
     "not": [
      "met.twig",
      "recruited.twig"
@@ -26186,8 +26211,8 @@
   {
    "id": "wild-orchard",
    "map": "gl-orchard",
-   "x": 2,
-   "y": 9,
+   "x": 23,
+   "y": 8,
    "look": "glint",
    "talk": [
     {
@@ -27404,8 +27429,8 @@
   {
    "id": "q-bramble",
    "map": "gl-orchard",
-   "x": 17,
-   "y": 8,
+   "x": 29,
+   "y": 11,
    "look": "rc-bramble",
    "talk": [
     {
@@ -27890,8 +27915,8 @@
   {
    "id": "q-pike-fight",
    "map": "gl-orchard",
-   "x": 28,
-   "y": 11,
+   "x": 17,
+   "y": 8,
    "look": "glint",
    "talk": [
     {

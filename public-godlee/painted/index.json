@@ -855,7 +855,7 @@
     "h": 1.9
    },
    "mw-guardian": {
-    "h": 2.6,
+    "h": 4.2,
     "still": true,
     "file": "muddlewood-folk.webp",
     "r": [
@@ -870,7 +870,7 @@
     "still": true,
     "file": "muddlewood-folk.webp",
     "r": [
-     879,
+     1401,
      0,
      240,
      211
@@ -912,6 +912,28 @@
     "file": "humdrum-folk.webp",
     "r": [
      1459,
+     0,
+     192,
+     230
+    ]
+   },
+   "mw-friend": {
+    "h": 4.2,
+    "still": true,
+    "file": "muddlewood-folk.webp",
+    "r": [
+     879,
+     0,
+     326,
+     230
+    ]
+   },
+   "mw-post": {
+    "h": 1.7,
+    "still": true,
+    "file": "muddlewood-folk.webp",
+    "r": [
+     1207,
      0,
      192,
      230

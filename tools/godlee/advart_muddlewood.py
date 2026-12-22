@@ -86,16 +86,31 @@ def mwroots(im, d, k, _="1"):  # a gate of living roots, knotted shut
 
 
 @thing(3.4, 2.4)
-def mwbadger(im, d, k, _="1"):  # Old Bramblebeard, the guardian: a badger as big as a cart, with moss on his back
+def mwbadger(im, d, k, arg="0"):  # Bramblebeard, the guardian: a badger as big as a cart, with moss on his back. "1": in his spectacles
+    from scipy import ndimage as ndi
     _figure(im, k, "battle/ottercat.webp", .05, .02, 2.75, sat=.12, light=.95); a = np.asarray(im).astype(np.float32).copy(); rgb = a[..., :3]; lum = rgb.mean(-1); H, W = lum.shape; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); X, Y = (xx / k - .05) / 2.75, (yy / k - .02) / 2.75; body = a[..., 3] > 60
-    # a badger's face: white, with a black stripe through the eye
-    head = body & (X < .33) & (Y < .27); band = np.abs((Y - .115) - (X - .10) * -.10) < .035; white = head & ~band & (Y < .24); a[..., :3] = np.where(white[..., None], np.clip(lum[..., None] * .55 + 128, 0, 255), a[..., :3]); a[..., :3] = np.where((head & band & (X > .03))[..., None], rgb * .32, a[..., :3])
+    # a badger's face: white, with a dark stripe from the nose through the eye to the ear
+    soft = lambda m, s=.02: ndi.gaussian_filter(m.astype(np.float32), s * k)[..., None]; head = body & (((X - .13) / .19) ** 2 + ((Y - .13) / .13) ** 2 < 1); band = np.abs(Y - (.175 - X * .42)) < .030 + X * .03; w = soft(head & ~band, .035); b = soft(head & band & (X > .02), .02)
+    a[..., :3] = rgb * (1 - w) + np.clip(lum[..., None] * .6 + 118, 0, 255) * w; a[..., :3] = a[..., :3] * (1 - b * .72)
     im.paste(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))); r = np.random.default_rng(2); al = np.asarray(im)[..., 3]
     for i in range(90):
         x = r.uniform(.95, 2.45); col = np.nonzero(al[:, int(x * k)] > 200)[0]
         if not len(col): continue
         y = col[0] / k + abs(r.normal(0, .16)); z = r.uniform(.05, .12); _oval(im, k, x - z, y - z * .5, x + z, y + z * .6, (int(r.uniform(84, 130)), int(r.uniform(140, 180)), 66), .75, 1.15, 1)
     for x, c in ((1.3, "e04634"), (1.9, "f2b632")): col = np.nonzero(al[:, int(x * k)] > 200)[0]; y = col[0] / k; _box(im, k, x - .03, y - .16, x + .03, y + .04, (244, 232, 210), .01, .9, 1.1, 2); shade(im, _rect(k, x - .15, y - .32, x + .15, y - .02), rgbof(c), lambda m: m.pieslice(_rect(k, x - .13, y - .28, x + .13, y + .02), 180, 360, fill=255), .8, 1.15, 2)
+    if arg == "1": q = cityart.made("mwspecs"); q = q.resize((int(.62 * k), int(.31 * k)), Image.LANCZOS).rotate(18, expand=True, resample=Image.BICUBIC); im.alpha_composite(q, (int(.12 * k), int(.14 * k)))
+
+
+@thing(1.6, 1.7)
+def mwbasket(im, d, k, _="1"):  # big enough for a boy and a dog
+    q = ImageDraw.Draw(im); [q.line(_p(k, (.8, .04), (x, .85)), fill=(214, 184, 128), width=int(.06 * k)) for x in (.2, 1.4)]
+    shade(im, _rect(k, .06, .7, 1.54, 1.66), (190, 136, 78), lambda m: m.polygon(_p(k, (.1, .8), (1.5, .8), (1.34, 1.62), (.26, 1.62)), fill=255), .65, 1.2, 5); q = ImageDraw.Draw(im); [q.line(_p(k, (.16 + i * .02, .95 + i * .15), (1.44 - i * .02, .95 + i * .15)), fill=(134, 88, 50), width=int(.03 * k)) for i in range(5)]; _oval(im, k, .06, .68, 1.54, .94, (212, 160, 98), .85, 1.1)
+
+
+@thing(1.5, 1)
+def mwleaves(im, d, k, arg="0"):  # a few fallen leaves
+    r = np.random.default_rng(int(arg) + 20); q = ImageDraw.Draw(im)
+    for i in range(7): x, y, t, z = r.uniform(.2, 1.3), r.uniform(.2, .8), r.uniform(0, 3.14), r.uniform(.07, .12); cs, sn = math.cos(t) * z, math.sin(t) * z; q.polygon(_p(k, (x - cs, y - sn), (x + sn * .5, y - cs * .5), (x + cs, y + sn), (x - sn * .5, y + cs * .5)), fill=rgbof(LEAF[int(r.integers(6))]), outline=(120, 50, 26))
 
 
 @thing(2.5, 2.2)
@@ -113,4 +128,4 @@ def mwspecs(im, d, k, _="1"):  # a pair of spectacles made of twigs
 
 if __name__ == "__main__":  # python3 tools/godlee/advart_muddlewood.py battle: Bramblebeard's picture for the fight
     import json
-    B = "public-godlee/battle/"; q = cityart.made("mwbadger"); q = q.crop(q.getbbox()); q.save(B + "mw-guardian.webp", quality=88, method=4); i = json.load(open(B + "index.json")); i["mw-guardian"] = {"file": "mw-guardian.webp", "rig": "beast", "h": 60, "left": True}; json.dump(i, open(B + "index.json", "w"), indent=1); print(q.size)
+    B = "public-godlee/battle/"; q = cityart.made("mwbadger"); q = q.crop(q.getbbox()); q.save(B + "mw-guardian.webp", quality=88, method=4); i = json.load(open(B + "index.json")); i["mw-guardian"] = {"file": "mw-guardian.webp", "rig": "beast", "h": 92, "left": True}; json.dump(i, open(B + "index.json", "w"), indent=1); print(q.size)

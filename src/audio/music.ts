@@ -749,6 +749,8 @@ export const FUNNY = {
   hum(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [38, 45, 50].forEach((m, i) => audio.voice("flute", m, t + i * 0.25, 2.6, 0.16, audio.sfxBus)); },
   /** Three pipes, longest to shortest: the longer the pipe, the lower the note. */
   pipelow(): void { sfx.note(50); }, pipemid(): void { sfx.note(57); }, pipehigh(): void { sfx.note(66); },
+  /** A woodpecker drumming, or somebody knocking on a hollow log. */
+  knock(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [0, 0.07, 0.14, 0.21, 0.28].forEach((d, i) => { audio.voice("tick", 0, t + d, 0.05, 0.22 - i * 0.02, audio.sfxBus); audio.voice("drum", 0, t + d, 0.05, 0.12, audio.sfxBus); }); },
   /** A lamp catching light. */
   ding(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; [76, 83, 88].forEach((m, i) => audio.voice("bell", m, t + i * 0.08, 0.5, 0.07, audio.sfxBus)); },
   /** Something dropping into water. */
