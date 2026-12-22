@@ -41,7 +41,8 @@
  "glass-delver": {
   "file": "glass-delver.webp",
   "rig": "beast",
-  "h": 28
+  "h": 28,
+  "left": true
  },
  "brakk": {
   "file": "brakk.webp",
@@ -622,7 +623,8 @@
  "roarcat": {
   "file": "roarcat.webp",
   "rig": "beast",
-  "h": 34
+  "h": 34,
+  "left": true
  },
  "thunder-runner": {
   "file": "thunder-runner.webp",
@@ -1196,6 +1198,23 @@
   "file": "gl-tingull.webp",
   "rig": "beast",
   "h": 60,
+  "left": true
+ },
+ "glimmercat": {
+  "file": "glimmercat.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "swoopcat": {
+  "file": "swoopcat.webp",
+  "rig": "beast",
+  "h": 28
+ },
+ "war-drummer": {
+  "file": "war-drummer.webp",
+  "rig": "beast",
+  "h": 40,
   "left": true
  }
 }
