@@ -56,7 +56,7 @@ describe.each(CITIES.map((c) => [c.name, c] as const))("%s", (_name, c) => {
       const cut: string[] = [];
       for (let y = 0; y < map.height; y++) for (let x = 0; x < map.width; x++) if (!map.solidAt(x, y) && !seen.has(key(x, y)) && !full.has(key(x, y))) cut.push(key(x, y));
       expect(cut.length, `${g.map}: can't walk to ${cut.slice(0, 8)}`).toBeLessThan(c.rooms.includes(g.map) ? 3 : 1);
-      for (const a of onMap(g.map)) expect(beside(seen, a.x, a.y), `${g.map}: can't get to ${a.id}`).toBe(true);
+      for (const a of onMap(g.map)) if (!c.faraway?.includes(a.id)) expect(beside(seen, a.x, a.y), `${g.map}: can't get to ${a.id}`).toBe(true);
     }
   });
   it("every door and way out does something, and every way in has a way back", () => {

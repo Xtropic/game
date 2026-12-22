@@ -352,8 +352,10 @@ def under(im, raw, city, A, PX, rock):
             X, Y = (x + A) * PX, (y + A) * PX; across = any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in city.get("sideways", []))
             for i in range(4):
                 o = i * PX / 4; v = int(r.integers(-7, 8))
-                if across: d.rectangle((X + o, Y, X + o + PX / 4, Y + PX), fill=(sr - 4 + v, sg - 4 + v, sb - 4 + v)); d.rectangle((X + o, Y, X + o + PX * .06, Y + PX), fill=dk)
+                if across: d.rectangle((X + o, Y, X + o + PX / 4, Y + PX), fill=(sr - 4 + v, sg - 4 + v, sb - 4 + v)); d.rectangle((X + o, Y, X + o + PX * .09, Y + PX), fill=dk); d.line((X + o + PX * .11, Y, X + o + PX * .11, Y + PX), fill=(min(255, sr + 42), min(255, sg + 44), min(255, sb + 46)), width=4)
                 else: d.rectangle((X, Y + o, X + PX, Y + o + PX / 4), fill=(sr + 2 + v, sg + 2 + v, sb + 2 + v)); d.rectangle((X, Y + o + PX * .18, X + PX, Y + o + PX / 4), fill=dk); d.line((X, Y + o + 2, X + PX, Y + o + 2), fill=(min(255, sr + 42), min(255, sg + 44), min(255, sb + 46)), width=3)
+            for dy, oy in ((-1, -6), (1, PX - 8)):  # low walls beside a flight that runs sideways
+                if across and at(x, y + dy) != "steps": d.rectangle((X, Y + oy, X + PX, Y + oy + 14), fill=dk); d.rectangle((X, Y + oy, X + PX, Y + oy + 8), fill=(min(255, sr + 30), min(255, sg + 32), min(255, sb + 34)))
             for dx, ox in ((-1, 0), (1, PX - 8)):
                 if not across and at(x + dx, y) != "steps": d.rectangle((X + ox, Y, X + ox + 8, Y + PX), fill=(84, 74, 66))
     return im
