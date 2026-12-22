@@ -25,13 +25,13 @@
   "RRRRRiiiiiiiiiiiiiiiiii*LRRRRRRRRRRRRRRRRRRRR-----RRRR",
   "RR**RiiiiiiiiiiiiiiiiiiRRRRRRRRRRR*****RR*RRRR***RRRRR",
   "RR***iLiiiiiiiiiiiiiiiiRRRRRRR***L**L***L********RRRRR",
-  "RR**RRiiiiiiiiiiiiiiiiRRRRRR********************RRRRRR",
+  "RR**RRiiiiiiiiiiiiiiiiRRRRRR***************L****RRRRRR",
   "RRRRRRRiiiiiiiiiiiiiiRRRRRR**********************RRRRR",
   "RRRRRRRR*RRRRRRRRRRRRRRRRRR**L****oooooo*****L***RRRRR",
-  "RRRRRRR**L***************************************RRRRR",
+  "RRRRRRR**L*******L********L**********************RRRRR",
   "RRRRRRR************************L****************RRRRRR",
-  "RRRRRRR**********************R************L***RRRRRRRR",
-  "RRRRRRR**********************RRR**********RRRRRRRRRRRR",
+  "RRRRRRR**********************R****L*******L***RRRRRRRR",
+  "RRRRRRR*****L*********L******RRR**********RRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR*******RRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR*******RRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR*RRRRRRRRRRRRRRRRRR",
@@ -47,7 +47,7 @@
   "RRRRRRRR******RRRRRR*******L***RRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRR*******RRRRRRR***********RRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRR*******RRRRRRR***********RRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRR*******RRRRRRR***********RRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRR*******RRRRRRRL**********RRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRR*******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRR*******RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRReeeeeeeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
@@ -191,6 +191,12 @@
  ],
  "lights": [],
  "aims": [
+  {
+   "when": {
+    "flag": "glitterway.done"
+   },
+   "text": "Old Creaker is safe. Slide about as much as you like. The way back to camp is south."
+  },
   {
    "when": {
     "not": "set.glitterway-sledge"

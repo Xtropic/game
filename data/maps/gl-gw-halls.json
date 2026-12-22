@@ -62,6 +62,12 @@
  "aims": [
   {
    "when": {
+    "flag": "glitterway.done"
+   },
+   "text": "Old Creaker is safe. Slide about as much as you like. The way back to camp is south."
+  },
+  {
+   "when": {
     "not": "glitterway.wings"
    },
    "text": "Slide from boulder to boulder, and find the way up.",

@@ -238,6 +238,12 @@
  "aims": [
   {
    "when": {
+    "flag": "glitterway.done"
+   },
+   "text": "Old Creaker is safe. Slide about as much as you like. The way back to camp is south."
+  },
+  {
+   "when": {
     "not": "glitterway.seen"
    },
    "text": "Two wheels now, and two lots of ice. Find out what's making that noise!",

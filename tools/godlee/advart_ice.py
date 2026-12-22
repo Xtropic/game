@@ -161,6 +161,10 @@ def sunbeams(im, d, k, _="1"):  # sunshine coming through her ice and lying acro
     a = np.array(im).astype(np.float32); a[..., 3] *= np.clip(1 - np.arange(im.height)[:, None] / im.height, 0, 1) ** .7 * np.clip(np.minimum(np.arange(im.width), im.width - 1 - np.arange(im.width))[None] / (k * 1.6), 0, 1); im.paste(Image.fromarray(a.astype(np.uint8), "RGBA"))
 
 
+@thing(.5, 2)
+def flagpole(im, d, k, _="1"): poly(im, k, [(.2, .1), (.3, .1), (.31, 1.9), (.19, 1.9)], WOOD); oval(im, k, .25, .1, .07, .07, BRASS); poly(im, k, [(.02, 1.94), (.14, 1.82), (.36, 1.82), (.48, 1.94)], (250, 252, 255), .9, 1.02, 2)
+
+
 @thing(5, 1.9)
 def icicles(im, d, k, seed="1"):  # a fringe of icicles, hung overhead
     r = np.random.default_rng(int(seed)); x = .15

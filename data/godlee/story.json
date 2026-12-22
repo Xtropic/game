@@ -17623,7 +17623,7 @@
       },
       {
        "say": "",
-       "text": "He takes off his goggles and wipes them."
+       "text": "He rubs his nose, and looks at the snow for a bit."
       },
       {
        "say": "glitterway-nergui",
@@ -17801,7 +17801,7 @@
     },
     {
      "say": "",
-     "text": "Nergui is standing in front of the ice. He's taken off his hat. He doesn't say anything for a long time."
+     "text": "Nergui is standing in front of the ice. He's gone very quiet. He doesn't say anything for a long time."
     },
     {
      "if": {
@@ -18019,7 +18019,7 @@
            "else": [
             {
              "say": "",
-             "text": "Lee sits at the front. Charlee sits on Lee. The runners tip over the edge..."
+             "text": "Lee climbs on. Charlee gets ready to gallop alongside. The runners tip over the edge..."
             },
             {
              "mood": "heroic"
@@ -36473,6 +36473,13 @@
    },
    "do": [
     {
+     "look": {
+      "x": 41,
+      "y": 1,
+      "secs": 2
+     }
+    },
+    {
      "say": "",
      "text": "The biggest waterfall of all. It's as tall as a house, and it stands there like candle wax: blue at the bottom, and green as a bottle at the top."
     },
@@ -36510,7 +36517,7 @@
         },
         {
          "say": "",
-         "text": "Far out on an island in the lake, somebody is waving a paddle."
+         "text": "Far out on an island in the lake, somebody is waving."
         },
         {
          "say": "rhea",
@@ -36545,7 +36552,7 @@
         },
         {
          "say": "",
-         "text": "Far out on an island in the lake, somebody is waving a paddle."
+         "text": "Far out on an island in the lake, somebody is waving."
         },
         {
          "say": "rhea",
@@ -54509,7 +54516,7 @@
    },
    {
     "say": "",
-    "text": "The sledge shoots out of the ice, over the pool, and stops in a snowdrift with a FLUMP. Two floppy ears stick out of the top."
+    "text": "The sledge shoots out of the ice, over the pool, and stops in the snow with a FLUMP. Charlee skids past it, sits down, and looks extremely pleased with himself."
    },
    {
     "say": "glitterway-nergui",
