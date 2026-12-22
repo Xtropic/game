@@ -76,7 +76,7 @@ def ways(C):
     C.patch(EM, {**{(x, 11): "path" for x in range(1, 5)}, (0, 11): "exit", **{(30, y): "path" for y in range(12, 16)}, (31, 15): "path", (32, 15): "path", (33, 15): "exit"})
     C.thing("sign1", EM, 2, 12, "A signpost", ["*A signpost points west. It says ASHFELL LEDGES, in very neat, very straight letters."])
     C.thing("sign2", EM, 31, 14, "A signpost", ["*A signpost points east. It says STEAMRIFT POOLS! with a smiley face. Underneath: BUNS!"])
-    C.way(EM, 0, 11, AF, 46, 16, "left"); C.way(EM, 33, 15, SR, 1, 15, "right")
+    C.way(EM, 0, 11, AF, 45, 16, "left"); C.way(EM, 33, 15, SR, 1, 15, "right")
 
 
 def ashfell(C):
@@ -190,7 +190,7 @@ def steamrift(C):
     m.prop("made/barrels", 32, 23, 1.8); m.prop("clanghammer/boiler|hue=160", 11, 9, 1.4, solid=1); m.prop("clanghammer/boiler|hue=190", 38, 23, 1.4, solid=1)
     # the mud pots, in a hollow of their own
     lane(m, ".", 1, (37, 29), (37, 31), (29, 31)); m.rect(29, 32, 35, 32, "."); [m.prop("made/vat:" + c, x, 32, 2) for x, c in ((29, "7a6a58"), (32, "9a8a78"))]
-    for x, y, i in ((8, 7, 31), (14.6, 10, 32), (28, 9, 33), (33, 31, 34), (14, 22, 35)): m.hang(f"made/washing:{i}", x, y, 4.8, 1.9)
+    for x, y, i in ((7, 9, 31), (14.6, 10, 32), (28, 9, 33), (33, 31, 34), (14, 22, 35)): m.hang(f"made/washing:{i}", x, y, 4.8, 1.9)
     for x, y in ((14, 10), (4, 20), (18, 20), (30, 24), (40, 6), (29, 7), (9, 7), (37, 24)): m.prop("made/planter", x, y, 1)
     for x, y in ((2, 13), (20, 13), (27, 13), (9, 27), (27, 24), (45, 13), (19, 27), (35, 6), (30, 29)): m.prop("made/lantern", x, y, 1) if m.g[y][x] in ",.:_" else None
     m.dots("T", (12, 8), (19, 10), (30, 7), (14, 21), (9, 21)); m.dots("m", (11, 9), (17, 10), (12, 21), (41, 7)); m.dots("R", (20, 8), (27, 3), (45, 8))
@@ -218,6 +218,7 @@ def steamrift(C):
     P("bathkeep", "in:baths", 7, 1, "eg-bathkeep", "Idunn, keeper of the baths", ["Rule one: wash first. Rule two: no running. Rule three: no geese.", "L:Why no geese?", "*She points to a dent in the wall. She doesn't say anything else.", {"heal": True}, "*Lee puts his feet in. Aaaaah. Everyone feels a great deal better."])
     P("duckman", "in:baths", 4, 3, "eg-duckman", "Grandpa Ketill and his stone", ["Watch this, watch this. It's a rock. A real rock. And... plop. It FLOATS!", "It's pumice. It came out of a volcano, all frothy, and it went hard with the bubbles still in. I've been doing this trick for sixty years."])
     P("green", "in:green", 5, 3, "eg-green", "Freydis the gardener", ["It's freezing outside, and look: tomatoes! We run the hot spring water under the beds, so the roots think it's summer.", "I grew a banana last year. ONE. We had a party for it."])
+    C.thing("chart", "in:hut", 1, 1, "Una's wall of drawings", ["*The whole wall is covered in drawings of the same pool of water. Under every one it says NOT YET.", "*There are three hundred and six of them. The last one just says ZZZZ."])
     C.shop("gl-skyr", "bathkeep", "The Bath House counter", "Towels are free. Coming back with them is the difficult bit.", [["skyr", 10], ["ashcake", 7], ["salve", 14], ["willowbark", 10], ["gl-pumice", 55]], "Idunn sells skyr, hot-spring eggs, and stones that float.")
     C.board("board2", SR, 8, 16, ["*NOTICE: Whoever is putting washing powder in the hot pools: the bubbles have reached the school. Please stop.", "*LOST: my place in the queue.", "*WANTED: somebody to remember where the buns are. Good pay. Bring a spade."])
 
