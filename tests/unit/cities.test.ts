@@ -83,6 +83,15 @@ describe.each(CITIES.map((c) => [c.name, c] as const))("%s", (_name, c) => {
     }
     for (const h of c.hats) { expect(HATS.some((x) => x.id === h.id)).toBe(true); expect(c.finds.includes(`hat.${h.id}`) || JSON.stringify(story.actors).includes(`"hat.${h.id}":true`), h.id).toBe(true); }
   });
+  it("nobody speaks in asterisks", () => { const bad = JSON.stringify(story.actors.filter((a) => maps.includes(a.map))).match(/"text":"[^"]*\*[^"]*/g); expect(bad).toBeNull(); });
+  it.each(c.quests.map((q) => [q.name, q] as const))("whoever gave \"%s\" reminds Lee of the step he is on", (_n, q) => {
+    const giver = story.actors.find((a) => a.id === q.giver)!, talkText = (v: unknown, f: Flags): string => JSON.stringify(v, (_k, x) => (x && typeof x === "object" && "if" in x ? (holds(x.if, { flags: f, map: giver.map }) ? x.then : x.else ?? []) : x));
+    for (let k = 1; k <= q.steps.length; k++) {
+      const f: Flags = { stage: "g36" }; for (let i = 1; i <= k; i++) f[`quest.${q.id}.${i}`] = true;
+      const seen = talkText(giver.talk, f); if (k > 1) expect(seen, `step ${k}`).not.toContain(JSON.stringify(q.steps[0]).slice(1, -1));
+      if (seen.includes("I'm on it")) expect(seen, `step ${k}`).toContain(JSON.stringify(q.steps[k - 1]).slice(1, -1));
+    }
+  });
   it.each(c.quests.map((q) => [q.name, q] as const))("the quest \"%s\" can be played to its end, before the council and after it", (_n, q) => {
     for (const council of [false, true]) {
       const flags: Flags = { stage: council ? "g36" : "g21", ...(council ? { "chair.nan": true } : {}) };

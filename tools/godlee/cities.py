@@ -128,6 +128,7 @@ class City:
         for t in talk if isinstance(talk, list) else [talk]:
             if isinstance(t, dict): out.append(t)
             elif isinstance(t, list): out += C.lines(who, t)
+            elif t.count("*") > 1: out += [st for i, bit in enumerate(t.split("*")) if bit.strip() for st in C.lines(who, ("*" if i % 2 else "") + bit.strip())]  # "Hmm. *He tries it.* Worse!": said, told, said
             elif t[0] == "*": out.append(n(t[1:]))
             elif t[:2] == "L:": out.append(say(C.G["LEE"], t[2:]))
             elif t[:2] == "C:": out.append(say(C.G["CHARLEE"], t[2:]))
@@ -258,9 +259,12 @@ class City:
             if "ask" not in st: return then
             question, right, wrong, yes_, no_ = st["ask"]; os_ = [opt(right, C.lines(who, yes_) + then)] + [opt(w, C.lines(who, no_)) for w in wrong]; r = (len(right) + len(id)) % len(os_)
             return [choose(question, *(os_[r:] + os_[:r]))]
+        joins = [G["say"](recruit, join), sett(**{f"met.{recruit}": True}), toast(f"{gname} joins the lighthouse! Menu > Party: choose who travels with Lee.")] if recruit else []
+        finish = C.lines(cid, done) + [sett(**{q("end"): True})] + C.gives(reward) + ([iff({"flag": "chair.nan"}, joins, C.lines(cid, join_later))] if recruit else [])
         for k, st in enumerate(steps, 1):
             parts = st.get("parts", [st]); last = k == len(steps); nxt = f"Go back to {gname}." if last else steps[k]["todo"]
             onward = [sett(**{q(k + 1): True}), toast(nxt)]
+            if last and st.get("who") == giver: onward = [sett(**{q(k + 1): True})] + finish  # the giver is right here: no need to ask twice
             for j, p in enumerate(parts):
                 mine = [sett(**{f"{q(k)}.{j}": True}), iff({"flag": [f"{q(k)}.{i}" for i in range(len(parts))]}, onward, [toast(f"That's one. {st['todo']}")])] if len(parts) > 1 else onward
                 stop = [q(k + 1)] + ([f"{q(k)}.{j}"] if len(parts) > 1 else [])
@@ -270,11 +274,9 @@ class City:
                 else:
                     m, x, y = C.at(*p["at"]); aid = f"q-{id}-{k}{'abcdef'[j] if len(parts) > 1 else ''}-find"; C.cast[aid] = p.get("name", "Someone"); speaks = aid if p.get("look", "glint") != "glint" else None
                     C.actors.append(G["actor"](aid, m, x, y, p.get("look", "glint"), C.lines(speaks, p["talk"]) + asked(speaks, p, mine), {"flag": [q(k)], "not": stop + [f"recruited.{id}"]}, p.get("name", "Look here")))
-        joins = [G["say"](recruit, join), sett(**{f"met.{recruit}": True}), toast(f"{gname} joins the lighthouse! Menu > Party: choose who travels with Lee.")] if recruit else []
-        finish = C.lines(cid, done) + [sett(**{q("end"): True})] + C.gives(reward) + ([iff({"flag": "chair.nan"}, joins, C.lines(cid, join_later))] if recruit else [])
         end = [iff({"flag": "chair.nan"}, joins, C.lines(cid, after))] if recruit else C.lines(cid, after)
-        busy = [toast(steps[-1]["todo"])]
-        for k in range(len(steps), 0, -1): busy = [iff({"flag": q(k)}, a["talk"] if any(p.get("who") == giver for p in steps[k - 1].get("parts", [steps[k - 1]])) else [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
+        busy = [toast(steps[-1]["todo"])]  # the newest step outermost, or the reminder would always be the first one
+        for k in range(1, len(steps) + 1): busy = [iff({"flag": q(k)}, a["talk"] if any(p.get("who") == giver for p in steps[k - 1].get("parts", [steps[k - 1]])) else [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
         start = C.lines(cid, ask) + [choose("Help?", opt(yes, [sett(**{q(1): True}), toast(steps[0]["todo"])]), opt("Not now", []))]
         a["talk"] = [iff({"flag": q("end")}, end, [iff({"flag": q(len(steps) + 1)}, finish, [iff({"flag": q(1)}, busy, start)])])]
         if recruit: a["when"] = {**a.get("when", {}), "not": gone + [f"met.{recruit}"]}
