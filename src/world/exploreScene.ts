@@ -148,8 +148,11 @@ export class ExploreScene implements Scene, StoryHost {
   /** Lee hopping off a ledge, riding a boat, or shoving a block: everything in `who` moves together, then done runs. */
   private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; done: () => void } | null = null;
   private shoving = 0;
+  /** A map has been walked into since this scene began (the first one is where a save was made). */
+  private loaded = false;
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
   private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; sprite?: Sprite; clack: number; jump?: [number, number]; done: () => void } | null = null;
+  /** Seconds of shaking left after a cart lands. */ private jolt = 0;
   private eye: { x: number; y: number; back: boolean } | null = null;
   /** How far each tile is from where a chasing flood starts, worked out as the chase begins. */
   private front: Map<string, number> | null = null;
@@ -317,7 +320,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.map && this.map.file.id !== id) sfx.door();
     if (file.rest && this.map && this.map.file.id !== id) queueMicrotask(() => this.rest(file.name));
     this.map = new WorldMap(withWorks(file, this.flags)); this.works = worksKey(this.flags);
-    resetPlace(file, this.story.actors, this.flags); this.slip = slippery(file); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.front = null;
+    if (this.loaded) resetPlace(file, this.story.actors, this.flags); this.loaded = true; /* not when a saved game opens: his cart, raft or crate must be just where he left it, or he could be stranded */ this.slip = slippery(file); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.front = null;
     this.atmos.setMap(this.map);
     if (id === "thornwick" && raidDue(this.flags)) setTimeout(() => this.raidNow(), 1500);
     if (file.world) { const m = this.map; m.closed = (tx, ty) => closedAt(m, tx, ty, this.flags); }
@@ -1484,13 +1487,13 @@ export class ExploreScene implements Scene, StoryHost {
     const r = this.rail!, end = r.len[r.len.length - 1], top = 150; r.v = Math.max(18, Math.min(r.v + 130 * dt, top, 24 + (end - r.at) * 2.6)); r.at = Math.min(end, r.at + r.v * dt);
     let i = 1; while (i < r.len.length - 1 && r.len[i] < r.at) i++;
     const [ax, ay] = r.pts[i - 1] ?? r.pts[0], [bx, by] = r.pts[i] ?? r.pts[0], k = r.len.length > 1 ? (r.at - r.len[i - 1]) / Math.max(0.01, r.len[i] - r.len[i - 1]) : 1, x = ax + (bx - ax) * k, y = ay + (by - ay) * k, p = this.player;
-    const from = r.jump ? r.len[r.jump[0]] : 0, fly = r.jump ? (r.at - from) / (r.len[r.jump[1]] - from) : -1, air = fly > 0 && fly < 1, up = air ? Math.sin(fly * Math.PI) * 26 : 0; if (air && r.clack < 900) { r.clack = 900; sfx.swing(); } else if (!air && r.clack >= 900) { r.clack = 0; FUNNY.clank(); }
+    const from = r.jump ? r.len[r.jump[0]] : 0, fly = r.jump ? (r.at - from) / (r.len[r.jump[1]] - from) : -1, air = fly > 0 && fly < 1, up = air ? Math.sin(fly * Math.PI) * 26 : 0; if (air && r.clack < 900) { r.clack = 900; sfx.swing(); } else if (!air && r.clack >= 900) { r.clack = 0; FUNNY.clank(); this.jolt = 0.45; }
     if (!air && (r.clack += r.v * dt) > 26) { r.clack = 0; sfx.rail(r.v / top); }
     const sway = Math.sin(r.at * 0.24) * 0.5 * (r.v / top) - up; if (r.sprite) { r.sprite.x = x; r.sprite.y = y + sway; }
     if (r.solo) this.eye = { x, y, back: false };
     else {
       if (Math.abs(bx - ax) > Math.abs(by - ay)) p.facing = bx > ax ? "right" : "left"; else if (by !== ay) p.facing = by > ay ? "down" : "up";
-      p.x = x; p.y = y - 4 + sway; this.trail = []; for (const f of this.followers) if (f.id === "ash") { f.sprite.x = x + (p.facing === "left" ? -5 : 5); f.sprite.y = y - 9 + sway; }
+      p.x = x; p.y = y - 4 + sway; this.trail = []; for (const f of this.followers) if (f.id === "ash") { f.sprite.x = x + (p.facing === "left" ? -3 : 3); f.sprite.y = y - 1 + sway; }
     }
     if (r.at < end) return;
     this.rail = null; if (this.eye) this.eye.back = true;
@@ -1695,8 +1698,10 @@ export class ExploreScene implements Scene, StoryHost {
       for (const f of this.followers) {
         const beast = isBeast(f.look); let [fx, fy] = feetOf(f.sprite.x + (beast ? 2 : 0), f.sprite.y - (beast ? 6 : 0));
         // never stand right behind Lee's head: a follower just north of him steps to his side
-        if (GODLEE && Math.abs(fx - px) < 14 && py - fy > -2 && py - fy < 22) { fx = px + (fx >= px ? 15 : -15); fy = Math.max(fy, py - 4); }
-        place(f.sprite, f.look, fx, fy, f.facing, p.moving);
+        const aboard = !!this.rail && !this.rail.solo; // in the cart with Lee: peering over the front, his feet and his shadow out of sight
+        if (GODLEE && !aboard && Math.abs(fx - px) < 14 && py - fy > -2 && py - fy < 22) { fx = px + (fx >= px ? 15 : -15); fy = Math.max(fy, py - 4); }
+        place(f.sprite, f.look, fx, fy, aboard ? p.facing : f.facing, !aboard && p.moving);
+        const fig = this.figs.get(f.sprite); if (fig?.dog && fig.view.children[0]) fig.view.children[0].visible = !aboard;
       }
       if (GODLEE) this.placePet(px, py, p.facing, p.moving, dt, depth);
       for (const n of this.shown) { const [fx, fy] = feetOf(n.sprite.x, n.sprite.y); place(n.sprite, n.a.look, fx, fy, "down", false); }
@@ -1713,7 +1718,7 @@ export class ExploreScene implements Scene, StoryHost {
     const cy = (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, see.y + ap.y + 9 - vh / 2))) - ap.y;
     // whole SCREEN pixels, not whole map pixels: at zoom 5 map-pixel snapping moved the view in 5 px jumps, and walking
     // diagonally the two axes snapped on different frames, so the screen shook
-    this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom);
+    this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom); if (this.jolt > 0) { this.jolt -= 1 / 60; this.world.y += Math.round(Math.sin(this.jolt * 70) * this.jolt * 14); }
     const airDt = Math.max(0, Math.min(0.1, t - this.airAt)); this.airAt = t;
     const in3d = this.render3d(airDt, t);
     if (!in3d) this.atmos.update(airDt, t, this.game.app.renderer, p, { x: cx, y: cy, w: vw, h: vh });
