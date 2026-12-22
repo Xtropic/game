@@ -296,8 +296,9 @@ export const FOES = {
   nerve: 80,
 };
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
+/** `press`: how much less a well-timed block keeps out for each critter (a well-timed player would otherwise come out healthier for every critter). */
 /** `over`: each level a critter stands above Lee counts as this much of another critter, so League champions don't walk through his last battles. */
-export const TANDEM = { hp: 0.36, hit: 0.34, nerve: 0.31, over: 0.035 };
+export const TANDEM = { hp: 0.38, hit: 0.34, nerve: 0.31, over: 0.035, press: 0.1 };
 /** How much harder a critter's move hits when its owner spends a turn ordering it. */
 export const PET_ORDER = 4.5; // more than a free join-in (PET_FOLLOW x LEE_PET), since Lee gives up his own attack
 /** How hard an equipped critter's join-in hits, against its move made on its own. */
@@ -306,11 +307,13 @@ export const PET_FOLLOW = 2.5;
 export const LEE_PET = 1.2;
 export const MUSTER = GODLEE ? { base: 2, hp: 0.6, hit: 0.35, maxExtra: 0 } : { base: 2, hp: 0.6, hit: 1.0, maxExtra: 2 };
 const SPARE_SPOTS: [number, number][] = [[206, 130], [246, 92], [182, 128], [252, 116], [158, 110], [230, 82]];
+/** How many critters came into the fight at their owners' sides. */
+export const petCount = (units: Unit[]): number => (GODLEE ? units.filter((u) => u.side === "ally" && u.bonded && u.species && u.id !== "ash").length : 0);
 export function muster(units: Unit[]): number {
   const foes = units.filter((u) => u.side === "foe"), takers = units.filter((u) => u.side === "ally" && !u.bonded && !(GODLEE && u.kith)).length; // God Lee: a critter at Lee's side never makes the foes stronger
   // God Lee: equipped critters fight in tandem and take no party place, but they make the side stronger, so the foes
   // grow hardier and hit harder for each one (tuned in tests/unit/critterBalance.test.ts)
-  const pets = GODLEE ? units.filter((u) => u.side === "ally" && u.bonded && u.species && u.id !== "ash").length : 0; // every equipped critter (Mathew 21 Dec: harder the more are equipped)
+  const pets = petCount(units); // every equipped critter (Mathew 21 Dec: harder the more are equipped)
   const lee = units.find((u) => u.id === "rhea")?.level ?? Infinity;
   const pull = pets && pets + TANDEM.over * units.reduce((n, u) => n + (u.side === "ally" && u.bonded && u.species && u.id !== "ash" ? Math.max(0, u.level - lee) : 0), 0);
   if (pets && foes.length) for (const f of foes) { f.maxHp = Math.round(f.maxHp * (1 + TANDEM.hp * pull)); f.hp = f.maxHp; f.weapon *= 1 + TANDEM.hit * pull; }
@@ -669,7 +672,7 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
           } else hit(s, kin, landed, f.amt, ["Follow-up", ...f.tags], ev, rng);
         }
       } else {
-        const brace = braceMult(g) * (g === "perfect" || g === "good" ? party.brace(statsOf(t)) : 1);
+        const brace = (isGood(g) ? Math.min(0.95, braceMult(g) + TANDEM.press * petCount(s.units)) : braceMult(g)) * (g === "perfect" || g === "good" ? party.brace(statsOf(t)) : 1);
         const struck = hit(s, u, t, Math.max(1, Math.round(roll(rng, sk.dmg ?? [1, 1]) * brace * u.weapon * (s.foeDmg ?? 1) * party.power(statsOf(u), statsOf(t), sk.kind === "ranged" ? "ranged" : "melee"))), [], ev, rng, !!(s.spark && sk.pierce));
         if (s.spark && sk.wipe) { let any = false; for (const x of sideOf(s, u.side)) { if (x.states && Object.keys(x.states).length) any = true; delete x.states; x.brittle = 0; } if (any) { ev.push({ t: "reaction", target: u.id, name: "Grey Drain", note: "The grey soaks up the colour of everything Lee set up." }); s.log.push("The grey drains every trick Lee set up."); } }
         if (s.spark && g === "perfect" && alive(struck) && !struck.bonded && alive(u) && sk.kind !== "ranged") { // God Lee: a perfect block turns straight into a counter
