@@ -37,3 +37,5 @@ After merging: run `python3 tools/godlee/part1.py`. Only rooms given `tables` ne
 - `roof=` is ignored on `clanghammer/brickhouse`, `greyford/farmhouse` and `lighthouse/keeper_cottage` too. Repaint maps that use it on those.
 - Odd corners get a drawn box, not a flat square.
 - **Rc-fizz now has boots** (people and battle pictures). `rc-nasrin` is still cut off.
+- `cityart.join(patch=[boxes], swaps=[...])`: covers pale scraps of an older painting with its own cobbles; pictures that appear on an old town once a flag is set.
+- Keep `hue=` small (under about 30) on `clanghammer/brickhouse` and `millhouse`: a big turn catches only the redder bricks and leaves the house two colours.

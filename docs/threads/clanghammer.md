@@ -21,3 +21,11 @@ Little Seam and the lamp girl also have lines for while the Old Workings are col
 
 ## Kind of quest kept here
 The ghost that turns out to be science (`chknock`, "Something is knocking").
+
+## Snooze's jobs, in order
+She offers the Old Workings first, yes or no. `ch.settled` is set when Lee has finished it (and she has thanked him) or turned it down. **Any other job of hers should wait for `ch.settled`.**
+In `tools/godlee/gathering.py`, the `hurtle` sender does. If he turned it down she asks again later; it can be taken at any time.
+
+## Joining this with the Hurtlestone Mine
+Both repaint `public-godlee/painted/clanghammer/ground.webp`: taking either side alone loses something (the mine's stair, or the town's new cobbles and steam). A finished join, with the
+stair painted on top of this version, `gathering.py` waiting for `ch.settled`, and a browser test (`snoozejobs`), is on branch `claude/youthful-cerf-9p3pkj`.

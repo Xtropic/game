@@ -85,6 +85,7 @@ def add(G):
         for aid, lines in people:
             a = by_id[aid]; S[f"send.{p}.{aid}"] = [say(w, t) for w, t in lines] + [sett(**{f"sent.{p}": True})]  # a script, so that Ami's lines are recorded
             a["talk"] = [iff({"stage": open_, "not": [f"{p}.done", f"quest.{p}.1", f"sent.{p}"] + ([f"kd.broken.{ASKS[p]}"] if p in ASKS else [])}, [run(f"send.{p}.{aid}")], a["talk"])]
+            if p == "hurtle" and here("clanghammer"): a["talk"] = [iff({"flag": "ch.settled"}, a["talk"], a["talk"][0]["else"])]  # Snooze's own town first: the mine once that job is finished or turned down
         pinned.insert(0, iff({"stage": [s for s in open_ if int(s[1:]) >= 30], "not": [f"{p}.done", "glNotesFull"]}, [
             n(f"Pinned underneath, a note from {writer}: \"{note}\""), {"add": {"glNotes": 1}}, iff({"atLeast": {"glNotes": 3}}, [sett(glNotesFull=True)])]))
     if pinned: S["hqNews"].extend([sett(glNotes=0, glNotesFull=False), *pinned])  # the three newest: the board is a reminder, not a list of jobs
