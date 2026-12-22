@@ -495,6 +495,7 @@ def build(mid, pats):
     masks = {}
     for k in present:
         m = np.kron((K == k).astype(np.float32), np.ones((lo, lo), np.float32))
+        if k == "ice" and city and "cave" in city: masks[k] = gaussian_filter(m, lo * 0.34); continue  # rounded, but still true to its tiles
         if k in ("plank", "ice"): masks[k] = gaussian_filter(m, lo * 0.08); continue  # built or flat: crisp, exactly on its tiles
         masks[k] = map_coordinates(gaussian_filter(m, lo * 0.3), [wy, wx], order=1, mode="nearest")
         if k == "cloud" and city and not inside: masks[k] *= .02  # the land runs on a little way under the clouds; cityart.under cuts its edge

@@ -157,7 +157,7 @@ export class ExploreScene implements Scene, StoryHost {
   private winds = new Winds(); private windMap = "";
   /** Lee hopping off a ledge, riding a boat, or shoving a block: everything in `who` moves together, then done runs. */
   private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; even?: boolean; done: () => void } | null = null;
-  private shoving = 0; private landed = false;
+  private shoving = 0; private landed: [number, number] | null = null; // which way a boat was going, till they are ashore
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
   private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; who: string; clack: number; jump?: [number, number]; done: () => void } | null = null;
   private eye: { x: number; y: number; back: boolean } | null = null;
@@ -1621,8 +1621,8 @@ export class ExploreScene implements Scene, StoryHost {
     for (const w of g.who) { w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
     if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
     if (g.t < g.dur) return;
-    this.glide = null; if (g.ride) { this.landed = true; for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; } }
-    else if (this.landed) { this.landed = false; this.trail = []; for (const f of this.followers) { f.sprite.x = this.player.x + Math.sign(Math.round(g.dx)) * 9; f.sprite.y = this.player.y + 3; } } // off the boat: they land on the bank with him, not in the water
+    this.glide = null; if (g.ride) { this.landed = [Math.sign(Math.round(g.dx / TILE)), Math.sign(Math.round(g.dy / TILE))]; for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; } }
+    else if (this.landed) { const [lx, ly] = this.landed; this.landed = null; this.trail = []; for (const f of this.followers) { f.sprite.x = this.player.x + lx * 15; f.sprite.y = this.player.y + (lx ? 2 : ly * 14); } } // off the boat: they land on the bank with him, not in the water
     this.lastTile = this.tileKey(); if (g.ride) this.refresh(); this.settled = !!this.map.file.states; g.done(); // whatever waits where he lands starts at once
   }
 
