@@ -51,7 +51,8 @@ await goto("gl-puddlebrook", 14, 17); await settle(); await read();
 await walk("ArrowDown", 700); await settle(); await read();
 await expect("the harbour steps lead to the Harbour", (s) => s.map === "gl-harbour");
 await talkAt(4, 7, "up"); await expect("Old Salt explains the tides", (s) => s.flags?.glHbSalt ?? true);
-await talkAt(10, 6, "up"); await read();
+await goto("gl-in-netloft", 5, 3); await settle(); await read(); await talkAt(5, 2, "right"); await read(); // the lifeboat hat hangs in the net loft now
+await goto("gl-harbour", 28, 9); await settle(); await read();
 await talkAt(28, 9, "down"); await read();
 const f1 = await page.evaluate(() => ({ hat: window.__lull.game.flags["hat.lifeboat"], pools: window.__lull.game.flags.glPools }));
 if (!f1.hat || !f1.pools) fail("harbour finds: " + JSON.stringify(f1)); else console.log("ok: lifeboat hat and rock pools");
@@ -87,9 +88,9 @@ if (!f4) fail("archery"); else console.log("ok: a hit at the archery range");
 await put(15, 18, "down"); await walk("ArrowDown", 500); await settle(); await read();
 await expect("down the stair to Cloudspire", (s) => s.map === "gl-cloudspire");
 // Greyford's Orchards, Clanghammer's Lower Works, Tidewhistle's Mangrove Walk
-// (Tidewhistle's hat hangs inside the reef keeper's hut since the houses got rooms; the test still looked for it on the doorstep, 22 December)
+// (three hats moved indoors when the houses got rooms; the test still looked for them on the doorsteps, 22 December)
 for (const [stage, town, from, dir, district, back, hatAt, hat, room] of [
-  ["g33", "gl-greyvillage", [11, 1], "ArrowUp", "gl-orchard", [15, 20], [23, 5, "up"], "hat.orchard"],
+  ["g33", "gl-greyvillage", [11, 1], "ArrowUp", "gl-orchard", [15, 20], [5, 2, "right"], "hat.orchard", "gl-in-ciderbarn"],
   ["g34", "gl-clanghammer", [15, 20], "ArrowDown", "gl-lowerworks", [15, 1], [29, 17, "up"], "hat.foundry"],
   ["g42", "gl-tidewhistle", [32, 12], "ArrowRight", "gl-mangroves", [1, 10], [4, 2, "right"], "hat.tidewhistle", "gl-in-reefhut"],
   ["g51", "gl-emberglen", [32, 11], "ArrowRight", "gl-blacksand", [1, 10], [31, 12, "down"], "hat.emberglen"],
