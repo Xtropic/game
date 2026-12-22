@@ -452,6 +452,7 @@
   "sunmarch-saffron": "Laleh the spice-seller",
   "sunmarch-soupman": "Karim, who sells soup",
   "sunmarch-counter": "Grandfather Homayun, who sits in the middle",
+  "sunmarch-mirab2": "Behrooz, the water-master",
   "sunmarch-knots": "Bibi Mahin the carpet-mender",
   "sunmarch-carpetkid": "Sohrab, who is under a carpet",
   "sunmarch-tapper": "Javad, who taps",
@@ -493,7 +494,7 @@
   "sunmarch-librarian": "Khanom Dana, who minds the books",
   "sunmarch-reader": "Omid, who has read the end first",
   "sunmarch-teacher": "Mistress Farzaneh, who teaches numbers",
-  "sunmarch-pupil": "Kaveh the small, doing sums",
+  "sunmarch-pupil": "Arash the small, doing sums",
   "sunmarch-yahya": "Master Yahya the paper maker",
   "sunmarch-lensgrinder": "Haytham, who bends light",
   "sunmarch-dialman": "Iraj, who sweeps the sundial",
@@ -503,7 +504,7 @@
   "sunmarch-gardener2": "Baba Rahim, who waters in straight lines",
   "sunmarch-arguer1": "A scholar",
   "sunmarch-arguer2": "Another scholar",
-  "sunmarch-bird": "Shirin, folding",
+  "sunmarch-bird": "Taraneh, folding",
   "sunmarch-darya": "Darya, who sells water",
   "sunmarch-gatewatch": "Captain Bahador of the gate",
   "sunmarch-wallman": "Old Shapur, who watches the dunes",
@@ -531,7 +532,7 @@
   "sunmarch-doctor": "Doctor Mehri, camel doctor",
   "sunmarch-writer": "Faramarz, who writes other people's letters",
   "pouri": "Pouri",
-  "q-smjars-2-find": "A clay cup by the fountain",
+  "q-smjars-2-find": "The spout by the trough",
   "q-smshadow-1-find": "Tiny writing on the sundial",
   "q-smshadow-3-find": "A brick with a sun on it",
   "q-smshadow-4-find": "The brass rings on the terrace",
@@ -5870,6 +5871,9 @@
      "then": [
       {
        "run": "send.morning.azar"
+      },
+      {
+       "run": "azarGo"
       }
      ],
      "else": [
@@ -5925,6 +5929,296 @@
     ]
    },
    "name": "A Sunmarcher"
+  },
+  {
+   "id": "azar-meets",
+   "map": "gl-sunmarch",
+   "x": 4,
+   "y": 10,
+   "look": "azar",
+   "talk": [],
+   "when": {
+    "flag": "azar.meets"
+   },
+   "name": "Speedy Azar"
+  },
+  {
+   "id": "sm3",
+   "map": "gl-sunmarch",
+   "x": 13,
+   "y": 9,
+   "look": "sm-woman1",
+   "talk": [
+    {
+     "say": "sunfolk",
+     "text": "\"I'm fourteenth in the queue. For an empty well. I like to be early.\""
+    }
+   ],
+   "when": {
+    "stage": "g61"
+   },
+   "name": "A Sunmarcher"
+  },
+  {
+   "id": "sm4",
+   "map": "gl-sunmarch",
+   "x": 17,
+   "y": 9,
+   "look": "sm-elder3",
+   "talk": [
+    {
+     "say": "sunfolk",
+     "text": "\"My jug's not empty. It's got a spider in it. She's called Bahar.\""
+    }
+   ],
+   "when": {
+    "stage": "g61"
+   },
+   "name": "A Sunmarcher"
+  },
+  {
+   "id": "sm5",
+   "map": "gl-sunmarch",
+   "x": 13,
+   "y": 9,
+   "look": "sm-woman1",
+   "talk": [
+    {
+     "say": "",
+     "text": "SPLASH."
+    },
+    {
+     "say": "sunfolk",
+     "text": "\"Sorry! No, I'm not. I'm not sorry at all!\""
+    },
+    {
+     "say": "",
+     "text": "Charlee is completely soaked. It is the best day of his life."
+    }
+   ],
+   "when": {
+    "stage": "g62"
+   },
+   "name": "A very wet Sunmarcher"
+  },
+  {
+   "id": "sm6",
+   "map": "gl-sunmarch",
+   "x": 17,
+   "y": 9,
+   "look": "sm-elder3",
+   "talk": [
+    {
+     "say": "sunfolk",
+     "text": "\"Bahar's had to move out. She's got a lovely view from the bucket.\""
+    }
+   ],
+   "when": {
+    "stage": "g62"
+   },
+   "name": "A wet Sunmarcher"
+  },
+  {
+   "id": "sm7",
+   "map": "gl-sunmarch",
+   "x": 14,
+   "y": 12,
+   "look": "sm-kid3",
+   "talk": [
+    {
+     "say": "sunfolk",
+     "text": "\"I jumped in the puddle. Then I jumped in it again. There's nothing wrong with doing a thing twice.\""
+    }
+   ],
+   "when": {
+    "stage": "g62"
+   },
+   "name": "A small, dripping Sunmarcher"
+  },
+  {
+   "id": "sm-jugs1",
+   "map": "gl-sunmarch",
+   "x": 12,
+   "y": 9,
+   "look": "sm-jars",
+   "talk": [
+    {
+     "if": {
+      "flag": "glQanat"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Full to the top, and wobbling."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Empty jugs, standing in a queue all by themselves."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g61",
+     "g62"
+    ]
+   },
+   "name": "Water jugs"
+  },
+  {
+   "id": "sm-jugs2",
+   "map": "gl-sunmarch",
+   "x": 18,
+   "y": 10,
+   "look": "sm-jars",
+   "talk": [
+    {
+     "if": {
+      "flag": "glQanat"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Somebody has filled every jug, and then the bucket, and then a hat."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Seven empty jugs. The last one has a note on it: BACK IN A MINUTE. It's very faded."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g61",
+     "g62"
+    ]
+   },
+   "name": "Water jugs"
+  },
+  {
+   "id": "sm-road1",
+   "map": "gl-sunmarch",
+   "x": 5,
+   "y": 8,
+   "look": "sm-camel4",
+   "talk": [
+    {
+     "say": "",
+     "text": "The camel looks at Lee as if he's late."
+    }
+   ],
+   "name": "A camel having a sit"
+  },
+  {
+   "id": "sm-road2",
+   "map": "gl-sunmarch",
+   "x": 8,
+   "y": 17,
+   "look": "sm-camel2",
+   "talk": [
+    {
+     "say": "",
+     "text": "This camel has eaten somebody's shopping list. It looks as if it's still reading it."
+    }
+   ],
+   "name": "A thoughtful camel"
+  },
+  {
+   "id": "sm-road3",
+   "map": "gl-sunmarch",
+   "x": 6,
+   "y": 12,
+   "look": "sm-woman3",
+   "talk": [
+    {
+     "if": {
+      "flag": "glQanat"
+     },
+     "then": [
+      {
+       "say": "sunfolk",
+       "text": "\"You've come on a good day. You've come on the BEST day.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "sunfolk",
+       "text": "\"Mind the sand. It gets in your shoes. Then it gets in your bed. Then it IS your bed.\""
+      }
+     ]
+    }
+   ],
+   "name": "A Sunmarcher"
+  },
+  {
+   "id": "qn1",
+   "map": "gl-qanat",
+   "x": 12,
+   "y": 2,
+   "look": "scout",
+   "talk": [
+    {
+     "say": "",
+     "text": "He's got three aces. There are only four in the pack, and his friend has got two of them."
+    }
+   ],
+   "when": {
+    "stage": "g61"
+   },
+   "name": "A grey trooper"
+  },
+  {
+   "id": "qn3",
+   "map": "gl-qanat",
+   "x": 14,
+   "y": 4,
+   "look": "scout",
+   "talk": [
+    {
+     "say": "",
+     "text": "He's got two aces as well. Something funny is going on in this game."
+    }
+   ],
+   "when": {
+    "stage": "g61"
+   },
+   "name": "A grey trooper"
+  },
+  {
+   "id": "qn2",
+   "map": "gl-qanat",
+   "x": 14,
+   "y": 2,
+   "look": "grit",
+   "talk": [],
+   "when": {
+    "stage": "g61"
+   },
+   "name": "Corporal Grit"
+  },
+  {
+   "id": "dn1",
+   "map": "gl-sm-dunes",
+   "x": 17,
+   "y": 6,
+   "look": "azar",
+   "talk": [],
+   "name": "Speedy Azar"
+  },
+  {
+   "id": "dn2",
+   "map": "gl-sm-dunes",
+   "x": 13,
+   "y": 6,
+   "look": "kade",
+   "talk": [],
+   "name": "Kade"
   },
   {
    "id": "sm2",
@@ -12806,7 +13100,7 @@
      "run": "inGardenHouse"
     }
    ],
-   "name": "Shirin the seed-keeper"
+   "name": "Parisa the seed-keeper"
   },
   {
    "id": "in-rope",
@@ -39469,7 +39763,7 @@
              },
              "then": [
               {
-               "choose": "Go and tell Behrooz it worked. He's still up on the wall, listening.",
+               "choose": "Go and tell Behrooz it worked. He's by the fountain, at the bottom of the Grand Bazaar.",
                "options": [
                 {
                  "label": "I'm on it",
@@ -39494,7 +39788,7 @@
                },
                "then": [
                 {
-                 "choose": "Tell three streets it's their turn for water: Nader the baker (Grand Bazaar, left), Bibi Gol (the Lanes, left), and Baba Rahim the gardener (Observatory Quarter).",
+                 "choose": "Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (a pot on her sign, the Lanes, left), and Nader the baker (a loaf on his sign, Grand Bazaar, left).",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -39544,7 +39838,7 @@
                    },
                    "then": [
                     {
-                     "choose": "Fill a cup at the four-ways fountain, in the middle of the bottom of the Grand Bazaar.",
+                     "choose": "Fill a cup with new water, for Behrooz. The camels' trough at the Caravan Gate has a spout, near the dark tent.",
                      "options": [
                       {
                        "label": "I'm on it",
@@ -39589,7 +39883,7 @@
                      ],
                      "else": [
                       {
-                       "toast": "Go and tell Behrooz it worked. He's still up on the wall, listening."
+                       "toast": "Go and tell Behrooz it worked. He's by the fountain, at the bottom of the Grand Bazaar."
                       }
                      ]
                     }
@@ -39750,7 +40044,7 @@
    "map": "gl-sm-bazaar",
    "x": 24,
    "y": 16,
-   "look": "sm-elder1",
+   "look": "sm-elder2",
    "talk": [
     {
      "if": {
@@ -39865,6 +40159,72 @@
    "name": "Grandfather Homayun, who sits in the middle"
   },
   {
+   "id": "sunmarch-mirab2",
+   "map": "gl-sm-bazaar",
+   "x": 22,
+   "y": 29,
+   "look": "sm-elder1",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.sunmarch"
+     },
+     "then": [
+      {
+       "say": "sunmarch-mirab2",
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.smjars.5",
+        "not": [
+         "quest.smjars.6"
+        ]
+       },
+       "then": [
+        {
+         "say": "sunmarch-mirab2",
+         "text": "\"Hush. Listen. Hear that? Jars. Filling up. All over the city.\""
+        },
+        {
+         "say": "sunmarch-mirab2",
+         "text": "\"It's a funny thing about water. Everybody grabs, and there isn't enough. Everybody takes a turn, and there's some left over.\""
+        },
+        {
+         "say": "sunmarch-mirab2",
+         "text": "\"You came up all those steps, boy. Nobody else did. If you ever light that great lamp of yours for US, we'll come. And I'll bring the water. Cold. For everybody.\""
+        },
+        {
+         "set": {
+          "quest.smjars.6": true
+         }
+        },
+        {
+         "toast": "Go back to Pouri the trader."
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "A little copper bowl is floating in the fountain. It fills, slowly, slowly, and sinks. Bloop."
+        },
+        {
+         "say": "sunmarch-mirab2",
+         "text": "\"That's the potters' turn over. Next! ...Forty years I've done this. I'd forgotten how much I like the bloop.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "quest.smjars.4"
+   },
+   "name": "Behrooz, the water-master"
+  },
+  {
    "id": "sunmarch-knots",
    "map": "gl-sm-bazaar",
    "x": 6,
@@ -39878,7 +40238,7 @@
      "then": [
       {
        "say": "sunmarch-knots",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -39984,9 +40344,9 @@
   {
    "id": "sunmarch-carpetkid",
    "map": "gl-sm-bazaar",
-   "x": 17,
-   "y": 29,
-   "look": "sm-kid2",
+   "x": 19,
+   "y": 27,
+   "look": "sm-carpetkid",
    "talk": [
     {
      "say": "",
@@ -40013,7 +40373,7 @@
      "then": [
       {
        "say": "sunmarch-tapper",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -40052,7 +40412,7 @@
      "then": [
       {
        "say": "sunmarch-melonman",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -40095,7 +40455,7 @@
      "then": [
       {
        "say": "sunmarch-shopper",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -40144,7 +40504,7 @@
      "then": [
       {
        "say": "sunmarch-carpetman",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -40183,7 +40543,7 @@
      "then": [
       {
        "say": "sunmarch-spicer",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -40233,7 +40593,7 @@
      "then": [
       {
        "say": "sunmarch-teapourer",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -40268,7 +40628,7 @@
      "then": [
       {
        "say": "sunmarch-teaguest2",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -40299,7 +40659,7 @@
      "then": [
       {
        "say": "sunmarch-teaguest3",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -40326,7 +40686,7 @@
      "then": [
       {
        "say": "sunmarch-teaguest4",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -40353,7 +40713,7 @@
      "then": [
       {
        "say": "sunmarch-potter",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -40470,121 +40830,140 @@
      "then": [
       {
        "say": "sunmarch-baker",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "quest.smjars.4",
-        "not": [
-         "quest.smjars.5",
-         "quest.smjars.4.0"
-        ]
+        "flag": "sunmarch.done",
+        "not": "heard.baker"
        },
        "then": [
         {
          "say": "sunmarch-baker",
-         "text": "\"Four bloops? For us? I thought the big houses would take it all!\""
-        },
-        {
-         "say": "sunmarch-baker",
-         "text": "\"I'll only need three. No, really. Give one to the camels. They've been very good about it.\""
+         "text": "\"Behrooz sinks his bowl, and I knead my dough. Bloop, thump. Bloop, thump. We're nearly a band.\""
         },
         {
          "set": {
-          "quest.smjars.4.0": true
+          "heard.baker": true
          }
-        },
+        }
+       ],
+       "else": [
         {
          "if": {
-          "flag": [
-           "quest.smjars.4.0",
-           "quest.smjars.4.1",
-           "quest.smjars.4.2"
+          "flag": "quest.smjars.4",
+          "not": [
+           "quest.smjars.5",
+           "quest.smjars.4.0"
           ]
          },
          "then": [
           {
+           "say": "sunmarch-baker",
+           "text": "\"Four bloops? For us? I thought the big houses would take it all!\""
+          },
+          {
+           "say": "sunmarch-baker",
+           "text": "\"I'll only need three. No, really. Give one to the camels. They've been very good about it.\""
+          },
+          {
            "set": {
-            "quest.smjars.5": true
+            "quest.smjars.4.0": true
            }
           },
           {
-           "toast": "Go and tell Behrooz it worked. He's still up on the wall, listening."
-          }
-         ],
-         "else": [
-          {
            "if": {
-            "flag": "quest.smjars.4.1"
+            "flag": [
+             "quest.smjars.4.0",
+             "quest.smjars.4.1",
+             "quest.smjars.4.2"
+            ]
            },
            "then": [
             {
-             "if": {
-              "flag": "quest.smjars.4.2"
-             },
-             "then": [
-              {
-               "toast": "Good! Still to go: ."
-              }
-             ],
-             "else": [
-              {
-               "toast": "Good! Still to go: Baba Rahim."
-              }
-             ]
+             "set": {
+              "quest.smjars.5": true
+             }
+            },
+            {
+             "toast": "Go and tell Behrooz it worked. He's by the fountain, at the bottom of the Grand Bazaar."
             }
            ],
            "else": [
             {
              "if": {
-              "flag": "quest.smjars.4.2"
+              "flag": "quest.smjars.4.1"
              },
              "then": [
               {
-               "toast": "Good! Still to go: Bibi Gol."
+               "if": {
+                "flag": "quest.smjars.4.2"
+               },
+               "then": [
+                {
+                 "toast": "Good! Still to go: ."
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Good! Still to go: Baba Rahim."
+                }
+               ]
               }
              ],
              "else": [
               {
-               "toast": "Good! Still to go: Bibi Gol and Baba Rahim."
+               "if": {
+                "flag": "quest.smjars.4.2"
+               },
+               "then": [
+                {
+                 "toast": "Good! Still to go: Bibi Gol."
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Good! Still to go: Bibi Gol and Baba Rahim."
+                }
+               ]
               }
              ]
             }
            ]
           }
-         ]
-        }
-       ],
-       "else": [
-        {
-         "choose": "Nader sells pebble bread, still hot and still bumpy. Buy something?",
-         "options": [
+         ],
+         "else": [
           {
-           "label": "Look at what's for sale",
-           "do": [
+           "choose": "Nader sells pebble bread, still hot and still bumpy. Buy something?",
+           "options": [
             {
-             "shop": "gl-pebble"
-            }
-           ]
-          },
-          {
-           "label": "Just chat",
-           "do": [
-            {
-             "say": "sunmarch-baker",
-             "text": "\"No tray! I throw the dough onto hot pebbles. Hundreds of them. That's how the bread gets its bumps.\""
+             "label": "Look at what's for sale",
+             "do": [
+              {
+               "shop": "gl-pebble"
+              }
+             ]
             },
             {
-             "say": "sunmarch-baker",
-             "text": "\"Pick the stones out before you eat it. My uncle didn't. He rattled till Friday.\""
+             "label": "Just chat",
+             "do": [
+              {
+               "say": "sunmarch-baker",
+               "text": "\"No tray! I throw the dough onto hot pebbles. Hundreds of them. That's how the bread gets its bumps.\""
+              },
+              {
+               "say": "sunmarch-baker",
+               "text": "\"Pick the stones out before you eat it. My uncle didn't. He rattled till Friday.\""
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
             }
            ]
-          },
-          {
-           "label": "Not now",
-           "do": []
           }
          ]
         }
@@ -40610,7 +40989,7 @@
      "then": [
       {
        "say": "sunmarch-weigher",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -40751,7 +41130,7 @@
      "then": [
       {
        "say": "sunmarch-copper",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -41066,7 +41445,7 @@
      "then": [
       {
        "say": "sunmarch-shade",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -41165,7 +41544,7 @@
      "then": [
       {
        "say": "sunmarch-lost",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -41222,7 +41601,7 @@
      "then": [
       {
        "say": "sunmarch-sweeper",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -41297,7 +41676,7 @@
      "then": [
       {
        "say": "sunmarch-lemon",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -41328,7 +41707,7 @@
      "then": [
       {
        "say": "sunmarch-courtgran",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -41471,7 +41850,7 @@
      "then": [
       {
        "say": "sunmarch-mending",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -41502,7 +41881,7 @@
      "then": [
       {
        "say": "sunmarch-catlady",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -41537,7 +41916,7 @@
      "then": [
       {
        "say": "sunmarch-badgir",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -41658,7 +42037,7 @@
      "then": [
       {
        "say": "sunmarch-rosemaker",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -41810,108 +42189,127 @@
      "then": [
       {
        "say": "sunmarch-bibigol",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "quest.smjars.4",
-        "not": [
-         "quest.smjars.5",
-         "quest.smjars.4.1"
-        ]
+        "flag": "sunmarch.done",
+        "not": "heard.bibigol"
        },
        "then": [
         {
          "say": "sunmarch-bibigol",
-         "text": "\"Behrooz is DOWN? Off the WALL? Has he eaten?\""
-        },
-        {
-         "say": "",
-         "text": "She fills a jar with water, and then a much bigger one with soup."
+         "text": "\"Behrooz comes to dinner every night now. Three bowls! He says he can hear the rice cooking.\""
         },
         {
          "set": {
-          "quest.smjars.4.1": true
+          "heard.bibigol": true
          }
-        },
+        }
+       ],
+       "else": [
         {
          "if": {
-          "flag": [
-           "quest.smjars.4.0",
-           "quest.smjars.4.1",
-           "quest.smjars.4.2"
+          "flag": "quest.smjars.4",
+          "not": [
+           "quest.smjars.5",
+           "quest.smjars.4.1"
           ]
          },
          "then": [
           {
+           "say": "sunmarch-bibigol",
+           "text": "\"Behrooz is DOWN? Off the WALL? Has he eaten?\""
+          },
+          {
+           "say": "",
+           "text": "She fills a jar with water, and then a much bigger one with soup."
+          },
+          {
            "set": {
-            "quest.smjars.5": true
+            "quest.smjars.4.1": true
            }
           },
           {
-           "toast": "Go and tell Behrooz it worked. He's still up on the wall, listening."
-          }
-         ],
-         "else": [
-          {
            "if": {
-            "flag": "quest.smjars.4.0"
+            "flag": [
+             "quest.smjars.4.0",
+             "quest.smjars.4.1",
+             "quest.smjars.4.2"
+            ]
            },
            "then": [
             {
-             "if": {
-              "flag": "quest.smjars.4.2"
-             },
-             "then": [
-              {
-               "toast": "Good! Still to go: ."
-              }
-             ],
-             "else": [
-              {
-               "toast": "Good! Still to go: Baba Rahim."
-              }
-             ]
+             "set": {
+              "quest.smjars.5": true
+             }
+            },
+            {
+             "toast": "Go and tell Behrooz it worked. He's by the fountain, at the bottom of the Grand Bazaar."
             }
            ],
            "else": [
             {
              "if": {
-              "flag": "quest.smjars.4.2"
+              "flag": "quest.smjars.4.0"
              },
              "then": [
               {
-               "toast": "Good! Still to go: Nader the baker."
+               "if": {
+                "flag": "quest.smjars.4.2"
+               },
+               "then": [
+                {
+                 "toast": "Good! Still to go: ."
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Good! Still to go: Baba Rahim."
+                }
+               ]
               }
              ],
              "else": [
               {
-               "toast": "Good! Still to go: Nader the baker and Baba Rahim."
+               "if": {
+                "flag": "quest.smjars.4.2"
+               },
+               "then": [
+                {
+                 "toast": "Good! Still to go: Nader the baker."
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Good! Still to go: Nader the baker and Baba Rahim."
+                }
+               ]
               }
              ]
             }
            ]
           }
+         ],
+         "else": [
+          {
+           "say": "sunmarch-bibigol",
+           "text": "\"Sit! Eat! You're too thin. The dog's too thin. Everybody's too thin.\""
+          },
+          {
+           "say": "sunmarch-bibigol",
+           "text": "\"The best bit of the rice is the crunchy bit at the bottom of the pot. Families have fallen out over it. Here. Quick. Before my sister sees.\""
+          },
+          {
+           "heal": true
+          },
+          {
+           "say": "",
+           "text": "Lee eats it. It's the best thing that has ever happened to rice. Everyone feels better."
+          }
          ]
-        }
-       ],
-       "else": [
-        {
-         "say": "sunmarch-bibigol",
-         "text": "\"Sit! Eat! You're too thin. The dog's too thin. Everybody's too thin.\""
-        },
-        {
-         "say": "sunmarch-bibigol",
-         "text": "\"The best bit of the rice is the crunchy bit at the bottom of the pot. Families have fallen out over it. Here. Quick. Before my sister sees.\""
-        },
-        {
-         "heal": true
-        },
-        {
-         "say": "",
-         "text": "Lee eats it. It's the best thing that has ever happened to rice. Everyone feels better."
         }
        ]
       }
@@ -41934,7 +42332,7 @@
      "then": [
       {
        "say": "sunmarch-chessman",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -42079,7 +42477,7 @@
      "then": [
       {
        "say": "sunmarch-chessbro",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -42106,7 +42504,7 @@
      "then": [
       {
        "say": "sunmarch-poet",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -42137,7 +42535,7 @@
      "then": [
       {
        "say": "sunmarch-bathman",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -42185,7 +42583,7 @@
      "then": [
       {
        "say": "sunmarch-lute",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -42567,7 +42965,7 @@
      "then": [
       {
        "say": "sunmarch-mahvash",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -42791,7 +43189,7 @@
      "then": [
       {
        "say": "sunmarch-starclerk",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -42830,7 +43228,7 @@
      "then": [
       {
        "say": "sunmarch-librarian",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -42850,7 +43248,7 @@
   {
    "id": "sunmarch-reader",
    "map": "gl-in-sunmarch-library",
-   "x": 8,
+   "x": 6,
    "y": 4,
    "look": "sm-kid2",
    "talk": [
@@ -42875,7 +43273,7 @@
      "then": [
       {
        "say": "sunmarch-teacher",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -43042,7 +43440,7 @@
                },
                "then": [
                 {
-                 "choose": "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate).",
+                 "choose": "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (a horse on the sign, the Lanes, left), and the letter-writer (a letter on the sign, Caravan Gate, in the middle).",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -43184,7 +43582,7 @@
                  }
                 },
                 {
-                 "toast": "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (the Lanes), and the letter-writer (Caravan Gate)."
+                 "toast": "Find the three missing numbers: ask Madam Roshan at the scales (Grand Bazaar), Old Rostam at the chess board (a horse on the sign, the Lanes, left), and the letter-writer (a letter on the sign, Caravan Gate, in the middle)."
                 }
                ]
               },
@@ -43225,7 +43623,7 @@
      "text": "\"A sad face. I love pomegranates.\""
     }
    ],
-   "name": "Kaveh the small, doing sums"
+   "name": "Arash the small, doing sums"
   },
   {
    "id": "sunmarch-yahya",
@@ -43241,7 +43639,7 @@
      "then": [
       {
        "say": "sunmarch-yahya",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -43295,7 +43693,7 @@
      "then": [
       {
        "say": "sunmarch-lensgrinder",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -43353,7 +43751,7 @@
      "then": [
       {
        "say": "sunmarch-dialman",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -43388,7 +43786,7 @@
      "then": [
       {
        "say": "sunmarch-gazer",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -43462,7 +43860,7 @@
            "then": [
             {
              "say": "sunmarch-gazer",
-             "text": "\"Two clear nights! I can see all my stars again. I said good evening to each of them.\""
+             "text": "\"No grey ship tonight! I'll see all my stars again. I'm going to say good evening to every single one.\""
             }
            ],
            "else": [
@@ -43478,7 +43876,7 @@
       },
       {
        "say": "sunmarch-gazer",
-       "text": "\"Do you know the stars called Aldebaran, and Altair, and Deneb? Those are OUR words. \"The follower.\" \"The flying one.\" \"The tail.\"\""
+       "text": "\"Do you know the stars called Aldebaran, and Altair, and Deneb? Those are old desert words. \"The follower.\" \"The flying one.\" \"The tail.\"\""
       },
       {
        "say": "sunmarch-gazer",
@@ -43503,7 +43901,7 @@
      "then": [
       {
        "say": "sunmarch-sleeper",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -43530,7 +43928,7 @@
      "then": [
       {
        "say": "sunmarch-dryer",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -43561,7 +43959,7 @@
      "then": [
       {
        "say": "sunmarch-gardener2",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -43602,7 +44000,7 @@
            }
           },
           {
-           "toast": "Go and tell Behrooz it worked. He's still up on the wall, listening."
+           "toast": "Go and tell Behrooz it worked. He's by the fountain, at the bottom of the Grand Bazaar."
           }
          ],
          "else": [
@@ -43691,7 +44089,7 @@
      "then": [
       {
        "say": "sunmarch-arguer1",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -43722,7 +44120,7 @@
      "then": [
       {
        "say": "sunmarch-arguer2",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -43747,7 +44145,7 @@
      "text": "\"I'm folding a hundred birds. This is a hundred and four. I can't stop.\""
     }
    ],
-   "name": "Shirin, folding"
+   "name": "Taraneh, folding"
   },
   {
    "id": "sunmarch-obboard",
@@ -44134,7 +44532,7 @@
      "then": [
       {
        "say": "sunmarch-darya",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -44426,7 +44824,7 @@
      "then": [
       {
        "say": "sunmarch-gatewatch",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -44457,105 +44855,124 @@
      "then": [
       {
        "say": "sunmarch-wallman",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
       {
        "if": {
-        "stage": [
-         "g109",
-         "g110"
-        ]
+        "flag": "sunmarch.done",
+        "not": "heard.wallman"
        },
        "then": [
         {
          "say": "sunmarch-wallman",
-         "text": "\"Nothing up there but birds. I count those now. They're much harder. They won't keep still.\""
+         "text": "\"It's quiet up here without Behrooz. He moaned all day long. I do miss it.\""
+        },
+        {
+         "set": {
+          "heard.wallman": true
+         }
         }
        ],
        "else": [
         {
          "if": {
           "stage": [
-           "g72",
-           "g73",
-           "g74",
-           "g75",
-           "g76",
-           "g77",
-           "g78",
-           "g79",
-           "g80",
-           "g81",
-           "g82",
-           "g83",
-           "g84",
-           "g85",
-           "g86",
-           "g87",
-           "g88",
-           "g89",
-           "g90",
-           "g91",
-           "g92",
-           "g93",
-           "g94",
-           "g95",
-           "g96",
-           "g97",
-           "g98",
-           "g99",
-           "g100",
-           "g101",
-           "g102",
-           "g103",
-           "g104",
-           "g105",
-           "g106",
-           "g107",
-           "g108"
+           "g109",
+           "g110"
           ]
          },
          "then": [
           {
            "say": "sunmarch-wallman",
-           "text": "\"Every grey ship I ever counted went over last night, going west. I ran out of fingers. Then I ran out of toes.\""
+           "text": "\"Nothing up there but birds. I count those now. They're much harder. They won't keep still.\""
           }
          ],
          "else": [
           {
            "if": {
-            "flag": "glQanat"
+            "stage": [
+             "g72",
+             "g73",
+             "g74",
+             "g75",
+             "g76",
+             "g77",
+             "g78",
+             "g79",
+             "g80",
+             "g81",
+             "g82",
+             "g83",
+             "g84",
+             "g85",
+             "g86",
+             "g87",
+             "g88",
+             "g89",
+             "g90",
+             "g91",
+             "g92",
+             "g93",
+             "g94",
+             "g95",
+             "g96",
+             "g97",
+             "g98",
+             "g99",
+             "g100",
+             "g101",
+             "g102",
+             "g103",
+             "g104",
+             "g105",
+             "g106",
+             "g107",
+             "g108"
+            ]
            },
            "then": [
             {
              "say": "sunmarch-wallman",
-             "text": "\"They've gone north, over the pass. I counted three out. I didn't count any back.\""
+             "text": "\"Every grey ship I ever counted went over last night, going west. I ran out of fingers. Then I ran out of toes.\""
             }
            ],
            "else": [
             {
-             "say": "sunmarch-wallman",
-             "text": "\"Three of them, on Tuesday. Grey ships, right over the mountains. They let something down on a rope. Next morning, no water.\""
+             "if": {
+              "flag": "glQanat"
+             },
+             "then": [
+              {
+               "say": "sunmarch-wallman",
+               "text": "\"It's gone! North, over the pass. It didn't even wave. I waved. I've been brought up properly.\""
+              }
+             ],
+             "else": [
+              {
+               "say": "sunmarch-wallman",
+               "text": "\"A grey ship sat over the mountains for a whole week. It let something down on a rope. And then, no water.\""
+              }
+             ]
             }
            ]
           }
          ]
+        },
+        {
+         "say": "sunmarch-wallman",
+         "text": "\"Listen. On a hot dry day, when the sand slides, that big dune SINGS. Mmmmmmm. Deep, like a giant humming.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Is it a monster?\""
+        },
+        {
+         "say": "sunmarch-wallman",
+         "text": "\"It's just sand! Millions of round grains, all rubbing past each other at once. I used to be scared. Now I hum along.\""
         }
        ]
-      },
-      {
-       "say": "sunmarch-wallman",
-       "text": "\"Listen. On a hot dry day, when the sand slides, that big dune SINGS. Mmmmmmm. Deep, like a giant humming.\""
-      },
-      {
-       "say": "rhea",
-       "text": "\"Is it a monster?\""
-      },
-      {
-       "say": "sunmarch-wallman",
-       "text": "\"It's just sand! Millions of round grains, all rubbing past each other at once. I used to be scared. Now I hum along.\""
       }
      ]
     }
@@ -44576,170 +44993,149 @@
      "then": [
       {
        "say": "sunmarch-mirab",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "quest.smjars.5",
+        "flag": "quest.smjars.3",
         "not": [
-         "quest.smjars.6"
+         "quest.smjars.4"
         ]
        },
        "then": [
         {
-         "say": "sunmarch-mirab",
-         "text": "\"Hush. Listen. Hear that? Jars. Filling up. All over the city.\""
+         "say": "",
+         "text": "He sips it. He shuts his eyes. He doesn't say anything at all."
         },
         {
          "say": "sunmarch-mirab",
-         "text": "\"It's a funny thing about water. Everybody grabs, and there isn't enough. Everybody takes a turn, and there's some left over.\""
+         "text": "\"Mountain water. ...Right. RIGHT! Where's my bowl?\""
+        },
+        {
+         "say": "",
+         "text": "It's a little copper bowl, with a tiny hole in the bottom. He floats it in a bucket. It fills up, slowly, slowly... and sinks. Bloop."
         },
         {
          "say": "sunmarch-mirab",
-         "text": "\"You came up all those steps, boy. Twice. If you ever light that great lamp of yours for US, we'll come. And I'll bring the water. Cold. For everybody.\""
+         "text": "\"One bloop, one turn. That's how we've always shared the water. Nobody can argue with a bowl. We've got twelve bloops before dark, and three thirsty streets.\""
         },
         {
-         "set": {
-          "quest.smjars.6": true
-         }
-        },
-        {
-         "toast": "Go back to Pouri the trader."
+         "choose": "Three streets, twelve bloops, and everybody gets the same. How many each?",
+         "options": [
+          {
+           "label": "3",
+           "do": [
+            {
+             "say": "sunmarch-mirab",
+             "text": "\"Hmm. Then somebody goes thirsty, or we run out of bloops. Share twelve out between three.\""
+            }
+           ]
+          },
+          {
+           "label": "12",
+           "do": [
+            {
+             "say": "sunmarch-mirab",
+             "text": "\"Hmm. Then somebody goes thirsty, or we run out of bloops. Share twelve out between three.\""
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "do": [
+            {
+             "say": "sunmarch-mirab",
+             "text": "\"Four each! Twelve shared by three. Now go and tell them it's their turn. Tell them there's no need to push.\""
+            },
+            {
+             "say": "sunmarch-mirab",
+             "text": "\"I'll be at the big fountain, in the bazaar. That's where the bowl goes.\""
+            },
+            {
+             "say": "",
+             "text": "He picks up his chair. He looks at the steps for a moment. Then he goes down them."
+            },
+            {
+             "fade": "Down off the wall, at last."
+            },
+            {
+             "set": {
+              "quest.smjars.4": true
+             }
+            },
+            {
+             "toast": "Tell three streets it's their turn for water: Baba Rahim the gardener (Observatory Quarter), Bibi Gol (a pot on her sign, the Lanes, left), and Nader the baker (a loaf on his sign, Grand Bazaar, left)."
+            }
+           ]
+          }
+         ]
         }
        ],
        "else": [
         {
          "if": {
-          "flag": "quest.smjars.3",
+          "flag": "quest.smjars.1",
           "not": [
-           "quest.smjars.4"
+           "quest.smjars.2"
           ]
          },
          "then": [
           {
-           "say": "",
-           "text": "He sips it. He shuts his eyes. He doesn't say anything at all."
+           "say": "sunmarch-mirab",
+           "text": "\"The water's back? I've been told that eleven times. Eleven times I ran down those steps. Eleven dry wells.\""
+          },
+          {
+           "say": "rhea",
+           "text": "\"Didn't anybody come up and sit with you?\""
           },
           {
            "say": "sunmarch-mirab",
-           "text": "\"Mountain water. ...Right. RIGHT! Where's my bowl?\""
+           "text": "\"They were busy being frightened. I don't blame them.\""
+          },
+          {
+           "say": "rhea",
+           "text": "\"...Somebody should have come up.\""
           },
           {
            "say": "",
-           "text": "It's a little copper bowl, with a tiny hole in the bottom. He floats it in a bucket. It fills up, slowly, slowly... and sinks. Bloop."
+           "text": "He looks at Lee for quite a long time."
           },
           {
            "say": "sunmarch-mirab",
-           "text": "\"One bloop, one turn. That's how we've always shared the water. Nobody can argue with a bowl. We've got twelve bloops before dark, and three thirsty streets.\""
+           "text": "\"I'll believe it when I taste it.\""
           },
           {
-           "choose": "Three streets, twelve bloops, and everybody gets the same. How many each?",
-           "options": [
-            {
-             "label": "3",
-             "do": [
-              {
-               "say": "sunmarch-mirab",
-               "text": "\"Hmm. Then somebody goes thirsty, or we run out of bloops. Share twelve out between three.\""
-              }
-             ]
-            },
-            {
-             "label": "12",
-             "do": [
-              {
-               "say": "sunmarch-mirab",
-               "text": "\"Hmm. Then somebody goes thirsty, or we run out of bloops. Share twelve out between three.\""
-              }
-             ]
-            },
-            {
-             "label": "4",
-             "do": [
-              {
-               "say": "sunmarch-mirab",
-               "text": "\"Four each! Twelve shared by three. Now go and tell them it's their turn. Tell them there's no need to push.\""
-              },
-              {
-               "set": {
-                "quest.smjars.4": true
-               }
-              },
-              {
-               "toast": "Tell three streets it's their turn for water: Nader the baker (Grand Bazaar, left), Bibi Gol (the Lanes, left), and Baba Rahim the gardener (Observatory Quarter)."
-              }
-             ]
-            }
-           ]
+           "set": {
+            "quest.smjars.2": true
+           }
+          },
+          {
+           "toast": "Fill a cup with new water, for Behrooz. The camels' trough at the Caravan Gate has a spout, near the dark tent."
           }
          ],
          "else": [
           {
            "if": {
-            "flag": "quest.smjars.1",
-            "not": [
-             "quest.smjars.2"
-            ]
+            "flag": "glQanat"
            },
            "then": [
             {
              "say": "sunmarch-mirab",
-             "text": "\"The water's back? I've been told that eleven times. Eleven times I ran down those steps. Eleven dry wells.\""
-            },
-            {
-             "say": "rhea",
-             "text": "\"Didn't anybody come up and sit with you?\""
-            },
-            {
-             "say": "sunmarch-mirab",
-             "text": "\"They were busy being frightened. I don't blame them.\""
-            },
-            {
-             "say": "rhea",
-             "text": "\"...Somebody should have come up.\""
-            },
-            {
-             "say": "",
-             "text": "He looks at Lee for quite a long time."
-            },
-            {
-             "say": "sunmarch-mirab",
-             "text": "\"I'll believe it when I taste it.\""
-            },
-            {
-             "set": {
-              "quest.smjars.2": true
-             }
-            },
-            {
-             "toast": "Fill a cup at the four-ways fountain, in the middle of the bottom of the Grand Bazaar."
+             "text": "\"Don't you start. \"The water's back, Behrooz! Come down, Behrooz!\" I've heard it all before.\""
             }
            ],
            "else": [
             {
-             "if": {
-              "flag": "glQanat"
-             },
-             "then": [
-              {
-               "say": "sunmarch-mirab",
-               "text": "\"Listen to it. Drip, trickle, chuckle, splash. I could name every bend in that tunnel.\""
-              }
-             ],
-             "else": [
-              {
-               "say": "sunmarch-mirab",
-               "text": "\"I looked after the water for forty years. Then a grey ship came over, and it stopped. Just like that. I'm not coming down till it's back.\""
-              }
-             ]
-            },
-            {
              "say": "sunmarch-mirab",
-             "text": "\"I can hear water. Proper water, a long way down. I'd know it anywhere.\""
+             "text": "\"I looked after the water for forty years. Then a grey ship came over, and it stopped. Just like that. I'm not coming down till it's back.\""
             }
            ]
+          },
+          {
+           "say": "sunmarch-mirab",
+           "text": "\"You can see the whole city from up here. You can see everybody's empty jars.\""
           }
          ]
         }
@@ -44748,6 +45144,9 @@
      ]
     }
    ],
+   "when": {
+    "not": "quest.smjars.4"
+   },
    "name": "Behrooz, the old water-master"
   },
   {
@@ -44882,7 +45281,7 @@
      "then": [
       {
        "say": "sunmarch-rostam",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -44909,7 +45308,7 @@
      "then": [
       {
        "say": "sunmarch-hamid",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -44971,7 +45370,7 @@
              },
              "then": [
               {
-               "choose": "Take Pudding to the camel judge, in front of the tents.",
+               "choose": "It's time! Go to Pudding on the red carpet, in front of the judge (Caravan Gate).",
                "options": [
                 {
                  "label": "I'm on it",
@@ -45021,7 +45420,7 @@
                  },
                  "then": [
                   {
-                   "choose": "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes).",
+                   "choose": "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House: a rose on its sign, the Lanes, top), and a song (the House That Hums: a lute on its sign, the Lanes, bottom left).",
                    "options": [
                     {
                      "label": "I'm on it",
@@ -45041,7 +45440,7 @@
                  ],
                  "else": [
                   {
-                   "toast": "Take Pudding to the camel judge, in front of the tents."
+                   "toast": "It's time! Go to Pudding on the red carpet, in front of the judge (Caravan Gate)."
                   }
                  ]
                 }
@@ -45075,7 +45474,7 @@
                  }
                 },
                 {
-                 "toast": "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House, the Lanes), and a song (the House That Hums, the Lanes)."
+                 "toast": "Get Pudding ready: tassels (the mender in the carpet yard, Grand Bazaar), something that smells nice (the Rosewater House: a rose on its sign, the Lanes, top), and a song (the House That Hums: a lute on its sign, the Lanes, bottom left)."
                 }
                ]
               },
@@ -45129,7 +45528,7 @@
        }
       },
       {
-       "toast": "Take Pudding to the camel judge, in front of the tents."
+       "toast": "It's time! Go to Pudding on the red carpet, in front of the judge (Caravan Gate)."
       }
      ],
      "else": [
@@ -45180,7 +45579,7 @@
      "then": [
       {
        "say": "sunmarch-fan1",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -45229,7 +45628,7 @@
      "then": [
       {
        "say": "sunmarch-fan3",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -45278,13 +45677,27 @@
      "then": [
       {
        "say": "sunmarch-judge",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
       {
-       "say": "sunmarch-judge",
-       "text": "\"I have judged camels for forty years. I've been sneezed on by the very best.\""
+       "if": {
+        "flag": "quest.smcamel.3",
+        "not": "quest.smcamel.4"
+       },
+       "then": [
+        {
+         "say": "sunmarch-judge",
+         "text": "\"Is that her? On the carpet, in the hat? Oh my. Go and stand by her, and we'll begin.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "sunmarch-judge",
+         "text": "\"I have judged camels for forty years. I've been sneezed on by the very best.\""
+        }
+       ]
       }
      ]
     }
@@ -45312,8 +45725,8 @@
   {
    "id": "sunmarch-camelB",
    "map": "gl-sm-gate",
-   "x": 20,
-   "y": 19,
+   "x": 18,
+   "y": 18,
    "look": "sm-camel4",
    "talk": [
     {
@@ -45355,7 +45768,7 @@
      "then": [
       {
        "say": "sunmarch-caravan",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -45386,7 +45799,7 @@
      "then": [
       {
        "say": "sunmarch-zari",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -45436,7 +45849,7 @@
      "then": [
       {
        "say": "sunmarch-sandman",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -45485,7 +45898,7 @@
      "then": [
       {
        "say": "sunmarch-innkeep",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -45519,7 +45932,7 @@
      "then": [
       {
        "say": "sunmarch-guest",
-       "text": "\"We remember who marched on us.\""
+       "text": "\"The bazaar has gone quiet. That's your doing.\""
       }
      ],
      "else": [
@@ -45554,7 +45967,7 @@
      "then": [
       {
        "say": "sunmarch-stablegirl",
-       "text": "\"The bazaar has gone quiet. That's your doing.\""
+       "text": "\"My tea is for friends. You used to be one.\""
       }
      ],
      "else": [
@@ -45667,7 +46080,7 @@
      "then": [
       {
        "say": "sunmarch-doctor",
-       "text": "\"My tea is for friends. You used to be one.\""
+       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
       }
      ],
      "else": [
@@ -45721,7 +46134,7 @@
      "then": [
       {
        "say": "sunmarch-writer",
-       "text": "\"Walk on, Lee. We've nothing to sell you today.\""
+       "text": "\"We remember who marched on us.\""
       }
      ],
      "else": [
@@ -46110,18 +46523,18 @@
   },
   {
    "id": "q-smjars-2-find",
-   "map": "gl-sm-bazaar",
-   "x": 26,
-   "y": 29,
+   "map": "gl-sm-gate",
+   "x": 24,
+   "y": 21,
    "look": "glint",
    "talk": [
     {
      "say": "",
-     "text": "Somebody has left a clay cup on the edge. Lee holds it under the fountain. It's so cold it makes his fingers ache."
+     "text": "Clean, cold water is pouring out of the spout. It makes Lee's fingers ache. Four camels watch him fill the cup."
     },
     {
      "say": "",
-     "text": "Then he walks all the way back across the city, very, very slowly, with his tongue sticking out. Charlee is not allowed to help."
+     "text": "Then he carries it very, very slowly, with his tongue sticking out. One of the camels does the same."
     },
     {
      "set": {
@@ -46141,7 +46554,7 @@
      "recruited.smjars"
     ]
    },
-   "name": "A clay cup by the fountain"
+   "name": "The spout by the trough"
   },
   {
    "id": "q-smshadow-1-find",
@@ -92344,8 +92757,8 @@
   {
    "id": "q-roya-find",
    "map": "gl-sunmarch",
-   "x": 12,
-   "y": 14,
+   "x": 29,
+   "y": 8,
    "look": "glint",
    "talk": [
     {
@@ -93373,8 +93786,8 @@
   {
    "id": "q-shirin-10",
    "map": "gl-sunmarch",
-   "x": 20,
-   "y": 8,
+   "x": 17,
+   "y": 15,
    "look": "rc-shirin",
    "talk": [
     {
@@ -93415,8 +93828,8 @@
   {
    "id": "q-kaveh-11",
    "map": "gl-sunmarch",
-   "x": 16,
-   "y": 14,
+   "x": 20,
+   "y": 8,
    "look": "rc-kaveh",
    "talk": [
     {
@@ -97082,8 +97495,21 @@
    ],
    "do": [
     {
-     "say": "",
-     "text": "Locked. A sign: GONE TO THE WELL."
+     "if": {
+      "flag": "glQanat"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Splashing. Singing. More splashing. Nobody inside can hear Lee knock."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Locked. A sign: GONE TO THE WELL."
+      }
+     ]
     }
    ]
   },
@@ -130571,7 +130997,7 @@
    },
    {
     "say": "marisol",
-    "text": "\"Speedy Azar's caravan heads off tomorrow arvo. But she won't take anyone who can't make their own water. Desert rule.\""
+    "text": "\"Speedy Azar's caravan heads off tomorrow arvo. But he won't take anyone who can't make their own water. Desert rule.\""
    },
    {
     "mood": "mystery"
@@ -130723,8 +131149,13 @@
       "text": "And in the middle of the square, a deep stone well, with a crowd round it holding empty jugs."
      },
      {
+      "set": {
+       "azar.meets": true
+      }
+     },
+     {
       "say": "",
-      "text": "A small woman in an indigo scarf strolls over, very, very slowly."
+      "text": "A thin old man in an indigo robe strolls over, very, very slowly."
      },
      {
       "say": "azar",
@@ -130732,7 +131163,7 @@
      },
      {
       "say": "",
-      "text": "Lee shows her. She sniffs the cup, sips, and nods once."
+      "text": "Lee shows him. He sniffs the cup, sips, and nods once."
      },
      {
       "say": "azar",
@@ -130745,6 +131176,14 @@
      {
       "say": "azar",
       "text": "\"The shaft's south of the square. Mind your head.\""
+     },
+     {
+      "fade": "Azar strolls back to the camels. It takes a while."
+     },
+     {
+      "set": {
+       "azar.meets": false
+      }
      },
      {
       "mood": ""
@@ -130906,7 +131345,7 @@
      },
      {
       "say": "azar",
-      "text": "\"You fixed the qanat. So you can ride with me. Over the desert tonight, to the foot of the Frostmoor pass by morning.\""
+      "text": "\"You fixed the qanat. So you can ride with me. Over the desert tonight, to the foot of the Frostmoor pass by noon.\""
      },
      {
       "choose": "Ride with Azar?",
@@ -130967,9 +131406,9 @@
    },
    {
     "goto": {
-     "map": "gl-sunmarch",
-     "x": 30,
-     "y": 10,
+     "map": "gl-sm-dunes",
+     "x": 15,
+     "y": 6,
      "facing": "right"
     }
    },
@@ -130982,11 +131421,11 @@
    },
    {
     "say": "kade",
-    "text": "\"Where's all the sand? I thought deserts were sand. This is all stones.\""
+    "text": "\"It's ALL sand! It goes on for ever! I bet the whole desert's sand, all the way to the edge.\""
    },
    {
     "say": "rhea",
-    "text": "\"Most deserts are mostly rock and gravel. In the Sahara, only about a quarter is sand dunes. The films just like dunes.\""
+    "text": "\"This bit is. Most deserts are mostly rock and gravel. In the Sahara, only about a quarter is sand dunes. The films just like dunes.\""
    },
    {
     "say": "azar",
@@ -131058,16 +131497,17 @@
     ]
    },
    {
-    "fade": "Dawn, nearly."
+    "fade": "The middle of the morning. Hot already."
    },
    {
     "set": {
-     "light": "dusk"
+     "light": "day",
+     "mirage.on": true
     }
    },
    {
     "say": "",
-    "text": "As the sky goes pink, a shining lake appears ahead, wobbling in the distance. Kade whoops and starts running."
+    "text": "The sun climbs, the sand bakes, and a shining lake appears ahead, wobbling in the distance. Kade whoops and starts running."
    },
    {
     "choose": "Should they head for the lake?",
@@ -131101,7 +131541,7 @@
        },
        {
         "say": "rhea",
-        "text": "\"Kade, stop! It's not water. The ground's heating up, and hot air near the ground bends the light from the sky. You're seeing a piece of sky lying on the ground.\""
+        "text": "\"Kade, stop! It's not water. The ground's baking hot, and hot air near the ground bends the light from the sky. You're seeing a piece of sky lying on the ground.\""
        },
        {
         "say": "kade",
@@ -131135,8 +131575,13 @@
     ]
    },
    {
+    "set": {
+     "mirage.on": false
+    }
+   },
+   {
     "say": "",
-    "text": "Then, from behind a ridge of black rock, come three grey sand-sledges, sails up, skimming over the gravel. Troopers on every one."
+    "text": "Then, from behind a ridge of black rock, come three grey sand-sledges, sails up, skimming over the sand. Troopers on every one."
    },
    {
     "say": "azar",
@@ -131157,10 +131602,10 @@
    },
    {
     "say": "",
-    "text": "The sand-sledges tip over in a heap of sails. The troopers run off across the gravel, waving their arms."
+    "text": "The sand-sledges tip over in a heap of sails. The troopers run off across the sand, waving their arms."
    },
    {
-    "fade": "Morning. The foot of the Frostmoor pass."
+    "fade": "Noon. The foot of the Frostmoor pass."
    },
    {
     "set": {
@@ -131181,7 +131626,7 @@
    },
    {
     "say": "",
-    "text": "She hands out felt hats, thick as a sheep. Lee's is pointed, with flaps. Charlee gets one too, with holes cut out for his ears."
+    "text": "He hands out felt hats, thick as a sheep. Lee's is pointed, with flaps. Charlee gets one too, with holes cut out for his ears."
    },
    {
     "if": {
