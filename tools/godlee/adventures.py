@@ -191,10 +191,11 @@ class Cave(District):
     def wind(s, x0, y0, x1, y1, way, when=None, wall=False):
         d = {"up": [0, -1], "down": [0, 1], "left": [-1, 0], "right": [1, 0]}[way]; s.winds.append({k: v for k, v in dict(at=[x0, y0, x1, y1], dir=d, when=when).items() if v is not None})
         if wall: s.states.append(dict(when=when, kind="stonewall", at=[[x0, y0, x1, y1]], late=True))
-    def slippery(s, *where, pic=None):
+    def slippery(s, *where, colour="cdeefa"):
         """Ice, wet leaves, polished stone: Lee slides straight on over it until something stops him or it ends. The test checks he can
-        always get back to wherever he slid from. Put rocks and logs on it to stop against: that is the puzzle."""
-        s.slips += s._tiles(where)
+        always get back to wherever he slid from. Put rocks and logs on it to stop against: that is the puzzle.
+        It is painted shiny in this colour (ice; "e0a050" for wet leaves), so he can see where it is."""
+        t = s._tiles(where); s.slips += t; s.look.setdefault("slick", []).append([boxes(t), [int(colour[i:i + 2], 16) for i in (0, 2, 4)]])
     def decal(s, pic, x, y, w): s.look["decals"].append([pic, x, y, w])
     def prop(s, pic, x, y, w, deep=1, solid=None, dy=.12, when=None):
         """As in a city; when: it is only there (and only in the way) while this holds."""
@@ -215,7 +216,7 @@ class Cave(District):
         if s.wade: water.insert(0, dict(when=s.C.higher(1), kind=LETTERS[s.floor], at=boxes(s.wade), look=s.C.stuff))  # water round the stepping stones, that he can cross
         states = water + [{k: v for k, v in st.items() if k != "late"} for st in sorted(s.states, key=lambda q: q.get("late", False))]
         s.look.update(wet=boxes(sorted(s.wet)), ledges=s.ledges); s.art["cave"] = s.look; super().write()
-        p = os.path.join(MAPS, s.id + ".json"); m = json.load(open(p)); m.update(states=states, lights=s.lights, aims=s.aims, **({"resets": s.resets} if s.resets else {}), **({"winds": s.winds} if s.winds else {}), **({"slippery": boxes([p for p in s.slips if LETTERS[s.g[p[1]][p[0]]] in WALK]), "states": states} if s.slips else {}))
+        p = os.path.join(MAPS, s.id + ".json"); m = json.load(open(p)); m.update(states=states, lights=s.lights, aims=s.aims, **({"resets": s.resets} if s.resets else {}), **({"winds": s.winds} if s.winds else {}), **({"slippery": boxes([p for p in s.slips if LETTERS[s.g[p[1]][p[0]]] in WALK])} if s.slips else {}))
         if s.dark is not None: m["dark"] = dict(alpha=s.dark, lamp=s.lamp)
         with open(p, "w") as f: json.dump(m, f, indent=1, ensure_ascii=False); f.write("\n")
 
