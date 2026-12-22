@@ -198,7 +198,7 @@ export class PaintedPlace {
   get apronPx(): { x: number; y: number } { const a = this.ready ? this.def.apron ?? 0 : 0; return { x: a * this.sx, y: a * this.sy }; }
 
   /** Loads every picture; until then the scene keeps its tiles. */
-  private loading: Promise<void> | null = null;
+  private loading: Promise<void> | null = null; private gone = false;
   private get heavy(): string[] { return this.def.sheet && this.def.ground ? [this.def.ground, this.def.sheet].map((f) => BASE + this.def.dir + f) : []; }
   load(): Promise<void> { for (const f of this.heavy) inUse.set(f, (inUse.get(f) ?? 0) + 1); return (this.loading ??= this.fetchAll()); }
   private async fetchAll(): Promise<void> {
@@ -338,7 +338,7 @@ export class PaintedPlace {
   destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
     // a city's pictures are big: let them go when Lee leaves, or walking round it would fill an Xbox's memory
     // (once they have arrived, and only if he hasn't come straight back and wants them again)
-    if (!this.loading) return; const files = this.heavy; for (const f of files) inUse.set(f, (inUse.get(f) ?? 1) - 1);
+    if (!this.loading || this.gone) return; this.gone = true; /* a place left before it was ready is destroyed twice */ const files = this.heavy; for (const f of files) inUse.set(f, (inUse.get(f) ?? 1) - 1);
     void this.loading.catch(() => undefined).then(() => { for (const f of files) if (!inUse.get(f)) void Assets.unload(f); });
   }
 }

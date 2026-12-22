@@ -34,8 +34,9 @@ const parts = [
   async (a) => { // the Crystal Hollow: everything at once
     await a.shot("19-hollow"); await a.use("winnie-glitter"); await ride(a, "xcart-0", "Off we go!"); await a.use("lx2"); await a.shot("20-ledge"); await a.use("flicker"); await a.choose("\"Come home with us?\""); await a.has("Flicker", f("flicker")); await a.use("find-ledge5"); await ride(a, "xcart-1", "Climb in");
     await a.use("lx1"); await a.use("bx1"); await a.to(26, 22); await a.to(35, 24); await a.fight("gl-adv-hurtle-crabs"); await a.shot("21-crabs"); await a.use("find-queen"); await a.use("bx2"); await a.use("chain5"); await a.use("lx3"); await a.use("bx2"); await a.has("Magnus is in the hay", f("free")); await a.shot("22-hay");
-    await a.use("magnus5"); await a.has("Magnus is out", f("magnus")); await a.use("zip"); await a.choose("Wheeee!"); await a.shot("23-slide"); await a.use("lx1"); await a.use("lx1"); await a.use("bx1"); if ((await a.flags())[f("gl.c")] !== 2) { await a.use("bx1"); }
-    if ((await a.flags())[f("gl.c")] !== 2) { console.log("ok: slid back to the start (and he can go round again)"); await a.use("bx1"); await ride(a, "xcart-0", "Off we go!").catch(() => {}); }
+    await a.use("magnus5"); await a.has("Magnus is out", f("magnus")); await a.use("zip"); await a.choose("Wheeee!"); await a.shot("23-slide");
+    // the bridge has gone: round again, the long way, and on up to the Summit
+    await a.use("bx1"); await a.use("lx1"); await ride(a, "xcart-0", "Off we go!"); await a.use("lx2"); await ride(a, "xcart-1", "Climb in"); await a.use("lx1"); await a.use("bx1"); await a.to(26, 22); console.log("ok: slid back, and round again"); await a.through(49, 22, WE);
   },
   async (a) => { // the Summit: exactly eight
     await a.shot("24-summit"); await a.use("weighm"); await a.shot("25-weighmaster"); await a.use("bx6"); await a.has("seven is too light", f("tried")); await a.use("la6"); await a.use("lb6"); await a.use("bx6"); await a.fight("gl-adv-hurtle-weighmaster"); await a.has("exactly right", f("beat")); await a.shot("26-happy");
