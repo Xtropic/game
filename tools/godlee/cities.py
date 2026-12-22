@@ -307,7 +307,7 @@ def finish(G):
 
 
 if __name__ == "__main__" and sys.argv[1:2] == ["join"]:
-    import cityart
+    import cityart, advart  # noqa: F401
     for name in sys.argv[2:]: [cityart.join(**j) for j in importlib.import_module(next(p for p in ("city_", "adv_") if os.path.exists(os.path.join(HERE, p + name + ".py"))) + name).JOIN]
 if __name__ == "__main__" and sys.argv[1:2] == ["people"]:
     import cityart, advart  # noqa: F401  (advart draws the adventure places' creatures)
