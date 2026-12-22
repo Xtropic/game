@@ -25,11 +25,11 @@
   "RRRRRRRR______________LL_RRRRRRRRRRRRRRR",
   "RRRRRRRR_________________RRRRRRRRRRRRRRR",
   "RRRRRRRR_L_______________RRR__________RR",
-  "RRRRRRRR_wwwwwLwwwwwwwww______L_LL__LLRR",
-  "eoooooooowwwwwLwwwwwwwww______________RR",
-  "eoooooooowwwwwLwwLwwwwww_RRR__________RR",
-  "RRRoRRRR_wwwwwwwwLwwwwww_RRR__________RR",
-  "RRRoRRRR_LwwwwwwwLwwwwww_RRR_______LL_RR",
+  "RRRRRRRR_wwwwwwLwwwwwwww______L_LL__LLRR",
+  "eoooooooowwwwwwLwwwwwwww______________RR",
+  "eoooooooowwwwwwLwwLwwwww_RRR__________RR",
+  "RRRoRRRR_wwwwwwwwwLwwwww_RRR__________RR",
+  "RRRoRRRR_LwwwwwwwwLwwwww_RRR_______LL_RR",
   "RRooooRRRRRRooRRRRRRRRRRRRRR__________RR",
   "RRooooRRRRRRooRRRRRRRRRRRRRRRRRRRRooRRRR",
   "RRoooo------ooRRRRRRRRRRRRRRRRRRRRooRRRR",
@@ -198,6 +198,24 @@
    "y": 15,
    "r": 3,
    "color": 16762992
+  },
+  {
+   "x": 16,
+   "y": 10,
+   "r": 5,
+   "color": 16773312
+  },
+  {
+   "x": 33,
+   "y": 16,
+   "r": 5,
+   "color": 16773312
+  },
+  {
+   "x": 4,
+   "y": 20,
+   "r": 3,
+   "color": 16773312
   }
  ],
  "aims": [
@@ -244,7 +262,7 @@
   "gurgle.fell.gg-store.5"
  ],
  "dark": {
-  "alpha": 0.5,
+  "alpha": 0.16,
   "lamp": 5.4
  }
 }

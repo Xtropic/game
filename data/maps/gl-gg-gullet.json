@@ -20,25 +20,25 @@
   "RRRRoooooooRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
   "RRRRRooooooRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
   "RRRRRooooRRRRRRRRRRRooRRRRRRRoooooooRRRRRR",
-  "RRRRRRRooRRRRRRRRRRoooLRRRRooooooooooooRRR",
+  "RRRRRRRooRRRRRRRRRRoooLRRRRoLooooooooooRRR",
   "RRRRRRRooRRRRRRRRRRoooooooooooLoooooLooRRR",
-  "RRRRRRRooooRRRRRRRoooooooooLoooooooooooRRR",
+  "RRRRRRRooooRRRRRRRoooooooooLoooooooooLoRRR",
   "RRRRRoooooooRRRRRRRooooooRRRRoooooRRRRRRRR",
-  "RRRRooooooooLRRRRRRRoooRRRRRRRRoooRRRRRRRR",
+  "RRRRoLooooooLRRRRRRRoooRRRRRRRRoooRRRRRRRR",
   "RRRRoLoooooooRRRRRRRooRRRRRRRRRoooRRRRRRRR",
   "RRRoooooooooooRRRRRRooRRRRRRRRRoooRRRRRRRR",
   "RRRoooooooooooRRRRRRooRRRRRRRRRwwwRRRRRRRR",
-  "RRRooooooooooRRRRRRRRRRRRRRRRRRwwwRRRRRRRR",
+  "RRRoLoooooooLRRRRRRRRRRRRRRRRRRwwwRRRRRRRR",
   "RRRRooooooooRRRRRRRRRRRRRRRRRRRwwwRRRRRRRR",
   "RRRRRRRwoooRRRRRRRRRRRRRRRRRRRRoooRRRRRRRR",
   "RRRRRRRwwRRRRRRRRRRRRRRRRRRRRRRoooRRRRRRRR",
   "RRRRRRRwwRRRRRRRRRoooLoRRRRRRooooooooRRRRR",
-  "RRRRRRRwwRRRRRRRRoooooooooRooLooooooooRRRR",
+  "RRRRRRRwwRRRRRRRRoooooooooRooLooooooLoRRRR",
   "RRRRRRRwwRRRRRRRooLooooooLooooooooooooRRRR",
   "RRRRRRRwwRRRRRRRoooooooooooooooooooooRRRRR",
   "RRRRRRRwwRRRRRRRoooooooooooooooooooooRRRRR",
   "RRRRRRRwwwwwwwwwwooooooooooooooooooLoRRRRR",
-  "RRRRRRRwwwwwwwwwwooooooooooRRooooLLLRRRRRR",
+  "RRRRRRRwwwwwwwwwwLooooooooLRRooooLLLRRRRRR",
   "RRRRRRRRRRRRwwRRRooooooooRRRRRoooooRRRRRRR",
   "RRRRRRRRRRRwwwwwRRRooooRRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRwwwwwwwRRRooRRRRRRRRRRRRRRRRRRRR",
@@ -218,6 +218,24 @@
    "color": 16762992
   },
   {
+   "x": 21,
+   "y": 27,
+   "r": 4.2,
+   "color": 16773312
+  },
+  {
+   "x": 8,
+   "y": 16,
+   "r": 4.2,
+   "color": 16773312
+  },
+  {
+   "x": 32,
+   "y": 26,
+   "r": 4.2,
+   "color": 16773312
+  },
+  {
    "x": 5,
    "y": 17,
    "r": 2.2,
@@ -318,7 +336,7 @@
   }
  ],
  "dark": {
-  "alpha": 0.7,
+  "alpha": 0.3,
   "lamp": 5
  }
 }

@@ -55,9 +55,9 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
       await page.keyboard.up("Shift"); const s = await p.read(); if (stop && i >= path.length - 1 && last === "happened") return s; // stepping there set something off (a ledge he hops down)
       if (s.map !== map || s.top !== "explore" || s.choosing) { if (s.map !== map) await ready(); return s; }
     }
-    fail(`${map}: never got to ${x},${y}`); throw new Error("never got there");
+    fail(`${map}: never got to ${x},${y}; ${JSON.stringify(await page.evaluate(() => { const s = window.__lull.scene(); return [s.player.x, s.player.y, s.feetTile()]; }))} by ${JSON.stringify(await route(x, y, beside))}`); throw new Error("never got there");
   };
-  const actor = (name) => page.evaluate((id) => { const a = window.__lull.scene().shown.find((s) => s.a.id === id)?.a; return a && [a.x, a.y]; }, `${id}-${name}`);
+  const actor = (name) => page.evaluate((id) => { const a = window.__lull.scene().shown.find((s) => s.a.id === id)?.a; return a && [a.x, a.y]; }, name[0] === "=" ? name.slice(1) : `${id}-${name}`); // "=hb-salt": somebody who isn't this place's own
   /** Turns to face a tile next to Lee. */
   const face = async (x, y) => { const s = await state(), dx = Math.sign(x - s.tile[0]), dy = Math.sign(y - s.tile[1]); const k = KEY[dx && dy ? `${dx},0` : `${dx},${dy}`]; await page.keyboard.down(k); await frame(2); await page.keyboard.up(k); await frame(); /* held for two frames, as a thumb would: a tap can be over before the game looks */ };
   /** Walks up to somebody or something, turns to it and presses the button. */
@@ -74,7 +74,7 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
   const shove = async (name, dx, dy, n) => {
     for (let k = 0; k < n; k++) {
       const [x, y] = await actor(name); await to(x - dx, y - dy); await frame(2); await page.keyboard.down(KEY[`${dx},${dy}`]);
-      await page.waitForFunction(([id, x, y]) => { const s = window.__lull.scene(), a = s.shown.find((q) => q.a.id === id)?.a; return s.runner.busy || s.dialog.open || (!s.glide && a && (a.x !== x || a.y !== y)); }, [`${id}-${name}`, x, y], { timeout: 20000 }).catch(() => fail(`${name} wouldn't move from ${x},${y}`));
+      await page.waitForFunction(([id, x, y]) => { const s = window.__lull.scene(), a = s.shown.find((q) => q.a.id === id)?.a; return s.runner.busy || s.dialog.open || (!s.glide && a && (a.x !== x || a.y !== y)); }, [`${id}-${name}`, x, y], { timeout: 20000 }).catch(async () => fail(`${name} wouldn't move from ${x},${y}: ${await page.evaluate(() => { const s = window.__lull.scene(); return JSON.stringify([s.player.x, s.player.y, s.player.facing, s.feetTile(), s.shoving, s.settle, s.glide && 1, window.__lull.game.input.axis()]); })}`));
       await page.keyboard.up(KEY[`${dx},${dy}`]); await p.read();
     }
   };

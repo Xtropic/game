@@ -26,7 +26,7 @@ const key = (x: number, y: number): string => `${x},${y}`;
 function asked(x: unknown, out = new Set<string>(), ran = new Set<string>()): Set<string> {
   if (Array.isArray(x)) x.forEach((v) => asked(v, out, ran));
   else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) {
-    if ((k === "when" || k === "if") && v) { const c = v as Cond; for (const f of [c.flag, c.not].flat()) if (f) out.add(f); for (const o of [c.eq, c.atLeast, c.below]) for (const f of Object.keys(o ?? {})) out.add(f); }
+    if ((k === "when" || k === "if") && v) { const c = v as Cond; if (c.stage !== undefined || c.stagePrefix !== undefined) out.add("stage"); for (const f of [c.flag, c.not].flat()) if (f) out.add(f); for (const o of [c.eq, c.atLeast, c.below]) for (const f of Object.keys(o ?? {})) out.add(f); }
     if (k === "run" && typeof v === "string" && !ran.has(v)) { ran.add(v); asked(story.scripts[v], out, ran); }
     asked(v, out, ran);
   }

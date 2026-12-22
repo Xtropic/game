@@ -146,7 +146,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** Wind you can see, and the blanket it carries Lee on (src/world/wind.ts). */
   private winds = new Winds(); private windMap = "";
   /** Lee hopping off a ledge, riding a boat, or shoving a block: everything in `who` moves together, then done runs. */
-  private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; done: () => void } | null = null;
+  private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; done: () => void } | null = null;
   private shoving = 0;
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
   private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; sprite?: Sprite; clack: number; jump?: [number, number]; done: () => void } | null = null;
@@ -1457,12 +1457,12 @@ export class ExploreScene implements Scene, StoryHost {
   }
   /** Walking into something he can shove: after a moment's push it slides one tile, and Lee with it. */
   private shove(ax: number, ay: number, dt: number): void {
-    const p = this.player, cx = p.x + BOX.ox + BOX.w / 2, cy = p.y + BOX.oy + BOX.h / 2, s = (ax === 0) !== (ay === 0) ? this.shown.find(({ a }) => a.push && !this.flags[`set.${a.id}`] && Math.abs(a.x * TILE + 8 + Math.sign(-ax) * TILE - cx) < 7 && Math.abs(a.y * TILE + 11 + Math.sign(-ay) * (TILE - 4) - cy) < 7) : undefined;
+    const p = this.player, cx = p.x + BOX.ox + BOX.w / 2, cy = p.y + BOX.oy + BOX.h / 2, s = (ax === 0) !== (ay === 0) ? this.shown.find(({ a }) => a.push && !this.flags[`set.${a.id}`] && Math.abs(a.x * TILE + 8 + Math.sign(-ax) * TILE - cx) < (ax ? 8 : 9) && Math.abs(a.y * TILE + 11 + Math.sign(-ay) * (TILE - 4) - cy) < (ay ? 8 : 10)) : undefined;
     if (!s) { this.shoving = 0; return; }
     this.shoving += dt; if (this.shoving < 0.18) return;
     this.shoving = 0; const dx = Math.sign(ax), dy = Math.sign(ay), to = pushTo(this.map, (x, y) => this.shown.some(({ a }) => a !== s.a && a.x === x && a.y === y), s.a.x, s.a.y, dx, dy);
     if (!to) { sfx.bump(); this.shoving = -0.4; return; }
-    sfx.bump(); this.glide = { t: 0, dur: 0.26, arc: 0, who: [p, s.sprite].map((o) => ({ o, x: o.x, y: o.y })), dx: dx * TILE, dy: dy * TILE, ride: false, done: () => { this.flags[`at.${s.a.id}`] = to.join(); this.changed(); this.runner.run(s.a.push!); } };
+    sfx.bump(); this.glide = { t: 0, dur: 0.26, arc: 0, who: [{ o: p, x: p.x, y: p.y, dx: s.a.x * TILE + 2 - p.x, dy: s.a.y * TILE - 2 - p.y }, { o: s.sprite, x: s.sprite.x, y: s.sprite.y }], dx: dx * TILE, dy: dy * TILE, ride: false, done: () => { this.flags[`at.${s.a.id}`] = to.join(); this.changed(); this.runner.run(s.a.push!); } };
   }
   private seen = { x: 0, y: 0, t: 0 };
   /** Where the camera looks: at Lee, or at a cart he has sent off by itself, sliding there and back rather than jumping. */
@@ -1499,7 +1499,7 @@ export class ExploreScene implements Scene, StoryHost {
   }
   private glideOn(dt: number): void {
     const g = this.glide!; g.t = Math.min(g.dur, g.t + dt); const k = g.ride ? g.t / g.dur : 0.5 - 0.5 * Math.cos((g.t / g.dur) * Math.PI);
-    for (const w of g.who) { w.o.x = w.x + g.dx * k; w.o.y = w.y + g.dy * k - g.arc * Math.sin(k * Math.PI); }
+    for (const w of g.who) { w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
     if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
     if (g.t < g.dur) return;
     this.glide = null; if (g.ride) for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; }
@@ -1508,7 +1508,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** Actors block like walls, except notes lying on the ground. */
   private blockedByActor(x: number, y: number): boolean {
-    return this.shown.some(({ a }) => { if (a.pickup) return false; const nx = a.x * TILE + 2 + BOX.ox, ny = a.y * TILE - 2 + BOX.oy; return x < nx + BOX.w && x + BOX.w > nx && y < ny + BOX.h && y + BOX.h > ny; });
+    return this.shown.some(({ a }) => { if (a.pickup) return false; if (a.push) return x < a.x * TILE + 14 && x + BOX.w > a.x * TILE + 2 && y < a.y * TILE + 13 && y + BOX.h > a.y * TILE + 3; /* a crate fills its tile, so he can't brush past it */ const nx = a.x * TILE + 2 + BOX.ox, ny = a.y * TILE - 2 + BOX.oy; return x < nx + BOX.w && x + BOX.w > nx && y < ny + BOX.h && y + BOX.h > ny; });
   }
 
   /** Water coming down the passages behind Lee: a rounded front with foam at its lip. Caught, he's washed back to try again. */
