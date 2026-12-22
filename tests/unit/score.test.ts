@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { TRACKS, TRACK_NAMES, audio, foeTheme, placeTheme, resolveTrack, trackFor } from "../../src/audio/music";
+import { TRACKS, TRACK_NAMES, audio, foeTheme, newsSound, placeTheme, resolveTrack, sfx, trackFor } from "../../src/audio/music";
 import godlee from "../../data/godlee/story.json";
 
 describe("God Lee's score", () => {
@@ -47,5 +47,35 @@ describe("God Lee's score", () => {
     const long = Object.entries(s.scripts).filter(([, st]) => JSON.stringify(st).split('"say"').length - 1 >= 5);
     const cued = long.filter(([id, st]) => s.moods.scenes[id] || JSON.stringify(st).includes('"mood"'));
     expect(cued.length / long.length).toBeGreaterThan(0.9);
+  });
+  it("every God Lee map, everyday mood and fight plays God Lee's own score, never a leftover from the Lull", () => {
+    const maps = import.meta.glob<{ id: string }>("../../data/maps/gl-*.json", { eager: true, import: "default" });
+    const bare = Object.values(maps).map((m) => m.id).filter((id) => !placeTheme(id, { glNeedle: true })?.startsWith("gl-"));
+    expect(bare).toEqual([]);
+    for (const m of ["town", "road", "camp", "caves", "night", "dusk", "duel", "drill", "home", "lull", "battle", "skirmish", "boss", "war"]) expect(TRACKS[resolveTrack(m, true)] && resolveTrack(m, true), m).toMatch(/^gl-/);
+    expect(foeTheme("gl-adv-gurgle-clonk-late")).toBe("gl-guardian");
+    expect(foeTheme("gl-adv-gurgle-suds")).toBe("gl-bandits");
+  });
+  it("no two tracks play the same notes, apart from a place's own soft and grey versions", () => {
+    const heard = new Map<string, string>(), same: string[] = [];
+    let line = "";
+    const spy = vi.spyOn(audio, "voice").mockImplementation((k, m, t) => { line += `${k}${Math.round(m)}@${t};`; });
+    vi.spyOn(Math, "random").mockReturnValue(0.5);
+    for (const [name, tr] of Object.entries(TRACKS)) { if (name.endsWith("-soft")) continue; line = ""; for (let n = 0; n < 128; n++) tr.play(n, n, null as unknown as AudioNode, 1); if (heard.has(line)) same.push(`${name} = ${heard.get(line)}`); heard.set(line, name); }
+    spy.mockRestore(); vi.restoreAllMocks();
+    expect(same).toEqual([]);
+  });
+  it("a line of news makes the right sound, and dull news makes none", () => {
+    const rang: string[] = [];
+    for (const k of ["pickup", "level", "quest"] as const) vi.spyOn(sfx, k).mockImplementation(() => { rang.push(k); });
+    const of = (t: string): string => { rang.length = 0; newsSound(t); return rang.join(); };
+    expect(of("Found: a honey salve")).toBe("pickup");
+    expect(of("+60 coin from Nan")).toBe("pickup");
+    expect(of("+12 coin  ·  Lee is now level 4!")).toBe("level");
+    expect(of("Sharp thinking! +1 Brain Spark, +10 coin")).toBe("quest");
+    expect(of("Go back to Pema.")).toBe("quest");
+    expect(of("Mo joins the lighthouse! Menu > Party: choose who travels with Lee.")).toBe("");
+    expect(of("Not enough coin: 5 needed, 2 in the purse.")).toBe("");
+    vi.restoreAllMocks();
   });
 });

@@ -2,6 +2,8 @@
 // public/vo/<hash>.mp3, where hash is FNV-1a over the UTF-16 code units of "speaker|text". The index
 // also holds each line's loudness envelope (20 samples a second, digits 0-9) so mouths follow the voice.
 
+import { audio as sound } from "./music";
+
 export function lineHash(who: string, text: string): string {
   const s = `${who}|${cleanLine(text)}`;
   let h = 0x811c9dc5;
@@ -44,17 +46,25 @@ export class Voices {
     const h = lineHash(who, text), env = this.index[h];
     if (env === undefined || this.muted || this.volume <= 0) return false;
     if (this.packs?.[h]) {
-      const audio = new Audio(); audio.volume = this.volume;
+      const audio = this.speaker(new Audio());
       this.current = { audio, env }; this.packed(h, audio);
       return true;
     }
-    const audio = new Audio(this.base + h + ".mp3"); audio.volume = this.volume;
-    audio.play().catch(() => { /* blocked until the player interacts; the line still shows */ });
+    const audio = this.speaker(new Audio(this.base + h + ".mp3"));
     this.current = { audio, env };
+    audio.play().catch(() => { /* blocked until the player interacts; the line still shows */ });
     return true;
   }
 
-  stop(): void { if (this.current) { this.current.audio.pause(); this.current = null; } }
+  /** Sets a line's volume, and has the music step back while it is really heard. */
+  private speaker(a: HTMLAudioElement): HTMLAudioElement {
+    a.volume = this.volume;
+    const heard = (on: boolean) => () => { if (this.current?.audio === a) sound.speech(on); };
+    a.onplaying = heard(true); a.onended = a.onerror = heard(false);
+    return a;
+  }
+
+  stop(): void { if (this.current) { this.current.audio.pause(); this.current = null; sound.speech(false); } }
 
   get playing(): boolean { return !!this.current && !this.current.audio.ended && !this.current.audio.paused; }
 
