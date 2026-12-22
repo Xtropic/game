@@ -1,0 +1,62 @@
+{
+ "id": "gl-mw-dell",
+ "name": "Toadstool Dell",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  "-": "water",
+  "L": "stall",
+  "T": "tree",
+  "e": "exit"
+ },
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTT,,,,,TTTTTTTTTTTTTTT-----TTTTTTTTTTTT",
+  "TTTT,L,,,,,,,---------------------TTTTTTTTTT",
+  "TTT,,,,,L,,,,-------,,,,------------TTTTTTTT",
+  "TTT,,,,,,,,,,----,L,,,,,,------------TTTTTTT",
+  "TTT,,,,,,,,L,----,,,,,,,L,------------TTTTTT",
+  "TTTTT,,,,,,,,-----,,,,,,,--------------TTTTT",
+  "TTTTT--,,,,---------,,,,---------------TTTTT",
+  "TTTT------------------------------------TTTT",
+  "TTTT------------------------------------TTTT",
+  "TTT----------------------------,,,------TTTT",
+  "TTT-------,,,L---------------,L,,,,,-----TTT",
+  "TT-------,L,,,,,------------,,,,,,L,,----TTT",
+  "TT-------,,,,,,,,-----------,,,,,,,,,----TTT",
+  "TT------,,,,,,,,,------------,,,,,,,,----TTT",
+  "TTT-----,,,,,,L,,------------,,L,,,,-----TTT",
+  "TTT------,,,,,,,--------------,,,-------TTTT",
+  "TTTT------,,,---------------------------TTTT",
+  "TTTT-----------------,,,,---------------TTTT",
+  "TTTTT---------------,,,,,,,,---------,,,TTTT",
+  "TTTTTTT-------------,,,,,,,,-------,L,,,,,,T",
+  "TTTTTTTTT-----------,,,,,L,------,,,,,,,,,,T",
+  "TTTTTTTTTTTT---------,,,,--------,,,,,,,,,,e",
+  "TTTTTTTTTTTTTTT------------------,,L,,,,,,,e",
+  "TTTTTTTTTTTTTTTT--------------TTTT,,,,,,,,,T",
+  "TTTTTTTTTTTTTTTTTT----------TTTTTTTT,,,,,,TT",
+  "TTTTTTTTTTTTTTTTTTTT-----TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 41,
+   "y": 24
+  }
+ ],
+ "states": [],
+ "lights": [],
+ "aims": [
+  {
+   "when": {
+    "not": "muddlewood.done"
+   },
+   "text": "Bounce over the water on the toadstools. Stop and listen for the woodpecker!"
+  }
+ ]
+}

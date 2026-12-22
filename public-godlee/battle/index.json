@@ -640,5 +640,10 @@
   "rig": "beast",
   "h": 74,
   "left": true
+ },
+ "mw-twig": {
+  "rig": "person",
+  "h": 54,
+  "file": "mw-twig.webp"
  }
 }

@@ -883,5 +883,18 @@
    "Find out what is roaring in the Great Hollow, and get the mountain humming."
   ],
   "city": true
+ },
+ "muddlewood": {
+  "name": "Barnaby Twig",
+  "where": "The Amber Gate",
+  "steps": [
+   "Follow the whisperling tracks through the Amber Gate, east of the Greyford orchards.",
+   "Read Barnaby Twig's signs, and get through the Signpost Muddle.",
+   "Bounce across Toadstool Dell, towards the woodpecker.",
+   "Find the pulley handle in the Treetop Ropes.",
+   "Find the three whisperlings hiding in the Lantern Glade.",
+   "Help Bramblebeard to see."
+  ],
+  "city": true
  }
 }

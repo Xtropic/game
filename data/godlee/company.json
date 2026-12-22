@@ -1336,5 +1336,28 @@
   "down": [
    "finesse"
   ]
+ },
+ {
+  "id": "twig",
+  "name": "Barnaby Twig",
+  "role": "Painter of signs",
+  "row": "back",
+  "skills": [
+   "r.speech",
+   "r.sling"
+  ],
+  "job": "scout",
+  "look": "mw-twig",
+  "short": "Barnaby Twig",
+  "when": {
+   "flag": "met.twig"
+  },
+  "arch": "scholar",
+  "up": [
+   "presence"
+  ],
+  "down": [
+   "wits"
+  ]
  }
 ]

@@ -118,5 +118,15 @@
   "name": "Humling",
   "look": "gl-bellower:#9fb4d8",
   "family": "bellower"
+ },
+ "orchard-ringtail": {
+  "name": "Whisperling",
+  "look": "gl-treeloper:#d8703a",
+  "family": "treeloper"
+ },
+ "garden-glow": {
+  "name": "Lantern moth",
+  "look": "gl-gloamer:#c890f0",
+  "family": "gloamer"
  }
 }
