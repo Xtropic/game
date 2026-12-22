@@ -18,18 +18,21 @@ def add(G):
                  "sunny": "Sergeant Sunny", "sunfolk": "A Sunmarcher", "frostfolk": "A herder"})
 
     objectives.update({
-        "g60": "Build a water still, then find Speedy Azar's caravan (the jetty).",
+        "g60?glStill": "Water still made. Off to Speedy Azar's caravan: go down to the jetty.",
+        "g60": "Build a water still at Lee's workshop crate, then go down to the jetty for Speedy Azar's caravan.",
         "g61": "Sunmarch's well is dry. Go down the qanat (south of the square).",
         "g62": "Water's back. Tell Speedy Azar at the caravanserai (north).",
+        "g64?glOyun": "Which way did the hounds go? Look closely at the gers: something about their doors is odd.",
         "g64": "The sled-hounds are lost. Ask Grandmother Oyun (the fire), then find which way they went.",
         "g65": "Follow Charlee's nose east, to the ice gorge.",
         "g67": "Back at camp. Talk to Kade.",
         "g69": "",
     })
     goals.update({
-        "g61": {SM: [15, 17]},
+        "g60": {LH + "?!glStill": [9, 12], LH: [16, 17]},
+        "g61": {SM: [15, 17], QN: [12, 3]},
         "g62": {SM: [15, 6]},
-        "g64": {FM: [16, 9]},
+        "g64": {FM + "?glOyun": [19, 5], FM: [16, 8]},
         "g65": {FM: [30, 12], IG: [11, 6]},
         "g67": {FM: [9, 13]},
     })
@@ -211,7 +214,7 @@ def add(G):
                        say(LEE, "Nobody lines up five doors by accident. They face south, away from the cold north wind and towards the sun. The doors are a compass!"),
                    ])),
             say("oyun", "My grandmother's grandmother put her door to the south. You're quick, lightbulb."),
-            say(LEE, "And the wind here blows from the north. So last night's blizzard drove your hounds south and east, downwind. If they ran from it, they went that way."),
+            say(LEE, "And the wind here blows from the north. So that blizzard drove your hounds south and east, downwind. If they ran from it, they went that way."),
             n("Lee points south-east. Charlee puts his nose down in the snow on that side of the kennels, snuffles, sneezes, and sets off towards the east edge of camp, tail straight out."),
             say(LEE, "A dog's nose has hundreds of millions of smell receptors. Ours has a few million. If anyone can find them under snow, it's Charlee."),
             sett(glNorth=True),
@@ -239,7 +242,7 @@ def add(G):
         n("Sergeant Sunny, running, swings her baton back, and hits the ice."),
         n("The bridge drops a hand's width. Kade slips, falls onto a ledge below, and cries out. He clutches his leg. The pup is safe, wriggling inside his coat."),
         mood("dread"),
-        n("Lee's whole body goes hot. The Light comes out of him on its own, the way it did that very first time on Lantern Night. White. Wild. He can't stop it."),
+        n("Lee's whole body goes hot. The Light comes out of him on its own, the way it did that very first time, in the square at home. White. Wild. He can't stop it."),
         n("The burst hits the ice bridge, and the whole thing shatters into a thousand glittering pieces."),
         n("Charlee leaps. He catches Kade's hood in his teeth and hauls him up the side of the gorge. A slab of falling ice catches Charlee's back leg. He yelps, once."),
         n("Then it is quiet. Snow drifts down. Sunny and her troopers are gone."),

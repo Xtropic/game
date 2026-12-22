@@ -343,6 +343,9 @@
   "g32": "Greyford has gone grey. Find out why.",
   "g33": "Look through the map room shelves, top of the tower.",
   "g34": "Fly to Clanghammer and get the great engine going.",
+  "g34?glEngine": "The Armada is at the pass. Talk to Snooze, by the engine hall, to try again.",
+  "g34?glWater": "The boiler is full. Back to the engine hall (north).",
+  "g34?glGears": "The boiler needs water. Fill buckets at the pool by the south houses.",
   "g35": "Fog round the headland. Someone's ringing a ship's bell (the jetty).",
   "g36": "The council is gathering at the round table, top of the tower.",
   "g40": "Talk to Captain Ami on deck.",
@@ -356,9 +359,11 @@
   "g54": "The great spring has gone cold. Find out why: the lava field (north-east).",
   "g55": "Something is glinting in the cooling lava.",
   "g59": "",
-  "g60": "Build a water still, then find Speedy Azar's caravan (the jetty).",
+  "g60?glStill": "Water still made. Off to Speedy Azar's caravan: go down to the jetty.",
+  "g60": "Build a water still at Lee's workshop crate, then go down to the jetty for Speedy Azar's caravan.",
   "g61": "Sunmarch's well is dry. Go down the qanat (south of the square).",
   "g62": "Water's back. Tell Speedy Azar at the caravanserai (north).",
+  "g64?glOyun": "Which way did the hounds go? Look closely at the gers: something about their doors is odd.",
   "g64": "The sled-hounds are lost. Ask Grandmother Oyun (the fire), then find which way they went.",
   "g65": "Follow Charlee's nose east, to the ice gorge.",
   "g67": "Back at camp. Talk to Kade.",
@@ -379,6 +384,7 @@
   "g99": "",
   "g100": "The night before the battle. When you're ready, talk to Nan by the fire.",
   "g103": "The top of the Grey Spire. Face Lord Umbrax.",
+  "g108?glBertramLit": "Every lantern is lit! Find Orla on the harbour wall (south).",
   "g108": "The second Lantern Night! Light Big Bertram's lantern (the square), then find Orla (the harbour wall).",
   "g109": "Something is happening in the old quarry.",
   "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames."
@@ -467,13 +473,17 @@
     4,
     6
    ],
-   "gl-puddlebrook": [
+   "gl-puddlebrook?glFlour": [
     20,
     7
    ],
    "gl-puddlebrook?glFlourAsked": [
     16,
     16
+   ],
+   "gl-puddlebrook": [
+    20,
+    7
    ]
   },
   "g9": {
@@ -513,13 +523,29 @@
    ]
   },
   "g22": {
-   "gl-teashop": [
+   "gl-teashop?!glChoreSweep": [
     2,
-    5
+    6
+   ],
+   "gl-teashop?!glChorePour": [
+    8,
+    3
+   ],
+   "gl-teashop": [
+    5,
+    7
+   ],
+   "gl-cloudspire?glChoreLeaves": [
+    8,
+    11
    ],
    "gl-cloudspire": [
     3,
     21
+   ],
+   "gl-skytrail?glChoreLeaves": [
+    0,
+    6
    ],
    "gl-skytrail": [
     15,
@@ -611,7 +637,7 @@
   "g31": {
    "gl-lighthouse": [
     17,
-    18
+    19
    ],
    "gl-lamproom": [
     6,
@@ -645,15 +671,27 @@
   "g34": {
    "gl-lighthouse": [
     17,
-    18
+    19
    ],
    "gl-lamproom": [
     6,
     9
    ],
+   "gl-clanghammer?glEngine": [
+    14,
+    9
+   ],
+   "gl-clanghammer?glWater": [
+    15,
+    7
+   ],
+   "gl-clanghammer?glGears": [
+    26,
+    18
+   ],
    "gl-clanghammer": [
     15,
-    8
+    7
    ]
   },
   "g35": {
@@ -687,9 +725,17 @@
    ]
   },
   "g41": {
-   "gl-tidewhistle": [
+   "gl-tidewhistle?!glBallast": [
+    12,
+    19
+   ],
+   "gl-tidewhistle?!glTideClock": [
     16,
     11
+   ],
+   "gl-tidewhistle": [
+    12,
+    12
    ]
   },
   "g43": {
@@ -703,8 +749,56 @@
    ]
   },
   "g50": {
+   "gl-emberglen?!glHeardAsh": [
+    7,
+    11
+   ],
    "gl-emberglen": [
+    25,
+    11
+   ]
+  },
+  "g51": {
+   "gl-emberglen?!glDye": [
     6,
+    3
+   ],
+   "gl-emberglen?!chair.panic": [
+    12,
+    17
+   ],
+   "gl-emberglen": [
+    17,
+    4
+   ],
+   "gl-springcave?!glDye": [
+    7,
+    7
+   ],
+   "gl-springcave": [
+    7,
+    9
+   ]
+  },
+  "g52": {
+   "gl-emberglen?!glDye": [
+    6,
+    3
+   ],
+   "gl-emberglen?!chair.panic": [
+    12,
+    17
+   ],
+   "gl-emberglen": [
+    17,
+    4
+   ],
+   "gl-springcave?!glDye": [
+    7,
+    7
+   ],
+   "gl-springcave": [
+    7,
     9
    ]
   },
@@ -726,10 +820,24 @@
     5
    ]
   },
+  "g60": {
+   "gl-lighthouse?!glStill": [
+    9,
+    12
+   ],
+   "gl-lighthouse": [
+    16,
+    17
+   ]
+  },
   "g61": {
    "gl-sunmarch": [
     15,
     17
+   ],
+   "gl-qanat": [
+    12,
+    3
    ]
   },
   "g62": {
@@ -739,9 +847,13 @@
    ]
   },
   "g64": {
+   "gl-frostmoor?glOyun": [
+    19,
+    5
+   ],
    "gl-frostmoor": [
     16,
-    9
+    8
    ]
   },
   "g65": {
@@ -761,9 +873,17 @@
    ]
   },
   "g70": {
-   "gl-lighthouse": [
+   "gl-lighthouse?!glWhyChain": [
     20,
+    11
+   ],
+   "gl-lighthouse?!glDadTour": [
+    17,
     12
+   ],
+   "gl-lighthouse": [
+    9,
+    8
    ]
   },
   "g72": {
@@ -809,8 +929,12 @@
    ]
   },
   "g91": {
+   "gl-gloam": [
+    10,
+    7
+   ],
    "gl-doors": [
-    13,
+    14,
     4
    ]
   },
@@ -828,8 +952,8 @@
   },
   "g100": {
    "gl-spirecamp": [
-    12,
-    7
+    13,
+    6
    ]
   },
   "g103": {
@@ -839,9 +963,13 @@
    ]
   },
   "g108": {
+   "gl-puddlebrook?glBertramLit": [
+    13,
+    17
+   ],
    "gl-puddlebrook": [
     16,
-    11
+    10
    ]
   },
   "g109": {
@@ -3168,8 +3296,8 @@
   {
    "id": "nan-camp",
    "map": "gl-spirecamp",
-   "x": 12,
-   "y": 5,
+   "x": 13,
+   "y": 6,
    "look": "nan",
    "talk": [
     {
@@ -3266,7 +3394,7 @@
   {
    "id": "mum-wall",
    "map": "gl-puddlebrook",
-   "x": 15,
+   "x": 13,
    "y": 17,
    "look": "mum",
    "talk": [
@@ -3700,8 +3828,8 @@
         {
          "goto": {
           "map": "gl-puddlebrook",
-          "x": 25,
-          "y": 16,
+          "x": 16,
+          "y": 12,
           "facing": "down"
          }
         }
@@ -31149,8 +31277,8 @@
   {
    "id": "hq-b-dock",
    "map": "gl-lighthouse",
-   "x": 16,
-   "y": 18,
+   "x": 18,
+   "y": 19,
    "look": "glint",
    "talk": [
     {
@@ -31494,7 +31622,7 @@
   {
    "id": "hq-boat-gl-tidewhistle",
    "map": "gl-tidewhistle",
-   "x": 3,
+   "x": 1,
    "y": 12,
    "look": "glint",
    "talk": [
@@ -46185,10 +46313,6 @@
     "text": "\"Kade. We'll find Pip. I promise. We'll get her back.\""
    },
    {
-    "say": "",
-    "text": "Kade looks up. He doesn't quite look at Lee. He looks at the sand."
-   },
-   {
     "say": "kade",
     "text": "\"She's... she's all right. She's with our aunt. She ran to our aunt's. She does that.\""
    },
@@ -46324,7 +46448,7 @@
    },
    {
     "say": "",
-    "text": "Kade ties his sky-boat to the old jetty. He hasn't said much since the Clash."
+    "text": "Kade ties his sky-boat to the old jetty."
    },
    {
     "say": "kade",
@@ -47203,10 +47327,6 @@
        {
         "say": "rhea",
         "text": "\"Kade. This is Pip's. She drew Charlee like this at the docks.\""
-       },
-       {
-        "say": "",
-        "text": "Kade takes it. His hands aren't steady."
        },
        {
         "say": "kade",
@@ -48194,7 +48314,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"A lever. The little rock's the pivot. The further from it I push, the less force I need. Archimedes reckoned with a long enough lever he could move the Earth.\""
+      "text": "\"A lever. The little rock's the pivot. The further from it I push, the less force I need. It worked on Snooze's valve, and it'll work on this.\""
      },
      {
       "say": "",
@@ -48431,11 +48551,7 @@
      },
      {
       "say": "",
-      "text": "Everyone laughs. Even Kade, for a second."
-     },
-     {
-      "say": "",
-      "text": "Then he goes quiet again, and looks at the map, at the far south, for a long time. Charlee watches him."
+      "text": "Everyone laughs."
      },
      {
       "say": "rhea",
@@ -49265,20 +49381,12 @@
       "text": "\"The Gloam. The grey land far to the east, past the edge of every map. Nobody who goes there comes back.\""
      },
      {
-      "say": "",
-      "text": "Kade has gone completely still."
-     },
-     {
       "say": "rhea",
       "text": "\"Kade. Yellow coat. Pip's got a yellow coat.\""
      },
      {
       "say": "kade",
       "text": "\"Lots of kids have yellow coats. Pip's at our aunt's. I told you.\""
-     },
-     {
-      "say": "",
-      "text": "He walks off down the jetty. Charlee goes after him."
      },
      {
       "say": "clatter",
@@ -49589,10 +49697,6 @@
    {
     "say": "sailor",
     "text": "\"I thought you should know. Seeing as you came back.\""
-   },
-   {
-    "say": "",
-    "text": "Kade turns away and stares at the sea."
    },
    {
     "run": "tideAfter"
@@ -50937,7 +51041,7 @@
    },
    {
     "say": "",
-    "text": "Kade sits a little apart, turning his compass over and over in his hands."
+    "text": "Kade spins his little brass compass on the table and guesses where it will stop. He is always wrong."
    },
    {
     "mood": ""
@@ -50974,7 +51078,7 @@
      },
      {
       "say": "",
-      "text": "Below it, a signature. Lee knows the name. Skarra said it in the square at home, the night everything started."
+      "text": "Below it, a signature. Lee knows the name. Skarra said it in the square at home, the day everything started."
      },
      {
       "say": "rhea",
@@ -51979,7 +52083,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"And the wind here blows from the north. So last night's blizzard drove your hounds south and east, downwind. If they ran from it, they went that way.\""
+      "text": "\"And the wind here blows from the north. So that blizzard drove your hounds south and east, downwind. If they ran from it, they went that way.\""
      },
      {
       "say": "",
@@ -52075,7 +52179,7 @@
    },
    {
     "say": "",
-    "text": "Lee's whole body goes hot. The Light comes out of him on its own, the way it did that very first time on Lantern Night. White. Wild. He can't stop it."
+    "text": "Lee's whole body goes hot. The Light comes out of him on its own, the way it did that very first time, in the square at home. White. Wild. He can't stop it."
    },
    {
     "say": "",
@@ -53980,8 +54084,21 @@
     "text": "Kade's compass is twitching. The needle isn't pointing north at all now. It's pointing at one particular spot in the wall, and quivering."
    },
    {
-    "say": "rhea",
-    "text": "\"Kade tuned it to the wall's one weak spot. That's why he left it for me.\""
+    "if": {
+     "flag": "glWentWithKade"
+    },
+    "then": [
+     {
+      "say": "brakk",
+      "text": "\"He's tuned it to the wall's one weak spot. That's why he left it for us.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "rhea",
+      "text": "\"Kade tuned it to the wall's one weak spot. That's why he left it for me.\""
+     }
+    ]
    },
    {
     "say": "",
