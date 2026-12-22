@@ -27,20 +27,20 @@ removes the single file. For a map-only picture, move the file from `painted/peo
 | `mw-critter` | `battle/mw-critter.webp`, `people/mw-critter.webp` | left | 0.8, 24 | A whisperling of another world | the Muddlewood |
 | `gg-clonk` | `battle/gg-clonk.webp`, `people/gg-clonk.webp` | the viewer | 4.0, 72 | Old Clonk, cross, under his bronze bell: the very same crab and face as `gg-clonk2` (4.0 tiles with the bell, so the crab himself matches `gg-clonk2` at 3.2) | the Gurgles |
 | `gl-bootcrab` | `battle/gl-bootcrab.webp`, `people/gl-bootcrab.webp` | left | 0.9, 26 | A boot crab saluting from an old brown boot | the Groaning Countess |
-| `gl-bossparrot` | `battle/gl-bossparrot.webp`, `people/gl-bossparrot.webp` | left | 0.9, 28 | A round, bossy parrot, mid-shout | the Groaning Countess |
+| `gl-bossparrot` | `battle/gl-bossparrot.webp`, `people/gl-bossparrot.webp` | left | 0.9, 28 | A bossy parrot of another world: brass-trumpet beak, sea-green belly, sailcloth coat and rope tail | the Groaning Countess |
 | `uk-grumhot` | `people/kettle-folk.webp` | left | 3.0 | Grumblecrust in the same pose, asleep, every crack glowing (steam: draw it in the game) | the Rainbow Kettle |
 | `uk-clinker` | `battle/uk-clinker.webp`, `people/kettle-folk.webp` | left | 0.95, 26 | A candle pup of golden wax, its flame on the top of its head | the Rainbow Kettle |
 | `uk-clinkerback` | `battle/uk-clinkerback.webp`, `people/kettle-folk.webp` | left | 1.1, 28 | A lava hedgehog | the Rainbow Kettle |
 | `uk-moth` | `battle/uk-moth.webp`, `people/kettle-folk.webp` | left | 0.8, 26 | An ember moth, four petal wings lit from inside | the Rainbow Kettle |
 | `gl-coralnewt` | `battle/gl-coralnewt.webp` | left | 0.9, 26 | A coral newt with coral-branch gills | the Groaning Countess |
-| `mm-hodhod` | `people/morning-folk.webp` | left | 0.9 | Hodhod the hoopoe, wing out like a tour guide | the House of a Thousand Mornings |
-| `mm-glintcat` | `battle/mm-glintcat.webp`, `people/morning-folk.webp` | left | 0.9, 26 | A glint cat kitten | the House of a Thousand Mornings |
-| `mm-mirrorback` | `battle/mm-mirrorback.webp` | left | 0.9, 24 | A mirrorback beetle (asked for as `mm-beetle`; the game calls it this, so it took the stand-in's place) | the House of a Thousand Mornings |
+| `mm-hodhod` | `people/morning-folk.webp` | left | 0.9 | Hodhod, who thinks he's a king: night blue with a crown of gold rays, gold stars on his chest and tiled wings | the House of a Thousand Mornings |
+| `mm-glintcat` | `battle/mm-glintcat.webp`, `people/morning-folk.webp` | left | 0.9, 26 | A glint cat of gold scales and jewels, with stained-glass ears | the House of a Thousand Mornings |
+| `mm-mirrorback` | `battle/mm-mirrorback.webp` | left | 0.9, 24 | A mirrorback beetle: a silver mirror dome on a mosaic body with ruby eyes (asked for as `mm-beetle`; the game calls it this, so it took the stand-in's place) | the House of a Thousand Mornings |
 | `bd-grumbleice` | `people/glitterway-folk.webp` | left | 2.7 | Old Grumble asleep on his feet, iced blue, icicles on his chin | the Glitterway |
 | `bd-mossroller` | `battle/bd-mossroller.webp`, `people/bd-mossroller.webp` | left | 0.8, 22 | A mossroller | the Glitterway |
 | `bd-frostmoth` | `battle/bd-frostmoth.webp` | left | 1.05, 30 | A frost moth, pale blue | the Glitterway |
-| `bd-rimewing` | `battle/bd-rimewing.webp` | left | 1.0, 30 | A rimewing, a round pink and lilac bird with an ice crest | the Glitterway |
-| `bd-rimebeetle` | `battle/bd-rimebeetle.webp` | left | 0.85, 24 | A rime beetle, shiny turquoise | the Glitterway |
+| `bd-rimewing` | `battle/bd-rimewing.webp` | left | 1.0, 30 | A rimewing, a round pink and lilac flyer with an ice crown and glassy wings | the Glitterway |
+| `bd-rimebeetle` | `battle/bd-rimebeetle.webp` | left | 0.85, 24 | A rime beetle, a teapot of frosted porcelain on crystal legs | the Glitterway |
 | `mm-dustling` | `battle/mm-dustling.webp` | the viewer | 1.2, 30 | A dust dancer, a giggling whirl of golden sand. **No fight uses it yet** | the House of a Thousand Mornings |
 ## Safe to rebuild
 The seven places' `FOLK` lines, their fights and their wild creatures name these paintings, and the code that drew the old stand-ins is gone. So
@@ -48,9 +48,11 @@ The seven places' `FOLK` lines, their fights and their wild creatures name these
 `tools/godlee/props/<place>/`; the rest are read from `public-godlee/battle/`.
 
 - `bd-mammoth` is part of her map: `mammoth()` in `advart_ice.py` pastes `tools/godlee/props/frostmoor/bd-mammoth.webp`.
+  She is a real mammoth on purpose, not an ordinary animal left over: her scene teaches true things about mammoths (little ears, long brown hair,
+  buttercups in the tummy), so she was kept when the other creatures were redesigned on 22 December.
 - `hd-hushwing` is the Humdrums' hushwing in the fight and in the wild. The one caught in a spring (`hd-pardon`) is made from the same picture.
 - Bramblebeard now fights and blusters without spectacles, and wears them once he can see (`mw-friend`).
-- The happy captain (`captain2`) is on `cloud/adv-mine-ship`, which has the picture in `tools/godlee/props/countess/`.
+- The Countess's creatures and her happy captain (`captain2`) keep a second copy in `tools/godlee/props/countess/`: change both copies together.
 
 ## Not in the game
 - `mm-dustling`: no fight or map has a creature of that name.
