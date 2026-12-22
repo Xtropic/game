@@ -59,6 +59,7 @@ import { MINIGAMES } from "../edition/minigames";
 import { IslandScene, MILESTONES } from "../ui/islandScene";
 import { FIELD_NOTES } from "../edition/fieldNotes";
 import { PaintedPlace, battleBg, paintedMap, poseFig, type Fig as PaintFig } from "./painted";
+import { TOWN, isTown } from "./town";
 import { train } from "../kith/training";
 import { ShopPanel } from "../ui/shopPanel";
 import { TourneyPanel } from "../ui/tourneyPanel";
@@ -208,7 +209,7 @@ export class ExploreScene implements Scene, StoryHost {
     // God Lee's painted maps are high-definition art, so the zoom needn't be a whole number: show about 9 tiles
     // of height in landscape and about 7 tiles of width in portrait, so Lee stays big on a phone as well as a TV.
     if (GODLEE && !this.map?.file.world) {
-      const z = Math.max(1, h > w ? w / (7 * TILE) : h / ((h < 500 ? 7 : 9) * TILE)); // a phone on its side: closer still
+      const z = Math.max(1, h > w ? w / (7 * TILE) : h / ((h < 500 ? 7 : isTown(this.map?.file.id ?? "") ? TOWN.tilesHigh : 9) * TILE)); // a phone on its side: closer still
       // never any dead space past a place's edges (Mathew 2026-12-11): a small room is zoomed until it fills the screen
       const m = this.map, ap = this.painted?.apronPx ?? { x: 0, y: 0 };
       return m ? Math.max(z, w / (m.width * TILE + 2 * ap.x), h / (m.height * TILE + 2 * ap.y)) : z;
@@ -332,6 +333,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.ground.visible = true; this.world.renderable = true;
     const def = GODLEE ? paintedMap(id) : undefined; if (!def) return;
     const place = new PaintedPlace(def, this.map.width * TILE, this.map.height * TILE); this.painted = place;
+    if (isTown(id)) place.people = TOWN.people;
     // never flash the old pixel tiles while the painting loads (Mathew 2026-12-11): the world stays dark until it's ready
     // (or, if a picture never arrives, the tiles come back after a while rather than leaving a black screen)
     this.world.renderable = false;
