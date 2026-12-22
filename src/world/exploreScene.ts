@@ -15,7 +15,8 @@ import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
 import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
 import { paintedHeight, paintedImage, paintedLeft } from "../battle/painted";
 import { hqBattle, hqLevel, syncHq, towerScouting, yardBonus } from "../edition/hq";
-import { REALM, REALMS, garrisonOf, kingdomDay, kingdomOpen, spireArmy, strength } from "../edition/kingdom";
+import { LANDS, REALM, REALMS, canBetray, garrisonOf, kingdomDay, kingdomOpen, owner, spireArmy, strength } from "../edition/kingdom";
+import { regionBattle } from "../army/fields";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { TILE, WILD, WorldMap, type MapFile } from "./map";
@@ -738,9 +739,9 @@ export class ExploreScene implements Scene, StoryHost {
       officer: (id) => recruitAttrs(id, this.game.progress(id).level),
       lead: (realm, attack, done) => setTimeout(() => { // a kingdom battle Lee leads himself, renamed for the realm and as strong as the Armada there
         const r = REALM[realm], str = attack ? strength(this.flags, realm) : strength(this.flags, String(this.flags["kd.march"] ?? "").split(">")[0] || realm), lv = Math.max(6, Math.round(str * 1.1) + 2);
-        const base = ARMY_BATTLES[attack ? "gl-assault" : "gl-defend"];
-        this.army(attack ? "gl-assault" : "gl-defend", (won) => { done(won); const news = String(this.flags["kd.lastNews"] ?? ""); if (news) this.runner.run([{ say: "", text: news }]); this.save("auto"); },
-          { name: attack ? `March on ${r.name}` : `Defend ${r.name}`, theirs: base.theirs.map((c) => ({ ...c, level: lv })), commander: { ...base.commander, level: lv } });
+        const id = attack ? "gl-assault" : "gl-defend", held = owner(this.flags, realm), holder = held === "wild" ? "bandits" : held === "rival" || canBetray(this.flags, realm) ? "land" : "armada";
+        this.army(id, (won) => { done(won); const news = String(this.flags["kd.lastNews"] ?? ""); if (news) this.runner.run([{ say: "", text: news }]); this.save("auto"); },
+          regionBattle(r, attack, attack ? holder : "armada", lv, ARMY_BATTLES[id], LANDS[r.land] ?? r.name));
       }, 200) }, this.screen.w, this.screen.h, tab);
   }
 

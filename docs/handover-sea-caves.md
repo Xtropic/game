@@ -1,7 +1,7 @@
 # Handover: the Gurgles (sea caves) and the adventure kit
 
 Branch `cloud/sea-caves`, 22 December 2026. Hard stop for the whole game: 5pm, 24 December. The brief is one big adventure
-place per land; this is the first, plus the kit the others are made from. **Unfinished: it has never been painted or played.**
+place per land (rules for all cloud sessions: `docs/overnight-brief.md`); this is the first, plus the kit the others are made from. **Unfinished: it has never been painted or played.**
 
 ## Done
 - Game side, `src/world/adventure.ts` with hooks in `exploreScene.ts`, `map.ts`, `story.ts`, `painted.ts`, `atmosphere.ts`:
