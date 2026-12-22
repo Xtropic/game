@@ -132,6 +132,14 @@ describe("Clanghammer is a city", () => {
     for (const m of [...c.maps, ...c.from]) expect(Object.values(MAPS[m].legend), m).not.toContain("cloud");
     const said = JSON.stringify(story.actors.filter((a) => c.maps.includes(a.map) || c.rooms.includes(a.map))); expect(said).not.toMatch(/Kade|Skye|Umbrax|betray|Christmas/i);
   });
+  it("everybody who minds goes cold once Lee has marched on it, shops and quest-givers too", () => {
+    for (const id of ["canteen", "hob", "wick", "nuts", "washer", "foreman", "clocker"]) { const said = talk(story.actors.find((a) => a.id === `clanghammer-${id}`)!, { stage: "g110", "chair.nan": true, "kd.broken.clanghammer": true }); expect(said.length, id).toBe(1); }
+  });
+  it("Snooze's errand makes sense in either order", () => {
+    const s = story.actors.find((a) => a.id === "snooze-lh")!, f: Flags = { stage: "g35", glEngine: true, "chair.snooze": true };
+    expect(talk(s, f).join()).toMatch(/STILL cold/); expect(talk(s, f).join()).toMatch(/still cold, Lee/); f["ch.warm"] = true; expect(talk(s, f).join()).toMatch(/WARM/); expect(talk(s, f).join()).toMatch(/kettle/);
+    const g: Flags = { stage: "g35", glEngine: true, "chair.snooze": true, "ch.warm": true }; expect(talk(s, g).join()).not.toMatch(/STILL/); expect(talk(s, g).join()).toMatch(/kettle/);
+  });
   it("follows the grey ships as the story goes on, and gives nothing away", () => {
     for (const id of ["clanghammer-gate", "clanghammer-telescope", "clanghammer-digger"]) {
       const a = story.actors.find((a) => a.id === id)!, first = ["g34", "g36", "g72", "g90", "g110"].map((stage) => talk(a, { stage, glEngine: stage !== "g34" })[0]);

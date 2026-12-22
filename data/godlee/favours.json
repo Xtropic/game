@@ -847,6 +847,14 @@
   ],
   "city": true
  },
+ "chcold": {
+  "name": "Forewoman Snooze",
+  "where": "The lighthouse",
+  "steps": [
+   "Find out why the Old Workings are still cold. (Clanghammer: the tunnel on the right, the Hammer Yards, then the stair at the bottom.)"
+  ],
+  "city": true
+ },
  "csthief": {
   "name": "Choden the hat-maker",
   "where": "The Market Steps",

@@ -29,3 +29,11 @@ After merging: run `python3 tools/godlee/part1.py`. Only rooms given `tables` ne
 - Buildings in `gloam/` ignore `roof=` (they're grey all over, so the colour stopped in a line across the windows). White and blue scraps are cleaned off `lighthouse/keeper_cottage` and `gloam/house`:
   repaint any map that uses them.
 - **Still open, not ours:** `rc-fizz` and `rc-nasrin` are cut off above the feet in the paintings themselves.
+
+## Added after the second audit
+- The cold lines (after Lee marches on a land) now come before shops and quests, for everybody but the warm ones.
+- `C.errand(...)`: lists a job given by somebody outside the city on the Favours page.
+- `cityart.join(rims=True)` trims the white rims off an old town's houses; joined paving keeps its own stone size and has a natural edge. Cloudspire's top town may want it: put the original back first.
+- `roof=` is ignored on `clanghammer/brickhouse`, `greyford/farmhouse` and `lighthouse/keeper_cottage` too. Repaint maps that use it on those.
+- Odd corners get a drawn box, not a flat square.
+- **Rc-fizz now has boots** (people and battle pictures). `rc-nasrin` is still cut off.

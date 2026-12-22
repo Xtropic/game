@@ -24,7 +24,7 @@ def add(G):
         "g32": "Greyford has gone grey. Find out why.",
         "g33": "Look through the map room shelves, top of the tower.",
         "g34": "Fly to Clanghammer and get the great engine going.",
-        "g34?glEngine": "The Armada is at the pass. Talk to Snooze, by the engine hall, to try again.",
+        "g34?glEngine": "The engine's running! Talk to Forewoman Snooze when you're ready to hold the gate.",
         "g34?glWater": "The boiler is full. Back to the engine hall (north).",
         "g34?glGears": "The boiler needs water. Fill buckets at the pool by the south houses.",
         "g35": "Fog round the headland. Someone's ringing a ship's bell (the jetty).",
@@ -427,14 +427,16 @@ def add(G):
     S["snoozeTalk"] = [
         iff({"stage": "g34", "flag": "glEngine"}, [say("snooze", "Ready to try them again?"), run("passPrep")], [
             iff({"stage": "g34"}, [say("snooze", "Engine hall. Gears, water, valve. Go!")],
-                [iff({"not": "ch.sent"}, [  # she sends him to the rest of Clanghammer (docs/threads/clanghammer.md)
-                    say("snooze", "Lee. It's been bothering me all night. Well, everything does. The engine's running, but I've had a letter from the folk down in the Old Workings. They're STILL cold."),
-                    say("snooze", "They don't know why it stopped. They don't know it's mended. We were so busy on the gate that nobody went down to tell them."),
-                    say("snooze", "Would you go? Through the tunnel on the right, into the Hammer Yards, then down the stair. And see why the heat's not getting there."),
-                    sett(**{"ch.sent": True}), toast("Clanghammer: find out why the Old Workings are still cold. (Hammer Yards, then the stair at the bottom.)")],
-                  [iff({"flag": "ch.warm", "not": "ch.thanked"}, [
-                    say("snooze", "A valve. All that time, one shut valve. ...I walked past the top of that stair twice, Lee, and I didn't go down."),
-                    say("snooze", "Another letter came this morning. It just says WARM, and it's got forty names on it. I'm keeping it with the good bolts."), sett(**{"ch.thanked": True})],
+                [iff({"flag": "ch.warm", "not": "ch.thanked"}, [  # Clanghammer's part of the thread (docs/threads/clanghammer.md): she sends him below, if he hasn't been already
+                    say("snooze", "I've had a letter from the Old Workings. The heat's come back on! They say it was one shut valve, and a boy with a dog."),
+                    say("snooze", "We were so busy on the gate that nobody went down to tell them. I walked past the top of that stair twice, Lee, and I didn't go down. You did."),
+                    say("snooze", "It just says WARM, and it's got forty names on it. I'm keeping it with the good bolts."), sett(**{"ch.thanked": True, "ch.sent": True, "quest.chcold.end": True})],
+                  [iff({"not": "ch.warm"}, [iff({"not": "ch.sent"}, [
+                      say("snooze", "Lee. It's been bothering me all night. Well, everything does. The engine's running, but I've had a letter from the folk down in the Old Workings. They're STILL cold."),
+                      say("snooze", "They don't know why it stopped. They don't know it's mended. We were so busy on the gate that nobody went down to tell them."),
+                      say("snooze", "Would you go? In Clanghammer, take the tunnel on the right, into the Hammer Yards, then the stair at the bottom. And see why the heat's not getting there."),
+                      sett(**{"ch.sent": True, "quest.chcold.1": True}), toast("New in Favours: find out why the Old Workings are still cold.")],
+                    [say("snooze", "The Old Workings are still cold, Lee. In Clanghammer, take the tunnel on the right, into the Hammer Yards, then the stair at the bottom. Somebody down there will know why.")])],
                   [say("snooze", "Stores are full, bolts are counted, kettle's hot. I'll never sleep, so I might as well be useful.")])])]),
         ]),
     ]

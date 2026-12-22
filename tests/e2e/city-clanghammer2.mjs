@@ -17,6 +17,13 @@ export default async function ({ page, flags, shot, read, pick, painted, walk, t
   };
   await page.evaluate((MK) => { const l = window.__lull, g = l.game; Object.assign(g.flags, { opened: true, stage: "g36", glEngine: true, glKind: true, "chair.nan": true, "tut.party": true, "guide.basics": 1, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1 }); l.goto(MK, 24, 4); g.scenes.top.changed(); }, MK);
   await page.waitForTimeout(800); await read(); await painted();
+  // the steam organ: listen, then play each tune back
+  await talk("clanghammer-organist"); await pick("Play the steam organ"); await page.waitForFunction(() => window.__lull.game.scenes.top.id === "mini-organ"); await page.waitForTimeout(300); await page.keyboard.press("Enter");
+  for (let i = 0; i < 900; i++) {
+    const s = await page.evaluate(() => { const t = window.__lull.game.scenes.top; return { phase: t.phase, n: t.n, at: t.at }; }); if (s.phase === "free") break;
+    if (s.phase === "copy") { if (s.at === 1) await page.screenshot({ path: `test-results/organ-${s.n + 1}.png` }); await page.keyboard.press(["ArrowLeft", "ArrowDown", "ArrowUp", "ArrowRight"][[[0, 2, 1], [0, 1, 2, 3], [3, 2, 0, 1, 3]][s.n][s.at]]); } await page.waitForTimeout(90);
+  }
+  await page.keyboard.press("Escape"); await page.waitForTimeout(500); await read(); await need("paid.organ", "played the steam organ, and the market paid him");
   await house("pies", async () => { await talk("clanghammer-piemaker"); await pick("I'll take them"); }); await need("quest.chpies.1", "three pies to carry");
   await through(5, 0, TR, "up to the Terraces"); await talk("clanghammer-washer"); await pick("The thick woolly blanket"); await need("quest.chpies.2", "a blanket for the pies");
   await house("school", async () => { await talk("clanghammer-teacher"); }); await through(47, 12, CH, "to the top town"); await through(31, 14, YD, "to the Yards");
