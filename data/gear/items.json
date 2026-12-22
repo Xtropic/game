@@ -100,6 +100,18 @@
       "name": "Butter tea",
       "heal": 0.3,
       "text": "Tea, salt and yak butter. It tastes like soup in disguise, and warms you right down to your socks."
+    },
+    "pasty": {
+      "who": "one",
+      "name": "Yard pasty",
+      "heal": 0.4,
+      "text": "A meal with a pie round it. The thick crust is a handle, for people with sooty fingers."
+    },
+    "gingerbrew": {
+      "who": "one",
+      "name": "Hot ginger brew",
+      "heal": 0.3,
+      "text": "It fizzes, it steams, and it goes right up your nose."
     }
   }
 }

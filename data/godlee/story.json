@@ -147,6 +147,81 @@
   "smelter": "A foundry hand",
   "sneezer": "A sneezing neighbour",
   "luteplayer": "The lute player",
+  "clanghammer-gate": "Gateman Ferris",
+  "clanghammer-smith": "Merrin the smith",
+  "clanghammer-hammerer": "Old Thumper, who minds the big hammer",
+  "clanghammer-carter": "Cobb the carter",
+  "clanghammer-carter2": "Cobb's brother, also Cobb",
+  "clanghammer-rigger": "Sal the rigger",
+  "clanghammer-edge": "A lady on the edge of the gorge",
+  "clanghammer-sweep": "Smudge, the smallest sweep",
+  "clanghammer-ingot": "Big Maud the ladle-carrier",
+  "clanghammer-canteen": "Dolly at the hatch",
+  "clanghammer-eater": "A very full riveter",
+  "clanghammer-forgehand": "Forge-mistress Odile",
+  "clanghammer-forgeboy": "Puff-the-bellows",
+  "clanghammer-patterner": "Isaura the pattern-maker",
+  "clanghammer-plumber": "Tamsin the pipe-fitter",
+  "clanghammer-lost": "A lady with a very long list",
+  "clanghammer-teaurn": "Hettie, who sells tea outside the tea shop",
+  "clanghammer-nuts": "Barnaby Nut",
+  "clanghammer-rusty": "Mrs Filbert, who sells grease",
+  "clanghammer-organist": "Maestro Bombardo",
+  "clanghammer-twin1": "Nettie",
+  "clanghammer-twin2": "Lettie",
+  "clanghammer-statuefan": "Wilf's sister Bryn",
+  "clanghammer-bather": "A lady in a very large towel",
+  "clanghammer-rubber": "A man guarding a rubber duck",
+  "clanghammer-kettle": "Nettle, who runs the Big Kettle",
+  "clanghammer-poet": "A poet",
+  "clanghammer-clocker": "Mistress Tick",
+  "clanghammer-clockgirl": "And Daughter",
+  "clanghammer-piemaker": "Mr Crumble",
+  "clanghammer-lamper": "Old Mother Glim",
+  "clanghammer-bathman": "Bath-master Olaf",
+  "clanghammer-noises": "Professor Clatterby, who collects noises",
+  "clanghammer-liftman": "Uplift the lift-man",
+  "clanghammer-washer": "Ma Suds",
+  "clanghammer-kiddo": "Wilf",
+  "clanghammer-telescope": "Granny Vane, who watches the gorge",
+  "clanghammer-postie": "Posy the post",
+  "clanghammer-coalman": "Hod the coal-man",
+  "clanghammer-singer": "A man who sings while he does the steps",
+  "clanghammer-planter": "Mrs Trellis",
+  "clanghammer-sitter": "Mim, sitting on the end of the deck",
+  "clanghammer-teacher": "Miss Pinion",
+  "clanghammer-pupil": "A pupil at the back",
+  "clanghammer-pigeons": "Old Perch and forty pigeons",
+  "clanghammer-laundress": "Bubbles, who runs the wash",
+  "clanghammer-innkeep": "Mrs Overhang",
+  "clanghammer-ninegran": "Gran at Number Nine",
+  "clanghammer-leek": "Mr Leek",
+  "clanghammer-miner": "Little Seam",
+  "clanghammer-digger": "Digger Lode",
+  "clanghammer-wheeler": "Millrace Mags",
+  "clanghammer-fishy": "A man fishing in the dark",
+  "clanghammer-echo": "Pim, who is talking to the tunnel",
+  "clanghammer-lampgirl": "A girl polishing a lamp",
+  "clanghammer-sleeper": "Someone asleep in a very big cog",
+  "clanghammer-curator": "Doctor Almost, the curator",
+  "clanghammer-visitor": "A visitor",
+  "clanghammer-mushroomer": "Aunt Morel",
+  "clanghammer-den": "Old Cinder, who came down for a spanner",
+  "clanghammer-bargee": "Skipper Bram, waiting for the lock",
+  "clanghammer-duckgirl": "Tib, who is counting ducks",
+  "clanghammer-dot": "Dot Sprocket, inventor (aged nine)",
+  "q-chtrolley-1-find": "Trundle the tea trolley",
+  "q-chtrolley-2-find": "Trundle the tea trolley",
+  "q-chtrolley-3-find": "Trundle the tea trolley",
+  "hob": "Hob Girder",
+  "clanghammer-hob": "Hob the crane driver",
+  "q-chcrane-1a-find": "A great lump of iron",
+  "wick": "Wick",
+  "clanghammer-wick": "Wick the lamplighter",
+  "q-chknock-2-find": "The knocking pipe",
+  "clanghammer-foreman": "Under-foreman Crisp",
+  "q-chhen-1-find": "Something in the Whistle House",
+  "q-chhen-3-find": "Brenda",
   "cloudspire-warden": "Warden Tobgay",
   "cloudspire-chimi": "Auntie Chimi",
   "cloudspire-spice": "Namgay the spice-seller",
@@ -9644,6 +9719,5544 @@
    "name": "The soup pot"
   },
   {
+   "id": "clanghammer-gate",
+   "map": "gl-ch-yards",
+   "x": 5,
+   "y": 10,
+   "look": "ch-gateman",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-gate",
+       "text": "\"We heard. We've nothing to say to you.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "glEngine"
+       },
+       "then": [
+        {
+         "say": "clanghammer-gate",
+         "text": "\"Hear that? BOOM-hiss. That's the great engine, that is. I never knew how much I liked it till it stopped.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "clanghammer-gate",
+         "text": "\"The great engine's stopped, up in the hall. The forges have their own fires, so we carry on. But it's not the same without the boom.\""
+        }
+       ]
+      },
+      {
+       "say": "clanghammer-gate",
+       "text": "\"Welcome to the Yards. Big hammer in the middle. Cranes on the cliff. If something's glowing, don't sit on it.\""
+      }
+     ]
+    }
+   ],
+   "name": "Gateman Ferris"
+  },
+  {
+   "id": "clanghammer-smith",
+   "map": "gl-ch-yards",
+   "x": 17,
+   "y": 9,
+   "look": "ch-smith",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-smith",
+       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-smith",
+       "text": "\"Look at the colour of the iron and you'll know how hot it is. Red is hot. Orange is hotter. Yellow's hotter still, and white is the hottest of all.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"What about black?\""
+      },
+      {
+       "say": "clanghammer-smith",
+       "text": "\"Black could be ANYTHING. That's the one that gets you.\""
+      }
+     ]
+    }
+   ],
+   "name": "Merrin the smith"
+  },
+  {
+   "id": "clanghammer-hammerer",
+   "map": "gl-ch-yards",
+   "x": 19,
+   "y": 17,
+   "look": "ch-forger",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-hammerer",
+       "text": "\"You ate at our table.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-hammerer",
+       "text": "\"Water turns the wheel. The wheel turns a cog. Every tooth on the cog pushes the tail down, and up goes the head.\""
+      },
+      {
+       "say": "clanghammer-hammerer",
+       "text": "\"Then the tooth slips off, and... wait for it...\""
+      },
+      {
+       "say": "",
+       "text": "WHUMP. Lee's feet leave the ground. So do Charlee's ears."
+      },
+      {
+       "say": "clanghammer-hammerer",
+       "text": "\"Nobody ever has to lift it. The river does that. It never gets tired, and it never asks for biscuits.\""
+      }
+     ]
+    }
+   ],
+   "name": "Old Thumper, who minds the big hammer"
+  },
+  {
+   "id": "clanghammer-carter",
+   "map": "gl-ch-yards",
+   "x": 11,
+   "y": 17,
+   "look": "ch-carter",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-carter",
+       "text": "\"We mend things here. You break them.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-carter",
+       "text": "\"One of these carts weighs more than a horse. And I can push it with one finger! Watch.\""
+      },
+      {
+       "say": "clanghammer-carter",
+       "text": "\"Smooth steel wheels on smooth steel rails. There's hardly anything to rub, so off it goes.\""
+      },
+      {
+       "say": "",
+       "text": "Off it goes. Cobb watches it. Cobb starts to run."
+      },
+      {
+       "say": "clanghammer-carter",
+       "text": "\"STOPPING it is the other half of the job!\""
+      }
+     ]
+    }
+   ],
+   "name": "Cobb the carter"
+  },
+  {
+   "id": "clanghammer-carter2",
+   "map": "gl-ch-yards",
+   "x": 32,
+   "y": 21,
+   "look": "ch-carter2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-carter2",
+       "text": "\"We heard. We've nothing to say to you.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-carter2",
+       "text": "\"We're both called Cobb. Mum was very busy.\""
+      }
+     ]
+    }
+   ],
+   "name": "Cobb's brother, also Cobb"
+  },
+  {
+   "id": "clanghammer-rigger",
+   "map": "gl-ch-yards",
+   "x": 35,
+   "y": 24,
+   "look": "ch-rigger",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.chpies.2",
+      "not": [
+       "quest.chpies.3",
+       "quest.chpies.2.0"
+      ]
+     },
+     "then": [
+      {
+       "say": "clanghammer-rigger",
+       "text": "\"Still HOT! Look at that steam! I'm going to eat it standing up, and I'm not sharing it with that seagull.\""
+      },
+      {
+       "say": "",
+       "text": "The seagull has heard this before. The seagull is patient."
+      },
+      {
+       "set": {
+        "quest.chpies.2.0": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.chpies.2.0",
+         "quest.chpies.2.1",
+         "quest.chpies.2.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.chpies.3": true
+         }
+        },
+        {
+         "toast": "Go back to Mr Crumble."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Deliver three hot pies: Sal the rigger (the Hammer Yards), Miss Pinion (the school, on the top ledge of the Terraces) and Millrace Mags (the Old Workings, by the river)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.clanghammer"
+       },
+       "then": [
+        {
+         "say": "clanghammer-rigger",
+         "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "clanghammer-rigger",
+         "text": "\"Never stand under a load. Never stand under a crane. Never stand under a seagull.\""
+        },
+        {
+         "say": "clanghammer-rigger",
+         "text": "\"I learned those in order, and the last one was the worst.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Sal the rigger"
+  },
+  {
+   "id": "clanghammer-edge",
+   "map": "gl-ch-yards",
+   "x": 42,
+   "y": 24,
+   "look": "ch-gran2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-edge",
+       "text": "\"You ate at our table.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-edge",
+       "text": "\"A river cut that. Just water and little stones, rubbing away, for more years than anybody can count.\""
+      },
+      {
+       "say": "clanghammer-edge",
+       "text": "\"Shout something! Go on! It shouts back.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"HELLO!\""
+      },
+      {
+       "say": "",
+       "text": "Hello... hello... lo..."
+      },
+      {
+       "say": "clanghammer-edge",
+       "text": "\"The sound goes over there, bounces off the rock, and comes home. Count how long it takes. The longer it is, the wider the gorge.\""
+      }
+     ]
+    }
+   ],
+   "name": "A lady on the edge of the gorge"
+  },
+  {
+   "id": "clanghammer-sweep",
+   "map": "gl-ch-yards",
+   "x": 8,
+   "y": 28,
+   "look": "ch-sweep",
+   "talk": [
+    {
+     "say": "clanghammer-sweep",
+     "text": "\"I've got the best job. I get to go up INSIDE things.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Isn't it dark?\""
+    },
+    {
+     "say": "clanghammer-sweep",
+     "text": "\"It's all right. I sing. Then the chimney sings back, and it's like having a friend with a very deep voice.\""
+    }
+   ],
+   "name": "Smudge, the smallest sweep"
+  },
+  {
+   "id": "clanghammer-ingot",
+   "map": "gl-ch-yards",
+   "x": 25,
+   "y": 22,
+   "look": "ch-forger",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-ingot",
+       "text": "\"We mend things here. You break them.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-ingot",
+       "text": "\"Hot metal coming through! Mind your toes! Mind your nose! Mind your... is that a DOG?\""
+      },
+      {
+       "say": "",
+       "text": "Charlee sits down and is very good indeed until the hot metal has gone by."
+      }
+     ]
+    }
+   ],
+   "name": "Big Maud the ladle-carrier"
+  },
+  {
+   "id": "clanghammer-canteen",
+   "map": "gl-in-clanghammer-canteen",
+   "x": 2,
+   "y": 3,
+   "look": "ch-cook",
+   "talk": [
+    {
+     "choose": "Dolly sells pasties, hot ginger brew, and a brick that keeps your pockets warm. Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-canteen"
+        }
+       ]
+      },
+      {
+       "label": "Just chat",
+       "do": [
+        {
+         "if": {
+          "flag": "kd.broken.clanghammer"
+         },
+         "then": [
+          {
+           "say": "clanghammer-canteen",
+           "text": "\"We heard. We've nothing to say to you.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "clanghammer-canteen",
+           "text": "\"Pasties! Hot pasties! Meat at one end, jam at the other. Start at the right end, or it's a very strange dinner.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "Dolly at the hatch",
+   "trader": true
+  },
+  {
+   "id": "clanghammer-eater",
+   "map": "gl-in-clanghammer-canteen",
+   "x": 5,
+   "y": 3,
+   "look": "ch-gateman",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-eater",
+       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-eater",
+       "text": "\"That was my lunch. And that was my lunch. And that one was my lunch too.\""
+      },
+      {
+       "say": "clanghammer-eater",
+       "text": "\"I don't know what's going on with that whistle, but I can't do my belt up.\""
+      }
+     ]
+    }
+   ],
+   "name": "A very full riveter"
+  },
+  {
+   "id": "clanghammer-forgehand",
+   "map": "gl-in-clanghammer-forge",
+   "x": 5,
+   "y": 2,
+   "look": "ch-smith",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-forgehand",
+       "text": "\"You ate at our table.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-forgehand",
+       "text": "\"We make chain in here. One link at a time, and every link has to be good. How strong is a chain?\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"As strong as... its weakest link?\""
+      },
+      {
+       "say": "clanghammer-forgehand",
+       "text": "\"HA! He knows! Somebody give this boy a hammer. A small one. Smaller.\""
+      }
+     ]
+    }
+   ],
+   "name": "Forge-mistress Odile"
+  },
+  {
+   "id": "clanghammer-forgeboy",
+   "map": "gl-in-clanghammer-forge",
+   "x": 7,
+   "y": 4,
+   "look": "ch-boy",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-forgeboy",
+       "text": "\"We mend things here. You break them.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-forgeboy",
+       "text": "\"I squeeze the bellows and the fire goes WHOOMPH. Fire needs air to burn, same as we need it to breathe. More air, hotter fire.\""
+      },
+      {
+       "say": "clanghammer-forgeboy",
+       "text": "\"I've got the strongest left arm in Clanghammer. Just the left one. I walk in circles.\""
+      }
+     ]
+    }
+   ],
+   "name": "Puff-the-bellows"
+  },
+  {
+   "id": "clanghammer-patterner",
+   "map": "gl-in-clanghammer-patterns",
+   "x": 4,
+   "y": 2,
+   "look": "ch-patterns",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-patterner",
+       "text": "\"We heard. We've nothing to say to you.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-patterner",
+       "text": "\"Before you make a thing in iron, you make it in wood. Press the wood into damp sand, take it out, and there's a hole just the right shape. Pour in the iron!\""
+      },
+      {
+       "say": "clanghammer-patterner",
+       "text": "\"I've made cogs, taps, gates and a bath with feet. I dream in wood. It's very knotty.\""
+      }
+     ]
+    }
+   ],
+   "name": "Isaura the pattern-maker"
+  },
+  {
+   "id": "clanghammer-board1",
+   "map": "gl-ch-yards",
+   "x": 9,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "NOTICE: Would whoever is riding in the coal carts please stop. You know who you are. You have a tail."
+    },
+    {
+     "say": "",
+     "text": "FOUND: one eyebrow. Please collect from the forge."
+    },
+    {
+     "say": "",
+     "text": "LUNCH IS AT TWELVE. Only at twelve. Please ignore the whistle until further notice."
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "clanghammer-race",
+   "map": "gl-ch-yards",
+   "x": 32,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Water comes shooting out of the rock, drops onto the paddles of the great wheel, and round it goes. Creak, splash, creak, splash."
+    },
+    {
+     "say": "",
+     "text": "Then it pours away over the edge of the cliff, in no hurry at all, as if it hadn't just picked up a hammer as heavy as an elephant."
+    }
+   ],
+   "name": "The mill race"
+  },
+  {
+   "id": "clanghammer-find-scuttle",
+   "map": "gl-ch-yards",
+   "x": 3,
+   "y": 29,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Right at the back, behind the last heap of coal, there's a tiny coal scuttle with a ribbon on it. It's exactly the size of a baby's head."
+    },
+    {
+     "set": {
+      "hat.ch-scuttle": true
+     }
+    },
+    {
+     "set": {
+      "hat.ch-scuttle": true
+     }
+    },
+    {
+     "toast": "Hat found: A very small coal scuttle"
+    }
+   ],
+   "when": {
+    "not": "hat.ch-scuttle"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-heaps",
+   "map": "gl-ch-yards",
+   "x": 12,
+   "y": 30,
+   "look": "ch-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "A dead end between the heaps. Somebody has hidden a chest here, and then hidden the chest under a sign that says NO CHEST HERE."
+    },
+    {
+     "set": {
+      "found.clanghammer.heaps": true
+     }
+    },
+    {
+     "pay": -45,
+     "then": []
+    },
+    {
+     "toast": "Found: 45 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.heaps"
+   },
+   "name": "NO CHEST HERE"
+  },
+  {
+   "id": "clanghammer-find-quay",
+   "map": "gl-ch-yards",
+   "x": 43,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Right on the edge of the gorge, tucked under a coil of rope: a honey salve, for rope burns."
+    },
+    {
+     "set": {
+      "found.clanghammer.quay": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.quay"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-spout",
+   "map": "gl-ch-yards",
+   "x": 35,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Where the water comes out of the rock, it's washed something out with it. Three old coins, and a very clean pebble. Charlee wants the pebble."
+    },
+    {
+     "set": {
+      "found.clanghammer.spout": true
+     }
+    },
+    {
+     "pay": -30,
+     "then": []
+    },
+    {
+     "toast": "Found: 30 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.spout"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-underarm",
+   "map": "gl-ch-yards",
+   "x": 36,
+   "y": 27,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under the big crane, where nobody is supposed to stand, somebody has dropped their wages. Lee is very quick."
+    },
+    {
+     "set": {
+      "found.clanghammer.underarm": true
+     }
+    },
+    {
+     "pay": -40,
+     "then": []
+    },
+    {
+     "toast": "Found: 40 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.underarm"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-chimneyfoot",
+   "map": "gl-ch-yards",
+   "x": 13,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the office, somebody has left a pasty to keep warm on a pipe. There's a note: DEAR SEAGULL, NOT YOURS."
+    },
+    {
+     "set": {
+      "found.clanghammer.chimneyfoot": true
+     }
+    },
+    {
+     "add": {
+      "have.pasty": 1
+     }
+    },
+    {
+     "toast": "Found: Yard pasty"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.chimneyfoot"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-spareparts",
+   "map": "gl-in-clanghammer-patterns",
+   "x": 6,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "In a drawer full of wooden cogs there's one that isn't wooden. It's a coil of good copper wire."
+    },
+    {
+     "set": {
+      "found.clanghammer.spareparts": true
+     }
+    },
+    {
+     "add": {
+      "have.gl-copper": 1
+     }
+    },
+    {
+     "toast": "Found: Copper coil"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.spareparts"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-plumber",
+   "map": "gl-ch-market",
+   "x": 20,
+   "y": 10,
+   "look": "ch-plumber",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-plumber",
+       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-plumber",
+       "text": "\"Copper's hot water. Green's cold water. Red-brown is steam. And that little thin one is gossip.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Gossip?\""
+      },
+      {
+       "say": "clanghammer-plumber",
+       "text": "\"Put your ear on it. The baker's cross about something.\""
+      }
+     ]
+    }
+   ],
+   "name": "Tamsin the pipe-fitter"
+  },
+  {
+   "id": "clanghammer-lost",
+   "map": "gl-ch-market",
+   "x": 7,
+   "y": 11,
+   "look": "ch-shopper",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-lost",
+       "text": "\"You ate at our table.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-lost",
+       "text": "\"Bolts, buns, a bucket. Buns, bolts, a... I've been round this alley four times and I always come out at the baths.\""
+      },
+      {
+       "say": "clanghammer-lost",
+       "text": "\"I've had four baths.\""
+      }
+     ]
+    }
+   ],
+   "name": "A lady with a very long list"
+  },
+  {
+   "id": "clanghammer-teaurn",
+   "map": "gl-ch-market",
+   "x": 29,
+   "y": 13,
+   "look": "ch-tea",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-teaurn",
+       "text": "\"We mend things here. You break them.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-teaurn",
+       "text": "\"They sell tea in there. I sell tea out here. It's the same tea. We're sisters. We're not speaking.\""
+      },
+      {
+       "say": "",
+       "text": "She pours Lee half a cup and shouts at the kettle: \"HE LIKED MINE BETTER!\""
+      }
+     ]
+    }
+   ],
+   "name": "Hettie, who sells tea outside the tea shop"
+  },
+  {
+   "id": "clanghammer-nuts",
+   "map": "gl-ch-market",
+   "x": 25,
+   "y": 17,
+   "look": "ch-nut",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.chcrane.1",
+      "not": [
+       "quest.chcrane.2",
+       "quest.chcrane.1.2"
+      ]
+     },
+     "then": [
+      {
+       "say": "clanghammer-nuts",
+       "text": "\"A pulley wheel! Best brass, one owner, hardly squeaks. For Marigold? Then it's free. She lifted my piano out of the baths.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"How did your piano get into the...\""
+      },
+      {
+       "say": "clanghammer-nuts",
+       "text": "\"We don't talk about it.\""
+      },
+      {
+       "set": {
+        "quest.chcrane.1.2": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.chcrane.1.0",
+         "quest.chcrane.1.1",
+         "quest.chcrane.1.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.chcrane.2": true
+         }
+        },
+        {
+         "toast": "Take everything back to Hob, by the cranes in the Hammer Yards."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Find three things for the crane: a heavy iron weight (the Old Workings), a strong rope (Ma Suds, on the Cliff Terraces) and a pulley wheel (Barnaby Nut, in the Steam Market)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.clanghammer"
+       },
+       "then": [
+        {
+         "say": "clanghammer-nuts",
+         "text": "\"We heard. We've nothing to say to you.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "clanghammer-nuts",
+         "text": "\"Nuts! Bolts! Washers! Nuts you can eat! Nuts you can't!\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"How do I know which is which?\""
+        },
+        {
+         "say": "clanghammer-nuts",
+         "text": "\"Bite it. If it bites back, it's a bolt.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Barnaby Nut"
+  },
+  {
+   "id": "clanghammer-rusty",
+   "map": "gl-ch-market",
+   "x": 41,
+   "y": 15,
+   "look": "ch-gran",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-rusty",
+       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-rusty",
+       "text": "\"Know what rust is? Iron, air and water, all making friends. Keep one of them out and it can't happen.\""
+      },
+      {
+       "say": "clanghammer-rusty",
+       "text": "\"So that's what grease is for. It's a raincoat for a bolt.\""
+      }
+     ]
+    }
+   ],
+   "name": "Mrs Filbert, who sells grease"
+  },
+  {
+   "id": "clanghammer-organist",
+   "map": "gl-ch-market",
+   "x": 38,
+   "y": 8,
+   "look": "ch-organ",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-organist",
+       "text": "\"You ate at our table.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-organist",
+       "text": "\"You have come to hear the great steam organ! Each pipe sings one note. The long pipes sing low, the short pipes sing high.\""
+      },
+      {
+       "say": "",
+       "text": "He cracks his fingers, and plays. It is beautiful. It's so beautiful that it's a whole minute before anyone notices his hat is on fire."
+      }
+     ]
+    }
+   ],
+   "name": "Maestro Bombardo"
+  },
+  {
+   "id": "clanghammer-twin1",
+   "map": "gl-ch-market",
+   "x": 32,
+   "y": 20,
+   "look": "ch-twin1",
+   "talk": [
+    {
+     "say": "clanghammer-twin1",
+     "text": "\"We're having a contest. Who can be quiet the longest. I'm winning.\""
+    }
+   ],
+   "name": "Nettie"
+  },
+  {
+   "id": "clanghammer-twin2",
+   "map": "gl-ch-market",
+   "x": 33,
+   "y": 20,
+   "look": "ch-twin2",
+   "talk": [
+    {
+     "say": "",
+     "text": "She says nothing. She points at Nettie. She does a very small victory dance."
+    }
+   ],
+   "name": "Lettie"
+  },
+  {
+   "id": "clanghammer-statuefan",
+   "map": "gl-ch-market",
+   "x": 39,
+   "y": 30,
+   "look": "ch-girl",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-statuefan",
+       "text": "\"We mend things here. You break them.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-statuefan",
+       "text": "\"That's the Great Woodlouse. When the first tunnel fell in, they followed the woodlice, and the woodlice knew the way out. They like the damp, you see, and the damp was coming from the river.\""
+      },
+      {
+       "say": "clanghammer-statuefan",
+       "text": "\"They're not insects. They're cousins of crabs. They breathe with a sort of gill, so they can't ever dry out.\""
+      }
+     ]
+    }
+   ],
+   "name": "Wilf's sister Bryn"
+  },
+  {
+   "id": "clanghammer-bather",
+   "map": "gl-ch-market",
+   "x": 14,
+   "y": 27,
+   "look": "ch-inn",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-bather",
+       "text": "\"We heard. We've nothing to say to you.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-bather",
+       "text": "\"The water comes from deep down, where the rocks are hot. By the time it gets here it's just right.\""
+      },
+      {
+       "say": "clanghammer-bather",
+       "text": "\"I came for ten minutes. That was on Monday.\""
+      }
+     ]
+    }
+   ],
+   "name": "A lady in a very large towel"
+  },
+  {
+   "id": "clanghammer-rubber",
+   "map": "gl-ch-market",
+   "x": 5,
+   "y": 25,
+   "look": "ch-carter2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-rubber",
+       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-rubber",
+       "text": "\"It's not mine. I'm looking after it for a friend. ...It IS mine. Its name is Admiral.\""
+      }
+     ]
+    }
+   ],
+   "name": "A man guarding a rubber duck"
+  },
+  {
+   "id": "clanghammer-kettle",
+   "map": "gl-in-clanghammer-kettle",
+   "x": 4,
+   "y": 2,
+   "look": "ch-tea",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-kettle",
+       "text": "\"You ate at our table.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-kettle",
+       "text": "\"Welcome inside the kettle! Everyone asks. Yes, it used to boil. No, not any more. Yes, we checked.\""
+      },
+      {
+       "say": "clanghammer-kettle",
+       "text": "\"When water boils it turns to steam, and steam takes up far more room than water does. That's why a kettle whistles. It's all trying to get out of one little hole.\""
+      }
+     ]
+    }
+   ],
+   "name": "Nettle, who runs the Big Kettle"
+  },
+  {
+   "id": "clanghammer-poet",
+   "map": "gl-in-clanghammer-kettle",
+   "x": 7,
+   "y": 4,
+   "look": "ch-boy",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-poet",
+       "text": "\"We mend things here. You break them.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-poet",
+       "text": "\"Ode to a teapot. \"O teapot. O teapot. O pot of tea.\" That's all I've got.\""
+      },
+      {
+       "say": "clanghammer-poet",
+       "text": "\"It's been three years.\""
+      }
+     ]
+    }
+   ],
+   "name": "A poet"
+  },
+  {
+   "id": "clanghammer-clocker",
+   "map": "gl-in-clanghammer-clocks",
+   "x": 3,
+   "y": 2,
+   "look": "ch-clock",
+   "talk": [
+    {
+     "choose": "Mistress Tick sells springs, spinning weights, and a clock with only one hand. Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-ticks"
+        }
+       ]
+      },
+      {
+       "label": "Just chat",
+       "do": [
+        {
+         "if": {
+          "flag": "kd.broken.clanghammer"
+         },
+         "then": [
+          {
+           "say": "clanghammer-clocker",
+           "text": "\"We heard. We've nothing to say to you.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "clanghammer-clocker",
+           "text": "\"A clock is a falling weight and something that won't let it fall. That's the tick. And that's the tock. Let it go, a tooth at a time.\""
+          },
+          {
+           "say": "clanghammer-clocker",
+           "text": "\"Want to know a secret? A swinging string about a metre long takes one second to go each way. Doesn't matter if it's a stone or a spoon on the end. Try it at home.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "Mistress Tick",
+   "trader": true
+  },
+  {
+   "id": "clanghammer-clockgirl",
+   "map": "gl-in-clanghammer-clocks",
+   "x": 6,
+   "y": 4,
+   "look": "ch-clockgirl",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-clockgirl",
+       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-clockgirl",
+       "text": "\"All the clocks in here say something different. Mum says they're all right, somewhere in the world.\""
+      },
+      {
+       "say": "clanghammer-clockgirl",
+       "text": "\"That's actually true! When it's noon here, it's midnight on the far side.\""
+      }
+     ]
+    }
+   ],
+   "name": "And Daughter"
+  },
+  {
+   "id": "clanghammer-piemaker",
+   "map": "gl-in-clanghammer-pies",
+   "x": 5,
+   "y": 2,
+   "look": "ch-baker",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.chhen.2",
+      "not": [
+       "quest.chhen.3",
+       "quest.chhen.2.0"
+      ]
+     },
+     "then": [
+      {
+       "say": "clanghammer-piemaker",
+       "text": "\"A hen? In my OVEN? Lad. Think about what you're saying.\""
+      },
+      {
+       "say": "",
+       "text": "Lee thinks about what he's saying. He goes a bit pink."
+      },
+      {
+       "set": {
+        "quest.chhen.2.0": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.chhen.2.0",
+         "quest.chhen.2.1",
+         "quest.chhen.2.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.chhen.3": true
+         }
+        },
+        {
+         "toast": "Tell Brenda. She's in the Whistle House, in the Hammer Yards."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Find Brenda a warm nest. Ask Mr Crumble about his oven (Steam Market), Bath-master Olaf about his pools (Steam Market), and Bubbles about her laundry (Cliff Terraces)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.chpies.end"
+       },
+       "then": [
+        {
+         "say": "clanghammer-piemaker",
+         "text": "\"I've bought a sheep. Well. I've bought a blanket, but I'm calling it Sheep.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.chpies.3"
+         },
+         "then": [
+          {
+           "say": "clanghammer-piemaker",
+           "text": "\"All three? Hot? With a BLANKET? I've been running! For eleven years I've been running!\""
+          },
+          {
+           "say": "clanghammer-piemaker",
+           "text": "\"Take these. I made two too many. ...I made two too many on purpose.\""
+          },
+          {
+           "set": {
+            "quest.chpies.end": true
+           }
+          },
+          {
+           "pay": -50,
+           "then": []
+          },
+          {
+           "toast": "Found: 50 coin"
+          },
+          {
+           "add": {
+            "have.pasty": 1
+           }
+          },
+          {
+           "toast": "Found: Yard pasty"
+          },
+          {
+           "add": {
+            "have.pasty": 1
+           }
+          },
+          {
+           "toast": "Found: Yard pasty"
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "quest.chpies.1"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.chpies.2"
+             },
+             "then": [
+              {
+               "choose": "Deliver three hot pies: Sal the rigger (the Hammer Yards), Miss Pinion (the school, on the top ledge of the Terraces) and Millrace Mags (the Old Workings, by the river).",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.clanghammer"
+                   },
+                   "then": [
+                    {
+                     "say": "clanghammer-piemaker",
+                     "text": "\"You ate at our table.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "clanghammer-piemaker",
+                     "text": "\"The secret of a good pie? Cold hands, hot oven, and never EVER let a dog in the...\""
+                    },
+                    {
+                     "say": "",
+                     "text": "Everyone looks at Charlee. Charlee looks at the ceiling. There is pastry on his nose."
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.chpies.1"
+               },
+               "then": [
+                {
+                 "choose": "Ask Ma Suds on the Cliff Terraces for something to keep the pies hot.",
+                 "options": [
+                  {
+                   "label": "I'm on it",
+                   "do": []
+                  },
+                  {
+                   "label": "Just chat",
+                   "do": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.clanghammer"
+                     },
+                     "then": [
+                      {
+                       "say": "clanghammer-piemaker",
+                       "text": "\"You ate at our table.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "clanghammer-piemaker",
+                       "text": "\"The secret of a good pie? Cold hands, hot oven, and never EVER let a dog in the...\""
+                      },
+                      {
+                       "say": "",
+                       "text": "Everyone looks at Charlee. Charlee looks at the ceiling. There is pastry on his nose."
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Deliver three hot pies: Sal the rigger (the Hammer Yards), Miss Pinion (the school, on the top ledge of the Terraces) and Millrace Mags (the Old Workings, by the river)."
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "say": "clanghammer-piemaker",
+             "text": "\"Three pies, ordered hot. And I've only got two legs, and one of them's asleep.\""
+            },
+            {
+             "say": "clanghammer-piemaker",
+             "text": "\"They've got to get there HOT. A cold pie is just sad bread. But it's a long way, and there's a draught.\""
+            },
+            {
+             "choose": "Help?",
+             "options": [
+              {
+               "label": "I'll take them",
+               "do": [
+                {
+                 "set": {
+                  "quest.chpies.1": true
+                 }
+                },
+                {
+                 "toast": "Ask Ma Suds on the Cliff Terraces for something to keep the pies hot."
+                }
+               ]
+              },
+              {
+               "label": "Not now",
+               "do": []
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Mr Crumble"
+  },
+  {
+   "id": "clanghammer-lamper",
+   "map": "gl-in-clanghammer-lampshop",
+   "x": 4,
+   "y": 4,
+   "look": "ch-gran",
+   "talk": [
+    {
+     "choose": "Old Mother Glim sells lamps, lenses and something hot for the cold tunnels. Buy something?",
+     "options": [
+      {
+       "label": "Look at what's for sale",
+       "do": [
+        {
+         "shop": "gl-lamps"
+        }
+       ]
+      },
+      {
+       "label": "Just chat",
+       "do": [
+        {
+         "if": {
+          "flag": "kd.broken.clanghammer"
+         },
+         "then": [
+          {
+           "say": "clanghammer-lamper",
+           "text": "\"We mend things here. You break them.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "clanghammer-lamper",
+           "text": "\"This lamp went down the mines. See the wire mesh round the flame? The metal carries the heat away so fast that the fire can't get through.\""
+          },
+          {
+           "say": "clanghammer-lamper",
+           "text": "\"A clever bit of kitchen sieve, that's all it is. It saved ever so many people.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "Old Mother Glim",
+   "trader": true
+  },
+  {
+   "id": "clanghammer-bathman",
+   "map": "gl-in-clanghammer-baths",
+   "x": 4,
+   "y": 2,
+   "look": "ch-bath",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.chhen.2",
+      "not": [
+       "quest.chhen.3",
+       "quest.chhen.2.1"
+      ]
+     },
+     "then": [
+      {
+       "say": "clanghammer-bathman",
+       "text": "\"Eggs in the pool? They'd drown, poor things! An egg breathes, you know. There are thousands of tiny holes in the shell. Also, there's a rule about splashing.\""
+      },
+      {
+       "set": {
+        "quest.chhen.2.1": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.chhen.2.0",
+         "quest.chhen.2.1",
+         "quest.chhen.2.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.chhen.3": true
+         }
+        },
+        {
+         "toast": "Tell Brenda. She's in the Whistle House, in the Hammer Yards."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Find Brenda a warm nest. Ask Mr Crumble about his oven (Steam Market), Bath-master Olaf about his pools (Steam Market), and Bubbles about her laundry (Cliff Terraces)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.clanghammer"
+       },
+       "then": [
+        {
+         "say": "clanghammer-bathman",
+         "text": "\"We heard. We've nothing to say to you.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "clanghammer-bathman",
+         "text": "\"No running. No diving. No singing in the hot pool. You may HUM.\""
+        },
+        {
+         "say": "clanghammer-bathman",
+         "text": "\"Soap's clever, you know. One end of it loves water. The other end loves grease. It holds hands with both, and off comes the muck.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Bath-master Olaf"
+  },
+  {
+   "id": "clanghammer-noises",
+   "map": "gl-in-clanghammer-dentist",
+   "x": 3,
+   "y": 2,
+   "look": "ch-curator",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-noises",
+       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-noises",
+       "text": "\"Shh! I've got a creak in this jar. And that's a very rare plop.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Can you keep a noise in a jar?\""
+      },
+      {
+       "say": "clanghammer-noises",
+       "text": "\"No. But don't tell the jars.\""
+      }
+     ]
+    }
+   ],
+   "name": "Professor Clatterby, who collects noises"
+  },
+  {
+   "id": "clanghammer-board2",
+   "map": "gl-ch-market",
+   "x": 19,
+   "y": 26,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "STEAM MARKET: open when the whistle blows. (Which whistle? The market whistle. NOT the lunch whistle. NOT the kettle.)"
+    },
+    {
+     "say": "",
+     "text": "LOST: one tea trolley. Answers to nothing. Does not stop."
+    },
+    {
+     "say": "",
+     "text": "Mr Crumble says: it was EIGHT pies and he counted them. Nobody has named any names. The nose was golden."
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "clanghammer-find-funnel",
+   "map": "gl-ch-market",
+   "x": 3,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The very end of Pipe Alley. There's nothing here but a drip. And, hung up under the drip, a shiny copper funnel. With a chin strap. Somebody made this for a baby, and nobody knows why."
+    },
+    {
+     "set": {
+      "hat.ch-funnel": true
+     }
+    },
+    {
+     "set": {
+      "hat.ch-funnel": true
+     }
+    },
+    {
+     "toast": "Hat found: A copper funnel with a chin strap"
+    }
+   ],
+   "when": {
+    "not": "hat.ch-funnel"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-backrow",
+   "map": "gl-ch-market",
+   "x": 6,
+   "y": 18,
+   "look": "ch-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "A gap between two houses that's just wide enough for one boy and one dog, if the dog breathes in. At the end, an old chest."
+    },
+    {
+     "set": {
+      "found.clanghammer.backrow": true
+     }
+    },
+    {
+     "pay": -45,
+     "then": []
+    },
+    {
+     "toast": "Found: 45 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.backrow"
+   },
+   "name": "An old chest"
+  },
+  {
+   "id": "clanghammer-find-organback",
+   "map": "gl-ch-market",
+   "x": 40,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the organ, where all the pennies roll when people throw them and miss."
+    },
+    {
+     "set": {
+      "found.clanghammer.organback": true
+     }
+    },
+    {
+     "pay": -38,
+     "then": []
+    },
+    {
+     "toast": "Found: 38 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.organback"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-poolside",
+   "map": "gl-ch-market",
+   "x": 15,
+   "y": 30,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "At the end of the boards, folded inside a towel that's been here so long it has moss: a honey salve."
+    },
+    {
+     "set": {
+      "found.clanghammer.poolside": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.poolside"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-kettlespout",
+   "map": "gl-ch-market",
+   "x": 39,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under the spout of the Big Kettle there's a saucer. In the saucer, a tip for the kettle. The kettle isn't spending it."
+    },
+    {
+     "set": {
+      "found.clanghammer.kettlespout": true
+     }
+    },
+    {
+     "pay": -25,
+     "then": []
+    },
+    {
+     "toast": "Found: 25 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.kettlespout"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-crumbs",
+   "map": "gl-ch-market",
+   "x": 18,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A trail of crumbs goes round the corner, behind a chimney, and up to a small dog with no crumbs at all on him, honest. He's left one."
+    },
+    {
+     "set": {
+      "found.clanghammer.crumbs": true
+     }
+    },
+    {
+     "add": {
+      "have.pasty": 1
+     }
+    },
+    {
+     "toast": "Found: Yard pasty"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.crumbs"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-woodlouse",
+   "map": "gl-ch-market",
+   "x": 44,
+   "y": 28,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the Great Woodlouse there's a round black hole with a brass rim. DO NOT SLIDE DOWN THIS, says a sign. Somebody has dropped a coin purse right on the edge."
+    },
+    {
+     "set": {
+      "found.clanghammer.woodlouse": true
+     }
+    },
+    {
+     "pay": -35,
+     "then": []
+    },
+    {
+     "toast": "Found: 35 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.woodlouse"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-teacup",
+   "map": "gl-in-clanghammer-kettle",
+   "x": 7,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "There's a coin at the bottom of the plant pot. And another. It's a money plant. (It's a fern. But still.)"
+    },
+    {
+     "set": {
+      "found.clanghammer.teacup": true
+     }
+    },
+    {
+     "pay": -15,
+     "then": []
+    },
+    {
+     "toast": "Found: 15 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.teacup"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-liftman",
+   "map": "gl-ch-terraces",
+   "x": 45,
+   "y": 14,
+   "look": "ch-liftman",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-liftman",
+       "text": "\"You ate at our table.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-liftman",
+       "text": "\"Two lifts, four ladders, and one hundred and ninety-one steps. That's the Cliff Terraces. We've all got VERY good legs.\""
+      },
+      {
+       "say": "clanghammer-liftman",
+       "text": "\"One lift's along here, and goes down to the bottom. The other's up on the top ledge. Mind the doors. There aren't any doors.\""
+      }
+     ]
+    }
+   ],
+   "name": "Uplift the lift-man"
+  },
+  {
+   "id": "clanghammer-washer",
+   "map": "gl-ch-terraces",
+   "x": 13,
+   "y": 14,
+   "look": "ch-wash",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.chcrane.1",
+      "not": [
+       "quest.chcrane.2",
+       "quest.chcrane.1.1"
+      ]
+     },
+     "then": [
+      {
+       "say": "clanghammer-washer",
+       "text": "\"Rope? Take my number one line. It's held forty wet blankets in a gale, and once a visiting uncle.\""
+      },
+      {
+       "say": "clanghammer-washer",
+       "text": "\"See how it's twisted? Lots of little threads, all wound round each other. One thread's nothing. A thousand can hold up a cow.\""
+      },
+      {
+       "set": {
+        "quest.chcrane.1.1": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.chcrane.1.0",
+         "quest.chcrane.1.1",
+         "quest.chcrane.1.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.chcrane.2": true
+         }
+        },
+        {
+         "toast": "Take everything back to Hob, by the cranes in the Hammer Yards."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Find three things for the crane: a heavy iron weight (the Old Workings), a strong rope (Ma Suds, on the Cliff Terraces) and a pulley wheel (Barnaby Nut, in the Steam Market)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.chpies.1",
+        "not": [
+         "quest.chpies.2"
+        ]
+       },
+       "then": [
+        {
+         "say": "clanghammer-washer",
+         "text": "\"Keep them hot? I've got tin foil hats, wet towels, and a thick woolly blanket. What do you fancy?\""
+        },
+        {
+         "choose": "What will keep a hot pie hot?",
+         "options": [
+          {
+           "label": "The thick woolly blanket",
+           "do": [
+            {
+             "say": "clanghammer-washer",
+             "text": "\"That's it. Wool's full of tiny pockets of air, and heat can't get through still air very fast.\""
+            },
+            {
+             "say": "clanghammer-washer",
+             "text": "\"It doesn't MAKE anything warm, you know. It just stops the warm from getting away. Off you go!\""
+            },
+            {
+             "set": {
+              "quest.chpies.2": true
+             }
+            },
+            {
+             "toast": "Deliver three hot pies: Sal the rigger (the Hammer Yards), Miss Pinion (the school, on the top ledge of the Terraces) and Millrace Mags (the Old Workings, by the river)."
+            }
+           ]
+          },
+          {
+           "label": "The wet towel",
+           "do": [
+            {
+             "say": "clanghammer-washer",
+             "text": "\"Ooh, no. That'd cool it down in no time. Drying water carries heat off with it. That's why you shiver when you get out of the bath.\""
+            }
+           ]
+          },
+          {
+           "label": "A nice cool breeze",
+           "do": [
+            {
+             "say": "clanghammer-washer",
+             "text": "\"Ooh, no. That'd cool it down in no time. Drying water carries heat off with it. That's why you shiver when you get out of the bath.\""
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.clanghammer"
+         },
+         "then": [
+          {
+           "say": "clanghammer-washer",
+           "text": "\"We mend things here. You break them.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "clanghammer-washer",
+           "text": "\"On a cliff, the wind blows up as well as along. So the washing dries from underneath. It's the best drying in the world.\""
+          },
+          {
+           "say": "clanghammer-washer",
+           "text": "\"It's also why nobody here wears a kilt.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Ma Suds"
+  },
+  {
+   "id": "clanghammer-kiddo",
+   "map": "gl-ch-terraces",
+   "x": 24,
+   "y": 14,
+   "look": "ch-boy",
+   "talk": [
+    {
+     "say": "clanghammer-kiddo",
+     "text": "\"I'm going to jump off the edge with an umbrella.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"Don't do that.\""
+    },
+    {
+     "say": "clanghammer-kiddo",
+     "text": "\"That's what everyone says. That's why I'm only doing it off the bottom step.\""
+    },
+    {
+     "say": "",
+     "text": "He does. He falls exactly one step. He is delighted."
+    }
+   ],
+   "name": "Wilf"
+  },
+  {
+   "id": "clanghammer-telescope",
+   "map": "gl-ch-terraces",
+   "x": 2,
+   "y": 20,
+   "look": "ch-gran2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-telescope",
+       "text": "\"We heard. We've nothing to say to you.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-telescope",
+       "text": "\"Best view in Clanghammer. See the swallows? They're BELOW us. We're looking down on birds.\""
+      },
+      {
+       "say": "clanghammer-telescope",
+       "text": "\"Look at the rock over there. Stripes! Each stripe was mud, once, at the bottom of a sea. The lowest ones are the oldest. It's a cake, and it took millions of years to bake.\""
+      }
+     ]
+    }
+   ],
+   "name": "Granny Vane, who watches the gorge"
+  },
+  {
+   "id": "clanghammer-postie",
+   "map": "gl-ch-terraces",
+   "x": 27,
+   "y": 21,
+   "look": "ch-shopper",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-postie",
+       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-postie",
+       "text": "\"Number One is on the top ledge. Number Two is on the bottom. Number Three is next to Number Forty.\""
+      },
+      {
+       "say": "clanghammer-postie",
+       "text": "\"Whoever numbered this street was sliding down it at the time.\""
+      }
+     ]
+    }
+   ],
+   "name": "Posy the post"
+  },
+  {
+   "id": "clanghammer-coalman",
+   "map": "gl-ch-terraces",
+   "x": 33,
+   "y": 21,
+   "look": "ch-carter",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-coalman",
+       "text": "\"You ate at our table.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-coalman",
+       "text": "\"Coal's old forest. Really! Giant swampy plants, from before there were any dinosaurs, squashed flat for three hundred million years.\""
+      },
+      {
+       "say": "clanghammer-coalman",
+       "text": "\"Every lump of it's a bit of very old sunshine. You're welcome.\""
+      }
+     ]
+    }
+   ],
+   "name": "Hod the coal-man"
+  },
+  {
+   "id": "clanghammer-singer",
+   "map": "gl-ch-terraces",
+   "x": 17,
+   "y": 27,
+   "look": "ch-inn",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-singer",
+       "text": "\"We mend things here. You break them.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Step one! La! Step two! La la! Step three! ..."
+      },
+      {
+       "say": "clanghammer-singer",
+       "text": "\"I've got a hundred and eighty-eight verses to go. Don't wait for me.\""
+      }
+     ]
+    }
+   ],
+   "name": "A man who sings while he does the steps"
+  },
+  {
+   "id": "clanghammer-planter",
+   "map": "gl-ch-terraces",
+   "x": 21,
+   "y": 6,
+   "look": "ch-gran",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-planter",
+       "text": "\"We heard. We've nothing to say to you.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-planter",
+       "text": "\"I grow beans up the drainpipe. The pipe's warm, so the beans think it's summer. Don't tell them.\""
+      },
+      {
+       "say": "",
+       "text": "She whispers to the beans. \"Lovely day again, isn't it?\""
+      }
+     ]
+    }
+   ],
+   "name": "Mrs Trellis"
+  },
+  {
+   "id": "clanghammer-sitter",
+   "map": "gl-ch-terraces",
+   "x": 32,
+   "y": 30,
+   "look": "ch-sweep",
+   "talk": [
+    {
+     "say": "clanghammer-sitter",
+     "text": "\"If you sit here at supper time, you can smell everybody's supper at once.\""
+    },
+    {
+     "say": "clanghammer-sitter",
+     "text": "\"Tonight it's stew, fish, stew, burnt, stew, and somebody's having pancakes.\""
+    }
+   ],
+   "name": "Mim, sitting on the end of the deck"
+  },
+  {
+   "id": "clanghammer-teacher",
+   "map": "gl-in-clanghammer-school",
+   "x": 4,
+   "y": 2,
+   "look": "ch-teacher",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.chpies.2",
+      "not": [
+       "quest.chpies.3",
+       "quest.chpies.2.1"
+      ]
+     },
+     "then": [
+      {
+       "say": "clanghammer-teacher",
+       "text": "\"Class! What's this? It's a circle! And if I cut it like so, what have we got?\""
+      },
+      {
+       "say": "",
+       "text": "\"LUNCH!\" shouts the whole class."
+      },
+      {
+       "set": {
+        "quest.chpies.2.1": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.chpies.2.0",
+         "quest.chpies.2.1",
+         "quest.chpies.2.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.chpies.3": true
+         }
+        },
+        {
+         "toast": "Go back to Mr Crumble."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Deliver three hot pies: Sal the rigger (the Hammer Yards), Miss Pinion (the school, on the top ledge of the Terraces) and Millrace Mags (the Old Workings, by the river)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.clanghammer"
+       },
+       "then": [
+        {
+         "say": "clanghammer-teacher",
+         "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "clanghammer-teacher",
+         "text": "\"Today's question. A little cog with ten teeth turns a big cog with twenty. The little cog goes round twice. How far does the big one go?\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Once!\""
+        },
+        {
+         "say": "",
+         "text": "She gives him a gold star. It's made of real brass. He's going to keep it for ever."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Miss Pinion"
+  },
+  {
+   "id": "clanghammer-pupil",
+   "map": "gl-in-clanghammer-school",
+   "x": 6,
+   "y": 4,
+   "look": "ch-girl",
+   "talk": [
+    {
+     "say": "",
+     "text": "Somebody passes Lee a note. It says: DO YOU LIKE FROGS. There are two boxes, YES and YES."
+    }
+   ],
+   "name": "A pupil at the back"
+  },
+  {
+   "id": "clanghammer-pigeons",
+   "map": "gl-in-clanghammer-pigeons",
+   "x": 4,
+   "y": 2,
+   "look": "ch-pigeon",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-pigeons",
+       "text": "\"You ate at our table.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-pigeons",
+       "text": "\"Take a pigeon a long way away, let it go, and it comes straight home. It can tell the way by the sun. And it can feel which way is north, the way a compass does.\""
+      },
+      {
+       "say": "clanghammer-pigeons",
+       "text": "\"Me, I got lost on the way to the shop.\""
+      }
+     ]
+    }
+   ],
+   "name": "Old Perch and forty pigeons"
+  },
+  {
+   "id": "clanghammer-laundress",
+   "map": "gl-in-clanghammer-laundry",
+   "x": 5,
+   "y": 2,
+   "look": "ch-wash",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.chhen.2",
+      "not": [
+       "quest.chhen.3",
+       "quest.chhen.2.2"
+      ]
+     },
+     "then": [
+      {
+       "say": "clanghammer-laundress",
+       "text": "\"A hen on my towels? On the warm pipes? With eggs?\""
+      },
+      {
+       "say": "",
+       "text": "She thinks about it for a whole second."
+      },
+      {
+       "say": "clanghammer-laundress",
+       "text": "\"I've got a basket right here. I'll warm it up.\""
+      },
+      {
+       "set": {
+        "quest.chhen.2.2": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.chhen.2.0",
+         "quest.chhen.2.1",
+         "quest.chhen.2.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.chhen.3": true
+         }
+        },
+        {
+         "toast": "Tell Brenda. She's in the Whistle House, in the Hammer Yards."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Find Brenda a warm nest. Ask Mr Crumble about his oven (Steam Market), Bath-master Olaf about his pools (Steam Market), and Bubbles about her laundry (Cliff Terraces)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.chknock.1",
+        "not": [
+         "quest.chknock.2",
+         "quest.chknock.1.1"
+        ]
+       },
+       "then": [
+        {
+         "say": "clanghammer-laundress",
+         "text": "\"Funny you should ask. I hang the towels on that pipe. In the morning, when it's cold, the end of the pipe just touches my chalk mark. By lunch it's gone PAST it. By a whole finger!\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"The pipe moves?\""
+        },
+        {
+         "say": "clanghammer-laundress",
+         "text": "\"It doesn't move, silly. It's a pipe. ...Does it?\""
+        },
+        {
+         "set": {
+          "quest.chknock.1.1": true
+         }
+        },
+        {
+         "if": {
+          "flag": [
+           "quest.chknock.1.0",
+           "quest.chknock.1.1"
+          ]
+         },
+         "then": [
+          {
+           "set": {
+            "quest.chknock.2": true
+           }
+          },
+          {
+           "toast": "Look at the tall pipes on the third ledge of the Cliff Terraces, on the right."
+          }
+         ],
+         "else": [
+          {
+           "toast": "That's one. Ask about the knocking on the Cliff Terraces: Gran at Number Nine (third ledge), and Bubbles in the Great Laundry (second ledge)."
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.clanghammer"
+         },
+         "then": [
+          {
+           "say": "clanghammer-laundress",
+           "text": "\"We mend things here. You break them.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "clanghammer-laundress",
+           "text": "\"Hot pipes under the floor, all day long. Not too hot, not too cool. This is the nicest spot in the whole city, and I'm the only one who knows it.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Bubbles, who runs the wash"
+  },
+  {
+   "id": "clanghammer-innkeep",
+   "map": "gl-in-clanghammer-inn",
+   "x": 2,
+   "y": 3,
+   "look": "ch-inn",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-innkeep",
+       "text": "\"We heard. We've nothing to say to you.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-innkeep",
+       "text": "\"Beds are bolted down. It's only a LITTLE slope.\""
+      },
+      {
+       "heal": true
+      },
+      {
+       "say": "",
+       "text": "Lee has a lie down. He wakes up at the other end of the bed. Everyone feels a great deal better."
+      }
+     ]
+    }
+   ],
+   "name": "Mrs Overhang"
+  },
+  {
+   "id": "clanghammer-ninegran",
+   "map": "gl-in-clanghammer-nine",
+   "x": 4,
+   "y": 2,
+   "look": "ch-gran2",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.chknock.1",
+      "not": [
+       "quest.chknock.2",
+       "quest.chknock.1.0"
+      ]
+     },
+     "then": [
+      {
+       "say": "clanghammer-ninegran",
+       "text": "\"Every morning, love, just when the heat comes on. Knock. Knock-knock. Then it stops, once the pipe's too hot to touch.\""
+      },
+      {
+       "say": "clanghammer-ninegran",
+       "text": "\"And again at night, when the pipe's going cold. I always knock back. It's only polite.\""
+      },
+      {
+       "set": {
+        "quest.chknock.1.0": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.chknock.1.0",
+         "quest.chknock.1.1"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.chknock.2": true
+         }
+        },
+        {
+         "toast": "Look at the tall pipes on the third ledge of the Cliff Terraces, on the right."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Ask about the knocking on the Cliff Terraces: Gran at Number Nine (third ledge), and Bubbles in the Great Laundry (second ledge)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.clanghammer"
+       },
+       "then": [
+        {
+         "say": "clanghammer-ninegran",
+         "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "clanghammer-ninegran",
+         "text": "\"Come in, come in, wipe your feet. Not you, love. The dog's already done his. What lovely manners.\""
+        },
+        {
+         "say": "clanghammer-ninegran",
+         "text": "\"I've lived on this ledge for eighty years. I've never once dropped anything off the edge. ...One husband. But he was wearing a rope.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Gran at Number Nine"
+  },
+  {
+   "id": "clanghammer-leek",
+   "map": "gl-in-clanghammer-allotment",
+   "x": 5,
+   "y": 2,
+   "look": "ch-digger",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-leek",
+       "text": "\"You ate at our table.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-leek",
+       "text": "\"Glass lets the sunshine in, and keeps the warm from blowing away. So it's always spring in here.\""
+      },
+      {
+       "say": "clanghammer-leek",
+       "text": "\"This is my prize marrow. I read to it. It likes the sad ones.\""
+      }
+     ]
+    }
+   ],
+   "name": "Mr Leek"
+  },
+  {
+   "id": "clanghammer-board3",
+   "map": "gl-ch-terraces",
+   "x": 40,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "THE CLIFF TERRACES. Please do not lean on the view."
+    },
+    {
+     "say": "",
+     "text": "WOULD WHOEVER is knocking on the pipes at night please STOP. Signed, everyone. Under that: IT'S NOT US. Signed, everyone."
+    },
+    {
+     "say": "",
+     "text": "LADDER RACES on Sunday. Up only. We learned our lesson about down."
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "clanghammer-find-edge",
+   "map": "gl-ch-terraces",
+   "x": 1,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Hanging under the very end of the deck, on a bent nail, over more air than Lee has ever seen in one place: a purse. He lies on his tummy. Charlee sits on his legs. Got it."
+    },
+    {
+     "set": {
+      "found.clanghammer.edge": true
+     }
+    },
+    {
+     "pay": -50,
+     "then": []
+    },
+    {
+     "toast": "Found: 50 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.edge"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-topcorner",
+   "map": "gl-ch-terraces",
+   "x": 9,
+   "y": 4,
+   "look": "ch-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "The highest, furthest corner of the highest ledge. Somebody has left a chest up here with a note. WELL CLIMBED."
+    },
+    {
+     "set": {
+      "found.clanghammer.topcorner": true
+     }
+    },
+    {
+     "pay": -50,
+     "then": []
+    },
+    {
+     "toast": "Found: 50 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.topcorner"
+   },
+   "name": "A chest on the top ledge"
+  },
+  {
+   "id": "clanghammer-find-beans",
+   "map": "gl-ch-terraces",
+   "x": 43,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the last house, a row of upside-down flower pots. Lee looks under the third one. It's always the third one."
+    },
+    {
+     "set": {
+      "found.clanghammer.beans": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.beans"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-gap",
+   "map": "gl-ch-terraces",
+   "x": 22,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "In the gap behind the houses, a kite, a boot, a doll's arm and eleven coins. The wind puts everything here in the end."
+    },
+    {
+     "set": {
+      "found.clanghammer.gap": true
+     }
+    },
+    {
+     "pay": -32,
+     "then": []
+    },
+    {
+     "toast": "Found: 32 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.gap"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-ledgeback",
+   "map": "gl-ch-terraces",
+   "x": 5,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Somebody has been growing wild honey in a chimney pot. There's a jar of salve on the wall, FOR ANYONE WHO IS KIND TO BEES."
+    },
+    {
+     "set": {
+      "found.clanghammer.ledgeback": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.ledgeback"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-understair",
+   "map": "gl-ch-terraces",
+   "x": 7,
+   "y": 28,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Under the bottom stair: a pasty in a tin, a comic, and a cushion. It's somebody's secret place. Lee takes the pasty and leaves some coins, which is only fair."
+    },
+    {
+     "set": {
+      "found.clanghammer.understair": true
+     }
+    },
+    {
+     "add": {
+      "have.pasty": 1
+     }
+    },
+    {
+     "toast": "Found: Yard pasty"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.understair"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-marrow",
+   "map": "gl-in-clanghammer-allotment",
+   "x": 7,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the marrow there's a watering can, and in the watering can there's a little cog on a string that keeps it from rattling. It rattles."
+    },
+    {
+     "set": {
+      "found.clanghammer.marrow": true
+     }
+    },
+    {
+     "pay": -20,
+     "then": []
+    },
+    {
+     "toast": "Found: 20 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.marrow"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-nest",
+   "map": "gl-in-clanghammer-pigeons",
+   "x": 2,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "One pigeon has built her nest out of sticks, string, and one very good feather that isn't hers."
+    },
+    {
+     "set": {
+      "found.clanghammer.nest": true
+     }
+    },
+    {
+     "add": {
+      "have.gl-feather": 1
+     }
+    },
+    {
+     "toast": "Found: Mountain eagle feather"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.nest"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-miner",
+   "map": "gl-ch-old",
+   "x": 22,
+   "y": 12,
+   "look": "ch-miner",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-miner",
+       "text": "\"We mend things here. You break them.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-miner",
+       "text": "\"These tunnels are older than the town. My great-gran's great-gran dug this bit. With a SPOON, she said.\""
+      },
+      {
+       "say": "clanghammer-miner",
+       "text": "\"It's quite safe. Every prop's checked on Mondays. I check them. I've got a hat.\""
+      }
+     ]
+    }
+   ],
+   "name": "Little Seam"
+  },
+  {
+   "id": "clanghammer-digger",
+   "map": "gl-ch-old",
+   "x": 13,
+   "y": 17,
+   "look": "ch-digger",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-digger",
+       "text": "\"We heard. We've nothing to say to you.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-digger",
+       "text": "\"Drip. Hear it? Water, coming down through the rock, and every drop leaves a tiny speck of stone behind.\""
+      },
+      {
+       "say": "clanghammer-digger",
+       "text": "\"Wait a thousand years and you've got a stone icicle about as long as your hand. I started this one off. I'll be sorry to miss the end.\""
+      }
+     ]
+    }
+   ],
+   "name": "Digger Lode"
+  },
+  {
+   "id": "clanghammer-wheeler",
+   "map": "gl-ch-old",
+   "x": 36,
+   "y": 18,
+   "look": "ch-forger",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.chpies.2",
+      "not": [
+       "quest.chpies.3",
+       "quest.chpies.2.2"
+      ]
+     },
+     "then": [
+      {
+       "say": "clanghammer-wheeler",
+       "text": "\"Hot pie! Down HERE! Do you know how long it's been since I had a hot pie? They're always cold by the second bridge.\""
+      },
+      {
+       "say": "",
+       "text": "She holds it for a while before she eats it. Just to feel it."
+      },
+      {
+       "set": {
+        "quest.chpies.2.2": true
+       }
+      },
+      {
+       "if": {
+        "flag": [
+         "quest.chpies.2.0",
+         "quest.chpies.2.1",
+         "quest.chpies.2.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "quest.chpies.3": true
+         }
+        },
+        {
+         "toast": "Go back to Mr Crumble."
+        }
+       ],
+       "else": [
+        {
+         "toast": "That's one. Deliver three hot pies: Sal the rigger (the Hammer Yards), Miss Pinion (the school, on the top ledge of the Terraces) and Millrace Mags (the Old Workings, by the river)."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.clanghammer"
+       },
+       "then": [
+        {
+         "say": "clanghammer-wheeler",
+         "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "clanghammer-wheeler",
+         "text": "\"Three wheels, one river. Each one takes a bit of the push out of the water, and hands it to a machine.\""
+        },
+        {
+         "say": "clanghammer-wheeler",
+         "text": "\"The big wheels turn slowly but they're ever so strong. Put your hand on the wall. Feel that? The whole rock's humming.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Millrace Mags"
+  },
+  {
+   "id": "clanghammer-fishy",
+   "map": "gl-ch-old",
+   "x": 37,
+   "y": 27,
+   "look": "ch-nut",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-fishy",
+       "text": "\"You ate at our table.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-fishy",
+       "text": "\"There's fish down here with no eyes. They don't need them. Nothing to see! They feel the water moving, all down their sides, instead.\""
+      },
+      {
+       "say": "clanghammer-fishy",
+       "text": "\"They still know when I'm coming. I think it's the sandwiches.\""
+      }
+     ]
+    }
+   ],
+   "name": "A man fishing in the dark"
+  },
+  {
+   "id": "clanghammer-echo",
+   "map": "gl-ch-old",
+   "x": 5,
+   "y": 16,
+   "look": "ch-twin2",
+   "talk": [
+    {
+     "say": "clanghammer-echo",
+     "text": "\"HELLO!\""
+    },
+    {
+     "say": "",
+     "text": "Hello."
+    },
+    {
+     "say": "clanghammer-echo",
+     "text": "\"YOU'RE SILLY!\""
+    },
+    {
+     "say": "",
+     "text": "You're silly."
+    },
+    {
+     "say": "clanghammer-echo",
+     "text": "\"...It started it.\""
+    }
+   ],
+   "name": "Pim, who is talking to the tunnel"
+  },
+  {
+   "id": "clanghammer-lampgirl",
+   "map": "gl-ch-old",
+   "x": 31,
+   "y": 10,
+   "look": "ch-clockgirl",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-lampgirl",
+       "text": "\"We mend things here. You break them.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-lampgirl",
+       "text": "\"Two hundred and twelve lamps. When I've done the last one, the first one's dirty.\""
+      },
+      {
+       "say": "clanghammer-lampgirl",
+       "text": "\"I don't mind. When I'm finished, it's like I've switched on the stars.\""
+      }
+     ]
+    }
+   ],
+   "name": "A girl polishing a lamp"
+  },
+  {
+   "id": "clanghammer-sleeper",
+   "map": "gl-ch-old",
+   "x": 24,
+   "y": 30,
+   "look": "ch-carter",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-sleeper",
+       "text": "\"We heard. We've nothing to say to you.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Zzzz... left a bit... zzzz... mind the... zzzz... not the CUSTARD..."
+      }
+     ]
+    }
+   ],
+   "name": "Someone asleep in a very big cog"
+  },
+  {
+   "id": "clanghammer-curator",
+   "map": "gl-in-clanghammer-museum",
+   "x": 4,
+   "y": 2,
+   "look": "ch-curator",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-curator",
+       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-curator",
+       "text": "\"Welcome! The Upside-down Umbrella. The Square Wheel. The Silent Alarm Clock. And our finest: a chocolate teapot!\""
+      },
+      {
+       "say": "clanghammer-curator",
+       "text": "\"Everybody laughs. But look at the next room, and the next. Every machine that works is standing on a pile of ones that nearly did.\""
+      }
+     ]
+    }
+   ],
+   "name": "Doctor Almost, the curator"
+  },
+  {
+   "id": "clanghammer-visitor",
+   "map": "gl-in-clanghammer-museum",
+   "x": 7,
+   "y": 6,
+   "look": "ch-shopper",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-visitor",
+       "text": "\"You ate at our table.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-visitor",
+       "text": "\"I've been staring at this one for an hour. It's so clever. I can't work out what it does.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"I think that's the light switch.\""
+      }
+     ]
+    }
+   ],
+   "name": "A visitor"
+  },
+  {
+   "id": "clanghammer-mushroomer",
+   "map": "gl-in-clanghammer-mushrooms",
+   "x": 5,
+   "y": 2,
+   "look": "ch-mush",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-mushroomer",
+       "text": "\"We mend things here. You break them.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-mushroomer",
+       "text": "\"A mushroom's not a plant. It can't make its own food from light, so it doesn't need any. It eats old wood. Perfect, down here!\""
+      },
+      {
+       "say": "clanghammer-mushroomer",
+       "text": "\"The ones that glow are only showing off. You can't eat those. You can read by them, though.\""
+      }
+     ]
+    }
+   ],
+   "name": "Aunt Morel"
+  },
+  {
+   "id": "clanghammer-den",
+   "map": "gl-in-clanghammer-tinker",
+   "x": 4,
+   "y": 2,
+   "look": "ch-pigeon",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-den",
+       "text": "\"We heard. We've nothing to say to you.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-den",
+       "text": "\"I came down here to fetch a spanner. That was forty years ago. It was very quiet, and there was a chair.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Did you find the spanner?\""
+      },
+      {
+       "say": "",
+       "text": "He thinks for a long time. He looks under the cushion."
+      },
+      {
+       "say": "clanghammer-den",
+       "text": "\"...Well, I never.\""
+      }
+     ]
+    }
+   ],
+   "name": "Old Cinder, who came down for a spanner"
+  },
+  {
+   "id": "clanghammer-board4",
+   "map": "gl-ch-old",
+   "x": 29,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "THE OLD WORKINGS. Up: the Hammer Yards. Left, along the river: the Lower Works. Round and round: everybody, the first time."
+    },
+    {
+     "say": "",
+     "text": "OLD BESS, the first engine in Clanghammer. She hasn't run for sixty years. There are three brass handles: FILL, LIGHT, OPEN. The bit that says which order has been eaten by something."
+    },
+    {
+     "say": "",
+     "text": "FIRST you need something to boil. THEN you need to boil it. THEN let it push. Honestly. It's not hard. Signed, Great-Gran."
+    }
+   ],
+   "name": "Notice board"
+  },
+  {
+   "id": "clanghammer-bess1",
+   "map": "gl-ch-old",
+   "x": 19,
+   "y": 28,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "city.bess.done"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The fire's burning nicely. It smells of toast, for some reason."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "city.bess.1"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "Lee turns it. A flame goes WHUP under the boiler, and the water starts to grumble."
+        },
+        {
+         "set": {
+          "city.bess.2": true
+         }
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "Click. Click. Nothing. There's no water in the boiler, and Old Bess is far too sensible to light a fire under an empty pot."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "The handle marked LIGHT"
+  },
+  {
+   "id": "clanghammer-bess2",
+   "map": "gl-ch-old",
+   "x": 21,
+   "y": 28,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "city.bess.done"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Glug, glug, glug. She's got plenty."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Lee turns it. Glug, glug, glug. Water runs down a pipe and into the boiler."
+      },
+      {
+       "set": {
+        "city.bess.1": true
+       }
+      }
+     ]
+    }
+   ],
+   "name": "The handle marked FILL"
+  },
+  {
+   "id": "clanghammer-bess3",
+   "map": "gl-ch-old",
+   "x": 23,
+   "y": 28,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "city.bess.done"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Boom... hiss. Boom... hiss. The great beam rocks up and down, slow as breathing. Sixty years asleep, and she hasn't forgotten a thing."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "city.bess.2"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "Lee turns it. Steam rushes into the tall iron tube and pushes. And pushes. Something enormous goes creeeeeeak..."
+        },
+        {
+         "say": "",
+         "text": "BOOM. Hiss. BOOM. Hiss. The great green beam tips up, and tips down, and the wheel begins to turn. Dust falls off her like snow."
+        },
+        {
+         "say": "",
+         "text": "All along the tunnels, people come out of their doors. Nobody says anything. One old man takes off his hat."
+        },
+        {
+         "say": "",
+         "text": "And a little brass drawer pops open at the bottom, with sixty years of dust on it, and a prize in it."
+        },
+        {
+         "set": {
+          "city.bess.done": true
+         }
+        },
+        {
+         "pay": -60,
+         "then": []
+        },
+        {
+         "toast": "Found: 60 coin"
+        },
+        {
+         "add": {
+          "have.gl-gyro": 1
+         }
+        },
+        {
+         "toast": "Found: Gyroscope weight"
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "It turns, and there's a tiny sad puff of air. There's no steam in her yet."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "The handle marked OPEN"
+  },
+  {
+   "id": "clanghammer-find-grotto",
+   "map": "gl-ch-old",
+   "x": 4,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The roof is covered in tiny blue lights, like a sky that somebody has pulled down close. Glow-worms. They're really baby flies, and they shine to catch their supper."
+    },
+    {
+     "set": {
+      "found.clanghammer.grotto": true
+     }
+    },
+    {
+     "pay": -30,
+     "then": []
+    },
+    {
+     "toast": "Found: 30 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.grotto"
+   },
+   "name": "The end of the tunnel"
+  },
+  {
+   "id": "clanghammer-find-landing",
+   "map": "gl-ch-old",
+   "x": 8,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Everything that anybody ever dropped down the hole in the market lands here. One glove. Nine buns. A purse."
+    },
+    {
+     "set": {
+      "found.clanghammer.landing": true
+     }
+    },
+    {
+     "pay": -28,
+     "then": []
+    },
+    {
+     "toast": "Found: 28 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.landing"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-farbank",
+   "map": "gl-ch-old",
+   "x": 45,
+   "y": 10,
+   "look": "ch-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "Over the bridge and round the back of the miller's house, a chest, still wet. The river must have brought it."
+    },
+    {
+     "set": {
+      "found.clanghammer.farbank": true
+     }
+    },
+    {
+     "pay": -55,
+     "then": []
+    },
+    {
+     "toast": "Found: 55 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.farbank"
+   },
+   "name": "A wet chest"
+  },
+  {
+   "id": "clanghammer-find-wheelfoot",
+   "map": "gl-ch-old",
+   "x": 43,
+   "y": 27,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Down by the last wheel, going round and round on one paddle, is a shiny thing. Lee waits. Here it comes. Here it comes... missed. Here it comes... GOT it."
+    },
+    {
+     "set": {
+      "found.clanghammer.wheelfoot": true
+     }
+    },
+    {
+     "add": {
+      "have.gl-magnet": 1
+     }
+    },
+    {
+     "toast": "Found: Magnet head"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.wheelfoot"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-boneyard",
+   "map": "gl-ch-old",
+   "x": 33,
+   "y": 28,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "In the boiler of a dead machine, somebody has left their lunch. It's still warm, so somebody will be back."
+    },
+    {
+     "set": {
+      "found.clanghammer.boneyard": true
+     }
+    },
+    {
+     "add": {
+      "have.pasty": 1
+     }
+    },
+    {
+     "toast": "Found: Yard pasty"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.boneyard"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-find-southhole",
+   "map": "gl-ch-old",
+   "x": 4,
+   "y": 30,
+   "look": "ch-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "The lowest place in the whole city. There's no more down. Scratched on the wall: MY SPOON BROKE HERE. And under it, on a little shelf, a chest."
+    },
+    {
+     "set": {
+      "found.clanghammer.southhole": true
+     }
+    },
+    {
+     "pay": -60,
+     "then": []
+    },
+    {
+     "toast": "Found: 60 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.southhole"
+   },
+   "name": "A chest at the bottom of everything"
+  },
+  {
+   "id": "clanghammer-find-showcase",
+   "map": "gl-in-clanghammer-museum",
+   "x": 1,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Down the side of the Machine For Finding Lost Coins: a lost coin. Several, in fact. So it nearly worked."
+    },
+    {
+     "set": {
+      "found.clanghammer.showcase": true
+     }
+    },
+    {
+     "pay": -22,
+     "then": []
+    },
+    {
+     "toast": "Found: 22 coin"
+    }
+   ],
+   "when": {
+    "not": "found.clanghammer.showcase"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "clanghammer-sign",
+   "map": "gl-clanghammer",
+   "x": 18,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "THE GREAT ENGINE: straight up. You can't miss it. It's the size of a hill."
+    },
+    {
+     "say": "",
+     "text": "HAMMER YARDS: the tunnel on the right, under the pass road. CLIFF TERRACES: the tunnel on the left, under the boat landing."
+    },
+    {
+     "say": "",
+     "text": "STEAM MARKET: the little stair, bottom left. LOWER WORKS: the big stair."
+    },
+    {
+     "say": "",
+     "text": "Under that, in very small letters: LOST? ASK SOMEBODY SOOTY."
+    }
+   ],
+   "name": "A signpost"
+  },
+  {
+   "id": "clanghammer-bargee",
+   "map": "gl-lowerworks",
+   "x": 21,
+   "y": 10,
+   "look": "ch-carter2",
+   "talk": [
+    {
+     "if": {
+      "flag": "kd.broken.clanghammer"
+     },
+     "then": [
+      {
+       "say": "clanghammer-bargee",
+       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "clanghammer-bargee",
+       "text": "\"That's my barge, the Slow Doris. Twenty tonnes of coal, and one horse can pull her. Water holds her up, so there's nothing to lift. You just have to get her going.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"How do you stop her?\""
+      },
+      {
+       "say": "clanghammer-bargee",
+       "text": "\"You start stopping her yesterday.\""
+      }
+     ]
+    }
+   ],
+   "name": "Skipper Bram, waiting for the lock"
+  },
+  {
+   "id": "clanghammer-duckgirl",
+   "map": "gl-lowerworks",
+   "x": 6,
+   "y": 16,
+   "look": "ch-twin1",
+   "talk": [
+    {
+     "say": "clanghammer-duckgirl",
+     "text": "\"There were six ducks. Then there were five ducks. Then one popped up behind me and said QUACK.\""
+    },
+    {
+     "say": "clanghammer-duckgirl",
+     "text": "\"Now there are six ducks and I need new socks.\""
+    }
+   ],
+   "name": "Tib, who is counting ducks"
+  },
+  {
+   "id": "clanghammer-dot",
+   "map": "gl-ch-yards",
+   "x": 8,
+   "y": 10,
+   "look": "ch-dot",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.chtrolley.end"
+     },
+     "then": [
+      {
+       "say": "clanghammer-dot",
+       "text": "\"Trundle's got a STOP tap now. He goes to the end of the yard and back. Mostly back.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.chtrolley.4"
+       },
+       "then": [
+        {
+         "say": "clanghammer-dot",
+         "text": "\"TRUNDLE! Look at you, you're covered in biscuits! Did you have a nice time?\""
+        },
+        {
+         "say": "clanghammer-dot",
+         "text": "\"You let the steam out? Of COURSE! A tap to let it go! I'll put a big one on the side, and paint it red, and write STOP on it.\""
+        },
+        {
+         "say": "clanghammer-dot",
+         "text": "\"Here, have my second-best thing. I've already had my best thing. It's him.\""
+        },
+        {
+         "set": {
+          "quest.chtrolley.end": true
+         }
+        },
+        {
+         "pay": -70,
+         "then": []
+        },
+        {
+         "toast": "Found: 70 coin"
+        },
+        {
+         "add": {
+          "have.gl-tick": 1
+         }
+        },
+        {
+         "toast": "Found: Clock with one hand"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.chtrolley.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.chtrolley.3"
+           },
+           "then": [
+            {
+             "choose": "Trundle went up the long stair to the Cliff Terraces. Look on the wooden deck, on the bottom ledge.",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "kd.broken.clanghammer"
+                 },
+                 "then": [
+                  {
+                   "say": "clanghammer-dot",
+                   "text": "\"You ate at our table.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "clanghammer-dot",
+                   "text": "\"I'm building a new one. This one has a BRAKE. I'd never thought of a brake before. Isn't it funny, the things you don't think of?\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.chtrolley.2"
+             },
+             "then": [
+              {
+               "choose": "Trundle has gone to the Steam Market. Follow the smell of tea.",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.clanghammer"
+                   },
+                   "then": [
+                    {
+                     "say": "clanghammer-dot",
+                     "text": "\"You ate at our table.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "clanghammer-dot",
+                     "text": "\"I'm building a new one. This one has a BRAKE. I'd never thought of a brake before. Isn't it funny, the things you don't think of?\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.chtrolley.1"
+               },
+               "then": [
+                {
+                 "choose": "Catch Trundle the tea trolley. It was last seen by the big hammer in the Hammer Yards.",
+                 "options": [
+                  {
+                   "label": "I'm on it",
+                   "do": []
+                  },
+                  {
+                   "label": "Just chat",
+                   "do": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.clanghammer"
+                     },
+                     "then": [
+                      {
+                       "say": "clanghammer-dot",
+                       "text": "\"You ate at our table.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "clanghammer-dot",
+                       "text": "\"I'm building a new one. This one has a BRAKE. I'd never thought of a brake before. Isn't it funny, the things you don't think of?\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Trundle went up the long stair to the Cliff Terraces. Look on the wooden deck, on the bottom ledge."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "clanghammer-dot",
+           "text": "\"Have you seen a tea trolley? It's got a little steam engine and two sugars. I made it! It brings you your tea all by itself!\""
+          },
+          {
+           "say": "clanghammer-dot",
+           "text": "\"It's very, very good at going. I may have forgotten about stopping.\""
+          },
+          {
+           "say": "clanghammer-dot",
+           "text": "\"It went THAT way. And then it went the other way. Please catch Trundle before the tea gets cold!\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "I'll catch it!",
+             "do": [
+              {
+               "set": {
+                "quest.chtrolley.1": true
+               }
+              },
+              {
+               "toast": "Catch Trundle the tea trolley. It was last seen by the big hammer in the Hammer Yards."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Dot Sprocket, inventor (aged nine)"
+  },
+  {
+   "id": "q-chtrolley-1-find",
+   "map": "gl-ch-yards",
+   "x": 27,
+   "y": 17,
+   "look": "ch-trolley",
+   "talk": [
+    {
+     "say": "",
+     "text": "There it is, puffing round and round the great hammer, handing out biscuits. It stops in front of Lee. It pours him a cup of tea."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Oh. Thank you very...\""
+    },
+    {
+     "say": "",
+     "text": "TOOT! Off it goes, straight through his legs, over the bridge, and away down to the Steam Market."
+    },
+    {
+     "set": {
+      "quest.chtrolley.2": true
+     }
+    },
+    {
+     "toast": "Trundle has gone to the Steam Market. Follow the smell of tea."
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.chtrolley.1"
+    ],
+    "not": [
+     "quest.chtrolley.2",
+     "recruited.chtrolley"
+    ]
+   },
+   "name": "Trundle the tea trolley"
+  },
+  {
+   "id": "q-chtrolley-2-find",
+   "map": "gl-ch-market",
+   "x": 27,
+   "y": 20,
+   "look": "ch-trolley",
+   "talk": [
+    {
+     "say": "",
+     "text": "Trundle has joined the queue for tea. Everyone is being very polite about it."
+    },
+    {
+     "choose": "How does Lee stop something that only goes forwards?",
+     "options": [
+      {
+       "label": "Ask it nicely",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee tries. Trundle gives him a biscuit and goes faster. But look: a little fire, a little boiler, a little chimney. What does a fire need, that Lee could take away?"
+        }
+       ]
+      },
+      {
+       "label": "Race it",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee tries. Trundle gives him a biscuit and goes faster. But look: a little fire, a little boiler, a little chimney. What does a fire need, that Lee could take away?"
+        }
+       ]
+      },
+      {
+       "label": "Stand a bucket over its chimney",
+       "do": [
+        {
+         "say": "",
+         "text": "Fire needs air. No air, no fire. Lee creeps up with a bucket... lower... lower..."
+        },
+        {
+         "say": "",
+         "text": "Trundle sneezes. The bucket shoots off like a cork, lands on a lamp-post, and the trolley rattles off up the long stair to the Terraces. UP the stair. Nobody can work out how."
+        },
+        {
+         "say": "rhea",
+         "text": "\"That nearly worked!\""
+        },
+        {
+         "set": {
+          "quest.chtrolley.3": true
+         }
+        },
+        {
+         "toast": "Trundle went up the long stair to the Cliff Terraces. Look on the wooden deck, on the bottom ledge."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.chtrolley.2"
+    ],
+    "not": [
+     "quest.chtrolley.3",
+     "recruited.chtrolley"
+    ]
+   },
+   "name": "Trundle the tea trolley"
+  },
+  {
+   "id": "q-chtrolley-3-find",
+   "map": "gl-ch-terraces",
+   "x": 31,
+   "y": 28,
+   "look": "ch-trolley",
+   "talk": [
+    {
+     "say": "",
+     "text": "Trundle is at the very end of the deck, with nothing in front of it but sky. It backs up. It puffs. It's going to JUMP."
+    },
+    {
+     "say": "rhea",
+     "text": "\"No! Wait! What does that red tap do?\""
+    },
+    {
+     "choose": "The needle on the dial is right round in the red. What should Lee do?",
+     "options": [
+      {
+       "label": "Put more coal on",
+       "do": [
+        {
+         "say": "",
+         "text": "The needle creeps up. That's NOT helping! All that steam is squashed inside, pushing. How could it get out?"
+        }
+       ]
+      },
+      {
+       "label": "Sit on the lid",
+       "do": [
+        {
+         "say": "",
+         "text": "The needle creeps up. That's NOT helping! All that steam is squashed inside, pushing. How could it get out?"
+        }
+       ]
+      },
+      {
+       "label": "Open the tap and let the steam out",
+       "do": [
+        {
+         "say": "",
+         "text": "Hisssssssssss. Out comes the steam, in one long happy sigh. The needle goes down. The wheels go slower... and slower... and stop."
+        },
+        {
+         "say": "",
+         "text": "It was the steam pushing it along, all the time. Let the steam out, and there's no more push."
+        },
+        {
+         "say": "",
+         "text": "Trundle gives a very small toot. It sounds like somebody who's had a lovely day out and would like to go home now."
+        },
+        {
+         "set": {
+          "quest.chtrolley.4": true
+         }
+        },
+        {
+         "toast": "Go back to Dot Sprocket, inventor (aged nine)."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.chtrolley.3"
+    ],
+    "not": [
+     "quest.chtrolley.4",
+     "recruited.chtrolley"
+    ]
+   },
+   "name": "Trundle the tea trolley"
+  },
+  {
+   "id": "clanghammer-hob",
+   "map": "gl-ch-yards",
+   "x": 38,
+   "y": 24,
+   "look": "ch-hob",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.chcrane.end"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "chair.nan"
+       },
+       "then": [
+        {
+         "say": "hob",
+         "text": "\"I've lifted everything in this yard at least twice. A lighthouse must have LOADS of heavy things. Can I come? My sister's going to look after Marigold. I've written her a list. The crane, I mean. I wrote the crane a list.\""
+        },
+        {
+         "set": {
+          "met.hob": true
+         }
+        },
+        {
+         "toast": "Hob the crane driver joins the lighthouse! Menu > Party: choose who travels with Lee."
+        }
+       ],
+       "else": [
+        {
+         "say": "clanghammer-hob",
+         "text": "\"Marigold's lifting like a dream. I've taught my sister to drive her.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.chcrane.3"
+       },
+       "then": [
+        {
+         "say": "clanghammer-hob",
+         "text": "\"That wheel's been sat there for a year, and you did it before tea. Do you know what you are? You're a counterweight. You sit at the other end, and everybody goes up.\""
+        },
+        {
+         "say": "clanghammer-hob",
+         "text": "\"This was Marigold's first pulley. She wants you to have it. I asked.\""
+        },
+        {
+         "set": {
+          "quest.chcrane.end": true
+         }
+        },
+        {
+         "pay": -90,
+         "then": []
+        },
+        {
+         "toast": "Found: 90 coin"
+        },
+        {
+         "add": {
+          "have.gl-pulley": 1
+         }
+        },
+        {
+         "toast": "Found: Little brass pulley"
+        },
+        {
+         "if": {
+          "flag": "chair.nan"
+         },
+         "then": [
+          {
+           "say": "hob",
+           "text": "\"I've lifted everything in this yard at least twice. A lighthouse must have LOADS of heavy things. Can I come? My sister's going to look after Marigold. I've written her a list. The crane, I mean. I wrote the crane a list.\""
+          },
+          {
+           "set": {
+            "met.hob": true
+           }
+          },
+          {
+           "toast": "Hob the crane driver joins the lighthouse! Menu > Party: choose who travels with Lee."
+          }
+         ],
+         "else": [
+          {
+           "say": "clanghammer-hob",
+           "text": "\"If you ever get a place of your own, and there's something in it that's too heavy... shout. I'll hear you. I've got very big ears.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.chcrane.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.chcrane.2"
+           },
+           "then": [
+            {
+             "if": {
+              "flag": "quest.chcrane.2",
+              "not": [
+               "quest.chcrane.3"
+              ]
+             },
+             "then": [
+              {
+               "say": "clanghammer-hob",
+               "text": "\"You got them ALL? Rope's on. Wheel's on. Look at that, she's grinning.\""
+              },
+              {
+               "say": "clanghammer-hob",
+               "text": "\"Now the heavy iron weight. It's got to go somewhere on Marigold. But where?\""
+              },
+              {
+               "choose": "Marigold tips forwards when she lifts. Where should the iron weight go?",
+               "options": [
+                {
+                 "label": "On top of Hob",
+                 "do": [
+                  {
+                   "say": "clanghammer-hob",
+                   "text": "\"Hmm.\""
+                  },
+                  {
+                   "say": "",
+                   "text": "He tries it. Marigold's nose goes down with a clonk."
+                  },
+                  {
+                   "say": "clanghammer-hob",
+                   "text": "\"Worse! Think of a see-saw. If this end's too heavy, where do you put the big kid?\""
+                  }
+                 ]
+                },
+                {
+                 "label": "On the short end, behind her",
+                 "do": [
+                  {
+                   "say": "",
+                   "text": "Lee thinks of the see-saw in the park. The load pulls one end down. So you need something heavy on the OTHER end."
+                  },
+                  {
+                   "say": "clanghammer-hob",
+                   "text": "\"Heavy at the back! So she doesn't tip! Hold on to your hat. HERE WE GO!\""
+                  },
+                  {
+                   "say": "",
+                   "text": "Clank, clank, clank. Up goes the great wheel. Up, and up, as smooth as a cloud. Marigold doesn't even wobble. The whole Yard cheers, and a seagull says something rude."
+                  },
+                  {
+                   "set": {
+                    "quest.chcrane.3": true
+                   }
+                  },
+                  {
+                   "say": "clanghammer-hob",
+                   "text": "\"That wheel's been sat there for a year, and you did it before tea. Do you know what you are? You're a counterweight. You sit at the other end, and everybody goes up.\""
+                  },
+                  {
+                   "say": "clanghammer-hob",
+                   "text": "\"This was Marigold's first pulley. She wants you to have it. I asked.\""
+                  },
+                  {
+                   "set": {
+                    "quest.chcrane.end": true
+                   }
+                  },
+                  {
+                   "pay": -90,
+                   "then": []
+                  },
+                  {
+                   "toast": "Found: 90 coin"
+                  },
+                  {
+                   "add": {
+                    "have.gl-pulley": 1
+                   }
+                  },
+                  {
+                   "toast": "Found: Little brass pulley"
+                  },
+                  {
+                   "if": {
+                    "flag": "chair.nan"
+                   },
+                   "then": [
+                    {
+                     "say": "hob",
+                     "text": "\"I've lifted everything in this yard at least twice. A lighthouse must have LOADS of heavy things. Can I come? My sister's going to look after Marigold. I've written her a list. The crane, I mean. I wrote the crane a list.\""
+                    },
+                    {
+                     "set": {
+                      "met.hob": true
+                     }
+                    },
+                    {
+                     "toast": "Hob the crane driver joins the lighthouse! Menu > Party: choose who travels with Lee."
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "clanghammer-hob",
+                     "text": "\"If you ever get a place of your own, and there's something in it that's too heavy... shout. I'll hear you. I've got very big ears.\""
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "label": "On the end of the hook",
+                 "do": [
+                  {
+                   "say": "clanghammer-hob",
+                   "text": "\"Hmm.\""
+                  },
+                  {
+                   "say": "",
+                   "text": "He tries it. Marigold's nose goes down with a clonk."
+                  },
+                  {
+                   "say": "clanghammer-hob",
+                   "text": "\"Worse! Think of a see-saw. If this end's too heavy, where do you put the big kid?\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "kd.broken.clanghammer"
+               },
+               "then": [
+                {
+                 "say": "clanghammer-hob",
+                 "text": "\"We mend things here. You break them.\""
+                }
+               ],
+               "else": [
+                {
+                 "say": "clanghammer-hob",
+                 "text": "\"That's Big Marigold. She's a crane. I named her. She's yellow, and she's big.\""
+                },
+                {
+                 "say": "clanghammer-hob",
+                 "text": "\"I named the seagull too. He's called Stop That.\""
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.chcrane.1"
+             },
+             "then": [
+              {
+               "choose": "Find three things for the crane: a heavy iron weight (the Old Workings), a strong rope (Ma Suds, on the Cliff Terraces) and a pulley wheel (Barnaby Nut, in the Steam Market).",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "quest.chcrane.2",
+                    "not": [
+                     "quest.chcrane.3"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "say": "clanghammer-hob",
+                     "text": "\"You got them ALL? Rope's on. Wheel's on. Look at that, she's grinning.\""
+                    },
+                    {
+                     "say": "clanghammer-hob",
+                     "text": "\"Now the heavy iron weight. It's got to go somewhere on Marigold. But where?\""
+                    },
+                    {
+                     "choose": "Marigold tips forwards when she lifts. Where should the iron weight go?",
+                     "options": [
+                      {
+                       "label": "On top of Hob",
+                       "do": [
+                        {
+                         "say": "clanghammer-hob",
+                         "text": "\"Hmm.\""
+                        },
+                        {
+                         "say": "",
+                         "text": "He tries it. Marigold's nose goes down with a clonk."
+                        },
+                        {
+                         "say": "clanghammer-hob",
+                         "text": "\"Worse! Think of a see-saw. If this end's too heavy, where do you put the big kid?\""
+                        }
+                       ]
+                      },
+                      {
+                       "label": "On the short end, behind her",
+                       "do": [
+                        {
+                         "say": "",
+                         "text": "Lee thinks of the see-saw in the park. The load pulls one end down. So you need something heavy on the OTHER end."
+                        },
+                        {
+                         "say": "clanghammer-hob",
+                         "text": "\"Heavy at the back! So she doesn't tip! Hold on to your hat. HERE WE GO!\""
+                        },
+                        {
+                         "say": "",
+                         "text": "Clank, clank, clank. Up goes the great wheel. Up, and up, as smooth as a cloud. Marigold doesn't even wobble. The whole Yard cheers, and a seagull says something rude."
+                        },
+                        {
+                         "set": {
+                          "quest.chcrane.3": true
+                         }
+                        },
+                        {
+                         "say": "clanghammer-hob",
+                         "text": "\"That wheel's been sat there for a year, and you did it before tea. Do you know what you are? You're a counterweight. You sit at the other end, and everybody goes up.\""
+                        },
+                        {
+                         "say": "clanghammer-hob",
+                         "text": "\"This was Marigold's first pulley. She wants you to have it. I asked.\""
+                        },
+                        {
+                         "set": {
+                          "quest.chcrane.end": true
+                         }
+                        },
+                        {
+                         "pay": -90,
+                         "then": []
+                        },
+                        {
+                         "toast": "Found: 90 coin"
+                        },
+                        {
+                         "add": {
+                          "have.gl-pulley": 1
+                         }
+                        },
+                        {
+                         "toast": "Found: Little brass pulley"
+                        },
+                        {
+                         "if": {
+                          "flag": "chair.nan"
+                         },
+                         "then": [
+                          {
+                           "say": "hob",
+                           "text": "\"I've lifted everything in this yard at least twice. A lighthouse must have LOADS of heavy things. Can I come? My sister's going to look after Marigold. I've written her a list. The crane, I mean. I wrote the crane a list.\""
+                          },
+                          {
+                           "set": {
+                            "met.hob": true
+                           }
+                          },
+                          {
+                           "toast": "Hob the crane driver joins the lighthouse! Menu > Party: choose who travels with Lee."
+                          }
+                         ],
+                         "else": [
+                          {
+                           "say": "clanghammer-hob",
+                           "text": "\"If you ever get a place of your own, and there's something in it that's too heavy... shout. I'll hear you. I've got very big ears.\""
+                          }
+                         ]
+                        }
+                       ]
+                      },
+                      {
+                       "label": "On the end of the hook",
+                       "do": [
+                        {
+                         "say": "clanghammer-hob",
+                         "text": "\"Hmm.\""
+                        },
+                        {
+                         "say": "",
+                         "text": "He tries it. Marigold's nose goes down with a clonk."
+                        },
+                        {
+                         "say": "clanghammer-hob",
+                         "text": "\"Worse! Think of a see-saw. If this end's too heavy, where do you put the big kid?\""
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.clanghammer"
+                     },
+                     "then": [
+                      {
+                       "say": "clanghammer-hob",
+                       "text": "\"We mend things here. You break them.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "clanghammer-hob",
+                       "text": "\"That's Big Marigold. She's a crane. I named her. She's yellow, and she's big.\""
+                      },
+                      {
+                       "say": "clanghammer-hob",
+                       "text": "\"I named the seagull too. He's called Stop That.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Take everything back to Hob, by the cranes in the Hammer Yards."
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "clanghammer-hob",
+           "text": "\"Big Marigold won't lift. See that new wheel for the Old Workings? Every time I pick it up, her nose goes down and her bottom goes up. And so does mine.\""
+          },
+          {
+           "say": "clanghammer-hob",
+           "text": "\"Her old iron weight fell in the gorge, and the rope's had it, and there's a wheel gone out of the pulley. I can't leave her. She'd be sad. Would you find me the bits?\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "I'll find them",
+             "do": [
+              {
+               "set": {
+                "quest.chcrane.1": true
+               }
+              },
+              {
+               "toast": "Find three things for the crane: a heavy iron weight (the Old Workings), a strong rope (Ma Suds, on the Cliff Terraces) and a pulley wheel (Barnaby Nut, in the Steam Market)."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Hob the crane driver",
+   "when": {
+    "not": [
+     "recruited.hob",
+     "met.hob"
+    ]
+   }
+  },
+  {
+   "id": "q-chcrane-1a-find",
+   "map": "gl-ch-old",
+   "x": 28,
+   "y": 31,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Among the dead machines there's a block of iron as big as Charlee. Lee pulls. Charlee pulls. It doesn't notice."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Right. Lever.\""
+    },
+    {
+     "say": "",
+     "text": "He finds a long bar, and wedges it under, and leans on the far end. Up she comes, easy as anything, and into a cart. The cart does the rest."
+    },
+    {
+     "set": {
+      "quest.chcrane.1.0": true
+     }
+    },
+    {
+     "if": {
+      "flag": [
+       "quest.chcrane.1.0",
+       "quest.chcrane.1.1",
+       "quest.chcrane.1.2"
+      ]
+     },
+     "then": [
+      {
+       "set": {
+        "quest.chcrane.2": true
+       }
+      },
+      {
+       "toast": "Take everything back to Hob, by the cranes in the Hammer Yards."
+      }
+     ],
+     "else": [
+      {
+       "toast": "That's one. Find three things for the crane: a heavy iron weight (the Old Workings), a strong rope (Ma Suds, on the Cliff Terraces) and a pulley wheel (Barnaby Nut, in the Steam Market)."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.chcrane.1"
+    ],
+    "not": [
+     "quest.chcrane.2",
+     "quest.chcrane.1.0",
+     "recruited.chcrane"
+    ]
+   },
+   "name": "A great lump of iron"
+  },
+  {
+   "id": "clanghammer-wick",
+   "map": "gl-in-clanghammer-lamproom",
+   "x": 4,
+   "y": 4,
+   "look": "ch-wick",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.chknock.end"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "chair.nan"
+       },
+       "then": [
+        {
+         "say": "wick",
+         "text": "\"A lighthouse. That's just one lamp. One very, VERY big lamp. I've looked after two hundred and twelve little ones. I think I'm ready.\""
+        },
+        {
+         "set": {
+          "met.wick": true
+         }
+        },
+        {
+         "toast": "Wick the lamplighter joins the lighthouse! Menu > Party: choose who travels with Lee."
+        }
+       ],
+       "else": [
+        {
+         "say": "clanghammer-wick",
+         "text": "\"Gran still knocks good night to the pipe. And I've left it just loose enough to answer.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.chknock.3"
+       },
+       "then": [
+        {
+         "say": "clanghammer-wick",
+         "text": "\"It's the PIPE? It gets longer when it's hot, and it knocks when it slips? Oh, that's so much better than a ghost.\""
+        },
+        {
+         "say": "clanghammer-wick",
+         "text": "\"I'll go round tonight with a bag of old scarves, and do every hoop on the cliff. ...I might leave one. For Gran. She'll miss having someone to knock to.\""
+        },
+        {
+         "say": "clanghammer-wick",
+         "text": "\"Take this lamp. It's the best one I've got. You went and looked. That's what a lamp is for.\""
+        },
+        {
+         "set": {
+          "quest.chknock.end": true
+         }
+        },
+        {
+         "pay": -80,
+         "then": []
+        },
+        {
+         "toast": "Found: 80 coin"
+        },
+        {
+         "add": {
+          "have.gl-minerlamp": 1
+         }
+        },
+        {
+         "toast": "Found: Miner's lamp"
+        },
+        {
+         "if": {
+          "flag": "chair.nan"
+         },
+         "then": [
+          {
+           "say": "wick",
+           "text": "\"A lighthouse. That's just one lamp. One very, VERY big lamp. I've looked after two hundred and twelve little ones. I think I'm ready.\""
+          },
+          {
+           "set": {
+            "met.wick": true
+           }
+          },
+          {
+           "toast": "Wick the lamplighter joins the lighthouse! Menu > Party: choose who travels with Lee."
+          }
+         ],
+         "else": [
+          {
+           "say": "clanghammer-wick",
+           "text": "\"If you ever find a light that needs looking after, will you tell me? I'd come. I'd run.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.chknock.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.chknock.2"
+           },
+           "then": [
+            {
+             "choose": "Look at the tall pipes on the third ledge of the Cliff Terraces, on the right.",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "kd.broken.clanghammer"
+                 },
+                 "then": [
+                  {
+                   "say": "clanghammer-wick",
+                   "text": "\"We heard. We've nothing to say to you.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "clanghammer-wick",
+                   "text": "\"I light every lamp in the Old Workings, and I put them all out again. Somebody has to be the last one in the dark. I don't mind it. It's only the light, having a rest.\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.chknock.1"
+             },
+             "then": [
+              {
+               "choose": "Ask about the knocking on the Cliff Terraces: Gran at Number Nine (third ledge), and Bubbles in the Great Laundry (second ledge).",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.clanghammer"
+                   },
+                   "then": [
+                    {
+                     "say": "clanghammer-wick",
+                     "text": "\"We heard. We've nothing to say to you.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "clanghammer-wick",
+                     "text": "\"I light every lamp in the Old Workings, and I put them all out again. Somebody has to be the last one in the dark. I don't mind it. It's only the light, having a rest.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Look at the tall pipes on the third ledge of the Cliff Terraces, on the right."
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "clanghammer-wick",
+           "text": "\"Shh. Did you hear it? No. Not now. It only does it morning and evening.\""
+          },
+          {
+           "say": "clanghammer-wick",
+           "text": "\"Knock. Knock-knock. All along the Cliff Terraces, INSIDE the pipes. They say it's Old Tapper, a miner who got lost, still tapping to be let out.\""
+          },
+          {
+           "say": "clanghammer-wick",
+           "text": "\"Everyone up there's frightened, and nobody's sleeping. I don't believe in ghosts. I believe in going to look. But I can't leave my lamps. Will you?\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "I'll go and look",
+             "do": [
+              {
+               "set": {
+                "quest.chknock.1": true
+               }
+              },
+              {
+               "toast": "Ask about the knocking on the Cliff Terraces: Gran at Number Nine (third ledge), and Bubbles in the Great Laundry (second ledge)."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Wick the lamplighter",
+   "when": {
+    "not": [
+     "recruited.wick",
+     "met.wick"
+    ]
+   }
+  },
+  {
+   "id": "q-chknock-2-find",
+   "map": "gl-ch-terraces",
+   "x": 40,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A long, long pipe, held to the wall by iron hoops. It's just warming up. Lee puts his hand on it, and waits, and listens."
+    },
+    {
+     "say": "",
+     "text": "Nothing. Nothing. Then the pipe gives a tiny jerk under his fingers."
+    },
+    {
+     "say": "",
+     "text": "KNOCK."
+    },
+    {
+     "say": "",
+     "text": "Charlee jumps straight into Lee's arms. Lee nearly jumps into Charlee's."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Cold pipe, touching the mark. Hot pipe, past the mark. And it knocks when it's heating up, and when it's cooling down...\""
+    },
+    {
+     "choose": "So who is Old Tapper?",
+     "options": [
+      {
+       "label": "A ghost with a hammer",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee thinks about it. But a ghost or a mouse wouldn't care if the pipe was hot or cold. What happens to METAL when it heats up?"
+        }
+       ]
+      },
+      {
+       "label": "A very big mouse",
+       "do": [
+        {
+         "say": "",
+         "text": "Lee thinks about it. But a ghost or a mouse wouldn't care if the pipe was hot or cold. What happens to METAL when it heats up?"
+        }
+       ]
+      },
+      {
+       "label": "The pipe itself, growing as it gets hot",
+       "do": [
+        {
+         "say": "rhea",
+         "text": "\"Metal gets a tiny bit bigger when it's hot! The pipe's so long that all the tiny bits add up. It gets stuck in the hoop, and pushes, and pushes...\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"...and then it slips. KNOCK! And at night it cools down and shrinks, and does it all again.\""
+        },
+        {
+         "say": "",
+         "text": "Lee folds up his scarf and tucks it round the pipe, inside the hoop. He waits. The pipe slides, as smooth as butter."
+        },
+        {
+         "say": "",
+         "text": "Silence. Lovely, warm, ordinary silence. Then, from every window on the ledge: \"...Has it STOPPED?\""
+        },
+        {
+         "set": {
+          "quest.chknock.3": true
+         }
+        },
+        {
+         "toast": "Go back to Wick the lamplighter."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.chknock.2"
+    ],
+    "not": [
+     "quest.chknock.3",
+     "recruited.chknock"
+    ]
+   },
+   "name": "The knocking pipe"
+  },
+  {
+   "id": "clanghammer-foreman",
+   "map": "gl-ch-yards",
+   "x": 14,
+   "y": 10,
+   "look": "ch-gateman",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.chhen.end"
+     },
+     "then": [
+      {
+       "say": "clanghammer-foreman",
+       "text": "\"Nine chicks. I go up at lunch time. At TWELVE. Once. ...All right, twice.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "quest.chhen.4"
+       },
+       "then": [
+        {
+         "say": "clanghammer-foreman",
+         "text": "\"Listen. ...Nothing! No whistle! They're WORKING! Oh, it's the most beautiful sound in the world.\""
+        },
+        {
+         "say": "",
+         "text": "Just then, from a long way up the cliff, comes a noise. Cheep. Cheep cheep. Cheep cheep cheep cheep cheep cheep."
+        },
+        {
+         "say": "clanghammer-foreman",
+         "text": "\"...They've hatched, haven't they.\""
+        },
+        {
+         "say": "",
+         "text": "He blows his nose."
+        },
+        {
+         "say": "clanghammer-foreman",
+         "text": "\"I'm not crying. It's the smoke. I made this for her, but it's too small. Would you know anybody it would fit?\""
+        },
+        {
+         "set": {
+          "quest.chhen.end": true
+         }
+        },
+        {
+         "pay": -60,
+         "then": []
+        },
+        {
+         "toast": "Found: 60 coin"
+        },
+        {
+         "set": {
+          "hat.ch-hardhat": true
+         }
+        },
+        {
+         "toast": "Hat found: A hard hat made for a hen"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.chhen.1"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "quest.chhen.3"
+           },
+           "then": [
+            {
+             "choose": "Tell Brenda. She's in the Whistle House, in the Hammer Yards.",
+             "options": [
+              {
+               "label": "I'm on it",
+               "do": []
+              },
+              {
+               "label": "Just chat",
+               "do": [
+                {
+                 "if": {
+                  "flag": "kd.broken.clanghammer"
+                 },
+                 "then": [
+                  {
+                   "say": "clanghammer-foreman",
+                   "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "clanghammer-foreman",
+                   "text": "\"Lunch is at twelve. Once. I've had it painted on the wall. I may have it painted on the hen.\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "quest.chhen.2"
+             },
+             "then": [
+              {
+               "choose": "Find Brenda a warm nest. Ask Mr Crumble about his oven (Steam Market), Bath-master Olaf about his pools (Steam Market), and Bubbles about her laundry (Cliff Terraces).",
+               "options": [
+                {
+                 "label": "I'm on it",
+                 "do": []
+                },
+                {
+                 "label": "Just chat",
+                 "do": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.clanghammer"
+                   },
+                   "then": [
+                    {
+                     "say": "clanghammer-foreman",
+                     "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "say": "clanghammer-foreman",
+                     "text": "\"Lunch is at twelve. Once. I've had it painted on the wall. I may have it painted on the hen.\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "quest.chhen.1"
+               },
+               "then": [
+                {
+                 "choose": "Look in the Whistle House, over the bridge from the big hammer.",
+                 "options": [
+                  {
+                   "label": "I'm on it",
+                   "do": []
+                  },
+                  {
+                   "label": "Just chat",
+                   "do": [
+                    {
+                     "if": {
+                      "flag": "kd.broken.clanghammer"
+                     },
+                     "then": [
+                      {
+                       "say": "clanghammer-foreman",
+                       "text": "\"The hammers stopped for a whole minute when the news came. Go away, please.\""
+                      }
+                     ],
+                     "else": [
+                      {
+                       "say": "clanghammer-foreman",
+                       "text": "\"Lunch is at twelve. Once. I've had it painted on the wall. I may have it painted on the hen.\""
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Tell Brenda. She's in the Whistle House, in the Hammer Yards."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "",
+           "text": "PEEEEEEEP! A whistle blows. Everyone in the Yards puts down their tools."
+          },
+          {
+           "say": "clanghammer-foreman",
+           "text": "\"NO! It is NOT lunch time! That's the ELEVENTH lunch today! Nobody's done a stroke of work since breakfast. They can't bend over!\""
+          },
+          {
+           "say": "clanghammer-foreman",
+           "text": "\"There's something in the Whistle House. It pecks. I'm not going back in there. Would you?\""
+          },
+          {
+           "choose": "Help?",
+           "options": [
+            {
+             "label": "I'll look",
+             "do": [
+              {
+               "set": {
+                "quest.chhen.1": true
+               }
+              },
+              {
+               "toast": "Look in the Whistle House, over the bridge from the big hammer."
+              }
+             ]
+            },
+            {
+             "label": "Not now",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Under-foreman Crisp"
+  },
+  {
+   "id": "q-chhen-1-find",
+   "map": "gl-in-clanghammer-whistle",
+   "x": 3,
+   "y": 2,
+   "look": "ch-hen",
+   "talk": [
+    {
+     "say": "",
+     "text": "A hen is sitting on the whistle rope. She's fluffed up as big as a cushion. She glares at Lee."
+    },
+    {
+     "say": "",
+     "text": "She shuffles round to get comfy. The rope goes down. PEEEEEEEP!"
+    },
+    {
+     "say": "rhea",
+     "text": "\"You've got eggs under there! You've picked the warmest place you could find.\""
+    },
+    {
+     "say": "",
+     "text": "She pecks his boot. There's a label round her neck. BRENDA. She's not cross. She's just very, very busy."
+    },
+    {
+     "say": "rhea",
+     "text": "\"We need to find you somewhere better. Somewhere warm, but not TOO warm.\""
+    },
+    {
+     "set": {
+      "quest.chhen.2": true
+     }
+    },
+    {
+     "toast": "Find Brenda a warm nest. Ask Mr Crumble about his oven (Steam Market), Bath-master Olaf about his pools (Steam Market), and Bubbles about her laundry (Cliff Terraces)."
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.chhen.1"
+    ],
+    "not": [
+     "quest.chhen.2",
+     "recruited.chhen"
+    ]
+   },
+   "name": "Something in the Whistle House"
+  },
+  {
+   "id": "q-chhen-3-find",
+   "map": "gl-in-clanghammer-whistle",
+   "x": 3,
+   "y": 2,
+   "look": "ch-hen",
+   "talk": [
+    {
+     "say": "",
+     "text": "Brenda opens one eye."
+    },
+    {
+     "choose": "Which is the best nest for eggs?",
+     "options": [
+      {
+       "label": "The pie oven: as hot as a pie",
+       "do": [
+        {
+         "say": "",
+         "text": "Brenda gives him a look. It's a look that says: these are my CHILDREN. Try again."
+        }
+       ]
+      },
+      {
+       "label": "The hot pool: as wet as a duck",
+       "do": [
+        {
+         "say": "",
+         "text": "Brenda gives him a look. It's a look that says: these are my CHILDREN. Try again."
+        }
+       ]
+      },
+      {
+       "label": "The laundry: as warm as a hen",
+       "do": [
+        {
+         "say": "rhea",
+         "text": "\"An egg needs to be about as warm as you are, for three whole weeks. Not hot. Just cuddled.\""
+        },
+        {
+         "say": "",
+         "text": "Brenda looks at the laundry basket. She looks at the soft towels. She steps in, very slowly, like a queen getting into a carriage."
+        },
+        {
+         "say": "",
+         "text": "Lee carries her, and nine eggs, and a basket, all the way up the Cliff Terraces. Nobody blows a whistle. Nobody dares."
+        },
+        {
+         "set": {
+          "quest.chhen.4": true
+         }
+        },
+        {
+         "toast": "Go back to Under-foreman Crisp."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": [
+     "quest.chhen.3"
+    ],
+    "not": [
+     "quest.chhen.4",
+     "recruited.chhen"
+    ]
+   },
+   "name": "Brenda"
+  },
+  {
+   "id": "clanghammer-chicks",
+   "map": "gl-in-clanghammer-laundry",
+   "x": 1,
+   "y": 3,
+   "look": "ch-hen",
+   "talk": [
+    {
+     "say": "",
+     "text": "Brenda is sitting in a basket of warm towels, looking extremely pleased with herself."
+    },
+    {
+     "say": "",
+     "text": "Cheep. Cheep cheep. Nine small yellow faces look out from under her, all in a row. The smallest one looks at Charlee, and decides that he is its mum."
+    }
+   ],
+   "when": {
+    "flag": "quest.chhen.end"
+   },
+   "name": "Brenda"
+  },
+  {
    "id": "cloudspire-warden",
    "map": "gl-cs-market",
    "x": 26,
@@ -10143,11 +15756,11 @@
          "then": [
           {
            "if": {
-            "flag": "quest.csthief.1"
+            "flag": "quest.csthief.3"
            },
            "then": [
             {
-             "choose": "Catch the thief monkey. It's by the tea stalls on the middle step of the market.",
+             "choose": "The monkey swung off to the Cloud Docks. Something's sitting by the cranes.",
              "options": [
               {
                "label": "I'm on it",
@@ -10219,11 +15832,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.csthief.3"
+                "flag": "quest.csthief.1"
                },
                "then": [
                 {
-                 "choose": "The monkey swung off to the Cloud Docks. Something's sitting by the cranes.",
+                 "choose": "Catch the thief monkey. It's by the tea stalls on the middle step of the market.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -10358,7 +15971,15 @@
      "then": [
       {
        "say": "cloudspire-innkeep",
-       "text": "\"For me? Ooh. *She rips it open.* Earplugs! Forty pairs! Now we can put guests in the room with THE BED.\""
+       "text": "\"For me? Ooh.\""
+      },
+      {
+       "say": "",
+       "text": "She rips it open."
+      },
+      {
+       "say": "cloudspire-innkeep",
+       "text": "\"Earplugs! Forty pairs! Now we can put guests in the room with THE BED.\""
       },
       {
        "set": {
@@ -10902,99 +16523,110 @@
          "then": [
           {
            "if": {
-            "flag": "quest.csdye.1"
+            "flag": "quest.csdye.2"
            },
            "then": [
             {
-             "choose": "Fetch bright petals from the garden on Monastery Heights.",
-             "options": [
+             "if": {
+              "flag": "quest.csdye.2",
+              "not": [
+               "quest.csdye.3"
+              ]
+             },
+             "then": [
               {
-               "label": "I'm on it",
-               "do": []
+               "say": "cloudspire-dyer",
+               "text": "\"You've got them! Look at that yellow! Now, the big moment. Everyone always gets this wrong, so think.\""
               },
               {
-               "label": "Just chat",
-               "do": [
+               "choose": "Which pot should the yellow cloth go into next, to make it green?",
+               "options": [
                 {
-                 "if": {
-                  "flag": "quest.csdye.2",
-                  "not": [
-                   "quest.csdye.3"
-                  ]
-                 },
-                 "then": [
+                 "label": "The green one, but quickly",
+                 "do": [
                   {
                    "say": "cloudspire-dyer",
-                   "text": "\"You've got them! Look at that yellow! Now, the big moment. Everyone always gets this wrong, so think.\""
-                  },
-                  {
-                   "choose": "Which pot should the yellow cloth go into next, to make it green?",
-                   "options": [
-                    {
-                     "label": "The green one, but quickly",
-                     "do": [
-                      {
-                       "say": "cloudspire-dyer",
-                       "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
-                      }
-                     ]
-                    },
-                    {
-                     "label": "The blue one",
-                     "do": [
-                      {
-                       "say": "",
-                       "text": "In goes the yellow. Up comes... green. A big, bright, frog-free green."
-                      },
-                      {
-                       "say": "cloudspire-dyer",
-                       "text": "\"Yellow and then blue. I love it when it works. It ALWAYS works, and I love it anyway.\""
-                      },
-                      {
-                       "set": {
-                        "quest.csdye.3": true
-                       }
-                      },
-                      {
-                       "toast": "Go back to Master Phuntsho the dyer."
-                      }
-                     ]
-                    },
-                    {
-                     "label": "The red one",
-                     "do": [
-                      {
-                       "say": "cloudspire-dyer",
-                       "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
-                      }
-                     ]
-                    }
-                   ]
-                  }
-                 ],
-                 "else": [
-                  {
-                   "if": {
-                    "flag": "kd.broken.cloudspire"
-                   },
-                   "then": [
-                    {
-                     "say": "cloudspire-dyer",
-                     "text": "\"I've nothing to say to you today.\""
-                    }
-                   ],
-                   "else": [
-                    {
-                     "say": "cloudspire-dyer",
-                     "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
-                    },
-                    {
-                     "say": "cloudspire-dyer",
-                     "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
-                    }
-                   ]
+                   "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
                   }
                  ]
+                },
+                {
+                 "label": "The blue one",
+                 "do": [
+                  {
+                   "say": "",
+                   "text": "In goes the yellow. Up comes... green. A big, bright, frog-free green."
+                  },
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"Yellow and then blue. I love it when it works. It ALWAYS works, and I love it anyway.\""
+                  },
+                  {
+                   "set": {
+                    "quest.csdye.3": true
+                   }
+                  },
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"Every green flag on this mountain, you made that. You can tell people.\""
+                  },
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"And have this. It got splashed. Every colour at once. I could never do it again if I tried.\""
+                  },
+                  {
+                   "set": {
+                    "quest.csdye.end": true
+                   }
+                  },
+                  {
+                   "pay": -40,
+                   "then": []
+                  },
+                  {
+                   "toast": "Found: 40 coin"
+                  },
+                  {
+                   "add": {
+                    "have.gl-splashscarf": 1
+                   }
+                  },
+                  {
+                   "toast": "Found: Scarf of every colour"
+                  }
+                 ]
+                },
+                {
+                 "label": "The red one",
+                 "do": [
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "kd.broken.cloudspire"
+               },
+               "then": [
+                {
+                 "say": "cloudspire-dyer",
+                 "text": "\"I've nothing to say to you today.\""
+                }
+               ],
+               "else": [
+                {
+                 "say": "cloudspire-dyer",
+                 "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
+                },
+                {
+                 "say": "cloudspire-dyer",
+                 "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
                 }
                ]
               }
@@ -11004,11 +16636,11 @@
            "else": [
             {
              "if": {
-              "flag": "quest.csdye.2"
+              "flag": "quest.csdye.1"
              },
              "then": [
               {
-               "choose": "Take the petals back to Master Phuntsho in the dye yard.",
+               "choose": "Fetch bright petals from the garden on Monastery Heights.",
                "options": [
                 {
                  "label": "I'm on it",
@@ -11058,7 +16690,32 @@
                          }
                         },
                         {
-                         "toast": "Go back to Master Phuntsho the dyer."
+                         "say": "cloudspire-dyer",
+                         "text": "\"Every green flag on this mountain, you made that. You can tell people.\""
+                        },
+                        {
+                         "say": "cloudspire-dyer",
+                         "text": "\"And have this. It got splashed. Every colour at once. I could never do it again if I tried.\""
+                        },
+                        {
+                         "set": {
+                          "quest.csdye.end": true
+                         }
+                        },
+                        {
+                         "pay": -40,
+                         "then": []
+                        },
+                        {
+                         "toast": "Found: 40 coin"
+                        },
+                        {
+                         "add": {
+                          "have.gl-splashscarf": 1
+                         }
+                        },
+                        {
+                         "toast": "Found: Scarf of every colour"
                         }
                        ]
                       },
@@ -11870,11 +17527,11 @@
          "then": [
           {
            "if": {
-            "flag": "quest.csbell.1"
+            "flag": "quest.csbell.3"
            },
            "then": [
             {
-             "choose": "Look inside the bell tower (top right of Monastery Heights).",
+             "choose": "Go back to the great bell and work it out.",
              "options": [
               {
                "label": "I'm on it",
@@ -11946,11 +17603,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.csbell.3"
+                "flag": "quest.csbell.1"
                },
                "then": [
                 {
-                 "choose": "Go back to the great bell and work it out.",
+                 "choose": "Look inside the bell tower (top right of Monastery Heights).",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -12361,7 +18018,15 @@
      "then": [
       {
        "say": "cloudspire-cookm",
-       "text": "\"My new spoon! *It is as tall as Lee.* The old one fell in the soup. We never found it. The soup's been a bit woody.\""
+       "text": "\"My new spoon!\""
+      },
+      {
+       "say": "",
+       "text": "It is as tall as Lee."
+      },
+      {
+       "say": "cloudspire-cookm",
+       "text": "\"The old one fell in the soup. We never found it. The soup's been a bit woody.\""
       },
       {
        "set": {
@@ -13877,11 +19542,11 @@
          "then": [
           {
            "if": {
-            "flag": "quest.csmap.1"
+            "flag": "quest.csmap.3"
            },
            "then": [
             {
-             "choose": "Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks.",
+             "choose": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end.",
              "options": [
               {
                "label": "I'm on it",
@@ -13979,91 +19644,77 @@
              },
              "then": [
               {
-               "choose": "Take the pieces to Tsering in the Folded Map (the market, middle step, on the right).",
-               "options": [
+               "if": {
+                "flag": "quest.csmap.2",
+                "not": [
+                 "quest.csmap.3"
+                ]
+               },
+               "then": [
                 {
-                 "label": "I'm on it",
-                 "do": []
+                 "say": "cloudspire-tsering",
+                 "text": "\"Oh! Oh, look at it! Hold that corner. No, that's my sleeve.\""
                 },
                 {
-                 "label": "Just chat",
-                 "do": [
+                 "say": "cloudspire-tsering",
+                 "text": "\"The thin lines join up places that are the same height. Clever, isn't it? You can see a hill on a flat bit of paper.\""
+                },
+                {
+                 "choose": "\"Now look here, by the X. All the lines squeeze up tight together. What does that tell you?\"",
+                 "options": [
                   {
-                   "if": {
-                    "flag": "quest.csmap.2",
-                    "not": [
-                     "quest.csmap.3"
-                    ]
-                   },
-                   "then": [
+                   "label": "It's very old there",
+                   "do": [
                     {
                      "say": "cloudspire-tsering",
-                     "text": "\"Oh! Oh, look at it! Hold that corner. No, that's my sleeve.\""
-                    },
-                    {
-                     "say": "cloudspire-tsering",
-                     "text": "\"The thin lines join up places that are the same height. Clever, isn't it? You can see a hill on a flat bit of paper.\""
-                    },
-                    {
-                     "choose": "\"Now look here, by the X. All the lines squeeze up tight together. What does that tell you?\"",
-                     "options": [
-                      {
-                       "label": "It's very old there",
-                       "do": [
-                        {
-                         "say": "cloudspire-tsering",
-                         "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
-                        }
-                       ]
-                      },
-                      {
-                       "label": "It's very steep there",
-                       "do": [
-                        {
-                         "say": "cloudspire-tsering",
-                         "text": "\"Yes! Lots of height in very little space. It's a CLIFF. The X is at the bottom of the cliff, where the bird shacks are, by the crooked rock!\""
-                        },
-                        {
-                         "set": {
-                          "quest.csmap.3": true
-                         }
-                        },
-                        {
-                         "toast": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
-                        }
-                       ]
-                      },
-                      {
-                       "label": "It's very flat there",
-                       "do": [
-                        {
-                         "say": "cloudspire-tsering",
-                         "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
-                        }
-                       ]
-                      }
-                     ]
-                    }
-                   ],
-                   "else": [
-                    {
-                     "if": {
-                      "flag": "kd.broken.cloudspire"
-                     },
-                     "then": [
-                      {
-                       "say": "cloudspire-tsering",
-                       "text": "\"I've nothing to say to you today.\""
-                      }
-                     ],
-                     "else": [
-                      {
-                       "say": "cloudspire-tsering",
-                       "text": "\"A map is a promise. It says: somebody has been here before you, and they came back to tell you about it.\""
-                      }
-                     ]
+                     "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
                     }
                    ]
+                  },
+                  {
+                   "label": "It's very steep there",
+                   "do": [
+                    {
+                     "say": "cloudspire-tsering",
+                     "text": "\"Yes! Lots of height in very little space. It's a CLIFF. The X is at the bottom of the cliff, where the bird shacks are, by the crooked rock!\""
+                    },
+                    {
+                     "set": {
+                      "quest.csmap.3": true
+                     }
+                    },
+                    {
+                     "toast": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
+                    }
+                   ]
+                  },
+                  {
+                   "label": "It's very flat there",
+                   "do": [
+                    {
+                     "say": "cloudspire-tsering",
+                     "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "kd.broken.cloudspire"
+                 },
+                 "then": [
+                  {
+                   "say": "cloudspire-tsering",
+                   "text": "\"I've nothing to say to you today.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "cloudspire-tsering",
+                   "text": "\"A map is a promise. It says: somebody has been here before you, and they came back to tell you about it.\""
                   }
                  ]
                 }
@@ -14073,11 +19724,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.csmap.3"
+                "flag": "quest.csmap.1"
                },
                "then": [
                 {
-                 "choose": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end.",
+                 "choose": "Find the three pieces of the map: one with the weavers, one up at the monastery, one down at the docks.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -14613,11 +20264,11 @@
          "then": [
           {
            "if": {
-            "flag": "quest.csyak.1"
+            "flag": "quest.csyak.3"
            },
            "then": [
             {
-             "choose": "Ask Auntie Chimi at the tea stall if she's seen a yak.",
+             "choose": "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights.",
              "options": [
               {
                "label": "I'm on it",
@@ -14689,11 +20340,11 @@
              "else": [
               {
                "if": {
-                "flag": "quest.csyak.3"
+                "flag": "quest.csyak.1"
                },
                "then": [
                 {
-                 "choose": "Look for Dumpling where the big horns are: the Great Hall, up on Monastery Heights.",
+                 "choose": "Ask Auntie Chimi at the tea stall if she's seen a yak.",
                  "options": [
                   {
                    "label": "I'm on it",
@@ -15017,8 +20668,8 @@
   {
    "id": "wild-clanghammer",
    "map": "gl-clanghammer",
-   "x": 8,
-   "y": 8,
+   "x": 27,
+   "y": 7,
    "look": "glint",
    "talk": [
     {
@@ -15033,8 +20684,8 @@
   {
    "id": "wild-lowerworks",
    "map": "gl-lowerworks",
-   "x": 19,
-   "y": 8,
+   "x": 4,
+   "y": 10,
    "look": "glint",
    "talk": [
     {
@@ -15175,6 +20826,70 @@
    "name": "Something rustling"
   },
   {
+   "id": "wild-ch-yards",
+   "map": "gl-ch-yards",
+   "x": 6,
+   "y": 25,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.ch-yards"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-ch-market",
+   "map": "gl-ch-market",
+   "x": 29,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.ch-market"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-ch-terraces",
+   "map": "gl-ch-terraces",
+   "x": 11,
+   "y": 26,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.ch-terraces"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-ch-old",
+   "map": "gl-ch-old",
+   "x": 16,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.ch-old"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
    "id": "wild-cs-market",
    "map": "gl-cs-market",
    "x": 36,
@@ -15257,8 +20972,8 @@
   {
    "id": "ring-hammer-bout",
    "map": "gl-lowerworks",
-   "x": 12,
-   "y": 8,
+   "x": 19,
+   "y": 9,
    "look": "glint",
    "talk": [
     {
@@ -15418,8 +21133,8 @@
   {
    "id": "q-fizz",
    "map": "gl-lowerworks",
-   "x": 17,
-   "y": 9,
+   "x": 24,
+   "y": 11,
    "look": "rc-fizz",
    "talk": [
     {
@@ -16425,8 +22140,8 @@
   {
    "id": "q-founder-find",
    "map": "gl-clanghammer",
-   "x": 24,
-   "y": 7,
+   "x": 13,
+   "y": 15,
    "look": "glint",
    "talk": [
     {
@@ -16632,8 +22347,8 @@
   {
    "id": "q-nell-find",
    "map": "gl-clanghammer",
-   "x": 10,
-   "y": 16,
+   "x": 8,
+   "y": 7,
    "look": "glint",
    "talk": [
     {
@@ -16747,7 +22462,7 @@
   {
    "id": "q-fizz-fight",
    "map": "gl-lowerworks",
-   "x": 16,
+   "x": 27,
    "y": 3,
    "look": "glint",
    "talk": [
@@ -23055,6 +28770,1696 @@
       "map": "gl-skyreef",
       "x": 19,
       "y": 7,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    0,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-clanghammer",
+      "x": 29,
+      "y": 14,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    0,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-clanghammer",
+      "x": 29,
+      "y": 14,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    23,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-old",
+      "x": 23,
+      "y": 3,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    24,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-old",
+      "x": 23,
+      "y": 3,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    10,
+    7
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The Yards' office. A sign says: IF IT'S NOT ON FIRE, IT CAN WAIT."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    40,
+    12
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The rope store. Lee can hear somebody inside, counting. \"Four thousand and six. Four thousand and... oh, bother.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    6,
+    23
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The cart shed. Forty carts, all parked in neat rows, and a cat asleep in every one. That's forty cats."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    11,
+    23
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A sign on the door: DANGER. HOT. Under it: ALSO CAKE. Under that: NO CAKE LEFT."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    21,
+    27
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Clang. Clang. Clang. \"Come in!\" Clang. \"I said come in!\" Clang. Nobody can hear anybody."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    26,
+    27
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A riveter's house. The door knocker is a rivet. It was put on with six more rivets."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    32,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Somebody is singing in the bath. The bath seems to be joining in."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    23,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-clanghammer",
+      "x": 9,
+      "y": 19,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    24,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-clanghammer",
+      "x": 9,
+      "y": 19,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    5,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 9,
+      "y": 32,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    6,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 9,
+      "y": 32,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    47,
+    19
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lowerworks",
+      "x": 1,
+      "y": 9,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    47,
+    20
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lowerworks",
+      "x": 1,
+      "y": 9,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    8,
+    8
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A voice comes out of a pipe by the door. \"Who is it?\" Lee talks into the pipe. \"It's Lee.\" There's a long gurgle. \"...Did you say TREES?\""
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    17,
+    8
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Nobody in. The kettle inside is having a lovely time on its own."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    5,
+    14
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A sign says: PIPES MENDED. SOUP MADE. SOMETIMES IN THE SAME PIPE."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    10,
+    14
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Drip. Drip. Drip. \"I'm FIXING it!\" shouts somebody. Drip."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    13,
+    14
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Six floors, six doorbells, six people all shouting \"IT'S FOR YOU!\""
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    3,
+    20
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The tall house leans on the fat house. The fat house doesn't seem to mind."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    9,
+    20
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A very small dog barks behind the door. Charlee looks proud of it."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    31,
+    29
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A dancing school. The dance is called the Hot Pipe. You learn it very fast."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    37,
+    29
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Somebody is practising the triangle. They're up to the hard bit. Ting."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    44,
+    30
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "DO NOT SLIDE DOWN THIS. Lee looks at Charlee. Charlee looks at Lee."
+    },
+    {
+     "say": "",
+     "text": "WHEEEEEEEEEEEEEEEEEE!"
+    },
+    {
+     "goto": {
+      "map": "gl-ch-old",
+      "x": 4,
+      "y": 16,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    47,
+    12
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-clanghammer",
+      "x": 2,
+      "y": 14,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    47,
+    13
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-clanghammer",
+      "x": 2,
+      "y": 14,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    9,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-market",
+      "x": 5,
+      "y": 3,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    10,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-market",
+      "x": 5,
+      "y": 3,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    12,
+    5
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "\"Mind the step!\" shouts somebody. There is no step. There's quite a lot of sky, though."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    17,
+    5
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A family of nine lives here. All nine have a cold. Lee backs away slowly."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    36,
+    5
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Somebody very high up lowers a basket on a string. There's a note in it. SHUT THE GATE. There's no gate."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    41,
+    5
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Snoring. Then a small voice: \"Dad's on nights. Shhh.\""
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    8,
+    12
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A sign: NO HAWKERS, NO SINGERS, NO GOATS. A goat has eaten the corner."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    17,
+    12
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Knock, knock. \"Who's there?\" Lee. \"Lee who?\" Lee thinks. \"...Just Lee.\" \"That's a terrible joke,\" says the door."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    29,
+    12
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Two people are arguing about the best way to stack coal. They've been married forty years. It's always this."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    40,
+    12
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "An old man opens the door, looks at Charlee, says, \"No, thank you, we've got one,\" and shuts it."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    10,
+    19
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Something is bubbling. It smells of cabbage, socks, or both."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    16,
+    19
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Brass polish and floor wax. The cleanest doorstep in the city. Lee doesn't dare stand on it."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    25,
+    19
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Four children are stuck in one jumper. \"We're FINE,\" say all of them."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    29,
+    19
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A brass plate: MIDWIFE. A second brass plate: ALSO CLOCKS."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    36,
+    19
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A woman is knitting a scarf for the chimney. \"It gets cold up there,\" she says."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    6,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "The last house before the stairs. A sign says: STAIRS. Another says: MORE STAIRS."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    15,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Somebody plays one note on a trombone. Somebody else throws a shoe."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    38,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A big family is counting its children. \"...Seven, eight, nine. NINE? Who's the extra one?\" Somebody small tries to look like a chair."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    20,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Clunk. Rattle. Whirrrr. On the other end of the cable there's a great iron weight. When it goes down, the lift goes up, so the engine hardly has to pull at all."
+    },
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 27,
+      "y": 6,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    27,
+    5
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Clunk. Rattle. Whirrrr. On the other end of the cable there's a great iron weight. When it goes down, the lift goes up, so the engine hardly has to pull at all."
+    },
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 20,
+      "y": 27,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    42,
+    26
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Clunk. Rattle. Ding. There's a little seat. Charlee has it."
+    },
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 23,
+      "y": 13,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    23,
+    12
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Clunk. Rattle. Ding. There's a little seat. Charlee has it."
+    },
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 42,
+      "y": 27,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-old",
+   "at": [
+    23,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-yards",
+      "x": 23,
+      "y": 30,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-old",
+   "at": [
+    24,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-yards",
+      "x": 23,
+      "y": 30,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-old",
+   "at": [
+    0,
+    25
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lowerworks",
+      "x": 30,
+      "y": 17,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-old",
+   "at": [
+    0,
+    26
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lowerworks",
+      "x": 30,
+      "y": 17,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-old",
+   "at": [
+    4,
+    13
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-market",
+      "x": 43,
+      "y": 30,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-old",
+   "at": [
+    33,
+    8
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A house with no windows. \"What would we look at?\" says somebody inside, quite cheerfully."
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-old",
+   "at": [
+    44,
+    16
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "A miller lives here, with the wheels going round all night right under the bed. He says he can't sleep anywhere else."
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    31,
+    14
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-yards",
+      "x": 1,
+      "y": 8,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    0,
+    14
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 46,
+      "y": 12,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    31,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-yards",
+      "x": 1,
+      "y": 9,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    0,
+    15
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 46,
+      "y": 13,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    9,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-market",
+      "x": 23,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-clanghammer",
+   "at": [
+    10,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-market",
+      "x": 24,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-lowerworks",
+   "at": [
+    0,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-market",
+      "x": 46,
+      "y": 19,
+      "facing": "left"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-lowerworks",
+   "at": [
+    31,
+    17
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-old",
+      "x": 1,
+      "y": 25,
+      "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-canteen",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-canteen",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-yards",
+      "x": 5,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    24,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-forge",
+      "x": 5,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-forge",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-yards",
+      "x": 24,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    33,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-whistle",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-whistle",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-yards",
+      "x": 33,
+      "y": 10,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-yards",
+   "at": [
+    38,
+    21
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-patterns",
+      "x": 4,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-patterns",
+   "at": [
+    4,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-yards",
+      "x": 38,
+      "y": 22,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    34,
+    16
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-kettle",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-kettle",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-market",
+      "x": 34,
+      "y": 17,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    14,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-clocks",
+      "x": 4,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-clocks",
+   "at": [
+    4,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-market",
+      "x": 14,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    15,
+    20
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-pies",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-pies",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-market",
+      "x": 15,
+      "y": 21,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    18,
+    14
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-lampshop",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-lampshop",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-market",
+      "x": 18,
+      "y": 15,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    12,
+    25
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-baths",
+      "x": 4,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-baths",
+   "at": [
+    4,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-market",
+      "x": 12,
+      "y": 26,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-market",
+   "at": [
+    27,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-dentist",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-dentist",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-market",
+      "x": 27,
+      "y": 30,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    24,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-school",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-school",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 24,
+      "y": 6,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    34,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-pigeons",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-pigeons",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 34,
+      "y": 6,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    13,
+    12
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-laundry",
+      "x": 4,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-laundry",
+   "at": [
+    4,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 13,
+      "y": 13,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    35,
+    12
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-inn",
+      "x": 4,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-inn",
+   "at": [
+    4,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 35,
+      "y": 13,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    6,
+    19
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-nine",
+      "x": 4,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-nine",
+   "at": [
+    4,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 6,
+      "y": 20,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-terraces",
+   "at": [
+    25,
+    26
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-allotment",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-allotment",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-terraces",
+      "x": 25,
+      "y": 27,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-old",
+   "at": [
+    18,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-museum",
+      "x": 4,
+      "y": 8,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-museum",
+   "at": [
+    4,
+    9
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-old",
+      "x": 18,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-old",
+   "at": [
+    27,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-lamproom",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-lamproom",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-old",
+      "x": 27,
+      "y": 9,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-old",
+   "at": [
+    30,
+    29
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-tinker",
+      "x": 3,
+      "y": 4,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-tinker",
+   "at": [
+    3,
+    5
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-old",
+      "x": 30,
+      "y": 30,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-ch-old",
+   "at": [
+    36,
+    14
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-clanghammer-mushrooms",
+      "x": 4,
+      "y": 6,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-clanghammer-mushrooms",
+   "at": [
+    4,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-ch-old",
+      "x": 36,
+      "y": 15,
       "facing": "down"
      }
     }
@@ -43049,6 +50454,126 @@
       "do": [
        {
         "battle": "gl-wild-underroot",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.ch-yards": [
+   {
+    "say": "",
+    "text": "Something rustles. A coal beetle? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-ch-yards",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.ch-market": [
+   {
+    "say": "",
+    "text": "Something rustles. A market thornpup? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-ch-market",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.ch-terraces": [
+   {
+    "say": "",
+    "text": "Something rustles. A puffwing? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-ch-terraces",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.ch-old": [
+   {
+    "say": "",
+    "text": "Something rustles. A clay beetle? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-ch-old",
         "win": [],
         "lose": [
          {

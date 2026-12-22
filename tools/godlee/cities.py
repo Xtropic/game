@@ -29,12 +29,15 @@ HOW TO ADD A CITY OR TOWN
 
 Rules: every fact true; nothing hints at what comes later; family never fight; no two houses alike side by side; what
 lies round the edge is what is really outside the place (fill="cloud" only for sky places, else "water", "sand"...).
+A town on rock: C.district(..., fill="rock", drop="cliff", rise=1.6)  drop: which ground is a deep drop with cliff faces under the
+land's edge (else "cloud"); rise: how high rock walls stand up behind the land. A city file may also have art(A), which adds its own
+drawings to cityart.MADE (city_clanghammer.py).
 """
 import glob, importlib, json, math, os, random, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, "..", "..", "data"); MAPS = os.path.join(DATA, "maps")
 LETTERS = {"~": "cloud", "-": "water", ",": "grass", ".": "path", ":": "cobble", "_": "plank", "b": "bridge", "s": "steps", "e": "exit", "d": "door", "H": "roof", "h": "wall", "S": "stonewall",
-           "c": "cliff", "R": "rock", "m": "flowers", "f": "fence", "p": "flag", "x": "crate", "T": "tree", "P": "pines", "L": "stall", "y": "hay", "F": "campfire", "%": "sand", "*": "snow", "i": "ice", "o": "cavefloor", "G": "gate"}
+           "c": "cliff", "R": "rock", "m": "flowers", "f": "fence", "p": "flag", "x": "crate", "T": "tree", "P": "pines", "L": "stall", "y": "hay", "F": "campfire", "%": "sand", "*": "snow", "i": "ice", "o": "cavefloor", "G": "gate", "O": "boiler"}
 KIND = {v: k for k, v in LETTERS.items()}
 WALK = {"grass", "path", "cobble", "plank", "bridge", "steps", "exit", "door", "flowers", "flag", "sand", "snow", "cavefloor"}  # src/world/map.ts: not solid
 
@@ -95,6 +98,10 @@ class District:
         """Hung overhead across the way: people pass under it. y is the row it hangs over; up, how high."""
         s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=-up, hang=True))
 
+    def flat(s, pic, x, y, w):
+        """Painted on the ground itself: rails, a pool of lamplight, a ladder down a rock face. People walk over it; it blocks nothing."""
+        s.items.append(dict(pic=pic, x=x, y=y, w=w, dy=0, flat=True))
+
     def exit(s, at, to, tx, ty, face="down"):
         for x, y in at: s.put(x, y, "e"); s.C.way(s.id, x, y, to, tx, ty, face)
 
@@ -123,6 +130,7 @@ class City:
         for t in talk if isinstance(talk, list) else [talk]:
             if isinstance(t, dict): out.append(t)
             elif isinstance(t, list): out += C.lines(who, t)
+            elif t.count("*") > 1: out += [st for i, bit in enumerate(t.split("*")) if bit.strip() for st in C.lines(who, ("*" if i % 2 else "") + bit.strip())]  # "Hmm. *He tries it.* Worse!": said, told, said
             elif t[0] == "*": out.append(n(t[1:]))
             elif t[:2] == "L:": out.append(say(C.G["LEE"], t[2:]))
             elif t[:2] == "C:": out.append(say(C.G["CHARLEE"], t[2:]))
@@ -142,12 +150,37 @@ class City:
         with open(p, "w") as f: json.dump(d, f, indent=1); f.write("\n")
         if m not in C.froms: C.froms.append(m)
 
+    def dress(C, m, things, cover=(), **art):
+        """Dresses a map drawn elsewhere (maps.py) like one of the city's own: things as in m.prop, (picture, x, y, width[, across[, deep]]), with
+        "flat" or "hang" for across; cover: boxes (x0, y0, x1, y1) of solid tiles whose plain drawing one of the things replaces. Repaint it afterwards."""
+        try: was = json.load(open(os.path.join(HERE, "city_art", C.pid + ".json"))).get(m, {}).get("was", [])
+        except FileNotFoundError: was = []
+        if was: C.patch(m, {(x, y): k for x, y, k in was})  # as it was before the last time this ran
+        d = json.load(open(os.path.join(MAPS, m + ".json"))); was = []; solid, covered, items = {}, [[x, y] for x0, y0, x1, y1 in cover for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)], []
+        for pic, x, y, w, *n in things:
+            items.append(dict(pic=pic, x=x, y=y, w=w, dy=-1.6 if n[:1] == ["hang"] else 0 if n[:1] == ["flat"] else .12, **({n[0]: True} if n and isinstance(n[0], str) else {})))
+            for yy in range(y - (n[1] if len(n) > 1 else 1) + 1, y + 1) if n and not isinstance(n[0], str) else ():
+                for xx in range(int(x), int(x) + n[0]):
+                    assert d["legend"][d["rows"][yy][xx]] in WALK - {"door", "exit"}, (m, "something is already at", xx, yy); solid[xx, yy] = "stall"; covered.append([xx, yy]); was.append([xx, yy, d["legend"][d["rows"][yy][xx]]])
+        if solid: C.patch(m, solid)
+        full = {(a["x"], a["y"]) for a in C.actors if a["map"] == m}; assert not full & set(solid), (m, "a thing on top of somebody", full & set(solid))
+        C.roomart[m] = dict(dict(region=C.region, px=72, grade={}, cliff=2.2, covered=covered, sideways=[], items=items, was=was), **art)
+
     # ---------------- rooms ----------------
-    def room(C, id, name, plan, region=None, rest=False, things=()):
+    def room(C, id, name, plan, region=None, rest=False, things=(), tables=None):
         """A room behind the door of m.house(room=id). Its people: C.person(id, "in:<room id>", x, y, ...), counted inside the walls.
         things: (picture, x, y, width) lies flat (a rug); (picture, x, y, width, across[, deep]) stands on, and blocks, that many
-        tiles with its foot on row y. Counted inside the walls too, so a room is more than a floor with shelves."""
-        plan = [list(r) for r in plan]; items, covered = [], []
+        tiles with its foot on row y. Counted inside the walls too, so a room is more than a floor with shelves.
+        tables: what lies on its tables and counters, in turn ("mug", "pie", "cog", "book", "jar", "lamp", "cloth"...: cityart.table); without it they are plain."""
+        plan = [list(r) for r in plan]; items, covered, n = [], [], 0
+        for y, row in enumerate(plan) if tables else ():
+            for kind, pic in (("t", "table"), ("s", "counter")):
+                x = 0
+                while x < len(row):
+                    w = 0
+                    while x + w < len(row) and row[x + w] == kind: w += 1
+                    if w: items.append(dict(pic=f"made/{pic}{min(w, 3)}:" + "-".join(tables[(n + i) % len(tables)] for i in range(w)), x=x + 1, y=y + 1, w=w, dy=.06)); covered += [[x + i + 1, y + 1] for i in range(w)]; n += w
+                    x += w or 1
         for pic, x, y, w, *solid in things:
             items.append(dict(pic=pic, x=x + 1, y=y + 1, w=w, dy=.1, **({} if solid else {"flat": True})))
             for yy in range(y - (solid[1] if len(solid) > 1 else 1) + 1, y + 1) if solid else ():
@@ -228,9 +261,12 @@ class City:
             if "ask" not in st: return then
             question, right, wrong, yes_, no_ = st["ask"]; os_ = [opt(right, C.lines(who, yes_) + then)] + [opt(w, C.lines(who, no_)) for w in wrong]; r = (len(right) + len(id)) % len(os_)
             return [choose(question, *(os_[r:] + os_[:r]))]
+        joins = [G["say"](recruit, join), sett(**{f"met.{recruit}": True}), toast(f"{gname} joins the lighthouse! Menu > Party: choose who travels with Lee.")] if recruit else []
+        finish = C.lines(cid, done) + [sett(**{q("end"): True})] + C.gives(reward) + ([iff({"flag": "chair.nan"}, joins, C.lines(cid, join_later))] if recruit else [])
         for k, st in enumerate(steps, 1):
             parts = st.get("parts", [st]); last = k == len(steps); nxt = f"Go back to {gname}." if last else steps[k]["todo"]
             onward = [sett(**{q(k + 1): True}), toast(nxt)]
+            if last and st.get("who") == giver: onward = [sett(**{q(k + 1): True})] + finish  # the giver is right here: no need to ask twice
             for j, p in enumerate(parts):
                 mine = [sett(**{f"{q(k)}.{j}": True}), iff({"flag": [f"{q(k)}.{i}" for i in range(len(parts))]}, onward, [toast(f"That's one. {st['todo']}")])] if len(parts) > 1 else onward
                 stop = [q(k + 1)] + ([f"{q(k)}.{j}"] if len(parts) > 1 else [])
@@ -240,11 +276,9 @@ class City:
                 else:
                     m, x, y = C.at(*p["at"]); aid = f"q-{id}-{k}{'abcdef'[j] if len(parts) > 1 else ''}-find"; C.cast[aid] = p.get("name", "Someone"); speaks = aid if p.get("look", "glint") != "glint" else None
                     C.actors.append(G["actor"](aid, m, x, y, p.get("look", "glint"), C.lines(speaks, p["talk"]) + asked(speaks, p, mine), {"flag": [q(k)], "not": stop + [f"recruited.{id}"]}, p.get("name", "Look here")))
-        joins = [G["say"](recruit, join), sett(**{f"met.{recruit}": True}), toast(f"{gname} joins the lighthouse! Menu > Party: choose who travels with Lee.")] if recruit else []
-        finish = C.lines(cid, done) + [sett(**{q("end"): True})] + C.gives(reward) + ([iff({"flag": "chair.nan"}, joins, C.lines(cid, join_later))] if recruit else [])
         end = [iff({"flag": "chair.nan"}, joins, C.lines(cid, after))] if recruit else C.lines(cid, after)
-        busy = [toast(steps[-1]["todo"])]
-        for k in range(len(steps), 0, -1): busy = [iff({"flag": q(k)}, [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
+        busy = [toast(steps[-1]["todo"])]  # the newest step outermost, or the reminder would always be the first one
+        for k in range(1, len(steps) + 1): busy = [iff({"flag": q(k)}, a["talk"] if any(p.get("who") == giver for p in steps[k - 1].get("parts", [steps[k - 1]])) else [choose(steps[k - 1]["todo"], opt("I'm on it", []), opt("Just chat", a["talk"]))], busy)]
         start = C.lines(cid, ask) + [choose("Help?", opt(yes, [sett(**{q(1): True}), toast(steps[0]["todo"])]), opt("Not now", []))]
         a["talk"] = [iff({"flag": q("end")}, end, [iff({"flag": q(len(steps) + 1)}, finish, [iff({"flag": q(1)}, busy, start)])])]
         if recruit: a["when"] = {**a.get("when", {}), "not": gone + [f"met.{recruit}"]}

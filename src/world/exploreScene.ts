@@ -331,10 +331,12 @@ export class ExploreScene implements Scene, StoryHost {
   /** God Lee: swap the baked tiles for the place's painting once its pictures have loaded. */
   private setPainted(id: string): void {
     this.clearFigs();
+    const def = GODLEE ? paintedMap(id) : undefined;
     if (this.painted) { this.painted.destroy(); this.painted = null; }
     this.ground.visible = true; this.world.renderable = true;
-    const def = GODLEE ? paintedMap(id) : undefined; if (!def) return;
-    const place = new PaintedPlace(def, this.map.width * TILE, this.map.height * TILE); this.painted = place;
+    if (!def) return;
+    const sky = def.sky !== false && !Object.values(this.map.file.legend).includes("iwall"); // no cloud shadows in a room or under the ground
+    const place = new PaintedPlace(def, this.map.width * TILE, this.map.height * TILE, sky); this.painted = place;
     // never flash the old pixel tiles while the painting loads (Mathew 2026-12-11): the world stays dark until it's ready
     // (or, if a picture never arrives, the tiles come back after a while rather than leaving a black screen)
     this.world.renderable = false;

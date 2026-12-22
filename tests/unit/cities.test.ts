@@ -83,6 +83,15 @@ describe.each(CITIES.map((c) => [c.name, c] as const))("%s", (_name, c) => {
     }
     for (const h of c.hats) { expect(HATS.some((x) => x.id === h.id)).toBe(true); expect(c.finds.includes(`hat.${h.id}`) || JSON.stringify(story.actors).includes(`"hat.${h.id}":true`), h.id).toBe(true); }
   });
+  it("nobody speaks in asterisks", () => { const bad = JSON.stringify(story.actors.filter((a) => maps.includes(a.map))).match(/"text":"[^"]*\*[^"]*/g); expect(bad).toBeNull(); });
+  it.each(c.quests.map((q) => [q.name, q] as const))("whoever gave \"%s\" reminds Lee of the step he is on", (_n, q) => {
+    const giver = story.actors.find((a) => a.id === q.giver)!, talkText = (v: unknown, f: Flags): string => JSON.stringify(v, (_k, x) => (x && typeof x === "object" && "if" in x ? (holds(x.if, { flags: f, map: giver.map }) ? x.then : x.else ?? []) : x));
+    for (let k = 1; k <= q.steps.length; k++) {
+      const f: Flags = { stage: "g36" }; for (let i = 1; i <= k; i++) f[`quest.${q.id}.${i}`] = true;
+      const seen = talkText(giver.talk, f); if (k > 1) expect(seen, `step ${k}`).not.toContain(JSON.stringify(q.steps[0]).slice(1, -1));
+      if (seen.includes("I'm on it")) expect(seen, `step ${k}`).toContain(JSON.stringify(q.steps[k - 1]).slice(1, -1));
+    }
+  });
   it.each(c.quests.map((q) => [q.name, q] as const))("the quest \"%s\" can be played to its end, before the council and after it", (_n, q) => {
     for (const council of [false, true]) {
       const flags: Flags = { stage: council ? "g36" : "g21", ...(council ? { "chair.nan": true } : {}) };
@@ -110,4 +119,17 @@ describe("Cloudspire is a city", () => {
     expect(c.maps.length).toBe(4); for (const m of c.maps) expect(MAPS[m].rows.length * MAPS[m].rows[0].length).toBeGreaterThanOrEqual(48 * 34);
     expect(c.rooms.length).toBeGreaterThanOrEqual(12); expect(c.people.length).toBeGreaterThanOrEqual(35); expect(c.finds.length).toBeGreaterThanOrEqual(25); expect(c.quests.length).toBeGreaterThanOrEqual(4);
   });
+});
+
+describe("Clanghammer is a city", () => {
+  const c = CITIES.find((c) => c.id === "clanghammer")!;
+  it("is as big and as full as Mathew asked", () => {
+    expect(c.maps.length).toBe(4); for (const m of c.maps) expect(MAPS[m].rows.length * MAPS[m].rows[0].length).toBeGreaterThanOrEqual(48 * 34);
+    expect(c.rooms.length).toBeGreaterThanOrEqual(12); expect(c.people.length).toBeGreaterThanOrEqual(35); expect(c.finds.length).toBeGreaterThanOrEqual(25); expect(c.quests.length).toBeGreaterThanOrEqual(4);
+  });
+  it("stands on rock over a gorge, never on clouds, and says nothing of what is to come", () => {
+    for (const m of [...c.maps, ...c.from]) expect(Object.values(MAPS[m].legend), m).not.toContain("cloud");
+    const said = JSON.stringify(story.actors.filter((a) => c.maps.includes(a.map) || c.rooms.includes(a.map))); expect(said).not.toMatch(/Kade|Skye|Umbrax|betray|Christmas/i);
+  });
+  it("both banks of the canal can be walked, over the lock gate", () => { const seen = walk("gl-lowerworks", [15, 2]); expect(seen.has("28,16")).toBe(true); expect(seen.has("30,17")).toBe(true); });
 });

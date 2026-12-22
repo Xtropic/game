@@ -1,0 +1,62 @@
+{
+ "id": "gl-ch-old",
+ "name": "The Old Workings",
+ "music": "caves",
+ "legend": {
+  "-": "water",
+  "H": "roof",
+  "L": "stall",
+  "R": "rock",
+  "b": "bridge",
+  "d": "door",
+  "e": "exit",
+  "h": "wall",
+  "o": "cavefloor",
+  "s": "steps",
+  "x": "crate"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRssRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRssRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRssRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRoooooooRRRoooooooooooooooooooooRRRRRRRRRRRRR",
+  "RRRxoooooLoRRRooooooooLooooooooooooRRRRRRRRRRRRR",
+  "RRRRoooooooRRRHHHHHHHooooooHHHoHHHHRRRR---RRRRRR",
+  "RRRRoRooooooooHHHHHHHooooooHHHoHHHHRRRR---RRRRRR",
+  "RRRRooooooRooohhhhdhhoooooodhhohhdhRRRR---RRRRRR",
+  "RRRLooooooRRRRooooooooooooooooooooooooo---ooooRR",
+  "RRRRRRRoooRRRRooooooooooooooooooooooooo---ooooRR",
+  "RRRRRRooRRRRRRooooLoLLoooLLoooooLoooLoobbbooooRR",
+  "RRRRRRooRRRRRRoooooooooooooooLLoooHHHHobbboLooRR",
+  "RRRReRoLRRRRRRRooRRRRRRRRRRooRRRRRHHHHo---ooooRR",
+  "RRRooooooRRRRRRooRRRRRRRRRRoLRRRRRhhdho---HHHHRR",
+  "RRRLLooooRRRRRRooRRRRRRRRRRooRRRRRooooo---HHHHRR",
+  "RRRoooooooooLoooooooooLoooLooRRRRRooooo---hhdhRR",
+  "RRRooooooooooooooooooooooooooRRRRRooooo---ooooRR",
+  "RRRoooooLRRRRRRooRRRRRRRRRRooRRRRRooooo---ooooRR",
+  "RRRRRooRRR-----bb----------bb-------------ooooRR",
+  "RRRRRooRRR-----bb----------bb-------------ooooRR",
+  "RRRRRooRRRRRRRRooRRRRRRRRRRooRRRRRooooo---ooLLRR",
+  "RRRRRooRRRRRRRRooRRRRRRRRRRooRRRRRoLooo---ooooRR",
+  "Roooooooooooooooooooooooooooooooooooooo---oLooRR",
+  "RoooLooooooLoooooooooooooLooooooLLoooLo---ooooRR",
+  "eooooooLLooooLLoooooooooooooooooooooooobbbooooRR",
+  "eoooooooooooooooooLLLLLLLoooooooooooooobbbooLoRR",
+  "RoooooooooooooooooLLLLLLLooooHHHHoooooo---ooooRR",
+  "RRRRRRooRRRRRoLLoooooooooooooHHHHoooooo---oooRRR",
+  "RRRRooooLRRRRoooooooooooooLoohdhhoLoooo---ooooRR",
+  "RRRRoooooRRRRooLoLooooooooooooooooooLoo---LLooRR",
+  "RRRRooLooRRRRoooooooLLooooooooLooRRRRRR---RRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR---RRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR---RRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 23,
+   "y": 4
+  }
+ ]
+}

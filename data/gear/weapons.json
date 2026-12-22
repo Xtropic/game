@@ -1284,6 +1284,38 @@
     "heart": 2
    },
    "note": "Splashed by six dye pots at once. Nobody could do it again if they tried."
+  },
+  "gl-pulley": {
+   "slot": "charm",
+   "name": "Little brass pulley",
+   "mods": {
+    "might": 2
+   },
+   "note": "A wheel with a groove for a rope. With two of them you can lift something twice as heavy as you could on your own."
+  },
+  "gl-tick": {
+   "slot": "charm",
+   "name": "Clock with one hand",
+   "mods": {
+    "finesse": 2
+   },
+   "note": "It only shows the hours. The clockmaker says that's quite enough to worry about."
+  },
+  "gl-minerlamp": {
+   "slot": "charm",
+   "name": "Miner's lamp",
+   "mods": {
+    "nerve": 2
+   },
+   "note": "Fine wire mesh all round the flame. The metal soaks up the heat, so the flame can't get out."
+  },
+  "gl-hotbrick": {
+   "slot": "charm",
+   "name": "Pocket brick",
+   "mods": {
+    "grit": 2
+   },
+   "note": "Leave it by the forge all day and it keeps your hands warm all night. Brick lets its heat go slowly."
   }
  }
 }

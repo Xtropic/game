@@ -1246,6 +1246,52 @@
   ]
  },
  {
+  "id": "hob",
+  "name": "Hob Girder",
+  "role": "Crane driver",
+  "row": "front",
+  "skills": [
+   "r.lift",
+   "r.shield"
+  ],
+  "job": "build",
+  "look": "ch-hob",
+  "short": "Hob Girder",
+  "when": {
+   "flag": "met.hob"
+  },
+  "arch": "vanguard",
+  "up": [
+   "might"
+  ],
+  "down": [
+   "wits"
+  ]
+ },
+ {
+  "id": "wick",
+  "name": "Wick",
+  "role": "Lamplighter",
+  "row": "back",
+  "skills": [
+   "r.ember",
+   "r.dash"
+  ],
+  "job": "scout",
+  "look": "ch-wick",
+  "short": "Wick",
+  "when": {
+   "flag": "met.wick"
+  },
+  "arch": "skirmisher",
+  "up": [
+   "nerve"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
   "id": "tsering",
   "name": "Tsering",
   "role": "Map-maker",

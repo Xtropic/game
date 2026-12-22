@@ -480,6 +480,80 @@
      24
     ]
    ]
+  },
+  "gl-canteen": {
+   "name": "The Bent Spoon",
+   "note": "All the spoons are bent. Nobody will say who did it.",
+   "wares": [
+    [
+     "pasty",
+     12
+    ],
+    [
+     "gingerbrew",
+     9
+    ],
+    [
+     "salve",
+     15
+    ],
+    [
+     "gl-hotbrick",
+     55
+    ],
+    [
+     "gl-apron",
+     78
+    ]
+   ]
+  },
+  "gl-ticks": {
+   "name": "Tick and Daughter",
+   "note": "Every clock is right twice a day. Some of them try harder.",
+   "wares": [
+    [
+     "gl-tick",
+     58
+    ],
+    [
+     "gl-gyro",
+     68
+    ],
+    [
+     "gl-spring",
+     28
+    ],
+    [
+     "gl-brass",
+     78
+    ],
+    [
+     "up:1",
+     24
+    ]
+   ]
+  },
+  "gl-lamps": {
+   "name": "The Lamp Shop",
+   "note": "If it glows, she's got it. If it doesn't, she'll sell you the oil.",
+   "wares": [
+    [
+     "gl-minerlamp",
+     60
+    ],
+    [
+     "gl-lens",
+     68
+    ],
+    [
+     "gingerbrew",
+     10
+    ],
+    [
+     "salve",
+     15
+    ]
+   ]
   }
  }
 }

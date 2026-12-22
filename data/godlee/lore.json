@@ -230,11 +230,13 @@
   ],
   "market-reedcat": [
    "Brookside",
-   "Greyford Orchards"
+   "Greyford Orchards",
+   "Pipe Alley and the Steam Market"
   ],
   "mistwing": [
    "Cloudspire",
    "The Kite Meadow",
+   "The Cliff Terraces",
    "The Market Steps"
   ],
   "terrace-doe": [
@@ -252,11 +254,15 @@
   ],
   "coal-delver": [
    "Clanghammer",
-   "The Lower Works"
+   "The Lower Works",
+   "The Hammer Yards",
+   "The Cliff Terraces"
   ],
   "clay-delver": [
    "Clanghammer",
-   "The Lower Works"
+   "The Lower Works",
+   "Pipe Alley and the Steam Market",
+   "The Old Workings"
   ],
   "reef-brineback": [
    "Tidewhistle",
@@ -299,6 +305,10 @@
   ],
   "spire-loper": [
    "Underroot"
+  ],
+  "glass-delver": [
+   "The Hammer Yards",
+   "The Old Workings"
   ]
  },
  "secrets": [
