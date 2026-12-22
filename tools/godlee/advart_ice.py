@@ -306,7 +306,7 @@ def mossroller(im, d, k, _="1"):  # a little round critter with a coat of living
 
 
 # ---------------------------------------------------------------- people and beasts, made from pictures the game already has
-BATTLE, SRC = "public-godlee/battle/", {}
+BATTLE, PROPS = "public-godlee/battle/", "tools/godlee/props/frostmoor/"
 def _pic(name): return np.array(Image.open(BATTLE + name + ".webp").convert("RGBA")).astype(np.float32)
 def _tint(a, col, much, light=1.0):
     """Turns a painting towards one colour, keeping its light and shade."""
@@ -347,14 +347,16 @@ def nergui():
     im.paste(big.resize((210, 250), Image.LANCZOS), (150, 0)); return im
 def mossy(): im = Image.new("RGBA", (480, 420), (0, 0, 0, 0)); __import__("cityart").MADE["mossroller"][2](im, ImageDraw.Draw(im), 300); return im.crop(im.getbbox())
 LOOKS = {"bd-nergui": (nergui, dict(rig="person", h=54)), "bd-rimewing": (rimewing, dict(rig="beast", h=30)), "bd-rimebeetle": (rimebeetle, dict(rig="beast", h=24, left=True)), "bd-frostmoth": (frostmoth, dict(rig="beast", h=30, left=True)),
-         "bd-grumble": (grumble, dict(rig="beast", h=66, left=True)), "bd-grumbleice": (grumbleice, dict(rig="beast", h=66, left=True)), "bd-mossroller": (mossy, dict(rig="beast", h=22, left=True))}
+         "bd-grumble": (grumble, dict(rig="beast", h=66, left=True)), "bd-grumbleice": (grumbleice, None), "bd-mossroller": (mossy, dict(rig="beast", h=22, left=True))}
 
 
 def figures():
     """Writes them all as battle pictures (public-godlee/battle), and lists them."""
     ix = json.load(open(BATTLE + "index.json"))
     for name, (fn, how) in LOOKS.items():
-        im = fn(); im.save(BATTLE + name + ".webp", quality=88, method=4); ix[name] = dict(file=name + ".webp", **how); print(name, im.size)
+        im = fn()
+        if not how: im.save(PROPS + name + ".webp", quality=90, method=4); continue  # only ever a map figure: packed on to the folk sheet from here (the page may hold only 512 files)
+        im.save(BATTLE + name + ".webp", quality=88, method=4); ix[name] = dict(file=name + ".webp", **how); print(name, im.size)
     json.dump(ix, open(BATTLE + "index.json", "w"), indent=1)
     # Nergui walks the maps and joins the lighthouse, so he has a picture of his own there too, with Bjarki's walking legs (his hat makes him a little taller)
     D = "public-godlee/painted/"; pi = json.load(open(D + "index.json")); rig = json.load(open(D + "people/rig.json")); old = rig["rc-bjarki.webp"]; im = nergui(); h = round(old["h"] * im.height / (im.height - 62)); up = h - old["h"]; im.resize((old["w"], h), Image.LANCZOS).save(D + "people/bd-nergui.webp", quality=88, method=4)

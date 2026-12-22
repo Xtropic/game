@@ -18,7 +18,7 @@ from icerooms import check, route, words, solve, find
 
 MO, HA, DR, GA, GR, OL, FM = "gl-gw-mouth", "gl-gw-halls", "gl-gw-drip", "gl-gw-garden", "gl-gw-grumble", "gl-gw-old", "gl-frostmoor"
 B = "public-godlee/battle/bd-"
-FOLK = {"bd-grumble": dict(src=B + "grumble.webp", h=2.7, still=True), "bd-grumbleice": dict(src=B + "grumbleice.webp", h=2.7, still=True), "bd-moss": dict(src=B + "mossroller.webp", h=.8, still=True),
+FOLK = {"bd-grumble": dict(src=B + "grumble.webp", h=2.7, still=True), "bd-grumbleice": dict(src="tools/godlee/props/frostmoor/bd-grumbleice.webp", h=2.7, still=True), "bd-moss": dict(src=B + "mossroller.webp", h=.8, still=True),
         "bd-moth": dict(src=B + "frostmoth.webp", h=1.05, still=True), "bd-wing": dict(src=B + "rimewing.webp", h=1.0, still=True), "bd-beetle": dict(src=B + "rimebeetle.webp", h=.85, still=True),
         "bd-sledge": dict(made="sledge", h=1.0), "bd-floe": dict(made="floe", h=1.5), "bd-cutter": dict(of="cs-man2", hue=200, h=1.85), "bd-tuya": dict(of="cs-girl1", hue=150, h=1.45)}
 Q = lambda k: f"quest.glitterway.{k}"

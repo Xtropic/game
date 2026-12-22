@@ -55,9 +55,9 @@ export const adventure = (id, start, story) => play(`adventure-${id}`, async (p)
       await page.keyboard.up("Shift"); const s = await p.read(); if (stop && i >= path.length - 1 && last === "happened") return s; // stepping there set something off (a ledge he hops down)
       if (s.map !== map || s.top !== "explore" || s.choosing) { if (s.map !== map) await ready(); return s; }
     }
-    fail(`${map}: never got to ${x},${y}`); throw new Error("never got there");
+    fail(`${map}: never got to ${x},${y}; ${JSON.stringify(await page.evaluate(() => { const s = window.__lull.scene(); return [s.player.x, s.player.y, s.feetTile()]; }))} by ${JSON.stringify(await route(x, y, beside))}`); throw new Error("never got there");
   };
-  const actor = (name) => page.evaluate((id) => { const a = window.__lull.scene().shown.find((s) => s.a.id === id)?.a; return a && [a.x, a.y]; }, `${id}-${name}`);
+  const actor = (name) => page.evaluate((id) => { const a = window.__lull.scene().shown.find((s) => s.a.id === id)?.a; return a && [a.x, a.y]; }, name[0] === "=" ? name.slice(1) : `${id}-${name}`); // "=hb-salt": somebody who isn't this place's own
   /** Turns to face a tile next to Lee. */
   const face = async (x, y) => { const s = await state(), dx = Math.sign(x - s.tile[0]), dy = Math.sign(y - s.tile[1]); await tap(KEY[dx && dy ? `${dx},0` : `${dx},${dy}`]); };
   /** Walks up to somebody or something, turns to it and presses the button. */
