@@ -15,13 +15,13 @@
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTT,,,TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTT,,,,,,TTTTTTTTTTTTTTTT,,TT,TTTTTTTTT",
-  "TTTT,,,,,,,TTTTTTTTTTTTTTL,,,,L,TTTTTTTT",
-  "TTTT,,,,,,TTTTTTTTTTTTTT,,,,,,,,,TTTTTTT",
-  "TTTTTT,,,,TTTTTTTTTTTTTTLL,,,,,........e",
+  "TTTT,,,,,,,TTTT,,,,,TTTTTL,,,,L,TTTTTTTT",
+  "TTTT,,,,,,TTTT,,,,L,,TTT,,,,,,,,,TTTTTTT",
+  "TTTTTT,,,,TTTTTT,,,,TTTTLL,,,,,........e",
   "TTTTTT..TTTTTTTTTTTTTTTT,,,,,,,........e",
   "TTTTTT..,TTTTTTTTTTTTTTTT,,,,,,,TTTTTTTT",
   "TTTT,,..,,,TTTTTTT,,,TTTTTT,,,TTTTTTTTTT",
-  "TTT,,,..,,,,TTTTT,,,,,,TTTT..TTTTTTTTTTT",
+  "TTT,,,..,,,,TTTTTL,,,,,TTTT..TTTTTTTTTTT",
   "TT,,,,,,,,,.....,,,--,,TTTT..TTTTTTTTTTT",
   "e.......,,,......,,,,,,TTTT..TTTTTTTTTTT",
   "e.......,,,,,TTTT,,,,TTTTTT..TTTTTTTTTTT",
@@ -69,7 +69,7 @@
   },
   {
    "when": {
-    "flag": "muddlewood.out",
+    "flag": "muddlewood.treasure",
     "not": "muddlewood.done"
    },
    "text": "Barnaby Twig is waving a paintbrush at them!",

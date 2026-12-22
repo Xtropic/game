@@ -257,7 +257,9 @@
   "muddlewood-badger": "Bramblebeard",
   "muddlewood-whisper": "Something in the leaves",
   "muddlewood-twig2": "Barnaby Twig",
-  "muddlewood-owler": "Hazel, who listens to owls",
+  "muddlewood-owler": "Hazel, who plays to the owls",
+  "muddlewood-out0": "A whisperling",
+  "muddlewood-out1": "A whisperling",
   "muddlewood-psst": "The smallest whisperling",
   "muddlewood-badger0": "Bramblebeard",
   "muddlewood-badger1": "Bramblebeard",
@@ -265,7 +267,7 @@
   "muddlewood-badgerfriend": "Bramblebeard",
   "muddlewood-whisper3": "A whisperling",
   "muddlewood-nutter": "Mrs Medlar, gathering chestnuts",
-  "muddlewood-boy": "A boy catching leaves",
+  "muddlewood-girl": "A girl catching leaves",
   "twig": "Barnaby Twig",
   "muddlewood-twig5": "Barnaby Twig",
   "tashi": "Champion Tashi",
@@ -21606,9 +21608,14 @@
        "label": "Yes",
        "do": [
         {
+         "set": {
+          "humdrum.shelf": false
+         }
+        },
+        {
          "hop": {
-          "x": 25,
-          "y": 13
+          "x": 26,
+          "y": 15
          }
         }
        ]
@@ -22938,7 +22945,7 @@
     }
    ],
    "when": {
-    "flag": "humdrum.done",
+    "flag": "humdrum.out",
     "not": [
      "met.zimba",
      "recruited.zimba"
@@ -23108,6 +23115,81 @@
     }
    ],
    "name": "A pile of leaves"
+  },
+  {
+   "id": "muddlewood-first",
+   "map": "gl-mw-gate",
+   "x": 17,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 17,
+      "y": 10
+     }
+    },
+    {
+     "hop": {
+      "x": 17,
+      "y": 5,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A giant toadstool"
+  },
+  {
+   "id": "muddlewood-firstback",
+   "map": "gl-mw-gate",
+   "x": 18,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 18,
+      "y": 5
+     }
+    },
+    {
+     "hop": {
+      "x": 18,
+      "y": 12,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A yellow toadstool, leaning back"
+  },
+  {
+   "id": "muddlewood-find-firstnook",
+   "map": "gl-mw-gate",
+   "x": 15,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Over the trees, and down into a tiny clearing nobody can walk to. Somebody has buried a biscuit tin here, and drawn an X on the lid, to be helpful."
+    },
+    {
+     "set": {
+      "found.muddlewood.firstnook": true
+     }
+    },
+    {
+     "pay": -25,
+     "then": []
+    },
+    {
+     "toast": "Found: 25 coin"
+    }
+   ],
+   "when": {
+    "not": "found.muddlewood.firstnook"
+   },
+   "name": "A biscuit tin"
   },
   {
    "id": "muddlewood-find-foxend",
@@ -23366,12 +23448,12 @@
    "id": "muddlewood-find-wrong1",
    "map": "gl-mw-signs",
    "x": 7,
-   "y": 25,
+   "y": 24,
    "look": "glint",
    "talk": [
     {
      "say": "",
-     "text": "The path goes round a bush and stops. On the bush hangs a small woolly hat, shaped like the cup of an acorn."
+     "text": "The path stops at a bush. On the bush hangs a small woolly hat, shaped like the cup of an acorn."
     },
     {
      "say": "rhea",
@@ -23403,13 +23485,13 @@
   {
    "id": "muddlewood-find-wrong2",
    "map": "gl-mw-signs",
-   "x": 41,
+   "x": 40,
    "y": 13,
    "look": "glint",
    "talk": [
     {
      "say": "",
-     "text": "A dead end, and a bench, and a plaque. \"TO EVERYBODY WHO TURNED RIGHT. HAVE A SIT DOWN. B.T.\" There's a purse down the back."
+     "text": "A dead end, and a bench, and a plaque. \"TO EVERYBODY WHO TURNED RIGHT. HAVE A SIT DOWN. B.T.\" Somebody's purse has slipped down the back."
     },
     {
      "set": {
@@ -23432,8 +23514,8 @@
   {
    "id": "muddlewood-find-wrong3",
    "map": "gl-mw-signs",
-   "x": 8,
-   "y": 15,
+   "x": 9,
+   "y": 14,
    "look": "glint",
    "talk": [
     {
@@ -23487,6 +23569,81 @@
     "not": "found.muddlewood.wrong4"
    },
    "name": "Something glinting"
+  },
+  {
+   "id": "muddlewood-hedge",
+   "map": "gl-mw-signs",
+   "x": 24,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 24,
+      "y": 23
+     }
+    },
+    {
+     "hop": {
+      "x": 29,
+      "y": 20,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A giant toadstool"
+  },
+  {
+   "id": "muddlewood-hedgeback",
+   "map": "gl-mw-signs",
+   "x": 30,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 30,
+      "y": 20
+     }
+    },
+    {
+     "hop": {
+      "x": 23,
+      "y": 22,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A yellow toadstool, leaning back"
+  },
+  {
+   "id": "muddlewood-find-hedge",
+   "map": "gl-mw-signs",
+   "x": 28,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Right in the middle of the hedges, where no path goes, somebody has hung up a tiny sign. IF YOU BOUNCED HERE, YOU DESERVE THIS. For once, it is pointing the right way."
+    },
+    {
+     "set": {
+      "found.muddlewood.hedge": true
+     }
+    },
+    {
+     "pay": -35,
+     "then": []
+    },
+    {
+     "toast": "Found: 35 coin"
+    }
+   ],
+   "when": {
+    "not": "found.muddlewood.hedge"
+   },
+   "name": "A tiny sign"
   },
   {
    "id": "muddlewood-b0",
@@ -23618,6 +23775,13 @@
     },
     {
      "hop": {
+      "x": 16,
+      "y": 10,
+      "how": "bounce"
+     }
+    },
+    {
+     "hop": {
       "x": 13,
       "y": 14,
       "how": "bounce"
@@ -23625,6 +23789,59 @@
     }
    ],
    "name": "A giant toadstool"
+  },
+  {
+   "id": "muddlewood-b3far",
+   "map": "gl-mw-dell",
+   "x": 22,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 22,
+      "y": 9
+     }
+    },
+    {
+     "hop": {
+      "x": 29,
+      "y": 9,
+      "how": "bounce"
+     }
+    },
+    {
+     "hop": {
+      "x": 35,
+      "y": 8,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A giant toadstool"
+  },
+  {
+   "id": "muddlewood-b6home",
+   "map": "gl-mw-dell",
+   "x": 36,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 36,
+      "y": 7
+     }
+    },
+    {
+     "hop": {
+      "x": 32,
+      "y": 14,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A yellow toadstool, leaning back"
   },
   {
    "id": "muddlewood-b3home",
@@ -23734,11 +23951,11 @@
     },
     {
      "say": "",
-     "text": "Rat-a-tat-a-tat! Far away, over the water, to the left."
+     "text": "Rat-a-tat-a-tat! Far away, over the water."
     },
     {
      "say": "rhea",
-     "text": "\"A woodpecker! He's not eating. He's drumming, to tell everybody it's his tree. And a tree worth drumming on is a BIG tree. That's where we want to be.\""
+     "text": "\"A woodpecker! He's not eating. He's drumming, to tell everybody it's his tree. And he picks one that rings like a bell: old, and hollow, and very, very tall. If we want to get up into the treetops, that's our tree.\""
     },
     {
      "toast": "Bounce from toadstool to toadstool. Listen for the woodpecker!"
@@ -23762,15 +23979,11 @@
     },
     {
      "say": "",
-     "text": "Rat-a-tat-a-tat! Louder. Up, and to the left."
+     "text": "Rat-a-tat-a-tat! It's louder. It's coming from higher up the brook."
     },
     {
      "say": "",
-     "text": "From below, on the left: ribbit. Ribbit."
-    },
-    {
-     "say": "rhea",
-     "text": "\"Drumming up there, frogs down there. We want the drumming.\""
+     "text": "And from lower down: ribbit. Ribbit."
     }
    ],
    "name": "A good place to stand and listen"
@@ -23817,7 +24030,7 @@
     },
     {
      "say": "",
-     "text": "Rat-a-tat-a-tat! Much louder. It's to the left."
+     "text": "Rat-a-tat-a-tat! Much louder. It isn't coming from the side the sun's on."
     },
     {
      "say": "rhea",
@@ -23945,6 +24158,35 @@
     "not": "found.muddlewood.dellnook"
    },
    "name": "Something glinting"
+  },
+  {
+   "id": "muddlewood-find-faraway",
+   "map": "gl-mw-dell",
+   "x": 34,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Nobody could walk here. Nobody could swim here. But somebody has left a jam jar, full of coins, with a label: FOR ANOTHER GO."
+    },
+    {
+     "set": {
+      "found.muddlewood.faraway": true
+     }
+    },
+    {
+     "pay": -50,
+     "then": []
+    },
+    {
+     "toast": "Found: 50 coin"
+    }
+   ],
+   "when": {
+    "not": "found.muddlewood.faraway"
+   },
+   "name": "A jam jar"
   },
   {
    "id": "muddlewood-mossfact",
@@ -24240,6 +24482,108 @@
    "name": "Rest by the fire"
   },
   {
+   "id": "muddlewood-spring1",
+   "map": "gl-mw-ropes",
+   "x": 8,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 8,
+      "y": 21
+     }
+    },
+    {
+     "hop": {
+      "x": 8,
+      "y": 13,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A springy branch"
+  },
+  {
+   "id": "muddlewood-spring2",
+   "map": "gl-mw-ropes",
+   "x": 28,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 28,
+      "y": 19
+     }
+    },
+    {
+     "hop": {
+      "x": 30,
+      "y": 14,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A springy branch"
+  },
+  {
+   "id": "muddlewood-spring3",
+   "map": "gl-mw-ropes",
+   "x": 37,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 37,
+      "y": 6
+     }
+    },
+    {
+     "hop": {
+      "x": 37,
+      "y": 2,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A springy branch"
+  },
+  {
+   "id": "muddlewood-find-lookout",
+   "map": "gl-mw-ropes",
+   "x": 32,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A telescope, made of a rolled-up sign that says LEFT. Through it: red, and gold, and pink, all the way to Greyford's chimneys. They're smoking again."
+    },
+    {
+     "say": "",
+     "text": "Somebody has been saving for a better telescope."
+    },
+    {
+     "set": {
+      "found.muddlewood.lookout": true
+     }
+    },
+    {
+     "pay": -30,
+     "then": []
+    },
+    {
+     "toast": "Found: 30 coin"
+    }
+   ],
+   "when": {
+    "not": "found.muddlewood.lookout"
+   },
+   "name": "A telescope"
+  },
+  {
    "id": "muddlewood-owler",
    "map": "gl-mw-ropes",
    "x": 21,
@@ -24433,7 +24777,7 @@
      ]
     }
    ],
-   "name": "Hazel, who listens to owls"
+   "name": "Hazel, who plays to the owls"
   },
   {
    "id": "muddlewood-handle",
@@ -24463,13 +24807,13 @@
   {
    "id": "muddlewood-find-owlhat",
    "map": "gl-mw-ropes",
-   "x": 7,
-   "y": 9,
+   "x": 36,
+   "y": 1,
    "look": "glint",
    "talk": [
     {
      "say": "",
-     "text": "A hat on a hook, with two tufts on top. When you pull the string, the tufts wiggle."
+     "text": "The highest place in the whole wood. A hat on a hook, with two tufts on top. When you pull the string, the tufts wiggle."
     },
     {
      "say": "rhea",
@@ -24660,58 +25004,83 @@
    "name": "The top of a very long leaf slide"
   },
   {
+   "id": "muddlewood-found0",
+   "map": "gl-mw-glade",
+   "x": 9,
+   "y": 12,
+   "look": "mw-pile1",
+   "talk": [
+    {
+     "say": "",
+     "text": "Two bright eyes blink at him."
+    }
+   ],
+   "when": {
+    "flag": "muddlewood.hid0",
+    "not": "muddlewood.specs"
+   },
+   "name": "A pile of leaves"
+  },
+  {
+   "id": "muddlewood-left0",
+   "map": "gl-mw-glade",
+   "x": 9,
+   "y": 12,
+   "look": "mw-pile0",
+   "talk": [
+    {
+     "say": "",
+     "text": "Just leaves now. Warm ones."
+    }
+   ],
+   "when": {
+    "flag": "muddlewood.specs"
+   },
+   "name": "A pile of leaves"
+  },
+  {
    "id": "muddlewood-pile0",
    "map": "gl-mw-glade",
    "x": 9,
    "y": 12,
-   "look": "glint",
+   "look": "mw-pile0",
    "talk": [
     {
+     "set": {
+      "muddlewood.hid0": true
+     }
+    },
+    {
+     "say": "",
+     "text": "The leaves hold their breath. Then two bright eyes open in the middle of the pile."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Tracks going in, and none coming out! Found you.\""
+    },
+    {
      "if": {
-      "flag": "muddlewood.hid0"
+      "flag": [
+       "muddlewood.hid0",
+       "muddlewood.hid2",
+       "muddlewood.hid4"
+      ]
      },
      "then": [
       {
-       "say": "",
-       "text": "Two bright eyes blink at him."
+       "run": "mw.found"
       }
      ],
      "else": [
       {
-       "set": {
-        "muddlewood.hid0": true
-       }
-      },
-      {
-       "say": "",
-       "text": "The leaves hold their breath. Then two bright eyes open in the middle of the pile."
-      },
-      {
-       "say": "rhea",
-       "text": "\"Tracks going in, and none coming out! Found you.\""
-      },
-      {
-       "if": {
-        "flag": [
-         "muddlewood.hid0",
-         "muddlewood.hid2",
-         "muddlewood.hid4"
-        ]
-       },
-       "then": [
-        {
-         "run": "mw.found"
-        }
-       ],
-       "else": [
-        {
-         "toast": "Found one! How many more?"
-        }
-       ]
+       "toast": "Found one! How many more?"
       }
      ]
     }
    ],
+   "when": {
+    "not": "muddlewood.hid0"
+   },
    "name": "A pile of leaves"
   },
   {
@@ -24719,7 +25088,7 @@
    "map": "gl-mw-glade",
    "x": 14,
    "y": 18,
-   "look": "glint",
+   "look": "mw-pile0",
    "talk": [
     {
      "say": "",
@@ -24730,6 +25099,41 @@
      "text": "\"Look at the tracks. They go in on one side, and come out on the other. It's moved on.\""
     }
    ],
+   "name": "A pile of leaves"
+  },
+  {
+   "id": "muddlewood-found2",
+   "map": "gl-mw-glade",
+   "x": 27,
+   "y": 11,
+   "look": "mw-pile1",
+   "talk": [
+    {
+     "say": "",
+     "text": "Two bright eyes blink at him."
+    }
+   ],
+   "when": {
+    "flag": "muddlewood.hid2",
+    "not": "muddlewood.specs"
+   },
+   "name": "A pile of leaves"
+  },
+  {
+   "id": "muddlewood-left2",
+   "map": "gl-mw-glade",
+   "x": 27,
+   "y": 11,
+   "look": "mw-pile0",
+   "talk": [
+    {
+     "say": "",
+     "text": "Just leaves now. Warm ones."
+    }
+   ],
+   "when": {
+    "flag": "muddlewood.specs"
+   },
    "name": "A pile of leaves"
   },
   {
@@ -24737,50 +25141,40 @@
    "map": "gl-mw-glade",
    "x": 27,
    "y": 11,
-   "look": "glint",
+   "look": "mw-pile0",
    "talk": [
     {
+     "set": {
+      "muddlewood.hid2": true
+     }
+    },
+    {
+     "say": "",
+     "text": "A nose. Two leaf-shaped ears. A very small sneeze."
+    },
+    {
      "if": {
-      "flag": "muddlewood.hid2"
+      "flag": [
+       "muddlewood.hid0",
+       "muddlewood.hid2",
+       "muddlewood.hid4"
+      ]
      },
      "then": [
       {
-       "say": "",
-       "text": "Two bright eyes blink at him."
+       "run": "mw.found"
       }
      ],
      "else": [
       {
-       "set": {
-        "muddlewood.hid2": true
-       }
-      },
-      {
-       "say": "",
-       "text": "A nose. Two leaf-shaped ears. A very small sneeze."
-      },
-      {
-       "if": {
-        "flag": [
-         "muddlewood.hid0",
-         "muddlewood.hid2",
-         "muddlewood.hid4"
-        ]
-       },
-       "then": [
-        {
-         "run": "mw.found"
-        }
-       ],
-       "else": [
-        {
-         "toast": "Found one! How many more?"
-        }
-       ]
+       "toast": "Found one! How many more?"
       }
      ]
     }
    ],
+   "when": {
+    "not": "muddlewood.hid2"
+   },
    "name": "A pile of leaves"
   },
   {
@@ -24788,7 +25182,7 @@
    "map": "gl-mw-glade",
    "x": 33,
    "y": 14,
-   "look": "glint",
+   "look": "mw-pile0",
    "talk": [
     {
      "say": "",
@@ -24799,6 +25193,41 @@
      "text": "\"Look at the tracks. They go in on one side, and come out on the other. It's moved on.\""
     }
    ],
+   "name": "A pile of leaves"
+  },
+  {
+   "id": "muddlewood-found4",
+   "map": "gl-mw-glade",
+   "x": 22,
+   "y": 21,
+   "look": "mw-pile1",
+   "talk": [
+    {
+     "say": "",
+     "text": "Two bright eyes blink at him."
+    }
+   ],
+   "when": {
+    "flag": "muddlewood.hid4",
+    "not": "muddlewood.specs"
+   },
+   "name": "A pile of leaves"
+  },
+  {
+   "id": "muddlewood-left4",
+   "map": "gl-mw-glade",
+   "x": 22,
+   "y": 21,
+   "look": "mw-pile0",
+   "talk": [
+    {
+     "say": "",
+     "text": "Just leaves now. Warm ones."
+    }
+   ],
+   "when": {
+    "flag": "muddlewood.specs"
+   },
    "name": "A pile of leaves"
   },
   {
@@ -24806,50 +25235,40 @@
    "map": "gl-mw-glade",
    "x": 22,
    "y": 21,
-   "look": "glint",
+   "look": "mw-pile0",
    "talk": [
     {
+     "set": {
+      "muddlewood.hid4": true
+     }
+    },
+    {
+     "say": "",
+     "text": "This one is hiding with its paws over its eyes. It thinks that if it can't see Lee, Lee can't see it."
+    },
+    {
      "if": {
-      "flag": "muddlewood.hid4"
+      "flag": [
+       "muddlewood.hid0",
+       "muddlewood.hid2",
+       "muddlewood.hid4"
+      ]
      },
      "then": [
       {
-       "say": "",
-       "text": "Two bright eyes blink at him."
+       "run": "mw.found"
       }
      ],
      "else": [
       {
-       "set": {
-        "muddlewood.hid4": true
-       }
-      },
-      {
-       "say": "",
-       "text": "This one is hiding with its paws over its eyes. It thinks that if it can't see Lee, Lee can't see it."
-      },
-      {
-       "if": {
-        "flag": [
-         "muddlewood.hid0",
-         "muddlewood.hid2",
-         "muddlewood.hid4"
-        ]
-       },
-       "then": [
-        {
-         "run": "mw.found"
-        }
-       ],
-       "else": [
-        {
-         "toast": "Found one! How many more?"
-        }
-       ]
+       "toast": "Found one! How many more?"
       }
      ]
     }
    ],
+   "when": {
+    "not": "muddlewood.hid4"
+   },
    "name": "A pile of leaves"
   },
   {
@@ -24857,7 +25276,7 @@
    "map": "gl-mw-glade",
    "x": 30,
    "y": 18,
-   "look": "glint",
+   "look": "mw-pile0",
    "talk": [
     {
      "say": "",
@@ -24869,6 +25288,42 @@
     }
    ],
    "name": "A pile of leaves"
+  },
+  {
+   "id": "muddlewood-out0",
+   "map": "gl-mw-glade",
+   "x": 17,
+   "y": 8,
+   "look": "mw-whisper",
+   "talk": [
+    {
+     "say": "muddlewood-whisper",
+     "text": "\"psst. mind the root. there isn't one. i just like saying it.\""
+    }
+   ],
+   "when": {
+    "flag": "muddlewood.popped",
+    "not": "muddlewood.friend"
+   },
+   "name": "A whisperling"
+  },
+  {
+   "id": "muddlewood-out1",
+   "map": "gl-mw-glade",
+   "x": 23,
+   "y": 8,
+   "look": "mw-whisper",
+   "talk": [
+    {
+     "say": "muddlewood-whisper",
+     "text": "\"psst. your dog has very good ears.\""
+    }
+   ],
+   "when": {
+    "flag": "muddlewood.popped",
+    "not": "muddlewood.friend"
+   },
+   "name": "A whisperling"
   },
   {
    "id": "muddlewood-roots",
@@ -24894,8 +25349,8 @@
   {
    "id": "muddlewood-psst",
    "map": "gl-mw-glade",
-   "x": 16,
-   "y": 11,
+   "x": 18,
+   "y": 9,
    "look": "mw-whisper",
    "talk": [
     {
@@ -24932,7 +25387,8 @@
           },
           {
            "set": {
-            "muddlewood.psst": true
+            "muddlewood.psst": true,
+            "named.gl-psst": true
            }
           },
           {
@@ -24966,7 +25422,7 @@
     }
    ],
    "when": {
-    "flag": "muddlewood.specs",
+    "flag": "muddlewood.popped",
     "not": "muddlewood.psst"
    },
    "name": "The smallest whisperling"
@@ -25028,6 +25484,81 @@
     "not": "found.muddlewood.gladelog"
    },
    "name": "Something glinting"
+  },
+  {
+   "id": "muddlewood-over",
+   "map": "gl-mw-glade",
+   "x": 29,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 29,
+      "y": 9
+     }
+    },
+    {
+     "hop": {
+      "x": 33,
+      "y": 4,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A giant toadstool"
+  },
+  {
+   "id": "muddlewood-overback",
+   "map": "gl-mw-glade",
+   "x": 34,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 34,
+      "y": 4
+     }
+    },
+    {
+     "hop": {
+      "x": 30,
+      "y": 10,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A yellow toadstool, leaning back"
+  },
+  {
+   "id": "muddlewood-find-overtop",
+   "map": "gl-mw-glade",
+   "x": 32,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Up here, above the lanterns, is where the moths keep their treasure. It is mostly buttons. But some of it isn't."
+    },
+    {
+     "set": {
+      "found.muddlewood.overtop": true
+     }
+    },
+    {
+     "pay": -40,
+     "then": []
+    },
+    {
+     "toast": "Found: 40 coin"
+    }
+   ],
+   "when": {
+    "not": "found.muddlewood.overtop"
+   },
+   "name": "The moths' treasure"
   },
   {
    "id": "muddlewood-badger0",
@@ -25420,8 +25951,8 @@
   {
    "id": "muddlewood-badgerfriend",
    "map": "gl-mw-oak",
-   "x": 25,
-   "y": 13,
+   "x": 28,
+   "y": 16,
    "look": "mw-friend",
    "talk": [
     {
@@ -25441,8 +25972,8 @@
   {
    "id": "muddlewood-whisper3",
    "map": "gl-mw-oak",
-   "x": 27,
-   "y": 15,
+   "x": 24,
+   "y": 17,
    "look": "mw-whisper",
    "talk": [
     {
@@ -25601,6 +26132,52 @@
     }
    ],
    "name": "A golden toadstool"
+  },
+  {
+   "id": "muddlewood-eastcap",
+   "map": "gl-mw-oak",
+   "x": 30,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 30,
+      "y": 13
+     }
+    },
+    {
+     "hop": {
+      "x": 35,
+      "y": 15,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A giant toadstool"
+  },
+  {
+   "id": "muddlewood-westcap",
+   "map": "gl-mw-oak",
+   "x": 34,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "hop": {
+      "x": 34,
+      "y": 13
+     }
+    },
+    {
+     "hop": {
+      "x": 29,
+      "y": 11,
+      "how": "bounce"
+     }
+    }
+   ],
+   "name": "A yellow toadstool, leaning back"
   },
   {
    "id": "muddlewood-find-oakeast",
@@ -25851,11 +26428,11 @@
    "name": "Mrs Medlar, gathering chestnuts"
   },
   {
-   "id": "muddlewood-boy",
+   "id": "muddlewood-girl",
    "map": "gl-mw-gate",
    "x": 20,
    "y": 9,
-   "look": "mw-boy",
+   "look": "mw-girl",
    "talk": [
     {
      "if": {
@@ -25867,7 +26444,7 @@
      },
      "then": [
       {
-       "say": "muddlewood-boy",
+       "say": "muddlewood-girl",
        "text": "\"It worked! It took one thousand and nine, but it WORKED!\""
       }
      ],
@@ -25897,7 +26474,7 @@
        },
        "then": [
         {
-         "say": "muddlewood-boy",
+         "say": "muddlewood-girl",
          "text": "\"I've stopped counting. I just catch them.\""
         }
        ],
@@ -25946,7 +26523,7 @@
          },
          "then": [
           {
-           "say": "muddlewood-boy",
+           "say": "muddlewood-girl",
            "text": "\"Six hundred and twelve. A grey one came down yesterday. I didn't catch that one. I let it land.\""
           }
          ],
@@ -26002,7 +26579,7 @@
            },
            "then": [
             {
-             "say": "muddlewood-boy",
+             "say": "muddlewood-girl",
              "text": "\"If you catch a leaf before it lands, you get a wish! I've got four hundred and six.\""
             },
             {
@@ -26010,7 +26587,7 @@
              "text": "\"What are you wishing for?\""
             },
             {
-             "say": "muddlewood-boy",
+             "say": "muddlewood-girl",
              "text": "\"Same one every time. That the grey doesn't come back.\""
             }
            ],
@@ -26023,7 +26600,7 @@
      ]
     }
    ],
-   "name": "A boy catching leaves"
+   "name": "A girl catching leaves"
   },
   {
    "id": "muddlewood-twig5",
@@ -26092,7 +26669,7 @@
     }
    ],
    "when": {
-    "flag": "muddlewood.out",
+    "flag": "muddlewood.treasure",
     "not": [
      "met.twig",
      "recruited.twig"
@@ -26535,8 +27112,8 @@
   {
    "id": "wild-mw-glade",
    "map": "gl-mw-glade",
-   "x": 21,
-   "y": 10,
+   "x": 7,
+   "y": 13,
    "look": "glint",
    "talk": [
     {
@@ -38168,6 +38745,11 @@
    },
    "do": [
     {
+     "set": {
+      "humdrum.shelf": true
+     }
+    },
+    {
      "say": "rhea",
      "text": "\"They meet in the middle, and there's nowhere left to go but UP!\""
     },
@@ -38195,6 +38777,11 @@
     ]
    },
    "do": [
+    {
+     "set": {
+      "humdrum.shelf": true
+     }
+    },
     {
      "say": "rhea",
      "text": "\"They meet in the middle, and there's nowhere left to go but UP!\""
@@ -38506,6 +39093,66 @@
       "x": 1,
       "y": 5,
       "facing": "right"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mw-ropes",
+   "at": [
+    6,
+    13
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Down the rope slide!"
+    },
+    {
+     "hop": {
+      "x": 6,
+      "y": 20,
+      "how": "slide"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mw-ropes",
+   "at": [
+    28,
+    13
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Down the rope slide, to the treehouse!"
+    },
+    {
+     "hop": {
+      "x": 25,
+      "y": 13,
+      "how": "slide"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-mw-ropes",
+   "at": [
+    39,
+    2
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Whee!"
+    },
+    {
+     "hop": {
+      "x": 39,
+      "y": 6,
+      "how": "slide"
      }
     }
    ]
@@ -39966,7 +40613,7 @@
     },
     {
      "say": "",
-     "text": "Three round balls of prickles come rolling down the path, one after another. They stop, uncurl, and look at Lee like skittles look at a bowling ball. Or the other way round."
+     "text": "Three round balls of leaves and burrs come rolling down the path, one after another. They stop, and uncurl. Three small fox cubs look at Lee the way a bowling ball looks at skittles."
     },
     {
      "if": {
@@ -40157,8 +40804,20 @@
      }
     },
     {
+     "look": {
+      "x": 22,
+      "y": 7
+     }
+    },
+    {
      "say": "",
      "text": "Red leaves, as deep as snow. In the middle of the wood stands the biggest tree Lee has ever seen."
+    },
+    {
+     "look": {
+      "x": 15,
+      "y": 24
+     }
     },
     {
      "say": "muddlewood-badger",
@@ -40177,6 +40836,9 @@
      "text": "\"I HEARD THAT!\""
     },
     {
+     "look": null
+    },
+    {
      "mood": ""
     }
    ]
@@ -40190,7 +40852,7 @@
     15
    ],
    "when": {
-    "flag": "muddlewood.out",
+    "flag": "muddlewood.treasure",
     "not": "muddlewood.done"
    },
    "do": [
@@ -57927,7 +58589,7 @@
    {
     "look": {
      "x": 22,
-     "y": 13
+     "y": 14
     }
    },
    {
@@ -58155,8 +58817,19 @@
     "mood": "wonder"
    },
    {
+    "set": {
+     "muddlewood.popped": true
+    }
+   },
+   {
+    "look": {
+     "x": 20,
+     "y": 9
+    }
+   },
+   {
     "say": "",
-    "text": "The third pile shakes itself. The first two come creeping out to join it. Three small russet faces, and six ears like leaves."
+    "text": "All three piles shake themselves, and out they come, and off they run to the roots. Three small russet faces, and six ears like leaves."
    },
    {
     "say": "muddlewood-whisper",
@@ -58176,7 +58849,7 @@
    },
    {
     "say": "",
-    "text": "From under the leaves they pull a pair of spectacles, made of twigs, as big as a bicycle. The glass is thick with fine grey dust."
+    "text": "They hold up a pair of spectacles, made of twigs, as big as a bicycle. The glass is thick with fine grey dust."
    },
    {
     "say": "rhea",
@@ -58200,6 +58873,9 @@
    },
    {
     "sfx": "clank"
+   },
+   {
+    "look": null
    },
    {
     "mood": ""
@@ -58341,7 +59017,7 @@
    },
    {
     "say": "",
-    "text": "A leaf behind him says psst. He turns round. There they are, all three."
+    "text": "A leaf behind him says psst. He turns round. There they are, ears and all."
    },
    {
     "say": "muddlewood-badger",
@@ -58362,7 +59038,28 @@
    },
    {
     "say": "muddlewood-badger",
-    "text": "\"I'm slow, and I don't care for boats. But if you ever light a lamp because you need somebody, I shall see it now. And I'll come.\""
+    "text": "\"I'm slow, and I don't care for boats. \""
+   },
+   {
+    "if": {
+     "stage": [
+      "g108",
+      "g109",
+      "g110"
+     ]
+    },
+    "then": [
+     {
+      "say": "muddlewood-badger",
+      "text": "\"You keep a lamp, I hear. Keep it lit. I can see it from here, now. And if it ever goes out, I'll come and find out why.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "muddlewood-badger",
+      "text": "\"But if you ever light a lamp because you need somebody, I shall see it now. And I'll come.\""
+     }
+    ]
    },
    {
     "sfx": "clank"
@@ -58379,12 +59076,24 @@
     "mood": "home"
    },
    {
-    "say": "",
-    "text": "Lee and Charlee come down out of the sky, bounce twice, and land in the biggest pile of leaves in the wood."
+    "if": {
+     "flag": "muddlewood.out"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Lee and Charlee come down out of the sky, bounce twice, and land in the biggest pile of leaves in the wood."
+     },
+     {
+      "say": "",
+      "text": "It's Barnaby Twig's pile. He had only just finished sweeping it."
+     }
+    ]
    },
    {
-    "say": "",
-    "text": "It's Barnaby Twig's pile. He had only just finished sweeping it."
+    "set": {
+     "muddlewood.out": true
+    }
    },
    {
     "say": "muddlewood-twig",

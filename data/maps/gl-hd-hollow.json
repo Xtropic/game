@@ -171,6 +171,20 @@
   },
   {
    "when": {
+    "flag": [
+     "humdrum.beat",
+     "humdrum.shelf"
+    ],
+    "not": "humdrum.hum"
+   },
+   "text": "Pull the Great Shutter open!",
+   "at": [
+    22,
+    3
+   ]
+  },
+  {
+   "when": {
     "flag": "humdrum.beat",
     "not": [
      "humdrum.sw",

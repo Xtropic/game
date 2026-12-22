@@ -24,7 +24,7 @@
   "TTTTT,---TTTTTTTT,,,LLLL,,,TTTTTTTTT,,,TTTTT",
   "TTTTT-----,TTTTT,,,,,,,,,,,,,,TTTTT,,,,,TTTT",
   "TTTT,,---,,TTTTL,,,,,,,,,,,,,,,TTT,,,,,,,TTT",
-  "TTTT,,,,,,,TTTT,,,,,,,,,,,,,,,,TT,,,,,,,,,TT",
+  "TTTT,,,,,,,TTTT,,,,,,,,,,,,,,,LTT,L,,,,,,,TT",
   "TTT,,,,,,,,,TTT,,,,,,,,,,,,,,,,TT,,,,L,,,,TT",
   "TTT,,,,,,,,,TTT,,,,,,,,,,,,,,,,TTT,,,,,,,,TT",
   "TTT,,,,,,,,,TTT,,LL,,,,,,,,,,LTTTT,,,,,,,TTT",
@@ -161,11 +161,7 @@
      "muddlewood.bp": 1
     }
    },
-   "text": "He's blocking the way to the water. He goes wherever there's a noise. Knock on a hollow log!",
-   "at": [
-    27,
-    24
-   ]
+   "text": "He's standing in front of the path to the water. He can't see. But he can hear."
   },
   {
    "when": {

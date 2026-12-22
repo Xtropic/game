@@ -39,6 +39,7 @@
   }
  ],
  "finds": [
+  "found.muddlewood.firstnook",
   "found.muddlewood.foxend",
   "found.muddlewood.deerend",
   "found.muddlewood.badgerend",
@@ -46,13 +47,17 @@
   "found.muddlewood.wrong2",
   "found.muddlewood.wrong3",
   "found.muddlewood.wrong4",
+  "found.muddlewood.hedge",
   "found.muddlewood.frogs",
   "found.muddlewood.dellpurse",
   "found.muddlewood.dellnook",
+  "found.muddlewood.faraway",
+  "found.muddlewood.lookout",
   "hat.mw-owl",
   "found.muddlewood.trombone",
   "found.muddlewood.gladejar",
   "found.muddlewood.gladelog",
+  "found.muddlewood.overtop",
   "found.muddlewood.oakeast",
   "found.muddlewood.oakwest"
  ],
@@ -60,6 +65,8 @@
   "muddlewood-twig",
   "muddlewood-twig2",
   "muddlewood-owler",
+  "muddlewood-out0",
+  "muddlewood-out1",
   "muddlewood-psst",
   "muddlewood-badger0",
   "muddlewood-badger1",
@@ -67,13 +74,13 @@
   "muddlewood-badgerfriend",
   "muddlewood-whisper3",
   "muddlewood-nutter",
-  "muddlewood-boy",
+  "muddlewood-girl",
   "muddlewood-twig5"
  ],
  "from": [
   "gl-orchard"
  ],
- "music": "gl-mystery",
+ "music": "gl-greyford-soft",
  "goal": "muddlewood.done",
  "level": null,
  "quiet": [
