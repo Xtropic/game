@@ -320,7 +320,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.map && this.map.file.id !== id) sfx.door();
     if (file.rest && this.map && this.map.file.id !== id) queueMicrotask(() => this.rest(file.name));
     this.map = new WorldMap(withWorks(file, this.flags)); this.works = worksKey(this.flags);
-    resetPlace(file, this.story.actors, this.flags); this.slip = slippery(file); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.front = null;
+    resetPlace(file, this.story.actors, this.flags); this.slip = slippery(file); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.looking = null; this.front = null;
     this.atmos.setMap(this.map);
     if (id === "thornwick" && raidDue(this.flags)) setTimeout(() => this.raidNow(), 1500);
     if (file.world) { const m = this.map; m.closed = (tx, ty) => closedAt(m, tx, ty, this.flags); }
@@ -1262,7 +1262,7 @@ export class ExploreScene implements Scene, StoryHost {
   private drawWounds(): void {
     const h = this.health(), names: Record<string, string> = { rhea: HERO, tam: "Tamsin", ash: PARTNER, brannoc: "Brannoc", ferris: "Ferris", ketti: "Ketti", corran: "Corran", oakes: "Oakes" };
     const parts = Object.entries(h).filter(([, v]) => v < (GODLEE ? 0.9 : 0.995)).map(([id, v]) => `${names[id] ?? this.game.kith[id]?.name ?? RECRUIT[id]?.short ?? this.story.cast[id] ?? id} ${Math.round(v * 100)}%`);
-    this.wounds.text = parts.length ? `Wounded: ${parts.join("  ·  ")}\n${GODLEE ? "Sleep in a bed at home or at a friend's to heal." : "Rest in a town or camp to heal fully."}` : "";
+    this.wounds.text = parts.length ? `Wounded: ${parts.join("  ·  ")}\n${GODLEE ? this.map?.file.states ? "Rest by a camp fire, or sleep in a bed at home, to heal." : "Sleep in a bed at home or at a friend's to heal." : "Rest in a town or camp to heal fully."}` : "";
   }
 
   // ---- input and movement ----
@@ -1496,6 +1496,9 @@ export class ExploreScene implements Scene, StoryHost {
     if (e.back && Math.hypot(p.x - s.x, p.y - s.y) < 1.5) this.eye = null;
     return s;
   }
+  private looking: { t: number; done: () => void } | null = null;
+  /** The camera slides away to show Lee what he has just done, then comes back to him. */
+  lookAt(x: number, y: number, secs: number, done: () => void): void { this.eye = { x: x * TILE + 2, y: y * TILE - 2, back: false }; this.looking = { t: secs, done }; }
   /** Runs a cart along a path of tiles: quick on the straight, slowing for the end, Lee and Charlee peering over the front. */
   roll(who: string, path: [number, number][], solo: boolean, done: () => void): void {
     const pts = path.map(([x, y]) => [x * TILE + 2, y * TILE - 2] as [number, number]), len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
@@ -1541,6 +1544,15 @@ export class ExploreScene implements Scene, StoryHost {
     for (const [x, y, s] of wet) g.circle(x + Math.sin(t * 5 + y) * 0.8, y, 14.5 * s).fill(0xe4fbff);
     for (const [x, y, s] of wet) g.circle(x + Math.sin(t * 5 + y) * 0.8, y, 12.5 * s).fill(0x2f93ad);
     for (const [x, y, s] of wet) if (s === 1 && Math.sin(t * 6 + x * 1.3 + y * 0.7) > 0.5) g.ellipse(x + Math.sin(t * 3 + y) * 4, y + Math.cos(t * 2 + x) * 3, 4, 1).fill({ color: 0xd8f6ff, alpha: 0.8 });
+    // what the wave has picked up on its way: soap, socks, bubbles, all tumbling along at its lip
+    for (const [x, y, s] of wet) {
+      const h = Math.abs(Math.sin(x * 12.9 + y * 78.2) * 43758.5) % 1, near = this.front.get(`${(x - 8) / TILE},${(y - 8) / TILE}`)! > reach - 5; if (!near || h > 0.75) continue;
+      const a = t * (3 + h * 5) + h * 9, cx = x + Math.sin(t * 4 + h * 20) * 5, cy = y + Math.cos(t * 5 + h * 30) * 4, col = [0xf4a0be, 0xaadcd2, 0xf6e296, 0xbeb4e8, 0xe8823c][Math.floor(h * 50) % 5], u = Math.cos(a), v = Math.sin(a);
+      if (h < 0.3) g.poly([[-4, -2.5], [4, -2.5], [4, 2.5], [-4, 2.5]].flatMap(([p, q]) => [cx + p * u - q * v, cy + p * v + q * u])).fill(col).stroke({ color: 0x3e2618, width: 0.5 });
+      else if (h < 0.42) g.poly([[-4, -4], [0, -4], [0, 1], [5, 1], [5, 4], [-4, 4]].flatMap(([p, q]) => [cx + p * u - q * v, cy + p * v + q * u])).fill(col).stroke({ color: 0x3e2618, width: 0.5 });
+      else g.circle(cx, cy - 2 * s, 1.5 + h * 3).fill({ color: 0xffffff, alpha: 0.45 }).stroke({ color: 0xffffff, width: 0.5 });
+    }
+    if (reach > 0 && Math.floor(this.steamT / 0.8) !== Math.floor((this.steamT - dt) / 0.8)) sfx.water();
     const [tx, ty] = this.feetTile(), d = this.front.get(`${tx},${ty}`);
     if (d !== undefined && d + 0.6 < reach) { this.front = null; g.clear(); this.runner.run(hz.fail); }
   }
@@ -1590,6 +1602,7 @@ export class ExploreScene implements Scene, StoryHost {
       return;
     }
     if (this.rail) { this.rollOn(dt); return; }
+    if (this.looking) { const l = this.looking; if ((l.t -= dt) <= 0) { this.looking = null; if (this.eye) this.eye.back = true; l.done(); } return; }
     if (this.glide) { this.glideOn(dt); return; }
     this.joins.update(dt);
     if (this.joins.showing) { if (this.joins.canClose && (inp.wasPressed("confirm") || inp.wasPressed("cancel"))) this.joins.close(); return; }

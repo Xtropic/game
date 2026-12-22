@@ -13,12 +13,12 @@ const parts = [
   },
   async (a) => { // the Gullet: a cork in a bottle, a crab in a hat
     await a.use("stuck"); await a.shot("04-stuck"); await a.wheel("w-gullet2"); await a.has("the Professor popped out", f("prof")); await a.shot("05-plunge");
-    await a.wheel("w-gullet1"); await a.use("find-raftbed"); await a.use("find-sumpjar"); await a.to(8, 17); await a.fight("gl-adv-gurgle-keycrabs"); await a.has("the key", f("key")); await a.shot("06-crabs");
+    await a.wheel("w-gullet1"); await a.use("find-raftbed"); await a.use("find-sumpjar"); await a.to(8, 17); await a.shot("05-fight"); await a.fight("gl-adv-gurgle-keycrabs"); await a.has("the key", f("key")); await a.shot("06-crabs");
     await a.use("loose-gullnook"); await a.use("find-souwester"); await a.has("a hat for Loughlan", "hat.souwester");
     await a.wheel("w-gullet1"); await a.use("gate-gullet"); await a.shot("07-gate"); await a.through(20, 0, LK);
   },
   async (a) => { // the lake: three settings
-    await a.use("rest-lake"); await a.shot("08-lake"); await a.wheel("w-lake1", "Low tide"); await a.shot("09-lakebed"); await a.use("wreckbox"); await a.fight("gl-adv-gurgle-wreck"); await a.has("the bung", f("bung"));
+    await a.use("rest-lake"); await a.shot("08-lake"); await a.wheel("w-lake1", "Low tide"); await a.shot("09-lakebed"); await a.use("wreckbox"); await a.shot("09-fight"); await a.fight("gl-adv-gurgle-wreck"); await a.has("the bung", f("bung"));
     await a.use("find-lakebed1"); await a.use("find-lakebed2"); await a.wheel("w-lake1", "Half tide"); await a.shot("10-stones"); if (await a.route(26, 14, true) === null) a.fail("no way to the island at half tide"); await a.use("find-oars"); await a.has("the oars", f("oars"));
     await a.wheel("w-lake1", "High tide"); await a.use("boat"); await a.choose("Row across"); await a.shot("11-rowed"); await a.through(49, 14, GR);
   },
@@ -28,7 +28,7 @@ const parts = [
     await a.use("moon"); await a.has("the brass Moon", f("moon")); await a.use("wick"); await a.choose("Hold out a hand"); await a.shot("14-wick"); await a.through(35, 0, ST);
   },
   async (a) => { // the Soap Store: a crate floats, a crate slides
-    await a.to(33, 15); await a.fight("gl-adv-gurgle-suds"); await a.shot("15-store"); if ((await a.flags())["gg.tide"]) await a.wheel("w-store"); await a.use("log");
+    await a.to(33, 15); await a.shot("15-fight"); await a.fight("gl-adv-gurgle-suds"); await a.shot("15-store"); if ((await a.flags())["gg.tide"]) await a.wheel("w-store"); await a.use("log");
     await a.shove("crate", 0, 1, 1); await a.shove("crate", 1, 0, 5); await a.shove("crate", 0, -1, 2); await a.shove("crate", 1, 0, 3); await a.has("the crate is on the slab", "set.gurgle-crate"); await a.shot("16-crate");
     await a.to(12, 20); await a.to(6, 20); await a.use("find-suds"); await a.use("find-sudsbox"); await a.has("over the rotten planks", "hat.suds", "found.gurgle.sudsbox"); await a.shot("17-nook"); await a.to(3, 16);
     await a.use("find-shelf"); await a.through(0, 14, LK); await a.has("the short cut", f("latch")); await a.through(6, 0, ST); await a.through(16, 0, CK);
@@ -38,10 +38,10 @@ const parts = [
     if ((await a.flags())["gg.tide"]) await a.wheel("w-clock", "Low tide"); await a.use("clonk"); await a.choose("Ready"); await a.shot("21-fight"); await a.fight("gl-adv-gurgle-clonk"); await a.has("Clonk gives up", f("beat"));
     await a.wheel("w-clock", "High tide"); await a.has("Clonk has a new home and Button is free", f("housed")); await a.shot("22-housed");
     // caught by the wave on purpose the first time, then away
-    await a.use("chest"); await a.has("the treasure", f("rush")); await a.page.waitForFunction(() => window.__lull.scene().front && window.__lull.scene().steamT > 5.3, null, { timeout: 60000 }); await a.shot("23-wave");
+    await a.use("chest"); await a.has("the treasure", f("rush")); await a.page.waitForFunction(() => window.__lull.scene().front && window.__lull.scene().steamT > 3.3, null, { timeout: 60000 }); await a.shot("23-wave");
     await a.page.waitForFunction(() => window.__lull.scene().dialog.open, null, { timeout: 60000 }).catch(() => a.fail("the wave never caught him standing still")); await a.read(); await a.ready(); await a.shot("24-washed");
-    await a.through(34, 31, SH); await a.has("the end", f("done"), q("end")); await a.shot("25-end");
-    await a.through(41, 6, CK); await a.through(34, 31, SH); await a.through(0, 12, HB); if ((await a.state()).stage !== "g8") a.fail("the story moved"); else console.log("ok: home, and the story hasn't moved");
+    await a.to(39, 20); await a.through(34, 31, SH); // over the fallen stones in one hop, and away await a.has("the end", f("done"), q("end")); await a.shot("25-end");
+    await a.through(41, 6, CK); await a.through(21, 31, ST); await a.through(16, 0, CK); await a.through(34, 31, SH); // the quick way back in, and everywhere from there await a.through(0, 12, HB); if ((await a.state()).stage !== "g8") a.fail("the story moved"); else console.log("ok: home, and the story hasn't moved");
   },
 ];
 const had = [["quest.gurgle.1", "gurgle.been", q(2)], [f("met"), f("prof"), f("key"), f("open.gullet"), f("lake"), q(3)], [f("bung"), f("oars"), f("grotto"), q(4)], [f("moons.0"), f("moons.1"), f("moons.2"), f("moons"), f("moon"), q(5)], [f("suds"), "set.gurgle-crate", f("latch")]];

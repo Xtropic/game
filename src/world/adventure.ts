@@ -131,7 +131,7 @@ export class Floods {
     return news && !fresh;
   }
   update(dt: number, t: number): void {
-    for (const m of this.made.values()) { m.view.alpha += Math.max(-dt / 0.9, Math.min(dt / 0.9, m.want - m.view.alpha)); m.view.visible = m.view.alpha > 0.01; if (m.shimmer) m.shimmer.alpha = 0.5 + 0.5 * Math.sin(t * 1.4); }
+    for (const m of this.made.values()) { m.view.alpha += Math.max(-dt / 1.3, Math.min(dt / 1.3, m.want - m.view.alpha)); m.view.visible = m.view.alpha > 0.01; if (m.shimmer) m.shimmer.alpha = 0.5 + 0.5 * Math.sin(t * 1.4); }
   }
   clear(): void { for (const m of this.made.values()) m.view.destroy({ children: true, texture: true, textureSource: true }); this.made.clear(); this.map = null; }
 }

@@ -3,7 +3,7 @@
  "name": "The soapy crabs",
  "backdrop": "scree",
  "intro": [
-  "These crabs have been in the soap. They smell lovely. They are furious.",
+  "These crabs have been in the soap. They slide into you, splash you, and blow suds in your eyes.",
   "Slippery, wet and soapy: perfect for the Zap glove."
  ],
  "won": "The crabs slide away, squeaking",
@@ -60,10 +60,10 @@
    ],
    "kith": true,
    "name": "Soapy crab",
-   "look": "gl-lampcrab",
+   "look": "gg-soapcrab",
    "skills": [
-    "nip",
-    "c.pinch"
+    "c.bramble",
+    "c.splash"
    ],
    "hp": 56,
    "level": 9
@@ -78,10 +78,10 @@
    ],
    "kith": true,
    "name": "Soapy crab",
-   "look": "gl-lampcrab",
+   "look": "gg-soapcrab",
    "skills": [
-    "nip",
-    "c.pinch"
+    "c.bramble",
+    "nip"
    ],
    "hp": 56,
    "level": 9
@@ -96,10 +96,10 @@
    ],
    "kith": true,
    "name": "Very clean crab",
-   "look": "gl-lampcrab",
+   "look": "gg-soapcrab",
    "skills": [
-    "nip",
-    "c.pinch"
+    "c.splash",
+    "c.glim"
    ],
    "hp": 71,
    "level": 9

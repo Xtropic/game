@@ -31,7 +31,8 @@ HOW TO ADD AN ADVENTURE PLACE
      m.scatter(pics, n, seed) dresses that high ground: [(picture, width), ...], wherever nobody walks.
   4. The level itself is one number in a flag (A.level("gg.tide", ["low", "half", "high"])). Water by default; look="lava" or "sand"
      (src/world/adventure.ts LOOKS) makes the same puzzle out of something else.
-       A.wheel("w1", m, x, y, [0, 2])   something Lee turns to change it: with two settings it flips, with three he chooses
+       A.wheel("w1", m, x, y, [0, 2], watch=(x, y))   something Lee turns to change it: with two settings it flips, with three he
+                                         chooses. watch: the camera goes there the first time, to show what it did
      More than one thing at once (streams of lava, mirrors): give each its own flag.
        m.lava(m.fill(...), when)  m.stream(m.fill(...), when)   lava or running water over those tiles while `when` holds
        A.dial("d1", m, x, y, "uk.w2", ["shut", "the west", "the east"], after={1: [...]}, locked=({"flag": "uk.s2"}, ["..."]))
@@ -268,7 +269,7 @@ def boxes(tiles):
 
 class Adventure(City):
     stuff = "water"
-    def place(A, id, name, land, region, music="gl-mystery"): super().place(id, name, land, region); A.music, A.lv, A.end, A.quiet, A.apart, A.first = music, None, None, [], [], {"stage": "g8", "glStar": True}; A.say, A.n, A.iff, A.sett, A.toast, A.opt, A.choose, A.sfx = (A.G[k] for k in ("say", "n", "iff", "sett", "toast", "opt", "choose", "sfx"))
+    def place(A, id, name, land, region, music="gl-mystery"): super().place(id, name, land, region); A.music, A.lv, A.end, A.seen, A.quiet, A.apart, A.first = music, None, None, [], [], [], {"stage": "g8", "glStar": True}; A.say, A.n, A.iff, A.sett, A.toast, A.opt, A.choose, A.sfx = (A.G[k] for k in ("say", "n", "iff", "sett", "toast", "opt", "choose", "sfx"))
     def outside(A, id, name, w, h, start, style="meadow", **kw):
         """An area in the open air, in daylight. style: OUTDOORS below (what lies round it, and its colours); change any of them with kw.
         "high" and "snowhigh" stand above the clouds: fill() or land() ground on the sky, and there is a view down on every side."""
@@ -292,7 +293,7 @@ class Adventure(City):
         """quiet: flags nothing else waits for (a friend made on the way), so the test needn't try everything twice over them.
         apart: ids of people and things that are only ever seen from a distance (a pup behind bars).
         first: the flags on the earliest day Lee can get in, for a place that opens later in the story."""
-        A.end, A.quiet, A.apart = flag, list(quiet), [f"{A.pid}-{i}" for i in apart]; A.first = first or A.first
+        A.end, A.quiet, A.apart = flag, [*quiet, *A.seen], [f"{A.pid}-{i}" for i in apart]; A.first = first or A.first
 
     # ---- the level
     def level(A, flag, names, look="water", up="The water is coming up!", down="The water is going down!"): A.lv, A.names, A.stuff, A.up, A.down = flag, names, look, up, down
@@ -302,10 +303,12 @@ class Adventure(City):
         """The opposite of a condition about flags: {"flag": "x"} gives {"not": "x"}."""
         assert set(c) <= {"flag", "not"} and len(c) == 1 and all(isinstance(v, str) for v in c.values()), (A.pid, "unless() can only turn round one flag", c); k, v = next(iter(c.items())); return {"not" if k == "flag" else "flag": v}
     def turn(A, n, was=None): return [A.sett(**{A.lv: n}), A.toast(A.up if was is None or n > was else A.down)]
-    def wheel(A, id, m, x, y, to, name="A sluice wheel", first=(), look="made/wheel", also=None, when=None, need=None):
+    def wheel(A, id, m, x, y, to, name="A sluice wheel", first=(), look="made/wheel", also=None, when=None, need=None, watch=None):
         """to: the settings this wheel has. first: said the first time any wheel is turned. also: {setting: steps} run after it.
-        when/need: what has to be true before it will turn, and what is said until then."""
-        m.prop(look, x - .3, y, 1.6, solid=0, dy=.05); m._cover(x, y, x, y, "L"); also = also or {}; hi, lo = max(to), min(to); go = lambda n, w: A.turn(n, w) + A.lines(None, also.get(n, []))
+        when/need: what has to be true before it will turn, and what is said until then. watch: (x, y), where the camera goes the first
+        time, to show him what it does."""
+        seen = f"{A.pid}.saw.{id}"; A.seen.append(seen); show = [A.iff({"not": seen}, [A.sett(**{seen: True}), {"look": dict(x=watch[0], y=watch[1], secs=1.9)}])] if watch else []
+        m.prop(look, x - .3, y, 1.6, solid=0, dy=.05); m._cover(x, y, x, y, "L"); also = also or {}; hi, lo = max(to), min(to); go = lambda n, w: A.turn(n, w) + show + A.lines(None, also.get(n, []))
         if len(to) == 2: turn = [A.iff(A.higher(hi), go(lo, hi), go(hi, lo))]
         else:  # the choices leave out the setting it is at now
             ask = lambda now: [A.choose(f"The water is at {A.names[now]}. Turn the wheel to...", *[A.opt(A.names[n][0].upper() + A.names[n][1:], go(n, now)) for n in to if n != now], A.opt("Leave it", []))]; turn = ask(0)

@@ -67,6 +67,7 @@
   "gurgle-prof2",
   "gurgle-prof3",
   "gurgle-wick",
+  "gurgle-wick2",
   "gurgle-prof4",
   "gurgle-clonk",
   "gurgle-clonk2",
@@ -84,7 +85,16 @@
   "gurgle.wick",
   "gurgle.wickwaits",
   "gurgle.turned",
-  "gurgle.sent"
+  "gurgle.sent",
+  "gurgle.saw.w-shore1",
+  "gurgle.saw.w-shore2",
+  "gurgle.saw.w-gullet1",
+  "gurgle.saw.w-gullet2",
+  "gurgle.saw.w-lake1",
+  "gurgle.saw.w-lake2",
+  "gurgle.saw.w-grotto",
+  "gurgle.saw.w-store",
+  "gurgle.saw.w-clock"
  ],
  "apart": [
   "gurgle-pup"
