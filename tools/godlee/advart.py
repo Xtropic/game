@@ -429,6 +429,10 @@ def wreck(im, d, k, _="1"):  # the Saucy Sprat, on her side in the mud
     for i, x in enumerate((1.0, 1.35, 4.5, 4.85)): q.ellipse(((x - .1) * k, (3.0 + .2 * (i % 2)) * k, (x + .1) * k, (3.18 + .2 * (i % 2)) * k), fill=(206, 196, 170), outline=INK, width=4)
     for x, y in ((.9, 3.6), (2.3, 3.95), (4.6, 3.75)): [q.line(_p(k, (x, y), (x + dx, y - .5)), fill=(76, 122, 60), width=int(.07 * k)) for dx in (-.16, 0, .18)]
 
+# a place's own pictures live beside it, in advart_<id>.py
+import glob, importlib, os  # noqa: E402
+sys.modules.setdefault("advart", sys.modules[__name__])
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "advart_*.py"))): importlib.import_module(os.path.basename(_f)[:-3])
 
 if __name__ == "__main__":
     base = set(MADE) - {"washing", "bunting", "vat", "skyboat", "chorten"}; specs = sys.argv[2:] or ["made/" + s for s in ("wheel", "raft", "raftup", "rowboat", "soapcrate", "plate", "gate", "moonlamp:1", "moonlamp:2l", "moonlamp:3l", "mural", "crystals", "glowthreads", "stalagmite", "rockpool", "weed", "starfish", "anchor", "rubble", "rotplank", "tideclock:0", "tideclock:1", "cauldron", "soapbars", "lightshaft", "pedestal:1", "hole")]
