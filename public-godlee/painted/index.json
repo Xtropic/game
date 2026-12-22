@@ -471,6 +471,26 @@
     "file": "uk-grum.webp",
     "h": 3.0,
     "still": true
+   },
+   "gg-bat": {
+    "file": "gg-bat.webp",
+    "h": 0.6,
+    "still": true
+   },
+   "hd-hullo": {
+    "file": "hd-hullo.webp",
+    "h": 0.8,
+    "still": true
+   },
+   "hd-hushwing": {
+    "file": "hd-hushwing.webp",
+    "h": 0.9,
+    "still": true
+   },
+   "mw-critter": {
+    "file": "mw-critter.webp",
+    "h": 0.8,
+    "still": true
    }
   }
  },

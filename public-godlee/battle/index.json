@@ -650,5 +650,23 @@
   "rig": "beast",
   "h": 66,
   "left": true
+ },
+ "hd-beetle": {
+  "file": "hd-beetle.webp",
+  "rig": "beast",
+  "h": 26,
+  "left": true
+ },
+ "hd-hushwing": {
+  "file": "hd-hushwing.webp",
+  "rig": "beast",
+  "h": 26,
+  "left": true
+ },
+ "mw-critter": {
+  "file": "mw-critter.webp",
+  "rig": "beast",
+  "h": 24,
+  "left": true
  }
 }
