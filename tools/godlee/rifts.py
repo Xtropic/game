@@ -67,7 +67,7 @@ def add(G):
         mood("tension"),
         say("bodge", "The grey ships want to buy coal. A lot of it. They'll pay in gold."),
         say(LEE, "The Armada? Bodge, coal is what makes their ships go. They turned Greyford grey."),
-        say("bodge", "Gold's gold, lad. Clanghammer needs new pipes, and nobody else is paying."),
+        say("bodge", "I know what they did, lad. They did it to us and all. But the pipes still want paying for, and nobody else has offered."),
         *stakes("Clanghammer", "selling coal to the Armada would help the grey ships come back."),
         choose("What does Lee say to Bodge?",
             opt("Talk him out of it", [
@@ -116,7 +116,7 @@ def add(G):
     S["riftSun"] = [
         n("Caravan Boss Farrokh ties his camel to the lighthouse fence. The camel starts eating the fence."),
         say(LEE, "Your camel's eating my fence."),
-        say("farrokh", "He's called Speedy. Like the runner. He eats speedily."),
+        say("farrokh", "He's called Speedy, after Azar. She says it's the nicest thing anybody's ever named after her. He eats speedily."),
         mood("tension"),
         n("Farrokh stops smiling."),
         say("farrokh", "Lee. Your lighthouse has been sending barrels of our well water north to Frostmoor."),

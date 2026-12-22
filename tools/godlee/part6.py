@@ -49,7 +49,9 @@ def add(G):
         ], [
             say("marisol", "News from out east, mate. Grey ships over Sunmarch: its wells are drying up. And up in Frostmoor, every sled-hound went missing in one night."),
         ]),
+        say("nan", "The old water. And the moor. That's the bottom of the page, Lee. That's all of it."),
         say("nan", "The eastern road. Sunmarch first, then over the pass to Frostmoor. The caravans cross the desert from Emberglen's far side."),
+        say("kade", "I'd fly you there. But it's all grey ships, out east. They own the sky."),
         say("marisol", "Speedy Azar's caravan heads off tomorrow arvo. But she won't take anyone who can't make their own water. Desert rule."),
         mood("mystery"), n("Nan presses a small wooden box into Lee's hands. It's tied shut with string."),
         say("nan", "For the road. Don't open it unless you're frightened. Of yourself, I mean. You'll know."),
@@ -257,7 +259,7 @@ def add(G):
         mood("tender"),
         n("Grandmother Oyun binds Kade's leg. Charlee lies by the fire, licking his back paw. When he gets up, he limps."),
         iff({"flag": "chair.panic"}, [
-            n("Dr Tansy Panic arrives by sky-boat at sunset, calm as ever, and checks them both. A twisted knee for Kade. A badly bruised leg for Charlee. Rest, she says. No running for either of them."),
+            n("Dr Tansy Panic comes over the pass on a supply sledge at sunset, calm as ever, and checks them both. A twisted knee for Kade. A badly bruised leg for Charlee. Rest, she says. No running for either of them."),
         ]),
     ]
     S["kadeHurt"] = [
@@ -304,6 +306,9 @@ def add(G):
         stage("g69"),
         mood("tender"), say("nan", "You're home. Come here."),
         n("Nan hugs him, hard, and doesn't ask anything. She looks at his wrist, and then at his face, and pours the tea."),
+        say("nan", "They've been to every place I wrote down. There's only one light left they haven't got."),
+        n("Above them, the great lamp turns."),
+        say("nan", "But the sky's been empty for days. So let's have your family here, while it's quiet."),
         run("toVisit"),
     ]
 
