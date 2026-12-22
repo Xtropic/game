@@ -37,7 +37,7 @@ try {
   await page.goto(url); await ready(); await page.evaluate(() => localStorage.clear()); await page.reload(); await ready();
   await settle();
   await page.evaluate(() => { const l = window.__lull; Object.assign(l.game.flags, { stage: "g20", scene: "", glNeedle: true, "guide.items": 1, "guide.basics": 1, "guide.wounds": 1, "guide.levels": 1, "tip.sniff": true }); l.goto("gl-puddlebrook", 14, 12); l.refresh(); });
-  await press("Escape"); await settle(); await wait(600);
+  await press("Shift"); await settle(); await wait(600);
   if (!(await page.evaluate(() => window.__lull.sound.running))) fail("the sound never started"); else ok("sound starts on the first press");
   if ((await cur()) !== "gl-puddlebrook") fail(`Puddlebrook plays ${await cur()}`); else ok("Puddlebrook plays its own theme");
 
@@ -48,7 +48,7 @@ try {
   await settle();
 
   // a choice: moving makes a small tok, picking a bell
-  await page.evaluate(() => window.__lull.scene().runner.run([{ choose: "Which?", options: [{ label: "One", then: [] }, { label: "Two", then: [] }] }])); await wait(400);
+  await page.evaluate(() => window.__lull.scene().runner.run([{ choose: "Which?", options: [{ label: "One", do: [] }, { label: "Two", do: [] }] }])); await wait(400);
   await listen(); await page.evaluate(() => { window.oscs = 0; }); await press("ArrowDown"); if (!(await page.evaluate(() => window.oscs))) fail("moving in a choice is silent"); else ok("moving in a choice makes a sound");
   await press("Enter"); await wait(200); if (!(await heard("bell")).length) fail("picking in a choice is silent"); else ok("picking makes a sound"); await settle();
 
