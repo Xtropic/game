@@ -1083,7 +1083,7 @@
     "file": "emberglen-folk.webp",
     "h": 1.9,
     "r": [
-     958,
+     987,
      664,
      102,
      320
@@ -1277,7 +1277,7 @@
     "file": "emberglen-folk.webp",
     "h": 1.15,
     "r": [
-     1062,
+     1091,
      664,
      162,
      320
@@ -1307,7 +1307,7 @@
     "file": "emberglen-folk.webp",
     "h": 1.85,
     "r": [
-     1226,
+     1255,
      664,
      153,
      320
@@ -1327,7 +1327,7 @@
     "file": "emberglen-folk.webp",
     "h": 1.9,
     "r": [
-     1381,
+     1410,
      664,
      102,
      320
@@ -1348,7 +1348,7 @@
     "still": true,
     "file": "emberglen-folk.webp",
     "r": [
-     666,
+     695,
      664,
      290,
      330
@@ -1359,7 +1359,7 @@
     "still": true,
     "file": "emberglen-folk.webp",
     "r": [
-     1485,
+     1514,
      664,
      96,
      96
@@ -1644,13 +1644,13 @@
     ]
    },
    "eg-spout": {
-    "h": 6.5,
+    "h": 9,
     "still": true,
     "file": "emberglen-folk.webp",
     "r": [
      461,
      664,
-     203,
+     232,
      330
     ]
    },

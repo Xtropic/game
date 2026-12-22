@@ -19,7 +19,7 @@ FOLK = {k.replace("_", "-"): v for k, v in dict(  # one figure each: nobody here
     eg_una=dict(of="rc-moss", hue=150, hair="d8a048", long=.3, new=True, bare=True, wear=[("wool", "3a86a8")], battle=True), eg_runa=dict(of="rc-lhamo", hue=190, light=1.2), eg_welcome=dict(of="rc-kaveh", hue=180, light=1.1), eg_rift=dict(of="greysailor", hue=-60), eg_bunstall=dict(of="tidewhistler1", hue=0, light=1.05),
     eg_bunkid=dict(of="rc-mo", hue=60, h=1.1), eg_washer=dict(of="rc-herder", hue=190, skin=150), eg_bather=dict(of="rc-tenzin", hue=160), eg_colours=dict(of="rc-peg", hue=60), eg_pipes=dict(of="riveter", hue=-30), eg_steamkid=dict(of="kid", hue=60, head=.42),
     eg_lostash=dict(of="rc-clem", hue=20, light=.8, new=True, bare=True, wear=[("basket", "b08a50")]), eg_mudder=dict(of="rc-oona", hue=-150), eg_bunner=dict(of="baker", hue=190), eg_bathkeep=dict(of="tidewhistler2", hue=0, light=1.05), eg_duckman=dict(of="fisher", hue=150, new=True, bare=True, hair="5a86a8"), eg_green=dict(of="rc-roya", hue=110),
-    eg_spout=dict(made="geyser", h=6.5), eg_ram=dict(of="cs-goat", hue=0, light=.7, head=0, h=1.2), eg_chest=dict(of="cs-chest")).items()}
+    eg_spout=dict(made="geyser", h=9), eg_ram=dict(of="cs-goat", hue=0, light=.7, head=0, h=1.2), eg_chest=dict(of="cs-chest")).items()}
 
 
 def lane(m, c, w, *pts):
@@ -328,12 +328,12 @@ def art(A):
             t = (x - .8) * .35; p = [((x - w) * k, 1.12 * k), ((x - w + t) * k, (1.12 - h * .75) * k), ((x + t) * k, (1.12 - h) * k), ((x + w + t) * k, (1.12 - h * .7) * k), ((x + w) * k, 1.12 * k)]
             shade(im, (0, 0, 1.6 * k, 1.2 * k), c, lambda m, p=p: m.polygon(p, fill=255), .6, 1.35, 3); ImageDraw.Draw(im).polygon([p[0], p[1], p[2], (x * k, 1.12 * k)], fill=tuple(min(255, int(v * 1.35)) for v in c))
 
-    @thing(4, 6.5)
+    @thing(5.2, 7.4)
     def geyser(im, d, k, _="1"):  # Old Grumbler, going off
         r = np.random.default_rng(12); lay = Image.new("RGBA", im.size, (236, 246, 250, 0)); q = ImageDraw.Draw(lay)
-        for i in range(260): t = r.uniform(0, 1) ** .8; y, s = 6.3 - t * 5.4, .16 + t * .95; x = 2 + r.normal(0, .42) * s; z = r.uniform(.12, .34) * (.6 + t * 1.1); v = int(r.uniform(214, 255)); q.ellipse(((x - z) * k, (y - z) * k, (x + z) * k, (y + z) * k), fill=(v, min(255, v + 6), 255, 120))
-        im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(k * .05))); core = Image.new('RGBA', im.size, (255, 255, 255, 0)); ImageDraw.Draw(core).polygon([(1.78 * k, 6.4 * k), (1.8 * k, 2.2 * k), (2.0 * k, .9 * k), (2.2 * k, 2.2 * k), (2.22 * k, 6.4 * k)], fill=(255, 255, 255, 235)); im.alpha_composite(core.filter(ImageFilter.GaussianBlur(k * .1))); q = ImageDraw.Draw(im)
-        for i in range(90): a = r.uniform(-1.2, 1.2); t = r.uniform(.2, 1); x, y, z = 2 + a * t * 1.5, 1.2 + abs(a) * t * 2.4 + r.uniform(0, 1.6), r.uniform(.03, .08); q.ellipse(((x - z) * k, (y - z * 1.5) * k, (x + z) * k, (y + z * 1.5) * k), fill=(190, 226, 240, 235))
+        for i in range(260): t = r.uniform(0, 1) ** .8; y, s = 6.3 - t * 5.4, .16 + t * .95; x = 3.2 + r.normal(0, .42) * s; z = r.uniform(.12, .34) * (.6 + t * 1.1); v = int(r.uniform(214, 255)); q.ellipse(((x - z) * k, (y - z) * k, (x + z) * k, (y + z) * k), fill=(v, min(255, v + 6), 255, 120))
+        im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(k * .05))); core = Image.new('RGBA', im.size, (255, 255, 255, 0)); ImageDraw.Draw(core).polygon([(2.98 * k, 6.4 * k), (3.0 * k, 2.2 * k), (3.2 * k, .9 * k), (3.4 * k, 2.2 * k), (3.42 * k, 6.4 * k)], fill=(255, 255, 255, 235)); im.alpha_composite(core.filter(ImageFilter.GaussianBlur(k * .1))); q = ImageDraw.Draw(im)
+        for i in range(90): a = r.uniform(-1.2, 1.2); t = r.uniform(.2, 1); x, y, z = 3.2 + a * t * 1.5, 1.2 + abs(a) * t * 2.4 + r.uniform(0, 1.6), r.uniform(.03, .08); q.ellipse(((x - z) * k, (y - z * 1.5) * k, (x + z) * k, (y + z * 1.5) * k), fill=(190, 226, 240, 235))
 
 
 def looks(C):
