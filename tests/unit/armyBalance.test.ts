@@ -46,8 +46,25 @@ describe("God Lee's army battles", () => {
     expect(n.idle / FIELDS.length).toBeLessThan(0.2); expect(n.charge / FIELDS.length).toBeLessThan(0.85); expect(n.think / FIELDS.length).toBeGreaterThan(0.85);
     expect(time / FIELDS.length).toBeGreaterThan(60); expect(time / FIELDS.length).toBeLessThan(240);
   });
-  it("the story's own battles can be won by thinking", () => {
-    for (const [id, level, flags] of [["gl-drill", 7, FEW], ["gl-pass", 8, FEW], ["gl-headland", 14, MANY]] as const) expect(play(ARMY_BATTLES[id], flags, level, think, 1).won, id).toBe(true);
+  it("the story's own battles can be won by thinking, however strong Lee has grown", () => {
+    const rate: string[] = [];
+    for (const [id, from, to, flags] of [["gl-drill", 3, 24, {}], ["gl-pass", 5, 30, FEW], ["gl-pass", 5, 30, { ...FEW, glCrayonTrick: true }], ["gl-headland", 8, 32, MANY], ["gl-spire", 14, 44, MANY], ["gl-spire", 14, 44, {}]] as [string, number, number, Flags][])
+      for (let lv = from; lv <= to; lv += 3) { const w = [1, 2, 3, 4].filter((seed) => play(ARMY_BATTLES[id], flags, lv, think, seed).won).length, i = [1, 2, 3, 4].filter((seed) => play(ARMY_BATTLES[id], flags, lv, idle, seed).won).length; rate.push(`${id} L${lv}: ${w}/4 idle ${i}`); expect(w, `${id} at level ${lv}`).toBeGreaterThanOrEqual(3); }
+    console.log(rate.join("; "));
+  }, 60000);
+  it("the kingdom's battles stay winnable, and losable, as Lee grows", () => {
+    for (const [flags, levels] of [[FEW, [6, 14, 22]], [MANY, [14, 22, 32]]] as [Flags, number[]][]) for (const lv of levels) {
+      const fs = FIELDS.filter((f) => f.flags === flags), share = (way: Way) => fs.filter((f) => play(f.def, flags, lv, way, 2).won).length / fs.length, t = share(think), c = share(charge), i = share(idle);
+      console.log(`${flags === FEW ? "few" : "many"} L${lv}: think ${t.toFixed(2)} charge ${c.toFixed(2)} idle ${i.toFixed(2)}`); expect(t).toBeGreaterThan(0.85); expect(c, "charging blindly").toBeLessThan(0.95); expect(i, "sitting still").toBeLessThan(0.3);
+    }
+  }, 60000);
+  it("doing what Snooze says wins the drill, and Lee's own company stands", () => {
+    for (let lv = 3; lv <= 15; lv += 3) for (const seed of [1, 2, 3]) {
+      const d = ARMY_BATTLES["gl-drill"], s = createArmy(d, { hq: { attrs: attrsAt("rhea", lv) }, riveters: { attrs: attrsAt("rhea", lv) } }, d.stratagems[0].id, 10), rng = seeded(seed), foe = (k: string) => s.cos.find((c) => c.side === "theirs" && c.kind === k)!.id;
+      give(s, "hq", { kind: "attack", target: foe("pike") }); give(s, s.cos.find((c) => c.side === "ours" && c.kind === "pike")!.id, { kind: "attack", target: foe("horse") });
+      for (let i = 0; !s.over && i < 2400; i++) { if (i === 150) playTrick(s); tick(s, 0.1, rng); }
+      expect(s.over, `level ${lv}`).toBe("won"); expect(s.t).toBeLessThan(120); expect(s.cos.find((c) => c.id === "hq")?.state, `Lee at level ${lv}`).toBe("ok");
+    }
   });
 });
 
@@ -73,9 +90,12 @@ describe("broken and mended alliances", () => {
       const r = ends(f); expect(r.end, JSON.stringify(f)).toBe(true); expect(f["kd.endBroken"]).toBe(how.filter((h) => h === 1).length);
     }
   });
-  it("the last battle is harder with every friend lost, and can still be won without any of them", () => {
-    const at = (n: number): { won: boolean; t: number }[] => [1, 2, 3].map((seed) => play(spireArmy(ARMY_BATTLES["gl-spire"], Object.fromEntries(lands.slice(0, n).map((l) => [`kd.broken.${l}`, true]))), {}, 20, think, seed));
-    for (let m = 0; m < 16; m++) { const d = spireArmy(ARMY_BATTLES["gl-spire"], Object.fromEntries(lands.filter((_, i) => m & (1 << i)).map((l) => [`kd.broken.${l}`, true]))); expect([1, 2, 3].some((seed) => play(d, {}, 20, think, seed).won), `broken ${m.toString(2)}`).toBe(true); }
+  it("the last battle is harder with every friend lost, and can still be won without any of them", { timeout: 60000 }, () => {
+    const at = (n: number): { won: boolean; t: number }[] => [1, 2, 3].map((seed) => play(spireArmy(withoutAbsent(ARMY_BATTLES["gl-spire"], {}), Object.fromEntries(lands.slice(0, n).map((l) => [`kd.broken.${l}`, true]))), {}, 20, think, seed));
+    for (const friends of [{}, MANY] as Flags[]) {
+      const rate = Array.from({ length: 16 }, (_, m) => { const d = spireArmy(withoutAbsent(ARMY_BATTLES["gl-spire"], friends), Object.fromEntries(lands.filter((_, i) => m & (1 << i)).map((l) => [`kd.broken.${l}`, true]))); return [16, 22, 30, 40].flatMap((lv) => [1, 2, 3].map((seed) => play(d, friends, lv, think, seed).won)).filter(Boolean).length; });
+      console.log(`the Spire with ${friends === MANY ? "many" : "no"} recruits, wins of 12 by which friends are lost: ${rate.map((r, m) => `${m.toString(2)}:${r}`).join(" ")}`); rate.forEach((r, m) => expect(r, `broken ${m.toString(2)}`).toBeGreaterThanOrEqual(9));
+    }
     expect(at(0).every((r) => r.won)).toBe(true);
   });
 });

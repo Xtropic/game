@@ -98,7 +98,7 @@ KINGDOM_OURS = [
 
 ARMIES = {
     "gl-headland": dict(
-        simple=True, foe="armada", quit="Carry on", tip="One gap in the wall. Hold it, and watch the rocks on the right.",
+        simple=True, foe="armada", hard=1.35, quit="Carry on", tip="One gap in the wall. Hold it, and watch the rocks on the right.",
         name="The lighthouse headland", hold=140, look="coast",
         intro=["Armada troopers are climbing the cliff path to the lighthouse. Lee's family is still out on the grass.",
                "Pick a company, then send it somewhere or at an enemy. Hold the wall gap till dark, and be the side that's doing better!"],
@@ -147,7 +147,7 @@ ARMIES = {
     ),
 
     "gl-pass": dict(
-        simple=True, foe="armada", hard=1.08, quit="Have a rest", tip="One bridge over the stream. Hit them while they're crossing.",
+        simple=True, foe="armada", hard=1.45, quit="Have a rest", tip="One bridge over the stream. Hit them while they're crossing.",
         name="The Clanghammer pass", hold=150, look="rock",
         intro=["Grey Armada troopers are marching up the pass to take Clanghammer's engine.",
                "Pick a company, then send it somewhere or at an enemy. Hold on till dark, and be the side that's doing better!"],
@@ -243,9 +243,9 @@ ARMIES = {
         wonNote="The fort is Lee's.", lostNote="Everyone gets back to camp. Try again.",
     ),
     "gl-spire": dict(
-        simple=True, foe="gloam", quit="Have a rest", most=6, tip="The ridge is high ground. Let them climb up to you.",
+        simple=True, foe="gloam", hard=1.05, grow=0.05, quit="Have a rest", most=6, tip="The ridge is high ground. Let them climb up to you.",
         name="The Grey Spire", hold=170, look="gloam",
-        intro=["Every realm has come. Before the Grey Spire, the Gloam's last army is waiting.",
+        intro=["Lee's friends have come. Before the Grey Spire, the Gloam's last army is waiting.",
                "Break their army, or be the side that's doing better when night falls."],
         terrain=None,
         field=(34, 24, spire_field),
@@ -299,7 +299,7 @@ ARMIES = {
                  effect=power("slow")),
         ],
         won="The Gloam's army breaks", lost="Pushed back off the ridge",
-        wonNote="The way to the Spire is open.", lostNote="The realms regroup on the ridge. Try again.",
+        wonNote="The way to the Spire is open.", lostNote="Everyone gathers again on the ridge. Try again.",
     ),
 }
 

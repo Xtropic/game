@@ -3,6 +3,7 @@
   "type": "coast",
   "look": "coast",
   "tip": "The wall has one gap. Whoever holds the gap is hard to shift.",
+  "go": "One gap in the wall. Send swords through it, or go right round the end.",
   "trick": {
    "id": "tide",
    "name": "Come in with the tide",
@@ -136,6 +137,7 @@
   "type": "coast",
   "look": "cliff",
   "tip": "The wall has one gap. Whoever holds the gap is hard to shift.",
+  "go": "One gap in the wall. Send swords through it, or go right round the end.",
   "trick": {
    "id": "tide",
    "name": "Come in with the tide",
@@ -286,6 +288,7 @@
   "type": "coast",
   "look": "harbour",
   "tip": "The wall has one gap. Whoever holds the gap is hard to shift.",
+  "go": "One gap in the wall. Send swords through it, or go right round the end.",
   "trick": {
    "id": "tide",
    "name": "Come in with the tide",
@@ -419,6 +422,7 @@
   "type": "downs",
   "look": "meadow",
   "tip": "Hedges stop most arrows. Stay behind one until you're close.",
+  "go": "Hedges stop most arrows. Creep up behind one until you're close.",
   "trick": {
    "id": "hedges",
    "name": "Creep along the hedges",
@@ -552,6 +556,7 @@
   "type": "downs",
   "look": "orchard",
   "tip": "Hedges stop most arrows. Stay behind one until you're close.",
+  "go": "Hedges stop most arrows. Creep up behind one until you're close.",
   "trick": {
    "id": "hedges",
    "name": "Creep along the hedges",
@@ -685,6 +690,7 @@
   "type": "downs",
   "look": "bramble",
   "tip": "Hedges stop most arrows. Stay behind one until you're close.",
+  "go": "Hedges stop most arrows. Creep up behind one until you're close.",
   "trick": {
    "id": "hedges",
    "name": "Creep along the hedges",
@@ -835,6 +841,7 @@
   "type": "terraces",
   "look": "sky",
   "tip": "Walls everywhere, with a few steps. Wait at the steps and catch them there.",
+  "go": "Walls everywhere, with a few steps. Go up more than one at once.",
   "trick": {
    "id": "echo",
    "name": "Shout off the mountain",
@@ -968,6 +975,7 @@
   "type": "terraces",
   "look": "kite",
   "tip": "Walls everywhere, with a few steps. Wait at the steps and catch them there.",
+  "go": "Walls everywhere, with a few steps. Go up more than one at once.",
   "trick": {
    "id": "echo",
    "name": "Shout off the mountain",
@@ -1101,6 +1109,7 @@
   "type": "snowpass",
   "look": "snow",
   "tip": "Fallen rocks split the pass in two. Watch both sides.",
+  "go": "Fallen rocks split the pass in two. Go round both sides.",
   "trick": {
    "id": "snow",
    "name": "White sheets",
@@ -1251,6 +1260,7 @@
   "type": "snowpass",
   "look": "rock",
   "tip": "Fallen rocks split the pass in two. Watch both sides.",
+  "go": "Fallen rocks split the pass in two. Go round both sides.",
   "trick": {
    "id": "snow",
    "name": "White sheets",
@@ -1384,6 +1394,7 @@
   "type": "works",
   "look": "cobble",
   "tip": "Two bridges over the canal. Hit them while they're crossing.",
+  "go": "Two bridges over the canal. Use both, and don't stop on them.",
   "trick": {
    "id": "steam",
    "name": "Let off the steam",
@@ -1517,6 +1528,7 @@
   "type": "works",
   "look": "soot",
   "tip": "Two bridges over the canal. Hit them while they're crossing.",
+  "go": "Two bridges over the canal. Use both, and don't stop on them.",
   "trick": {
    "id": "steam",
    "name": "Let off the steam",
@@ -1650,6 +1662,7 @@
   "type": "slag",
   "look": "rust",
   "tip": "Stand on the heaps. It's much harder to be knocked off high ground.",
+  "go": "Take the heaps first. It's much harder to be knocked off high ground.",
   "trick": {
    "id": "clatter",
    "name": "Bang every bit of scrap",
@@ -1800,6 +1813,7 @@
   "type": "tidal",
   "look": "lagoon",
   "tip": "Wading is slow and wobbly. Hit them while they're in the water.",
+  "go": "Wading is slow and wobbly. Cross by the tracks, not in the middle of a fight.",
   "trick": {
    "id": "mud",
    "name": "Boards for the mud",
@@ -1941,6 +1955,7 @@
   "type": "tidal",
   "look": "mangrove",
   "tip": "Wading is slow and wobbly. Hit them while they're in the water.",
+  "go": "Wading is slow and wobbly. Cross by the tracks, not in the middle of a fight.",
   "trick": {
    "id": "mud",
    "name": "Boards for the mud",
@@ -2082,6 +2097,7 @@
   "type": "reef",
   "look": "reef",
   "tip": "Hit them in the shallows, and don't get caught there yourself.",
+  "go": "Get across the shallows quickly. Whoever stands in them gets hurt more.",
   "trick": {
    "id": "lamp",
    "name": "Ghost ship",
@@ -2240,6 +2256,7 @@
   "type": "lava",
   "look": "ember",
   "tip": "Only two ways over the lava. Choose which one to guard.",
+  "go": "Only two ways over the lava. Send somebody over each.",
   "trick": {
    "id": "shimmer",
    "name": "Walk out of the shimmer",
@@ -2373,6 +2390,7 @@
   "type": "terraces",
   "look": "ember",
   "tip": "Walls everywhere, with a few steps. Wait at the steps and catch them there.",
+  "go": "Walls everywhere, with a few steps. Go up more than one at once.",
   "trick": {
    "id": "echo",
    "name": "Shout off the mountain",
@@ -2506,6 +2524,7 @@
   "type": "lava",
   "look": "ash",
   "tip": "Only two ways over the lava. Choose which one to guard.",
+  "go": "Only two ways over the lava. Send somebody over each.",
   "trick": {
    "id": "shimmer",
    "name": "Walk out of the shimmer",
@@ -2656,6 +2675,7 @@
   "type": "lava",
   "look": "cinder",
   "tip": "Only two ways over the lava. Choose which one to guard.",
+  "go": "Only two ways over the lava. Send somebody over each.",
   "trick": {
    "id": "shimmer",
    "name": "Walk out of the shimmer",
@@ -2789,6 +2809,7 @@
   "type": "dunes",
   "look": "sand",
   "tip": "Get to the top of the dunes first. High ground keeps you safe.",
+  "go": "Get to the top of the dunes first. High ground keeps you safe.",
   "trick": {
    "id": "sun",
    "name": "Put the sun behind us",
@@ -2922,6 +2943,7 @@
   "type": "dunes",
   "look": "red",
   "tip": "Get to the top of the dunes first. High ground keeps you safe.",
+  "go": "Get to the top of the dunes first. High ground keeps you safe.",
   "trick": {
    "id": "sun",
    "name": "Put the sun behind us",
@@ -3072,6 +3094,7 @@
   "type": "dunes",
   "look": "gold",
   "tip": "Get to the top of the dunes first. High ground keeps you safe.",
+  "go": "Get to the top of the dunes first. High ground keeps you safe.",
   "trick": {
    "id": "sun",
    "name": "Put the sun behind us",
@@ -3205,6 +3228,7 @@
   "type": "gardens",
   "look": "oasis",
   "tip": "Water in between, and little bridges. Hit them on the bridges.",
+  "go": "Water in between, and little bridges. Get over them before they reach you.",
   "trick": {
    "id": "sluice",
    "name": "Open the sluice gate",
@@ -3338,6 +3362,7 @@
   "type": "steppe",
   "look": "steppe",
   "tip": "Wide open: riders go where they like. Keep spears near your bows.",
+  "go": "Wide open: riders go where they like. Keep spears near your bows.",
   "trick": {
    "id": "fires",
    "name": "Light a hundred campfires",
@@ -3471,6 +3496,7 @@
   "type": "steppe",
   "look": "wolf",
   "tip": "Wide open: riders go where they like. Keep spears near your bows.",
+  "go": "Wide open: riders go where they like. Keep spears near your bows.",
   "trick": {
    "id": "fires",
    "name": "Light a hundred campfires",
@@ -3621,6 +3647,7 @@
   "type": "icefield",
   "look": "ice",
   "tip": "Black water between the ice. Whoever is crossing gets hurt more.",
+  "go": "Black water between the ice. Get across before the fighting starts.",
   "trick": {
    "id": "sing",
    "name": "Let the ice sing",
@@ -3754,6 +3781,7 @@
   "type": "icefield",
   "look": "deepice",
   "tip": "Black water between the ice. Whoever is crossing gets hurt more.",
+  "go": "Black water between the ice. Get across before the fighting starts.",
   "trick": {
    "id": "sing",
    "name": "Let the ice sing",

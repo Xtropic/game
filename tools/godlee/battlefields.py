@@ -130,6 +130,22 @@ TYPES = {
     "steppe": (steppe, ("fires", "Light a hundred campfires", "Lee's side lights ten fires each. From far away it looks like an enormous army.", "They'll count the fires and times it by ten. Wrong, but scary.", "scare"), "Wide open: riders go where they like. Keep spears near your bows."),
     "icefield": (icefield, ("sing", "Let the ice sing", "At dusk the frozen lake booms and howls as it cools. Lee knows why. They don't.", "Ice shrinks when it gets colder, and it cracks. It sounds like a whale.", "slow"), "Black water between the ice. Whoever is crossing gets hurt more."),
 }
+# the same ground when Lee is the one attacking
+GO = {
+    "coast": "One gap in the wall. Send swords through it, or go right round the end.",
+    "downs": "Hedges stop most arrows. Creep up behind one until you're close.",
+    "terraces": "Walls everywhere, with a few steps. Go up more than one at once.",
+    "snowpass": "Fallen rocks split the pass in two. Go round both sides.",
+    "works": "Two bridges over the canal. Use both, and don't stop on them.",
+    "slag": "Take the heaps first. It's much harder to be knocked off high ground.",
+    "tidal": "Wading is slow and wobbly. Cross by the tracks, not in the middle of a fight.",
+    "reef": "Get across the shallows quickly. Whoever stands in them gets hurt more.",
+    "lava": "Only two ways over the lava. Send somebody over each.",
+    "dunes": "Get to the top of the dunes first. High ground keeps you safe.",
+    "gardens": "Water in between, and little bridges. Get over them before they reach you.",
+    "steppe": "Wide open: riders go where they like. Keep spears near your bows.",
+    "icefield": "Black water between the ice. Get across before the fighting starts.",
+}
 # region -> (type, look, mirrored?, a wall or fort at its edge?). No two regions share a type, a look and a direction.
 REGIONS = {
     "lighthouse": ("coast", "coast", 0, 1), "gull-point": ("coast", "cliff", 1, 0), "grey-harbour": ("coast", "harbour", 1, 1),
@@ -195,7 +211,7 @@ def build(rid, ours):
         cross = [min(ok, key=lambda p: (abs(p[0] - x) + abs(p[1] - y) - (.5 if g[p[1]][p[0]] in "=g" else 0), p)) for x, y in cross]  # the open tile (best a ford or a gap) nearest to it
         out[mode] = dict(terrain=["".join(q) for q in g], cross=[[x + .5, y + .5] for x, y in cross], at=FOE_AT[mode])
     i, name, text, says, kind = TYPES[typ][1]
-    return dict(type=typ, look=look, tip=TYPES[typ][2], trick=dict(id=i, name=name, text=text, opinions={"hero": f'"{says}"'}, effect=power(kind)), bandits=[dict(name=n, kind=k) for n, k in BANDITS.get(rid, [])], **out)
+    return dict(type=typ, look=look, tip=TYPES[typ][2], go=GO[typ], trick=dict(id=i, name=name, text=text, opinions={"hero": f'"{says}"'}, effect=power(kind)), bandits=[dict(name=n, kind=k) for n, k in BANDITS.get(rid, [])], **out)
 
 
 def write(ours):

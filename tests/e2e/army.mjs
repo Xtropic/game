@@ -40,10 +40,12 @@ try {
     const [id, mode] = spec.split(":"), n = spec.replace(":", "-"); await start(id, mode !== "d");
     await shot(`${n}-0-opening`); await key("Enter", 400); for (let i = 0; i < 4 && (await phase()) === "intro"; i++) await key("Enter", 400);
     await shot(`${n}-1-council`); await toField(); await page.waitForTimeout(400); await shot(`${n}-2-start`);
-    if (process.env.CI) await key("KeyT", 200); // GitHub draws a few frames a second, so battles there run at speed 2
+    // GitHub draws only a frame or two a second, so there the battle is moved on by hand between orders, a little at a time
+    const on = () => process.env.CI ? page.evaluate(() => { const t = window.__lull.game.scenes.top; for (let i = 0; i < 12 && t.phase === "field"; i++) t.update(0.1); }) : page.waitForTimeout(400);
+    console.log(`  ${n}: ${await page.evaluate(async () => { const t = window.__lull.game.scenes.top; const f = async () => { let n = 0; const a = performance.now(); while (performance.now() - a < 3000) { await new Promise(requestAnimationFrame); n++; } return (n / 3).toFixed(1); }; const all = await f(), a = performance.now(); for (let i = 0; i < 50; i++) t.render(); return `${all} frames a second here; drawing the scene takes ${((performance.now() - a) / 50).toFixed(2)} ms of script`; })}`);
     let orders = 0, shots = 0; const t0 = Date.now();
     while ((await phase()) === "field" && Date.now() - t0 < 600000) {
-      const p = await plan(); if (p.target) { await send(p); orders++; if (orders === 1) await shot(`${n}-3-first-order`); } else if (p.trick) { await key("KeyR"); await shot(`${n}-4-trick`); } else await page.waitForTimeout(500);
+      const p = await plan(); if (p.target) { await send(p); await on(); orders++; if (orders === 1) await shot(`${n}-3-first-order`); } else if (p.trick) { await key("KeyR"); await shot(`${n}-4-trick`); } else await on();
       const t = await page.evaluate(() => window.__lull.armyState()?.t ?? 0); if (t > 20 + shots * 30 && shots < 5) await shot(`${n}-5-at${Math.round(t)}`), shots++;
     }
     const st = await page.evaluate(() => { const a = window.__lull.armyState(); return { phase: a?.phase, over: a?.over, t: Math.round(a?.t ?? 0) }; }); await page.waitForTimeout(600); await shot(`${n}-6-over`); await page.waitForTimeout(1500); await shot(`${n}-7-over`);
@@ -55,7 +57,7 @@ try {
   // sitting still loses, kindly: a tip, and Try again goes back to the council
   await start("cloudspire", false); await toField(); await page.evaluate(() => { const s = window.__lull.game.scenes.top.s; s.t = s.def.hold - 1; for (const c of s.cos) if (c.side === "ours") c.men *= 0.6; });
   await page.waitForFunction(() => window.__lull.armyState()?.phase === "over"); await page.waitForTimeout(3000); await shot("lost");
-  await key("Enter", 500); if ((await phase()) !== "council") fail("Try again did not go back to the council"); else ok("a lost battle can be tried again on the spot"); if ((await page.evaluate(() => window.__won)) !== null) fail("the story was told of a loss before Lee gave up");
+  for (let i = 0; i < 15 && (await phase()) === "over"; i++) await key("Enter", 500); if ((await phase()) !== "council") fail("Try again did not go back to the council"); else ok("a lost battle can be tried again on the spot"); if ((await page.evaluate(() => window.__won)) !== null) fail("the story was told of a loss before Lee gave up");
   if (errs.length) fail(errs.slice(0, 3).join(" | ")); else ok("no page errors");
 } finally { await b.close(); server.close(); }
 console.log(failed ? "army: FAILED" : "army: passed");
