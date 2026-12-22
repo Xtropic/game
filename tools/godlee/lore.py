@@ -137,7 +137,12 @@ HYBRID = {"warhorn": "Plated, booming and slow; its horn-call is the loudest sou
           "burrowcat": "A short-legged cat with a drill for a nose that hunts underground. Bred from a thornpup and a click beetle.",
           "crustcat": "A shore hunter with salt crystals growing along its back; it stalks the tide pools. Bred from a shell crab and a thornpup.",
           "drumdigger": "A barrel-chested digger whose tummy booms like a drum underground; the ground hums before it surfaces. Bred from a bellower and a click beetle.",
-          "hearthdrum": "A round, glowing grazer with a soft drum of a tummy; its low hum warms a whole hall. Bred from a bellower and a cinder pup."}
+          "hearthdrum": "A round, glowing grazer with a soft drum of a tummy; its low hum warms a whole hall. Bred from a bellower and a cinder pup.",
+          "ridgecat": "A grey, horned cat that hunts along ridgelines. Bred from a crag goat and a thornpup.",
+          "heronskin": "Long legs, webbed feet and short wings; it wades and fishes the shallows. Bred from a puffwing and a pond hopper.",
+          "ottercat": "A sleek, swimming cat with webbed paws and ears like lily pads. Bred from a thornpup and a pond hopper.",
+          "branchcat": "A spotted climber that hunts from the branches. Bred from a root loper and a thornpup.",
+          "marsh-bellow": "A round wader with a drum throat that booms across the fens at dusk. Bred from a bellower and a pond hopper."}
 # The Lull's words that can be in a bred kind's description, and what God Lee says instead
 CLEAN = [(r"\bkith\b", "critter"), (r"\bKith\b", "Critter"), (r"\bthe Drevka\b", "soldiers"), (r"\bloftbuck's\b", "crag goat's"), (r"\bloftbucks?\b", "crag goat"), (r"\bironback's\b", "ironback's"),
          (r"\breedcats?\b", "thornpup"), (r"\bwadeskins?\b", "pond hopper"), (r"\bmistwings?\b", "puffwing"), (r"\bdelvers?\b", "click beetle"), (r"\bbrinebacks?\b", "shell crab"),
