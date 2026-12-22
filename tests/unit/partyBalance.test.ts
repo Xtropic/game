@@ -11,9 +11,9 @@ import { wildKith, type Kith } from "../../src/kith/kith";
 const book = skills as unknown as SkillBook, DEFS = import.meta.glob<BattleDef>("../../data/battle/gl-*.json", { eager: true, import: "default" });
 const AT: [string, number, number][] = [["gl-greyford", 5, 1], ["gl-bell", 6, 2], ["gl-flood", 6, 2], ["gl-crabs", 6, 2], ["gl-steamwings", 7, 2], ["gl-vent", 7, 2], ["gl-qanat", 8, 2], ["gl-dunebeetles", 8, 2], ["gl-raiders", 9, 2], ["gl-gorge", 9, 2], ["gl-lhraid", 11, 3], ["gl-cages", 14, 3], ["gl-skarra9", 15, 3], ["gl-umbrax", 17, 4]];
 const FRIENDS = ["tashi", "founder", "hetty"], KINDS = ["reedcat", "coal-delver", "fen-wadeskin", "mistwing"], N = 16;
-function won([id, lv, light]: [string, number, number], friends: number, pets: number, good: number, seed: number): { won: boolean; left: number; down: number } {
+function won([id, lv, light]: [string, number, number], friends: number, pets: number, good: number, seed: number, over = -1): { won: boolean; left: number; down: number } {
   const rng = seeded(seed), base = DEFS[`../../data/battle/${id}.json`], kith: Record<string, Kith> = {};
-  const eq: Equipped[] = ["rhea", ...FRIENDS.slice(0, friends)].slice(0, pets).map((owner, i) => { const k: Kith = { ...wildKith(KINDS[i], Math.max(2, lv - 1), rng), id: `p${i}`, name: `P${i}`, lull: false }; kith[k.id] = k; return { owner, id: k.id, name: k.name, look: "gl-thornpup", level: k.level, species: k.species, compat: 60 }; });
+  const eq: Equipped[] = ["rhea", ...FRIENDS.slice(0, friends)].slice(0, pets).map((owner, i) => { const k: Kith = { ...wildKith(KINDS[i], Math.max(2, lv + over), rng), id: `p${i}`, name: `P${i}`, lull: false }; kith[k.id] = k; return { owner, id: k.id, name: k.name, look: "gl-thornpup", level: k.level, species: k.species, compat: 60 }; });
   const s = createBattle({ ...base, units: [...base.units, ...companyUnits(base, FRIENDS.slice(0, friends), eq, lv)] }, book, rng, { rhea: lv }, {}, kith);
   s.spark = { stage: light, meter: 0, burst: 0, dizzy: false, hero: "rhea" }; setDifficulty(s, 1);
   const g = (): "good" | "none" => (rng() < good ? "good" : "none");
@@ -38,6 +38,14 @@ describe.skipIf(!GODLEE)("story fights at every party size", { timeout: 900000 }
     });
     expect.soft(early, "wins by nerve with over a third of the foes' health left").toBeLessThan(0.1); expect.soft(untouched / ends.length, "wins with nobody beaten").toBeLessThan(0.02);
     for (const j of [0, 2, 4, 6]) expect.soft(mean(t[j + 1].map((r) => r[0])), `critters never make it worse (${sizes[j][0]} friends)`).toBeGreaterThan(mean(t[j].map((r) => r[0])) - 0.04);
+  });
+  it("critters raised far above Lee in the League still leave him a fight, and are worth having raised", () => {
+    const late = AT.filter(([, lv]) => lv >= 7), rate = (f: number, p: number, good: number, over: number) => mean(late.map((a) => mean(Array.from({ length: N }, (_, i) => +won(a, f, p, good, i + 1, over).won))));
+    for (const [f, p] of [[0, 1], [1, 2], [2, 3], [3, 4]]) {
+      const [timed, even, careless] = [rate(f, p, 0.6, 10), rate(f, p, 0.6, -1), rate(f, p, 0, 10)];
+      if ((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.PARTY) console.log(`# ${f} friends, ${p} champions: timed ${(timed * 100).toFixed(0)}% (even-level critters ${(even * 100).toFixed(0)}%), no timing ${(careless * 100).toFixed(0)}%`);
+      expect.soft(timed, `${f} friends, timed`).toBeGreaterThan(even - 0.03); expect.soft(careless, `${f} friends, no timing`).toBeLessThan(0.9);
+    }
   });
   it("Story and Hard change the foes in every fight, even before Lee has any Light", () => {
     for (const id of ["gl-gulls", "gl-thornpups", "gl-road8c"]) {
