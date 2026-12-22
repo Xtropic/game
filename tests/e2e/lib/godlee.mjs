@@ -66,7 +66,7 @@ function player(page, name) {
   /** Everything a player can see is going on: the scene on top, open pages, and the story's own state. */
   const state = () => page.evaluate(() => {
     const l = window.__lull, t = l.game.scenes.top, s = l.scene(), e = l.explore();
-    return { top: t.id, page: s.shop.open ? "shop" : s.base.open ? "ledger" : s.menu.open ? "menu" : "", tab: s.base.open ? s.base.tab : -1, tile: s.feetTile(),
+    return { top: t.id, page: s.shop.open ? "shop" : s.base.open ? "ledger" : s.menu.open ? "menu" : "", tab: s.base.open ? s.base.tab : -1, menuTab: s.menu.open ? ["Quests", "Party", "Gear"][s.menu.tab] ?? "" : "", tile: s.feetTile(),
       map: e.map, stage: e.stage, dialog: e.dialog, choosing: e.choosing, busy: e.busy || (t.id === "explore" && s.world.renderable === false) /* the place's painting is still coming, and nobody can walk or talk until it has */, fading: e.fading, joining: e.joining, ended: e.ended, followers: e.followers };
   });
   const flags = () => page.evaluate(() => ({ ...window.__lull.game.flags }));
@@ -92,6 +92,10 @@ function player(page, name) {
       await tap("Enter"); await tap("Enter"); await tap("ArrowDown"); await tap("Enter");
       const f = await flags(); console.log(`  Kingdom page: wall ${f["kd.wall.lighthouse"] ?? 0}, guard ${f["kd.garrison.lighthouse"] ?? "nobody"}`);
       if (!(f["kd.wall.lighthouse"] >= 1)) fail("Nan's lesson: no wall was built at the lighthouse");
+    } else if (s.page === "menu" && s.menuTab === "Gear") { // Daddy's lesson on the ferry: Lee, his wrench's gadget part, the magnet head
+      await tap("Enter", 200); await tap("Enter", 200); await tap("Enter", 200);
+      const fitted = await page.evaluate(() => window.__lull.game.gear.rhea?.work); console.log(`  Gear page: ${fitted ?? "nothing"} on the wrench`);
+      if (fitted !== "gl-magnet") fail(`Daddy's lesson: the magnet head was not fitted (${fitted})`);
     } else if (s.page === "menu") { // the Party lesson: pick the friend who asked to come
       const who = await page.evaluate(() => window.__lull.scene().menu.members().findIndex((m) => window.__lull.game.flags[`recruited.${m.id}`] && !window.__lull.game.flags[`travels.${m.id}`]));
       if (who >= 0) { await moveTo(who, () => page.evaluate(() => window.__lull.scene().menu.i), "the Party page"); await tap("Enter"); }
