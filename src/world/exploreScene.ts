@@ -160,10 +160,10 @@ export class ExploreScene implements Scene, StoryHost {
   private glide: { t: number; dur: number; arc: number; who: { o: { x: number; y: number }; x: number; y: number; /** how far this one goes, if not as far as the rest (Lee lines himself up behind a crate) */ dx?: number; dy?: number }[]; dx: number; dy: number; ride: boolean; fly?: boolean; even?: boolean; done: () => void } | null = null;
   private shoving = 0; private landed: [number, number] | null = null; // which way a boat was going, till they are ashore
   /** A mine cart running along its track (the ride step). at: how far along it is, in pixels; eye: what the camera watches. */
-  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; float: boolean; soft: boolean; who: string; clack: number; jump?: [number, number]; done: () => void } | null = null;
+  private rail: { pts: [number, number][]; len: number[]; at: number; v: number; solo: boolean; float: boolean; soft: boolean; who: string; clack: number; jump?: [number, number]; turn?: boolean; done: () => void } | null = null;
   /** Seconds of shaking left after a cart lands. */ private jolt = 0;
   /** How far the picture is tipped over just now (a map that leans). */
-  private tilt = 0;
+  private tilt = 0; private tiltV = 0; private tiltTo = 0; private tiltMap = ""; private tiltAt = 0;
   private eye: { x: number; y: number; back: boolean } | null = null;
   /** After each slide on the ice, a breath before the next; which way the last one went; and when he last bumped. */
   private iceRest = 0; private iceAcross = false; private iceBump = 0;
@@ -359,6 +359,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.map = new WorldMap(withWorks(file, this.flags)); this.works = worksKey(this.flags);
     if (this.loaded) resetPlace(file, this.story.actors, this.flags); this.loaded = true; /* not when a saved game opens: his cart, raft or crate must be just where he left it, or he could be stranded */ this.slip = slippery(file); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.looking = null; this.front = null;
     this.atmos.setMap(this.map); if (id === "gl-garden" && !this.flags.glQanat) this.atmos.dry();
+    if (inRoom(id)) this.banner.text = ""; // the street's name stays outside
     if (id === "thornwick" && raidDue(this.flags)) setTimeout(() => this.raidNow(), 1500);
     if (file.world) { const m = this.map; m.closed = (tx, ty) => closedAt(m, tx, ty, this.flags); }
     else {
@@ -406,6 +407,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.ground.visible = false;
       this.world.addChildAt(place.under, this.world.getChildIndex(this.ground) + 1);
       this.world.addChildAt(place.over, this.world.getChildIndex(this.people) + 1);
+      this.world.addChildAt(place.lit, this.world.getChildIndex(this.overlay));
       for (const d of place.depth) this.people.addChild(d.view);
       if (this.roomBox()) place.under.addChildAt(new Graphics().rect(-2000, -2000, 6000, 6000).fill(0x16110e), 0); // the dark of the rest of the house, as far as the screen goes
       { const b = this.roomBox(); if (b) place.carryWalls(b); }
@@ -449,7 +451,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.map.apply(on); if (this.floods.show(this.map, on)) sfx.water();
     if (this.beams.show((f.beams ?? []).filter((q) => holds(q.when, this.where())), f.id)) FUNNY.ding?.();
     if (this.winds.show((f.winds ?? []).filter((q) => holds(q.when, this.where())), this.windMap !== f.id)) FUNNY.wind(); this.windMap = f.id;
-    this.painted?.setSome((c) => holds(c, this.where())); this.atmos.lit((f.lights ?? []).filter((l) => holds(l.when, this.where())));
+    this.painted?.setSome((c) => holds(c, this.where()), (k) => Number(this.flags[k] ?? 0)); this.atmos.lit((f.lights ?? []).filter((l) => holds(l.when, this.where())));
     if (!f.states?.length) return;
     const p = this.player, stuck = (x: number, y: number) => this.map.boxBlocked(x + BOX.ox, y + BOX.oy, BOX.w, BOX.h) || this.blockedByActor(x + BOX.ox, y + BOX.oy);
     if (!stuck(p.x, p.y)) return;
@@ -555,6 +557,19 @@ export class ExploreScene implements Scene, StoryHost {
     const info = REGIONS[r]; if (!info) return;
     if (info.kind === "hidden" && !this.flags[`found.${r}`]) { this.flags[`found.${r}`] = true; this.drawFog(); this.showBanner(`You have found ${info.name}\n${info.biome}`); this.save("auto"); }
     else this.showBanner(`${info.name}\n${info.biome}`);
+  }
+
+  /** God Lee: the house Lee is standing in front of, by the name of the room behind its door (and whether it's a shop). */
+  private houseBy(fx: number, fy: number): { name: string; x: number; y: number } | null {
+    const id = this.map.file.id; if (!GODLEE || inRoom(id) || this.runner.busy || this.banner.text) return null;
+    let best: { name: string; x: number; y: number } | null = null, near = TILE * 1.9;
+    for (const st of this.story.steps) {
+      if (st.map !== id) continue; const g = st.do[0]; if (!g || !("goto" in g) || !inRoom(g.goto.map)) continue;
+      const d = Math.hypot(st.at[0] * TILE + 8 - fx, (st.at[1] + 1) * TILE + 4 - fy); if (d >= near) continue;
+      const shop = this.story.actors.some((a) => a.map === g.goto.map && (a as Actor & { trader?: boolean }).trader);
+      near = d; best = { name: (this.maps[g.goto.map]?.name ?? "") + (shop ? " (shop)" : ""), x: st.at[0] * TILE + 8, y: st.at[1] * TILE };
+    }
+    return best;
   }
 
   private showBanner(text: string): void { this.banner.text = text; this.bannerTime = 3.2; }
@@ -1001,7 +1016,19 @@ export class ExploreScene implements Scene, StoryHost {
     this.refresh();
   }
 
-  battle(id: string, done: () => void): void { this.startBattle(id, done, BATTLES[id]?.practice ? done : undefined); }
+  battle(id: string, done: () => void): void {
+    if (this.flags[`beaten.${id}`]) { delete this.flags[`beaten.${id}`]; this.toast("Lee has already won this one."); setTimeout(done, 400); return; }
+    const purse = this.game.coin, practice = BATTLES[id]?.practice;
+    this.startBattle(id, () => { if (!practice && !id.startsWith("gl-wild-") /* the treat for a calmed critter comes after the fight */) this.keepWin(id, this.game.coin - purse); done(); }, practice ? done : undefined);
+  }
+  /** A fight won part-way through a scene goes into the save from before the scene, so closing the game in the talk that
+   *  follows never means fighting it again: the scene plays from its start, and goes straight past the fight. */
+  private keepWin(id: string, coin: number): void {
+    const d = this.game.saves.read("auto"); if (!d) return;
+    const { version: _v, savedAt: _s, ...was } = d, kith = { ...was.kith };
+    for (const k of Object.keys(kith)) if (this.game.kith[k]) kith[k] = structuredClone(this.game.kith[k]);
+    this.game.saves.write("auto", { ...was, playSeconds: this.game.playSeconds, flags: { ...was.flags, [`beaten.${id}`]: true, [`won.${id}`]: true }, coin: was.coin + coin, party: { ...this.game.party }, kith });
+  }
   /** The Warden column reaches Thornwick: the alarm, then the battle. Waits for a quiet moment. */
   private raidNow(): void {
     if (!raidDue(this.flags) || this.map.file.id !== "thornwick") return;
@@ -1506,6 +1533,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && this.toastLabel.text && this.toastLabel.visible) this.objBack.roundRect(ox - 2, this.toastLabel.y - 6, this.toastLabel.width + 20, this.toastLabel.height + 12, 8).fill({ color: 0x120c08, alpha: 0.55 });
     if (GODLEE && this.wounds.text && this.wounds.visible) this.objBack.roundRect(ox - 2, this.wounds.y - 6, this.wounds.width + 20, this.wounds.height + 12, 8).fill({ color: 0x120c08, alpha: 0.55 });
     if (GODLEE && this.menuButton.visible) this.objBack.roundRect(this.menuButton.x - 8, this.menuButton.y - 5, this.menuButton.width + 16, this.menuButton.height + 10, 8).fill({ color: 0x120c08, alpha: 0.55 });
+    // place names too: pale letters can't be read on sand, snow or cloud
+    if (GODLEE) for (const l of [this.banner, this.placeLabel]) if (l.text) this.objBack.roundRect(l.x - l.width / 2 - 10, l.y - l.height * l.anchor.y - 6, l.width + 20, l.height + 12, 8).fill({ color: 0x120c08, alpha: 0.62 * l.alpha });
     if (!goal) return;
     const [fx, fy] = this.feetTile(), dx = goal[0] - fx, dy = goal[1] - fy, near = Math.abs(dx) + Math.abs(dy) <= 1;
     const cx = ox + 18, cy = oy + 4 + Math.min(this.objective.height, 18) / 2 + 1, r = 11;
@@ -1561,7 +1590,7 @@ export class ExploreScene implements Scene, StoryHost {
     const who = [p, ...(boat ? [boat.sprite] : [])].map((o) => ({ o, x: o.x, y: o.y }));
     if (ride) for (const f of this.followers) f.sprite.visible = false; // squeezed in beside him
     if (fly) FUNNY.wind(); else if (how === "bounce") sfx.boing(); else if (how === "slide") sfx.slide(); else if (!ride) sfx.swing();
-    this.glide = { t: 0, dur: ride ? Math.max(0.6, far / 52) : fly ? Math.max(0.9, far / 70) : how === "bounce" ? Math.max(0.65, far / 95) : how === "slide" ? Math.max(0.3, far / 135) : Math.max(0.35, far / 90), arc: ride || how === "slide" ? 0 : fly ? 16 : how === "bounce" ? 30 : 9, who, dx, dy, ride: !!ride, fly, done };
+    this.glide = { t: 0, dur: ride ? Math.max(0.6, far / 52) : fly ? Math.max(0.9, far / 70) : how === "bounce" ? Math.max(0.65, far / 95) : how === "slide" ? Math.max(0.3, far / 135) : Math.max(0.35, far / 90), arc: ride || how === "slide" ? 0 : fly ? 16 + Math.max(0, far - 200) * 0.12 : how === "bounce" ? 30 : 9, who, dx, dy, ride: !!ride, fly, done };
   }
   /** Walking into something he can shove: after a moment's push it slides one tile, and Lee with it. */
   private shove(ax: number, ay: number, dt: number): void {
@@ -1603,10 +1632,10 @@ export class ExploreScene implements Scene, StoryHost {
   /** The camera slides away to show Lee what he has just done, then comes back to him. */
   lookAt(x: number, y: number, secs: number, done: () => void, stay = false): void { this.eye = { x: x * TILE + 2, y: y * TILE - 2, back: false }; this.looking = { t: secs, stay, done }; }
   /** Runs a cart along a path of tiles: quick on the straight, slowing for the end, Lee and Charlee peering over the front. */
-  roll(who: string, path: [number, number][], solo: boolean, done: () => void, float = false, jump?: [number, number], soft = false): void {
+  roll(who: string, path: [number, number][], solo: boolean, done: () => void, float = false, jump?: [number, number], soft = false, turn = false): void {
     const pts = path.map(([x, y]) => [x * TILE + 2, y * TILE - 2] as [number, number]), len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     if (!solo) for (const f of this.followers) f.sprite.visible = f.id === "ash";
-    this.rail = { pts, len, at: 0, v: 14, solo, who, clack: 0, float, soft, jump, done }; if (float) sfx.water(); else if (!soft) FUNNY.clank();
+    this.rail = { pts, len, at: 0, v: 14, solo, who, clack: 0, float, soft, jump, turn, done }; if (float) sfx.water(); else if (!soft) FUNNY.clank();
   }
   private rollOn(dt: number): void {
     if (this.painted && !this.painted.ready && this.world.renderable === false) return; // a ride on a new map waits for its picture
@@ -1629,11 +1658,15 @@ export class ExploreScene implements Scene, StoryHost {
   private glideOn(dt: number): void {
     const g = this.glide!; g.t = Math.min(g.dur, g.t + dt); const k = g.ride || g.even ? g.t / g.dur : 0.5 - 0.5 * Math.cos((g.t / g.dur) * Math.PI);
     for (const w of g.who) { if ((w.o as Partial<Sprite>).destroyed) continue; w.o.x = w.x + (w.dx ?? g.dx) * k; w.o.y = w.y + (w.dy ?? g.dy) * k - g.arc * Math.sin(k * Math.PI); }
-    if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
+    if (g.fly) { this.trail = []; for (const f of this.followers) { f.sprite.x = this.player.x + (g.dx < 0 ? -15 : 15); f.sprite.y = this.player.y + (isBeast(f.look) ? 6 : 0); } } // whoever is with him flies too, hanging on beside him
+    else if (g.ride) this.trail = []; else this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
+    if (!g.ride) for (const o of [this.player.sprite, ...this.followers.map((f) => f.sprite)]) { // his shadow stays on the ground, small and faint, while he's up in the air
+      const sh = this.figs.get(o)?.view.children[0], up = g.t < g.dur ? Math.sin(k * Math.PI) : 0; if (sh) { sh.y = Math.min(32, g.arc + (g.fly ? 14 : 0)) * up; sh.alpha = 0.8 - 0.15 * up; }
+    }
     if (g.t < g.dur) return;
     this.glide = null; if (g.ride) { this.landed = [Math.sign(Math.round(g.dx / TILE)), Math.sign(Math.round(g.dy / TILE))]; for (const f of this.followers) { f.sprite.x = this.player.x; f.sprite.y = this.player.y; f.sprite.visible = true; } }
     else if (this.landed) { const [lx, ly] = this.landed; this.landed = null; this.trail = []; for (const f of this.followers) { f.sprite.x = this.player.x + lx * 15; f.sprite.y = this.player.y + (lx ? 2 : ly * 14); } } // off the boat: they land on the bank with him, not in the water
-    this.lastTile = this.tileKey(); if (g.ride) this.refresh(); if (g.fly) this.beside(); this.settled = !!this.map.file.states; g.done(); // whatever waits where he lands starts at once
+    this.lastTile = this.tileKey(); if (g.ride) this.refresh(); if (g.fly || g.arc === 30) this.beside(); this.settled = !!this.map.file.states; g.done(); // whatever waits where he lands starts at once
   }
 
   /** After a flight whoever is with Lee comes down next to him, on ground, not trailing back over the gap. */
@@ -1738,7 +1771,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.flags.opened && this.flags.stage === this.story.start.stage && this.story.scripts.opening && !this.runner.busy) { this.flags.opened = true; this.runner.run([{ run: "opening" }]); }
     const inp = this.game.input;
     if (this.map.file.world) { const k = this.accessKey(); if (k !== this.openKey) { this.openKey = k; this.drawFog(); } }
-    if (this.toastTime > 0) { this.toastTime -= dt; if (this.toastTime <= 0) this.toastLabel.text = ""; }
+    if (this.toastTime > 0) { this.toastTime -= dt; this.toastLabel.y = Math.max(56, this.objective.visible && this.objective.text ? this.objective.y + this.objective.height + 12 : 56); if (this.toastTime <= 0) this.toastLabel.text = ""; }
     if (this.bannerTime > 0) { this.bannerTime -= dt; this.banner.alpha = Math.min(1, this.bannerTime / 0.6); if (this.bannerTime <= 0) this.banner.text = ""; }
     this.drawNeedle(); this.drawPaws();
     this.player.moving = false;
@@ -1903,7 +1936,10 @@ export class ExploreScene implements Scene, StoryHost {
       const h = this.bound; if (h) { h.t += dt; if (h.t >= h.d) this.bound = null; }
       for (const n of this.shown) { let [fx, fy] = feetOf(n.sprite.x, n.sprite.y);
         if (h && h.id === n.a.id && h.t < h.d) { const k = h.t / h.d, hops = Math.max(2, Math.round(Math.hypot(h.dx, h.dy) / 40)); fx += h.dx * (1 - k); fy += h.dy * (1 - k) - Math.abs(Math.sin(k * Math.PI * hops)) * 14; } // bounding along to its new place
-        place(n.sprite, n.a.look, fx, fy, "down", false); if (n.a.deck) depth[depth.length - 1].k = fy - 18; /* what he stands on is always behind him */ }
+        place(n.sprite, n.a.look, fx, fy, "down", false);
+        const ball = this.figs.get(n.sprite) as (PaintFig & { over?: boolean }) | undefined, rolls = !!this.rail?.turn && this.rail.who === n.a.id; // a ball turns over as it rolls, about its own middle, and never leaves its groove
+        if (ball && (rolls || ball.over)) { const r = this.rail, hh = (ball.hpx ?? 16) / 2; let i = 1; if (r) while (i < r.len.length - 1 && r.len[i] < r.at) i++; const a = rolls && r ? (r.at / hh) * (r.pts[i] && r.pts[i][0] < r.pts[i - 1][0] ? -1 : 1) : 0; ball.over = rolls; ball.body.rotation = a; ball.body.position.set(-Math.sin(a) * hh, (Math.cos(a) - 1) * hh); }
+        if (n.a.deck) depth[depth.length - 1].k = fy - 18; /* what he stands on is always behind him */ }
       for (const d of this.painted.depth) depth.push({ o: d.view, k: d.feet });
     }
     depth.sort((a, b) => a.k - b.k).forEach((d, i) => { if (d.o.parent === this.people) this.people.setChildIndex(d.o, i); });
@@ -1925,7 +1961,9 @@ export class ExploreScene implements Scene, StoryHost {
     this.world.x = -Math.round(cx * this.zoom); this.world.y = -Math.round(cy * this.zoom); if (this.jolt > 0) { this.jolt -= 1 / 60; this.world.y += Math.round(Math.sin(this.jolt * 70) * this.jolt * 14); }
     const leans = this.map.file.leans; // aboard a ship that leans, the picture tips with her, about the middle of the screen (and a touch bigger, so no corner shows)
     if (leans || this.tilt) {
-      const to = leans ? (Number(this.flags[leans] ?? 0) - 1) * 0.026 : 0; this.tilt = leans ? this.tilt + (to - this.tilt) * Math.min(1, 0.05) : 0;
+      const to = leans ? (Number(this.flags[leans] ?? 0) - 1) * 0.04 : 0; if (this.tiltMap !== this.map.file.id) { this.tiltMap = this.map.file.id; this.tilt = this.tiltTo = to; this.tiltV = 0; } if (to !== this.tiltTo) { this.tiltTo = to; this.jolt = 0.5; }
+      if (!leans) this.tilt = this.tiltV = 0; else for (let left = Math.min(t - this.tiltAt, 0.25); left > 0; left -= 1 / 60) { this.tiltV += ((to - this.tilt) * 30 - this.tiltV * 5.5) / 60; this.tilt += this.tiltV / 60; } // over she goes, a little too far, and settles
+      this.tiltAt = t;
       const r = this.tilt, k = 1 + Math.abs(r) * 1.9, mx = this.game.width / 2, my = this.game.height / 2, dx = (this.world.x - mx) * k, dy = (this.world.y - my) * k;
       this.world.rotation = r; this.world.scale.set(this.zoom * k); this.world.position.set(mx + dx * Math.cos(r) - dy * Math.sin(r), my + dx * Math.sin(r) + dy * Math.cos(r));
     }
@@ -1988,6 +2026,8 @@ export class ExploreScene implements Scene, StoryHost {
         else { this.placeLabel.x = (near.pl.x * TILE + 8 - Math.round(cx)) * this.zoom; this.placeLabel.y = (near.pl.y * TILE - 2 - Math.round(cy)) * this.zoom; }
       }
     }
+    const house = this.houseBy(p.x + 6, p.y + 12);
+    if (house) { this.placeLabel.text = house.name; this.placeLabel.x = (house.x - Math.round(cx)) * this.zoom; this.placeLabel.y = (house.y - 27 - Math.round(cy)) * this.zoom; }
   }
 
   /** Draws the world in 3D when it is switched on (the default) and the browser can. Returns false to fall back to 2D. */

@@ -91,6 +91,13 @@
   },
   {
    "when": {
+    "flag": "humdrum.out",
+    "not": "humdrum.done"
+   },
+   "text": "WHEEEEEE!"
+  },
+  {
+   "when": {
     "not": "humdrum.plug"
    },
    "text": "Roll the mossy boulder into the hole on the left, to stop the draught.",

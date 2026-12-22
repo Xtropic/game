@@ -59,7 +59,7 @@
    ],
    "kith": true,
    "name": "Ember moth",
-   "look": "gl-gloamer:#ffa03c",
+   "look": "uk-moth",
    "skills": [
     "nip",
     "c.glim"
@@ -77,7 +77,7 @@
    ],
    "kith": true,
    "name": "Ember moth",
-   "look": "gl-gloamer:#ffa03c",
+   "look": "uk-moth",
    "skills": [
     "nip",
     "c.glim"
@@ -95,7 +95,7 @@
    ],
    "kith": true,
    "name": "Queen moth",
-   "look": "gl-gloamer:#ffa03c",
+   "look": "uk-moth",
    "skills": [
     "nip",
     "c.glim"

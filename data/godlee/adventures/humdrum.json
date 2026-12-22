@@ -69,10 +69,11 @@
   "humdrum-painter",
   "humdrum-zimba5"
  ],
+ "faraway": [],
  "from": [
   "gl-kitemeadow"
  ],
- "music": "gl-mystery",
+ "music": "gl-cloudspire-soft",
  "tunes": {},
  "goal": "humdrum.done",
  "level": null,

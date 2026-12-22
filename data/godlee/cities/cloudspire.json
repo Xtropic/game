@@ -201,6 +201,7 @@
   "cloudspire-out2",
   "cloudspire-out3"
  ],
+ "faraway": [],
  "from": [
   "gl-cloudspire",
   "gl-terraces",

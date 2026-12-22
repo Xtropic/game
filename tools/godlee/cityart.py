@@ -20,7 +20,7 @@ PROPS = os.environ.get("GODLEE_PROPS") or next((p for p in ("/mnt/project-files/
 STOREY = {"cloudspire/cut_house3": (.505, .68), "clanghammer/millhouse": (.56, .74), "frostmoor/storehouse": (.545, .70)}
 
 
-PATCHES = {"puddlebrook/fishmarket": [(.80, 0, .96, .24), (0, .10, .30, .50), (.04, .78, .30, 1), (.84, .74, 1, .9)], "puddlebrook/watermill": [(0, .78, .30, .97), (.66, 0, .8, .06)], "tidewhistle/belltower": [(.08, .365, .21, .44)],
+PATCHES = {"puddlebrook/fishmarket": [(.80, 0, .96, .24), (0, .10, .30, .50), (.04, .78, .30, 1), (.84, .74, 1, .9)], "puddlebrook/watermill": [(0, .42, .07, .56), (0, .78, .30, .97), (.66, 0, .8, .06)], "tidewhistle/belltower": [(.08, .365, .21, .44)],
            "tidewhistle/house_a": [(.955, .5, 1, .62), (.09, .1, .16, .16)], "tidewhistle/house_b": [(.905, .66, 1, .83), (.925, .28, 1, .5)], "tidewhistle/house_c": [(.80, .395, .90, .60), (.90, .30, 1, .42)], "lighthouse/keeper_cottage": [(.895, .29, .96, .50)]}
 SLABS = {"lighthouse/keeper_cottage": [(0, .84, .25, 1)]}  # a corner of blue ground left on
 # where the roof is, as shares of the picture, for the ones whose eaves slope
@@ -53,6 +53,9 @@ def cut(spec):
     for x0, y0, x1, y1 in SLABS.get(name, ()):
         H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; m = b[..., 2] > b[..., 0] + 8; b[..., 3][ndi.binary_dilation(m, iterations=2)] = 0
     if name == "tidewhistle/belltower": a[: int(a.shape[0] * .065)] = 0  # just the dome
+    if name == "tidewhistle/belltower":  # planks behind the bell, where a scrap was cut away
+        H, W = a.shape[:2]; y0, y1, x0, x1 = int(.355 * H), int(.45 * H), int(.09 * W), int(.215 * W); b = a[y0:y1, x0:x1]; g = b[..., :3]; odd = (b[..., 3] < 250) | (g[..., 1] > g[..., 0] - 22) & (g.max(-1) > 60)
+        m = ndi.binary_dilation(odd, iterations=4); wood = np.array([np.median(r[~k], 0) if (~k).sum() > 4 else (0, 0, 0) for r, k in zip(g, m)]); wood[wood.sum(-1) < 30] = (116, 72, 44); b[m, :3] = np.broadcast_to(wood[:, None], g.shape)[m]; b[m, 3] = 255
     if name in ("lighthouse/keeper_cottage", "gloam/house"):  # scraps of its old background, under the right eave and along its left foot
         H, W = a.shape[:2]; yy, xx = np.mgrid[0:H, 0:W]; low, blue = a[..., :3].min(-1), a[..., 2] - a[..., 0]
         lab, n = ndi.label((low > 214) & (xx > W * .84) & (yy > H * .2) & (yy < H * .48)); big = [i for i in range(1, n + 1) if (lab == i).sum() > 40]
@@ -78,7 +81,10 @@ def cut(spec):
     if name == "clanghammer/enginehall": yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]; a[..., 3][ndi.binary_dilation((a[..., 2] - a[..., 0] > 10) & (yy > a.shape[0] * .6) & (xx < a.shape[1] * .16), iterations=2)] = 0  # a sliver of its old background
     if "roof" in o and name in ROOFS:
         k = Image.new("L", (a.shape[1], h), 0); ImageDraw.Draw(k).polygon([(x * a.shape[1], y * h) for x, y in ROOFS[name]], fill=255); k = (np.asarray(k.filter(ImageFilter.GaussianBlur(5))) / 255)[..., None]; rgb = rgb * (1 - k) + rgb * _hex(o["roof"]) / 190 * k
-    elif "roof" in o and not name.startswith(("gloam/", "clanghammer/brickhouse", "greyford/farmhouse", "lighthouse/keeper")): k = np.clip((.46 - np.arange(h) / h) / .20, 0, 1)[:, None, None]; rgb = rgb * (1 - k) + rgb * _hex(o["roof"]) / 190 * k  # fades out down the eaves: a hard edge would show as a line
+    elif "roof" in o and ("snow" in o or not name.startswith(("gloam/", "clanghammer/brickhouse", "greyford/farmhouse", "lighthouse/keeper"))): k = np.clip((.46 - np.arange(h) / h) / .20, 0, 1)[:, None, None]; rgb = rgb * (1 - k) + rgb * _hex(o["roof"]) / 190 * k  # fades out down the eaves: a hard edge would show as a line
+    if "snow" in o:  # winter: the grass and flowers round its foot are under snow
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; k = ((g > b * 1.18) & (g > r * .93) & (sat > .22) & ((np.arange(h) > h * .62)[:, None])).astype(np.float32); k = np.clip(ndi.gaussian_filter(ndi.binary_dilation(k > 0, iterations=3).astype(np.float32), 1.5), 0, 1)[..., None]
+        v = 205 + 45 * np.clip(rgb.mean(-1, keepdims=True) / 150, 0, 1); rgb = rgb * (1 - k) + v * np.array([.96, .98, 1.0]) * k
     a[..., :3] = np.clip(rgb, 0, 255)
     im = Image.fromarray(a.astype(np.uint8), "RGBA")
     return ImageOps.mirror(im) if o.get("flip") else im
@@ -810,12 +816,14 @@ def under(im, raw, city, A, PX, rock, cloud=None):
     for y in range(-A, th + A):  # stairs: lit treads, dark risers, carrying on past the map's edge
         for x in range(-A, tw + A):
             if at(x, y) != "steps": continue
-            S1, S0, S2 = map(tuple, city.get("stair", ((sr, sg, sb), dk, (222, 214, 200)))); tint = lambda c, v: tuple(int(q + v) for q in c)  # treads, risers, lit edges: grey stone unless the district says stair=(...)
+            S1, S0, S2 = map(tuple, city.get("stair", ((sr, sg, sb), dk, (min(255, sr + 42), min(255, sg + 44), min(255, sb + 46))))); tint = lambda c, v: tuple(int(q + v) for q in c)  # treads, risers, lit edges: grey stone unless the district says stair=(...)
             X, Y = (x + A) * PX, (y + A) * PX; across = any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in city.get("sideways", []))
             for i in range(4):
                 o = i * PX / 4; v = int(r.integers(-7, 8))
-                if across: d.rectangle((X + o, Y, X + o + PX / 4, Y + PX), fill=tint(S1, v - 6)); d.rectangle((X + o, Y, X + o + PX * .06, Y + PX), fill=S0)
+                if across: d.rectangle((X + o, Y, X + o + PX / 4, Y + PX), fill=tint(S1, v - 6)); d.rectangle((X + o, Y, X + o + PX * .09, Y + PX), fill=S0); d.line((X + o + PX * .11, Y, X + o + PX * .11, Y + PX), fill=S2, width=4)
                 else: d.rectangle((X, Y + o, X + PX, Y + o + PX / 4), fill=tint(S1, v)); d.rectangle((X, Y + o + PX * .18, X + PX, Y + o + PX / 4), fill=S0); d.line((X, Y + o + 2, X + PX, Y + o + 2), fill=S2, width=3)
+            for dy, oy in ((-1, -6), (1, PX - 8)):  # low walls beside a flight that runs sideways
+                if across and at(x, y + dy) != "steps": d.rectangle((X, Y + oy, X + PX, Y + oy + 14), fill=S0); d.rectangle((X, Y + oy, X + PX, Y + oy + 8), fill=tint(S1, 20))
             for dx, ox in ((-1, 0), (1, PX - 8)):
                 if not across and at(x + dx, y) != "steps": d.rectangle((X + ox, Y, X + ox + 8, Y + PX), fill=(84, 74, 66))
     return im
@@ -848,7 +856,7 @@ def join(mid, ways, stairs=(), things=(), src=None, stone=False, rims=False, sof
             x0, y0, x1, y1 = box(b[:4]); s = np.asarray(im.crop(box(b[4] if len(b) > 4 else src)).convert("RGB")); X0, Y0, X1, Y1 = x0, y0, x1, y1; x0, y0, x1, y1 = max(0, x0 - int(k)), max(0, y0 - int(k)), min(im.width, x1 + int(k)), min(im.height, y1 + int(k)); t = np.concatenate([s, s[:, ::-1]], 1); t = np.concatenate([t, t[::-1]], 0)  # at its own size, so its stones match the rest
             t = np.tile(t, ((y1 - y0) // t.shape[0] + 1, (x1 - x0) // t.shape[1] + 1, 1))[: y1 - y0, : x1 - x0]
             m[Y0:Y1, X0:X1] = 1; tex[y0:y1, x0:x1] = t  # stones a little past the edge, so it can wander
-        wob = ndi.gaussian_filter(r.standard_normal(m.shape), k * .12); m = ndi.gaussian_filter(m, k * soft);         rock = np.asarray(im.convert("RGB")).astype(np.float32); m = np.clip((ndi.gaussian_filter(m, k * .10) + wob / wob.std() * .24 - .5) * 5 + .5, 0, 1); m = ndi.gaussian_filter(m, 1.6) * (tex.sum(-1) > 0)
+        wob = ndi.gaussian_filter(r.standard_normal(m.shape), k * .12); m = ndi.gaussian_filter(m, k * soft);         rock = np.asarray(im.convert("RGB")).astype(np.float32); m = np.clip((ndi.gaussian_filter(m, k * .10) + wob / wob.std() * (.24 if soft < .1 else .07) - .5) * 5 + .5, 0, 1); m = ndi.gaussian_filter(m, 1.6) * (tex.sum(-1) > 0)
         dark = ndi.gaussian_filter((ndi.gaussian_filter(rock, (k * .1, k * .1, 0)).mean(-1) < 100).astype(np.float32), k * .1)  # rock beside it: an inked edge and a shadow, as round the rest of the town
         tex = tex * (1 - .45 * np.clip(dark * 1.6, 0, 1) * (1 - np.clip((m - .5) * 2, 0, 1)))[..., None]; ink = (np.clip(1 - np.abs(m - .5) * 2.6, 0, 1) * np.clip(dark * 2.2 - .3, 0, 1))[..., None]
         im = Image.fromarray(np.clip((rock * (1 - m[..., None]) + tex * m[..., None]) * (1 - ink) + np.array([34, 28, 28]) * ink, 0, 255).astype(np.uint8)).convert("RGBA")
@@ -987,7 +995,7 @@ def people(figs, name="folk", tall=None):
     """Dresses painted figures in new colours, all on one sheet (<name>-folk.webp: the game's page may hold only 512 files),
     and lists them in public-godlee/painted/index.json (and their legs in rig.json).
     figs: {new look: dict(of=existing look, hue=degrees, light=1.0, h=height in tiles, src=a cut-out elsewhere, made=a thing
-    drawn here, crop=only the top share of it, head=share of the height left alone, skinhue=(from, to) degrees that are skin, inside the boxes skinat=[(x0, y0, x1, y1), ...] (shares of the picture), skin=how bright skin is, still=no walking legs, battle=a recruit, who
+    drawn here, crop=only the top share of it, head=share of the height left alone, skinhue=(from, to) degrees that are skin, inside the boxes skinat=[(x0, y0, x1, y1), ...] (shares of the picture), skin=how bright skin is, still=no walking legs, boots=(colour, where they start), battle=a recruit, who
     keeps a picture of their own for the join card and the battle line; or for something drawn here, how it stands there:
     battle=dict(rig="beast", h=26, left=True)); fights=True if it is only ever seen in a fight}.
     new=True: dressed by dress() instead, which finds their skin by their own face and has hats, hair colours and beards.
@@ -1016,9 +1024,12 @@ def people(figs, name="folk", tall=None):
             a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255)
             if o.get("tint"):  # grey clothes have no colour to turn: dye them
                 g = np.where(skin | (sat > .22), 0, 1.0); g[: int(a.shape[0] * o.get("head", .19))] = 0; g = ndi.gaussian_filter(g, .8)[..., None]; a[..., :3] = a[..., :3] * (1 - g) + np.clip(rgb.mean(-1, keepdims=True) * _hex(o["tint"]) / 128, 0, 255) * g
+            if o.get("boots"):  # warm felt boots over bare legs and sandals: (rrggbb, how far down they start)
+                y = int(a.shape[0] * o["boots"][1]); q = a[y:, :, :3]; l = q.mean(-1, keepdims=True); a[y:, :, :3] = np.where(l < 58, q, np.clip(_hex(o["boots"][0]) * np.clip(.62 + l / 480, .7, 1.15), 0, 255))
             if o.get("grey"): y0, y1 = (int(v * a.shape[0]) for v in o["grey"]); c = a[y0:y1, :, :3]; m = (np.clip((c.max(-1) - c.min(-1) - 95) / 40, 0, 1) * np.clip((c[..., 0] - c[..., 1] - 45) / 30, 0, 1))[..., None]; a[y0:y1, :, :3] = c * (1 - m) + np.clip(c.mean(-1, keepdims=True) * 1.15 + 62, 0, 255) * m  # red hair or beard, gone grey
             im = Image.fromarray(a.astype(np.uint8), "RGBA")
             if o.get("wear"): im = hat(im, *(o["wear"] if isinstance(o["wear"], tuple) else (o["wear"],)))
+            if o.get("flip") and not legs: im = ImageOps.mirror(im)  # an animal, facing the other way
         if o.get("extra") == "sash":  # the Deputy Mayor's
             W, H = im.size; q = Image.new("RGBA", (W * 3, H * 3), (0, 0, 0, 0)); ImageDraw.Draw(q).line([(W * 3 * a, H * 3 * b) for a, b in ((.40, .33), (.40, .42), (.36, .52), (.29, .60), (.21, .64))], fill=(196, 44, 48, 255), width=int(W * .17), joint="curve"); ImageDraw.Draw(q).line([(W * 3 * a, H * 3 * b) for a, b in ((.40, .33), (.40, .42), (.36, .52), (.29, .60), (.21, .64))], fill=(240, 200, 84, 255), width=int(W * .035), joint="curve")
             q = q.resize((W, H), Image.LANCZOS); q.putalpha(Image.fromarray((np.asarray(q)[..., 3] * (np.asarray(im)[..., 3] > 128)).astype(np.uint8))); im.alpha_composite(q)

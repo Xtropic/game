@@ -42,6 +42,10 @@ async function boot(): Promise<void> {
   if (saved?.place.map === "ostrel") { const at = fromOldWorld(saved.place.x, saved.place.y, MAPS); if (at) saved.place = at; }
   const going = !!(saved && saved.flags.stage);
   if (saved && going) { game.playSeconds = saved.playSeconds; game.flags = { ...saved.flags }; game.party = { ...saved.party }; game.gear = { ...saved.gear }; game.coin = saved.coin; game.kith = { ...game.kith, ...saved.kith }; }
+  game.flags.gid ??= String(Date.now()); // which game this is, so an older copy of it is known from a different game
+  // opened twice: the tab left behind starts again from the newer save instead of writing over it
+  const again = (): void => { if (vault.overtaken && !document.hidden) { game.leaving = true; location.reload(); } };
+  vault.onOvertaken = again; document.addEventListener("visibilitychange", again); window.addEventListener("focus", again);
   // a place that's gone from the game (or won't open) puts Lee back in the village, with everything he has
   const home = GODLEE && going ? { map: "gl-puddlebrook" } : undefined;
   let scene = new ExploreScene(STORY, MAPS, saved && going && MAPS[saved.place.map] ? saved.place : home);

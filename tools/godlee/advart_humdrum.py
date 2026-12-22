@@ -228,32 +228,12 @@ def hdheather(im, d, k, col="c060b0"):
     for i in range(70): x = r.uniform(.12, 1.48); h = r.uniform(.25, .7) * (1 - abs(x - .8) * .7); q.line(_p(k, (x, .84), (x + r.uniform(-.08, .08), .84 - h)), fill=(84, 112, 66), width=5); [q.ellipse(_rect(k, x - .035, .84 - h + j * .07, x + .035, .9 - h + j * .07), fill=tuple(int(min(255, v * r.uniform(.8, 1.3))) for v in c)) for j in range(4)]
 
 
-def _woolly(im, k, x, y, w, deep=1.):
-    """One of the mountain's own beasts: a soft slate-blue coat, cream horns and face left as they are."""
-    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); _figure(lay, k, "battle/gl-bellower.webp", x, y, w); a = np.asarray(lay).astype(np.float32).copy(); rgb = a[..., :3]; lum = rgb.mean(-1, keepdims=True); H = a.shape[0]; yy, xx = np.mgrid[0:H, 0:a.shape[1]].astype(np.float32); X, Y = (xx / k - x) / w, (yy / k - y) / w
-    horn = ((X - .14) ** 2 / .16 ** 2 + (Y - .10) ** 2 / .13 ** 2 < 1) | ((X - .47) ** 2 / .13 ** 2 + (Y - .12) ** 2 / .16 ** 2 < 1); horn &= (rgb[..., 0] - rgb[..., 2] > 62) & (lum[..., 0] < 182); eye = (X - .33) ** 2 + (Y - .42) ** 2 < .055 ** 2
-    new = lum * np.array((.62, .76, 1.02)) + np.array((14, 18, 26)); new = new * deep; keep = (horn | eye)[..., None]; a[..., :3] = np.clip(np.where(keep, rgb, new), 0, 255); im.alpha_composite(Image.fromarray(a.astype(np.uint8)))
-
-
-@thing(4.2, 4.9)
-def hdthrum(im, d, k, _="1"): _woolly(im, k, .1, .1, 4.0, .86)  # the voice of the mountain
-
-
-@thing(4.2, 4.9)
-def hdhullo(im, d, k, _="1"): _woolly(im, k, .1, .1, 4.0, 1.12)
-
-
 @thing(.3, 2.2)
 def hdpost(im, d, k, _="1"): _box(im, k, .06, .06, .24, 2.16, (150, 104, 62), .05)  # holds up a washing line
 
 
 @thing(3, 3.1)
 def hdpardon(im, d, k, _="1"):  # a small lilac hushwing, wound up in blue wool
-    _figure(im, k, "battle/canopy-glider.webp", .1, .02, 2.7, tint=(150, 124, 214, .72)); r = np.random.default_rng(6); q = ImageDraw.Draw(im)
-    for i in range(15): a = r.uniform(-.5, .5); x, y, w, h = 1.42 + r.uniform(-.18, .18), 1.5 + (i - 7) * .1, r.uniform(.5, .72), r.uniform(.12, .24); [q.arc(_rect(k, x - w, y - h, x + w, y + h), 10 + a * 60, 200 + a * 60, fill=c, width=int(z * k)) for c, z in ((INK, .1), ((86, 146, 220), .065))]
+    _figure(im, k, "battle/hd-hushwing.webp", .05, .35, 2.9); r = np.random.default_rng(6); q = ImageDraw.Draw(im)
+    for i in range(15): a = r.uniform(-.5, .5); x, y, w, h = 1.46 + r.uniform(-.1, .1), 1.95 + (i - 7) * .07, r.uniform(.46, .62), r.uniform(.12, .22); [q.arc(_rect(k, x - w, y - h, x + w, y + h), 10 + a * 60, 200 + a * 60, fill=c, width=int(z * k)) for c, z in ((INK, .1), ((86, 146, 220), .065))]
     q.line(_p(k, (2.0, 2.1), (2.4, 2.5), (2.2, 2.85), (2.8, 3.0)), fill=(86, 146, 220), width=int(.06 * k), joint="curve")
-
-
-if __name__ == "__main__":  # python3 tools/godlee/advart_humdrum.py battle: Thrum's picture for the fight
-    import json, sys
-    B = "public-godlee/battle/"; q = cityart.made("hdthrum"); q = q.crop(q.getbbox()); q.save(B + "hd-thrum.webp", quality=88, method=4); i = json.load(open(B + "index.json")); i["hd-thrum"] = {"file": "hd-thrum.webp", "rig": "beast", "h": 106, "left": True}; json.dump(i, open(B + "index.json", "w"), indent=1); print(q.size)

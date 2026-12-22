@@ -2,6 +2,7 @@
 // plays another build). Enters the Puddlebrook Pet Show from its signpost with a befriended critter, wins it on auto
 // battle, checks the rank and purse, then sends a critter on a training trip from the ledger and lets the days pass
 // until it comes back. Screens to test-results/league-*.png.
+import { onlyInTheLight } from "./lib/lit.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { readFileSync, mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
@@ -12,12 +13,15 @@ const story = JSON.parse(readFileSync(fileURLToPath(new URL("../../data/godlee/s
 const ring = story.actors.find((a) => a.id === "ring-puddle-show");
 let failed = false; const fail = (m) => { console.error("FAIL:", m); failed = true; process.exitCode = 1; }, ok = (m) => console.log("ok:", m);
 mkdirSync("test-results", { recursive: true });
+// played small (a machine with no graphics card draws a TV picture about once a second, and never got to the final), photographed at TV size
+const SMALL = { width: 640, height: 360 }, TV = { width: 1920, height: 1080 };
 const b = await chromium.launch();
 try {
-  const page = await b.newPage({ viewport: { width: 1920, height: 1080 } }); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  const page = await b.newPage({ viewport: { ...SMALL } }); onlyInTheLight(page); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  await page.addInitScript(() => { Element.prototype.requestFullscreen = () => Promise.resolve(); }); // a full-screen window can't change size for the photographs
   await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
   const key = async (k, ms = 400) => { await page.keyboard.press(k); await page.waitForTimeout(ms); };
-  const shot = (n) => page.screenshot({ path: `test-results/league-${n}.png` });
+  const shot = async (n) => { await page.setViewportSize(TV); await page.waitForTimeout(600); await page.screenshot({ path: `test-results/league-${n}.png` }); await page.setViewportSize(SMALL); await page.waitForTimeout(200); };
   const ex = () => page.evaluate(() => window.__lull.explore());
   if (!ring) fail("no Pet Show signpost in the story");
   await page.evaluate(() => { const l = window.__lull, g = l.game, s = g.scenes.top;
@@ -42,7 +46,7 @@ try {
     await key("ArrowDown", 300); await shot("2-team"); await key("Enter", 900);    // into the ring
     let rounds = 0; const posy = new Set(); // she speaks for herself, before the final and after Lee wins it
     const listen = async () => { const w = await page.evaluate(() => { const d = window.__lull.game.scenes.top.dialog; return d?.open && d.line?.who === "posy" ? d.line.text : null; }); if (w && !posy.has(w)) { posy.add(w); await page.waitForTimeout(900); await shot(`posy-${posy.size}`); } };
-    for (let i = 0; i < 1500; i++) {
+    for (let i = 0, t0 = Date.now(); Date.now() - t0 < 1500000; i++) {
       const d = await page.evaluate(() => { const bt = window.__lull.battle(); return bt ? bt.debug() : null; });
       if (d) { await page.evaluate(() => { const bt = window.__lull.battle(); bt.autoTiming = true; bt.autoBattle = true; }); if (d.mode === "over") { rounds++; await key("Enter", 400); } else await page.waitForTimeout(150); continue; }
       const e = await ex(); if (e.dialog) { await listen(); await key("Enter", 400); continue; }

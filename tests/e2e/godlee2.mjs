@@ -4,9 +4,11 @@ import { play } from "./lib/godlee.mjs";
 
 await play("godlee2", async ({ page, fail, wait, shot, state, flags, tap, read, choose, go, talk, expect, fight, setUp }) => {
   // Part 1 is over (godlee.mjs plays it)
-  await setUp({ flags: { glLight: 1, "tut.spar": true, "tut.gear": true }, start: "toFerry" });
+  await setUp({ flags: { glLight: 1, "tut.spar": true }, start: "toFerry" });
   await expect("on the sky-ferry", (s) => s.map === "gl-ferry" && s.stage === "g20");
-  await talk(11, 4, "right");
+  await talk(11, 4, "right"); await fight("gl-tut-gear"); // Daddy's lesson first: a magnet head for the wrench, tried on Sid
+  if (!(await flags())["tut.gear"]) fail("Daddy's gear lesson wasn't finished"); else console.log("ok: Daddy's gear lesson");
+  await talk(11, 4, "right"); // and back to him, as the goal says, for his two big dreams
   await go(14, 4, "right"); await choose(0);
   await expect("Cloudspire, find the tea shop", (s) => s.map === "gl-cloudspire" && s.stage === "g21");
   await shot("cloudspire");

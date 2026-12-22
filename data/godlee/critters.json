@@ -121,7 +121,7 @@
  },
  "veil-mistwing": {
   "name": "Hushwing",
-  "look": "canopy-glider:#8f7fd0",
+  "look": "hd-hushwing",
   "family": "mistwing"
  },
  "ice-gloamer": {
@@ -166,12 +166,12 @@
  },
  "ember-gloamer": {
   "name": "Ember moth",
-  "look": "gl-gloamer:#ffa03c",
+  "look": "uk-moth",
   "family": "gloamer"
  },
  "candle-hearthling": {
   "name": "Candle pup",
-  "look": "gl-hearthling:#ffc070",
+  "look": "uk-clinker",
   "family": "hearthling"
  },
  "lantern-cat": {
@@ -181,7 +181,7 @@
  },
  "orchard-ringtail": {
   "name": "Whisperling",
-  "look": "gl-treeloper:#d8703a",
+  "look": "mw-critter",
   "family": "treeloper"
  },
  "garden-glow": {

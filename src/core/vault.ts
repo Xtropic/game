@@ -31,7 +31,7 @@ export class Vault implements KV {
     catch { try { ls = localStorage; void ls.length; } catch { ls = null; } } // full, not blocked: what's there can still be read
     const v = new Vault(prefix, ls);
     if (ls) for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (k?.startsWith(prefix)) v.data.set(k, ls.getItem(k) ?? ""); }
-    v.stamp = Number(v.data.get(prefix + STAMP)) || 0; v.data.delete(prefix + STAMP);
+    v.guard = mirror; v.stamp = Number(v.data.get(prefix + STAMP)) || 0; v.data.delete(prefix + STAMP);
     if (mirror) try {
       const req = indexedDB.open(prefix + "copy", 1);
       req.onupgradeneeded = () => req.result.createObjectStore("saves");
@@ -44,8 +44,9 @@ export class Vault implements KV {
         for (const [k, t] of v.data) v.toLocal(k, t);
         v.toLocal(prefix + STAMP, String(v.stamp));
       } else {
-        const reads = (t = ""): boolean => { try { JSON.parse(t); return true; } catch { return false; } };
-        for (const [k, t] of v.data) if (!reads(t) && reads(kept?.data[k])) v.data.set(k, kept!.data[k]); // damaged here, whole there
+        const reads = (t = ""): boolean => { try { return Object.keys(JSON.parse(t) as object).length > 0; } catch { return false; } };
+        // damaged here (or gone, though nothing has changed since the copy), whole there
+        for (const [k, t] of Object.entries(kept?.data ?? {})) if ((v.data.has(k) || kept!.stamp === v.stamp) && !reads(v.data.get(k)) && reads(t)) { v.data.set(k, t); v.toLocal(k, t); }
         if (v.data.size && !v.stamp) { v.stamp = Date.now(); v.toLocal(prefix + STAMP, String(v.stamp)); } // saves from before there were stamps
         if (v.data.size && kept?.stamp !== v.stamp) void v.copy();
       }
@@ -58,8 +59,13 @@ export class Vault implements KV {
   /** False when nothing here outlasts the tab: the title screen warns the player. */
   get kept(): boolean { return !!this.ls || this.dbOk; }
   getItem(k: string): string | null { return this.data.get(k) ?? null; }
-  setItem(k: string, t: string): void { this.data.set(k, t); this.changed(this.toLocal(k, t)); }
-  removeItem(k: string): void { this.data.delete(k); try { this.ls?.removeItem(k); } catch { /* fine */ } this.changed(true); }
+  /** The game is open twice, and the other tab has saved since this one read the saves: this one must not write over it. */
+  get overtaken(): boolean { try { return this.guard && Number(this.ls?.getItem(this.prefix + STAMP) ?? 0) > this.stamp; } catch { return false; } }
+  /** Called when a save was refused because of that. */
+  onOvertaken?: () => void;
+  private guard = false;
+  setItem(k: string, t: string): void { if (this.overtaken) return this.onOvertaken?.(); this.data.set(k, t); this.changed(this.toLocal(k, t)); }
+  removeItem(k: string): void { if (this.overtaken) return this.onOvertaken?.(); this.data.delete(k); try { this.ls?.removeItem(k); } catch { /* fine */ } this.changed(true); }
 
   private toLocal(k: string, t: string): boolean { try { this.ls?.setItem(k, t); return !!this.ls; } catch { return false; } }
   private changed(local: boolean): void {

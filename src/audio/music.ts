@@ -511,7 +511,7 @@ const PLACES: Record<string, string[]> = {
   "gl-clanghammer": ["gl-clanghammer", "gl-lowerworks"], "gl-clanghammer-soft": ["gl-in-foundry", "gl-in-workshop"],
   "gl-tidewhistle": ["gl-tidewhistle", "gl-mangroves"], "gl-tidewhistle-soft": ["gl-bellhall", "gl-in-stilt1", "gl-in-stilt2", "gl-in-netmaker", "gl-in-reefhut"],
   "gl-emberglen": ["gl-emberglen", "gl-blacksand"], "gl-emberglen-soft": ["gl-in-turf1", "gl-in-turf2", "gl-in-turf3", "gl-in-hotbread"],
-  "gl-sunmarch": ["gl-sunmarch", "gl-garden"], "gl-sunmarch-soft": ["gl-in-windtower", "gl-in-bluedoor", "gl-in-brass", "gl-in-seedhouse"],
+  "gl-sunmarch": ["gl-sunmarch", "gl-garden", "gl-sm-dunes"], "gl-sunmarch-soft": ["gl-in-windtower", "gl-in-bluedoor", "gl-in-brass", "gl-in-seedhouse"],
   "gl-frostmoor": ["gl-frostmoor", "gl-icegorge"], "gl-frostmoor-soft": ["gl-frozenlake", "gl-skyreef", "gl-in-ropehut", "gl-in-birdhut"],
   "gl-gloam": ["gl-gloam", "gl-keep", "gl-spiretop", "gl-greywall"], "gl-gloam-soft": ["gl-doors"],
   "gl-ami": ["gl-ship"], "gl-grans": ["gl-in-grans"], "gl-family": ["gl-in-home"],
@@ -788,6 +788,13 @@ export const FUNNY = {
     v.frequency.value = 9; vg.gain.setValueAtTime(10, t); vg.gain.linearRampToValueAtTime(45, t + 1.5); v.connect(vg); vg.connect(o.frequency);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.12); g.gain.setValueAtTime(0.09, t + 1.3); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
     o.connect(g); g.connect(audio.sfxBus); o.start(t); v.start(t); o.stop(t + 1.75); v.stop(t + 1.75);
+  },
+  /** A big wooden ship leaning over: a long low creak, up and down, and a bump at the end. */
+  groan(): void {
+    const a = audio.ctx; if (!a) return; const t = a.currentTime, o = a.createOscillator(), v = a.createOscillator(), vg = a.createGain(), lp = a.createBiquadFilter(), g = a.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(74, t); o.frequency.linearRampToValueAtTime(128, t + 0.45); o.frequency.linearRampToValueAtTime(62, t + 1.2); v.frequency.value = 17; vg.gain.value = 9; v.connect(vg); vg.connect(o.frequency); lp.type = "lowpass"; lp.frequency.value = 620;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.13, t + 0.15); g.gain.setValueAtTime(0.12, t + 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+    o.connect(lp); lp.connect(g); g.connect(audio.sfxBus); o.start(t); v.start(t); o.stop(t + 1.35); v.stop(t + 1.35); audio.voice("drum", 0, t + 0.95, 0.3, 0.3, audio.sfxBus);
   },
   /** Iron on iron: a gate, a latch, something heavy dropping into place. */
   clank(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("drum", 0, t, 0.2, 0.4, audio.sfxBus); audio.voice("bell", 52, t + 0.02, 0.25, 0.09, audio.sfxBus); audio.voice("bell", 59, t + 0.14, 0.3, 0.05, audio.sfxBus); },

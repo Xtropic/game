@@ -221,9 +221,9 @@ export class Atmosphere {
     // the tint of day, snow or ash
     const tint = this.mode.tint;
     if (tint && this.map) a.rect(-64, -64, this.map.width * TILE + 128, this.map.height * TILE + 128).fill({ color: tint.color, alpha: tint.alpha });
-    // glints on open water, where the camera is
+    // glints on open water, where the camera is (Frostmoor's is frozen)
     const night = !!this.mode.dark && this.mode.dark.alpha > 0.5;
-    for (const [tx, ty] of this.water) {
+    for (const [tx, ty] of this.map?.file.id === "gl-frostmoor" ? [] : this.water) {
       const x = tx * TILE, y = ty * TILE;
       if (x < view.x - 16 || x > view.x + view.w || y < view.y - 16 || y > view.y + view.h) continue;
       const h = hash(tx, ty), on = Math.sin(t * (1.4 + h) + h * 40);
@@ -233,7 +233,7 @@ export class Atmosphere {
       const k = m.life / m.max, fade = Math.min(1, m.life * 4) * (1 - k);
       if (m.kind === "ember") s.rect(m.x, m.y, 1, 1).fill({ color: k < 0.4 ? 0xffe08a : 0xff7a30, alpha: fade });
       else if (m.kind === "fly") s.rect(m.x, m.y, 1, 1).fill({ color: 0xd8ff8a, alpha: fade * (0.5 + 0.5 * Math.sin(t * 6 + m.max * 9)) });
-      else if (m.kind === "steam") a.circle(m.x, m.y, 2 + k * 5).fill({ color: 0xf2f4f6, alpha: 0.16 * fade });
+      else if (m.kind === "steam") for (const s of [1, 0.75, 0.5, 0.25]) a.circle(m.x, m.y, (2.5 + k * 6) * s).fill({ color: 0xf2f4f6, alpha: 0.05 * fade });
       else if (m.kind === "snow") a.rect(m.x, m.y, 1, 1).fill({ color: 0xffffff, alpha: 0.85 });
       else if (m.kind === "ash") a.rect(m.x, m.y, 1, 1).fill({ color: 0x9a948e, alpha: 0.7 * fade });
       else a.rect(m.x, m.y, 1, 1).fill({ color: 0xfff6d8, alpha: 0.35 * fade });

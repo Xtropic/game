@@ -20,7 +20,10 @@ await page.evaluate(() => { const l = window.__lull, g = l.game; Object.assign(g
   // how long the game's own work takes per frame (this machine paints in software, so the painting itself says nothing about an Xbox)
   window.__work = []; const f = g.frame.bind(g); g.frame = (e) => { const t = performance.now(); f(e); window.__work.push(performance.now() - t); }; g.app.ticker.stop(); g.app.ticker.start(); });
 await settle();
-const maps = await page.evaluate(() => Object.keys(window.__lull.scene().maps).filter((m) => m.startsWith("gl-"))), fights = await page.evaluate(() => ["gl-gulls", "gl-scouts", "gl-raiders"]);
+// Fifteen places from all over the game, round and round: with 250 of them there is no going back to one in the time, every
+// picture is a new one, and "warming up" never ends. Only what is met again and still grows is something never let go.
+const maps = (await page.evaluate(() => Object.keys(window.__lull.scene().maps).filter((m) => m.startsWith("gl-")))).filter((_, i, all) => i % Math.ceil(all.length / 15) === 0);
+const fights = ["gl-gulls", "gl-scouts", "gl-raiders"];
 const measure = async () => {
   await cdp.send("HeapProfiler.collectGarbage"); const m = Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map((x) => [x.name, x.value]));
   const g = await page.evaluate(() => { const l = window.__lull, r = l.game.app.renderer.texture, ts = [...(r.managedTextures ?? [])].filter(Boolean); // (PixiJS leaves gaps in this list)
@@ -32,7 +35,7 @@ const rows = []; let k = 0;
 try {
   while (Date.now() - t0 < MIN * 60000) {
     for (let n = 0; n < 5; n++, k++) { // five places, walking about in each
-      const m = maps[(k * 7) % maps.length]; await page.evaluate((m) => { const s = window.__lull.scene(); s.load(m); }, m); await wait(900);
+      const m = maps[k % maps.length]; await page.evaluate((m) => { const s = window.__lull.scene(); s.load(m); }, m); await wait(900);
       for (const d of ["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp"]) { await page.keyboard.down(d); await wait(500); await page.keyboard.up(d); } await settle();
     }
     for (const t of ["KeyM", "KeyJ", "KeyL", "KeyG"]) { await key(t, 250); for (let i = 0; i < 6; i++) await key(t === "KeyM" ? "ArrowRight" : "ArrowDown", 120); await key("Escape", 200); await key("Escape", 200); if (await page.evaluate(() => window.__lull.scene().menu.open)) await key("Escape"); }

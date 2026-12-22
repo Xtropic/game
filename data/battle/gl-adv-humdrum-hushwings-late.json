@@ -60,7 +60,7 @@
    ],
    "kith": true,
    "name": "Hushwing",
-   "look": "canopy-glider:#8f7fd0",
+   "look": "hd-hushwing",
    "skills": [
     "peck",
     "c.gust"
@@ -78,7 +78,7 @@
    ],
    "kith": true,
    "name": "Hushwing",
-   "look": "canopy-glider:#8f7fd0",
+   "look": "hd-hushwing",
    "skills": [
     "peck",
     "c.gust"
@@ -96,7 +96,7 @@
    ],
    "kith": true,
    "name": "Grumpy hushwing",
-   "look": "canopy-glider:#8f7fd0",
+   "look": "hd-hushwing",
    "skills": [
     "peck",
     "c.gust"
