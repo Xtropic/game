@@ -8,9 +8,12 @@
 // foliage use the living demo's world units (painting space x S). Everything is scaled onto the map's tiles.
 import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
 
+interface SheetFront { r: [number, number, number, number]; x: number; y: number; base: number; k: number }
 export interface PaintedDef {
   dir: string; space: [number, number]; S: number; ground: string;
-  fronts?: string; foliage?: string;
+  fronts?: string | SheetFront[]; foliage?: string;
+  /** Cities: every front is a piece (r: x, y, w, h) of this one picture, listed right here in fronts. */
+  sheet?: string;
   /** Tiles of surrounding land the ground painting shows past the map on every side (it spans -apron .. size + apron);
    *  the camera may roam into it, so a place's edges show the land round it, never the void. Collision stays on the map. */
   apron?: number;
@@ -29,7 +32,7 @@ interface RigInfo { w: number; h: number; crotch: number; knee: number; split: n
 
 /** The painted cast, shared by every place: look id -> painting (in people/), height in tiles; a dog walks on
  *  leg pairs, a still figure (the pram) doesn't walk. */
-interface PeopleDef { dir: string; rig: string; figs: Record<string, { file: string; h: number; dog?: boolean; still?: boolean }>; }
+interface PeopleDef { dir: string; rig: string; figs: Record<string, { file: string; /** a piece of a sheet of people (x, y, w, h); its legs are in the rig under its own name */ r?: [number, number, number, number]; h: number; dog?: boolean; still?: boolean }>; }
 let PEOPLE: PeopleDef = { dir: "people/", rig: "rig.json", figs: {} };
 let RIGS: Record<string, RigInfo> = {};
 let INDEX: Record<string, PaintedDef> = {};
@@ -170,6 +173,16 @@ export interface Depth { view: Container; feet: number; }
 /** God Lee battles are fought on the painting of the place they start in: the last ground loaded, and where on it the hero stood. */
 export const battleBg = { src: null as CanvasImageSource | null, w: 0, h: 0, fx: 0.5, fy: 0.5 };
 
+// A city's pictures are big: they are let go once Lee has left, or walking round it would fill an Xbox's memory. But the same
+// place can be shown again at once (loading a save there, trying a fight again), so each picture counts who is using it and
+// goes only when nobody is: letting one go while it is being loaded again would leave the place without its painting.
+const users = new Map<string, number>();
+const keep = (url: string): void => { users.set(url, (users.get(url) ?? 0) + 1); };
+const letGo = (url: string): void => {
+  users.set(url, (users.get(url) ?? 1) - 1);
+  setTimeout(() => { if (users.get(url) === 0) { users.delete(url); void Assets.unload(url); } }, 1500);
+};
+
 export class PaintedPlace {
   readonly under = new Container(); // ground, sea, sway: drawn below people
   apronFrac = { ax: 0, ay: 0, mw: 1, mh: 1 };
@@ -191,10 +204,12 @@ export class PaintedPlace {
   /** Loads every picture; until then the scene keeps its tiles. */
   async load(): Promise<void> {
     const d = this.def, base = BASE + d.dir, T = fxTextures();
-    const [ground, fronts, foliage] = await Promise.all([
+    if (d.sheet) { this.big = [base + d.ground, base + d.sheet]; for (const url of this.big) keep(url); }
+    const [ground, fronts, foliage, sheet] = await Promise.all([
       Assets.load<Texture>(base + d.ground),
-      d.fronts ? fetch(base + d.fronts).then((r) => r.json() as Promise<{ f: string; x: number; y: number; base: number; k: number }[]>) : Promise.resolve([]),
+      typeof d.fronts === "string" ? fetch(base + d.fronts).then((r) => r.json() as Promise<{ f: string; x: number; y: number; base: number; k: number }[]>) : Promise.resolve([]),
       d.foliage ? fetch(base + d.foliage).then((r) => r.json() as Promise<{ f: string; x: number; y: number; k: number }[]>) : Promise.resolve([]),
+      d.sheet ? Assets.load<Texture>(base + d.sheet) : Promise.resolve(null),
     ]);
     this.rig = RIGS;
     const files = [...new Set([...Object.values(PEOPLE.figs).map((f) => f.file), ...(d.crowd ?? []).map((c) => c.file)])];
@@ -216,6 +231,10 @@ export class PaintedPlace {
       sway.filters = [new DisplacementFilter({ sprite: disp, scale: 1.2 })];
       foliage.forEach((o, i) => { const f = new Sprite(folTex[i]); f.x = o.x * wx; f.y = o.y * wy; f.scale.set(o.k * wx, o.k * wy); sway.addChild(f); });
       this.under.addChild(sway); this.anim.push((dt) => { disp.x += dt * 4; disp.y += dt * 2; });
+    }
+    if (sheet) for (const f of d.fronts as SheetFront[]) {
+      const s = new Sprite(new Texture({ source: sheet.source, frame: new Rectangle(...f.r) })); s.position.set(f.x * wx, f.y * wy); s.scale.set(f.k * wx, f.k * wy);
+      this.depth.push({ view: s, feet: f.base * wy });
     }
     // the sea: the painting's own water, wobbling, with sparkles and surf along the cliff foot
     if (d.sea) {
@@ -302,8 +321,9 @@ export class PaintedPlace {
 
   /** A painted figure for this look, or null (then the pixel sprite stays). */
   figure(look: string): Fig | null {
-    const f = PEOPLE.figs[look], tex = f && this.figTex[f.file]; if (!f || !tex) return null;
-    const rig = f.still ? undefined : this.rig[f.file], body = f.dog ? makeDog(tex) : makePuppet(tex, rig);
+    const f = PEOPLE.figs[look], sheet = f && this.figTex[f.file]; if (!f || !sheet) return null;
+    const tex = f.r ? new Texture({ source: sheet.source, frame: new Rectangle(...f.r) }) : sheet;
+    const rig = f.still ? undefined : this.rig[f.r ? look : f.file], body = f.dog ? makeDog(tex) : makePuppet(tex, rig);
     const px = f.h * 16, hh = rig ? rig.bot : tex.height * 0.97, scale = px / hh;
     const view = new Container(), sh = new Sprite(fxTextures().shadow); sh.anchor.set(0.5); sh.scale.set(px / (f.dog ? 40 : 90), px / (f.dog ? 90 : 180)); sh.alpha = 0.8;
     body.scale.set(scale); view.addChild(sh, body);
@@ -312,7 +332,11 @@ export class PaintedPlace {
 
   update(dt: number, t: number): void { for (const a of this.anim) a(dt, t); }
 
-  destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true }); }
+  destroy(): void { this.under.destroy({ children: true }); this.over.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
+    for (const url of this.big.splice(0)) letGo(url);
+  }
+  /** A city's big pictures, kept while it is showing or loading. */
+  private big: string[] = [];
 }
 
 /** Moves a figure: feet at x, y; facing -1 left / 1 right; moving (0..1). Legs cycle with distance (no sliding). */

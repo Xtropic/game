@@ -398,6 +398,88 @@
      70
     ]
    ]
+  },
+  "gl-momo": {
+   "name": "The Dumpling Kitchen",
+   "note": "Everything here is steamed, including the cook.",
+   "wares": [
+    [
+     "momo",
+     9
+    ],
+    [
+     "buttertea",
+     12
+    ],
+    [
+     "salve",
+     15
+    ],
+    [
+     "gl-pompom",
+     30
+    ],
+    [
+     "gl-loupe",
+     60
+    ]
+   ]
+  },
+  "gl-monk": {
+   "name": "The Monks' Kitchen",
+   "note": "Soup is free. Everything else pays for the roof.",
+   "wares": [
+    [
+     "buttertea",
+     11
+    ],
+    [
+     "momo",
+     10
+    ],
+    [
+     "willowbark",
+     10
+    ],
+    [
+     "salve",
+     14
+    ],
+    [
+     "gl-bellbead",
+     55
+    ]
+   ]
+  },
+  "gl-tinker": {
+   "name": "Granny Wangmo's Workshop",
+   "note": "If it's broken, she's got two of it.",
+   "wares": [
+    [
+     "salve",
+     15
+    ],
+    [
+     "gl-spring",
+     28
+    ],
+    [
+     "gl-magnet",
+     42
+    ],
+    [
+     "gl-copper",
+     58
+    ],
+    [
+     "gl-windcup",
+     50
+    ],
+    [
+     "up:1",
+     24
+    ]
+   ]
   }
  }
 }

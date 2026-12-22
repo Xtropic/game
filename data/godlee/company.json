@@ -1244,5 +1244,51 @@
   "down": [
    "wits"
   ]
+ },
+ {
+  "id": "tsering",
+  "name": "Tsering",
+  "role": "Map-maker",
+  "row": "back",
+  "skills": [
+   "r.orders",
+   "r.sling"
+  ],
+  "job": "scout",
+  "look": "cs-tash",
+  "short": "Tsering",
+  "when": {
+   "flag": "met.tsering"
+  },
+  "arch": "scholar",
+  "up": [
+   "wits"
+  ],
+  "down": [
+   "might"
+  ]
+ },
+ {
+  "id": "dema",
+  "name": "Dema",
+  "role": "Bell-ringer",
+  "row": "back",
+  "skills": [
+   "r.jingle",
+   "r.tonic"
+  ],
+  "job": "teach",
+  "look": "cs-dema",
+  "short": "Dema",
+  "when": {
+   "flag": "met.dema"
+  },
+  "arch": "singer",
+  "up": [
+   "presence"
+  ],
+  "down": [
+   "might"
+  ]
  }
 ]

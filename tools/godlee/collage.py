@@ -1,6 +1,7 @@
 """Interim painted grounds for God Lee maps that have no painting yet (Mathew 2026-12-13: never the old pixel tiles).
 
-    python3 tools/godlee/collage.py [<map id> ...]      (no ids: every gl-* map missing from painted/index.json,
+    python3 tools/godlee/collage.py [<map id> ...]      (no ids: every gl-* map missing from painted/index.json;
+                                                         paint several at once by running it once for each,
                                                          or still marked "interim" there)
 
 Builds a ground for the map from pieces of the paintings we already have, so it is in the same painted style:
@@ -9,20 +10,23 @@ Builds a ground for the map from pieces of the paintings we already have, so it 
   2. each ground kind is filled by quilting random patches (feathered), graded for the map's region
      (Emberglen basalt, Frostmoor snow, Gloam grey...), then blended along organic, wobbly edges (as organic.py);
   3. buildings (roof/wall/door blocks), tents and machines become the region's painted cut-outs from
-     /mnt/project-files/god-lee/props/<region>/, each also written as a walk-behind front; small things
+     <props>/<region>/ (cityart.PROPS), each also written as a walk-behind front; small things
      (fences, crates, walls, furniture, flags, fires) are painted in code with light and shadow;
   4. a 3-tile apron of the map's own edge ground runs past every border, so there is never dead space.
 The entry in public-godlee/painted/index.json is marked "interim": true; paintedmap.py replaces it when the real
 painting arrives. Needs numpy, scipy, Pillow.
 """
-import glob, json, os, sys
+import fcntl, glob, json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from scipy.ndimage import gaussian_filter, map_coordinates, label as cc_label, find_objects
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cityart  # noqa: E402
+
 Image.MAX_IMAGE_PIXELS = None
 OUT = "public-godlee/painted"
-PROPDIR = "/mnt/project-files/god-lee/props/"
+PROPDIR = cityart.PROPS  # building cut-outs: GODLEE_PROPS=<folder>, else the project files, else ~/code/god-lee-private
 PX = 96      # ground pixels per tile in the build
 APRON = 3    # tiles of surrounding land past each border
 RNG = np.random.default_rng(11)
@@ -59,6 +63,10 @@ REGION = {  # map -> (region grade, building cut-outs, extra tag)
 # the rooms behind town doors (tools/godlee/interiors.py writes which region each is in)
 _INJ = os.path.join(os.path.dirname(__file__), "interiors.json")
 if os.path.exists(_INJ): REGION.update({k: (v, []) for k, v in json.load(open(_INJ)).items()})
+# cities and towns (tools/godlee/cities.py): each map's own list of buildings, stalls and washing lines, and its colours
+CITY = {}
+for _p in glob.glob(os.path.join(os.path.dirname(__file__), "city_art", "*.json")): CITY.update(json.load(open(_p)))
+REGION.update({k: (v["region"], []) for k, v in CITY.items()})
 SKIP = {("gl-lighthouse", "water")}  # its sea is painted by surround.py, not a source to copy from
 TENTS = ["spirecamp/tent_a", "spirecamp/tent_b"]
 MACHINES = ["clanghammer/boiler"]
@@ -176,6 +184,7 @@ def ice(H, W):
 
 def noise(h, w, scale, seed):
     r = np.random.default_rng(seed)
+    if scale > 20 and h > 1000: return np.asarray(Image.fromarray(gaussian_filter(np.kron(r.standard_normal((h // scale + 3, w // scale + 3)), np.ones((8, 8))), 4.8).astype(np.float32)).resize((round((w // scale + 3) * scale), round((h // scale + 3) * scale)), Image.BICUBIC))[:h, :w]
     n = r.standard_normal((h // scale + 3, w // scale + 3))
     n = np.kron(n, np.ones((scale, scale)))[:h, :w]
     return gaussian_filter(n, scale * 0.6)
@@ -393,10 +402,19 @@ def paste_cut(im, path, box, flip):
 
 # ---------------------------------------------------------------- one map
 def build(mid, pats):
+    global PX
+    if mid in CITY and PX != CITY[mid]["px"]:  # a city's ground is painted a little smaller (it is huge); its buildings stay sharp, on their own sheet
+        full, PX = PX, CITY[mid]["px"]
+        try: return build(mid, {k: [np.asarray(Image.fromarray(a.astype(np.uint8)).resize((2 * PX, 2 * PX), Image.LANCZOS)).astype(np.float32) for a in v] for k, v in pats.items()})
+        finally: PX = full
     d = json.load(open(f"data/maps/{mid}.json")); L = d["legend"]; rows = d["rows"]
     th, tw = len(rows), len(rows[0]); A = APRON
-    region, cuts = REGION.get(mid, ("puddle", []))
+    region, cuts = REGION.get(mid, ("puddle", [])); city = CITY.get(mid)
     raw = [[L.get(c, "grass") for c in r] for r in rows]
+    if city:  # a way out looks like the stair, bridge or street that leads to it
+        for y in range(th):
+            for x in range(tw):
+                if raw[y][x] == "exit": raw[y][x] = next((raw[y + dy][x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= y + dy < th and 0 <= x + dx < tw and raw[y + dy][x + dx] in ("steps", "bridge", "plank", "path", "cobble")), "path")
     # ground under solids: the commonest ground next to it
     inside = any(k == "iwall" for r in raw for k in r)
     kinds = [[GROUND_OF.get(k, k) for k in r] for r in raw]
@@ -441,6 +459,7 @@ def build(mid, pats):
         m = np.kron((K == k).astype(np.float32), np.ones((lo, lo), np.float32))
         if k in ("plank", "ice"): masks[k] = gaussian_filter(m, lo * 0.08); continue  # built or flat: crisp, exactly on its tiles
         masks[k] = map_coordinates(gaussian_filter(m, lo * 0.3), [wy, wx], order=1, mode="nearest")
+        if k == "cloud" and city and not inside: masks[k] *= .02  # the land runs on a little way under the clouds; cityart.under cuts its edge
     stack = np.stack([masks[k] for k in present]); stack = (stack / (stack.max(0, keepdims=True) + 1e-6)) ** 8; stack /= stack.sum(0, keepdims=True) + 1e-6
     out = np.zeros((H, W, 3), np.float32)
     for i, k in enumerate(present):
@@ -448,7 +467,10 @@ def build(mid, pats):
                                    "plank": "path", "cloud": "water", "sand": "path", "ice": "water"}.get(k, "grass")
         if src not in pats: src = "grass"
         tex = planks(H, W, region) if k == "plank" else ice(H, W) if k == "ice" else quilt(H, W, pats[src], k, region)
-        lum = tex.mean(-1); low = gaussian_filter(lum, PX * 0.45); tex = tex * ((low.mean() + (low - low.mean()) * 0.3) / np.maximum(low, 1))[..., None]  # flatten broad light bands, keep colour
+        if city and k in city["grade"]:  # this place's own colour of stone, grass...
+            c, t, mul = city["grade"][k]; tex = (tex * (1 - t) + np.array(c, np.float32) * tex.mean(-1, keepdims=True) / tex.mean() * t) * mul
+        lum = tex.mean(-1); low = cityart.blur(lum, PX * 0.45); tex = tex * ((low.mean() + (low - low.mean()) * 0.3) / np.maximum(low, 1))[..., None]  # flatten broad light bands, keep colour
+        if k == "cloud": cloudtex = tex
         wgt = np.asarray(Image.fromarray((stack[i] * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)).astype(np.float32)[..., None] / 255
         out += tex * wgt
     # ambient shading: darken ground next to rock, cliff, trees and solids
@@ -457,11 +479,14 @@ def build(mid, pats):
         for x in range(tw):
             if raw[y][x] in SOLID - {"cave"} or kinds[y][x] in ("rock", "cliff", "tree", "pines"): occl[y + A, x + A] = 1
     occl = np.asarray(Image.fromarray((occl * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
-    occl = gaussian_filter(occl, PX * 0.35)
+    occl = cityart.blur(occl, PX * 0.35)
     out *= (1 - 0.18 * occl)[..., None]
     out *= (1 + noise(H, W, PX // 2, 9) * 0.06)[..., None]
     im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
     S = np.array([[k if k in SOLID else "" for k in r] for r in raw], object)
+    if city:
+        if not inside: im = cityart.under(im, raw, city, A, PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), cloudtex if "cloud" in present else None)
+        for x, y in city["covered"]: S[y, x] = ""  # drawn from the city's own list
     # walls: one seamless layer, bricks on a grid shared by every tile, light along exposed tops, shadow below
     WALL = {"iwall", "stonewall"}
     def is_wall(tx, ty):  # in full (apron) tile coords
@@ -485,9 +510,11 @@ def build(mid, pats):
             "frost": ((176, 150, 116), PX * 3, PX * 3, (170, 50, 50)),
             "puddle": ((226, 220, 204), PX * 3, PX * 3, None),
         }.get(region, (base, bw, bh, None))
+    stone = city and not inside and city.get("stone")  # mountain masonry (cityart.masonry) instead of plain bricks: C.district(..., stone=True)
+    if stone: im = cityart.masonry(im, np.array([[bool(is_wall(tx, ty)) for tx in range(TW)] for ty in range(TH)]), PX, quilt(PX * 6, PX * 6, pats["rock"], "rock", region), **(stone if isinstance(stone, dict) else {}))
     for ty in range(TH):
         for tx in range(TW):
-            if not is_wall(tx, ty): continue
+            if stone or not is_wall(tx, ty): continue
             X0, Y0, X1, Y1 = tx * PX, ty * PX, (tx + 1) * PX, (ty + 1) * PX
             # a room: its walls stand one tile round it (the back wall two), then the dark of the rest of the house
             if inside and (ty < FY0 - 2 or ty > FY1 + 1 or tx < FX0 - 1 or tx > FX1 + 1):
@@ -609,6 +636,10 @@ def build(mid, pats):
                     q, X, Y = paste_cut(im, path, b, flip)
                     fronts.append((f"front{len(fronts)}.webp", q, X, Y, b[3]))
                 ops.append((box[3], len(ops), put))
+    if city and city.get("stone") and not inside:  # its trees and odd boxes are pictures too, so Lee can walk behind them
+        n = lambda x, y, m: (x * 7 + y * 13 + x * y) % m + 1; odd = ("made/jars", "made/firewood", "made/wool:c8b890", "made/jars:3a6a7a")
+        city = {**city, "items": city["items"] + [dict(pic=("made/tree:%d" if k == "tree" else "made/pine:%d") % n(x, y, 4), x=x - (.6 if k == "tree" else .45) + n(y, x, 5) * .05 - .15, y=y, w=(2.2 if k == "tree" else 1.9) * (.9 + n(x, y, 3) * .06), dy=.05) for x, y, k in trees]
+                + [dict(pic=odd[n(x, y, 4) - 1], x=x, y=y, w=1.0, dy=.08) for y in range(th) for x in range(tw) if S[y, x] == "crate"]}; trees = []; S[S == "crate"] = ""
     for kind in ["fence", "crate", "flag", "shelf", "table", "bed", "well", "stall", "campfire", "hay", "cave"]:
         lab, n = cc_label(S == kind)
         for sl in find_objects(lab):
@@ -635,22 +666,49 @@ def build(mid, pats):
             ey, ex = min(max(ty - A, 0), th - 1), min(max(tx - A, 0), tw - 1)
             if raw[ey][ex] in ("tree", "pines"):
                 ops.append(((ty + 1) * PX - 1, len(ops), lambda tx=tx, ty=ty, k=raw[ey][ex]: draw_small(im, k, tx * PX, ty * PX, PX, PX, region)))
+    for it in (city or {}).get("items", []):  # its buildings and things, each painted once and kept as a walk-behind front
+        def place(it=it):
+            q = cityart.picture(it["pic"]); w = int(it["w"] * PX); q = q.resize((w, int(q.height * w / q.width)), Image.LANCZOS)
+            if q.height < (it.get("deep", 0) - .3) * PX: print(f"  WARNING {mid}: {it['pic']} at {it['x']},{it['y']} is {q.height / PX:.1f} tiles tall but blocks {it['deep']}")
+            X, Y = int((it["x"] + A) * PX), int((it["y"] + 1 + A) * PX + PX * it.get("dy", .12) - q.height)
+            if not it.get("hang") and not it.get("flat"):
+                m = int(PX * .5); sh = Image.new("RGBA", (w + 2 * m, int(PX * .6) + 2 * m), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((m + w * .03, m, m + w * .99, m + PX * .6), fill=(0, 0, 0, 100))
+                im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(PX * .15)), (max(0, X - m), int((it["y"] + 1 + A) * PX - PX * .38) - m))
+            im.alpha_composite(q, (max(0, X), max(0, Y)))
+            fronts.append((it["pic"], q, X, Y, (it["y"] + 1 + A) * PX))
+        ops.append((0 if it.get("flat") else (it["y"] + 1 + A) * PX + (PX * .5 if it.get("hang") else 0), len(ops), place))
     for _, _, f in sorted(ops, key=lambda o: (o[0], o[1])): f()
     # write
     dname = mid.replace("gl-", "")
     os.makedirs(f"{OUT}/{dname}", exist_ok=True)
     for f in glob.glob(f"{OUT}/{dname}/front*.webp"): os.remove(f)
-    im.convert("RGB").save(f"{OUT}/{dname}/ground.webp", quality=82, method=6)
-    fj = []
-    for fname, q, X, Y, foot in fronts:
-        q.save(f"{OUT}/{dname}/{fname}", quality=88, method=6)
-        fj.append({"f": fname, "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / PX, 6)})
-    json.dump(fj, open(f"{OUT}/{dname}/fronts.json", "w"))
-    idx = json.load(open(f"{OUT}/index.json"))
-    idx[mid] = {"dir": dname + "/", "space": [tw, th], "S": 1, "ground": "ground.webp", "fronts": "fronts.json", "apron": A, "interim": True}
-    json.dump(idx, open(f"{OUT}/index.json", "w"), indent=1)
-    im.convert("RGB").resize((W // 4, H // 4)).save(f"/tmp/collage-{mid}.jpg", quality=80)
-    print(mid, tw, th, region, "fronts", len(fj), flush=True)
+    entry = {"dir": dname + "/", "space": [tw, th], "S": 1, "ground": "ground.webp", "apron": A, "interim": True}
+    if city and inside: fronts = []  # a room's things are part of its picture
+    elif city:  # one sheet of fronts (each picture on it once, trimmed), listed in the index: a city has dozens, and the game's page may hold only 512 files
+        SH = 96; seen = {}
+        for pic, q, *_ in fronts: seen.setdefault((pic, q.size), cityart.picture(pic).resize((round(q.width * SH / PX), round(q.height * SH / PX)), Image.LANCZOS))
+        x = y = row = 0; at = {}
+        for key, q in sorted(seen.items(), key=lambda e: -e[1].height):
+            if x + q.width > 2048: x, y, row = 0, y + row + 2, 0
+            at[key] = [x, y, q.width, q.height]; x += q.width + 2; row = max(row, q.height)
+        sheet = Image.new("RGBA", (2048, y + row), (0, 0, 0, 0))
+        for key, q in seen.items(): sheet.paste(q, tuple(at[key][:2]))
+        if seen: sheet.save(f"{OUT}/{dname}/sheet.webp", quality=84, method=4)
+        entry.update(sheet="sheet.webp", fronts=[{"r": at[(pic, q.size)], "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / SH, 6)} for pic, q, X, Y, foot in fronts])
+    im.convert("RGB").save(f"{OUT}/{dname}/ground.webp", quality=city.get("quality", 74) if city and not inside else 82, method=4)
+    if os.path.exists(f"{OUT}/{dname}/fronts.json"): os.remove(f"{OUT}/{dname}/fronts.json")
+    if fronts and not city:
+        fj = []
+        for fname, q, X, Y, foot in fronts:
+            q.save(f"{OUT}/{dname}/{fname}", quality=88, method=4)
+            fj.append({"f": fname, "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / PX, 6)})
+        json.dump(fj, open(f"{OUT}/{dname}/fronts.json", "w")); entry["fronts"] = "fronts.json"  # rooms have none: no empty file
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "collage.py")) as lock:  # several maps can be painted at once, each by its own collage.py
+        fcntl.flock(lock, fcntl.LOCK_EX); idx = json.load(open(f"{OUT}/index.json")); idx[mid] = entry
+        with open(f"{OUT}/index.json.new", "w") as f: json.dump(idx, f, indent=1)
+        os.replace(f"{OUT}/index.json.new", f"{OUT}/index.json")
+    im.convert("RGB").resize((W // 4, H // 4)).save(os.path.join(os.environ.get("QC", "/tmp"), f"collage-{mid}.jpg"), quality=80)
+    print(mid, tw, th, region, "fronts", len(fronts), os.path.getsize(f"{OUT}/{dname}/ground.webp") // 1024, "KB", flush=True)
 
 
 if __name__ == "__main__":

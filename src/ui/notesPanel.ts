@@ -108,8 +108,8 @@ const mapUrl = (n: string): string => `${import.meta.env.BASE_URL}map/${n}.webp`
 /** Who has asked Lee for something, what to do next, and where (data/godlee/favours.json from tools/godlee/quests.py). */
 function favourEntries(f: Record<string, unknown>): Entry[] {
   const out: Entry[] = [];
-  for (const [id, v] of Object.entries(FAVOURS as Record<string, { name: string; where: string; steps?: string[]; flag?: string; stages?: string[]; story?: boolean }>)) {
-    if (f[`recruited.${id}`] || !f["chair.nan"]) continue;
+  for (const [id, v] of Object.entries(FAVOURS as Record<string, { name: string; where: string; steps?: string[]; flag?: string; stages?: string[]; story?: boolean; city?: boolean }>)) {
+    if (f[`recruited.${id}`] || (v.city ? f[`quest.${id}.end`] : !f["chair.nan"])) continue; // a city's quests need no council
     if (v.steps) {
       if (!f[`quest.${id}.1`]) continue;
       let k = 0; while (k + 1 < v.steps.length && f[`quest.${id}.${k + 2}`]) k++;
@@ -128,7 +128,7 @@ function godleeTabs(learned: (id: string) => boolean, f: Record<string, unknown>
     { name: "Notes", empty: "Nothing yet. Pages fill in as Lee learns things.", entries: known.filter((t) => !t.name.startsWith("Big idea")).map((t) => ({ title: t.name, text: t.note })) },
     { name: "Big ideas", empty: "No big ideas yet. The great thinkers turn up as the story goes on.", entries: known.filter((t) => t.name.startsWith("Big idea")).map((t) => ({ title: t.name.replace(/^Big idea: /, ""), text: t.note })) },
     { name: "Combo Book", empty: "", entries: combos.map((c) => f[`combo.${c.name}`] ? { title: c.name, text: c.science } : { title: "???", text: "Not found yet. Mix two tricks on one foe and see what happens.", dim: true }) },
-    { name: "Favours", empty: "Nobody has asked Lee for a favour yet. People who might join the lighthouse ask once the council meets.", entries: favourEntries(f) },
+    { name: "Favours", empty: "Nobody has asked Lee for a favour yet. Talk to people in the towns.", entries: favourEntries(f) },
     { name: "Hats", empty: "", entries: HATS.map((h) => h.got(f) ? { title: h.name, text: `Found: ${h.from}. Loughlan is wearing it. Loughlan is wearing all of them.` } : { title: "???", text: "Somewhere, someone still has their hat.", dim: true }) },
     { name: "Ranks", empty: "", entries: [{ title: `Brain Sparks: ${Number(f.brainSparks ?? 0)}`, text: "One for every science question Lee gets right first time, each worth 10 coin. There are about 30 in the story." }, ...MINIGAMES.map((m) => { const r = Number(f[`rank.${m.id}`] ?? 0); return f[`found.${m.id}`] || r ? { title: m.name, text: `${r ? RANK_NAMES[r - 1] : "Not ranked yet"}. ${m.note}` } : { title: "???", text: "A game Lee hasn't found yet.", dim: true }; })] },
   ];
