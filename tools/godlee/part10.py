@@ -204,7 +204,7 @@ def add(G):
         actor("umbrax-top", TOP, 7, 4, "umbrax", [run("umbraxLast")], {"stage": "g103"}, "Lord Umbrax"),
         actor("bertram-ln2", PB, 16, 10, "bertram", [run("bertram2")], {"stage": "g108"}, "Big Bertram"),
         actor("mum-wall", PB, 15, 17, "mum", [run("orlaWall")], {"stage": "g108"}),
-        actor("hetty-ln2", PB, 13, 12, "kid", [say("hetty", "I'm not grey! Look! I'm PINK!")], {"stage": "g108"}, "Hetty"),
+        actor("hetty-ln2", PB, 13, 12, "hetty", [say("hetty", "I'm not grey! Look! I'm PINK!")], {"stage": "g108"}, "Hetty"),
         actor("jude-ln2", PB, 19, 12, "jude", [say("jude", "I say, Lee! BAP BANAP! Tally-ho!"), run("bsJude")], {"stage": "g108"}),
         # after the end: everyone is home, in daylight, glad to see him
         actor("egg-q", QY, 10, 8, "starcrater", [n("The star-stone. Glowing, and cracked right round.")], {"stage": "g109"}, "The star-stone"),
