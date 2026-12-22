@@ -12,13 +12,13 @@
   "~": "cloud"
  },
  "rows": [
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRReeRRRRRRRRRRRRRRRRRRRRRReeRRRRRRRR",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~RRRRRRRR~~~~~~~~~~~~~~~~RRRRRRRR~~~~~",
+  "~~RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR~~~",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR~~~",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR~~",
+  "RRRRRRRReeRRRRRRRRRRRRRRRRRRRRRReeRRRRRR~~",
   "RRRRR,,,..,,RRR,,..,L,,,RRR,,,,,..,,R~~~~~",
   "R.R,,,,,..,,,,,,,..,,,,,,,,,,,,,..,,R~~~~~",
   "R..,L,,,..,,L,,,,..,,,,LL,,L,,,,..,,,~~~~~",
@@ -118,7 +118,7 @@
      "humdrum.done"
     ]
    },
-   "text": "The wind won't let Lee in. Open the shutter in the rock to give it another way out.",
+   "text": "The wind won't let Lee through. Open the shutter in the rock to give it another way out.",
    "at": [
     20,
     8
@@ -128,7 +128,7 @@
    "when": {
     "not": "humdrum.done"
    },
-   "text": "The wind has gone quiet. Into the cave!",
+   "text": "The wind has gone quiet. Through the archway!",
    "at": [
     8,
     7

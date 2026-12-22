@@ -1,6 +1,6 @@
 {
  "id": "gl-hd-pipes",
- "name": "The Pipe Gallery",
+ "name": "The Pipe Peaks",
  "music": "town",
  "legend": {
   "L": "stall",
@@ -10,36 +10,36 @@
   "~": "cloud"
  },
  "rows": [
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReeRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRR",
-  "RRRRoooooooooLooooo~~~~~~~ooooLLoooooooooRRR",
-  "RRRRooooooooooooooo~~~~~~~oooooooooooooooRRR",
-  "RRRRooooooooooooooo~~~~~~~oooooooooooooooRRR",
-  "RRRRooooooooLoooLoo~~~~~~~ooLLoLoooooooooRRR",
-  "RR~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RR",
-  "RR~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RR",
-  "RR~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RR",
-  "RR~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RR",
-  "RR~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RR",
-  "RRRRooooooooooooooooooooooooooooooooooooRRRR",
-  "RRRRooooLLooooooooooooooooLLoooooLLoooooRRRR",
-  "RRRRRRRRRoooooooooooooooooooooooRRRRRRRRRRRR",
-  "RRRRRRRRooooooooooooooLooooooooooRRRRRRRRRRR",
-  "RRRRRRRoooooLoooooooooooooooooooooRRRRRRRRRR",
-  "RRRRRRRoooooooooooooooooooooooooooRRRRRRRRRR",
-  "RRRRRRRRooooooooooooooooooooooLooRRRRRRRRRRR",
-  "RRRRRRRRRRooooooooooooooooooooooRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRooRRRRooooooooooRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRooooRRRRRRooRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRoooooooRRRRooRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRoooooRRRRRooRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRR"
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RRReeRRR~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RRRooRRR~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RRRooRRR~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RRRooRRR~~~",
+  "~RRRRRRRRRRRRRRRRRRRRR~RRRRRRRRRRRRRooRRRRRR",
+  "~RRRRRRRRRRRRRRRRRRRRR~RRRRRRRRRRRRRooRRRRRR",
+  "~RRRRRRRRRRRRRRRRRRRRR~RRRRRRRRRRRRRooRRRRRR",
+  "~RRRRRRRRRRRRRRRRRRRRR~RRRRRRRRRRRRRooRRRRRR",
+  "~RRRoooooooooLooooo~~~~~~~ooooLLoooooooooRRR",
+  "~RRRooooooooooooooo~~~~~~~oooooooooooooooRRR",
+  "~RRRooooooooooooooo~~~~~~~oooooooooooooooRRR",
+  "~RRRooooooooLoooLoo~~~~~~~ooLLoLoooooooooRRR",
+  "~R~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~RR",
+  "~R~~~~~~~~~~~~~~~~~oooooo~~~~~~~~~~~~~~~~~RR",
+  "~R~~~~~~~~~~~~~~~~~oooooo~~~~~~~~~~~~~~~~~R~",
+  "~R~~~~~~~~~~~~~~~~~oooLoo~~~~~~~~~~~~~~~~~R~",
+  "~R~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~R~",
+  "~RRRooooooooooooooooooooooooooooooooooooRRR~",
+  "~RRRooooLLooooooooooooooooLLoooooLLoooooRRR~",
+  "~RRRRRRRRoooooooooooooooooooooooRRRRRRRRRRR~",
+  "~RRRRRRRooooooooooooooLooooooooooRRRRRRRRRR~",
+  "~~~~RRRoooooLoooooooooooooooooooooRRR~~~~~~~",
+  "~~~~RRRoooooooooooooooooooooooooooRRR~~~~~~~",
+  "~~~~RRRRooooooooooooooooooooooLooRRRR~~~~~~~",
+  "~~~~RRRRRRooooooooooooooooooooooRRRRR~~~~~~~",
+  "~~~~~RRRRRRRRooRRRRooooooooooRRRRRRR~~~~~~~~",
+  "~~~~~~~RRRRooooRRRRRRooRRRRRRRRRRRR~~~~~~~~~",
+  "~~~~~~~RRRoooooooRRRRooRRRRRRRRR~~~~~~~~~~~~",
+  "~~~~~~~RRRRoooooRRRRRooRRR~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~RRRRRRRRRRRRRReeRRR~~~~~~~~~~~~~~~~~~"
  ],
  "entities": [
   {
@@ -264,10 +264,18 @@
    "when": {
     "flag": "humdrum.mill"
    }
+  },
+  {
+   "at": [
+    22,
+    11,
+    27,
+    13
+   ],
+   "dir": [
+    -1,
+    0
+   ]
   }
- ],
- "dark": {
-  "alpha": 0.52,
-  "lamp": 5
- }
+ ]
 }

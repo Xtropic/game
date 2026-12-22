@@ -17886,7 +17886,7 @@
       },
       {
        "say": "",
-       "text": "The slats swing open. The wind comes whooshing out here instead, and the cave mouth goes quiet."
+       "text": "The slats swing open. The wind comes whooshing out here instead, and the archway goes quiet."
       },
       {
        "say": "rhea",
@@ -18019,7 +18019,7 @@
         },
         {
          "say": "humdrum-zimba",
-         "text": "\"THIS MOUNTAIN'S HOLLOW, LAD. FULL OF WIND. EVERY EVENING IT HUMS. ONE LOVELY LONG LOW NOTE, RIGHT DOWN IN YOUR SOCKS. THAT'S WHY IT'S CALLED THE HUMDRUMS!\""
+         "text": "\"THIS MOUNTAIN'S HOLLOW, LAD! LIKE A GREAT BIG BOWL WITH NO LID! AND EVERY EVENING IT HUMS. ONE LOVELY LONG LOW NOTE, RIGHT DOWN IN YOUR SOCKS. THAT'S WHY IT'S CALLED THE HUMDRUMS!\""
         },
         {
          "say": "rhea",
@@ -18031,11 +18031,11 @@
         },
         {
          "say": "humdrum-zimba",
-         "text": "\"THREE NIGHTS AGO, IT STOPPED. NOT A PEEP. AND SOMETHING IN THERE HAS STARTED ROARING. I CAN'T FIND OUT WHAT. MY KNEES DON'T DO CAVES ANY MORE.\""
+         "text": "\"THREE NIGHTS AGO, IT STOPPED. NOT A PEEP. AND SOMETHING UP THERE HAS STARTED ROARING. I CAN'T FIND OUT WHAT. MY KNEES DON'T DO MOUNTAINS ANY MORE.\""
         },
         {
          "say": "rhea",
-         "text": "\"We do caves. Don't we, Charlee?\""
+         "text": "\"We do mountains. Don't we, Charlee?\""
         },
         {
          "say": "ash",
@@ -18062,7 +18062,7 @@
          "text": "\"Like a flying squirrel. They can't really fly. They catch the air in a flap of skin, and glide.\""
         },
         {
-         "choose": "Go in and find out why the mountain stopped humming?",
+         "choose": "Climb up and find out why the mountain stopped humming?",
          "options": [
           {
            "label": "We'll find out",
@@ -18077,7 +18077,7 @@
             },
             {
              "say": "humdrum-zimba",
-             "text": "\"ROUND THE CORNER TO THE CAVE! AND IF THE WIND WON'T LET YOU IN, FIND IT ANOTHER WAY OUT!\""
+             "text": "\"ALONG TO THE ARCHWAY! AND IF THE WIND WON'T LET YOU IN, FIND IT ANOTHER WAY OUT!\""
             }
            ]
           },
@@ -18500,7 +18500,7 @@
      ]
     }
    ],
-   "name": "A windmill, indoors"
+   "name": "A windmill"
   },
   {
    "id": "humdrum-pipes",
@@ -18558,7 +18558,7 @@
    "talk": [
     {
      "say": "",
-     "text": "A tiny cave with a nest of wool in it, and in the nest, a row of shiny things. Something has been collecting spoons."
+     "text": "A tiny hollow with a nest of wool in it, and in the nest, a row of shiny things. Something has been collecting spoons."
     },
     {
      "say": "rhea",
@@ -18611,6 +18611,91 @@
     "not": "found.humdrum.eastend"
    },
    "name": "Something glinting"
+  },
+  {
+   "id": "humdrum-isletback",
+   "map": "gl-hd-pipes",
+   "x": 22,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "choose": "Swing across to the big arrow?",
+     "options": [
+      {
+       "label": "Yes",
+       "do": [
+        {
+         "hop": {
+          "x": 22,
+          "y": 18
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not yet",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "name": "A rope ladder"
+  },
+  {
+   "id": "humdrum-find-islet",
+   "map": "gl-hd-pipes",
+   "x": 20,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Three giant kites are tied up here, tugging at their ropes. Under the biggest one's tail there's a tin. RIDE MONEY, it says. PLEASE PAY THE KITE."
+    },
+    {
+     "set": {
+      "found.humdrum.islet": true
+     }
+    },
+    {
+     "pay": -35,
+     "then": []
+    },
+    {
+     "toast": "Found: 35 coin"
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.humdrum.islet"
+   },
+   "name": "A tin"
+  },
+  {
+   "id": "humdrum-kites",
+   "map": "gl-hd-pipes",
+   "x": 24,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "It's as big as a bed, with a smile painted on it. It strains upwards, as if it had somewhere to be."
+    },
+    {
+     "say": "rhea",
+     "text": "\"A kite leans on the wind. The air pushes up on it, the string holds it back, and it's stuck in the middle, flying.\""
+    }
+   ],
+   "name": "A giant kite"
   },
   {
    "id": "humdrum-stone1",
@@ -19390,7 +19475,7 @@
         },
         {
          "say": "humdrum-zimba",
-         "text": "\"NORTH PASSAGE NEXT! IT GOES THROUGH MY WOOL STORE! WIPE YOUR FEET!\""
+         "text": "\"NORTH PASSAGE NEXT! IT GOES THROUGH MY WOOL MEADOW! WIPE YOUR FEET!\""
         }
        ],
        "else": [
@@ -19417,7 +19502,7 @@
    "name": "Zimba"
   },
   {
-   "id": "humdrum-shaft",
+   "id": "humdrum-rainbow",
    "map": "gl-hd-green",
    "x": 16,
    "y": 23,
@@ -19425,14 +19510,36 @@
    "talk": [
     {
      "say": "",
-     "text": "High, high up there's a round hole, and a coin of blue sky. Everything green in here is leaning towards it."
+     "text": "From here you can see the whole rainbow, standing in the spray of the waterfall."
     },
     {
      "say": "rhea",
-     "text": "\"Plants bend to the light. The side in the shade grows faster, so the stem tips over towards the sun.\""
+     "text": "\"The sun's behind us, and the drops are in front. Every drop splits the light into colours. A rainbow is always on the other side of the sky from the sun.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee runs to stand in the end of it. It moves. He runs again. It moves again. This could take all day."
     }
    ],
-   "name": "A shaft of daylight"
+   "name": "A place to look from"
+  },
+  {
+   "id": "humdrum-blossom",
+   "map": "gl-hd-green",
+   "x": 26,
+   "y": 23,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Pink petals come down like snow. One lands on Charlee's nose, and he goes cross-eyed looking at it."
+    },
+    {
+     "say": "rhea",
+     "text": "\"The petals are an advert. They tell the bees where the food is.\""
+    }
+   ],
+   "name": "An old tree in blossom"
   },
   {
    "id": "humdrum-wv",
@@ -19475,7 +19582,7 @@
       },
       {
        "say": "",
-       "text": "The wind swings round. On one side of the room a blanket flops down across its doorway. On the other side, one flies up."
+       "text": "The wind swings round. On one side of the meadow a blanket flops down across its doorway. On the other side, one flies up."
       }
      ]
     }
@@ -19569,7 +19676,7 @@
         },
         {
          "say": "rhea",
-         "text": "\"Not that one yet. There's a knitted picture on the wall. Let's look at it properly.\""
+         "text": "\"Not that one yet. There's a knitted picture hanging up. Let's look at it properly.\""
         },
         {
          "set": {
@@ -19632,7 +19739,7 @@
         },
         {
          "say": "rhea",
-         "text": "\"Not that one yet. There's a knitted picture on the wall. Let's look at it properly.\""
+         "text": "\"Not that one yet. There's a knitted picture hanging up. Let's look at it properly.\""
         },
         {
          "set": {
@@ -19692,11 +19799,11 @@
         },
         {
          "say": "",
-         "text": "Low. Middle. High. The three notes hang in the air together, and the whole room begins to buzz."
+         "text": "Low. Middle. High. The three notes hang in the air together, and the whole meadow begins to buzz."
         },
         {
          "say": "",
-         "text": "On the far side, the iron gate shivers. The pin that holds it dances in its hole, jumps out, and falls on the floor. Ting!"
+         "text": "At the top, the iron gate shivers. The pin that holds it dances in its hole, jumps out, and falls on the floor. Ting!"
         },
         {
          "say": "rhea",
@@ -19719,7 +19826,7 @@
         },
         {
          "say": "rhea",
-         "text": "\"Not that one yet. There's a knitted picture on the wall. Let's look at it properly.\""
+         "text": "\"Not that one yet. There's a knitted picture hanging up. Let's look at it properly.\""
         },
         {
          "set": {
@@ -19790,11 +19897,11 @@
     },
     {
      "say": "",
-     "text": "Nothing. It's like shouting inside a jumper."
+     "text": "Nothing. It's like shouting into a jumper."
     },
     {
      "say": "rhea",
-     "text": "\"Of course! It's all this wool. Soft things soak up sound. You'd never get an echo in here.\""
+     "text": "\"Of course! It's all this wool. Soft things soak up sound. You'd never get an echo with this lot about.\""
     }
    ],
    "name": "A stone with a mouth"
@@ -19967,7 +20074,7 @@
      "else": [
       {
        "say": "humdrum-zimba",
-       "text": "\"MY STORE! FORTY YEARS OF WINTERS, THAT IS! I DO A BLANKET A WEEK!\""
+       "text": "\"MY DRYING GREEN! FORTY YEARS OF WINTERS, THAT IS! I DO A BLANKET A WEEK!\""
       },
       {
        "say": "rhea",
@@ -19983,7 +20090,7 @@
       },
       {
        "say": "humdrum-zimba",
-       "text": "\"THE GATE OPENS TO THE TUNE! IT'S ON THE WALL! I KNITTED IT, SO I WOULDN'T FORGET IT!\""
+       "text": "\"THE GATE OPENS TO THE TUNE! IT'S HANGING UP! I KNITTED IT, SO I WOULDN'T FORGET IT!\""
       }
      ]
     }
@@ -20267,7 +20374,7 @@
                   },
                   {
                    "say": "",
-                   "text": "Lee looks round at the walls. Two hundred blankets, thick and soft, from the floor to the roof."
+                   "text": "Lee looks round at the walls. Two hundred blankets, thick and soft, all the way round."
                   },
                   {
                    "say": "",
@@ -20326,7 +20433,7 @@
                   },
                   {
                    "say": "",
-                   "text": "Lee looks round at the walls. Two hundred blankets, thick and soft, from the floor to the roof."
+                   "text": "Lee looks round at the walls. Two hundred blankets, thick and soft, all the way round."
                   },
                   {
                    "say": "",
@@ -20533,7 +20640,7 @@
      },
      "then": [
       {
-       "choose": "All the winds of the mountain are roaring up the shaft. Ride them out?",
+       "choose": "All the winds of the mountain are roaring straight up out of the bowl. Ride them?",
        "options": [
         {
          "label": "Hold on tight, Charlee!",
@@ -20548,7 +20655,11 @@
           },
           {
            "say": "",
-           "text": "The Flapper snaps open like a sail. The floor drops away. Up past the shelf, up past the pipes, round and round and UP, with Charlee's ears streaming out behind like two flags."
+           "text": "The Flapper snaps open like a sail. The ground drops away. Up past the shelf, up over the rim, round and round and UP, with Charlee's ears streaming out behind like two flags."
+          },
+          {
+           "say": "",
+           "text": "There is the whole of it, far down below: the waterfall, the pink meadow, the red peaks, the city on its cliffs, and nothing but sunset all the way to the edge of the world."
           },
           {
            "sfx": "wind"
@@ -20562,7 +20673,7 @@
            "text": "\"AROOOOOO!\""
           },
           {
-           "fade": "Up, and up, and out."
+           "fade": "Down, as softly as a feather."
           },
           {
            "goto": {
@@ -20587,7 +20698,7 @@
      "else": [
       {
        "say": "",
-       "text": "It would take them all the way to the top. But Thrum is trying to show Lee something, under the nest."
+       "text": "It would take them right up over the top. But Thrum is trying to show Lee something, under the nest."
       }
      ]
     }
@@ -31704,7 +31815,7 @@
      "else": [
       {
        "say": "",
-       "text": "It's black as a boot in there."
+       "text": "An archway, and a path going up."
       },
       {
        "say": "rhea",
@@ -31750,7 +31861,7 @@
      "else": [
       {
        "say": "",
-       "text": "It's black as a boot in there."
+       "text": "An archway, and a path going up."
       },
       {
        "say": "rhea",
@@ -32077,6 +32188,41 @@
   {
    "map": "gl-hd-pipes",
    "at": [
+    26,
+    11
+   ],
+   "when": {
+    "not": "never"
+   },
+   "do": [
+    {
+     "if": {
+      "not": "humdrum.islet"
+     },
+     "then": [
+      {
+       "set": {
+        "humdrum.islet": true
+       }
+      },
+      {
+       "say": "",
+       "text": "A side wind snatches the Flapper, spins them round twice, and drops them on a tiny island of rock."
+      }
+     ]
+    },
+    {
+     "hop": {
+      "x": 23,
+      "y": 13,
+      "fly": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hd-pipes",
+   "at": [
     36,
     0
    ],
@@ -32320,7 +32466,7 @@
        }
       },
       {
-       "toast": "Short cut open: the Windy Step to the Green Shaft."
+       "toast": "Short cut open: the Windy Step to the Rainbow Cup."
       }
      ]
     },
@@ -32360,7 +32506,7 @@
        }
       },
       {
-       "toast": "Short cut open: the Windy Step to the Green Shaft."
+       "toast": "Short cut open: the Windy Step to the Rainbow Cup."
       }
      ]
     },
@@ -33519,7 +33665,7 @@
     },
     {
      "say": "",
-     "text": "A blast of wind comes howling out of the cave. Lee leans on it. It leans back."
+     "text": "A blast of wind comes howling out of the archway. Lee leans on it. It leans back."
     },
     {
      "say": "rhea",
@@ -33849,7 +33995,11 @@
     },
     {
      "say": "",
-     "text": "The biggest cave Lee has ever stood in. Blankets hang all the way round the walls. In the middle, on an island of rock, lies something as big as a barn."
+     "text": "They come out into the sunset, and stop. The top of the mountain isn't a point at all. It's a bowl, as wide as a town, full of pink cloud."
+    },
+    {
+     "say": "",
+     "text": "Blankets hang all the way round the sides. In the middle, on an island of rock, lies something as big as a barn."
     },
     {
      "say": "",
@@ -51658,7 +51808,7 @@
    },
    {
     "say": "",
-    "text": "Every wind in the mountain comes through at once. The blankets lift. They flap. And then, one after another, all two hundred of them let go of the wall and sail away up into the dark, like a flock of enormous parrots."
+    "text": "Every wind in the mountain comes through at once. The blankets lift. They flap. And then, one after another, all two hundred of them let go of the wall and sail away up into the sky, like a flock of enormous parrots."
    },
    {
     "set": {
@@ -51742,7 +51892,7 @@
    },
    {
     "say": "humdrum-zimba",
-    "text": "\"Three nights he's been in here on his own, calling. And that little scrap's been out there in the caves, too shy to answer. Until some boy went and taught it to say hullo.\""
+    "text": "\"Three nights he's been in here on his own, calling. And that little scrap's been down there in the caves, too shy to answer. Until some boy went and taught it to say hullo.\""
    },
    {
     "toast": "The mountain is humming again! Look: something is shining in Thrum's nest."
@@ -51757,7 +51907,7 @@
    },
    {
     "say": "",
-    "text": "Lee and Charlee shoot out of the mountain like a cork, hang in the air for one lovely moment, and come down in the washing."
+    "text": "Lee and Charlee come sailing down out of the sky, wave to a surprised goose, and land in the washing."
    },
    {
     "say": "",

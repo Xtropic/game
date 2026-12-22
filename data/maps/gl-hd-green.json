@@ -1,6 +1,6 @@
 {
  "id": "gl-hd-green",
- "name": "The Green Shaft",
+ "name": "The Rainbow Cup",
  "music": "town",
  "legend": {
   ",": "grass",
@@ -9,41 +9,42 @@
   "L": "stall",
   "R": "rock",
   "e": "exit",
-  "o": "cavefloor"
+  "o": "cavefloor",
+  "~": "cloud"
  },
  "rows": [
-  "RRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRR,,,,,RR",
-  "RRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRR,,L,,RR",
-  "RRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRR,,,,,RR",
-  "RRRRRRRRRRRRRRRRRRRoo,,,RRRRRRRRR,L,,,RR",
-  "RRRRRRRRRR,,,,,,,,,oo,,,,,,,L,RRRRRRRRRR",
-  "RRRRRRRR,,,,,L,,,,,oo,,,,L,,,oRRRRRRRRRR",
-  "RRRRRRR,,,,,,,,,,,,oo,,,,,,,,,,RRRRRRRRR",
-  "RRRRRR,,,,,,,,,,,,,oo,,,,,,,,,,,RRRRRRRR",
-  "RRRRRR,,,,,,,,,,,,,oo,,,,,,,,,,,,RRRRRRR",
-  "RRRRRR,,L,,,,,,,,oooooooooooooooooRRRRRR",
-  "RRRRR,,,,,,,,,,,,oo,,,,,,,,,,,,,ooRRRRRR",
-  "RRRRR,,,,,,,,,,,,oo,,,,,,,,,,,,,oooooooe",
-  "RRRRRR,,,,,,,---,oo,,,,,,,,,,,,,oooooooe",
-  "RRRRRR,L,,,,-----oo,,,,,,,,,,,,,,,RRRRRR",
-  "RRRRRR,,,,,,,---,oo,,,,,F,,,,,,,,RRRRRRR",
-  "RRRRRRR,,oooooooooo,,,,,,,,,,,,LRRRRRRRR",
-  "RRRRRRR,,oooooooooo,,,,,,,,,,,,RRRRRRRRR",
-  "RRRRRRRR,oo,,,,,,,,,,,,,,,,L,,RRRRRRRRRR",
-  "RRRRRRRRRoo,,,,,,,,,,,,,,,,,RRRRRRRRRRRR",
-  "RRRRRRRRRoo,,L,,,,,,,,,L,,,RRRRRRRRRRRRR",
-  "RRRRRRRRRooRR,,,,,,,,,,,,,RRRRRRRRRRRRRR",
-  "RRRRRRRRRooRRRRRR,,,,,,,,RRRRRRRRRRRRRRR",
-  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+  "~~~~~~~~~~~~~~~~RRReeRRR~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~RRRooRRR~~~~~~RRRRRRRRRR",
+  "~~~~~~~~~~~~~~~~RRRooRRR~~~~~~RRRRRRRRRR",
+  "~~~~~~~~~~~~~~~~RRRooRRR~~~~~~RRRRRRRRRR",
+  "~~~~~~~~~~~~~~~~RRRooRRRRRR~~~RRRRRRRRRR",
+  "~~~~~~~RRRRRRRRRRRRooRRRRRRRRRRRR,,,,,RR",
+  "~~~~~RRRRRRRRRRRRRRooRRRRRRRRRRRR,,L,,RR",
+  "~~~~RRRRRRRRRRRRRRRooRRRRRRRRRRRR,,,,,RR",
+  "~~~RRRRRRRRRRRRRRRRoo,,,RRRRRRRRR,L,,,RR",
+  "~~~RRRRRRR,,,---,,,oo,,,,,,,L,RRRRRRRRRR",
+  "~~~RRRRR,,,,-----,,oo,,,,L,,,oRRRRRRRRRR",
+  "~~RRRRR,,,,,,---,,,oo,,,,,,,,,,RRRRRR~~~",
+  "~~RRRR,,,,,,,,,,,,,oo,,,,,,,,,,,RRRRRRRR",
+  "~~RRRR,,,,,,,,,,,,,oo,,,,,,,,,,,,RRRRRRR",
+  "~~RRRR,,L,,,,,,,,oooooooooooooooooRRRRRR",
+  "~~RRR,,,,,,,,,,,,oo,,,,,,,,,,,,,ooRRRRRR",
+  "~~RRR,,,,,,,,,,,,oo,,,,,,,,,,,,,oooooooe",
+  "~~RRRR,,,,,,,---,oo,,,,,,,,,,,,,oooooooe",
+  "~~RRRR,L,,,,-----oo,,,,,,,,,,,,,,,RRRRRR",
+  "~~~RRR,,,,,,,---,oo,,,,,F,,,,,,,,RRRRRRR",
+  "~~~RRRR,,oooooooooo,,,,,,,,,,,,LRRRRR~~~",
+  "~~~RRRR,,oooooooooo,,,,,,,,,,,,RRRRR~~~~",
+  "~~~~RRRR,oo,,,,,,,,,,,,,,,,,,,RRRRR~~~~~",
+  "~~~~RRRRRoo,,,,,,,,,,,,,,,L,RRRRRR~~~~~~",
+  "~~~~~RRRRoo,,L,,,,,,,,,,,,,RRRRRR~~~~~~~",
+  "~~~~~~RRRooRR,,,,,,,,,,,,,RRRRR~~~~~~~~~",
+  "~~~~~~RRRooRRRRRR,,,,,,,,RRRRR~~~~~~~~~~",
+  "~~~~~~RRRooRRRRRRRRRRRRRRRRRR~~~~~~~~~~~",
+  "~~~~~~RRRooRRRRRRRRRRRRRRRRR~~~~~~~~~~~~",
+  "~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~RRReeRRR~~~~~~~~~~~~~~~~~~~~~~~~~~"
  ],
  "entities": [
   {
@@ -70,30 +71,6 @@
   }
  ],
  "lights": [
-  {
-   "x": 21,
-   "y": 17,
-   "r": 9,
-   "color": 16056280
-  },
-  {
-   "x": 9,
-   "y": 30,
-   "r": 2.6,
-   "color": 11061488
-  },
-  {
-   "x": 38,
-   "y": 16,
-   "r": 3,
-   "color": 15791359
-  },
-  {
-   "x": 35,
-   "y": 6,
-   "r": 3,
-   "color": 15269840
-  },
   {
    "x": 24,
    "y": 19,
@@ -141,7 +118,7 @@
   },
   {
    "at": [
-    14,
+    13,
     12,
     18,
     12
@@ -184,9 +161,5 @@
     "flag": "humdrum.plug"
    }
   }
- ],
- "dark": {
-  "alpha": 0.26,
-  "lamp": 6
- }
+ ]
 }

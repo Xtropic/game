@@ -614,12 +614,11 @@
   "h": 56,
   "still": true
  },
-<<<<<<< HEAD
  "hd-zimba": {
   "file": "hd-zimba.webp",
   "rig": "person",
   "h": 54
-=======
+ },
  "gg-prof": {
   "rig": "person",
   "h": 58,
@@ -635,6 +634,5 @@
   "rig": "beast",
   "h": 52,
   "file": "gg-clonk.webp"
->>>>>>> origin/cloud/sea-caves
  }
 }

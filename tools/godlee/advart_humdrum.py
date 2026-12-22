@@ -167,3 +167,62 @@ def hdpebbles(im, d, k, col="8a8078"):
 def hdrings(im, d, k, col="a8b4d0"):  # rings of sound, cut into the floor by somebody who once heard the mountain hum
     c = rgbof(col); q = ImageDraw.Draw(im)
     for i, f in enumerate((1, .82, .64, .46, .28, .12)): b = _rect(k, 2.5 - 2.4 * f, 1.7 - 1.6 * f, 2.5 + 2.4 * f, 1.7 + 1.6 * f); q.ellipse(b, outline=(30, 34, 52, 120), width=int(.075 * k)); q.ellipse(tuple(v + 7 for v in b), outline=(*c, 110), width=int(.03 * k))
+
+
+@thing(1.5, 1.2)
+def hdpoppies(im, d, k, col="4aa0ea"):  # blue poppies. They're real
+    c = rgbof(col); r = np.random.default_rng(int(sum(c)))
+    for i in range(7):
+        x, y, z = .2 + i * .18, r.uniform(.2, .62), r.uniform(.13, .19); q = ImageDraw.Draw(im); q.line(_p(k, (x + r.uniform(-.05, .05), 1.12), (x, y)), fill=(70, 122, 58), width=int(.035 * k))
+        for a in range(5): an = a * 1.2566 + i; q.ellipse(_rect(k, x + math.cos(an) * z * .6 - z * .62, y + math.sin(an) * z * .5 - z * .52, x + math.cos(an) * z * .6 + z * .62, y + math.sin(an) * z * .5 + z * .52), fill=tuple(int(min(255, v * (.9 + .08 * (a % 3)))) for v in c), outline=(34, 78, 140), width=3)
+        q.ellipse(_rect(k, x - z * .32, y - z * .28, x + z * .32, y + z * .28), fill=(252, 208, 80))
+
+
+@thing(5.6, 5.8)
+def hdblossom(im, d, k, col="f4a0c0"):  # an old tree in full blossom
+    c = rgbof(col); r = np.random.default_rng(11); shade(im, _rect(k, 2.1, 2.8, 3.6, 5.75), (128, 88, 66), lambda m: (m.polygon(_p(k, (2.55, 5.7), (2.7, 4.2), (2.3, 3.0), (2.6, 3.0), (2.95, 3.7), (3.3, 2.9), (3.55, 3.0), (3.15, 4.3), (3.3, 5.7)), fill=255)), .55, 1.2, 5)
+    for x, y, z in ((1.3, 2.7, .95), (4.3, 2.7, .95), (2.8, 3.0, .9), (1.9, 1.7, 1.0), (3.7, 1.6, 1.05), (2.8, 1.1, .95), (2.8, 2.1, 1.1)): shade(im, _rect(k, x - z, y - z, x + z, y + z), c, lambda m: m.ellipse(_rect(k, x - z, y - z * .82, x + z, y + z * .82), fill=255), .74, 1.12, 5)
+    q = ImageDraw.Draw(im)
+    for i in range(420):
+        a, f = r.uniform(0, 6.28), math.sqrt(r.uniform(0, 1)); x, y = 2.8 + math.cos(a) * f * 2.35, 2.0 + math.sin(a) * f * 1.6; z = r.uniform(.035, .08)
+        if im.getpixel((int(x * k), int(y * k)))[3] > 200: q.ellipse(_rect(k, x - z, y - z, x + z, y + z), fill=[(255, 226, 236), (255, 246, 248), (232, 120, 162)][int(r.integers(3))])
+
+
+@thing(3.4, 5)
+def hdfalls(im, d, k, _="1"):  # a waterfall
+    r = np.random.default_rng(3); shade(im, _rect(k, .3, .1, 3.1, 4.7), (128, 206, 236), lambda m: m.polygon(_p(k, (.7, .15), (2.7, .15), (2.9, 4.5), (.5, 4.5)), fill=255), .85, 1.15, 3); q = ImageDraw.Draw(im)
+    for i in range(46): x, y, h = r.uniform(.65, 2.75), r.uniform(.2, 3.6), r.uniform(.4, 1.3); q.line(_p(k, (x, y), (x + r.uniform(-.04, .04), min(4.4, y + h))), fill=(250, 254, 255, 190), width=int(r.uniform(.03, .08) * k))
+    for i in range(26): x, y, z = r.uniform(.3, 3.1), r.uniform(4.2, 4.75), r.uniform(.12, .26); q.ellipse(_rect(k, x - z, y - z * .7, x + z, y + z * .7), fill=(250, 254, 255, 235))
+
+
+@thing(9, 5)
+def hdrainbow(im, d, k, _="1"):  # sun behind you, water drops in front
+    from PIL import ImageFilter; g = Image.new("RGBA", im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(g)
+    for i, c in enumerate(((236, 64, 60), (246, 146, 50), (250, 226, 80), (92, 196, 96), (70, 146, 230), (92, 84, 200), (150, 84, 196))): R = 4.3 - i * .17; q.arc(_rect(k, 4.5 - R, 4.6 - R, 4.5 + R, 4.6 + R), 180, 360, fill=(*c, 120), width=int(.19 * k))
+    g = g.filter(ImageFilter.GaussianBlur(k * .05)); a = np.asarray(g).copy(); yy = np.arange(a.shape[0])[:, None] / k; a[..., 3] = (a[..., 3] * np.clip((4.6 - yy) / 1.6, 0, 1)).astype(np.uint8); im.alpha_composite(Image.fromarray(a))
+
+
+@thing(3.4, 4.4)
+def hdkite(im, d, k, arg="0"):  # a kite big enough to ride, tugging at its rope
+    A, Bc = (("d8503c", "f2c24e"), ("3f8f8a", "f4ead2"), ("8a5aa8", "e88a3c"))[int(arg) % 3]; pts = [(1.7, .1), (3.2, 1.4), (1.7, 3.2), (.2, 1.4)]
+    for i, (a, b) in enumerate(((0, 1), (1, 2), (2, 3), (3, 0))): shade(im, _rect(k, .1, .05, 3.3, 3.3), rgbof(A if i % 2 else Bc), lambda m: m.polygon(_p(k, pts[a], pts[b], (1.7, 1.4)), fill=255), .85, 1.12, 4)
+    q = ImageDraw.Draw(im); [q.line(_p(k, a, b), fill=(96, 62, 38), width=int(.05 * k)) for a, b in ((pts[0], pts[2]), (pts[1], pts[3]))]; q.ellipse(_rect(k, 1.25, .95, 1.55, 1.25), fill=(40, 30, 30)); q.ellipse(_rect(k, 1.85, .95, 2.15, 1.25), fill=(40, 30, 30)); q.arc(_rect(k, 1.2, 1.2, 2.2, 2.0), 20, 160, fill=(40, 30, 30), width=int(.07 * k)); p = [(1.7 + .22 * math.sin(i * .9), 3.2 + i * .12) for i in range(10)]; q.line(_p(k, *p), fill=(96, 62, 38), width=int(.04 * k))
+    for i in (2, 5, 8): x, y = p[i]; q.polygon(_p(k, (x, y), (x - .2, y - .1), (x - .2, y + .1)), fill=rgbof(A)); q.polygon(_p(k, (x, y), (x + .2, y - .1), (x + .2, y + .1)), fill=rgbof(Bc))
+
+
+@thing(8, 6)
+def hdjumper(im, d, k, _="1"):  # a jumper for the mountain. So far it has one sleeve
+    for x in (.5, 7.3): _box(im, k, x, .2, x + .22, 5.9, (150, 104, 62), .06)
+    _box(im, k, .1, .3, 7.9, .5, (150, 104, 62), .06); body = [(2.2, .6), (3.2, .5), (3.5, .85), (4.5, .85), (4.8, .5), (5.8, .6), (7.2, 3.2), (6.3, 3.7), (5.7, 2.6), (5.7, 5.5), (2.3, 5.5), (2.3, 1.9), (2.05, 1.8)]
+    m = Image.new("L", im.size, 0); ImageDraw.Draw(m).polygon(_p(k, *body), fill=255); from PIL import ImageFilter; im.paste(INK, (0, 0), m.filter(ImageFilter.MaxFilter(13))); lay = Image.new("RGB", im.size, (214, 72, 56)); q = ImageDraw.Draw(lay)
+    for i, y in enumerate(np.arange(.5, 5.6, .42)): q.rectangle(_rect(k, 0, y, 8, y + .42), fill=rgbof(("d8503c", "f4ead2", "3f8f8a", "f2c24e")[i % 4]))
+    for x, y in ((3.0, 2.2), (4.0, 2.2), (5.0, 2.2)): q.polygon(_p(k, (x - .4, y + .5), (x, y - .3), (x + .4, y + .5)), fill=(120, 134, 170)); q.polygon(_p(k, (x - .14, y), (x, y - .3), (x + .14, y)), fill=(255, 255, 255))
+    for y in np.arange(.5, 5.6, .14):
+        for x in np.arange(2, 7.3, .15): q.line(_p(k, (x, y), (x + .05, y + .07), (x + .1, y)), fill=(110, 60, 56), width=3)
+    im.paste(lay, (0, 0), m); q = ImageDraw.Draw(im); [q.line(_p(k, a, b), fill=(212, 216, 224), width=int(.09 * k)) for a, b in (((1.4, 1.2), (2.6, 2.2)), ((1.5, 2.4), (2.7, 1.5)))]; q.line(_p(k, *[(2.3 - .2 * i + .1 * math.sin(i), 1.9 + .4 * i) for i in range(9)]), fill=(216, 80, 60), width=int(.06 * k))
+
+
+@thing(1.6, .9)
+def hdheather(im, d, k, col="c060b0"):
+    c = rgbof(col); r = np.random.default_rng(int(sum(c))); q = ImageDraw.Draw(im)
+    for i in range(70): x = r.uniform(.12, 1.48); h = r.uniform(.25, .7) * (1 - abs(x - .8) * .7); q.line(_p(k, (x, .84), (x + r.uniform(-.08, .08), .84 - h)), fill=(84, 112, 66), width=5); [q.ellipse(_rect(k, x - .035, .84 - h + j * .07, x + .035, .9 - h + j * .07), fill=tuple(int(min(255, v * r.uniform(.8, 1.3))) for v in c)) for j in range(4)]

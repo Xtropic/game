@@ -1,40 +1,42 @@
 {
  "id": "gl-hd-wool",
- "name": "The Wool Rooms",
+ "name": "The Wool Meadow",
  "music": "town",
  "legend": {
+  ",": "grass",
   "L": "stall",
   "R": "rock",
   "e": "exit",
-  "o": "cavefloor"
+  "o": "cavefloor",
+  "~": "cloud"
  },
  "rows": [
-  "RRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
+  "~~~~~~~~~~~~~~~~~RRReeRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~RRRRRRRRooRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~RRRRRRRRRRRRRooRRRRRRRRRRRRR~~~~~~~",
   "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRLRRRRooRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRoooooooooooooooooooLLoRRRRRRRRRR",
-  "RRooooooRRoLLoooooooooooooLoooooRRooooooRR",
-  "RRooLoooRRoooooooLLoooooooooooooRRoooLooRR",
-  "RRooooooRRooooooooooooooooooooooRRooooooRR",
-  "RRooooooooooooooooooooooooooooooooooooooRR",
-  "RRooooooooooooooooooLoooooooooooooooooooRR",
-  "RRooooooRRooooooooooooooooooooooRRooooooRR",
-  "RRoLLoooRRooLLooooooooooooooooooRRoLLoooRR",
-  "RRooooooRRooooooooooooooooooooLLRRooooooRR",
-  "RRRRRRRRRRooooooooooooooLLooooooRRRRRRRRRR",
-  "RRRRRRRRRRooooooLLooooooooooooooRRRRRRRRRR",
-  "RRRRRRRRRRoooooooooooooLooooooooRRRRRRRRRR",
-  "RRRRRRRRRRRRooRRRRRRooRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRooRRRRRRooRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRR"
+  "RRRRRRRRRR,,,,,,,,,,oo,,,,,,,LL,RRRRRRRRRR",
+  "RR,,,,,,RR,LL,,,,,,,oo,,,,L,,,,,RR,,,,,,RR",
+  "RR,,L,,,RR,,,,,,,LL,oo,,,,,,,,,,RR,,,L,,RR",
+  "RR,,,,,,RR,,,,,,,,,,oo,,,,,,,,,,RR,,,,,,RR",
+  "RR,,,oooooooooooooooooooooooooooooooo,,,RR",
+  "RR,,,oooooooooooooooLoooooooooooooooo,,,RR",
+  "RR,,,,,,RR,,,,,,,,,,oo,,,,,,,,,,RR,,,,,,RR",
+  "RR,LL,,,RR,,LL,,,,,,oo,,,,,,,,,,RR,LL,,,RR",
+  "RR,,,,,,RR,,,,,,,,,,oo,,,,,,,,LLRR,,,,,,RR",
+  "RRRRRRRRRR,,,,,,,,,,oo,,LL,,,,,,RRRRRRRRRR",
+  "RRRRRRRRRR,,,,,,LL,,oo,,,,,,,,,,RRRRRRRRRR",
+  "~~~~~~~RRR,,,,,,,,,,oo,L,,,,,,,,RRR~~~~~~~",
+  "~~~~~~~RRRRRooRRRRRRooRRRRRRRRRRRRR~~~~~~~",
+  "~~~~~~~RRRRRooRRRRRRooRRRRRRRRRRRRR~~~~~~~",
+  "~~~~~~~~~RRRRRRRRRRRooRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~RRRRRRRRRRRooRRR~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~RRReeRRR~~~~~~~~~~~~~~~~~"
  ],
  "entities": [
   {
@@ -296,9 +298,5 @@
     "flag": "humdrum.wv"
    }
   }
- ],
- "dark": {
-  "alpha": 0.36,
-  "lamp": 6
- }
+ ]
 }

@@ -10,16 +10,16 @@
   "~": "cloud"
  },
  "rows": [
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRooooLoooooRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRooooooooLoRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRooooooooooRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRooooooooooooooooooooooooooRRRRRRRRRRR",
-  "RRRRRRRoooooooooooooooooooooooooooooooRRRRRRRR",
-  "RRRRRRooooooo~~~~~~~~~~~~~~~~~~~ooooooooRRRRRR",
+  "~~~~~~~~~~~~~~~RRRRRRRRRRRRRRRR~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~RRRRRRRRRRRRRRRR~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~RRRooooLoooooRRR~~~~~~~~~~~~~~~",
+  "~~~~~~RRRRRRRRRRRRooooooooLoRRRRRRRRRR~~~~~~~~",
+  "~~~~RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR~~~~~",
+  "~~~RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR~~~",
+  "~~RRRRRRRRRRRRRRRRooooooooooRRRRRRRRRRRRRRRR~~",
+  "~RRRRRRRRooooooooooooooooooooooooooRRRRRRRRRR~",
+  "~RRRRRRoooooooooooooooooooooooooooooooRRRRRRR~",
+  "~RRRRRooooooo~~~~~~~~~~~~~~~~~~~ooooooooRRRRRR",
   "RRRRRooooooo~~~~~~~~~~~~~~~~~~~~~ooooooooRRRRR",
   "RRRRooooooo~~~~~~~~~~~~~~~~~~~~~~~ooooooooRRRR",
   "RRRRoLooooo~~~~~~~ooooooooo~~~~~~~ooooLoooRRRR",
@@ -29,21 +29,21 @@
   "RRRoooooooo~~~~~~ooooooooooo~~~~~~oooooooooRRR",
   "RRRoooooooo~~~~~~ooooooooooo~~~~~~ooooooooRRRR",
   "RRRoooooooo~~~~~~ooooooooooo~~~~~~ooooooooRRRR",
-  "RRRRRRooooo~~~~~~~~~~~oo~~~~~~~~~~oooLoooRRRRR",
-  "RRRRRRRooLo~~~~~~~~~~~oo~~~~~~~~~~ooooooRRRRRR",
-  "RRRRRRRooooo~~~~~~~~~~oo~~~~~~~~~ooooooRRRRRRR",
-  "RRRRRRRRooooo~~~~~~~~~oo~~~~~~~~oooooRRRRRRRRR",
-  "RRRRRRRRRoooooooooooooooooooooooooooRRRRRRRRRR",
-  "RRRRRRRRRRooooooooooooooooooooooooRRRRRRRRRRRR",
-  "RRRRRRRRRRRoooLooooooooooooooooLRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRooooooooooooooooooRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRoooooooooooooRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRR",
-  "RRRRRRRRRRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRR"
+  "RRRRRRooooo~~~~~~~~~~~oo~~~~~~~~~~oooLoooRRRR~",
+  "RRRRRRRooLo~~~~~~~~~~~oo~~~~~~~~~~ooooooRRRRR~",
+  "~~~RRRRooooo~~~~~~~~~~oo~~~~~~~~~ooooooRRRRR~~",
+  "~~~~RRRRooooo~~~~~~~~~oo~~~~~~~~oooooRRRRRR~~~",
+  "~~~~RRRRRoooooooooooooooooooooooooooRRRRRR~~~~",
+  "~~~~~RRRRRooooooooooooooooooooooooRRRRRR~~~~~~",
+  "~~~~~~RRRRRoooLooooooooooooooooLRRRRRRR~~~~~~~",
+  "~~~~~~~RRRRRRooooooooooooooooooRRRRRR~~~~~~~~~",
+  "~~~~~~~~RRRRRRRoooooooooooooRRRRRRR~~~~~~~~~~~",
+  "~~~~~~~~~~RRRRRRRRRRRRooRRRRRRRRRR~~~~~~~~~~~~",
+  "~~~~~~~~~~~~RRRRRRRRRRooRRRRRRR~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~RRRooRRR~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~RRReeRRR~~~~~~~~~~~~~~~~~~~"
  ],
  "entities": [
   {
@@ -145,7 +145,7 @@
     "flag": "humdrum.treasure",
     "not": "humdrum.done"
    },
-   "text": "Ride the wind up and out! Stand in it, by the nest.",
+   "text": "Ride the wind over the top! Stand in it, by the nest.",
    "at": [
     21,
     17
@@ -332,9 +332,5 @@
     "flag": "humdrum.hum"
    }
   }
- ],
- "dark": {
-  "alpha": 0.46,
-  "lamp": 5.5
- }
+ ]
 }
