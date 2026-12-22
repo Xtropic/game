@@ -108,5 +108,15 @@
   "name": "Lamp crab",
   "look": "gl-lampcrab",
   "family": "brineback"
+ },
+ "ember-gloamer": {
+  "name": "Ember moth",
+  "look": "gl-gloamer:#ffa03c",
+  "family": "gloamer"
+ },
+ "candle-hearthling": {
+  "name": "Candle pup",
+  "look": "gl-hearthling:#ffc070",
+  "family": "hearthling"
  }
 }

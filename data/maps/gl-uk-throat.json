@@ -1,0 +1,516 @@
+{
+ "id": "gl-uk-throat",
+ "name": "The Long Throat",
+ "music": "town",
+ "legend": {
+  "-": "water",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor"
+ },
+ "rows": [
+  "RRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRoooRRRRRRRRR",
+  "RRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRoooRRRRRRRRR",
+  "RRRRRoooooooRRRRRRRRRRRRRRRoooRRRRRRRRoooRRRRRRRRR",
+  "RRRRRoooooooooRRRRRRRoooo-----oooRRRRRoooRRRRooRRR",
+  "RRRoooooooooooooRRRRooooo-----oooooooooooRRRooooRR",
+  "RRooooooooooooooRRRRoooooooooooooooLoRoooooooLLoRR",
+  "RRoooooooooooooooooooooooooooooooooooooooooooooooR",
+  "RRooLooooooooooooooooooooooLoooooooooooooooooooooR",
+  "RRRooooooooooooooooooooooooooooooooooooooooooooooR",
+  "RRRRoooooooooLooRooooooooooooooooLoRRRoooRooooooRR",
+  "RRRRRRooooRRoRRRRooooooooooooooooRRRRRoooRRooooLRR",
+  "RRRRRRRRooRRRRRRRooooRLoooooooooRRRRRRoooRRoooooRR",
+  "RRRRRRRRooRRRRRRRooooRRRooooooRRRRRRRRoooRRRooooRR",
+  "RRRRRRRoooRRRRRRRooooRRRRRRRRRRRRRRRRRoooRRRoooRRR",
+  "RRRRRoooooooRRRRRooooRRRRRRRRRRRRRRRRRoooRRRooRRRR",
+  "RRRRRRoooooRRRRRRooooRRRRRRRRRRRRRRRRRoooRRRooRRRR",
+  "RRRRRRRRRRRRRRRRRooooRRRRRRRRRRRRRRRRRoooRRRooRRRR",
+  "RRRoooooooooooooooooooooRRRRRRRRRRRRRRoooRRRooRRRR",
+  "RRRoooooooooooooooooooooRRRRRRRRRRRRRRoooRRRooRRRR",
+  "RRRoooooooooooooooooooooRRRRRRRRRRRRRRoooRRRooRRRR",
+  "RRRRRRRoooooooooooooRRRRRRRRRRRRRRRRRRoooRRRooRRRR",
+  "RRRRRoooooooooooooooRRRRRRRRRRRRRRRRRRoooRRooooRRR",
+  "RRRRLoooooooooooooooRRRRRRRRRRRRRRRRRRRRRoooooooRR",
+  "RRRooooooooooooooooooRRRRRRRRRRRRRRRRRRRRoooooooRR",
+  "RRRooooooooooooooooooRRRRRRRRRRRRRRRRRRRoooooooooR",
+  "RRRoooooooooooooooLooRRRRRRRRRRRRRRRRRRRoooooooooR",
+  "RRRooooooooooooooooooRRRRRRRRRRRRRRRRRRRRoooooooRR",
+  "RRRRRooooooooooooooRRRRRRRRRRRRRRRRRRRRRRRRRoooRRR",
+  "RRRRRRRRoooooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReeRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 2
+  }
+ ],
+ "states": [
+  {
+   "when": {},
+   "kind": "water",
+   "at": [
+    [
+     38,
+     2,
+     40,
+     5
+    ],
+    [
+     38,
+     11,
+     40,
+     23
+    ],
+    [
+     3,
+     19,
+     15,
+     21
+    ],
+    [
+     21,
+     19,
+     23,
+     21
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "not": [
+     "kettle.w3",
+     "kettle.s2"
+    ]
+   },
+   "kind": "water",
+   "at": [
+    [
+     16,
+     19,
+     20,
+     21
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "eq": {
+     "kettle.w3": 2
+    },
+    "not": "kettle.s2"
+   },
+   "kind": "water",
+   "at": [
+    [
+     16,
+     19,
+     20,
+     21
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "not": [
+     "kettle.w3",
+     "kettle.s2"
+    ]
+   },
+   "kind": "water",
+   "at": [
+    [
+     38,
+     6,
+     40,
+     10
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "eq": {
+     "kettle.w3": 1
+    },
+    "not": "kettle.s2"
+   },
+   "kind": "water",
+   "at": [
+    [
+     38,
+     6,
+     40,
+     10
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "not": [
+     "kettle.crankon",
+     "kettle.s2"
+    ]
+   },
+   "kind": "water",
+   "at": [
+    [
+     38,
+     6,
+     40,
+     10
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "eq": {
+     "kettle.w3": 1
+    }
+   },
+   "kind": "water",
+   "at": [
+    [
+     20,
+     6,
+     24,
+     6
+    ],
+    [
+     20,
+     7,
+     20,
+     7
+    ],
+    [
+     20,
+     11,
+     20,
+     18
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "eq": {
+     "kettle.w3": 2
+    }
+   },
+   "kind": "water",
+   "at": [
+    [
+     30,
+     6,
+     34,
+     6
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "eq": {
+     "kettle.w3": 2
+    },
+    "flag": "kettle.crankon"
+   },
+   "kind": "water",
+   "at": [
+    [
+     35,
+     6,
+     37,
+     6
+    ]
+   ],
+   "look": "water"
+  },
+  {
+   "when": {
+    "not": "found.kettle.throatnook"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     8,
+     13,
+     9,
+     13
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 39.0,
+   "y": 3.5,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 39.0,
+   "y": 12.5,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 39.0,
+   "y": 16.5,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 5.0,
+   "y": 20.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 10.0,
+   "y": 20.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 14.0,
+   "y": 20.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 22.0,
+   "y": 20.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 39.0,
+   "y": 20.5,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 39.0,
+   "y": 23.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 18.0,
+   "y": 20.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "not": [
+     "kettle.w3",
+     "kettle.s2"
+    ]
+   }
+  },
+  {
+   "x": 18.0,
+   "y": 20.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "eq": {
+     "kettle.w3": 2
+    },
+    "not": "kettle.s2"
+   }
+  },
+  {
+   "x": 39.0,
+   "y": 7.5,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "not": [
+     "kettle.w3",
+     "kettle.s2"
+    ]
+   }
+  },
+  {
+   "x": 39.0,
+   "y": 7.5,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "eq": {
+     "kettle.w3": 1
+    },
+    "not": "kettle.s2"
+   }
+  },
+  {
+   "x": 39.0,
+   "y": 7.5,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "not": [
+     "kettle.crankon",
+     "kettle.s2"
+    ]
+   }
+  },
+  {
+   "x": 39.0,
+   "y": 10.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "not": [
+     "kettle.w3",
+     "kettle.s2"
+    ]
+   }
+  },
+  {
+   "x": 39.0,
+   "y": 10.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "eq": {
+     "kettle.w3": 1
+    },
+    "not": "kettle.s2"
+   }
+  },
+  {
+   "x": 39.0,
+   "y": 10.0,
+   "r": 3.2,
+   "color": 16742956,
+   "when": {
+    "not": [
+     "kettle.crankon",
+     "kettle.s2"
+    ]
+   }
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "r": 2.6,
+   "color": 16767392
+  },
+  {
+   "x": 27,
+   "y": 6,
+   "r": 4,
+   "color": 10477792
+  },
+  {
+   "x": 45,
+   "y": 29,
+   "r": 2.6,
+   "color": 16756848
+  },
+  {
+   "x": 45,
+   "y": 9,
+   "r": 3,
+   "color": 16756848
+  },
+  {
+   "x": 8,
+   "y": 25,
+   "r": 3,
+   "color": 16756848
+  },
+  {
+   "x": 18,
+   "y": 14,
+   "r": 2.4,
+   "color": 16756848
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "kettle.s2",
+    "not": "kettle.done"
+   },
+   "text": "On down the tunnel.",
+   "at": [
+    44,
+    30
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.crank",
+    "eq": {
+     "kettle.w3": 1
+    }
+   },
+   "text": "The west stream has set. Cross it: something useful is down there.",
+   "at": [
+    18,
+    20
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.crank"
+   },
+   "text": "The shutter needs a handle. Send the water west and look there.",
+   "at": [
+    27,
+    10
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.crankon"
+   },
+   "text": "Got the crank! Fit it to the shutter on the right.",
+   "at": [
+    35,
+    8
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.s2",
+    "eq": {
+     "kettle.w3": 2
+    }
+   },
+   "text": "Over the black rock, to the right.",
+   "at": [
+    39,
+    9
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.s2"
+   },
+   "text": "The shutter is up. Send the water east.",
+   "at": [
+    27,
+    10
+   ]
+  }
+ ],
+ "dark": {
+  "alpha": 0.7,
+  "lamp": 5
+ }
+}

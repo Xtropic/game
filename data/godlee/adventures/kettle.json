@@ -1,0 +1,89 @@
+{
+ "id": "kettle",
+ "name": "The Underkettle",
+ "land": "emberglen",
+ "maps": [
+  "gl-uk-stair",
+  "gl-uk-throat",
+  "gl-uk-organ",
+  "gl-uk-frost",
+  "gl-uk-glass",
+  "gl-uk-heart"
+ ],
+ "rooms": [],
+ "hats": [
+  {
+   "id": "woollykettle",
+   "name": "A hat knitted to fit a kettle",
+   "from": "The Underkettle, frozen into the wall of the Frost Pocket"
+  },
+  {
+   "id": "watcher",
+   "name": "A lava-watcher's leather cap",
+   "from": "The Underkettle, over the thin crust in the Glass Garden"
+  }
+ ],
+ "quests": [
+  {
+   "id": "kettle",
+   "name": "All's Well under the Kettle",
+   "giver": "kettle-ketil",
+   "steps": [
+    "Cross the Steaming Stair, in the cliff on the Black Sand Beach. Water turns lava to rock.",
+    "Get over both streams in the Long Throat.",
+    "Make the Organ Hall sing, and mend its leak.",
+    "Get through the ice in the Frost Pocket. Try heat.",
+    "Light the watchers' three lamps in the Glass Garden.",
+    "Reach the hut in the Kettle's Heart.",
+    "Ring the All's Well bell!"
+   ]
+  }
+ ],
+ "finds": [
+  "found.kettle.caddy",
+  "found.kettle.stairbox",
+  "found.kettle.throatbox",
+  "found.kettle.organchest",
+  "found.kettle.pipes",
+  "hat.woollykettle",
+  "found.kettle.icecoins",
+  "hat.watcher",
+  "found.kettle.glassbox",
+  "found.kettle.glassbeads",
+  "found.kettle.lakebox",
+  "found.kettle.eastbox"
+ ],
+ "people": [
+  "kettle-ketil-stair",
+  "kettle-clinker0",
+  "kettle-clinker1",
+  "kettle-ketil-throat",
+  "kettle-ketil-organ",
+  "kettle-clinker",
+  "kettle-ketil-frost",
+  "kettle-lampmoth",
+  "kettle-ketil-glass",
+  "kettle-grumhot",
+  "kettle-grum",
+  "kettle-hrefna",
+  "kettle-ketil-heart"
+ ],
+ "from": [
+  "gl-blacksand"
+ ],
+ "music": "gl-mystery",
+ "goal": "kettle.done",
+ "level": "kettle.none",
+ "quiet": [
+  "kettle.clinker",
+  "kettle.dial",
+  "kettle.seen",
+  "kettle.caddy"
+ ],
+ "first": {
+  "stage": "g51",
+  "glStar": true,
+  "glKind": true,
+  "chair.nan": true
+ }
+}

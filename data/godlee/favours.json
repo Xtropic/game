@@ -870,5 +870,19 @@
    "Get out with the treasure!"
   ],
   "city": true
+ },
+ "kettle": {
+  "name": "Ketil",
+  "where": "The Steaming Stair",
+  "steps": [
+   "Cross the Steaming Stair, in the cliff on the Black Sand Beach. Water turns lava to rock.",
+   "Get over both streams in the Long Throat.",
+   "Make the Organ Hall sing, and mend its leak.",
+   "Get through the ice in the Frost Pocket. Try heat.",
+   "Light the watchers' three lamps in the Glass Garden.",
+   "Reach the hut in the Kettle's Heart.",
+   "Ring the All's Well bell!"
+  ],
+  "city": true
  }
 }

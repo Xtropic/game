@@ -1,0 +1,342 @@
+{
+ "id": "gl-uk-glass",
+ "name": "The Glass Garden",
+ "music": "town",
+ "legend": {
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor"
+ },
+ "rows": [
+  "RRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRooooooRRRRRRRRRRRRRRoooRRRRRRRRRRRRRRRRRRR",
+  "RRRRRoooooooooRRRRRRRRoooooooooooRRRRRRRRRRRRRRR",
+  "RRRRooooooooLooRRRRRRoooLooLooooooRRRRRRRRRRRRRR",
+  "RRRooooooooooooooooooooooooooooooLRRRRRRRoooRRRR",
+  "RRRoooooooooooooooooooooooooooooooRRRRRRoooooRRR",
+  "RRRoooooooooooooRRRRRRooooooooooooooooooooooooRR",
+  "RRRRoLoooooooooRRRRRRRRooooooooooooooooooooooLoR",
+  "RRRRRoooLoooooRRRRRRRRRoooooooLRRRRRRRoooooooooR",
+  "RRRRRRRRRooooooooRRRRRRRRoooooRRRRRRRRooooooooRR",
+  "RRRRRRRRRRRRoooLooLRRRRRRRRRRRRRRRRRRRooooooooRR",
+  "RRRRRRRRRRRoooooooooRRRRRRRRRRRRRRRRRRRooooooLRR",
+  "RRRRRRRRRRRoLoooooooRRRRRRRRRRRRRRRRRRRoLoooooRR",
+  "RRRRRRRRRRRRRoooooRRRRRRRRRRRRRRRRRRRRRRooooooRR",
+  "RRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRoooRRRR",
+  "RRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRooRRRR",
+  "RRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRooRRRR",
+  "RRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRooRRRR",
+  "RRRRRRRRRRRRRooooRRRRRRRRRRRRRRRRRRRRRRRRRooRRRR",
+  "RRRRRRRRRRRooooooooooRRRRRRRRRRRRRRRooooooooRRRR",
+  "RRRRRRRRRoooooooooooLoRRRRRRRRRRRRRoooooooooRRRR",
+  "RRRRRRRRRooooooooooooooRRRRRRRRRRRoLoooooooooRRR",
+  "RRRRRRRRooooooooooooooooooooooooooooooooooLoooRR",
+  "RRRRRRRRooooooooooooooooooooooooooooooooooooooRR",
+  "RRRRRRRRRoLoooooooooooRRooRRRRRRRRooooooooooooRR",
+  "RRRRRRRRRRoooooooooLoRRRooRRRRRRRRLooooooooLooRR",
+  "RRRRRRRRRRRRooooRRRRRRRRooRRRRRRRRooooooooooRRRR",
+  "RRRRRRRRRRRRRRooRRRRRRRRooRRRRRRRRRRoooooRRRRRRR",
+  "RRRRRRRRRRRRRRooRRRRRRRRooooooooooooooRRRRRRRRRR",
+  "RRRRRRRRRRRRRRooRRRRRRRRooooooooooooooRRRRRRRRRR",
+  "RRRRRRRRRRRRRRooRRRRRRRRooooooooooooooRRRRRRRRRR",
+  "RRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRReeRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 6,
+   "y": 2
+  }
+ ],
+ "states": [
+  {
+   "when": {},
+   "kind": "water",
+   "at": [
+    [
+     29,
+     30,
+     35,
+     32
+    ]
+   ],
+   "look": "lava"
+  },
+  {
+   "when": {
+    "not": "kettle.crust0"
+   },
+   "kind": "cavefloor",
+   "at": [
+    [
+     35,
+     31,
+     35,
+     31
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.crust1"
+   },
+   "kind": "cavefloor",
+   "at": [
+    [
+     34,
+     31,
+     34,
+     31
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.crust2"
+   },
+   "kind": "cavefloor",
+   "at": [
+    [
+     33,
+     31,
+     33,
+     31
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.crust3"
+   },
+   "kind": "cavefloor",
+   "at": [
+    [
+     32,
+     31,
+     32,
+     31
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.crust4"
+   },
+   "kind": "cavefloor",
+   "at": [
+    [
+     31,
+     31,
+     31,
+     31
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.crust5"
+   },
+   "kind": "cavefloor",
+   "at": [
+    [
+     30,
+     31,
+     30,
+     31
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.crust6"
+   },
+   "kind": "cavefloor",
+   "at": [
+    [
+     29,
+     31,
+     29,
+     31
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.unbar"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     24,
+     27,
+     25,
+     27
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.lamps"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     14,
+     30,
+     15,
+     30
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 31.0,
+   "y": 31.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 34.5,
+   "y": 31.0,
+   "r": 3.2,
+   "color": 16742956
+  },
+  {
+   "x": 8,
+   "y": 10,
+   "r": 2.4,
+   "color": 15257680
+  },
+  {
+   "x": 33,
+   "y": 6,
+   "r": 2.4,
+   "color": 15257680
+  },
+  {
+   "x": 45,
+   "y": 13,
+   "r": 2.4,
+   "color": 15257680
+  },
+  {
+   "x": 34,
+   "y": 27,
+   "r": 2.4,
+   "color": 15257680
+  },
+  {
+   "x": 19,
+   "y": 27,
+   "r": 2.4,
+   "color": 15257680
+  },
+  {
+   "x": 18,
+   "y": 12,
+   "r": 2.4,
+   "color": 15257680
+  },
+  {
+   "x": 7,
+   "y": 2,
+   "r": 2.8,
+   "color": 13167871
+  },
+  {
+   "x": 15,
+   "y": 34,
+   "r": 3,
+   "color": 16748608,
+   "when": {
+    "flag": "kettle.lamps"
+   }
+  },
+  {
+   "x": 27,
+   "y": 5,
+   "r": 3.4,
+   "color": 16767120,
+   "when": {
+    "flag": "kettle.lamps.0"
+   }
+  },
+  {
+   "x": 42,
+   "y": 24,
+   "r": 3.4,
+   "color": 16767120,
+   "when": {
+    "flag": "kettle.lamps.1"
+   }
+  },
+  {
+   "x": 15,
+   "y": 12,
+   "r": 3.4,
+   "color": 16767120,
+   "when": {
+    "flag": "kettle.lamps.2"
+   }
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "not": [
+     "kettle.lamps",
+     "kettle.lamps.0"
+    ]
+   },
+   "text": "Light the three watchers' lamps. The first is along to the right.",
+   "at": [
+    27,
+    6
+   ]
+  },
+  {
+   "when": {
+    "not": [
+     "kettle.lamps",
+     "kettle.lamps.1"
+    ]
+   },
+   "text": "Find the next lamp: right to the end, and down.",
+   "at": [
+    42,
+    25
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.lamps"
+   },
+   "text": "One more lamp: all the way left, then up.",
+   "at": [
+    15,
+    13
+   ]
+  },
+  {
+   "when": {
+    "not": "kettle.done"
+   },
+   "text": "The grille is up. Down to the Kettle's Heart.",
+   "at": [
+    14,
+    33
+   ]
+  }
+ ],
+ "dark": {
+  "alpha": 0.86,
+  "lamp": 4
+ }
+}

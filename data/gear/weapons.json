@@ -1293,6 +1293,15 @@
     "nerve": 1
    },
    "note": "A little brass wheel from the tide clock. It turns once every 12 hours and 25 minutes: the time from one high tide to the next."
+  },
+  "gl-heartglass": {
+   "slot": "charm",
+   "name": "Heart of the Kettle",
+   "mods": {
+    "might": 2,
+    "nerve": 2
+   },
+   "note": "A drop of black volcanic glass, as smooth as water. Obsidian is lava that cooled too fast to grow a single crystal."
   }
  }
 }

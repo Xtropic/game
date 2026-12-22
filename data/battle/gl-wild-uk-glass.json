@@ -1,0 +1,113 @@
+{
+ "id": "gl-wild-uk-glass",
+ "name": "Wild critters: ember moths and a candle pup",
+ "backdrop": "fire",
+ "intro": [
+  "Wild critters! Lee's Soft whistle (under Charlee) calms one. A calm critter may make friends after the fight."
+ ],
+ "won": "The critters settle down",
+ "lost": "The critters scatter",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "smoke",
+    "gl.whistle"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "w1",
+   "name": "Ember moth",
+   "look": "gl-gloamer:#ffa03c",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip",
+    "c.glim"
+   ],
+   "at": [
+    168,
+    96
+   ],
+   "hp": 58,
+   "kith": true,
+   "level": 11,
+   "species": "ember-gloamer",
+   "temperament": "proud"
+  },
+  {
+   "id": "w2",
+   "name": "Candle pup",
+   "look": "gl-hearthling:#ffc070",
+   "side": "foe",
+   "row": "front",
+   "skills": [
+    "nip",
+    "c.sizzle"
+   ],
+   "at": [
+    196,
+    120
+   ],
+   "hp": 58,
+   "kith": true,
+   "level": 11,
+   "species": "candle-hearthling",
+   "temperament": "gentle"
+  },
+  {
+   "id": "w3",
+   "name": "Ember moth",
+   "look": "gl-gloamer:#ffa03c",
+   "side": "foe",
+   "row": "back",
+   "skills": [
+    "nip",
+    "c.glim"
+   ],
+   "at": [
+    224,
+    102
+   ],
+   "hp": 58,
+   "kith": true,
+   "level": 11,
+   "species": "ember-gloamer",
+   "temperament": "proud"
+  }
+ ]
+}

@@ -1313,5 +1313,28 @@
   "down": [
    "might"
   ]
+ },
+ {
+  "id": "hrefna",
+  "name": "Hrefna",
+  "role": "Lava-watcher",
+  "row": "back",
+  "skills": [
+   "r.ember",
+   "r.orders"
+  ],
+  "job": "scout",
+  "look": "uk-hrefna",
+  "short": "Hrefna",
+  "when": {
+   "flag": "met.hrefna"
+  },
+  "arch": "scholar",
+  "up": [
+   "wits"
+  ],
+  "down": [
+   "finesse"
+  ]
  }
 ]

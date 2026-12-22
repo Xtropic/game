@@ -239,6 +239,21 @@
   "gurgle-prof5": "Professor Plunge",
   "plunge": "Professor Plunge",
   "gurgle-prof6": "Professor Plunge",
+  "kettle-ketil": "Ketil",
+  "kettle-hrefna": "Hrefna",
+  "kettle-ketil-stair": "Ketil",
+  "kettle-clinker0": "A clinkerback",
+  "kettle-clinker1": "A clinkerback",
+  "kettle-ketil-throat": "Ketil",
+  "kettle-ketil-organ": "Ketil",
+  "kettle-clinker": "A very small candle pup",
+  "kettle-ketil-frost": "Ketil",
+  "kettle-lampmoth": "An ember moth",
+  "kettle-ketil-glass": "Ketil",
+  "kettle-grumhot": "Something enormous",
+  "kettle-grum": "Grumblecrust",
+  "hrefna": "Hrefna",
+  "kettle-ketil-heart": "Ketil",
   "tashi": "Champion Tashi",
   "roya": "Gardener Roya",
   "saran": "Old Saran",
@@ -17835,6 +17850,3664 @@
    "name": "Professor Plunge"
   },
   {
+   "id": "kettle-w1",
+   "map": "gl-uk-stair",
+   "x": 29,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "not": "quest.kettle.1"
+     },
+     "then": [
+      {
+       "run": "uk.ketil"
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kettle.s0"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "The water chuckles away down the channel. The crust is thick now. It's proper rock, and it will stay."
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "kettle.w1"
+         },
+         "then": [
+          {
+           "choose": "The water is running. Shut it off?",
+           "options": [
+            {
+             "label": "Shut it off",
+             "do": [
+              {
+               "set": {
+                "kettle.w1": false
+               }
+              },
+              {
+               "sfx": "clank"
+              },
+              {
+               "say": "",
+               "text": "The channel gurgles and runs dry. Slowly the black crust begins to crack, and glow."
+              },
+              {
+               "say": "rhea",
+               "text": "\"There's more hot lava coming down all the time. If I stop cooling it, it wins.\""
+              }
+             ]
+            },
+            {
+             "label": "Leave it running",
+             "do": []
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "set": {
+            "kettle.w1": true
+           }
+          },
+          {
+           "sfx": "clank"
+          },
+          {
+           "say": "",
+           "text": "Rust squeals. Under the floor something goes glug, and then the pool finds the old channel and goes pouring down it."
+          },
+          {
+           "sfx": "splash"
+          },
+          {
+           "toast": "HISSSSS! The lava goes black and hard."
+          },
+          {
+           "if": {
+            "not": "kettle.seen"
+           },
+           "then": [
+            {
+             "say": "",
+             "text": "Steam roars up. When it clears, there's a path of black rock where the lava was."
+            },
+            {
+             "say": "rhea",
+             "text": "\"Water cools the top so fast that it sets hard. A crust!\""
+            },
+            {
+             "say": "rhea",
+             "text": "\"They did this in Iceland, on the island of Heimaey, in 1973. They pumped sea water at the lava for months, and they saved their harbour.\""
+            },
+            {
+             "set": {
+              "kettle.seen": true
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A sluice wheel"
+  },
+  {
+   "id": "kettle-w2",
+   "map": "gl-uk-stair",
+   "x": 21,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.s1"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's set to the lava. The crust is thick now. It's proper rock, and it will stay."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "eq": {
+         "kettle.w2": 2
+        }
+       },
+       "then": [
+        {
+         "choose": "The wheel points to the lava. Turn it to...",
+         "options": [
+          {
+           "label": "Shut",
+           "do": [
+            {
+             "set": {
+              "kettle.w2": 0
+             }
+            },
+            {
+             "sfx": "clank"
+            }
+           ]
+          },
+          {
+           "label": "The old bath",
+           "do": [
+            {
+             "set": {
+              "kettle.w2": 1
+             }
+            },
+            {
+             "sfx": "clank"
+            },
+            {
+             "say": "",
+             "text": "Warm water goes gurgling the wrong way, down to a big stone bath."
+            },
+            {
+             "if": {
+              "not": "kettle.caddy"
+             },
+             "then": [
+              {
+               "say": "",
+               "text": "Something bobs up in it with a clonk."
+              },
+              {
+               "set": {
+                "kettle.caddy": true
+               }
+              }
+             ]
+            },
+            {
+             "say": "",
+             "text": "Ketil's voice, from up the stairs: \"Ooh! Is that a FOOT bath?\""
+            }
+           ]
+          },
+          {
+           "label": "Leave it",
+           "do": []
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "eq": {
+           "kettle.w2": 1
+          }
+         },
+         "then": [
+          {
+           "choose": "The wheel points to the old bath. Turn it to...",
+           "options": [
+            {
+             "label": "Shut",
+             "do": [
+              {
+               "set": {
+                "kettle.w2": 0
+               }
+              },
+              {
+               "sfx": "clank"
+              }
+             ]
+            },
+            {
+             "label": "The lava",
+             "do": [
+              {
+               "set": {
+                "kettle.w2": 2
+               }
+              },
+              {
+               "sfx": "clank"
+              },
+              {
+               "sfx": "splash"
+              },
+              {
+               "toast": "HISSSSS! The lava goes black and hard."
+              }
+             ]
+            },
+            {
+             "label": "Leave it",
+             "do": []
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "choose": "The wheel points to shut. Turn it to...",
+           "options": [
+            {
+             "label": "The old bath",
+             "do": [
+              {
+               "set": {
+                "kettle.w2": 1
+               }
+              },
+              {
+               "sfx": "clank"
+              },
+              {
+               "say": "",
+               "text": "Warm water goes gurgling the wrong way, down to a big stone bath."
+              },
+              {
+               "if": {
+                "not": "kettle.caddy"
+               },
+               "then": [
+                {
+                 "say": "",
+                 "text": "Something bobs up in it with a clonk."
+                },
+                {
+                 "set": {
+                  "kettle.caddy": true
+                 }
+                }
+               ]
+              },
+              {
+               "say": "",
+               "text": "Ketil's voice, from up the stairs: \"Ooh! Is that a FOOT bath?\""
+              }
+             ]
+            },
+            {
+             "label": "The lava",
+             "do": [
+              {
+               "set": {
+                "kettle.w2": 2
+               }
+              },
+              {
+               "sfx": "clank"
+              },
+              {
+               "sfx": "splash"
+              },
+              {
+               "toast": "HISSSSS! The lava goes black and hard."
+              }
+             ]
+            },
+            {
+             "label": "Leave it",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A sluice wheel"
+  },
+  {
+   "id": "kettle-find-caddy",
+   "map": "gl-uk-stair",
+   "x": 38,
+   "y": 25,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A copper tea caddy, bobbing about like a duck. Somebody has kept their savings in it. And one tea bag."
+    },
+    {
+     "say": "rhea",
+     "text": "\"I'll give Ketil the tea bag.\""
+    },
+    {
+     "set": {
+      "found.kettle.caddy": true
+     }
+    },
+    {
+     "pay": -35,
+     "then": []
+    },
+    {
+     "toast": "Found: 35 coin"
+    }
+   ],
+   "when": {
+    "not": "found.kettle.caddy",
+    "flag": "kettle.caddy"
+   },
+   "name": "Something copper"
+  },
+  {
+   "id": "kettle-loose-stairnook",
+   "map": "gl-uk-stair",
+   "x": 18,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A warm breath of air is coming out between these stones. Charlee sneezes into it, and it sneezes back."
+    },
+    {
+     "say": "rhea",
+     "text": "\"There's a hollow behind here!\""
+    },
+    {
+     "set": {
+      "found.kettle.stairnook": true
+     }
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "when": {
+    "not": "found.kettle.stairnook"
+   },
+   "name": "Loose stones"
+  },
+  {
+   "id": "kettle-find-stairbox",
+   "map": "gl-uk-stair",
+   "x": 20,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A little round bubble in the rock, where gas got trapped when the lava was runny. Somebody has used it as a larder: a pot of honey salve, and a very old bun."
+    },
+    {
+     "set": {
+      "found.kettle.stairbox": true
+     }
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.kettle.stairbox"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "kettle-moss",
+   "map": "gl-uk-stair",
+   "x": 9,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Lee's hand sinks in up to the wrist. It's like stroking a very calm sheep."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Moss is one of the first things to grow on new lava. It doesn't need soil. It drinks the mist.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee lies down in it, and has to be asked twice to get up."
+    }
+   ],
+   "name": "Thick green moss"
+  },
+  {
+   "id": "kettle-ketil-stair",
+   "map": "gl-uk-stair",
+   "x": 11,
+   "y": 9,
+   "look": "uk-ketil",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.done"
+     },
+     "then": [
+      {
+       "say": "kettle-ketil",
+       "text": "\"Gran's back on the bell. She says I may ring it on Sundays. She says I'm to ring it ONCE.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kettle.s1"
+       },
+       "then": [
+        {
+         "say": "kettle-ketil",
+         "text": "\"I've tried the water from the first pool for the tea. It tastes of eggs. EGG TEA.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"That's the sulphur in it.\""
+        },
+        {
+         "say": "kettle-ketil",
+         "text": "\"I know! I've drunk three cups to be sure.\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "quest.kettle.1"
+         },
+         "then": [
+          {
+           "say": "kettle-ketil",
+           "text": "\"There's a wheel by the warm pool, that way. Turn it, and the water runs down to the lava.\""
+          },
+          {
+           "say": "kettle-ketil",
+           "text": "\"Second wheel's a choosy one. It can send the water to two places. One of them is a bath.\""
+          }
+         ],
+         "else": [
+          {
+           "run": "uk.ketil"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Ketil"
+  },
+  {
+   "id": "kettle-w3",
+   "map": "gl-uk-throat",
+   "x": 27,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.s2"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The spring is running both ways now. The crust is thick now. It's proper rock, and it will stay."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "eq": {
+         "kettle.w3": 2
+        }
+       },
+       "then": [
+        {
+         "choose": "The wheel points to the east. Turn it to...",
+         "options": [
+          {
+           "label": "Shut",
+           "do": [
+            {
+             "set": {
+              "kettle.w3": 0
+             }
+            },
+            {
+             "sfx": "clank"
+            }
+           ]
+          },
+          {
+           "label": "The west",
+           "do": [
+            {
+             "set": {
+              "kettle.w3": 1
+             }
+            },
+            {
+             "sfx": "clank"
+            },
+            {
+             "sfx": "splash"
+            },
+            {
+             "toast": "HISSSSS! The lava goes black and hard."
+            }
+           ]
+          },
+          {
+           "label": "Leave it",
+           "do": []
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "eq": {
+           "kettle.w3": 1
+          }
+         },
+         "then": [
+          {
+           "choose": "The wheel points to the west. Turn it to...",
+           "options": [
+            {
+             "label": "Shut",
+             "do": [
+              {
+               "set": {
+                "kettle.w3": 0
+               }
+              },
+              {
+               "sfx": "clank"
+              }
+             ]
+            },
+            {
+             "label": "The east",
+             "do": [
+              {
+               "set": {
+                "kettle.w3": 2
+               }
+              },
+              {
+               "sfx": "clank"
+              },
+              {
+               "if": {
+                "flag": "kettle.crankon"
+               },
+               "then": [
+                {
+                 "sfx": "splash"
+                },
+                {
+                 "toast": "HISSSSS! The lava goes black and hard."
+                }
+               ],
+               "else": [
+                {
+                 "say": "",
+                 "text": "The water runs a little way along the east channel, and stops against a rusty iron shutter."
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Leave it",
+             "do": []
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "choose": "The wheel points to shut. Turn it to...",
+           "options": [
+            {
+             "label": "The west",
+             "do": [
+              {
+               "set": {
+                "kettle.w3": 1
+               }
+              },
+              {
+               "sfx": "clank"
+              },
+              {
+               "sfx": "splash"
+              },
+              {
+               "toast": "HISSSSS! The lava goes black and hard."
+              }
+             ]
+            },
+            {
+             "label": "The east",
+             "do": [
+              {
+               "set": {
+                "kettle.w3": 2
+               }
+              },
+              {
+               "sfx": "clank"
+              },
+              {
+               "if": {
+                "flag": "kettle.crankon"
+               },
+               "then": [
+                {
+                 "sfx": "splash"
+                },
+                {
+                 "toast": "HISSSSS! The lava goes black and hard."
+                }
+               ],
+               "else": [
+                {
+                 "say": "",
+                 "text": "The water runs a little way along the east channel, and stops against a rusty iron shutter."
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Leave it",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A sluice wheel"
+  },
+  {
+   "id": "kettle-shutter",
+   "map": "gl-uk-throat",
+   "x": 35,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.crankon"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The shutter is wound right up. The crank handle is staying where it is."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kettle.crank"
+       },
+       "then": [
+        {
+         "set": {
+          "kettle.crankon": true
+         }
+        },
+        {
+         "sfx": "clank"
+        },
+        {
+         "say": "",
+         "text": "The crank fits. Lee leans on it, Charlee pulls on Lee, and the shutter goes up with a shriek."
+        },
+        {
+         "if": {
+          "eq": {
+           "kettle.w3": 2
+          }
+         },
+         "then": [
+          {
+           "say": "",
+           "text": "Water shoots underneath, straight at the lava."
+          },
+          {
+           "sfx": "splash"
+          },
+          {
+           "toast": "HISSSSS! The lava goes black and hard."
+          }
+         ],
+         "else": [
+          {
+           "say": "rhea",
+           "text": "\"Now the water can get through, if I send it this way.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "An iron shutter across the channel. There's a square peg sticking out of it, and nothing to turn it with."
+        },
+        {
+         "say": "rhea",
+         "text": "\"It's missing its handle.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A rusty shutter"
+  },
+  {
+   "id": "kettle-crank",
+   "map": "gl-uk-throat",
+   "x": 5,
+   "y": 26,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A crank handle as long as Lee's arm, with a label tied on. \"SPARE. DO NOT USE AS A BACK SCRATCHER. H.\""
+    },
+    {
+     "set": {
+      "kettle.crank": true
+     }
+    },
+    {
+     "toast": "Got the crank handle!"
+    }
+   ],
+   "when": {
+    "not": "kettle.crank"
+   },
+   "name": "An iron handle"
+  },
+  {
+   "id": "kettle-clinker0",
+   "map": "gl-uk-throat",
+   "x": 14,
+   "y": 28,
+   "look": "uk-clinkerback",
+   "talk": [
+    {
+     "say": "",
+     "text": "It's asleep again. Every time it breathes out, it whistles."
+    }
+   ],
+   "when": {
+    "flag": "kettle.clink"
+   },
+   "name": "A clinkerback"
+  },
+  {
+   "id": "kettle-clinker1",
+   "map": "gl-uk-throat",
+   "x": 8,
+   "y": 23,
+   "look": "uk-clinkerback",
+   "talk": [
+    {
+     "say": "",
+     "text": "It looks at the place where the crank handle was. It looks at Lee. It sighs."
+    }
+   ],
+   "when": {
+    "flag": "kettle.clink"
+   },
+   "name": "A clinkerback"
+  },
+  {
+   "id": "kettle-loose-throatnook",
+   "map": "gl-uk-throat",
+   "x": 8,
+   "y": 13,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "These stones aren't stuck down. Somebody has piled them up, quite neatly, to hide something."
+    },
+    {
+     "set": {
+      "found.kettle.throatnook": true
+     }
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "when": {
+    "not": "found.kettle.throatnook"
+   },
+   "name": "Loose stones"
+  },
+  {
+   "id": "kettle-find-throatbox",
+   "map": "gl-uk-throat",
+   "x": 6,
+   "y": 16,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A tin with a picture of a sheep on it. Ketil has written on the lid: \"DO NOT OPEN. SHEEP.\""
+    },
+    {
+     "say": "",
+     "text": "It's full of coins. He must have been too scared to spend them. Lee leaves him half."
+    },
+    {
+     "set": {
+      "found.kettle.throatbox": true
+     }
+    },
+    {
+     "pay": -30,
+     "then": []
+    },
+    {
+     "toast": "Found: 30 coin"
+    }
+   ],
+   "when": {
+    "not": "found.kettle.throatbox"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "kettle-ropes",
+   "map": "gl-uk-throat",
+   "x": 24,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The rock lies in folds, like a rug somebody has pushed against a wall."
+    },
+    {
+     "say": "rhea",
+     "text": "\"That's how runny lava sets. The skin cools and wrinkles while the inside is still sliding along underneath.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"And this whole tunnel's the same. The outside went hard, the inside ran away downhill, and it left an empty pipe. It's a lava tube!\""
+    }
+   ],
+   "name": "A floor like coiled rope"
+  },
+  {
+   "id": "kettle-ketil-throat",
+   "map": "gl-uk-throat",
+   "x": 23,
+   "y": 11,
+   "look": "uk-ketil",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.s2"
+     },
+     "then": [
+      {
+       "say": "kettle-ketil",
+       "text": "\"This spring's hotter than the last one. I got a proper rolling boil! Then I dropped the lid in it.\""
+      },
+      {
+       "say": "kettle-ketil",
+       "text": "\"So that's boiled lid. We're getting closer to tea.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kettle.crank"
+       },
+       "then": [
+        {
+         "say": "kettle-ketil",
+         "text": "\"The handle! Pop it on the shutter, over on the right. Then send the water EAST.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "kettle-ketil",
+         "text": "\"One spring, two streams of lava. The water can't go both ways at once, so we'll have to take turns.\""
+        },
+        {
+         "say": "kettle-ketil",
+         "text": "\"The shutter on the east side has lost its handle. Gran keeps a spare in the cave down on the west. Send the water west first.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Ketil"
+  },
+  {
+   "id": "kettle-song-0",
+   "map": "gl-uk-organ",
+   "x": 29,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.song.0"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's still humming. Lee can feel it in his teeth."
+      }
+     ],
+     "else": [
+      {
+       "if": {},
+       "then": [
+        {
+         "set": {
+          "kettle.song.0": true
+         }
+        },
+        {
+         "sfx": "ding"
+        },
+        {
+         "toast": "A long, clear note, and it goes on humming."
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "Bong. Bink. BLARP. The whole hall makes a noise like a cow falling down the stairs."
+        },
+        {
+         "sfx": "trump"
+        },
+        {
+         "say": "rhea",
+         "text": "\"It wants them in order. The low note first, I think. That must be the longest stone.\""
+        },
+        {
+         "set": {
+          "kettle.song.0": false,
+          "kettle.song.1": false,
+          "kettle.song.2": false,
+          "kettle.song.3": false,
+          "kettle.song.4": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A stone that rings"
+  },
+  {
+   "id": "kettle-song-1",
+   "map": "gl-uk-organ",
+   "x": 12,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.song.1"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's still humming. Lee can feel it in his teeth."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": [
+         "kettle.song.0"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "kettle.song.1": true
+         }
+        },
+        {
+         "sfx": "ding"
+        },
+        {
+         "toast": "A long, clear note, and it goes on humming."
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "Bong. Bink. BLARP. The whole hall makes a noise like a cow falling down the stairs."
+        },
+        {
+         "sfx": "trump"
+        },
+        {
+         "say": "rhea",
+         "text": "\"It wants them in order. The low note first, I think. That must be the longest stone.\""
+        },
+        {
+         "set": {
+          "kettle.song.0": false,
+          "kettle.song.1": false,
+          "kettle.song.2": false,
+          "kettle.song.3": false,
+          "kettle.song.4": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A stone that rings"
+  },
+  {
+   "id": "kettle-song-2",
+   "map": "gl-uk-organ",
+   "x": 34,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.song.2"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's still humming. Lee can feel it in his teeth."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": [
+         "kettle.song.0",
+         "kettle.song.1"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "kettle.song.2": true
+         }
+        },
+        {
+         "sfx": "ding"
+        },
+        {
+         "toast": "A long, clear note, and it goes on humming."
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "Bong. Bink. BLARP. The whole hall makes a noise like a cow falling down the stairs."
+        },
+        {
+         "sfx": "trump"
+        },
+        {
+         "say": "rhea",
+         "text": "\"It wants them in order. The low note first, I think. That must be the longest stone.\""
+        },
+        {
+         "set": {
+          "kettle.song.0": false,
+          "kettle.song.1": false,
+          "kettle.song.2": false,
+          "kettle.song.3": false,
+          "kettle.song.4": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A stone that rings"
+  },
+  {
+   "id": "kettle-song-3",
+   "map": "gl-uk-organ",
+   "x": 17,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.song.3"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's still humming. Lee can feel it in his teeth."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": [
+         "kettle.song.0",
+         "kettle.song.1",
+         "kettle.song.2"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "kettle.song.3": true
+         }
+        },
+        {
+         "sfx": "ding"
+        },
+        {
+         "toast": "A long, clear note, and it goes on humming."
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "Bong. Bink. BLARP. The whole hall makes a noise like a cow falling down the stairs."
+        },
+        {
+         "sfx": "trump"
+        },
+        {
+         "say": "rhea",
+         "text": "\"It wants them in order. The low note first, I think. That must be the longest stone.\""
+        },
+        {
+         "set": {
+          "kettle.song.0": false,
+          "kettle.song.1": false,
+          "kettle.song.2": false,
+          "kettle.song.3": false,
+          "kettle.song.4": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A stone that rings"
+  },
+  {
+   "id": "kettle-song-4",
+   "map": "gl-uk-organ",
+   "x": 23,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.song.4"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's still humming. Lee can feel it in his teeth."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": [
+         "kettle.song.0",
+         "kettle.song.1",
+         "kettle.song.2",
+         "kettle.song.3"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "kettle.song.4": true
+         }
+        },
+        {
+         "sfx": "ding"
+        },
+        {
+         "set": {
+          "kettle.song": true
+         }
+        },
+        {
+         "mood": "wonder"
+        },
+        {
+         "say": "",
+         "text": "Five notes, low to high, climbing up the hall one on top of the other. And the hall sings them back."
+        },
+        {
+         "say": "",
+         "text": "Behind the last one, something heavy unlatches. The stone door slides aside."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Longest first! A long stone shakes slowly, and that's a low note. A short one shakes fast, and that's a high one.\""
+        },
+        {
+         "toast": "The stone door is open!"
+        },
+        {
+         "mood": ""
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "Bong. Bink. BLARP. The whole hall makes a noise like a cow falling down the stairs."
+        },
+        {
+         "sfx": "trump"
+        },
+        {
+         "say": "rhea",
+         "text": "\"It wants them in order. The low note first, I think. That must be the longest stone.\""
+        },
+        {
+         "set": {
+          "kettle.song.0": false,
+          "kettle.song.1": false,
+          "kettle.song.2": false,
+          "kettle.song.3": false,
+          "kettle.song.4": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A stone that rings"
+  },
+  {
+   "id": "kettle-songgate",
+   "map": "gl-uk-organ",
+   "x": 22,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A slab of basalt with no handle. Five stones are carved on it, side by side, like a flight of stairs: the tallest first, then shorter, and shorter, and shorter."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Five stones. Biggest to smallest.\""
+    }
+   ],
+   "when": {
+    "not": "kettle.song"
+   },
+   "name": "A stone door"
+  },
+  {
+   "id": "kettle-columns",
+   "map": "gl-uk-organ",
+   "x": 35,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The walls are made of hundreds of stone pillars, packed together like pencils in a box. Nearly every one has six sides."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Nobody carved them. Lava shrinks as it cools, so it cracks, and the cracks run down through it and make columns.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee counts one. He gets to four and lifts a leg. Lee says no."
+    }
+   ],
+   "name": "The stone columns"
+  },
+  {
+   "id": "kettle-w4",
+   "map": "gl-uk-organ",
+   "x": 13,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.s3"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Left running. The crust is thick now. It's proper rock, and it will stay."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "eq": {
+         "kettle.w4": 1
+        }
+       },
+       "then": [
+        {
+         "choose": "The water is running. Make it...",
+         "options": [
+          {
+           "label": "Shut",
+           "do": [
+            {
+             "set": {
+              "kettle.w4": 0
+             }
+            },
+            {
+             "sfx": "clank"
+            }
+           ]
+          },
+          {
+           "label": "Leave it",
+           "do": []
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "choose": "The water is shut. Make it...",
+         "options": [
+          {
+           "label": "Running",
+           "do": [
+            {
+             "set": {
+              "kettle.w4": 1
+             }
+            },
+            {
+             "sfx": "clank"
+            },
+            {
+             "if": {
+              "flag": "set.kettle-drum"
+             },
+             "then": [
+              {
+               "say": "",
+               "text": "The water rushes along the channel, past the stone drum, and all the way to the far end."
+              },
+              {
+               "sfx": "splash"
+              },
+              {
+               "toast": "HISSSSS! The lava goes black and hard."
+              }
+             ],
+             "else": [
+              {
+               "say": "",
+               "text": "The water rushes along the channel, and then most of it escapes through a gap in the side."
+              },
+              {
+               "sfx": "splash"
+              },
+              {
+               "toast": "HISSSSS! The lava goes black and hard."
+              },
+              {
+               "say": "rhea",
+               "text": "\"It's cooling the wrong bit! It's leaking out before it gets to the end.\""
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Leave it",
+           "do": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A sluice wheel"
+  },
+  {
+   "id": "kettle-drum",
+   "map": "gl-uk-organ",
+   "x": 25,
+   "y": 19,
+   "look": "uk-drum",
+   "talk": [
+    {
+     "if": {
+      "flag": "set.kettle-drum"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's just where it needs to be."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A slice of a fallen column, as big as a drum. It rocks. Walk into it and keep walking to push it. It won't go through running water."
+      },
+      {
+       "say": "",
+       "text": "If it gets stuck in a corner, leave and come back: it will be where it started."
+      }
+     ]
+    }
+   ],
+   "name": "A stone drum",
+   "push": [
+    {
+     "if": {
+      "eq": {
+       "at.kettle-drum": "18,22"
+      },
+      "not": "set.kettle-drum"
+     },
+     "then": [
+      {
+       "set": {
+        "set.kettle-drum": true
+       }
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "say": "",
+       "text": "The drum drops into the gap with a thunk. It fits as if it had been made for it."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Leak mended! Now the water has to go the whole way.\""
+      },
+      {
+       "if": {
+        "flag": "kettle.w4"
+       },
+       "then": [
+        {
+         "sfx": "splash"
+        },
+        {
+         "toast": "HISSSSS! The lava goes black and hard."
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kettle-gap",
+   "map": "gl-uk-organ",
+   "x": 17,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "set.kettle-drum"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The stone drum plugs it nicely."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A piece is missing from the side of the channel, about as wide as a drum. There's a worn mark on the floor where something round used to sit."
+      }
+     ]
+    }
+   ],
+   "name": "A gap in the channel"
+  },
+  {
+   "id": "kettle-find-organchest",
+   "map": "gl-uk-organ",
+   "x": 7,
+   "y": 28,
+   "look": "cs-chest",
+   "talk": [
+    {
+     "say": "",
+     "text": "A watchers' chest, dusty, with a note: \"FOR WHOEVER GOT IT WRONG. WELL DONE. YOU FOUND MORE THAN THE ONES WHO GOT IT RIGHT. H.\""
+    },
+    {
+     "set": {
+      "found.kettle.organchest": true
+     }
+    },
+    {
+     "pay": -45,
+     "then": []
+    },
+    {
+     "toast": "Found: 45 coin"
+    },
+    {
+     "add": {
+      "have.salve": 1
+     }
+    },
+    {
+     "toast": "Found: Honey salve"
+    }
+   ],
+   "when": {
+    "not": "found.kettle.organchest"
+   },
+   "name": "A chest"
+  },
+  {
+   "id": "kettle-find-pipes",
+   "map": "gl-uk-organ",
+   "x": 36,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Tucked behind the shortest pillars: a set of spoons, sorted by note. Somebody has been practising."
+    },
+    {
+     "set": {
+      "found.kettle.pipes": true
+     }
+    },
+    {
+     "pay": -20,
+     "then": []
+    },
+    {
+     "toast": "Found: 20 coin"
+    }
+   ],
+   "when": {
+    "not": "found.kettle.pipes"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "kettle-ketil-organ",
+   "map": "gl-uk-organ",
+   "x": 27,
+   "y": 8,
+   "look": "uk-ketil",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.s3"
+     },
+     "then": [
+      {
+       "say": "kettle-ketil",
+       "text": "\"Gran does a whole tune on these. It's called \"Get Up, Ketil\". It's got a lot of verses.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "kettle-ketil",
+       "text": "\"Hit the stones and they sing. I tried for tea in here, but the kettle joined in.\""
+      },
+      {
+       "say": "kettle-ketil",
+       "text": "\"There's a picture on the stone door. Gran says: \"Start with the big one, and work your way down.\" She says that about washing-up, too.\""
+      }
+     ]
+    }
+   ],
+   "name": "Ketil"
+  },
+  {
+   "id": "kettle-w-heat",
+   "map": "gl-uk-frost",
+   "x": 14,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.heat"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The gate is up, and it's jammed there. Good."
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "kettle.heat": true
+       }
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "say": "",
+       "text": "Stone grinds on stone. The gate lifts, and a fat orange tongue of lava comes creeping down the groove."
+      },
+      {
+       "say": "",
+       "text": "The ice starts to sweat. It drips. It creaks. And then the whole wall slumps into the hollow with a long wet SPLOSH."
+      },
+      {
+       "sfx": "splash"
+      },
+      {
+       "say": "rhea",
+       "text": "\"The heat melted it! That's brilliant. That's... oh. Now there's lava in the way instead.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"But the hollow's full of water now!\""
+      }
+     ]
+    }
+   ],
+   "name": "A wheel, painted red"
+  },
+  {
+   "id": "kettle-w-cool",
+   "map": "gl-uk-frost",
+   "x": 13,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.cool"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The hollow has run low. The lava in the groove has gone to rock."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kettle.heat"
+       },
+       "then": [
+        {
+         "set": {
+          "kettle.cool": true
+         }
+        },
+        {
+         "sfx": "clank"
+        },
+        {
+         "say": "",
+         "text": "The melted ice pours down the little channel and over the lava."
+        },
+        {
+         "sfx": "splash"
+        },
+        {
+         "toast": "HISSSSS! The lava goes black and hard."
+        },
+        {
+         "say": "rhea",
+         "text": "\"The lava melts the ice, and the ice cools the lava. They've sorted each other out!\""
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "A wheel over a dry stone hollow. It turns quite freely. Nothing comes out."
+        },
+        {
+         "say": "rhea",
+         "text": "\"There's no water in it. There's plenty of ice, though. It's just the wrong sort of water.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A wheel, painted blue"
+  },
+  {
+   "id": "kettle-icewall",
+   "map": "gl-uk-frost",
+   "x": 21,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Ice, thick as a castle door, right across the way. Charlee licks it, and wishes he hadn't."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Ice, in a volcano! Cold air's heavy. It sinks down in here in the winter, and it can't get out again. Some lava caves have ice in them all year round.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"I can't break that. But I bet something in here could melt it.\""
+    }
+   ],
+   "when": {
+    "not": "kettle.heat"
+   },
+   "name": "A wall of blue ice"
+  },
+  {
+   "id": "kettle-hotstone",
+   "map": "gl-uk-frost",
+   "x": 35,
+   "y": 9,
+   "look": "uk-hotstone",
+   "talk": [
+    {
+     "if": {
+      "flag": "set.kettle-hotstone"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's just where it needs to be."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A round stone, still glowing deep inside. It's like standing next to an oven. Walk into it and keep walking to push it. Mind your knees."
+      },
+      {
+       "say": "",
+       "text": "If it gets stuck in a corner, leave and come back: it will be where it started."
+      }
+     ]
+    }
+   ],
+   "name": "A warm stone",
+   "push": [
+    {
+     "if": {
+      "eq": {
+       "at.kettle-hotstone": "28,6"
+      },
+      "not": "set.kettle-hotstone"
+     },
+     "then": [
+      {
+       "set": {
+        "set.kettle-hotstone": true
+       }
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "say": "",
+       "text": "The warm stone sits glowing under the ice. Drip. Drip. Drip drip drip SPLOSH."
+      },
+      {
+       "say": "rhea",
+       "text": "\"There's a little room in there!\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kettle-find-woolly",
+   "map": "gl-uk-frost",
+   "x": 30,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A shelf, cut in the ice, and on it something small and woolly with a hole in the top for steam."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Somebody's knitted a hat for a KETTLE.\""
+    },
+    {
+     "say": "",
+     "text": "It is exactly the size of Loughlan."
+    },
+    {
+     "set": {
+      "hat.woollykettle": true
+     }
+    },
+    {
+     "set": {
+      "hat.woollykettle": true
+     }
+    },
+    {
+     "toast": "Hat found: A hat knitted to fit a kettle"
+    }
+   ],
+   "when": {
+    "not": "hat.woollykettle"
+   },
+   "name": "Something woolly"
+  },
+  {
+   "id": "kettle-find-icecoins",
+   "map": "gl-uk-frost",
+   "x": 38,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Coins, frozen into a lump, like a very expensive ice lolly."
+    },
+    {
+     "set": {
+      "found.kettle.icecoins": true
+     }
+    },
+    {
+     "pay": -25,
+     "then": []
+    },
+    {
+     "toast": "Found: 25 coin"
+    }
+   ],
+   "when": {
+    "not": "found.kettle.icecoins"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "kettle-w-fall",
+   "map": "gl-uk-frost",
+   "x": 30,
+   "y": 18,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.fall"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The waterfall thunders away. The crust is thick now. It's proper rock, and it will stay."
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "kettle.fall": true
+       }
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "say": "",
+       "text": "Another red gate, another slow orange tongue. It slides along the trough and curls up at the foot of the frozen waterfall."
+      },
+      {
+       "say": "",
+       "text": "Nothing. Then a crack like a whip. Then the whole waterfall remembers what it is, and FALLS."
+      },
+      {
+       "sfx": "splash"
+      },
+      {
+       "sfx": "splash"
+      },
+      {
+       "toast": "HISSSSS! The lava goes black and hard."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Heat makes the water, and the water makes the bridge!\""
+      }
+     ]
+    }
+   ],
+   "name": "A wheel, painted red"
+  },
+  {
+   "id": "kettle-icefall",
+   "map": "gl-uk-frost",
+   "x": 12,
+   "y": 17,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.fall"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It's making up for lost time."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A whole waterfall, stopped in the middle of falling. It looks as if somebody shouted FREEZE and it was very obedient."
+      },
+      {
+       "say": "rhea",
+       "text": "\"If it was running, it would run straight into that lava.\""
+      }
+     ]
+    }
+   ],
+   "name": "A frozen waterfall"
+  },
+  {
+   "id": "kettle-clinker",
+   "map": "gl-uk-frost",
+   "x": 39,
+   "y": 12,
+   "look": "uk-clinker",
+   "talk": [
+    {
+     "say": "",
+     "text": "A tiny pup is curled up against the ice, trying to be warm enough for two. Its flame has gone down to a blue dot."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Hello, you. You've come the wrong way, haven't you? The warm's all back there.\""
+    },
+    {
+     "say": "",
+     "text": "Lee cups his hands and blows, very gently, the way you wake up a camp fire. The blue dot goes orange. Then gold."
+    },
+    {
+     "choose": "It leans on him with its whole weight, which is not much.",
+     "options": [
+      {
+       "label": "Pick it up",
+       "do": [
+        {
+         "say": "",
+         "text": "\"The pup turns round three times on Lee's boots, and sits on them. It is like wearing two pies.\""
+        },
+        {
+         "kith": {
+          "species": "candle-hearthling",
+          "level": 9,
+          "id": "gl-clinker",
+          "name": "Clinker",
+          "temperament": "gentle"
+         }
+        },
+        {
+         "set": {
+          "kettle.clinker": true
+         }
+        },
+        {
+         "toast": "Clinker the candle pup joins! He waits at the lighthouse kennel. Menu > Party: choose a critter to travel with Lee."
+        }
+       ]
+      },
+      {
+       "label": "Point it at the warm",
+       "do": [
+        {
+         "say": "",
+         "text": "The pup looks at the warm. It looks at Lee. It stays exactly where it is, in case he changes his mind."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "kettle.clinker"
+   },
+   "name": "A very small candle pup"
+  },
+  {
+   "id": "kettle-rest-frost",
+   "map": "gl-uk-frost",
+   "x": 36,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A hot spring, in a hollow of the ice. Snow on the rim, steam on the top. Lee gets in up to the chin. Charlee gets in up to the ears."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Aaaaaah.\""
+    },
+    {
+     "heal": true
+    },
+    {
+     "toast": "Everyone feels better. Game saved."
+    }
+   ],
+   "name": "Rest in the hot spring"
+  },
+  {
+   "id": "kettle-ketil-frost",
+   "map": "gl-uk-frost",
+   "x": 11,
+   "y": 6,
+   "look": "uk-ketil",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.cool"
+     },
+     "then": [
+      {
+       "say": "kettle-ketil",
+       "text": "\"ICE tea! I didn't even have to do anything! I just put the cup down and it happened!\""
+      },
+      {
+       "say": "kettle-ketil",
+       "text": "\"...I can't get it out of the cup.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kettle.heat"
+       },
+       "then": [
+        {
+         "say": "kettle-ketil",
+         "text": "\"You let the lava IN? On PURPOSE? That's the cleverest wrong thing I've ever seen.\""
+        },
+        {
+         "say": "kettle-ketil",
+         "text": "\"Look at the hollow by the blue wheel. It's full!\""
+        }
+       ],
+       "else": [
+        {
+         "say": "kettle-ketil",
+         "text": "\"The red wheel lets lava in. The blue wheel lets water in. Only, the blue one's been dry since before I was born.\""
+        },
+        {
+         "say": "kettle-ketil",
+         "text": "\"Gran says there's plenty of water in here, if you ask it warmly. I asked. I said please.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Ketil"
+  },
+  {
+   "id": "kettle-unbar",
+   "map": "gl-uk-glass",
+   "x": 25,
+   "y": 28,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A bolt, on this side of the gate. It slides back."
+    },
+    {
+     "set": {
+      "kettle.unbar": true
+     }
+    },
+    {
+     "sfx": "clank"
+    }
+   ],
+   "when": {
+    "not": "kettle.unbar"
+   },
+   "name": "A bolt"
+  },
+  {
+   "id": "kettle-barred",
+   "map": "gl-uk-glass",
+   "x": 24,
+   "y": 27,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.unbar"
+     },
+     "then": [],
+     "else": [
+      {
+       "say": "",
+       "text": "An iron gate, bolted on the other side. Somebody has scratched on the wall: \"THE OTHER WAY ROUND. LIGHT FEET. H.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "kettle.unbar"
+   },
+   "name": "A bolted gate"
+  },
+  {
+   "id": "kettle-lamps-0",
+   "map": "gl-uk-glass",
+   "x": 27,
+   "y": 5,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.lamps.0"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It burns with a steady gold flame."
+      }
+     ],
+     "else": [
+      {
+       "if": {},
+       "then": [
+        {
+         "set": {
+          "kettle.lamps.0": true
+         }
+        },
+        {
+         "sfx": "ding"
+        },
+        {
+         "if": {
+          "flag": [
+           "kettle.lamps.0",
+           "kettle.lamps.1",
+           "kettle.lamps.2"
+          ]
+         },
+         "then": [
+          {
+           "set": {
+            "kettle.lamps": true
+           }
+          },
+          {
+           "mood": "wonder"
+          },
+          {
+           "say": "",
+           "text": "The third lamp catches. The light goes into the black glass and out again, from wall to wall to wall, until the whole garden is full of little gold stars."
+          },
+          {
+           "say": "",
+           "text": "Down at the end, a grille rattles up."
+          },
+          {
+           "say": "rhea",
+           "text": "\"It's a rule, isn't it? You can't go down until all three are lit. So you can always see your way home.\""
+          },
+          {
+           "toast": "All three lamps are lit! The way down is open."
+          },
+          {
+           "mood": ""
+          }
+         ],
+         "else": [
+          {
+           "toast": "The lamp is lit!"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "kettle.lamps.0": false,
+          "kettle.lamps.1": false,
+          "kettle.lamps.2": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A lava-watcher's lamp"
+  },
+  {
+   "id": "kettle-lamps-1",
+   "map": "gl-uk-glass",
+   "x": 42,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.lamps.1"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It burns with a steady gold flame."
+      }
+     ],
+     "else": [
+      {
+       "if": {},
+       "then": [
+        {
+         "set": {
+          "kettle.lamps.1": true
+         }
+        },
+        {
+         "sfx": "ding"
+        },
+        {
+         "if": {
+          "flag": [
+           "kettle.lamps.0",
+           "kettle.lamps.1",
+           "kettle.lamps.2"
+          ]
+         },
+         "then": [
+          {
+           "set": {
+            "kettle.lamps": true
+           }
+          },
+          {
+           "mood": "wonder"
+          },
+          {
+           "say": "",
+           "text": "The third lamp catches. The light goes into the black glass and out again, from wall to wall to wall, until the whole garden is full of little gold stars."
+          },
+          {
+           "say": "",
+           "text": "Down at the end, a grille rattles up."
+          },
+          {
+           "say": "rhea",
+           "text": "\"It's a rule, isn't it? You can't go down until all three are lit. So you can always see your way home.\""
+          },
+          {
+           "toast": "All three lamps are lit! The way down is open."
+          },
+          {
+           "mood": ""
+          }
+         ],
+         "else": [
+          {
+           "toast": "The lamp is lit!"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "kettle.lamps.0": false,
+          "kettle.lamps.1": false,
+          "kettle.lamps.2": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A lava-watcher's lamp"
+  },
+  {
+   "id": "kettle-lamps-2",
+   "map": "gl-uk-glass",
+   "x": 15,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.lamps.2"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "It burns with a steady gold flame."
+      }
+     ],
+     "else": [
+      {
+       "if": {},
+       "then": [
+        {
+         "set": {
+          "kettle.lamps.2": true
+         }
+        },
+        {
+         "sfx": "ding"
+        },
+        {
+         "if": {
+          "flag": [
+           "kettle.lamps.0",
+           "kettle.lamps.1",
+           "kettle.lamps.2"
+          ]
+         },
+         "then": [
+          {
+           "set": {
+            "kettle.lamps": true
+           }
+          },
+          {
+           "mood": "wonder"
+          },
+          {
+           "say": "",
+           "text": "The third lamp catches. The light goes into the black glass and out again, from wall to wall to wall, until the whole garden is full of little gold stars."
+          },
+          {
+           "say": "",
+           "text": "Down at the end, a grille rattles up."
+          },
+          {
+           "say": "rhea",
+           "text": "\"It's a rule, isn't it? You can't go down until all three are lit. So you can always see your way home.\""
+          },
+          {
+           "toast": "All three lamps are lit! The way down is open."
+          },
+          {
+           "mood": ""
+          }
+         ],
+         "else": [
+          {
+           "toast": "The lamp is lit!"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "set": {
+          "kettle.lamps.0": false,
+          "kettle.lamps.1": false,
+          "kettle.lamps.2": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A lava-watcher's lamp"
+  },
+  {
+   "id": "kettle-grille",
+   "map": "gl-uk-glass",
+   "x": 14,
+   "y": 30,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A notice: \"NO WATCHER GOES DOWN TILL ALL THREE LAMPS ARE LIT. THAT MEANS YOU, KETIL.\""
+    }
+   ],
+   "when": {
+    "not": "kettle.lamps"
+   },
+   "name": "An iron grille"
+  },
+  {
+   "id": "kettle-glass",
+   "map": "gl-uk-glass",
+   "x": 23,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Lee sees his own face in it, and Charlee's, upside down."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Obsidian. It's lava that cooled so quickly there wasn't time to grow a single crystal. So it's glass!\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"The edges are sharper than a kitchen knife. Look, don't touch. That means tongues, Charlee.\""
+    }
+   ],
+   "name": "A lump of black glass"
+  },
+  {
+   "id": "kettle-sulphur",
+   "map": "gl-uk-glass",
+   "x": 37,
+   "y": 27,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Needles of bright yellow, fine as hair, growing out of a crack that breathes warm air."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Sulphur. The gas comes up hot, cools down in the crack, and leaves its crystals behind.\""
+    },
+    {
+     "say": "",
+     "text": "It smells the way Charlee smells when he's been at the eggs. Charlee looks proud."
+    }
+   ],
+   "name": "Yellow crystals"
+  },
+  {
+   "id": "kettle-lampmoth",
+   "map": "gl-uk-glass",
+   "x": 31,
+   "y": 6,
+   "look": "uk-moth",
+   "talk": [
+    {
+     "say": "",
+     "text": "An ember moth sits on the wall, wings out flat, warming itself at nothing in particular."
+    },
+    {
+     "say": "rhea",
+     "text": "\"There must be a lamp near here that used to be lit. It remembers.\""
+    }
+   ],
+   "name": "An ember moth"
+  },
+  {
+   "id": "kettle-find-watcher",
+   "map": "gl-uk-glass",
+   "x": 27,
+   "y": 31,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "On a hook, over a folded blanket: a little leather cap with ear flaps, singed on one side."
+    },
+    {
+     "say": "rhea",
+     "text": "\"A lava-watcher's cap. A really, really small one.\""
+    },
+    {
+     "say": "",
+     "text": "There's a name inside. KETIL, AGED 0. He won't fit it now. But Lee knows somebody who will."
+    },
+    {
+     "set": {
+      "hat.watcher": true
+     }
+    },
+    {
+     "set": {
+      "hat.watcher": true
+     }
+    },
+    {
+     "toast": "Hat found: A lava-watcher's leather cap"
+    }
+   ],
+   "when": {
+    "not": "hat.watcher"
+   },
+   "name": "Something leather"
+  },
+  {
+   "id": "kettle-find-glassbox",
+   "map": "gl-uk-glass",
+   "x": 25,
+   "y": 32,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A tin of coins with a label. \"FOR A NEW TEAPOT, WHEN HE DROPS THIS ONE.\" There are quite a lot of coins. She must think he'll drop it often."
+    },
+    {
+     "set": {
+      "found.kettle.glassbox": true
+     }
+    },
+    {
+     "pay": -40,
+     "then": []
+    },
+    {
+     "toast": "Found: 40 coin"
+    }
+   ],
+   "when": {
+    "not": "found.kettle.glassbox"
+   },
+   "name": "A tin box"
+  },
+  {
+   "id": "kettle-find-glassbeads",
+   "map": "gl-uk-glass",
+   "x": 45,
+   "y": 11,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A drift of tiny black beads: drops of lava that froze in the air. Tucked behind them, somebody's purse."
+    },
+    {
+     "set": {
+      "found.kettle.glassbeads": true
+     }
+    },
+    {
+     "pay": -25,
+     "then": []
+    },
+    {
+     "toast": "Found: 25 coin"
+    }
+   ],
+   "when": {
+    "not": "found.kettle.glassbeads"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "kettle-ketil-glass",
+   "map": "gl-uk-glass",
+   "x": 11,
+   "y": 8,
+   "look": "uk-ketil",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.lamps"
+     },
+     "then": [
+      {
+       "say": "kettle-ketil",
+       "text": "\"Three lamps. Gran'll have seen that, right down at the bottom. She'll know somebody's coming!\""
+      },
+      {
+       "say": "kettle-ketil",
+       "text": "\"She'll be pretending she isn't pleased.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "kettle-ketil",
+       "text": "\"Three watchers' lamps in here. All three have to be lit before the grille goes up. Any order you like. Keep to the walls and you'll find them.\""
+      },
+      {
+       "say": "kettle-ketil",
+       "text": "\"I made tea in the dark. I think it's tea. Something in it is moving.\""
+      }
+     ]
+    }
+   ],
+   "name": "Ketil"
+  },
+  {
+   "id": "kettle-w6",
+   "map": "gl-uk-heart",
+   "x": 22,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.ice"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "There's so much melted ice coming down now that the water is running every way at once."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "eq": {
+         "kettle.w6": 2
+        }
+       },
+       "then": [
+        {
+         "choose": "The great wheel points to the east. Turn it to...",
+         "options": [
+          {
+           "label": "Shut",
+           "do": [
+            {
+             "set": {
+              "kettle.w6": 0
+             }
+            },
+            {
+             "sfx": "clank"
+            }
+           ]
+          },
+          {
+           "label": "The west",
+           "do": [
+            {
+             "set": {
+              "kettle.w6": 1
+             }
+            },
+            {
+             "sfx": "clank"
+            },
+            {
+             "sfx": "splash"
+            },
+            {
+             "toast": "HISSSSS! The lava goes black and hard."
+            }
+           ]
+          },
+          {
+           "label": "Leave it",
+           "do": []
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "eq": {
+           "kettle.w6": 1
+          }
+         },
+         "then": [
+          {
+           "choose": "The great wheel points to the west. Turn it to...",
+           "options": [
+            {
+             "label": "Shut",
+             "do": [
+              {
+               "set": {
+                "kettle.w6": 0
+               }
+              },
+              {
+               "sfx": "clank"
+              }
+             ]
+            },
+            {
+             "label": "The east",
+             "do": [
+              {
+               "set": {
+                "kettle.w6": 2
+               }
+              },
+              {
+               "sfx": "clank"
+              },
+              {
+               "sfx": "splash"
+              },
+              {
+               "toast": "HISSSSS! The lava goes black and hard."
+              }
+             ]
+            },
+            {
+             "label": "Leave it",
+             "do": []
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "choose": "The great wheel points to shut. Turn it to...",
+           "options": [
+            {
+             "label": "The west",
+             "do": [
+              {
+               "set": {
+                "kettle.w6": 1
+               }
+              },
+              {
+               "sfx": "clank"
+              },
+              {
+               "sfx": "splash"
+              },
+              {
+               "toast": "HISSSSS! The lava goes black and hard."
+              }
+             ]
+            },
+            {
+             "label": "The east",
+             "do": [
+              {
+               "set": {
+                "kettle.w6": 2
+               }
+              },
+              {
+               "sfx": "clank"
+              },
+              {
+               "sfx": "splash"
+              },
+              {
+               "toast": "HISSSSS! The lava goes black and hard."
+              }
+             ]
+            },
+            {
+             "label": "Leave it",
+             "do": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "The great wheel"
+  },
+  {
+   "id": "kettle-w-plug",
+   "map": "gl-uk-heart",
+   "x": 12,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.plug"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Job done. The ice has gone, and the tank on the east island is brim full."
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "kettle.plug": true
+       }
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "say": "",
+       "text": "A gate lifts, far off across the lake. High on the east wall, lava trickles down behind a great plug of old blue ice."
+      },
+      {
+       "say": "",
+       "text": "It groans. It drips. Then half the wall lets go, and a river's worth of cold water drops into the tank on the east island. BOOOOSH."
+      },
+      {
+       "sfx": "splash"
+      },
+      {
+       "say": "rhea",
+       "text": "\"Heat first, to make the water! Now there's a tank of it over there. I need to get to the EAST island.\""
+      }
+     ]
+    }
+   ],
+   "name": "A wheel, painted red"
+  },
+  {
+   "id": "kettle-w-tank",
+   "map": "gl-uk-heart",
+   "x": 40,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.ice"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Empty now. What a splash that was."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kettle.plug"
+       },
+       "then": [
+        {
+         "set": {
+          "kettle.ice": true
+         }
+        },
+        {
+         "sfx": "clank"
+        },
+        {
+         "set": {
+          "kettle.w6": 2
+         }
+        },
+        {
+         "say": "",
+         "text": "The whole tank empties itself into the lake, straight down the middle."
+        },
+        {
+         "sfx": "splash"
+        },
+        {
+         "toast": "HISSSSS! The lava goes black and hard."
+        },
+        {
+         "say": "",
+         "text": "When the steam blows away there's a road of black rock, wide enough for a cart, right out to the middle of the lake. And on both sides, too."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Heat, then water, then ROCK!\""
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "A blue wheel, on a big stone tank. The tank is empty, except for a very surprised spider."
+        },
+        {
+         "say": "rhea",
+         "text": "\"It wants filling. The ice up on that wall would do it, if somebody warmed it up.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "A wheel, painted blue"
+  },
+  {
+   "id": "kettle-w-spray",
+   "map": "gl-uk-heart",
+   "x": 21,
+   "y": 26,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.spray"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The pump drips. There's a puddle, and it's steaming."
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "kettle.spray": true
+       }
+      },
+      {
+       "sfx": "clank"
+      },
+      {
+       "say": "",
+       "text": "Lee swings on the pump. Cold water goes up in a great fan, and comes down on the biggest, hottest back in the world."
+      },
+      {
+       "sfx": "splash"
+      },
+      {
+       "toast": "HISSSSS! The lava goes black and hard."
+      },
+      {
+       "say": "",
+       "text": "The glow goes out of the shell, plate by plate. Grumblecrust opens one eye. Then the other. They are not friendly."
+      },
+      {
+       "say": "rhea",
+       "text": "\"Hot rock's soft and bendy. Cold rock's hard and STIFF. Now he can't spin round so fast!\""
+      }
+     ]
+    }
+   ],
+   "name": "The watchers' pump"
+  },
+  {
+   "id": "kettle-grumhot",
+   "map": "gl-uk-heart",
+   "x": 26,
+   "y": 28,
+   "look": "uk-grumhot",
+   "talk": [
+    {
+     "say": "",
+     "text": "Something as big as a cottage is asleep on the path. Its shell is made of black stone, and every crack in it is glowing."
+    },
+    {
+     "say": "",
+     "text": "Lee gets three steps closer and has to stop. It's like leaning over a bonfire."
+    },
+    {
+     "say": "rhea",
+     "text": "\"He's too hot to go anywhere near. If only I could cool him down a bit.\""
+    },
+    {
+     "say": "",
+     "text": "Charlee has found a pump. He looks at the pump. He looks at Lee. He looks at the pump."
+    }
+   ],
+   "when": {
+    "not": "kettle.spray"
+   },
+   "name": "Something enormous"
+  },
+  {
+   "id": "kettle-grum",
+   "map": "gl-uk-heart",
+   "x": 26,
+   "y": 28,
+   "look": "uk-grum",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.beat"
+     },
+     "then": [],
+     "else": [
+      {
+       "mood": "heroic"
+      },
+      {
+       "say": "",
+       "text": "Grumblecrust heaves himself up, one leg at a time, creaking like a ship. He plants himself across the path."
+      },
+      {
+       "choose": "He lowers his head.",
+       "options": [
+        {
+         "label": "Ready, Charlee?",
+         "do": [
+          {
+           "if": {
+            "stage": [
+             "g60",
+             "g61",
+             "g62",
+             "g64",
+             "g65",
+             "g67",
+             "g69",
+             "g70",
+             "g72",
+             "g79",
+             "g80",
+             "g81",
+             "g82",
+             "g83",
+             "g85",
+             "g89",
+             "g90",
+             "g91",
+             "g93",
+             "g95",
+             "g99",
+             "g100",
+             "g103",
+             "g108",
+             "g109",
+             "g110"
+            ]
+           },
+           "then": [
+            {
+             "battle": "gl-adv-kettle-grumblecrust-late",
+             "win": [
+              {
+               "mood": "tender"
+              },
+              {
+               "say": "",
+               "text": "Grumblecrust sits down so hard that the lake jumps. He doesn't look angry any more. He twists his neck round, as far as it'll go, and tries to reach something on his back. He can't."
+              },
+              {
+               "say": "",
+               "text": "Lee goes round to look. Between two plates of the shell, jammed in deep, is a long iron spike with numbers down the side."
+              },
+              {
+               "say": "rhea",
+               "text": "\"It's a thermometer. A watchers' thermometer! Somebody must have dropped it, years ago, and he sat on it.\""
+              },
+              {
+               "say": "rhea",
+               "text": "\"Hold still, old thing. This is going to feel funny.\""
+              },
+              {
+               "say": "",
+               "text": "Lee pulls. Charlee pulls Lee. It comes out with a noise like a cork, and Grumblecrust makes a sound Lee will never forget: a long, low, enormous sigh."
+              },
+              {
+               "say": "",
+               "text": "He gives Lee's hat a very careful sniff. Then he shuffles round, stretches himself out across the last gap in the lake, puts his chin on the far side, and goes to sleep."
+              },
+              {
+               "say": "rhea",
+               "text": "\"He's lying on the lava. He LIKES it. He only ever wanted somewhere warm to lie down.\""
+              },
+              {
+               "say": "rhea",
+               "text": "\"And he's made us a bridge.\""
+              },
+              {
+               "mood": ""
+              },
+              {
+               "set": {
+                "kettle.beat": true,
+                "kettle.calm": true,
+                "quest.kettle.7": true
+               }
+              },
+              {
+               "toast": "Grumblecrust is a bridge! Walk along his back."
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "battle": "gl-adv-kettle-grumblecrust",
+             "win": [
+              {
+               "mood": "tender"
+              },
+              {
+               "say": "",
+               "text": "Grumblecrust sits down so hard that the lake jumps. He doesn't look angry any more. He twists his neck round, as far as it'll go, and tries to reach something on his back. He can't."
+              },
+              {
+               "say": "",
+               "text": "Lee goes round to look. Between two plates of the shell, jammed in deep, is a long iron spike with numbers down the side."
+              },
+              {
+               "say": "rhea",
+               "text": "\"It's a thermometer. A watchers' thermometer! Somebody must have dropped it, years ago, and he sat on it.\""
+              },
+              {
+               "say": "rhea",
+               "text": "\"Hold still, old thing. This is going to feel funny.\""
+              },
+              {
+               "say": "",
+               "text": "Lee pulls. Charlee pulls Lee. It comes out with a noise like a cork, and Grumblecrust makes a sound Lee will never forget: a long, low, enormous sigh."
+              },
+              {
+               "say": "",
+               "text": "He gives Lee's hat a very careful sniff. Then he shuffles round, stretches himself out across the last gap in the lake, puts his chin on the far side, and goes to sleep."
+              },
+              {
+               "say": "rhea",
+               "text": "\"He's lying on the lava. He LIKES it. He only ever wanted somewhere warm to lie down.\""
+              },
+              {
+               "say": "rhea",
+               "text": "\"And he's made us a bridge.\""
+              },
+              {
+               "mood": ""
+              },
+              {
+               "set": {
+                "kettle.beat": true,
+                "kettle.calm": true,
+                "quest.kettle.7": true
+               }
+              },
+              {
+               "toast": "Grumblecrust is a bridge! Walk along his back."
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Not yet",
+         "do": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "kettle.spray",
+    "not": "kettle.calm"
+   },
+   "name": "Grumblecrust"
+  },
+  {
+   "id": "kettle-lift",
+   "map": "gl-uk-heart",
+   "x": 34,
+   "y": 36,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.done"
+     },
+     "then": [
+      {
+       "choose": "Ride the steam lift up to the beach?",
+       "options": [
+        {
+         "label": "Going up!",
+         "do": [
+          {
+           "fade": "Ketil pulls the lever. Up they go, on a great soft push of steam."
+          },
+          {
+           "goto": {
+            "map": "gl-blacksand",
+            "x": 28,
+            "y": 6,
+            "facing": "down"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Not yet",
+         "do": []
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A basket on a rail, over a big iron pipe. A sign: \"STEAM LIFT. STAND CLEAR OF THE WHISTLE.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Steam takes up about seventeen hundred times as much room as the water it came from. Squash it in a pipe and it pushes like anything.\""
+      },
+      {
+       "say": "rhea",
+       "text": "\"Hrefna will know how it works.\""
+      }
+     ]
+    }
+   ],
+   "name": "The steam lift"
+  },
+  {
+   "id": "kettle-bell",
+   "map": "gl-uk-heart",
+   "x": 28,
+   "y": 35,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.done"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "The bell hangs quite still, looking pleased with itself."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kettle.rope"
+       },
+       "then": [
+        {
+         "run": "uk.bell"
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "A bell as big as a bucket, green with age. ALL'S WELL is cast into the rim. The end of its rope is burnt black."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "The All's Well bell"
+  },
+  {
+   "id": "kettle-hrefna",
+   "map": "gl-uk-heart",
+   "x": 24,
+   "y": 36,
+   "look": "uk-hrefna",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.done"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "chair.nan"
+       },
+       "then": [
+        {
+         "say": "hrefna",
+         "text": "\"A lighthouse? With a watch that wants keeping, and a view? I've looked at the same wall for sixty years. When do we start?\""
+        },
+        {
+         "set": {
+          "met.hrefna": true
+         }
+        },
+        {
+         "toast": "Hrefna joins the lighthouse! Menu > Party: choose who travels with Lee."
+        },
+        {
+         "if": {
+          "not": "tut.party"
+         },
+         "then": [
+          {
+           "run": "tutParty.hrefna"
+          }
+         ]
+        },
+        {
+         "if": {
+          "not": "tut.party"
+         },
+         "then": [
+          {
+           "run": "tutParty.hrefna"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "say": "kettle-hrefna",
+         "text": "\"When you've a watch of your own that wants keeping, you come and find me.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kettle.rope"
+       },
+       "then": [
+        {
+         "say": "kettle-hrefna",
+         "text": "\"Go on. The bell's just there. I'd do it myself, but it's your turn.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "An old woman is sitting on an upturned bucket, reading a thermometer. She doesn't look round."
+        },
+        {
+         "say": "kettle-hrefna",
+         "text": "\"You're late. Mind the step.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Are you all right? You've been stuck down here for nine days!\""
+        },
+        {
+         "say": "kettle-hrefna",
+         "text": "\"Nine days. And nobody asked me where their socks were. It's been LOVELY.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Ketil's worried about you.\""
+        },
+        {
+         "say": "",
+         "text": "She stops writing for a moment."
+        },
+        {
+         "say": "kettle-hrefna",
+         "text": "\"Is he? ...Well. He's a good lad. Did he bring the teapot?\""
+        },
+        {
+         "say": "kettle-hrefna",
+         "text": "\"That lava came down in the night and burnt my bell rope through. The mountain's quite calm, mind. I've measured it every hour. It's just having a stretch. But they'll be wondering, up there. Both lots of them.\""
+        },
+        {
+         "say": "kettle-hrefna",
+         "text": "\"So. Here's new rope. I can tie it, but these hands won't pull it. Will you ring her for me?\""
+        },
+        {
+         "set": {
+          "kettle.rope": true
+         }
+        },
+        {
+         "toast": "Got a new bell rope! Ring the bell."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": [
+     "recruited.hrefna"
+    ]
+   },
+   "name": "Hrefna"
+  },
+  {
+   "id": "kettle-ketil-heart",
+   "map": "gl-uk-heart",
+   "x": 29,
+   "y": 9,
+   "look": "uk-ketil",
+   "talk": [
+    {
+     "if": {
+      "flag": "kettle.calm"
+     },
+     "then": [
+      {
+       "say": "kettle-ketil",
+       "text": "\"You PATTED him. You patted a VOLCANO.\""
+      },
+      {
+       "say": "kettle-ketil",
+       "text": "\"Go on! Over his back! I'll come round when I've stopped shaking.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kettle.ice"
+       },
+       "then": [
+        {
+         "say": "kettle-ketil",
+         "text": "\"There's a road! Right down the middle! And there's a... is that a hill? Why is the hill snoring?\""
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "kettle.plug"
+         },
+         "then": [
+          {
+           "say": "kettle-ketil",
+           "text": "\"The tank on the EAST island's full! Come back, and point the great wheel the other way.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "kettle-ketil",
+           "text": "\"That's the watchers' hut, right over there. And that's a lake of lava. There used to be a path.\""
+          },
+          {
+           "say": "kettle-ketil",
+           "text": "\"Red wheel on the WEST island: that's heat. Blue wheel on the EAST island: that's water. The great wheel gets you to one or the other, never both.\""
+          },
+          {
+           "say": "kettle-ketil",
+           "text": "\"I've got the kettle on. It's a good place for it.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Ketil"
+  },
+  {
+   "id": "kettle-find-lakebox",
+   "map": "gl-uk-heart",
+   "x": 9,
+   "y": 21,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Out on the far tip of the west island: a biscuit tin. Inside, nine very old biscuits and quite a lot of money. The biscuits have won. Lee takes the money."
+    },
+    {
+     "set": {
+      "found.kettle.lakebox": true
+     }
+    },
+    {
+     "pay": -40,
+     "then": []
+    },
+    {
+     "toast": "Found: 40 coin"
+    }
+   ],
+   "when": {
+    "not": "found.kettle.lakebox"
+   },
+   "name": "A biscuit tin"
+  },
+  {
+   "id": "kettle-find-eastbox",
+   "map": "gl-uk-heart",
+   "x": 43,
+   "y": 20,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A leather purse, dried as hard as wood. It rattles."
+    },
+    {
+     "set": {
+      "found.kettle.eastbox": true
+     }
+    },
+    {
+     "pay": -30,
+     "then": []
+    },
+    {
+     "toast": "Found: 30 coin"
+    }
+   ],
+   "when": {
+    "not": "found.kettle.eastbox"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "kettle-lake",
+   "map": "gl-uk-heart",
+   "x": 31,
+   "y": 12,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "It moves like porridge. Slow, thick, and shining. Dark skin forms on the top, and splits, and closes up again."
+    },
+    {
+     "say": "rhea",
+     "text": "\"It's about eleven hundred degrees. An oven only gets to two hundred and fifty.\""
+    },
+    {
+     "say": "",
+     "text": "They both stand and look for a bit. It's very beautiful, as long as you're over here and it's over there."
+    }
+   ],
+   "name": "The lake of lava"
+  },
+  {
+   "id": "kettle-dials",
+   "map": "gl-uk-heart",
+   "x": 22,
+   "y": 39,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Six long wires go down into the rock, and six needles sit in a row. Every one is steady."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Each wire is two different metals joined together. When the join gets hot, it makes a tiny bit of electricity. More heat, more electricity.\""
+    },
+    {
+     "say": "rhea",
+     "text": "\"So you can take a volcano's temperature without having to hold the thermometer.\""
+    }
+   ],
+   "name": "Hrefna's thermometers"
+  },
+  {
+   "id": "kettle-lift-top",
+   "map": "gl-blacksand",
+   "x": 28,
+   "y": 5,
+   "look": "uk-lift",
+   "talk": [
+    {
+     "choose": "Ride the steam lift down to the watchers' hut?",
+     "options": [
+      {
+       "label": "Going down!",
+       "do": [
+        {
+         "fade": "Down they go, with a long, sinking whistle."
+        },
+        {
+         "goto": {
+          "map": "gl-uk-heart",
+          "x": 33,
+          "y": 38,
+          "facing": "down"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "kettle.done"
+   },
+   "name": "The steam lift"
+  },
+  {
    "id": "treasure-tr-compass",
    "map": "gl-skytrail",
    "x": 18,
@@ -18243,6 +21916,22 @@
    "talk": [
     {
      "run": "wild.gg-grotto"
+    }
+   ],
+   "when": {
+    "flag": "glKind"
+   },
+   "name": "Something rustling"
+  },
+  {
+   "id": "wild-uk-glass",
+   "map": "gl-uk-glass",
+   "x": 33,
+   "y": 24,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "wild.uk-glass"
     }
    ],
    "when": {
@@ -18740,8 +22429,8 @@
   {
    "id": "q-katla",
    "map": "gl-blacksand",
-   "x": 13,
-   "y": 8,
+   "x": 2,
+   "y": 11,
    "look": "hettymum",
    "talk": [
     {
@@ -19821,8 +23510,8 @@
   {
    "id": "q-katla-fight",
    "map": "gl-blacksand",
-   "x": 3,
-   "y": 11,
+   "x": 15,
+   "y": 7,
    "look": "glint",
    "talk": [
     {
@@ -28712,6 +32401,629 @@
      }
     }
    ]
+  },
+  {
+   "map": "gl-uk-stair",
+   "at": [
+    5,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-blacksand",
+      "x": 29,
+      "y": 5,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-stair",
+   "at": [
+    6,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-blacksand",
+      "x": 29,
+      "y": 5,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-stair",
+   "at": [
+    7,
+    31
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-throat",
+      "x": 5,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-stair",
+   "at": [
+    8,
+    31
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-throat",
+      "x": 5,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-blacksand",
+   "at": [
+    29,
+    4
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": [
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g64",
+       "g65",
+       "g67",
+       "g69",
+       "g70",
+       "g72",
+       "g79",
+       "g80",
+       "g81",
+       "g82",
+       "g83",
+       "g85",
+       "g89",
+       "g90",
+       "g91",
+       "g93",
+       "g95",
+       "g99",
+       "g100",
+       "g103",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "goto": {
+        "map": "gl-uk-stair",
+        "x": 5,
+        "y": 2,
+        "facing": "down"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A cave mouth in the black cliff, breathing warm air. There's a rope across it, and a sign: LAVA-WATCHERS ONLY. IF THE BELL RANG THIS MORNING, ALL IS WELL."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-blacksand",
+   "at": [
+    30,
+    4
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": [
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g64",
+       "g65",
+       "g67",
+       "g69",
+       "g70",
+       "g72",
+       "g79",
+       "g80",
+       "g81",
+       "g82",
+       "g83",
+       "g85",
+       "g89",
+       "g90",
+       "g91",
+       "g93",
+       "g95",
+       "g99",
+       "g100",
+       "g103",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "goto": {
+        "map": "gl-uk-stair",
+        "x": 5,
+        "y": 2,
+        "facing": "down"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "A cave mouth in the black cliff, breathing warm air. There's a rope across it, and a sign: LAVA-WATCHERS ONLY. IF THE BELL RANG THIS MORNING, ALL IS WELL."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-throat",
+   "at": [
+    5,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-stair",
+      "x": 7,
+      "y": 29,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-throat",
+   "at": [
+    6,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-stair",
+      "x": 7,
+      "y": 29,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-throat",
+   "at": [
+    44,
+    31
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-organ",
+      "x": 22,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-throat",
+   "at": [
+    45,
+    31
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-organ",
+      "x": 22,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-organ",
+   "at": [
+    22,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-throat",
+      "x": 44,
+      "y": 29,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-organ",
+   "at": [
+    23,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-throat",
+      "x": 44,
+      "y": 29,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-organ",
+   "at": [
+    36,
+    31
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-frost",
+      "x": 5,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-organ",
+   "at": [
+    37,
+    31
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-frost",
+      "x": 5,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-frost",
+   "at": [
+    5,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-organ",
+      "x": 36,
+      "y": 29,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-frost",
+   "at": [
+    6,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-organ",
+      "x": 36,
+      "y": 29,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-frost",
+   "at": [
+    12,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-glass",
+      "x": 6,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-frost",
+   "at": [
+    13,
+    33
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-glass",
+      "x": 6,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-glass",
+   "at": [
+    34,
+    31
+   ],
+   "when": {
+    "not": "kettle.crust0"
+   },
+   "do": [
+    {
+     "set": {
+      "kettle.crust0": true
+     }
+    },
+    {
+     "sfx": "clank"
+    },
+    {
+     "toast": "The crust sinks behind him! Keep going!"
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-glass",
+   "at": [
+    33,
+    31
+   ],
+   "when": {
+    "not": "kettle.crust1"
+   },
+   "do": [
+    {
+     "set": {
+      "kettle.crust1": true
+     }
+    },
+    {
+     "sfx": "clank"
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-glass",
+   "at": [
+    32,
+    31
+   ],
+   "when": {
+    "not": "kettle.crust2"
+   },
+   "do": [
+    {
+     "set": {
+      "kettle.crust2": true
+     }
+    },
+    {
+     "sfx": "clank"
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-glass",
+   "at": [
+    31,
+    31
+   ],
+   "when": {
+    "not": "kettle.crust3"
+   },
+   "do": [
+    {
+     "set": {
+      "kettle.crust3": true
+     }
+    },
+    {
+     "sfx": "clank"
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-glass",
+   "at": [
+    30,
+    31
+   ],
+   "when": {
+    "not": "kettle.crust4"
+   },
+   "do": [
+    {
+     "set": {
+      "kettle.crust4": true
+     }
+    },
+    {
+     "sfx": "clank"
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-glass",
+   "at": [
+    29,
+    31
+   ],
+   "when": {
+    "not": "kettle.crust5"
+   },
+   "do": [
+    {
+     "set": {
+      "kettle.crust5": true
+     }
+    },
+    {
+     "sfx": "clank"
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-glass",
+   "at": [
+    6,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-frost",
+      "x": 12,
+      "y": 31,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-glass",
+   "at": [
+    7,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-frost",
+      "x": 12,
+      "y": 31,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-glass",
+   "at": [
+    14,
+    35
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-heart",
+      "x": 25,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-glass",
+   "at": [
+    15,
+    35
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-heart",
+      "x": 25,
+      "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-heart",
+   "at": [
+    25,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-glass",
+      "x": 14,
+      "y": 33,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-heart",
+   "at": [
+    26,
+    0
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-uk-glass",
+      "x": 14,
+      "y": 33,
+      "facing": "up"
+     }
+    }
+   ]
   }
  ],
  "zones": [
@@ -29466,6 +33778,447 @@
    "do": [
     {
      "run": "gg.finale"
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-stair",
+   "area": [
+    18,
+    21,
+    32,
+    25
+   ],
+   "when": {
+    "not": "kettle.s0"
+   },
+   "do": [
+    {
+     "set": {
+      "kettle.s0": true,
+      "kettle.w1": true
+     }
+    },
+    {
+     "toast": "Over the first stream!"
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-stair",
+   "area": [
+    3,
+    20,
+    11,
+    30
+   ],
+   "when": {
+    "not": "kettle.s1"
+   },
+   "do": [
+    {
+     "set": {
+      "kettle.s1": true,
+      "kettle.w2": 2,
+      "quest.kettle.2": true
+     }
+    },
+    {
+     "toast": "Across! The rock will stay now."
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-throat",
+   "area": [
+    4,
+    23,
+    16,
+    29
+   ],
+   "when": {
+    "not": "kettle.clink"
+   },
+   "do": [
+    {
+     "mood": "funny"
+    },
+    {
+     "say": "",
+     "text": "The heap of black stones in the corner uncurls. So does the one next to it. They have noses."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Clinkerbacks! They roll in warm ash, and it bakes on.\""
+    },
+    {
+     "say": "",
+     "text": "The biggest one has been using the crank handle as a back scratcher. It isn't finished."
+    },
+    {
+     "if": {
+      "stage": [
+       "g60",
+       "g61",
+       "g62",
+       "g64",
+       "g65",
+       "g67",
+       "g69",
+       "g70",
+       "g72",
+       "g79",
+       "g80",
+       "g81",
+       "g82",
+       "g83",
+       "g85",
+       "g89",
+       "g90",
+       "g91",
+       "g93",
+       "g95",
+       "g99",
+       "g100",
+       "g103",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "battle": "gl-adv-kettle-clinkers-late",
+       "win": [
+        {
+         "set": {
+          "kettle.clink": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The clinkerbacks curl up again, grumbling. One rolls away, bumps into the wall, says sorry to it, and goes round."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-kettle-clinkers",
+       "win": [
+        {
+         "set": {
+          "kettle.clink": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The clinkerbacks curl up again, grumbling. One rolls away, bumps into the wall, says sorry to it, and goes round."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-throat",
+   "area": [
+    42,
+    6,
+    48,
+    14
+   ],
+   "when": {
+    "not": "kettle.s2"
+   },
+   "do": [
+    {
+     "set": {
+      "kettle.s2": true,
+      "kettle.w3": 2,
+      "quest.kettle.3": true
+     }
+    },
+    {
+     "toast": "Over the great stream!"
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-organ",
+   "area": [
+    22,
+    15,
+    23,
+    16
+   ],
+   "when": {
+    "not": "kettle.moths"
+   },
+   "do": [
+    {
+     "mood": "funny"
+    },
+    {
+     "say": "",
+     "text": "Small orange lights come spiralling down from the roof. One lands on Lee's lamp and gives it a kiss."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Um. I think they're in love with my lamp.\""
+    },
+    {
+     "say": "",
+     "text": "Another one arrives. It is much bigger, and it looks jealous."
+    },
+    {
+     "if": {
+      "stage": [
+       "g60",
+       "g61",
+       "g62",
+       "g64",
+       "g65",
+       "g67",
+       "g69",
+       "g70",
+       "g72",
+       "g79",
+       "g80",
+       "g81",
+       "g82",
+       "g83",
+       "g85",
+       "g89",
+       "g90",
+       "g91",
+       "g93",
+       "g95",
+       "g99",
+       "g100",
+       "g103",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "battle": "gl-adv-kettle-moths-late",
+       "win": [
+        {
+         "set": {
+          "kettle.moths": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The moths settle on the columns, like a hundred tiny candles. The biggest one gives the lamp one last, sad look."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-kettle-moths",
+       "win": [
+        {
+         "set": {
+          "kettle.moths": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The moths settle on the columns, like a hundred tiny candles. The biggest one gives the lamp one last, sad look."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-organ",
+   "area": [
+    27,
+    26,
+    42,
+    30
+   ],
+   "when": {
+    "not": "kettle.s3"
+   },
+   "do": [
+    {
+     "set": {
+      "kettle.s3": true,
+      "kettle.w4": 1,
+      "quest.kettle.4": true
+     }
+    },
+    {
+     "toast": "Across the Organ Hall!"
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-frost",
+   "area": [
+    20,
+    17,
+    34,
+    21
+   ],
+   "when": {
+    "not": "kettle.quarrel"
+   },
+   "do": [
+    {
+     "mood": "funny"
+    },
+    {
+     "say": "",
+     "text": "Two cats are nose to nose on the path. One is smoking gently. The other has icicles on its whiskers."
+    },
+    {
+     "say": "",
+     "text": "The warm one hisses. That melts the cold one's whiskers. The cold one sneezes. That puts the warm one's tail out."
+    },
+    {
+     "say": "rhea",
+     "text": "\"Excuse me. Can I just get p...\""
+    },
+    {
+     "say": "",
+     "text": "They both turn round. At last! They agree about something."
+    },
+    {
+     "if": {
+      "stage": [
+       "g60",
+       "g61",
+       "g62",
+       "g64",
+       "g65",
+       "g67",
+       "g69",
+       "g70",
+       "g72",
+       "g79",
+       "g80",
+       "g81",
+       "g82",
+       "g83",
+       "g85",
+       "g89",
+       "g90",
+       "g91",
+       "g93",
+       "g95",
+       "g99",
+       "g100",
+       "g103",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "battle": "gl-adv-kettle-quarrel-late",
+       "win": [
+        {
+         "set": {
+          "kettle.quarrel": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The cats sit down back to back and pretend they were never cross."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Perfect. One's a hot-water bottle, and one's a fridge.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "battle": "gl-adv-kettle-quarrel",
+       "win": [
+        {
+         "set": {
+          "kettle.quarrel": true
+         }
+        },
+        {
+         "say": "",
+         "text": "The cats sit down back to back and pretend they were never cross."
+        },
+        {
+         "say": "rhea",
+         "text": "\"Perfect. One's a hot-water bottle, and one's a fridge.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": ""
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-frost",
+   "area": [
+    10,
+    25,
+    38,
+    31
+   ],
+   "when": {
+    "not": "kettle.s4"
+   },
+   "do": [
+    {
+     "set": {
+      "kettle.s4": true,
+      "quest.kettle.5": true
+     }
+    },
+    {
+     "toast": "Heat, then water, then across!"
+    }
+   ]
+  },
+  {
+   "map": "gl-uk-glass",
+   "area": [
+    13,
+    31,
+    16,
+    34
+   ],
+   "when": {
+    "not": "kettle.s5"
+   },
+   "do": [
+    {
+     "set": {
+      "kettle.s5": true,
+      "quest.kettle.6": true
+     }
+    },
+    {
+     "toast": "Down to the very heart of it."
     }
    ]
   },
@@ -47109,6 +51862,212 @@
     "mood": ""
    }
   ],
+  "uk.ketil": [
+   {
+    "say": "kettle-ketil",
+    "text": "\"Halt! Who goes... oh! You're the lighthouse lot! Oh, brilliant. Hello. I'm Ketil. Assistant lava-watcher. It's an old word for KETTLE. My mum says it's because I'm always about to boil over.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"What's a lava-watcher?\""
+   },
+   {
+    "say": "kettle-ketil",
+    "text": "\"We look after the bell. Deep down under the Kettle there's a hut, with thermometers, and a bell on a wire that goes all the way up to the valley. Every morning somebody rings it. It means ALL'S WELL. Both clans get up by it.\""
+   },
+   {
+    "say": "kettle-ketil",
+    "text": "\"Two hundred years, it's never missed. And nine days ago, it stopped.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"Who was on watch?\""
+   },
+   {
+    "say": "kettle-ketil",
+    "text": "\"My gran. Hrefna. She's not in trouble! She can send notes up the wire. Look.\""
+   },
+   {
+    "say": "",
+    "text": "\"NEW LAVA ACROSS THE PATH. AM ON THE WRONG SIDE. HAVE 40 JARS OF PICKLED HERRING. BELL ROPE HAS BURNT THROUGH. DO NOT FUSS. GRAN.\""
+   },
+   {
+    "say": "rhea",
+    "text": "\"So we need to get past the lava, and mend the bell.\""
+   },
+   {
+    "say": "kettle-ketil",
+    "text": "\"I know all the old water wheels. I'd go myself, I'm not scared of anything! Except sheep. It's just, the rule is nobody goes down alone.\""
+   },
+   {
+    "say": "ash",
+    "text": "\"Wuff!\""
+   },
+   {
+    "say": "kettle-ketil",
+    "text": "\"Three of us! Then that's allowed. I'll bring the teapot.\""
+   },
+   {
+    "choose": "Go down and find Hrefna?",
+    "options": [
+     {
+      "label": "Let's go",
+      "do": [
+       {
+        "set": {
+         "quest.kettle.1": true
+        }
+       },
+       {
+        "say": "kettle-ketil",
+        "text": "\"Rule one: you never, ever touch lava, or stand on anything that glows. Black and dull, good. Red, no.\""
+       },
+       {
+        "say": "kettle-ketil",
+        "text": "\"Rule two: there's always time for tea.\""
+       },
+       {
+        "toast": "New: the Underkettle. Water turns lava into rock you can walk on."
+       }
+      ]
+     },
+     {
+      "label": "Not yet",
+      "do": [
+       {
+        "say": "kettle-ketil",
+        "text": "\"No hurry! Well. A bit of hurry.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "uk.bell": [
+   {
+    "mood": "wonder"
+   },
+   {
+    "say": "",
+    "text": "Lee knots the new rope to the old bell, the way Old Salt showed him: round, back, and through its own loop."
+   },
+   {
+    "say": "",
+    "text": "He takes hold. He looks at Hrefna. She looks at the ceiling, and nods."
+   },
+   {
+    "sfx": "clank"
+   },
+   {
+    "say": "",
+    "text": "DONNNNNG."
+   },
+   {
+    "say": "",
+    "text": "It goes up the wire, and up the pipe, and up through the mountain, and out over the valley. Far, far above, very faintly, they hear people cheering. Both sides."
+   },
+   {
+    "say": "kettle-hrefna",
+    "text": "\"All's well.\""
+   },
+   {
+    "say": "",
+    "text": "She says it quite quietly. Then she blows her nose, for some time."
+   },
+   {
+    "mood": "funny"
+   },
+   {
+    "say": "kettle-ketil",
+    "text": "\"GRAN! I did it! I made it! PROPER tea! Look, it's hot, it's the right colour, it hasn't got a lid in it!\""
+   },
+   {
+    "say": "",
+    "text": "She takes a sip. She thinks about it."
+   },
+   {
+    "say": "kettle-hrefna",
+    "text": "\"Ketil. You've forgotten the tea.\""
+   },
+   {
+    "say": "kettle-hrefna",
+    "text": "\"...It's a very nice cup of hot water, though. It's the best I've had in nine days.\""
+   },
+   {
+    "mood": "home"
+   },
+   {
+    "say": "kettle-hrefna",
+    "text": "\"This was the first thing I ever found down here. I was nine. I've been saving it for somebody who'd look after it.\""
+   },
+   {
+    "pay": -90,
+    "then": []
+   },
+   {
+    "add": {
+     "have.gl-heartglass": 1,
+     "have.salve": 2
+    }
+   },
+   {
+    "set": {
+     "kettle.done": true,
+     "quest.kettle.end": true
+    }
+   },
+   {
+    "toast": "THE UNDERKETTLE: DONE! +90 coin, 2 honey salves and the Heart of the Kettle (a charm)."
+   },
+   {
+    "if": {
+     "flag": "chair.nan"
+    },
+    "then": [
+     {
+      "say": "hrefna",
+      "text": "\"A lighthouse? With a watch that wants keeping, and a view? I've looked at the same wall for sixty years. When do we start?\""
+     },
+     {
+      "set": {
+       "met.hrefna": true
+      }
+     },
+     {
+      "toast": "Hrefna joins the lighthouse! Menu > Party: choose who travels with Lee."
+     },
+     {
+      "if": {
+       "not": "tut.party"
+      },
+      "then": [
+       {
+        "run": "tutParty.hrefna"
+       }
+      ]
+     },
+     {
+      "if": {
+       "not": "tut.party"
+      },
+      "then": [
+       {
+        "run": "tutParty.hrefna"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "say": "kettle-hrefna",
+      "text": "\"When you've a watch of your own that wants keeping, you come and find me.\""
+     }
+    ]
+   },
+   {
+    "mood": ""
+   }
+  ],
   "find.tr-compass": [
    {
     "say": "",
@@ -47800,6 +52759,36 @@
       "do": [
        {
         "battle": "gl-wild-gg-grotto",
+        "win": [],
+        "lose": [
+         {
+          "say": "",
+          "text": "The critters scatter. They'll be back."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Leave them be",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "wild.uk-glass": [
+   {
+    "say": "",
+    "text": "Something rustles. A ember moth? Something small is watching Lee."
+   },
+   {
+    "choose": "Look closer?",
+    "options": [
+     {
+      "label": "Creep closer",
+      "do": [
+       {
+        "battle": "gl-wild-uk-glass",
         "win": [],
         "lose": [
          {
@@ -54087,6 +59076,44 @@
     "else": [
      {
       "say": "plunge",
+      "text": "\"No worries. Pick me any time: Menu, then Party.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "tut.party": true
+    }
+   },
+   {
+    "card": [
+     "company"
+    ]
+   }
+  ],
+  "tutParty.hrefna": [
+   {
+    "say": "hrefna",
+    "text": "\"Can I come with you? Open the Party page and pick me!\""
+   },
+   {
+    "menu": "party",
+    "tab": "Party",
+    "wait": true
+   },
+   {
+    "if": {
+     "flag": "travels.hrefna"
+    },
+    "then": [
+     {
+      "say": "hrefna",
+      "text": "\"Brilliant! Let's go!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "hrefna",
       "text": "\"No worries. Pick me any time: Menu, then Party.\""
      }
     ]
