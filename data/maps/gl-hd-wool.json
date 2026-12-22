@@ -89,7 +89,7 @@
   },
   {
    "when": {
-    "not": "found.humdrum.woolnook"
+    "not": "found.humdrum.woolnookway"
    },
    "kind": "stonewall",
    "at": [

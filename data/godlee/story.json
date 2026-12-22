@@ -18109,7 +18109,7 @@
    "name": "Zimba, keeper of the shutters"
   },
   {
-   "id": "humdrum-loose-stepnook",
+   "id": "humdrum-loose-stepnookway",
    "map": "gl-hd-step",
    "x": 2,
    "y": 9,
@@ -18125,7 +18125,7 @@
     },
     {
      "set": {
-      "found.humdrum.stepnook": true
+      "found.humdrum.stepnookway": true
      }
     },
     {
@@ -18133,7 +18133,7 @@
     }
    ],
    "when": {
-    "not": "found.humdrum.stepnook"
+    "not": "found.humdrum.stepnookway"
    },
    "name": "Loose stones"
   },
@@ -18521,7 +18521,7 @@
    "name": "Something scratched on the wall"
   },
   {
-   "id": "humdrum-loose-pipenook",
+   "id": "humdrum-loose-pipenookway",
    "map": "gl-hd-pipes",
    "x": 13,
    "y": 25,
@@ -18537,7 +18537,7 @@
     },
     {
      "set": {
-      "found.humdrum.pipenook": true
+      "found.humdrum.pipenookway": true
      }
     },
     {
@@ -18545,7 +18545,7 @@
     }
    ],
    "when": {
-    "not": "found.humdrum.pipenook"
+    "not": "found.humdrum.pipenookway"
    },
    "name": "Loose stones"
   },
@@ -19104,11 +19104,6 @@
    "x": 21,
    "y": 14,
    "look": "hd-hullo",
-   "talk": [
-    {
-     "run": "hd.seen"
-    }
-   ],
    "when": {
     "not": "humdrum.seen"
    },
@@ -19999,7 +19994,7 @@
    "name": "Zimba"
   },
   {
-   "id": "humdrum-loose-woolnook",
+   "id": "humdrum-loose-woolnookway",
    "map": "gl-hd-wool",
    "x": 12,
    "y": 21,
@@ -20015,7 +20010,7 @@
     },
     {
      "set": {
-      "found.humdrum.woolnook": true
+      "found.humdrum.woolnookway": true
      }
     },
     {
@@ -20023,7 +20018,7 @@
     }
    ],
    "when": {
-    "not": "found.humdrum.woolnook"
+    "not": "found.humdrum.woolnookway"
    },
    "name": "Loose stones"
   },

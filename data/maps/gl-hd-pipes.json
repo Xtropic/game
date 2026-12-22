@@ -69,7 +69,7 @@
   },
   {
    "when": {
-    "not": "found.humdrum.pipenook"
+    "not": "found.humdrum.pipenookway"
    },
    "kind": "stonewall",
    "at": [
