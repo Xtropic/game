@@ -55,9 +55,9 @@ def lowerworks(C):
                  ("made/cogs", 20, 8, 2.2, 2), ("made/barrels", 21, 17, 1.8, 2), ("made/crates", 5, 18, 2, 2), ("made/heap:ore", 9, 18, 2.6, 2), ("made/cart:scrap", 24, 18, 1.8, 2), ("made/crates", 27.6, 17, 1.4),
                  *[(k, x - dx, y + dy, w, *n) for x, y in ((2, 9), (13, 8), (18, 8), (29, 9), (8, 16), (18, 17), (26, 16)) for k, w, dx, dy, n in (("made/pool", 5, 2, 1.4, ("flat",)), ("made/steamlamp", 1, 0, 0, (1,)))]],
             cover=[(3, 3, 10, 8), (21, 3, 24, 5), (26, 3, 26, 11), (19, 12, 19, 15), (8, 10, 9, 10), (28, 17, 28, 17)],
-            grade={"cobble": ((150, 140, 134), .6, .92), "path": ((176, 144, 112), .5, .85), "rock": ((112, 98, 92), .55, .82), "water": ((60, 140, 160), .5, .9)}, rise=1.7, drop="cliff")
+            grade={"cobble": ((150, 140, 134), .6, .92), "path": ((176, 144, 112), .5, .85), "rock": ((112, 98, 92), .55, .82), "water": ((60, 140, 160), .5, .9)}, rise=1.7, drop="cliff", sky=False)
     P = C.person
-    P("bargee", LW, 21, 11, "ch-carter2", "Skipper Bram, waiting for the lock", ["That's my barge, the *Slow Marigold*. Twenty tonnes of coal, and one horse can pull her. Water holds her up, so there's nothing to lift. You just have to get her going.", "L:How do you stop her?", "You start stopping her yesterday."])
+    P("bargee", LW, 21, 10, "ch-carter2", "Skipper Bram, waiting for the lock", ["That's my barge, the *Slow Marigold*. Twenty tonnes of coal, and one horse can pull her. Water holds her up, so there's nothing to lift. You just have to get her going.", "L:How do you stop her?", "You start stopping her yesterday."])
     P("duckgirl", LW, 6, 16, "ch-twin1", "Tib, who is counting ducks", ["There were six ducks. Then there were five ducks. Then one popped up behind me and said QUACK.", "Now there are six ducks and I need new socks."], warm=True)
 
 
@@ -105,10 +105,10 @@ def yards(C):
     lamps(m, (2, 11), (17, 12), (22, 11), (33, 17), (42, 17), (7, 25), (22, 29), (41, 24))
     m.dots("R", (3, 5), (37, 27), (16, 30))
 
-    C.room("canteen", "The Bent Spoon Canteen", ["______x", "_______", "_______", "______t", "_t__t__", "_______"], things=[("made/rug:a8542e", 1.6, 4.6, 4), ("made/stove", 0, 0, 3, 3), ("made/pies", 3, 0, 2.9, 3)])
-    C.room("forge", "The Red Door Forge", ["________", "________", "_t__t__x", "________", "xx____w_", "________"], things=[("made/forge", 0, 0, 3, 3), ("made/forge", 4, 0, 3, 3), ("made/anvil", 3, 2, 1.2, 1)])
+    C.room("canteen", "The Bent Spoon Canteen", ["______x", "_______", "_______", "______t", "_t__t__", "_______"], things=[("made/rug:a8542e", 1.6, 4.6, 4), ("made/stove", 0, 0, 3, 3), ("made/pies", 3, 0, 2.9, 3)], tables=['pie', 'mug'])
+    C.room("forge", "The Red Door Forge", ["________", "________", "_t__t__x", "________", "xx____w_", "________"], things=[("made/forge", 0, 0, 3, 3), ("made/forge", 4, 0, 3, 3), ("made/anvil", 3, 2, 1.2, 1)], tables=['iron', 'cog'])
     C.room("whistle", "The Whistle House", ["____x", "_____", "_____", "x____"], things=[("made/pipewall", 0, 0, 2.3, 2), ("made/barrels", 2, 0, 1.8, 2)])
-    C.room("patterns", "The Pattern Loft", ["______", "______", "_tt__x", "______", "x___t_"], things=[("made/rug:6a5a48", 1, 4, 4), ("made/workbench", 0, 0, 3, 3), ("made/cogs", 3, 0, 2.8, 3)])
+    C.room("patterns", "The Pattern Loft", ["______", "______", "_tt__x", "______", "x___t_"], things=[("made/rug:6a5a48", 1, 4, 4), ("made/workbench", 0, 0, 3, 3), ("made/cogs", 3, 0, 2.8, 3)], tables=['cog', 'book'])
     P = C.person; iff = C.G["iff"]
     P("gate", YD, 5, 10, "ch-gateman", "Gateman Ferris", [iff({"flag": "glEngine"}, C.lines("clanghammer-gate", ["Hear that? BOOM-hiss. That's the great engine, that is. I never knew how much I liked it till it stopped."]), C.lines("clanghammer-gate", ["The great engine's stopped, up in the hall. The forges have their own fires, so we carry on. But it's not the same without the boom."])),
       "Welcome to the Yards. Big hammer in the middle. Cranes on the cliff. If something's glowing, don't sit on it."])
@@ -163,12 +163,12 @@ def market(C):
     m.hang("made/bunting:1", 27, 20, 5, 2.4); m.hang("made/bunting:1", 38, 20, 5, 2.4); m.hang("made/washing:21", 7, 11, 4.6, 1.7); m.hang("made/washing:22", 12, 23, 4.6, 1.7)
     m.rect(43, 29, 44, 30, ":"); m.put(44, 30, "e"); C.steps.append({"map": MK, "at": [44, 30], "do": C.lines(None, ["*DO NOT SLIDE DOWN THIS. Lee looks at Charlee. Charlee looks at Lee.", "*WHEEEEEEEEEEEEEEEEEE!"]) + [C.G["goto"](OD, 4, 16, "down")]})   # the round hole behind the statue: a slide to the Old Workings
 
-    C.room("kettle", "Inside the Big Kettle", ["_______", "_______", "_t__t__", "_______", "_t__t_m", "_______"], things=[("made/rug:b8683a", 1.4, 5, 4), ("made/stove", 0, 0, 3, 3), ("made/jars", 4, 0, 3, 3)])
-    C.room("clocks", "Tick and Daughter", ["______", "______", "_t__t_", "______", "x___m_"], things=[("made/rug:4a6a5a", 1, 4, 4), ("made/clockwall:1", 0, 0, 3, 3), ("made/clockwall:2", 3, 0, 3, 3)])
-    C.room("pies", "The Upper Crust", ["______", "______", "_sss__", "______"], things=[("made/forge", 0, 0, 2.9, 3), ("made/pies", 3, 0, 2.9, 3)])
-    C.room("lampshop", "The Lamp Shop", ["_____", "_____", "_t__x", "_____"], things=[("made/rug:7a3a4e", .8, 3, 3.4), ("made/lampshelf:1", 0, 0, 3, 3), ("made/lampshelf:2", 3, 0, 2, 2)])
+    C.room("kettle", "Inside the Big Kettle", ["_______", "_______", "_t__t__", "_______", "_t__t_m", "_______"], things=[("made/rug:b8683a", 1.4, 5, 4), ("made/stove", 0, 0, 3, 3), ("made/jars", 4, 0, 3, 3)], tables=['mug', 'pie', 'mug'])
+    C.room("clocks", "Tick and Daughter", ["______", "______", "_t__t_", "______", "x___m_"], things=[("made/rug:4a6a5a", 1, 4, 4), ("made/clockwall:1", 0, 0, 3, 3), ("made/clockwall:2", 3, 0, 3, 3)], tables=['clock', 'cog'])
+    C.room("pies", "The Upper Crust", ["______", "______", "_sss__", "______"], things=[("made/forge", 0, 0, 2.9, 3), ("made/pies", 3, 0, 2.9, 3)], tables=['pie'])
+    C.room("lampshop", "The Lamp Shop", ["_____", "_____", "_t__x", "_____"], things=[("made/rug:7a3a4e", .8, 3, 3.4), ("made/lampshelf:1", 0, 0, 3, 3), ("made/lampshelf:2", 3, 0, 2, 2)], tables=['lamp'])
     C.room("baths", "The Warm Pools", ["_______", "_______", "_______", "m_____m", "_______"], things=[("made/rug:3a8a90", 1.5, 4, 4), ("made/tub", 0, 0, 2, 2), ("made/pipewall", 2.2, 0, 2.5, 3), ("made/tub:d88a9a", 5, 0, 2, 2)])
-    C.room("dentist", "The House of Useful Noises", ["_____", "_____", "_tt__", "_____"], things=[("made/jars", 0, 0, 3, 3), ("made/organ", 3, 0, 2, 2)])
+    C.room("dentist", "The House of Useful Noises", ["_____", "_____", "_tt__", "_____"], things=[("made/jars", 0, 0, 3, 3), ("made/organ", 3, 0, 2, 2)], tables=['jar'])
     P = C.person
     P("plumber", MK, 20, 10, "ch-plumber", "Tamsin the pipe-fitter", ["Copper's hot water. Green's cold water. Red-brown is steam. And that little thin one is gossip.", "L:Gossip?", "Put your ear on it. The baker's cross about something."])
     P("lost", MK, 7, 11, "ch-shopper", "A lady with a very long list", ["Bolts, buns, a bucket. Buns, bolts, a... I've been round this alley four times and I always come out at the baths.", "I've had four baths."])
@@ -240,11 +240,11 @@ def terraces(C):
     m.prop("made/barrels", 41, 7, 1.8, solid=2); m.prop("made/crates", 16, 21, 2, solid=2); m.prop("made/barrels", 18, 28, 1.8, solid=1); m.prop("made/cog:6c7480", 43, 20, 1.5, solid=1); m.prop("made/basket", 15, 13, 1.7, solid=1)
     m.rect(23, 28, 26, 28, "m"); m.dots("T", (30, 25), (32, 25)); vent(m, 34, 25); vent(m, 44, 25)
 
-    C.room("school", "The Ledge School", ["____kk", "______", "_t_t__", "______", "_t_t_m", "______"], things=[("made/blackboard", .6, 0, 3, 4)])
+    C.room("school", "The Ledge School", ["____kk", "______", "_t_t__", "______", "_t_t_m", "______"], things=[("made/blackboard", .6, 0, 3, 4)], tables=['book'])
     C.room("pigeons", "The Pigeon Loft", ["___yy", "_____", "y___x", "_____"], things=[("made/pigeonholes", 0, 0, 3, 3)])
-    C.room("laundry", "The Great Laundry", ["______", "______", "_ss___", "______", "x___m_"], things=[("made/tub:8ab0c0", 0, 0, 2, 2), ("made/tub:c8b088", 2, 0, 2, 2), ("made/basket", 4, 0, 1.9, 2)])
-    C.room("inn", "The Last Ledge Inn", ["b_b_b_c", "_______", "_______", "ss___t_", "_______"], rest=True, things=[("made/rug:5a4a7a", 1.6, 3, 4)])
-    C.room("nine", "Number Nine, Third Ledge", ["___k_b", "______", "_t____", "______"], things=[("made/rug:a83a34", 1.6, 3, 3.6), ("made/stove", 0, 0, 2.9, 3)])
+    C.room("laundry", "The Great Laundry", ["______", "______", "_ss___", "______", "x___m_"], things=[("made/tub:8ab0c0", 0, 0, 2, 2), ("made/tub:c8b088", 2, 0, 2, 2), ("made/basket", 4, 0, 1.9, 2)], tables=['towel'])
+    C.room("inn", "The Last Ledge Inn", ["b_b_b_c", "_______", "_______", "ss___t_", "_______"], rest=True, things=[("made/rug:5a4a7a", 1.6, 3, 4)], tables=['mug', 'pie'])
+    C.room("nine", "Number Nine, Third Ledge", ["___k_b", "______", "_t____", "______"], things=[("made/rug:a83a34", 1.6, 3, 3.6), ("made/stove", 0, 0, 2.9, 3)], tables=['mug'])
     C.room("allotment", "Mr Leek's Glasshouse", ["_______", "_______", "m_m_m_m", "_______", "m_mwm__", "_______"], things=[("made/flowerbed:e86a5a", 0, 0, 3, 3), ("made/flowerbed:f2d24c", 4, 0, 3, 3)])
     P = C.person
     P("liftman", TR, 45, 14, "ch-liftman", "Uplift the lift-man", ["Two lifts, four ladders, and one hundred and ninety-one steps. That's the Cliff Terraces. We've all got VERY good legs.", "One lift's along here, and goes down to the bottom. The other's up on the top ledge. Mind the doors. There aren't any doors."])
@@ -276,7 +276,7 @@ def terraces(C):
 
 
 def old(C):
-    m = C.district(OD, "The Old Workings", start=(23, 4), grade={"cavefloor": ((128, 112, 118), .7, .72), "cobble": ((140, 126, 128), .6, .74), "rock": ((84, 78, 96), .65, .55), "water": ((44, 108, 128), .6, .7), "path": ((150, 122, 104), .5, .7)}, wallcolour=[92, 82, 92], fill="rock", drop="cliff", rise=1.9, music="caves")
+    m = C.district(OD, "The Old Workings", start=(23, 4), grade={"cavefloor": ((128, 112, 118), .7, .72), "cobble": ((140, 126, 128), .6, .74), "rock": ((84, 78, 96), .65, .55), "water": ((44, 108, 128), .6, .7), "path": ((150, 122, 104), .5, .7)}, wallcolour=[92, 82, 92], fill="rock", drop="cliff", rise=1.9, music="caves", sky=False)
     m.land(13, 3, 35, 13, "o", 1, 3); m.land(33, 8, 46, 31, "o", 1, 5); m.land(12, 22, 34, 32, "o", 1, 7); m.land(2, 3, 11, 11, "o", 1.4, 9); m.land(2, 13, 9, 19, "o", 1, 4); m.land(0, 22, 13, 28, "o", .6, 8); m.land(3, 28, 9, 32, "o", 1, 6)
     m.stairs(23, 1, 24, 3); m.exit([(23, 0), (24, 0)], YD, 23, 30, "up"); m.rect(0, 25, 1, 26, "o"); m.exit([(0, 25), (0, 26)], LW, 30, 17, "left")
     # tunnels between the caverns
@@ -299,9 +299,9 @@ def old(C):
     lamps(m, (18, 11), (22, 5), (26, 11), (32, 11), (12, 16), (22, 16), (26, 16), (4, 24), (11, 24), (25, 24), (30, 31), (37, 24), (36, 11), (43, 23), (7, 13), (17, 30), (43, 12), (8, 29))
     m.dots("R", (5, 7), (33, 31), (45, 28), (2, 17))
 
-    C.room("museum", "The Museum of Things That Nearly Worked", ["_______", "_______", "_t___t_", "_______", "x_____x", "_______", "_t___t_", "_______"], things=[("made/cogs", 0, 0, 2.8, 3), ("made/workbench", 4, 0, 3, 3), ("made/wheel", 2, 4, 3, 3), ("made/rug:5a5a78", 1.5, 7, 4)])
-    C.room("lamproom", "Wick's Lamp Room", ["____k", "_____", "_t__x", "_____"], things=[("made/rug:3a5a86", .8, 3, 3.4), ("made/lampshelf:1", 0, 0, 3, 3)])
-    C.room("tinker", "The Den at the Bottom", ["____b", "_____", "_tt_x", "_____"], things=[("made/rug:6a5a48", .8, 3, 3.4), ("made/workbench", 0, 0, 3, 3)])
+    C.room("museum", "The Museum of Things That Nearly Worked", ["_______", "_______", "_t___t_", "_______", "x_____x", "_______", "_t___t_", "_______"], things=[("made/cogs", 0, 0, 2.8, 3), ("made/workbench", 4, 0, 3, 3), ("made/wheel", 2, 4, 3, 3), ("made/rug:5a5a78", 1.5, 7, 4)], tables=['clock', 'lamp', 'jar', 'cog'])
+    C.room("lamproom", "Wick's Lamp Room", ["____k", "_____", "_t__x", "_____"], things=[("made/rug:3a5a86", .8, 3, 3.4), ("made/lampshelf:1", 0, 0, 3, 3)], tables=['lamp'])
+    C.room("tinker", "The Den at the Bottom", ["____b", "_____", "_tt_x", "_____"], things=[("made/rug:6a5a48", .8, 3, 3.4), ("made/workbench", 0, 0, 3, 3)], tables=['cog', 'mug'])
     C.room("mushrooms", "The Mushroom House", ["______"] * 6, things=[(f"made/mushrooms", x, y, 1.3, 1) for x, y in ((0, 0), (1, 0), (3, 0), (5, 0), (0, 2), (2, 2), (5, 2), (0, 4), (4, 4), (5, 4))])
     P = C.person
     P("miner", OD, 22, 12, "ch-miner", "Little Seam", ["These tunnels are older than the town. My great-gran's great-gran dug this bit. With a SPOON, she said.", "It's quite safe. Every prop's checked on Mondays. I check them. I've got a hat."])

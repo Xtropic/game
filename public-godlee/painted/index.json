@@ -1627,6 +1627,7 @@
   "ground": "ground.webp",
   "apron": 3,
   "interim": true,
+  "sky": false,
   "sheet": "sheet.webp",
   "fronts": [
    {
@@ -7944,6 +7945,7 @@
   "ground": "ground.webp",
   "apron": 3,
   "interim": true,
+  "sky": false,
   "sheet": "sheet.webp",
   "fronts": [
    {

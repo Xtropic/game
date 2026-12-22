@@ -13376,7 +13376,7 @@
    "id": "clanghammer-bargee",
    "map": "gl-lowerworks",
    "x": 21,
-   "y": 11,
+   "y": 10,
    "look": "ch-carter2",
    "talk": [
     {
@@ -14060,103 +14060,89 @@
              },
              "then": [
               {
-               "choose": "Take everything back to Hob, by the cranes in the Hammer Yards.",
-               "options": [
+               "if": {
+                "flag": "quest.chcrane.2",
+                "not": [
+                 "quest.chcrane.3"
+                ]
+               },
+               "then": [
                 {
-                 "label": "I'm on it",
-                 "do": []
+                 "say": "clanghammer-hob",
+                 "text": "\"You got them ALL? Rope's on. Wheel's on. Look at that, she's grinning.\""
                 },
                 {
-                 "label": "Just chat",
-                 "do": [
+                 "say": "clanghammer-hob",
+                 "text": "\"Now the heavy iron weight. It's got to go somewhere on Marigold. But where?\""
+                },
+                {
+                 "choose": "Marigold tips forwards when she lifts. Where should the iron weight go?",
+                 "options": [
                   {
-                   "if": {
-                    "flag": "quest.chcrane.2",
-                    "not": [
-                     "quest.chcrane.3"
-                    ]
-                   },
-                   "then": [
+                   "label": "On top of Hob",
+                   "do": [
                     {
                      "say": "clanghammer-hob",
-                     "text": "\"You got them ALL? Rope's on. Wheel's on. Look at that, she's grinning.\""
-                    },
-                    {
-                     "say": "clanghammer-hob",
-                     "text": "\"Now the heavy iron weight. It's got to go somewhere on Marigold. But where?\""
-                    },
-                    {
-                     "choose": "Marigold tips forwards when she lifts. Where should the iron weight go?",
-                     "options": [
-                      {
-                       "label": "On top of Hob",
-                       "do": [
-                        {
-                         "say": "clanghammer-hob",
-                         "text": "\"Hmm. *He tries it. Marigold's nose goes down with a clonk.* Worse! Think of a see-saw. If this end's too heavy, where do you put the big kid?\""
-                        }
-                       ]
-                      },
-                      {
-                       "label": "On the short end, behind her",
-                       "do": [
-                        {
-                         "say": "",
-                         "text": "Lee thinks of the see-saw in the park. The load pulls one end down. So you need something heavy on the OTHER end."
-                        },
-                        {
-                         "say": "clanghammer-hob",
-                         "text": "\"Heavy at the back! So she doesn't tip! Hold on to your hat. HERE WE GO!\""
-                        },
-                        {
-                         "say": "",
-                         "text": "Clank, clank, clank. Up goes the great wheel. Up, and up, as smooth as a cloud. Marigold doesn't even wobble. The whole Yard cheers, and a seagull says something rude."
-                        },
-                        {
-                         "set": {
-                          "quest.chcrane.3": true
-                         }
-                        },
-                        {
-                         "toast": "Go back to Hob the crane driver."
-                        }
-                       ]
-                      },
-                      {
-                       "label": "On the end of the hook",
-                       "do": [
-                        {
-                         "say": "clanghammer-hob",
-                         "text": "\"Hmm. *He tries it. Marigold's nose goes down with a clonk.* Worse! Think of a see-saw. If this end's too heavy, where do you put the big kid?\""
-                        }
-                       ]
-                      }
-                     ]
-                    }
-                   ],
-                   "else": [
-                    {
-                     "if": {
-                      "flag": "kd.broken.clanghammer"
-                     },
-                     "then": [
-                      {
-                       "say": "clanghammer-hob",
-                       "text": "\"We mend things here. You break them.\""
-                      }
-                     ],
-                     "else": [
-                      {
-                       "say": "clanghammer-hob",
-                       "text": "\"That's Big Marigold. She's a crane. I named her. She's yellow, and she's big.\""
-                      },
-                      {
-                       "say": "clanghammer-hob",
-                       "text": "\"I named the seagull too. He's called Stop That.\""
-                      }
-                     ]
+                     "text": "\"Hmm. *He tries it. Marigold's nose goes down with a clonk.* Worse! Think of a see-saw. If this end's too heavy, where do you put the big kid?\""
                     }
                    ]
+                  },
+                  {
+                   "label": "On the short end, behind her",
+                   "do": [
+                    {
+                     "say": "",
+                     "text": "Lee thinks of the see-saw in the park. The load pulls one end down. So you need something heavy on the OTHER end."
+                    },
+                    {
+                     "say": "clanghammer-hob",
+                     "text": "\"Heavy at the back! So she doesn't tip! Hold on to your hat. HERE WE GO!\""
+                    },
+                    {
+                     "say": "",
+                     "text": "Clank, clank, clank. Up goes the great wheel. Up, and up, as smooth as a cloud. Marigold doesn't even wobble. The whole Yard cheers, and a seagull says something rude."
+                    },
+                    {
+                     "set": {
+                      "quest.chcrane.3": true
+                     }
+                    },
+                    {
+                     "toast": "Go back to Hob the crane driver."
+                    }
+                   ]
+                  },
+                  {
+                   "label": "On the end of the hook",
+                   "do": [
+                    {
+                     "say": "clanghammer-hob",
+                     "text": "\"Hmm. *He tries it. Marigold's nose goes down with a clonk.* Worse! Think of a see-saw. If this end's too heavy, where do you put the big kid?\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "kd.broken.clanghammer"
+                 },
+                 "then": [
+                  {
+                   "say": "clanghammer-hob",
+                   "text": "\"We mend things here. You break them.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "clanghammer-hob",
+                   "text": "\"That's Big Marigold. She's a crane. I named her. She's yellow, and she's big.\""
+                  },
+                  {
+                   "say": "clanghammer-hob",
+                   "text": "\"I named the seagull too. He's called Stop That.\""
                   }
                  ]
                 }
@@ -16346,95 +16332,81 @@
              },
              "then": [
               {
-               "choose": "Take the petals back to Master Phuntsho in the dye yard.",
-               "options": [
+               "if": {
+                "flag": "quest.csdye.2",
+                "not": [
+                 "quest.csdye.3"
+                ]
+               },
+               "then": [
                 {
-                 "label": "I'm on it",
-                 "do": []
+                 "say": "cloudspire-dyer",
+                 "text": "\"You've got them! Look at that yellow! Now, the big moment. Everyone always gets this wrong, so think.\""
                 },
                 {
-                 "label": "Just chat",
-                 "do": [
+                 "choose": "Which pot should the yellow cloth go into next, to make it green?",
+                 "options": [
                   {
-                   "if": {
-                    "flag": "quest.csdye.2",
-                    "not": [
-                     "quest.csdye.3"
-                    ]
-                   },
-                   "then": [
+                   "label": "The green one, but quickly",
+                   "do": [
                     {
                      "say": "cloudspire-dyer",
-                     "text": "\"You've got them! Look at that yellow! Now, the big moment. Everyone always gets this wrong, so think.\""
-                    },
-                    {
-                     "choose": "Which pot should the yellow cloth go into next, to make it green?",
-                     "options": [
-                      {
-                       "label": "The green one, but quickly",
-                       "do": [
-                        {
-                         "say": "cloudspire-dyer",
-                         "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
-                        }
-                       ]
-                      },
-                      {
-                       "label": "The blue one",
-                       "do": [
-                        {
-                         "say": "",
-                         "text": "In goes the yellow. Up comes... green. A big, bright, frog-free green."
-                        },
-                        {
-                         "say": "cloudspire-dyer",
-                         "text": "\"Yellow and then blue. I love it when it works. It ALWAYS works, and I love it anyway.\""
-                        },
-                        {
-                         "set": {
-                          "quest.csdye.3": true
-                         }
-                        },
-                        {
-                         "toast": "Go back to Master Phuntsho the dyer."
-                        }
-                       ]
-                      },
-                      {
-                       "label": "The red one",
-                       "do": [
-                        {
-                         "say": "cloudspire-dyer",
-                         "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
-                        }
-                       ]
-                      }
-                     ]
-                    }
-                   ],
-                   "else": [
-                    {
-                     "if": {
-                      "flag": "kd.broken.cloudspire"
-                     },
-                     "then": [
-                      {
-                       "say": "cloudspire-dyer",
-                       "text": "\"I've nothing to say to you today.\""
-                      }
-                     ],
-                     "else": [
-                      {
-                       "say": "cloudspire-dyer",
-                       "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
-                      },
-                      {
-                       "say": "cloudspire-dyer",
-                       "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
-                      }
-                     ]
+                     "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
                     }
                    ]
+                  },
+                  {
+                   "label": "The blue one",
+                   "do": [
+                    {
+                     "say": "",
+                     "text": "In goes the yellow. Up comes... green. A big, bright, frog-free green."
+                    },
+                    {
+                     "say": "cloudspire-dyer",
+                     "text": "\"Yellow and then blue. I love it when it works. It ALWAYS works, and I love it anyway.\""
+                    },
+                    {
+                     "set": {
+                      "quest.csdye.3": true
+                     }
+                    },
+                    {
+                     "toast": "Go back to Master Phuntsho the dyer."
+                    }
+                   ]
+                  },
+                  {
+                   "label": "The red one",
+                   "do": [
+                    {
+                     "say": "cloudspire-dyer",
+                     "text": "\"Ooh, no! Red on yellow makes orange, and that old green would make everybody faint. Think: what goes with yellow to make green?\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "kd.broken.cloudspire"
+                 },
+                 "then": [
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"I've nothing to say to you today.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"Blue comes from the leaves of a plant called indigo. When the cloth comes out of the pot it's yellowy-green. Then the air touches it, and it turns blue while you watch.\""
+                  },
+                  {
+                   "say": "cloudspire-dyer",
+                   "text": "\"I've done it ten thousand times. I still say \"ooh\".\""
                   }
                  ]
                 }
@@ -19317,91 +19289,77 @@
              },
              "then": [
               {
-               "choose": "Take the pieces to Tsering in the Folded Map (the market, middle step, on the right).",
-               "options": [
+               "if": {
+                "flag": "quest.csmap.2",
+                "not": [
+                 "quest.csmap.3"
+                ]
+               },
+               "then": [
                 {
-                 "label": "I'm on it",
-                 "do": []
+                 "say": "cloudspire-tsering",
+                 "text": "\"Oh! Oh, look at it! Hold that corner. No, that's my sleeve.\""
                 },
                 {
-                 "label": "Just chat",
-                 "do": [
+                 "say": "cloudspire-tsering",
+                 "text": "\"The thin lines join up places that are the same height. Clever, isn't it? You can see a hill on a flat bit of paper.\""
+                },
+                {
+                 "choose": "\"Now look here, by the X. All the lines squeeze up tight together. What does that tell you?\"",
+                 "options": [
                   {
-                   "if": {
-                    "flag": "quest.csmap.2",
-                    "not": [
-                     "quest.csmap.3"
-                    ]
-                   },
-                   "then": [
+                   "label": "It's very old there",
+                   "do": [
                     {
                      "say": "cloudspire-tsering",
-                     "text": "\"Oh! Oh, look at it! Hold that corner. No, that's my sleeve.\""
-                    },
-                    {
-                     "say": "cloudspire-tsering",
-                     "text": "\"The thin lines join up places that are the same height. Clever, isn't it? You can see a hill on a flat bit of paper.\""
-                    },
-                    {
-                     "choose": "\"Now look here, by the X. All the lines squeeze up tight together. What does that tell you?\"",
-                     "options": [
-                      {
-                       "label": "It's very old there",
-                       "do": [
-                        {
-                         "say": "cloudspire-tsering",
-                         "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
-                        }
-                       ]
-                      },
-                      {
-                       "label": "It's very steep there",
-                       "do": [
-                        {
-                         "say": "cloudspire-tsering",
-                         "text": "\"Yes! Lots of height in very little space. It's a CLIFF. The X is at the bottom of the cliff, where the bird shacks are, by the crooked rock!\""
-                        },
-                        {
-                         "set": {
-                          "quest.csmap.3": true
-                         }
-                        },
-                        {
-                         "toast": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
-                        }
-                       ]
-                      },
-                      {
-                       "label": "It's very flat there",
-                       "do": [
-                        {
-                         "say": "cloudspire-tsering",
-                         "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
-                        }
-                       ]
-                      }
-                     ]
-                    }
-                   ],
-                   "else": [
-                    {
-                     "if": {
-                      "flag": "kd.broken.cloudspire"
-                     },
-                     "then": [
-                      {
-                       "say": "cloudspire-tsering",
-                       "text": "\"I've nothing to say to you today.\""
-                      }
-                     ],
-                     "else": [
-                      {
-                       "say": "cloudspire-tsering",
-                       "text": "\"A map is a promise. It says: somebody has been here before you, and they came back to tell you about it.\""
-                      }
-                     ]
+                     "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
                     }
                    ]
+                  },
+                  {
+                   "label": "It's very steep there",
+                   "do": [
+                    {
+                     "say": "cloudspire-tsering",
+                     "text": "\"Yes! Lots of height in very little space. It's a CLIFF. The X is at the bottom of the cliff, where the bird shacks are, by the crooked rock!\""
+                    },
+                    {
+                     "set": {
+                      "quest.csmap.3": true
+                     }
+                    },
+                    {
+                     "toast": "Dig at the X: the Undercliff, below the docks. Past the second rope bridge, by the rocks at the far right-hand end."
+                    }
+                   ]
+                  },
+                  {
+                   "label": "It's very flat there",
+                   "do": [
+                    {
+                     "say": "cloudspire-tsering",
+                     "text": "\"Hmm, no. Every line you cross means you've gone up or down a step. So lots of lines close together means...?\""
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": "kd.broken.cloudspire"
+                 },
+                 "then": [
+                  {
+                   "say": "cloudspire-tsering",
+                   "text": "\"I've nothing to say to you today.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "say": "cloudspire-tsering",
+                   "text": "\"A map is a promise. It says: somebody has been here before you, and they came back to tell you about it.\""
                   }
                  ]
                 }
@@ -20371,7 +20329,7 @@
   {
    "id": "wild-lowerworks",
    "map": "gl-lowerworks",
-   "x": 5,
+   "x": 4,
    "y": 10,
    "look": "glint",
    "talk": [
@@ -20659,8 +20617,8 @@
   {
    "id": "ring-hammer-bout",
    "map": "gl-lowerworks",
-   "x": 2,
-   "y": 10,
+   "x": 19,
+   "y": 9,
    "look": "glint",
    "talk": [
     {
@@ -20820,7 +20778,7 @@
   {
    "id": "q-fizz",
    "map": "gl-lowerworks",
-   "x": 18,
+   "x": 24,
    "y": 11,
    "look": "rc-fizz",
    "talk": [
@@ -22149,7 +22107,7 @@
   {
    "id": "q-fizz-fight",
    "map": "gl-lowerworks",
-   "x": 28,
+   "x": 27,
    "y": 3,
    "look": "glint",
    "talk": [
