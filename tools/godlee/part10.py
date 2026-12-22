@@ -21,7 +21,7 @@ def add(G):
         "g109": "Something is happening in the old quarry.",
         "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames.",
     })
-    goals.update({"g100": {CAMP: [13, 6]}, "g103": {TOP: [7, 5]}, "g108": {PB + "?glBertramLit": [15, 17], PB: [16, 10]}, "g109": {QY: [9, 8]}})
+    goals.update({"g100": {CAMP: [13, 6]}, "g103": {TOP: [7, 5]}, "g108": {PB + "?glBertramLit": [13, 17], PB: [16, 10]}, "g109": {QY: [9, 8]}})
 
     # ---------------- the night before ----------------
     S["toSpire"] = [
@@ -204,7 +204,7 @@ def add(G):
         actor("skye-camp", CAMP, 20, 8, "skye", [say("skye", "Dad made me a cup of tea. He didn't say a word. Best tea I've ever had.")], {"stage": "g100", "flag": "glSkyeHome"}, "Skye"),
         actor("umbrax-top", TOP, 7, 4, "umbrax", [run("umbraxLast")], {"stage": "g103"}, "Lord Umbrax"),
         actor("bertram-ln2", PB, 16, 10, "bertram", [run("bertram2")], {"stage": "g108"}, "Big Bertram"),
-        actor("mum-wall", PB, 15, 17, "mum", [run("orlaWall")], {"stage": "g108"}),
+        actor("mum-wall", PB, 13, 17, "mum", [run("orlaWall")], {"stage": "g108"}),
         actor("hetty-ln2", PB, 13, 12, "hetty", [say("hetty", "I'm not grey! Look! I'm PINK!")], {"stage": "g108"}, "Hetty"),
         actor("jude-ln2", PB, 19, 12, "jude", [say("jude", "I say, Lee! BAP BANAP! Tally-ho!"), run("bsJude")], {"stage": "g108"}),
         # after the end: everyone is home, in daylight, glad to see him
@@ -229,7 +229,7 @@ def add(G):
                 opt("Sail to the lighthouse (Light Bender, Shadow Cave, Island Maker)", [fade("Over the sea to the lighthouse."), goto("gl-lamproom", 6, 8, "up"), n("Captain Ami drops Lee at the lighthouse. Up the stairs, the lamp room: the mirror bench, the shadow wall and the island basin are all here. Talk to Ami by the door to sail home.")]),
                 opt("Stay in Puddlebrook", [say("marisol", "Righto. No worries. I'll be here. Probably.")]))], {"stage": "g110"}),
         actor("ami-lamp", "gl-lamproom", 8, 8, "marisol", [choose("Captain Ami is waiting by the door.",
-                opt("Sail home to Puddlebrook", [fade("Home to Puddlebrook."), goto(PB, 25, 16, "down")]),
+                opt("Sail home to Puddlebrook", [fade("Home to Puddlebrook."), goto(PB, 16, 12, "down")]),
                 opt("Stay a bit longer", [say("marisol", "Take your time, mate. The sea's not going anywhere.")]))], {"stage": "g110"}, "Captain Ami"),
         actor("skye-after", PB, 20, 8, "skye", [n("Skye and Mr Pottle are doing the gate routine. Tip. Hop, hop. Spin."), say("pottle", "Hmm.")], {"stage": "g110", "flag": "glSkyeHome"}, "Skye"),
     ])

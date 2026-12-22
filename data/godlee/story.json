@@ -835,7 +835,7 @@
   },
   "g108": {
    "gl-puddlebrook?glBertramLit": [
-    15,
+    13,
     17
    ],
    "gl-puddlebrook": [
@@ -3265,7 +3265,7 @@
   {
    "id": "mum-wall",
    "map": "gl-puddlebrook",
-   "x": 15,
+   "x": 13,
    "y": 17,
    "look": "mum",
    "talk": [
@@ -3699,8 +3699,8 @@
         {
          "goto": {
           "map": "gl-puddlebrook",
-          "x": 25,
-          "y": 16,
+          "x": 16,
+          "y": 12,
           "facing": "down"
          }
         }
@@ -12929,8 +12929,8 @@
   {
    "id": "hq-b-dock",
    "map": "gl-lighthouse",
-   "x": 16,
-   "y": 18,
+   "x": 18,
+   "y": 19,
    "look": "glint",
    "talk": [
     {
@@ -13274,7 +13274,7 @@
   {
    "id": "hq-boat-gl-tidewhistle",
    "map": "gl-tidewhistle",
-   "x": 3,
+   "x": 1,
    "y": 12,
    "look": "glint",
    "talk": [

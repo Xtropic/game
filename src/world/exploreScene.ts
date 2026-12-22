@@ -19,7 +19,7 @@ import { LANDS, REALM, REALMS, canBetray, garrisonOf, kingdomDay, kingdomOpen, o
 import { regionBattle } from "../army/fields";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
-import { TILE, WILD, WorldMap, type MapFile } from "./map";
+import { TILE, WILD, WorldMap, type MapFile, BOX, blockedBy } from "./map";
 import { REGIONS } from "./content";
 import { encounter, partyUnits, type Traveller } from "../battle/encounters";
 import type { BattleDef, BattleState } from "../battle/rules";
@@ -91,7 +91,6 @@ const WAIT_DAYS = 3;
 export const VIEW_W = 320, VIEW_H = 180;
 const WALK = 60, RUN = 104; // pixels per second
 const NO_ANCHOR = { x: 0, y: 0 };
-const BOX = { w: 10, h: 6, ox: 1, oy: 11 }; // player's collision box at the feet, relative to the sprite's top-left
 /** Most travelling companions beside Rhea (Ash not counted): the battle line has six places. */
 const MAX_TRAVEL = 5;
 /** Story companions who fight with their own battle moves. */
@@ -1387,9 +1386,10 @@ export class ExploreScene implements Scene, StoryHost {
     if (hit) this.runner.run(hit.a.touch!);
   }
 
-  /** Actors block like walls, except notes lying on the ground. */
+  /** Actors block like walls, except notes lying on the ground. Someone the player is already standing in never blocks
+   *  (a story step can put a person where he is), so he can always walk out of them. */
   private blockedByActor(x: number, y: number): boolean {
-    return this.shown.some(({ a }) => { if (a.pickup) return false; const nx = a.x * TILE + 2 + BOX.ox, ny = a.y * TILE - 2 + BOX.oy; return x < nx + BOX.w && x + BOX.w > nx && y < ny + BOX.h && y + BOX.h > ny; });
+    return blockedBy(this.shown.map((s) => s.a), x, y, this.player.x + BOX.ox, this.player.y + BOX.oy);
   }
 
   private hazard(dt: number): void {

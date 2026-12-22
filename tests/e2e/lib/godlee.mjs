@@ -22,8 +22,12 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 /** The hands-on lessons Lee has had by the end of Part 3 (godlee.mjs and godlee3.mjs play them), for tests that start later. */
 export const LESSONS = { "tut.spar": true, "tut.ledger": true, "tut.drill": true };
 
+/** For godlee-whole.mjs: while on, play() only collects the parts, to be played one after another in one game. */
+export const whole = { on: false, parts: [] };
+
 /** Runs one playthrough: story(p) plays, p is the player. Any thrown error or failed check fails the run, with a picture of where it stopped. */
 export async function play(name, story) {
+  if (whole.on) { whole.parts.push({ name, story }); return; }
   const root = process.env.DIST ? resolve(process.env.DIST) : fileURLToPath(new URL("../../../dist-godlee/", import.meta.url)); // DIST=<folder> plays another build
   const server = createServer(async (req, res) => {
     try { const p = join(root, decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/\/$/, "/index.html")); const body = await readFile(p); res.writeHead(200, { "content-type": types[extname(p)] ?? "application/octet-stream" }); res.end(body); }
@@ -223,8 +227,17 @@ function player(page, name) {
   }
 
   return { page, fail, wait, shot, state, flags, frame, tap, read, choose, put, walk, go, talk, expect, fight, army,
-    /** Test set-up only: starts a part where the one before it ends. */
+    whole: whole.parts.length > 0,
+    /** Leaves the game and comes back: reloads the page, which carries on from the autosave, as Continue does. */
+    leaveAndReturn: async () => {
+      const a = await state(); await frame(5); // the autosave is written once the scene is over
+      await page.reload(); await page.waitForFunction(() => window.__lull?.explore); const b = await read();
+      if (b.map !== a.map || b.stage !== a.stage || b.followers.join() !== a.followers.join()) fail(`came back to the wrong place: left ${a.map} ${a.stage} with ${a.followers}, came back to ${b.map} ${b.stage} with ${b.followers}`);
+      else console.log(`ok: left the game at ${a.map} ${a.stage} and came back to the same place`);
+    },
+    /** Test set-up only: starts a part where the one before it ends. In the whole story (godlee-whole.mjs) that part has just been played, so there is nothing to set up. */
     setUp: async ({ flags: f = {}, xp = 0, start }) => {
+      if (whole.parts.length) return read();
       await page.evaluate(([f, xp, start]) => { const l = window.__lull; Object.assign(l.game.flags, f); if (xp) l.game.giveXp("rhea", xp); l.scene().runner.run([{ run: start }]); }, [f, xp, start]);
       return read();
     } };

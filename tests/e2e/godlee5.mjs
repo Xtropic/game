@@ -2,7 +2,7 @@
 // spring cave, Dr Tansy Panic, Brakk as Steamrift's champion, the debate, the vent, and the last journal page.
 import { LESSONS, play } from "./lib/godlee.mjs";
 
-await play("godlee5", async ({ fail, shot, flags, choose, go, talk, expect, fight, setUp }) => {
+await play("godlee5", async ({ fail, shot, flags, choose, go, talk, expect, fight, setUp, whole }) => {
   // Part 4 is over: Tidewhistle floats. This run takes the "tricked Brakk" road, so he is Steamrift's champion.
   await setUp({ flags: { glLight: 2, glSpark: true, glBrakkTrick: true, glClue: true, glClashDone: true, glKind: "bugs", "chair.nan": true, "chair.snooze": true, "chair.marisol": true, "chair.clatter": true, glPageEyes: true, ...LESSONS }, xp: 1400, start: "toEmberglen" });
   await expect("Emberglen", (s) => s.map === "gl-emberglen" && s.stage === "g50");
@@ -18,7 +18,7 @@ await play("godlee5", async ({ fail, shot, flags, choose, go, talk, expect, figh
   if (!(await flags())["chair.panic"]) fail("Dr Tansy Panic didn't take the healer's chair");
   await talk(17, 5, "up");
   await expect("debate called", (s) => s.stage === "g53");
-  await go(16, 7, "up"); await fight("gl-brakk2");
+  await go(16, 7, "up"); if (!whole) await fight("gl-brakk2"); // in the whole story Lee beat Brakk fair, so Brakk is on his side
   await choose("heat come from"); await choose("go cold"); await choose("who did"); // by their words: the answers' places move about
   await expect("debate won, the spring goes cold", (s) => s.stage === "g54");
   if ((await flags()).glAsk !== 3) fail("three good questions not counted");

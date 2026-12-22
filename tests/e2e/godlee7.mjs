@@ -2,7 +2,7 @@
 // Caravan Boss Farrokh the envoy, the raid on the lighthouse, and Kade's offer refused.
 import { LESSONS, play } from "./lib/godlee.mjs";
 
-await play("godlee7", async ({ fail, shot, flags, choose, go, talk, expect, fight, army, setUp }) => {
+await play("godlee7", async ({ fail, shot, flags, choose, go, talk, expect, fight, army, setUp, whole }) => {
   // Part 6 is over; the Light was sealed with Nan's bracelet. This run refuses Kade.
   await setUp({ flags: { glLight: 2, glSpark: true, glSealed: true, glBracelet: true, glKind: "bugs", "chair.nan": true, "chair.clatter": true, "chair.panic": true, glToldNan: true, glBurstAccident: true, ...LESSONS }, xp: 3600, start: "toVisit" });
   await expect("visiting day", (s) => s.map === "gl-lighthouse" && s.stage === "g70");
@@ -13,9 +13,9 @@ await play("godlee7", async ({ fail, shot, flags, choose, go, talk, expect, figh
   await talk(9, 9, "up");
   await army("gl-headland"); // the raid opens with an army battle on the headland
   await expect("the raid", (s) => s.stage === "g72");
-  await go(12, 9, "left"); await fight("gl-lhraid"); await choose(1);
+  await go(12, 9, "left"); await fight("gl-lhraid"); await choose(whole ? "Go with Kade" : "Refuse"); // Part 8 is played as Charlee, so in the whole story Lee goes
   await expect("end of Part 7, the lonely road begins", (s) => s.stage === "g80");
   const f = await flags();
-  if (f.glLight !== 3 || f.glSealed || !f.glRefusedKade || !f.glCompass) fail("Part 7 flags wrong: " + JSON.stringify({ light: f.glLight, sealed: f.glSealed, refused: f.glRefusedKade, compass: f.glCompass }));
+  if (f.glLight !== 3 || f.glSealed || !(whole ? f.glWentWithKade : f.glRefusedKade) || !f.glCompass) fail("Part 7 flags wrong: " + JSON.stringify({ light: f.glLight, sealed: f.glSealed, refused: f.glRefusedKade, compass: f.glCompass }));
   await shot("end");
 });
