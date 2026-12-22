@@ -152,9 +152,9 @@ export class Aurora {
     this.view.alpha = this.glow;
     for (let r = 0; r < 4; r++) for (let i = 0; i < STRIPS; i++) {
       const s = this.strips[r * STRIPS + i], u = i / (STRIPS - 1), wave = Math.sin(u * 5 + t * 0.23 + r * 1.9) + 0.5 * Math.sin(u * 11 - t * 0.31 + r), ray = 0.55 + 0.45 * Math.sin(u * 37 + t * (0.6 + r * 0.13) + r * 5);
-      s.x = u * w * 1.1 - w * 0.05 + wave * w * 0.02 - (ox * 0.04) % 9; s.y = h * (0.34 + r * 0.2 + 0.075 * wave); s.width = (w / STRIPS) * 4.6; s.height = h * (0.3 + 0.12 * ray);
-      s.tint = [0x4dffa0, 0x38e8c8, 0x6a9cff, 0xff7ad0][(r + (ray > 0.93 ? 3 : 0)) % 4]; s.alpha = (0.09 + 0.15 * ray) * Math.sin(Math.PI * Math.min(1, Math.max(0, u * 0.96 + 0.02)));
+      s.x = u * w * 1.1 - w * 0.05 + wave * w * 0.02 - (ox * 0.04) % 9; s.y = h * (0.34 + r * 0.2 + 0.075 * wave); s.width = (w / STRIPS) * 2.9; s.height = h * (0.3 + 0.12 * ray);
+      s.tint = [0x4dffa0, 0x38e8c8, 0x6a9cff, 0xff7ad0][(r + (ray > 0.93 ? 3 : 0)) % 4]; s.alpha = (0.13 + 0.21 * ray) * Math.sin(Math.PI * Math.min(1, Math.max(0, u * 0.96 + 0.02)));
     }
   }
 }
-const STRIPS = 44;
+const STRIPS = 26; // few and wide: every one is drawn over the whole width of a TV
