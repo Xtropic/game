@@ -196,9 +196,9 @@ class City:
         a = next(a for a in C.actors if a["id"] == f"{C.pid}-{who}"); o = C.G["opt"]
         a["talk"] = [C.G["choose"](line + " Buy something?", o("Look at what's for sale", [{"shop": id}]), o("Just chat", a["talk"]), o("Not now", []))]; a["trader"] = True
 
-    def wild(C, m, backdrop, level, kinds, kit="gl-spar3"):
-        """Wild critters to befriend, rustling somewhere on this map (critters.py picks the spot)."""
-        import critters; critters.SPOTS.append((m, backdrop, level, kinds, kit))
+    def wild(C, m, backdrop, level, kinds, kit="gl-spar3", at=None):
+        """Wild critters to befriend, rustling somewhere on this map (critters.py picks the spot, unless `at` does)."""
+        import critters; critters.SPOTS.append((m, backdrop, level, kinds, kit)); critters.PIN.update({m: at} if at else {})
 
     # ---------------- quests ----------------
     def recruit(C, id, name, role, row, skills, job, look, arch, short=None):

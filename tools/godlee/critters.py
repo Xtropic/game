@@ -47,6 +47,7 @@ SPOTS = [
     ("gl-frostmoor", "snow", 15, ["snow-strider", "fog-reedcat"], "gl-spar6"), ("gl-frozenlake", "snow", 15, ["plateau-ironback", "cliff-bellower"], "gl-spar6"),
     ("gl-underroot", "forest", 17, ["dusk-gloamer", "spire-loper"], "gl-spar6"),
 ]
+PIN = {}  # map: (x, y), where a town wants its rustling spot to be
 FOE_AT = [[168, 96], [196, 120], [224, 102]]
 
 # The Critter League: five rings, one rank each. A critter enters the ring of the rank just above its own.
@@ -130,7 +131,7 @@ def add(G):
     for i, (m, backdrop, level, kinds, kit) in enumerate(SPOTS):
         if not os.path.exists(os.path.join(MAPS, f"{m}.json")): continue
         taken = [(a["x"], a["y"]) for a in actors if a["map"] == m]
-        at = spot_on(m, taken, i % 2)
+        at = PIN.get(m) or spot_on(m, taken, i % 2)
         if not at: continue
         allies = [dict(u) for u in battles[kit]["units"] if u["side"] == "ally" and u["id"] in ("rhea", "ash")]
         for u in allies:
