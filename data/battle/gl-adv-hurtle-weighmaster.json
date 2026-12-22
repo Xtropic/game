@@ -1,0 +1,67 @@
+{
+ "id": "gl-adv-hurtle-weighmaster",
+ "name": "The Weighmaster",
+ "backdrop": "lamproom",
+ "intro": [
+  "The Weighmaster! It wants to weigh EVERYTHING: Lee, Charlee, the floor.",
+  "It's all iron and brass. What do Squirt and Zap do together?"
+ ],
+ "won": "The Weighmaster sits down with a clank",
+ "lost": "TOO LIGHT. BACK YOU GO.",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.squirt",
+    "gl.zap",
+    "sing"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    188,
+    106
+   ],
+   "kith": true,
+   "name": "The Weighmaster",
+   "look": "gl-weighmaster",
+   "skills": [
+    "c.plates",
+    "c.boom"
+   ],
+   "hp": 190,
+   "level": 9
+  }
+ ],
+ "boss": true
+}

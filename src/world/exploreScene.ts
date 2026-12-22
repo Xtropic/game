@@ -28,7 +28,7 @@ import { bakeMap } from "../art/tiles";
 import { pixelTexture } from "../art/pixel";
 import { arrival, closedAt, findsNow, wayAt, wayBlocker, wayOpen, wayWhy } from "./gates";
 import { MAPS } from "./content";
-import { Floods, aimNow, distances, placed, pushTo, resetPushed, statesOn } from "./adventure";
+import { Floods, aimNow, distances, placed, pushTo, resetPlace, statesOn } from "./adventure";
 
 /** Where a town's map stands on the world map (its place there shares the map's id, less any "town-"), for its 3D surroundings. */
 function aroundOf(id: string): Around | undefined {
@@ -312,7 +312,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.map && this.map.file.id !== id) sfx.door();
     if (file.rest && this.map && this.map.file.id !== id) queueMicrotask(() => this.rest(file.name));
     this.map = new WorldMap(withWorks(file, this.flags)); this.works = worksKey(this.flags);
-    resetPushed(this.story.actors, id, this.flags); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.front = null;
+    resetPlace(file, this.story.actors, this.flags); this.map.apply(statesOn(file, this.where())); this.glide = null; this.rail = null; this.eye = null; this.front = null;
     this.atmos.setMap(this.map);
     if (id === "thornwick" && raidDue(this.flags)) setTimeout(() => this.raidNow(), 1500);
     if (file.world) { const m = this.map; m.closed = (tx, ty) => closedAt(m, tx, ty, this.flags); }

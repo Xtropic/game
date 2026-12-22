@@ -1,0 +1,107 @@
+{
+ "id": "gl-adv-hurtle-sootwings-late",
+ "name": "The birds in the wheel",
+ "backdrop": "scree",
+ "intro": [
+  "Sootwings! They've got a nest up in the wheel, and Mum is NOT pleased."
+ ],
+ "won": "The sootwings settle on the beams",
+ "lost": "Flapped off the ledge",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.sweep",
+    "gl.shove",
+    "gl.squirt",
+    "gl.zap",
+    "gl.popbang",
+    "gl.lantern",
+    "gl.frost",
+    "gl.glue",
+    "smoke"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Sootwing",
+   "look": "gl-sootwing",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "hp": 107,
+   "level": 15
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Sootwing",
+   "look": "gl-sootwing",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "hp": 107,
+   "level": 15
+  },
+  {
+   "id": "f3",
+   "side": "foe",
+   "row": "back",
+   "at": [
+    224,
+    102
+   ],
+   "kith": true,
+   "name": "Mother sootwing",
+   "look": "gl-sootwing",
+   "skills": [
+    "peck",
+    "c.gust"
+   ],
+   "hp": 142,
+   "level": 15
+  }
+ ]
+}

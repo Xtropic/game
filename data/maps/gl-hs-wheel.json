@@ -1,0 +1,273 @@
+{
+ "id": "gl-hs-wheel",
+ "name": "The Wheel Hall",
+ "music": "town",
+ "legend": {
+  "-": "water",
+  "F": "campfire",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRR------RRRRRRRRRRReeRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRR------RRRRRRRRRRRooRRRRRRR",
+  "RRRRRRRRRooooRRRRRRR------RRRRRRRRRRRooRRRRRRR",
+  "RRRRRooooooooooRRRRR------RRRRRRRRRRRooRRRRRRR",
+  "RRRooLoooooooooooRRR------RRRRRRRRRRRooRRRRRRR",
+  "RRRooooooooooooooooR------RRRRRRRRRRRooRRRRRRR",
+  "eooooooooooooooooooo------RRRRRRRRRRRooRRRRRRR",
+  "eooooooooooooooooLoo------RRRRRRRRRRRooRRRRRRR",
+  "RRRooooooooooLoooooo------RRRRRRRRRRRooRRRRRRR",
+  "RRRRoooooooooooooRRR------RRRRRRRRRRRooRRRRRRR",
+  "RRRRRRooooooooRRRRRR------RRRRRRRRRRRooRRRRRRR",
+  "RRRRRRRRRLRRRRRRRRRR------RRRRRRRRRRRooRRRRRRR",
+  "RRRRRRRRRLRRRRRRRRRR------RRRRRRRRRRRooRRRRRRR",
+  "RRRRRRRRRLRRRRRRRRRR------RRRRRRRRRRRooRRRRRRR",
+  "RRRRRRRRRLRRRRRRRRRR------RRRRRRRRooooooRRRRRR",
+  "RRRRRRRRRLRRRRRRRRRR------RRRRoooooooooooRRRRR",
+  "RRRRRRRRRLRRRRRRRRRR------RRooooooooooooooRRRR",
+  "RRRRRRRRRLRRRRRRRRRR------RooooooooooooooooRRR",
+  "RRRRRRRRRLRRRRRRRRRR------RoooooooLLoooooLooRR",
+  "RRRRRRRooLooRRRRRRRR------ooooooFoooooooooooRR",
+  "RRRRRooooooooooRRRRR------ooooooooooooooooooRR",
+  "RRRRoooooooooooooooL------RooooooooooooooooooR",
+  "RRRooooooooooooooooo------RooooooooooooooooooR",
+  "RRRooooooooooooooooo------ooooooooooooooLLoRRR",
+  "RRRooooooooooooooooo------oooooooooooooooooRRR",
+  "RRRooooooooooooooooR------RRooooooooooooooRRRR",
+  "RRRoooooooooooooooRR------RRRLooooooooooooRRRR",
+  "RRRRLooooooooooooRRR------RRRRoooooooooooRRRRR",
+  "RRRRRoooooooooooRRRR------RRRRRRRoooooooRRRRRR",
+  "RRRRRRooooRRRRRRRRRR------RRRRRRRRRRoooRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRR------RRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRR------RRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 3,
+   "y": 7
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": "hurtle.wh.s"
+   },
+   "kind": "plank",
+   "at": [
+    [
+     20,
+     24,
+     25,
+     25
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "hurtle.wh.t"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     6,
+     6,
+     7,
+     6
+    ]
+   ]
+  },
+  {
+   "when": {
+    "flag": "hurtle.wh.t"
+   },
+   "kind": "stall",
+   "at": [
+    [
+     6,
+     6,
+     7,
+     6
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "set.hurtle-block"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     37,
+     12,
+     38,
+     12
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "found.hurtle.tea"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     43,
+     22,
+     43,
+     22
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 17,
+   "y": 8,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 32,
+   "y": 20,
+   "r": 4.2,
+   "color": 16752704
+  },
+  {
+   "x": 4,
+   "y": 28,
+   "r": 3,
+   "color": 9418992
+  },
+  {
+   "x": 41,
+   "y": 19,
+   "r": 3,
+   "color": 9418992
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "r": 3,
+   "color": 9418992
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.far4",
+     "set.hurtle-block"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "The gate's open. Up the tunnel!",
+   "at": [
+    37,
+    5
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.far4"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Push the stone block onto the square plate.",
+   "at": [
+    34,
+    24
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.wh.s"
+    ],
+    "atLeast": {
+     "hurtle.wh.c": 1
+    },
+    "not": "hurtle.done"
+   },
+   "text": "The bridge is up, because the river's in the pipe. Ride back up.",
+   "at": [
+    9,
+    20
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "atLeast": {
+     "hurtle.wh.c": 1
+    },
+    "not": "hurtle.done"
+   },
+   "text": "The bridge is down! Cross the river.",
+   "at": [
+    26,
+    24
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.wh.t",
+     "hurtle.wh.s"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "The tank's full, but the bridge is up. Turn the river back to the wheel, THEN ride.",
+   "at": [
+    17,
+    8
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.wh.t"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "The tank's full AND the bridge is down. Ride the lift!",
+   "at": [
+    9,
+    12
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": "hurtle.done"
+   },
+   "text": "The lift needs water to make it heavy. Pull the river lever.",
+   "at": [
+    17,
+    8
+   ]
+  }
+ ],
+ "resets": [
+  "hurtle.wh.s",
+  "hurtle.wh.t",
+  "hurtle.wh.c",
+  "hurtle.far4"
+ ],
+ "dark": {
+  "alpha": 0.48,
+  "lamp": 5
+ }
+}

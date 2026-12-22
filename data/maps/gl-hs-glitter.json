@@ -1,0 +1,428 @@
+{
+ "id": "gl-hs-glitter",
+ "name": "The Glitter Sidings",
+ "music": "town",
+ "legend": {
+  "-": "water",
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRooooooooooRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRooooooooLooooRRRRLLLLLLLLLLLR",
+  "RRRRRRRRRRRRRRRRRRRRRooooooooooooooRRRLRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRLLLLoooLoooooooooRRRRLRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRLRRRooooooooooooRRRRRLRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRLRRRRRRoooRRRRRRRRRRRLRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRLRRRRRRRRRRRRRRRRRRRRLLLLLLLLLLLR",
+  "RRRRRRRRRRRRRRRRRLRRRRRRRRRRRRRRRRRRRRLRRRRRRRRRRR",
+  "RRRRRRRRoooRRRRRRLRRRRRRRRRRRRRRRRRRRRLRRRRRRRRRRR",
+  "RRRRRoLooooooRRRRLRRRRRRRRRRRRRRRRRRRRLRRRRRRRRRRR",
+  "RRRoooooLoLooLLLLLLLLLLLLLLLLLLLLRRRRRLRRRRRRRRRRR",
+  "RRoooooooooooooooRRRRLRRRRRRRRRRRRRRRRLRRRRRRRRRRR",
+  "RRoooooooooooooooRRRRLRRRRRRRRRRRRRRRRLRRRRRRRRRRR",
+  "eoooooooooooooooooRRRLRRRRRRRRRRRRRRRRLRRRRRRRRRRR",
+  "eoooooooooooooooooR-----RRRRRRRRRoooRRRRRRRRRRRRRR",
+  "RRooooooooooooooooR-----RRRRRRRooooooLLLooRRRRRRRR",
+  "RRoooooooooooooooRR-----RRooooooooooooooooooRRRRRR",
+  "RRRooooooooooooooRR-----RRoLoLoLooooooooooooLRRRRR",
+  "RRRoooooooooooooRRR-----RRooooooooooooooooooooRRRR",
+  "RRRoLoooooooooooooo-----oooooooooooooooooooooooooe",
+  "RRRRooooooooooooooo-----oooooooooooooooooooooooooe",
+  "RRRRRoooooLoooRRRRR-----RoooooooooooooooooooooooRR",
+  "RRRRRRooooooRRRRRRR-----RoooooooooooooooooooooooRR",
+  "RRRRRRRRRRRRRRooooo-----oooooooooLoooooooooooooRRR",
+  "RRRRRRRRRRRRRRooooo-----ooLooooooooooooooLooooRRRR",
+  "RRRRRRRRRRRRRRRRRRR-----RRRRRRooooooooooooooRRRRRR",
+  "RRRRRRRRRRRRRRRRRRR-----RRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRR-----RRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 16
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "atLeast": {
+     "hurtle.gl.c": 2
+    },
+    "below": {
+     "hurtle.gl.c": 3
+    }
+   },
+   "kind": "plank",
+   "at": [
+    [
+     19,
+     22,
+     23,
+     23
+    ]
+   ]
+  },
+  {
+   "when": {
+    "not": "hurtle.magnus"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     46,
+     22,
+     46,
+     23
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 10,
+   "y": 13,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 8,
+   "y": 13,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 29,
+   "y": 20,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 27,
+   "y": 20,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 31,
+   "y": 20,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 4,
+   "y": 22,
+   "r": 3.4,
+   "color": 11566300
+  },
+  {
+   "x": 10,
+   "y": 24,
+   "r": 3.4,
+   "color": 14715584
+  },
+  {
+   "x": 29,
+   "y": 4,
+   "r": 3.4,
+   "color": 9084144
+  },
+  {
+   "x": 33,
+   "y": 26,
+   "r": 3.4,
+   "color": 14715584
+  },
+  {
+   "x": 41,
+   "y": 27,
+   "r": 3.4,
+   "color": 11566300
+  },
+  {
+   "x": 44,
+   "y": 20,
+   "r": 3.4,
+   "color": 9084144
+  },
+  {
+   "x": 6,
+   "y": 12,
+   "r": 3.4,
+   "color": 11566300
+  },
+  {
+   "x": 32,
+   "y": 13,
+   "r": 3,
+   "color": 16767392
+  },
+  {
+   "x": 38,
+   "y": 17,
+   "r": 3.6,
+   "color": 16769184
+  },
+  {
+   "x": 13,
+   "y": 13,
+   "r": 2.8,
+   "color": 16767392
+  },
+  {
+   "x": 44,
+   "y": 5,
+   "r": 3,
+   "color": 16767392
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.magnus"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "On to the Weighhouse, at the far end.",
+   "at": [
+    47,
+    22
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.free"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Magnus is out! Talk to him by the haystack.",
+   "at": [
+    36,
+    19
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.far5",
+     "hurtle.gl.l",
+     "hurtle.gl.q"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Full, and set for the plate. Ring the bell!",
+   "at": [
+    27,
+    20
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.far5",
+     "hurtle.gl.l"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Now set the far points for the iron plate.",
+   "at": [
+    29,
+    20
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.far5"
+    ],
+    "atLeast": {
+     "hurtle.gl.c": 1
+    },
+    "not": "hurtle.done"
+   },
+   "text": "Ring the cart home, so it's under the hopper.",
+   "at": [
+    27,
+    20
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.far5"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Pull the hopper chain to fill the cart.",
+   "at": [
+    31,
+    20
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.isle5",
+     "hurtle.gl.q"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Pull the lever up here, so the cart will stop in the gap.",
+   "at": [
+    24,
+    6
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.isle5"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "The far points are set for the gap. Ride back down.",
+   "at": [
+    20,
+    6
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "atLeast": {
+     "hurtle.gl.c": 2
+    },
+    "below": {
+     "hurtle.gl.c": 3
+    },
+    "not": "hurtle.done"
+   },
+   "text": "The cart is a bridge. Walk across!",
+   "at": [
+    21,
+    22
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.gl.q"
+    ],
+    "atLeast": {
+     "hurtle.gl.c": 1
+    },
+    "not": "hurtle.done"
+   },
+   "text": "Ring the bell to bring the cart home.",
+   "at": [
+    8,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.gl.q",
+     "hurtle.gl.p"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Set the near points for the high ledge.",
+   "at": [
+    10,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.gl.q"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Ride the cart up to the high ledge.",
+   "at": [
+    13,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "atLeast": {
+     "hurtle.gl.c": 1
+    },
+    "not": "hurtle.done"
+   },
+   "text": "Ring the bell to bring the cart home.",
+   "at": [
+    8,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.gl.p"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Both points are set for the gap. Ring the bell to send the cart.",
+   "at": [
+    8,
+    13
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": "hurtle.done"
+   },
+   "text": "Now set the near points to go out over the water.",
+   "at": [
+    10,
+    13
+   ]
+  }
+ ],
+ "resets": [
+  "hurtle.gl.p",
+  "hurtle.gl.q",
+  "hurtle.gl.c",
+  "hurtle.gl.l",
+  "hurtle.isle5",
+  "hurtle.far5"
+ ],
+ "dark": {
+  "alpha": 0.44,
+  "lamp": 5
+ }
+}

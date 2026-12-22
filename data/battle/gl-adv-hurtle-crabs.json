@@ -1,0 +1,103 @@
+{
+ "id": "gl-adv-hurtle-crabs",
+ "name": "The crystal garden",
+ "backdrop": "lamproom",
+ "intro": [
+  "Crystal crabs! Hard as glass, and just as easy to crack, if you get two gadgets to meet.",
+  "They're guarding something shiny."
+ ],
+ "won": "The crabs click their claws and let him by",
+ "lost": "Chased through the crystals",
+ "units": [
+  {
+   "id": "rhea",
+   "name": "Lee",
+   "look": "rhea",
+   "side": "ally",
+   "row": "front",
+   "skills": [
+    "gl.combo",
+    "gl.launch",
+    "gl.squirt",
+    "gl.zap",
+    "sing"
+   ],
+   "at": [
+    86,
+    94
+   ],
+   "cast": "rhea",
+   "hp": 50
+  },
+  {
+   "id": "ash",
+   "name": "Charlee",
+   "look": "ash",
+   "side": "ally",
+   "row": "front",
+   "skills": [],
+   "at": [
+    62,
+    124
+   ],
+   "hp": 30,
+   "kith": true,
+   "bonded": "rhea"
+  },
+  {
+   "id": "f1",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    168,
+    98
+   ],
+   "kith": true,
+   "name": "Crystal crab",
+   "look": "gl-crystalcrab",
+   "skills": [
+    "nip",
+    "c.pinch"
+   ],
+   "hp": 46,
+   "level": 8
+  },
+  {
+   "id": "f2",
+   "side": "foe",
+   "row": "front",
+   "at": [
+    194,
+    120
+   ],
+   "kith": true,
+   "name": "Crystal crab",
+   "look": "gl-crystalcrab",
+   "skills": [
+    "nip",
+    "c.pinch"
+   ],
+   "hp": 46,
+   "level": 8
+  },
+  {
+   "id": "f3",
+   "side": "foe",
+   "row": "back",
+   "at": [
+    224,
+    102
+   ],
+   "kith": true,
+   "name": "Queen crystal crab",
+   "look": "gl-crystalcrab",
+   "skills": [
+    "nip",
+    "c.pinch"
+   ],
+   "hp": 66,
+   "shield": true,
+   "level": 9
+  }
+ ]
+}

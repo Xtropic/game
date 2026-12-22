@@ -1293,6 +1293,15 @@
     "nerve": 1
    },
    "note": "A little brass wheel from the tide clock. It turns once every 12 hours and 25 minutes: the time from one high tide to the next."
+  },
+  "gl-goldneedle": {
+   "slot": "charm",
+   "name": "The Weighmaster's needle",
+   "mods": {
+    "might": 2,
+    "wits": 2
+   },
+   "note": "The gold needle from a very old weighing machine. It always knows when things are in balance."
   }
  }
 }

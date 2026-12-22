@@ -1,0 +1,135 @@
+{
+ "id": "gl-hs-halt",
+ "name": "Hurtlestone Halt",
+ "music": "town",
+ "legend": {
+  ",": "grass",
+  ".": "path",
+  "L": "stall",
+  "R": "rock",
+  "_": "plank",
+  "e": "exit"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReeRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRR,,,,..,,,,RRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRR,,,,,..,,,,,,,RR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRR,,,,......,,,,,,R",
+  "RRRRRRRRRRRRRRRRRRRRRRLLLLL,,......,,,,,,R",
+  "RRRRRRRRRRRRRRRRRRRRRRLRRR,,,,,,,,,,L,,,,R",
+  "RRRRRRRRRRRRRRRRRRRRRRLRRR,,,,,,,,,,,,,RRR",
+  "RRRRRRRRRRRRRRRRRRRRRRLRRRR,,,,,,,,,,RRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRLRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRR,,,,,,RRRRRRRLRRRRRRRRRRRRRRRRRRR",
+  "RRR,__L_L__________LL,LRRRRRRRRRRRRRRRRRRR",
+  "RRR,________L___L__,,,LRRRRRRRRRRRRRRRRRRR",
+  "RRR,,,,,,,..,,,,,,,,,,LRRRR,RRRRRRRRRRRRRR",
+  "RR,,LLLLLL__LLLLLLLLLLLLLLLLLLL,RRRRRRRRRR",
+  "RR,,,,,,,,..,,,,,,,,,,,,,,,,,,L,,,,,,,,RRR",
+  "R,,,,,,,,,..,,,,,,,,,,,,,,,,,,L,,,,,L,,,,R",
+  "e,,,,,,,,,..,,,,,,,,,,,,,,,,L,,LL,,,,,,,,R",
+  "e..................................,,,,,,R",
+  "e.................................LL,,,,,R",
+  "e,,,,,,,,,,,,,,,,,,,,,,,L,,,,,,,,,,,,,,,,R",
+  "e,,L,,,,,,,,,,,,,L,,,,,,,,,,,,,,,,,,,,,,,R",
+  "RRRRRRR,RRRRR,,,RRRRRR,,,,,,,,,,,,,RRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 1,
+   "y": 20
+  }
+ ],
+ "states": [],
+ "lights": [
+  {
+   "x": 16,
+   "y": 14,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 12,
+   "y": 14,
+   "r": 1.8,
+   "color": 16767392
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "not": "quest.hurtle.1"
+   },
+   "text": "Somebody in a very big cap is waving. Talk to her.",
+   "at": [
+    12,
+    18
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": "hurtle.done",
+    "atLeast": {
+     "hurtle.ha.c": 2
+    }
+   },
+   "text": "Up the hill! Go into the mine.",
+   "at": [
+    31,
+    4
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.ha.p"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "The points are set for the mine. Climb into the cart by the platform.",
+   "at": [
+    14,
+    16
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.hayed"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Pull the points lever on the platform, then ride the cart.",
+   "at": [
+    16,
+    14
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": "hurtle.done"
+   },
+   "text": "Climb into the red cart by the platform.",
+   "at": [
+    14,
+    16
+   ]
+  }
+ ],
+ "resets": [
+  "hurtle.ha.p",
+  "hurtle.ha.c"
+ ]
+}

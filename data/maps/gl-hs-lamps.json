@@ -1,0 +1,245 @@
+{
+ "id": "gl-hs-lamps",
+ "name": "The Lamp Galleries",
+ "music": "town",
+ "legend": {
+  "L": "stall",
+  "R": "rock",
+  "e": "exit",
+  "o": "cavefloor"
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRReeRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRooRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRoRRRRRRRRRRRooRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRoooooooRRRRRRRRRooRRRRR",
+  "RRRRoooooooRRRRRRRRRRLooooooLoooRRRRRRRooRRRRR",
+  "RRRRooooooLooRRRRRRRooooLoLooooooRRRRRRooRRRRR",
+  "RRRLLLLLLLLLLLRRRRRRoooooooooooooRRRRRRooRRRRR",
+  "RRRoooooooooooRRRRLLLoooooooooLooRRRRRRooRRRRR",
+  "RRRooooooooooooRRRLRoooLoooooooooRRRRRooooRRRR",
+  "RRoooooLoLoooooRRRLRoooooooooooRRRRRRooooooRRR",
+  "RRooooooooooooooRRLRRRRRRRRRRRRRRRRRRoooooooRR",
+  "RRoLooooooooLoooRRLRRRRRRRRRRRRRRRRRooLoLoooRR",
+  "RoooooooooooooooRRLRRRRRRRRRRRRRRRRRoooooooLoR",
+  "RRoooooooooooooRRRLRRRRRRRRRRRRRRRRRoooooooooR",
+  "RRRoooooooooooLLLLLLLLLLLLLLLLLLLLLLoooooooooR",
+  "RRRRooooooooRRRRRRRRRRRRRLRRRRRRRRRooooooooooR",
+  "RRRRRoooooRRRRRRRRRRRRRRRLRRRRRRRRRooooooooooR",
+  "RRRRRooRRRRRRRRRRRRRRRRRRLRRRRRRRRRRoooooooooR",
+  "RRRRLoLoooRRRRRRRRRRRRRRRLRRRRRRRRRRoooooooooR",
+  "RRoooooooooRRRRRRRRRRRRRRLRRRRRRRRRRooooooooRR",
+  "RoooooooooooRRRRRRRRRRRRRLRRRRRRRRRRRoooooLLRR",
+  "RoooooooooooRRRRRRRRRRRRRLRRRRRRRRRRRooooooRRR",
+  "RoooooooooooRRRRRRRRRRRooooooooRRRRRRRooooRRRR",
+  "RooooooooooRRRRRRRRRoooooooooooooRRRRRRRRRRRRR",
+  "RRoLoooooooRRRRRRRRooooooooooooooRRRRRRRRRRRRR",
+  "RRRooooooooRRRRRRRRoooooooooooooooRRRRRRRRRRRR",
+  "RRRRooooooRRRRRRRRRooLLLoLoooLLooRRRRRRRRRRRRR",
+  "RRRRRooRRRRRRRRRRRRRRoooooooooooRRRRRRRRRRRRRR",
+  "RRRRReeRRRRRRRRRRRRRRRRRoooooRRRRRRRRRRRRRRRRR",
+  "RRRRRooRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 4,
+   "y": 27
+  }
+ ],
+ "states": [
+  {
+   "when": {
+    "not": "found.hurtle.joan"
+   },
+   "kind": "stonewall",
+   "at": [
+    [
+     2,
+     12,
+     2,
+     12
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "x": 5,
+   "y": 18,
+   "r": 3.6,
+   "color": 16763000
+  },
+  {
+   "x": 8,
+   "y": 9,
+   "r": 3.6,
+   "color": 16763000
+  },
+  {
+   "x": 25,
+   "y": 5,
+   "r": 3.6,
+   "color": 16763000
+  },
+  {
+   "x": 24,
+   "y": 26,
+   "r": 3.6,
+   "color": 16763000
+  },
+  {
+   "x": 39,
+   "y": 11,
+   "r": 3.6,
+   "color": 16763000
+  },
+  {
+   "x": 5,
+   "y": 28,
+   "r": 3,
+   "color": 13624575
+  },
+  {
+   "x": 12,
+   "y": 11,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 23,
+   "y": 8,
+   "r": 1.8,
+   "color": 16767392
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "r": 2.4,
+   "color": 16764784
+  },
+  {
+   "x": 29,
+   "y": 4,
+   "r": 2.4,
+   "color": 16764784
+  },
+  {
+   "x": 31,
+   "y": 7,
+   "r": 2.4,
+   "color": 16764784
+  }
+ ],
+ "aims": [
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": "hurtle.done",
+    "atLeast": {
+     "hurtle.la.c": 3
+    }
+   },
+   "text": "You're across! Follow the tunnel up.",
+   "at": [
+    39,
+    1
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": "hurtle.done",
+    "atLeast": {
+     "hurtle.la.c": 2
+    }
+   },
+   "text": "The old stables. Have a look round, then ride back.",
+   "at": [
+    25,
+    21
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.la.q"
+    ],
+    "not": "hurtle.done",
+    "atLeast": {
+     "hurtle.la.c": 1
+    }
+   },
+   "text": "The far points are set. Ride back to the start.",
+   "at": [
+    20,
+    7
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": "hurtle.done",
+    "atLeast": {
+     "hurtle.la.c": 1
+    }
+   },
+   "text": "The far points lever is in here. Pull it!",
+   "at": [
+    23,
+    8
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.la.p",
+     "hurtle.la.q"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Both points are set for straight on. Ride the cart!",
+   "at": [
+    14,
+    14
+   ]
+  },
+  {
+   "when": {
+    "flag": [
+     "quest.hurtle.1",
+     "hurtle.la.q"
+    ],
+    "not": "hurtle.done"
+   },
+   "text": "Now pull the near lever too, so the cart goes straight on.",
+   "at": [
+    12,
+    11
+   ]
+  },
+  {
+   "when": {
+    "flag": "quest.hurtle.1",
+    "not": "hurtle.done"
+   },
+   "text": "Ride the cart, and see where the track goes.",
+   "at": [
+    14,
+    14
+   ]
+  }
+ ],
+ "resets": [
+  "hurtle.la.p",
+  "hurtle.la.q",
+  "hurtle.la.c"
+ ],
+ "dark": {
+  "alpha": 0.58,
+  "lamp": 5
+ }
+}

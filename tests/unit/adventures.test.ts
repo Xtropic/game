@@ -2,8 +2,8 @@
 // thing Lee could have done and each place he could be standing, he can still finish and he can still walk out. Uses the
 // game's own collision, conditions and scripts; only the pictures and the fights (which can be tried again) are left out.
 import { describe, expect, it } from "vitest";
-import { StoryRunner, holds, type Cond, type Flags, type Step, type Story, type StoryHost } from "../../src/story/story";
-import { aimNow, distances, placed, pushTo, resetPushed, statesOn } from "../../src/world/adventure";
+import { StoryRunner, holds, type Cond, type Flags, type Actor, type Hazard, type Step, type StepTrigger, type Story, type StoryHost, type Value, type Zone } from "../../src/story/story";
+import { aimNow, distances, placed, pushTo, resetPlace, statesOn } from "../../src/world/adventure";
 import { MAPS } from "../../src/world/content";
 import { WorldMap } from "../../src/world/map";
 import { ADVENTURES } from "../../src/edition/cities";
@@ -20,111 +20,198 @@ interface At { map: string; x: number; y: number }
 interface Now extends At { flags: Flags }
 const key = (x: number, y: number): string => `${x},${y}`;
 
-/** Runs a script with these answers to its questions; says so if it asked more than were given. */
-function run(steps: Step[], from: Now, answers: number[]): { now: Now; asked: number } {
-  const now: Now = { ...from, flags: { ...from.flags } }; let asked = -1, i = 0;
-  const host: StoryHost = {
-    where: () => ({ flags: now.flags, map: now.map }), line: (_w, _n, _t, done) => done(),
-    choose: (_p, o, done) => { if (i < answers.length) done(answers[i++]); else asked = o.length; },
-    fade: (_c, done) => done(), goto: (map, x, y, _f, done) => { now.map = map; now.x = x; now.y = y; resetPushed(story.actors, map, now.flags); done(); },
-    hop: (x, y, _r, done) => { now.x = x; now.y = y; done(); }, battle: (_id, done) => done(), follow: () => {}, toast: () => {}, changed: () => {}, end: () => {}, pay: () => true, openPage: () => {},
-  };
-  new StoryRunner(story, host).run(steps); return { now, asked };
+// ---- one map at a time: what can happen on it depends only on the flags that map ever asks about, so each combination of those
+// is worked out once and remembered. (Trying every order of doing things meets the same few hundred over and over.)
+/** Every flag some condition looks at, following the scripts it runs. */
+function asked(x: unknown, out = new Set<string>(), ran = new Set<string>()): Set<string> {
+  if (Array.isArray(x)) x.forEach((v) => asked(v, out, ran));
+  else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) {
+    if ((k === "when" || k === "if") && v) { const c = v as Cond; for (const f of [c.flag, c.not].flat()) if (f) out.add(f); for (const o of [c.eq, c.atLeast, c.below]) for (const f of Object.keys(o ?? {})) out.add(f); }
+    if (k === "run" && typeof v === "string" && !ran.has(v)) { ran.add(v); asked(story.scripts[v], out, ran); }
+    asked(v, out, ran);
+  }
+  return out;
 }
-/** Everything a script could do, one result for each way of answering. */
-function* outcomes(steps: Step[], from: Now): Generator<Now> {
-  const todo: number[][] = [[]];
-  while (todo.length) { const a = todo.pop()!, r = run(steps, from, a); if (r.asked >= 0) for (let i = 0; i < r.asked; i++) todo.push([...a, i]); else yield r.now; }
+interface Place { map: WorldMap; actors: Actor[]; steps: Map<string, StepTrigger[]>; zones: Zone[]; hazards: Hazard[]; asks: string[] }
+const places: Record<string, Place> = {};
+const place = (id: string): Place => places[id] ??= (() => {
+  const mine = <T extends { map: string }>(l: T[]): T[] => l.filter((t) => t.map === id), actors = mine(story.actors), steps = new Map<string, StepTrigger[]>(), zones = mine(story.zones), hazards = mine(story.hazards);
+  for (const s of mine(story.steps)) { const k = key(...s.at); steps.set(k, [...(steps.get(k) ?? []), s]); }
+  const asks = asked([actors, mine(story.steps), zones, hazards, MAPS[id].states, MAPS[id].aims]); for (const a of actors) { asks.add(`at.${a.id}`); if (a.push) asks.add(`set.${a.id}`); }
+  const movers = new Set<string>(); for (const m of JSON.stringify([actors, zones]).matchAll(/"with":"([^"]+)"/g)) movers.add(m[1]); for (const a of actors) if (!a.push && !movers.has(a.id)) asks.delete(`at.${a.id}`);
+  return { map: new WorldMap(MAPS[id]), actors, steps, zones, hazards, asks: [...asks].sort() };
+})();
+
+type Writes = Record<string, Value | undefined>;
+interface Next { map: string; x: number; y: number; set: Writes; why: string }
+/** Runs a script with these answers to its questions, noting every flag it writes; asked: it wanted one more answer, out of so many. */
+function run(steps: Step[], from: Now, answers: number[]): { to: Omit<Next, "why">; asked: number } {
+  const set: Writes = {}, flags = new Proxy({ ...from.flags }, { set: (t, k: string, v) => { set[k] = v; t[k] = v; return true; }, deleteProperty: (t, k: string) => { set[k] = undefined; return delete t[k]; } });
+  const to = { map: from.map, x: from.x, y: from.y, set }; let more = -1, i = 0;
+  const host: StoryHost = {
+    where: () => ({ flags, map: to.map }), line: (_w, _n, _t, done) => done(),
+    choose: (_p, o, done) => { if (i < answers.length) done(answers[i++]); else more = o.length; },
+    fade: (_c, done) => done(), goto: (map, x, y, _f, done) => { to.map = map; to.x = x; to.y = y; resetPlace(MAPS[map], story.actors, flags); done(); },
+    hop: (x, y, _r, done) => { to.x = x; to.y = y; done(); }, battle: (_id, done) => done(), follow: () => {}, toast: () => {}, changed: () => {}, end: () => {}, pay: () => true, openPage: () => {},
+  };
+  new StoryRunner(story, host).run(steps); return { to, asked: more };
+}
+const remembered = new Map<Step[], { asks: string[]; was: Map<string, Omit<Next, "why">[]> }>(), pushers = story.actors.filter((a) => a.push).map((a) => `set.${a.id}`);
+/** Everything a script could do, one result for each way of answering. Remembered by the flags it asks about. */
+function outcomes(steps: Step[], from: Now): Omit<Next, "why">[] {
+  let m = remembered.get(steps); if (!m) { m = { asks: [...asked(steps), ...(JSON.stringify(steps).includes('"goto"') ? pushers : [])], was: new Map() }; remembered.set(steps, m); }
+  const k = `${from.flags.stage}|` + m.asks.map((f) => String(from.flags[f] ?? "")).join("|"); let was = m.was.get(k);
+  if (!was) {
+    was = []; const todo: number[][] = [[]], me: Now = { ...from, x: -1, y: -1 }; // -1: wherever he was
+    while (todo.length) { const a = todo.pop()!, r = run(steps, me, a); if (r.asked >= 0) for (let i = 0; i < r.asked; i++) todo.push([...a, i]); else was.push(r.to); }
+    m.was.set(k, was);
+  }
+  return was.map((r) => ({ ...r, x: r.x < 0 ? from.x : r.x, y: r.y < 0 ? from.y : r.y }));
 }
 
-const maps: Record<string, WorldMap> = {};
-function scene(n: Now) {
-  const map = (maps[n.map] ??= new WorldMap(MAPS[n.map])); map.apply(statesOn(MAPS[n.map], n));
-  const here = story.actors.filter((a) => a.map === n.map && holds(a.when, n)).map((a) => placed(a, n.flags)), full = new Set(here.filter((a) => !a.pickup).map((a) => key(a.x, a.y)));
-  return { map, here, full, free: (x: number, y: number) => !map.solidAt(x, y) && !full.has(key(x, y)) };
+interface Local { solid: Uint8Array; here: Actor[]; at: Map<number, Spot> }
+/** A stretch of floor he can walk about on: low names it; next is everything that could happen from there; near, who he can talk to. */
+interface Spot { low: number; next: Next[]; near: string[]; size: number }
+const locals = new Map<string, Local>();
+const localKey = (n: Now): string => n.map + "|" + place(n.map).asks.map((f) => String(n.flags[f] || "")).join("|");
+function local(n: Now): Local {
+  const k = localKey(n); let l = locals.get(k); if (l) return l;
+  const p = place(n.map), W = p.map.width; p.map.apply(statesOn(MAPS[n.map], n));
+  const solid = new Uint8Array(W * p.map.height), here = p.actors.filter((a) => holds(a.when, n)).map((a) => placed(a, n.flags));
+  for (let y = 0; y < p.map.height; y++) for (let x = 0; x < W; x++) if (p.map.solidAt(x, y)) solid[y * W + x] = 1;
+  for (const a of here) if (!a.pickup) solid[a.y * W + a.x] ||= 2;
+  l = { solid, here, at: new Map() }; locals.set(k, l); return l;
 }
 /** If the water has come up under him (or a crate is back where he stands), the game moves him to the nearest free tile. */
 function settle(n: Now): Now {
-  const s = scene(n); if (s.free(n.x, n.y)) return n;
-  let best: [number, number] | null = null, bd = 1e9; for (let y = 0; y < s.map.height; y++) for (let x = 0; x < s.map.width; x++) { const d = Math.hypot(x - n.x, y - n.y); if (d < bd && s.map.kindAt(x, y) !== "exit" && s.free(x, y)) { bd = d; best = [x, y]; } }
+  const l = local(n), m = place(n.map).map, W = m.width; if (!l.solid[n.y * W + n.x]) return n;
+  let best: [number, number] | null = null, bd = 1e9; for (let y = 0; y < m.height; y++) for (let x = 0; x < W; x++) { const d = Math.hypot(x - n.x, y - n.y); if (d < bd && m.kindAt(x, y) !== "exit" && !l.solid[y * W + x]) { bd = d; best = [x, y]; } }
   return best ? { ...n, x: best[0], y: best[1] } : n;
 }
+const DIRS = [[0, 1], [0, -1], [1, 0], [-1, 0]] as const;
 /** Everywhere he can walk from here without anything happening, and everything that could happen next. */
-function* moves(n: Now): Generator<{ to: Now; why: string }> {
-  const s = scene(n), seen = new Set<string>(), todo: [number, number][] = [[n.x, n.y]], same = (a: Now, x: number, y: number) => a.map === n.map && a.x === x && a.y === y && JSON.stringify(a.flags) === JSON.stringify(n.flags); let low = "~";
+function spot(n: Now): Spot {
+  const l = local(n), p = place(n.map), W = p.map.width, H = p.map.height, me0 = n.y * W + n.x, known = l.at.get(me0); if (known) return known;
+  const seen = new Uint8Array(W * H), todo = [me0], next: Next[] = [], quiet: number[] = []; let low = 1e9, size = 0;
+  const changes = (r: Omit<Next, "why">, x: number, y: number): boolean => r.map !== n.map || r.x !== x || r.y !== y || Object.entries(r.set).some(([f, v]) => (n.flags[f] || undefined) !== (v || undefined));
+  const could = (steps: Step[], x: number, y: number, why: string, over?: Flags): boolean => { let any = false; for (const r of outcomes(steps, { ...n, x, y, flags: over ? { ...n.flags, ...over } : n.flags })) { if (over) r.set = { ...over, ...r.set }; if (changes(r, x, y)) { any = true; next.push({ ...r, why }); } } return any; };
   while (todo.length) {
-    const [x, y] = todo.pop()!, k = key(x, y); if (seen.has(k) || !(s.free(x, y) || (x === n.x && y === n.y))) continue; seen.add(k);
-    const me: Now = { ...n, x, y }; let went = false;
-    const st = x === n.x && y === n.y ? undefined : story.steps.find((t) => t.map === n.map && t.at[0] === x && t.at[1] === y && holds(t.when, n));
-    if (st) for (const r of outcomes(st.do, me)) if (!same(r, x, y)) { went = true; yield { to: r, why: `step ${k}` }; }
-    if (!went) for (const z of story.zones) if (z.map === n.map && x >= z.area[0] && y >= z.area[1] && x <= z.area[2] && y <= z.area[3] && holds(z.when, n)) for (const r of outcomes(z.do, me)) if (!same(r, x, y)) { went = true; yield { to: r, why: `zone ${z.area}` }; }
+    const t = todo.pop()!, x = t % W, y = (t / W) | 0; if (seen[t] || (l.solid[t] && t !== me0)) continue; seen[t] = 1; size++;
+    const st = t === me0 ? undefined : p.steps.get(key(x, y))?.find((s) => holds(s.when, n)); let went = !!st && could(st.do, x, y, `step ${key(x, y)}`);
+    if (!went) for (const z of p.zones) if (x >= z.area[0] && y >= z.area[1] && x <= z.area[2] && y <= z.area[3] && holds(z.when, n) && could(z.do, x, y, `zone ${z.area}`)) went = true;
     if (went) continue;
-    if (k < low) low = k;
-    todo.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+    quiet.push(t); if (t < low) low = t;
+    if (x + 1 < W) todo.push(t + 1); if (x > 0) todo.push(t - 1); if (y + 1 < H) todo.push(t + W); if (y > 0) todo.push(t - W);
   }
-  reach = { seen, low };
-  for (const a of s.here) {
-    const by = [[0, 1], [0, -1], [1, 0], [-1, 0]].map(([dx, dy]) => [a.x + dx, a.y + dy, -dx, -dy]).filter(([x, y]) => seen.has(key(x, y))); if (!by.length) continue;
-    near.add(a.id);
-    const me: Now = { ...n, x: by[0][0], y: by[0][1] };
-    if (a.talk) for (const r of outcomes(a.talk, me)) if (!same(r, me.x, me.y)) yield { to: r, why: a.id };
+  const near: string[] = [];
+  for (const h of p.hazards) if (h.fail && holds(h.when, n)) could(h.fail, n.x, n.y, "caught by the water");
+  for (const a of l.here) {
+    const by = DIRS.map(([dx, dy]) => [a.x + dx, a.y + dy, -dx, -dy]).filter(([x, y]) => x >= 0 && y >= 0 && x < W && y < H && seen[y * W + x]); if (!by.length) continue;
+    near.push(a.id); if (a.talk) could(a.talk, by[0][0], by[0][1], a.id);
     if (a.push && !n.flags[`set.${a.id}`]) for (const [x, y, dx, dy] of by) {
-      const to = pushTo(s.map, (p, q) => s.here.some((b) => b.id !== a.id && b.x === p && b.y === q), a.x, a.y, dx, dy); if (!to) continue;
-      const m: Now = { ...n, x: x + dx, y: y + dy, flags: { ...n.flags, [`at.${a.id}`]: to.join() } }; for (const r of outcomes(a.push, m)) yield { to: r, why: `push ${a.id} ${dx},${dy}` };
+      p.map.apply(statesOn(MAPS[n.map], n)); const to = pushTo(p.map, (q, r) => l.here.some((b) => b.id !== a.id && b.x === q && b.y === r), a.x, a.y, dx, dy);
+      if (to) could(a.push, x + dx, y + dy, `push ${a.id} ${dx},${dy}`, { [`at.${a.id}`]: to.join() });
     }
   }
+  const out: Spot = { low: low === 1e9 ? me0 : low, next, near, size }; for (const t of quiet) l.at.set(t, out); l.at.set(me0, out); return out;
 }
-let reach: { seen: Set<string>; low: string } = { seen: new Set(), low: "" }; const near = new Set<string>();
-/** Every flag some condition looks at. */
-function asked(x: unknown, out = new Set<string>()): Set<string> {
-  if (Array.isArray(x)) x.forEach((v) => asked(v, out));
-  else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) {
-    if ((k === "when" || k === "if") && v) { const c = v as Cond; for (const f of [c.flag, c.not].flat()) if (f) out.add(f); for (const o of [c.eq, c.atLeast, c.below]) for (const f of Object.keys(o ?? {})) out.add(f); }
-    asked(v, out);
+
+/** Everything he can do on a map that only matters while he is there (shoving a crate about, turning the wheel, losing a plank),
+ *  worked out once for each way the rest can be. leads: what it can all lead to; ends: for each corner of it he could work himself
+ *  into and not get back from, which of those are still open to him (so he must be able to finish from one of them). */
+interface Room { leads: Next[]; ends: { open: number[]; how: string }[]; plan: Plan }
+interface Node { n: Now; to: number[]; leads: number[]; from: number; why: string }
+interface Plan { ids: Map<string, number>; nodes: Node[]; leads: Next[]; leadIds: Map<string, number>; near: Set<string>; got: Set<string>; nohint: string[] }
+/** What is put right each time he comes in: pushed things, fallen planks. */
+const mended = (m: string): string[] => [...(MAPS[m].resets ?? []), ...place(m).actors.filter((a) => a.push).map((a) => `at.${a.id}`)];
+const plans = new Map<string, Plan>(), rooms = new Map<string, Room>();
+function room(n0: Now, mild: (f: string) => boolean, care: Set<string>): Room {
+  const asks = place(n0.map).asks, name = (m: Now): string => `${localKey(m)}|${spot(m).low}`, k0 = name(n0), known = rooms.get(k0); if (known) return known;
+  const steady = n0.map + "|" + asks.filter((f) => !mild(f)).map((f) => String(n0.flags[f] || "")).join("|"), loose = asks.filter((f) => mild(f) && care.has(f));
+  let P = plans.get(steady); if (!P) { P = { ids: new Map(), nodes: [], leads: [], leadIds: new Map(), near: new Set(), got: new Set(), nohint: [] }; plans.set(steady, P); }
+  const { ids, nodes, leads, leadIds, near, got, nohint } = P, add = (m: Now, from: number, why: string): number => { const k = name(m); let j = ids.get(k); if (j === undefined) { j = nodes.length; ids.set(k, j); nodes.push({ n: m, to: [], leads: [], from, why }); } return j; };
+  const first = nodes.length, root = add(n0, -1, "");
+  for (let i = first; i < nodes.length; i++) {
+    if (nodes.length > 60000) throw new Error(`${n0.map}: too many ways to push things about; make the space smaller`);
+    const me = nodes[i], s = spot(me.n), tos = new Set<number>(), outs = new Set<number>(); for (const a of s.near) near.add(a);
+    if (nohint.length < 3 && !aimNow(MAPS[n0.map], me.n)?.text) nohint.push(`${n0.map} ${me.n.x},${me.n.y}`);
+    for (const t of s.next) {
+      for (const f of Object.keys(t.set)) if (t.set[f]) got.add(f);
+      const set = Object.entries(t.set).filter(([f]) => care.has(f)); // finds and friends are noted, and left where they are: one still lying there can only be more in the way
+      if (t.map === n0.map && set.every(([f, v]) => mild(f) || (me.n.flags[f] || undefined) === (v || undefined))) {
+        const flags = { ...me.n.flags }; for (const [f, v] of set) if (v === undefined) delete flags[f]; else flags[f] = v;
+        const j = add(settle({ map: t.map, x: t.x, y: t.y, flags }), i, t.why); if (j !== i) tos.add(j);
+      } else {
+        const all: Writes = {}; for (const f of loose) all[f] = me.n.flags[f]; for (const [f, v] of set) all[f] = v; if (t.map !== n0.map) for (const f of mended(n0.map)) if (!(f.startsWith("at.") && all[f.replace("at.", "set.")] === true)) delete all[f]; // put right when he comes back
+        const k = `${t.map},${t.x},${t.y},${Object.keys(all).sort().map((f) => `${f}=${all[f] ?? ""}`).join()}`; let j = leadIds.get(k); if (j === undefined) { j = leads.length; leadIds.set(k, j); leads.push({ ...t, set: all }); } outs.add(j);
+      }
+    }
+    me.to = [...tos]; me.leads = [...outs];
   }
-  return out;
+  // the corners he can't come back from: groups of situations that lead only to one another (Tarjan's way of finding them)
+  const num = new Int32Array(nodes.length).fill(-1), low = new Int32Array(nodes.length), group = new Int32Array(nodes.length).fill(-1), stack: number[] = [], ends: Room["ends"] = [], open = new Set<number>(), work: [number, number][] = [[root, 0]]; let count = 0, groups = 0;
+  while (work.length) {
+    const w = work[work.length - 1], v = w[0], to = nodes[v].to; if (num[v] < 0) { num[v] = low[v] = count++; stack.push(v); for (const l of nodes[v].leads) open.add(l); }
+    if (w[1] < to.length) { const u = to[w[1]++]; if (num[u] < 0) work.push([u, 0]); else if (group[u] < 0) low[v] = Math.min(low[v], num[u]); continue; }
+    work.pop(); if (work.length) { const u = work[work.length - 1][0]; low[u] = Math.min(low[u], low[v]); }
+    if (low[v] !== num[v]) continue;
+    const mine: number[] = []; let u: number; do { u = stack.pop()!; group[u] = groups; mine.push(u); } while (u !== v);
+    if (mine.every((q) => nodes[q].to.every((t) => group[t] === groups))) { const how: string[] = []; let q = Math.min(...mine.slice(0, 5000)); for (; q >= 0 && nodes[q].why; q = nodes[q].from) how.unshift(nodes[q].why); ends.push({ open: [...new Set(mine.flatMap((q) => nodes[q].leads))], how: how.slice(-12).join(" > ") }); }
+    groups++;
+  }
+  const at = new Map([...open].map((l, i) => [l, i])), out: Room = { leads: [...open].map((l) => leads[l]), ends: ends.map((e) => ({ open: e.open.map((l) => at.get(l)!), how: e.how })), plan: P }; rooms.set(k0, out); return out;
 }
 
 describe.each(ADVENTURES.map((a) => [a.name, a] as const))("%s", (_n, A) => {
   const mine = (m: string) => A.maps.includes(m), parts = { actors: story.actors.filter((a) => mine(a.map)), steps: story.steps.filter((s) => mine(s.map)), zones: story.zones.filter((z) => mine(z.map)), states: A.maps.map((m) => MAPS[m].states) };
   const ways = story.steps.filter((s) => !mine(s.map) && JSON.stringify(s.do).match(new RegExp(`"map":"(${A.maps.join("|")})"`)));
+  const near = new Set<string>(); // everyone he has been able to walk up to, early or late in the story
   it("is painted, has its own music, and is big enough to be an adventure", () => {
     for (const m of [...A.maps, ...A.rooms]) { expect((painted as Record<string, unknown>)[m], m).toBeTruthy(); expect(TRACKS[placeTheme(m)!], m).toBeTruthy(); }
     expect(A.maps.reduce((n, m) => n + MAPS[m].rows.length * MAPS[m].rows[0].length, 0) / 144).toBeGreaterThanOrEqual(25);
     for (const h of A.hats) expect(HATS.some((x) => x.id === h.id)).toBe(true); expect(ways.length).toBeGreaterThan(0);
   });
-  it.each([["the first morning", { stage: "g8", glStar: true }], ["years later, with a lighthouse of his own", { stage: "g110", glStar: true, glKind: true, "chair.nan": true }]] as [string, Flags][])("can be finished, and can never trap him, whatever he does (%s)", (_w, first) => {
-    const looks = asked(parts), quiet = new Set(A.quiet), inStates = asked(parts.states), care = [...looks].filter((f) => !quiet.has(f) && (!/^(found|hat)\./.test(f) || inStates.has(f))).sort();
-    for (const a of parts.actors) if (a.push || JSON.stringify(parts).includes(`"with":"${a.id}"`)) care.push(`at.${a.id}`);
-    const ids = new Map<string, number>(), all: Now[] = [], next: number[][] = [], out = new Set<number>(), done = new Set<number>(), got = new Set<string>(), why: string[] = [], from: number[] = [], could: { to: Now; why: string }[][] = []; near.clear();
-    const name = (n: Now, low: string) => `${n.map}|${low}|${care.map((f) => String(n.flags[f] || "")).join("|")}`;
-    const quick = new Map<string, number>(); // by exact tile first, so a region is only walked once for each place it is entered
+  const early: Flags = A.opens ? { stage: A.opens, glStar: true, glEngine: true, glKind: true, "chair.nan": true } : { stage: "g8", glStar: true };
+  it("is shut until the story gets there", () => { for (const w of A.opens ? ways : []) for (const stage of [`g${Number(A.opens!.slice(1)) - 1}`, "g21"]) for (const r of outcomes(w.do, { map: w.map, x: w.at[0], y: w.at[1], flags: { ...early, stage } })) expect(mine(r.map), `open at ${stage}`).toBe(false); });
+  it.each([["the first time", early], ["years later, with a lighthouse of his own", { ...early, stage: "g110", glStar: true, glKind: true, "chair.nan": true }]] as [string, Flags][])("can be finished, and can never trap him, whatever he does (%s)", (_w, first) => {
+    const inStates = asked(parts.states), quiet = new Set(A.quiet), care = new Set<string>();
+    for (const m of A.maps) for (const f of place(m).asks) if (!quiet.has(f) && (!/^(found|hat)\./.test(f) || inStates.has(f))) care.add(f);
+    const keys = [...care].sort(), resets = new Map<string, string>(); // what is put right each time he comes in only matters while he is there
+    for (const m of A.maps) for (const f of mended(m)) resets.set(f, m);
+    care.add(A.goal); for (const f of [...resets.keys(), A.level]) care.add(f);
+    const mild = (f: string): boolean => resets.has(f) || f === A.level || !care.has(f);
+    const ids = new Map<string, number>(), all: Now[] = [], next: number[][] = [], ends: { open: number[]; how: string }[][] = [], out = new Set<number>(), done = new Set<number>(), got = new Set<string>(), why: string[] = [], from: number[] = [], hints: string[] = []; rooms.clear(); plans.clear();
     const id = (n0: Now, w: string, p: number): number => {
-      const n = settle(n0), q = name(n, key(n.x, n.y)); let i = quick.get(q); if (i !== undefined) return i;
-      for (const f of Object.keys(n.flags)) if (n.flags[f]) got.add(f);
-      const list = [...moves(n)], k = name(n, reach.low);
-      i = ids.get(k); if (i === undefined) { i = all.length; ids.set(k, i); all.push(n); could.push(list); why.push(w); from.push(p); } quick.set(q, i); return i;
+      const n = settle(n0), k = `${n.map}|${spot(n).low}|${keys.map((f) => (resets.has(f) && (resets.get(f) !== n.map || (f.startsWith("at.") && n.flags[f.replace("at.", "set.")])) ? "" : String(n.flags[f] || ""))).join("|")}`;
+      let i = ids.get(k); if (i === undefined) { i = all.length; ids.set(k, i); all.push(n); why.push(w); from.push(p); } return i;
     };
-    const way = ways[0], start = [...outcomes(way.do, { map: way.map, x: way.at[0], y: way.at[1], flags: first })][0]; id(start, "in", -1);
-    for (let i = 0; i < all.length; i++) {
-      next[i] = []; if (all[i].flags[A.goal]) done.add(i); expect(all.length, "too many ways to play it: name more quiet flags").toBeLessThan(150000);
-      const list = could[i]; could[i] = []; // the finds and the friends are picked up whenever he likes: noted, not waited for
-      for (const { to, why: w } of list) { for (const f of Object.keys(to.flags)) if (to.flags[f]) got.add(f); if (!mine(to.map)) { out.add(i); continue; } const j = id(to, w, i); if (j !== i) next[i].push(j); }
+    const way = ways[0], start = outcomes(way.do, { map: way.map, x: way.at[0], y: way.at[1], flags: first })[0]; id({ ...start, flags: { ...first, ...start.set } as Flags }, "in", -1);
+    const OUT = -1; // out of the place altogether, by one of its ways out
+    for (let i = 0; i < all.length && i < 60000; i++) {
+      const n = all[i], r = room(n, mild, care); if (n.flags[A.goal]) done.add(i);
+      if (r.plan.nodes.length) { for (const a of r.plan.near) near.add(a); for (const f of r.plan.got) got.add(f); } // the finds and the friends are picked up whenever he likes: noted, not waited for
+      const js = r.leads.map((t) => { if (!mine(t.map)) { out.add(i); return OUT; } const flags = { ...n.flags }; for (const [f, v] of Object.entries(t.set)) if (!care.has(f)) continue; else if (v === undefined) delete flags[f]; else flags[f] = v; return id({ map: t.map, x: t.x, y: t.y, flags }, t.why, i); });
+      next[i] = [...new Set(js.filter((j) => j !== OUT && j !== i))]; ends[i] = r.ends.map((e) => ({ open: e.open.map((q) => js[q]), how: e.how }));
+      if (n.flags[`quest.${A.id}.1`] && !n.flags[A.goal]) hints.push(...r.plan.nohint);
     }
-    console.log(`${A.name}: ${all.length} situations`);
-    const story_ = (i: number): string => { const p: string[] = []; for (let k = i; k >= 0; k = from[k]) p.unshift(`${why[k]} @${all[k].map.slice(6)}`); return p.slice(-14).join(" > "); };
+    const spread = keys.map((f) => [f, new Set(all.map((n) => String(n.flags[f] || ""))).size] as const).filter(([, c]) => c > 1).map(([f, c]) => `${f}:${c}`).join(" ");
+    console.log(`${A.name}: ${[...plans.values()].reduce((q, p) => q + p.nodes.length, 0)} situations inside its rooms, ${all.length} of the whole place`);
+    expect(all.length, `too many ways to play it: name more quiet flags. ${spread}`).toBeLessThan(60000);
+    const story_ = (i: number): string => { const p: string[] = []; for (let k = i; k >= 0; k = from[k]) p.unshift(`${why[k]} @${all[k].map.slice(6)}`); return p.slice(-20).join(" > ") + ` (Lee at ${all[i].x},${all[i].y}; ${A.level} ${all[i].flags[A.level] ?? 0})`; };
     const back: number[][] = all.map(() => []); next.forEach((js, i) => js.forEach((j) => back[j].push(i)));
     const from_ = (goal: Set<number>): Set<number> => { const s = new Set(goal), t = [...goal]; while (t.length) for (const p of back[t.pop()!]) if (!s.has(p)) { s.add(p); t.push(p); } return s; };
     expect(done.size, `it can be finished: got as far as ${story_(all.length - 1)}; has ${[...got].join()}`).toBeGreaterThan(0); expect(out.size, "there is a way out").toBeGreaterThan(0);
-    const can = from_(done), leave = from_(out);
-    const stuck = all.findIndex((_, i) => !can.has(i)); expect(stuck < 0 ? "" : `can't finish after: ${story_(stuck)}`).toBe("");
-    const shut = all.findIndex((_, i) => !leave.has(i)); expect(shut < 0 ? "" : `can't get out after: ${story_(shut)}`).toBe("");
+    // from every corner of every room he must still be able to finish, and to walk out
+    const can = from_(done), leave = from_(out), trapped = (good: Set<number>, isOut: boolean): string => {
+      for (let i = 0; i < all.length; i++) { if (!isOut && done.has(i)) continue; for (const e of ends[i]) if (!e.open.some((j) => (j === OUT ? isOut || good.has(i) : good.has(j)))) return `${story_(i)}${e.how ? `, then ${e.how}` : ""}`; }
+      return "";
+    };
+    expect(trapped(can, false), "he can't finish after this").toBe(""); expect(trapped(leave, true), "he can't get out after this").toBe("");
     for (const f of A.finds) expect(got.has(f), `${f} can be found`).toBe(true);
     for (const h of A.hats) expect(got.has(`hat.${h.id}`), h.id).toBe(true);
-    for (const a of parts.actors) if (a.talk && !/clonk2|crab\d|prof6|button2|-pup$|^wild-/.test(a.id)) expect(near.has(a.id), `${a.id} can be walked up to`).toBe(true);
-    // the goal line always says what to do next, and its needle points at floor
-    for (const n of all) { if (!n.flags["quest." + A.id + ".1"] || n.flags[A.goal]) continue; expect(aimNow(MAPS[n.map], n)?.text, `no hint at ${n.map}`).toBeTruthy(); }
-  }, 240000);
+    const never = parts.actors.filter((a) => a.talk && !near.has(a.id) && !(A.apart ?? []).includes(a.id)).map((a) => a.id); if (_w.startsWith("years")) expect(never, "can't be walked up to").toEqual([]);
+    expect([...new Set(hints)].slice(0, 5), "no goal line here").toEqual([]); // the goal line always says what to do next
+  }, 120000);
   it("a chasing flood reaches everywhere, but never faster than a walk", () => {
     for (const h of story.hazards.filter((h) => mine(h.map) && h.kind === "flood")) { const map = new WorldMap(MAPS[h.map]); expect(distances(map, h.sources).size).toBeGreaterThan(50); expect(1 / h.spreadEvery).toBeLessThan(60 / 16); expect(h.wait).toBeGreaterThan(1); }
   });
