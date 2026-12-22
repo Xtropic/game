@@ -59875,10 +59875,10 @@
    {
     "if": {
      "flag": [
-      "morning.jet",
-      "morning.p.a"
+      "morning.jet"
      ],
      "not": [
+      "morning.p.a",
       "morning.p.left"
      ]
     },
@@ -59899,8 +59899,8 @@
        {
         "set": {
          "morning.p.both": true,
-         "morning.p.a": true,
-         "morning.p.b": false
+         "morning.p.a": false,
+         "morning.p.b": true
         }
        },
        {
@@ -59931,9 +59931,11 @@
    },
    {
     "if": {
+     "flag": [
+      "morning.p.b"
+     ],
      "not": [
       "morning.jet",
-      "morning.p.b",
       "morning.p.right"
      ]
     },
@@ -59954,8 +59956,8 @@
        {
         "set": {
          "morning.p.both": true,
-         "morning.p.a": true,
-         "morning.p.b": false
+         "morning.p.a": false,
+         "morning.p.b": true
         }
        },
        {

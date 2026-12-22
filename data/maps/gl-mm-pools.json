@@ -162,7 +162,7 @@
      25
     ],
     [
-     31,
+     6,
      25
     ]
    ],
@@ -179,22 +179,19 @@
   {
    "pts": [
     [
-     31,
+     14,
      25
     ],
     [
-     31.0,
-     28.55
+     31,
+     25
     ]
    ],
    "color": 16764732,
    "when": {
     "flag": [
-     "morning.jet"
-    ],
-    "not": [
-     "morning.p.a",
-     "morning.p.b"
+     "morning.jet",
+     "morning.p.a"
     ]
    }
   },
@@ -213,29 +210,30 @@
    "when": {
     "flag": [
      "morning.jet",
-     "morning.p.b"
+     "morning.p.a"
     ],
     "not": [
-     "morning.p.a"
+     "morning.p.b"
     ]
    }
   },
   {
    "pts": [
     [
-     14,
+     31,
      25
     ],
     [
-     6,
-     25
+     31.0,
+     28.55
     ]
    ],
    "color": 16764732,
    "when": {
     "flag": [
      "morning.jet",
-     "morning.p.a"
+     "morning.p.a",
+     "morning.p.b"
     ]
    }
   },
@@ -277,7 +275,7 @@
      25
     ],
     [
-     39,
+     14,
      25
     ]
    ],
@@ -292,21 +290,20 @@
   {
    "pts": [
     [
-     31,
+     14,
      25
     ],
     [
-     14,
-     25
+     14.0,
+     28.55
     ]
    ],
    "color": 16764732,
    "when": {
-    "flag": [
-     "morning.p.b"
-    ],
     "not": [
-     "morning.jet"
+     "morning.jet",
+     "morning.p.b",
+     "morning.p.a"
     ]
    }
   },
@@ -324,30 +321,29 @@
    "color": 16764732,
    "when": {
     "flag": [
-     "morning.p.b"
+     "morning.p.a"
     ],
     "not": [
      "morning.jet",
-     "morning.p.a"
+     "morning.p.b"
     ]
    }
   },
   {
    "pts": [
     [
-     14,
+     31,
      25
     ],
     [
-     14.0,
-     28.55
+     39,
+     25
     ]
    ],
    "color": 16764732,
    "when": {
     "flag": [
-     "morning.p.b",
-     "morning.p.a"
+     "morning.p.b"
     ],
     "not": [
      "morning.jet"
