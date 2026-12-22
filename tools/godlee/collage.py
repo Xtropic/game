@@ -464,6 +464,7 @@ def build(mid, pats):
     masks = {}
     for k in present:
         m = np.kron((K == k).astype(np.float32), np.ones((lo, lo), np.float32))
+        if k == "ice" and city and "cave" in city: masks[k] = gaussian_filter(m, lo * 0.34); continue  # rounded, but still true to its tiles
         if k in ("plank", "ice"): masks[k] = gaussian_filter(m, lo * 0.08); continue  # built or flat: crisp, exactly on its tiles
         masks[k] = map_coordinates(gaussian_filter(m, lo * 0.3), [wy, wx], order=1, mode="nearest")
     stack = np.stack([masks[k] for k in present]); stack = (stack / (stack.max(0, keepdims=True) + 1e-6)) ** 8; stack /= stack.sum(0, keepdims=True) + 1e-6
