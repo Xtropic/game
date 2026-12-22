@@ -106,7 +106,7 @@ export class GuideScene implements Scene {
       const want = this.mode.at, ps = this.picks(), at = want ? ps.findIndex((t) => t.id === want) : -1;
       const unread = ps.findIndex((t) => !this.f[`guide.read.${t.id}`]);
       this.sel = Math.max(0, at >= 0 ? at : unread);
-    } else sfx.join();
+    } else sfx.quest();
     this.view.eventMode = "static";
     this.draw();
   }
@@ -155,7 +155,7 @@ export class GuideScene implements Scene {
     const id = this.queue.shift(); if (id && read) this.f[`guide.read.${id}`] = 1;
     this.page = 0;
     if (!this.queue.length) { sfx.next(); this.close(); return; }
-    sfx.join(); this.T = 0.2; this.draw();
+    sfx.quest(); this.T = 0.2; this.draw();
   }
   private close(): void { if (this.game.scenes.top === this) this.game.scenes.pop(); }
 

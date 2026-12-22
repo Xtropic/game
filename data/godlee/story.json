@@ -125234,6 +125234,9 @@
     "text": "\"That's not my fuse.\""
    },
    {
+    "sfx": "whoosh"
+   },
+   {
     "say": "",
     "text": "The Launcher leaps off the stage sideways, bounces off the well, ricochets off a stall full of buns and rockets away east over the rooftops, trailing sparks and one very surprised paper lantern."
    },
@@ -125285,7 +125288,7 @@
     "text": "Charlee throws his head back and howls along. When they both run out of breath, the whole square goes quiet, apart from a seagull."
    },
    {
-    "mood": "tension"
+    "mood": "jude"
    },
    {
     "say": "",
@@ -125313,6 +125316,9 @@
      {
       "label": "\"You've ruined everything!\"",
       "do": [
+       {
+        "mood": "sad"
+       },
        {
         "say": "rhea",
         "text": "\"A whole year I built that! You've ruined everything!\""
@@ -125347,6 +125353,9 @@
       ]
      }
     ]
+   },
+   {
+    "mood": "heroic"
    },
    {
     "say": "",
@@ -129290,6 +129299,9 @@
         "text": "Lee puts both hands on the cold grey needle. He doesn't push. He just points a steady Spark into it, the way he pointed the lamp."
        },
        {
+        "sfx": "crack"
+       },
+       {
         "say": "",
         "text": "The needle cracks right down the middle. Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."
        },
@@ -132121,6 +132133,9 @@
       "text": "\"I know everything that happens here. For instance: the bell tower has a back way. Up the old rope shaft, from the cellar. The troopers don't know about it.\""
      },
      {
+      "mood": "mystery"
+     },
+     {
       "say": "clatter",
       "text": "\"And I read the grey ship's papers last night. I read everything I'm not supposed to.\""
      },
@@ -132139,6 +132154,9 @@
      {
       "say": "kade",
       "text": "\"Lots of kids have yellow coats. Pip's at our aunt's. I told you.\""
+     },
+     {
+      "mood": "funny"
      },
      {
       "say": "clatter",
@@ -132293,6 +132311,9 @@
    {
     "say": "",
     "text": "It comes out with a shriek. Light floods back into the bronze, green and gold, and the great bell swings, all by itself, and rings."
+   },
+   {
+    "sfx": "bong"
    },
    {
     "say": "",
@@ -133739,6 +133760,9 @@
     "text": "Lee jams a Spark into the drill's grey heart. It shudders, coughs out one great grey cloud, and stops. Heat rushes back down into the ground."
    },
    {
+    "sfx": "whoosh"
+   },
+   {
     "say": "",
     "text": "Down in the valley, the great spring starts to steam again. Then it bubbles. Then, with a WHOOMPH, a column of hot water shoots twenty metres into the air, and rains down on both clans at once."
    },
@@ -133830,6 +133854,9 @@
       "text": "Bolli hands him a bun. He cries a bit more."
      }
     ]
+   },
+   {
+    "mood": "tender"
    },
    {
     "say": "",
@@ -136632,7 +136659,7 @@
     "fade": "Far away, on a grey ship."
    },
    {
-    "mood": "kade"
+    "mood": "kadesad"
    },
    {
     "say": "",
@@ -139249,6 +139276,9 @@
     ]
    },
    {
+    "sfx": "crack"
+   },
+   {
     "say": "",
     "text": "All across the Gloam, the needle spires crack and crumble. Colour comes flooding back into the land like a tide coming in: green, then gold, then blue."
    },
@@ -139303,6 +139333,9 @@
    {
     "say": "",
     "text": "God Lee puts a spark of light into Nan Tilly's palm. Her own light, the colour of tea and toast."
+   },
+   {
+    "sfx": "kettle"
    },
    {
     "say": "",
@@ -140037,6 +140070,9 @@
     "mood": "wonder"
    },
    {
+    "sfx": "clear"
+   },
+   {
     "say": "",
     "text": "The egg splits open. Out climbs something shining and new, with wings like stained glass. It shakes itself, blinks at everyone, and sings one clear note that makes every lantern in Puddlebrook glow brighter."
    },
@@ -140079,6 +140115,9 @@
    {
     "say": "dad",
     "text": "\"Bertram. Could I ask you a small favour?\""
+   },
+   {
+    "sfx": "gong"
    },
    {
     "say": "",
@@ -143476,7 +143515,7 @@
     }
    },
    {
-    "sfx": "burp"
+    "sfx": "whoosh"
    },
    {
     "say": "",

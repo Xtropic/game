@@ -182,7 +182,7 @@ export class ArmyScene implements Scene {
     const n = this.s.log.length;
     for (let i = 0; i < this.speed; i++) tick(this.s, dt, this.rng);
     if (this.s.log.length > n) { this.say(this.s.log[this.s.log.length - 1]); sfx.hit(); }
-    if (this.s.over) { this.phase = "over"; this.hudDirty = true; if (this.s.over === "won") sfx.join(); }
+    if (this.s.over) { this.phase = "over"; this.hudDirty = true; if (this.s.over === "won") sfx.win(); else sfx.lose(); }
     if (Math.floor(this.s.t * 4) !== Math.floor((this.s.t - dt * this.speed) * 4)) this.hudDirty = true;
   }
   /** Picks the next (or last) of your companies, and brings the cursor to it. */

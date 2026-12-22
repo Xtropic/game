@@ -118,6 +118,9 @@ export class Game {
     this.app.ticker.add((t) => this.frame(t.deltaMS / 1000));
   }
 
+  /** Set by main.ts: the menus' small sounds. */
+  beforeStep?: () => void;
+  afterStep?: () => void;
   /** Advance by real elapsed seconds: fixed-step updates, then one render pass. */
   frame(elapsed: number): void {
     this.pads.poll(Math.min(elapsed, 0.1));
@@ -126,7 +129,9 @@ export class Game {
     this.acc += Math.min(elapsed, 0.25);
     while (this.acc >= STEP) {
       this.input.beginFrame();
+      this.beforeStep?.();
       this.scenes.update(STEP);
+      this.afterStep?.();
       this.playSeconds += STEP;
       this.acc -= STEP;
     }
