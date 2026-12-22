@@ -212,12 +212,15 @@ class City:
         iff = C.G["iff"]; st = lambda a, b: [f"g{i}" for i in range(a, b + 1)]; t = lambda x: C.lines(f"{C.pid}-{who}", x)
         return [iff({"stage": st(104, 110)}, t(end), [iff({"stage": st(100, 103)}, t(last), [iff({"flag": f"{C.pid}.done", "not": f"told.{C.pid}-{who}"}, [C.G["sett"](**{f"told.{C.pid}-{who}": True}), *t(rung)], [iff({"flag": f"{C.pid}.done"}, t(later), [iff({"flag": "glClashDone"}, t(raid), t(before))])]) if rung else iff({"stage": st(36, 99)}, t(later), [iff({"flag": "glClashDone"}, t(raid), t(before))])])])]
     def hush(C, flag, stay):
-        """While flag is set (after a raid, say) the streets empty: everyone out of doors goes in, but for those in stay, {person id: a worried line said first}."""
+        """While flag is set (after a raid, say) the streets empty: everyone out of doors goes in, but for those in stay, {person id: what they say instead of their usual chat}.
+        Call it before the quests are written, so that a quest still goes on as it should."""
         for a in C.actors:
             who = a["id"][len(C.pid) + 1:]
             if a["id"] not in C.folkids or a["map"] not in C.maps: continue
             if who not in stay: n = (a.get("when") or {}).get("not", []); a["when"] = {**(a.get("when") or {}), "not": [*(n if isinstance(n, list) else [n]), flag]}
-            elif stay[who]: a["talk"] = [C.G["iff"]({"flag": flag}, C.lines(a["id"], stay[who]), []), *a["talk"]]
+            elif stay[who]:
+                a["talk"] = [C.G["iff"]({"flag": flag}, C.lines(a["id"], stay[who]), a["talk"])]
+                if a["id"] in C.chill: C.chill[a["id"]] = (C.chill[a["id"]][0], a["talk"])  # still their plain chat: no second cold line
     def afterwards(C, who, talk):
         """What someone says, once, when Lee has put things right here (<place>.done)."""
         a = next(a for a in C.actors if a["id"] == f"{C.pid}-{who}"); told = f"told.{a['id']}"
