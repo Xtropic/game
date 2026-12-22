@@ -42,13 +42,14 @@ HOW TO ADD AN ADVENTURE PLACE
      The test takes a few seconds and prints the exact steps that trap him, room by room, with where he is standing and the level.
      It ends "2566 of the whole place": keep that under about 20,000 (it stops at 60,000). To see a map as letters:  print(m.show())
 
-     NEW PEOPLE AND CREATURES. Make a stand-in now: advart.py shows how to turn a painting already in the repo into somebody new
+     NEW CREATURES (people are always existing figures in other clothes: Mathew, 22 December). Make a stand-in now: advart.py shows how to turn a painting already in the repo into somebody new
      (lampcrab, clonk, sealpup, plunge), and FOLK takes made="<name>". For a proper painting, push docs/pictures-wanted-<branch>.md
      on your branch: for each, its id, what it is, map figure, battle figure or both, height, and which way it faces. A painter on
      Mathew's Mac works through these until 10:00 on 22 December. Finished pictures arrive on origin/cloud/pictures, listed in
      docs/pictures-done.md: fetch and merge that branch every so often. Never wait for it.
 
   8. Traps for the next builder:
+       - Lee can use things one tile away, so a prize on a ledge goes at least one tile in from its edge, or he takes it from below.
        - m.shroud(x0, y0, x1, y1, until={"flag": "..."}) is thick dark that lifts. It only hides: put a gate where he mustn't go.
        - things only ever seen from a distance (a pup behind bars) go in A.goal(..., apart=["pup"]).
        - pushed blocks and fallen planks (A.crumble) are put right each time Lee comes in. Give every push room at least three
