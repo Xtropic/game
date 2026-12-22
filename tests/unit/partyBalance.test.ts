@@ -37,7 +37,7 @@ describe.skipIf(!GODLEE)("story fights at every party size", { timeout: 900000 }
       expect.soft(AT.filter((_, i) => t[j][i][1] < 0.9).length, `${f} friends, ${p} critters: fights that can be lost with no timing`).toBeGreaterThan(2);
     });
     expect.soft(early, "wins by nerve with over a third of the foes' health left").toBeLessThan(0.1); expect.soft(untouched / ends.length, "wins with nobody beaten").toBeLessThan(0.02);
-    for (const j of [0, 2, 4, 6]) expect.soft(mean(t[j + 1].map((r) => r[0])), `critters never make it worse (${sizes[j][0]} friends)`).toBeGreaterThan(mean(t[j].map((r) => r[0])) - 0.04);
+    for (const j of [0, 2, 4, 6]) expect.soft(mean(t[j + 1].map((r) => r[0])), `critters never make it much worse (${sizes[j][0]} friends)`).toBeGreaterThan(mean(t[j].map((r) => r[0])) - 0.07); // a little harder is meant: Mathew, "Improve the difficulty the more critters are equipped in the party" (was 0.04)
   });
   it("critters raised far above Lee in the League still leave him a fight, and are worth having raised", () => {
     const late = AT.filter(([, lv]) => lv >= 7), rate = (f: number, p: number, good: number, over: number) => mean(late.map((a) => mean(Array.from({ length: N }, (_, i) => +won(a, f, p, good, i + 1, over).won))));

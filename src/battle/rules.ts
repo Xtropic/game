@@ -296,9 +296,9 @@ export const FOES = {
   nerve: 80,
 };
 /** How much hardier (health) and harder-hitting the foes get for each equipped critter on Lee's side. */
-/** `press`: how much less a well-timed block keeps out for each critter (a well-timed player would otherwise come out healthier for every critter). */
+/** `press`: how much less a well-timed block keeps out for the second and third critter (more made full parties lose fights they timed well; a well-timed player would otherwise come out healthier for every critter). */
 /** `over`: each level a critter stands above Lee counts as this much of another critter, so League champions don't walk through his last battles. */
-export const TANDEM = { hp: 0.38, hit: 0.34, nerve: 0.31, over: 0.035, press: 0.1 };
+export const TANDEM = { hp: 0.36, hit: 0.34, nerve: 0.31, over: 0.035, press: 0.05 };
 /** How much harder a critter's move hits when its owner spends a turn ordering it. */
 export const PET_ORDER = 4.5; // more than a free join-in (PET_FOLLOW x LEE_PET), since Lee gives up his own attack
 /** How hard an equipped critter's join-in hits, against its move made on its own. */
@@ -672,7 +672,7 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
           } else hit(s, kin, landed, f.amt, ["Follow-up", ...f.tags], ev, rng);
         }
       } else {
-        const brace = (isGood(g) ? Math.min(0.95, braceMult(g) + TANDEM.press * petCount(s.units)) : braceMult(g)) * (g === "perfect" || g === "good" ? party.brace(statsOf(t)) : 1);
+        const brace = (isGood(g) ? Math.min(0.95, braceMult(g) + TANDEM.press * Math.min(2, Math.min(2, Math.max(0, petCount(s.units) - 1)))) : braceMult(g)) * (g === "perfect" || g === "good" ? party.brace(statsOf(t)) : 1);
         const struck = hit(s, u, t, Math.max(1, Math.round(roll(rng, sk.dmg ?? [1, 1]) * brace * u.weapon * (s.foeDmg ?? 1) * party.power(statsOf(u), statsOf(t), sk.kind === "ranged" ? "ranged" : "melee"))), [], ev, rng, !!(s.spark && sk.pierce));
         if (s.spark && sk.wipe) { let any = false; for (const x of sideOf(s, u.side)) { if (x.states && Object.keys(x.states).length) any = true; delete x.states; x.brittle = 0; } if (any) { ev.push({ t: "reaction", target: u.id, name: "Grey Drain", note: "The grey soaks up the colour of everything Lee set up." }); s.log.push("The grey drains every trick Lee set up."); } }
         if (s.spark && g === "perfect" && alive(struck) && !struck.bonded && alive(u) && sk.kind !== "ranged") { // God Lee: a perfect block turns straight into a counter
