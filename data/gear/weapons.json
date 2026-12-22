@@ -1302,6 +1302,15 @@
     "wits": 2
    },
    "note": "The gold needle from a very old weighing machine. It always knows when things are in balance."
+  },
+  "gl-bosuncall": {
+   "slot": "charm",
+   "name": "Silver bosun's call",
+   "mods": {
+    "presence": 2,
+    "heart": 2
+   },
+   "note": "A little silver whistle. On a noisy ship, everybody could hear it and know what to do."
   }
  }
 }

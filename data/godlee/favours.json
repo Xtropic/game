@@ -857,6 +857,18 @@
   ],
   "city": true
  },
+ "countess": {
+  "name": "Bosun Bootle",
+  "where": "The Coral Lagoon",
+  "steps": [
+   "Lean the ship towards the beach, and climb aboard.",
+   "Get across the Sunny Deck.",
+   "Find the hatch handle, up in the Rigging.",
+   "Cross the Orange Garden.",
+   "Roll the globe home, and talk to the Captain."
+  ],
+  "city": true
+ },
  "gurgle": {
   "name": "Pearl",
   "where": "Rock-Pool Shore",

@@ -233,6 +233,13 @@ const GL: Record<string, Track> = {
     if (i % 2 === 1) v("tick", 0, t, e, 0.03, o);
     if (n % 64 >= 32) { const p = (n % 64) - 32, nt = lee(p); if (nt) v("flute", nt[0] + (p === 15 ? -1 : 0), t, e * 0.5, 0.12, o); }
     if (n % 64 === 30) v("bell", 66, t, e, 0.04, o); } },
+  // the Groaning Countess: a sea waltz that leans one way, and then the other, with a knock, knock... knock at the end of every verse
+  "gl-countess": { bpm: 138, vol: 0.46, play(n, t, o, e) { const k = Math.floor(n / 6), i = n % 6, c = [[43, 50, 55, 59], [48, 55, 60, 64], [43, 50, 55, 59], [50, 57, 62, 66], [40, 47, 52, 55], [48, 55, 60, 64], [50, 57, 62, 66], [43, 50, 55, 59]][k % 8];
+    if (i === 0) v("bass", c[0] - (k % 2 ? 0 : 12), t, e * 2.6, 0.22, o);
+    if (i === 2 || i === 4) { v("pluck", c[1] + 12, t, e, 0.06, o); v("pluck", c[2] + 12, t, e, 0.05, o); }
+    const m = [[0, 71], [4, 74], [6, 76], [10, 74], [12, 71], [16, 67], [18, 69], [24, 71], [28, 74], [30, 79], [34, 78], [36, 76], [40, 74], [42, 71]], q = m.find((x) => x[0] === n % 48);
+    if (q && n % 192 >= 48) v("flute", q[1], t, e * 2.8, 0.1, o);
+    if ([42, 43, 46].includes(n % 48)) v("drum", 0, t, e, 0.14, o); } },
   // the Hurtlestone Mine: clickety-clack, clickety-clack, with a tune that keeps nearly falling off the end of the rails
   "gl-hurtle": { bpm: 120, vol: 0.46, play(n, t, o, e) { const b = bar(n, 8), i = n % 8, c = [[45, 52, 57, 60], [45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59], [45, 52, 57, 60], [48, 55, 60, 64], [41, 48, 53, 57], [40, 47, 52, 56]][b];
     if (i % 4 === 0) v("drum", 0, t, e, i === 0 ? 0.17 : 0.11, o);

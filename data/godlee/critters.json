@@ -104,6 +104,21 @@
   "look": "gl-treeloper",
   "family": "treeloper"
  },
+ "saltwarden": {
+  "name": "Boot crab",
+  "look": "gl-bootcrab",
+  "family": "brineback"
+ },
+ "courier-mistwing": {
+  "name": "Bossy parrot",
+  "look": "gl-bossparrot",
+  "family": "mistwing"
+ },
+ "canal-wadeskin": {
+  "name": "Coral newt",
+  "look": "gl-coralnewt",
+  "family": "wadeskin"
+ },
  "dock-brineback": {
   "name": "Lamp crab",
   "look": "gl-lampcrab",
