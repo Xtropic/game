@@ -169,7 +169,8 @@ export class LeeArmyScene extends ArmyScene {
     sfx.count(true); if (!this.def.coach) this.shout(this.def.attack ? "Break them all!" : "Hold them off!", GOLD);
   }
   private tried = false;
-  private again(): void { this.tried = true; this.clear(); this.phase = "council"; this.focus = -1; this.spots = []; this.s = this.build(); this.key = ""; sfx.choose(); }
+  /** Every defeat makes the next try a little easier. */
+  private again(): void { this.tried = true; this.def = { ...this.def, hard: Math.max(0.6, (this.def.hard ?? 1) * 0.94) }; this.clear(); this.phase = "council"; this.focus = -1; this.spots = []; this.s = this.build(); this.key = ""; sfx.choose(); }
   private clear(): void {
     for (const b of this.bits) b.text?.destroy();
     for (const m of [this.figures, this.names]) { for (const x of m.values()) x.destroy(); m.clear(); }
@@ -196,7 +197,7 @@ export class LeeArmyScene extends ArmyScene {
     const say: Record<string, [string, string, string]> = { pick: ["press A", "press Enter", "tap"], next: ["Press RB", "Press Tab", "Tap a blue card"], trick: ["press Y", "press R", "tap the trick button"], pause: ["press X", "press Space", "tap Pause"] };
     const text = `${c.by}: ${line.replace(/\{(\w+)\}/g, (_, k: string) => say[k]?.[padState.used ? 0 : device.taps ? 2 : 1] ?? "")}`;
     const b = this.box, council = this.phase === "council", w = Math.min(council ? b.w - 2 * b.mx : b.fw - 20, 680), t = new Text({ text, style: { ...font(19, "#fff4dc"), align: "center", wordWrap: true, wordWrapWidth: w - 30 } });
-    t.anchor.set(0.5, 0); t.x = council ? b.w / 2 : b.mx + b.fw / 2; t.y = council ? b.my + 4 : b.fy + b.fh * 0.4;
+    t.anchor.set(0.5, 0); t.x = council ? b.w / 2 : b.mx + b.fw / 2; t.y = council ? b.my + 4 : b.fy + b.fh - t.height - 22;
     const g = new Graphics().roundRect(t.x - w / 2, t.y - 9, w, t.height + 18, 12).fill({ color: 0x14100c, alpha: 0.94 }).stroke({ color: GOLD, width: 2.5 });
     this.coachBox.addChild(g, t); this.coachBox.eventMode = "none";
   }
@@ -405,7 +406,7 @@ export class LeeArmyScene extends ArmyScene {
     let b = y0 + H - 60; this.chart(x + 6, b, pw - 12); b -= 48;
     this.button(`${k("Space", "X")}${this.paused ? "Go!" : "Pause"}`, x + 10, b, (pw - 28) / 2, 40, () => this.stop(), this.paused); this.button(`${k("T", "LT")}Speed ${this.speed}`, x + 18 + (pw - 28) / 2, b, (pw - 28) / 2, 40, () => { this.speed = this.speed % 3 + 1; });
     if (st) { b -= 92; this.button("", x + 10, b, pw - 20, 84, () => this.trick(), ready); this.trickBar = { x: x + 18, y: b + 72, w: pw - 36, h: 7 };
-      this.fit(this.txt(`${k("R", "Y")}${st.name}`, x + 20, b + 5, 19, ready ? GOLD : 0xa89878), pw - 40); const d = this.txt(this.s.power > 0 ? "It's working!" : ready ? st.effect.power!.does : "Getting ready again...", x + 20, b + 28, 16, ready || this.s.power > 0 ? 0xf2e3c4 : 0xa89878, false, pw - 40); d.style.lineHeight = 19; }
+      this.fit(this.txt(`${k("R", "Y")}${st.name}`, x + 20, b + 5, 19, ready ? GOLD : 0xa89878), pw - 40); const d = this.txt(this.s.over ? "Well done, everybody." : this.s.power > 0 ? "It's working!" : ready ? st.effect.power!.does : "Getting ready again...", x + 20, b + 28, 16, ready || this.s.power > 0 ? 0xf2e3c4 : 0xa89878, false, pw - 40); d.style.lineHeight = 19; }
     if (this.paused && this.phase === "field") { const p = this.txt("PAUSED: give your orders, then carry on", 0, fy + fh - 44, 24, 0xffffff, true, 0, 6); p.x = mx + fw / 2 - p.width / 2; }
     if (this.phase === "field") { const hint = this.fit(this.txt(pad ? "Stick: move     A: pick, attack or go     RB: next company     Y: trick     X: pause" : device.taps ? "Tap a blue company, then where it should go, or who to attack" : "Arrows: move     Enter: pick, attack or go     Tab: next company     R: trick     Space: pause", 0, h - my - 24, 17, 0xfff4dc, true, 0, 4), fw - 10); hint.x = mx + fw / 2 - hint.width / 2; this.panel.addChildAt(new Graphics().roundRect(hint.x - 10, hint.y - 3, hint.width + 20, hint.height + 6, 8).fill({ color: 0x1a120c, alpha: 0.72 }), 0); }
   }
@@ -470,13 +471,14 @@ export class LeeArmyScene extends ArmyScene {
     if (won) { const star = [...s.cos, ...s.waiting].filter((c) => c.side === "ours").sort((a, b) => b.broke * 100 + b.kills - a.broke * 100 - a.kills)[0]; if (star) mid(`Star of the battle: ${star.name}${star.broke ? `, who sent ${star.broke} running` : ""}!`, yy, 20, GOLD, true); }
     else { yy += mid(`Tip: ${this.tip()}`, yy, 19, 0xcfe8b0) + 8; if (this.def.stake) mid(this.def.stake, yy, 19, 0xffc8b8, true); }
     if (this.clock - this.overAt < (won ? 2.4 : 1.6)) return; // a moment to see it, so a button being mashed doesn't skip it
-    if (won) this.button("Hooray!", x + bw / 2 - 90, y + bh - 60, 180, 44, () => this.finish(), true);
-    else { this.button("Try again", x + bw / 2 - 210, y + bh - 60, 200, 44, () => this.again(), true); this.button(this.def.quit ?? "Go home", x + bw / 2 + 10, y + bh - 60, 200, 44, () => this.finish()); }
+    const ok = device.taps ? "" : padState.used ? "A: " : "Enter: ";
+    if (won) this.button(`${ok}Hooray!`, x + bw / 2 - 90, y + bh - 60, 180, 44, () => this.finish(), true);
+    else { this.button(`${ok}Try again`, x + bw / 2 - 210, y + bh - 60, 200, 44, () => this.again(), true); this.button(this.def.quit ?? "Go home", x + bw / 2 + 10, y + bh - 60, 200, 44, () => this.finish()); }
   }
   /** One useful thing to try next time, from what went wrong. */
   private tip(): string {
-    const s = this.s, kinds = Object.keys(BEATS) as Kind[], worst = s.cos.filter((c) => c.side === "ours").sort((a, b) => b.badHurt / b.max - a.badHurt / a.max)[0];
-    if (worst && worst.badHurt > worst.max * 0.25) { const foe = kinds.find((k) => BEATS[k] === worst.kind)!, help = kinds.find((k) => BEATS[k] === foe)!; return `${KIND_WORD[foe].toLowerCase()} beat ${KIND_WORD[worst.kind].toLowerCase()}. Send your ${KIND_WORD[help].toLowerCase()} at them instead, and look for the green arrows.`; }
+    const s = this.s, mine = new Set([...s.cos, ...s.waiting].filter((c) => c.side === "ours").map((c) => c.kind)), kinds = Object.keys(BEATS) as Kind[], worst = s.cos.filter((c) => c.side === "ours").sort((a, b) => b.badHurt / b.max - a.badHurt / a.max)[0];
+    if (worst && worst.badHurt > worst.max * 0.25) { const foe = kinds.find((k) => BEATS[k] === worst.kind)!, help = kinds.find((k) => BEATS[k] === foe)!; if (!mine.has(help)) return `${KIND_WORD[foe].toLowerCase()} beat ${KIND_WORD[worst.kind].toLowerCase()}. Keep them apart, and go where the arrows are green.`; return `${KIND_WORD[foe].toLowerCase()} beat ${KIND_WORD[worst.kind].toLowerCase()}. Send your ${KIND_WORD[help].toLowerCase()} at them instead, and look for the green arrows.`; }
     if (!s.ready && s.trick) return `don't forget your trick, ${s.trick.name}. Play it when the fighting starts.`;
     return "pick each company a fight it is good at: follow the green arrows.";
   }

@@ -73,7 +73,7 @@ export interface ArmyDef {
 }
 export const ARMY_BATTLES = data.battles as unknown as Record<string, ArmyDef>;
 
-export interface Order { kind: "move" | "attack" | "hold"; /** simple: told to stay put (digs in, and won't wander off after anyone). */ dig?: boolean; to?: [number, number]; via?: [number, number]; target?: string; }
+export interface Order { kind: "move" | "attack" | "hold"; /** simple: told to stay put (digs in, and won't wander off after anyone). */ dig?: boolean; to?: [number, number]; via?: [number, number]; target?: string; /** simple: Lee gave it himself (a company finds fights of its own otherwise). */ lee?: boolean; }
 export interface Company {
   id: string; name: string; side: "ours" | "theirs"; kind: Kind; officer?: string; attrs: Attrs;
   x: number; y: number; facing: number; men: number; max: number; morale: number; maxMorale: number; fatigue: number;
@@ -144,8 +144,8 @@ export function playTrick(s: ArmyState): boolean {
   return true;
 }
 const working = (s: ArmyState, k: PowerKind): boolean => s.power > 0 && s.trick?.effect.power?.kind === k;
-/** simple: whether a company is following an order of Lee's. One left to itself fights half-heartedly, so a battle can't be won by watching. */
-export const led = (s: ArmyState, c: Company): boolean => !!s.def.coach || s.t - c.told < 45;
+/** simple: whether a company is following an order of Lee's. It is until that order is done, and for 45 seconds after. One left to itself fights half-heartedly, so a battle can't be won by watching. */
+export const led = (s: ArmyState, c: Company): boolean => !!s.def.coach || !!c.pending || !!c.order.lee || s.t - c.told < 45;
 /** simple: how a company is bearing up, 1 fresh to 0 about to run (it runs when its nerve goes or too few are left). */
 export const heart = (c: Company): number => clamp(Math.min(c.morale / c.maxMorale, (c.men / c.max - 0.12) / 0.88), 0, 1);
 /** simple: how each side is doing, 0 to 1 (1: everybody fresh, the ones waiting too). */
@@ -163,7 +163,7 @@ export function orderDelay(s: ArmyState, c: Company): number {
 }
 export function give(s: ArmyState, id: string, order: Order): number {
   const c = s.cos.find((q) => q.id === id); if (!c || c.state !== "ok") return 0;
-  const d = orderDelay(s, c); c.told = s.t; c.pending = { order, in: d }; if (c.side === "ours") s.nudge = Infinity; return d;
+  const d = orderDelay(s, c); c.told = s.t; c.pending = { order: { ...order, lee: true }, in: d }; if (c.side === "ours") s.nudge = Infinity; return d;
 }
 
 /** The plan steps not yet set going, in order. */
@@ -207,8 +207,8 @@ function nextCell(s: ArmyState, x: number, y: number, tx: number, ty: number): [
 const dist = (a: Company, b: Company): number => Math.hypot(a.x - b.x, a.y - b.y);
 const angDiff = (a: number, b: number): number => { let d = Math.abs(a - b) % (Math.PI * 2); return d > Math.PI ? Math.PI * 2 - d : d; };
 
-/** simple: a good match-up, a bad one, what a company does to those it's touching but not fighting, the room friends and foes keep, and how near counts as touching. */
-const T = { up: 2.3, down: 0.35, spill: 0.3, room: 2, foe: 1.4, touch: 1.6, alone: 0.78 };
+/** simple: a good match-up, a bad one, what a company does to those it's touching but not fighting, the room friends and foes keep, how near counts as touching, and how hard one hits that was left to itself, or dug in (it is safer, but it stays put; high ground helps). */
+const T = { up: 2.3, down: 0.25, spill: 0.3, room: 2, foe: 1.4, touch: 1.6, alone: 0.78, dug: 0.55, hill: 0.2 };
 /** Advances the battle by dt seconds. */
 export function tick(s: ArmyState, dt: number, rng: () => number): void {
   if (s.over) return;
@@ -245,12 +245,12 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
     if (s.def.simple && !s.def.attack && c.side === "theirs" && s.t < 6) continue; // a moment to look round and give the first orders
     let tx: number | undefined, ty: number | undefined;
     const tgt = c.order.target ? s.cos.find((q) => q.id === c.order.target && q.state === "ok") : undefined;
-    if (c.order.kind === "attack" && !tgt) c.order = { kind: "hold" };
+    if (c.order.kind === "attack" && !tgt) { if (c.order.lee) c.told = s.t; c.order = { kind: "hold" }; }
     if (tgt) { const reach = c.kind === "bow" ? KINDS.bow.range - 1 : s.def.simple ? T.foe + 0.05 : 1.1; if (dist(c, tgt) > reach) { tx = tgt.x; ty = tgt.y; } else c.facing = Math.atan2(tgt.y - c.y, tgt.x - c.x); }
     else if (c.order.kind === "move" && c.order.to) {
       const via = c.order.via; if (via && Math.hypot(via[0] - c.x, via[1] - c.y) < 0.6) c.order.via = undefined;
       [tx, ty] = c.order.via ?? c.order.to;
-      if (!c.order.via && Math.hypot(tx - c.x, ty - c.y) < 0.3) { c.order = { kind: "hold" }; tx = undefined; }
+      if (!c.order.via && Math.hypot(tx - c.x, ty - c.y) < 0.3) { if (c.order.lee) c.told = s.t; c.order = { kind: "hold" }; tx = undefined; }
     }
     if (tx == null || ty == null) { c.fatigue = Math.max(0, c.fatigue - dt * 0.02); continue; }
     // stop to fight anyone of theirs in contact (melee companies)
@@ -274,7 +274,7 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
   const hurt = (who: Company, n: number, by: Company) => { loss.set(who, (loss.get(who) ?? 0) + n); by.kills += n; };
   for (const a of live(s)) {
     if (a.hidden || a.shaken > 0) continue;
-    const pow = (a.side === "theirs" ? (working(s, "slow") ? 0.6 : working(s, "blind") ? 0.4 : 1) : working(s, "charge") ? 1.7 : 1) * K;
+    const pow = (a.side === "theirs" ? (working(s, "slow") ? 0.5 : working(s, "blind") ? 0.4 : 1) : working(s, "charge") ? 1.7 : 1) * K;
     for (const b of live(s)) {
       if (b.side === a.side || b.hidden) continue;
       const d = dist(a, b);
@@ -285,7 +285,7 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
         const m = matchUp(a.kind, b.kind), ter = terrainAt(s, b.x, b.y), side = angDiff(Math.atan2(a.y - b.y, a.x - b.x), b.facing);
         const back = melee && side > 1.9 ? 1.35 : 1; if (back > 1) b.flanked = Math.max(b.flanked, 0.3);
         const ground = ter === "ford" ? 1.7 : ter === "hill" ? 0.62 : ter === "woods" ? (shoot ? 0.45 : 0.8) : ter === "gate" || ter === "yard" ? 0.85 : 1;
-        const k = pow * (m > 0 ? T.up : m < 0 ? T.down : 1) * (melee && a.order.target && a.order.target !== b.id ? T.spill : 1) * ground * back * (b.order.dig && b.order.kind === "hold" ? 0.8 : 1) * (b.shaken > 0 ? 1.4 : 1) * (a.side === "ours" && !led(s, a) ? T.alone : 1) * (a.kind === "bow" ? command.volley(a.attrs) * (melee ? 0.6 : 0.95) : command.attack(a.attrs));
+        const k = pow * (m > 0 ? T.up : m < 0 ? T.down : 1) * (melee && a.order.target && a.order.target !== b.id ? T.spill : 1) * ground * back * (b.order.dig && b.order.kind === "hold" ? 0.8 : 1) * (b.shaken > 0 ? 1.4 : 1) * (a.side === "ours" && !led(s, a) ? T.alone : 1) * (a.order.dig && s.def.simple ? T.dug + (terrainAt(s, a.x, a.y) === "hill" ? T.hill : 0) : 1) * (a.kind === "bow" ? command.volley(a.attrs) * (melee ? 0.6 : 0.95) : command.attack(a.attrs));
         const n = a.men * 0.0115 * k * dt * (0.8 + rng() * 0.4);
         hurt(b, n, a); b.hitAt = s.t; if (m > 0) b.badHurt += n;
         if (melee) { a.engaged = b.engaged = 1; } else { a.facing = Math.atan2(b.y - a.y, b.x - a.x); a.engaged = Math.max(a.engaged, 0.1); }
@@ -370,7 +370,7 @@ function sensible(s: ArmyState, dt: number): void {
     // ours look after themselves close by; theirs come looking, and more of them as the day goes on
     const reach = c.order.dig ? (bow ? KINDS.bow.range : T.touch) : c.side === "ours" ? (bow ? KINDS.bow.range : 3.5) : s.def.attack && (s.t < 25 || s.nudge < Infinity) ? 5.5 : 99;
     const best = foes.map((o) => ({ o, d: dist(o, c) })).filter((q) => q.d < reach).sort((a, b) => a.d - 3 * matchUp(c.kind, a.o.kind) * (c.side === "theirs" ? 1 : 0) - (b.d - 3 * matchUp(c.kind, b.o.kind) * (c.side === "theirs" ? 1 : 0)))[0];
-    if (best && !(c.order.dig && best.d > T.touch)) c.order = { kind: "attack", target: best.o.id };
+    if (best && !c.order.dig) c.order = { kind: "attack", target: best.o.id };
   }
   if (!s.def.coach && s.t > s.nudge) { s.nudge = s.t + 15; s.log.push(s.def.attack ? "They won't come to you. Send someone at them!" : "Your friends fight harder when Lee tells them who to fight!"); }
   for (const side of ["ours", "theirs"] as const) {

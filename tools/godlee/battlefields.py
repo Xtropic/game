@@ -140,7 +140,7 @@ GO = {
     "slag": "Take the heaps first. It's much harder to be knocked off high ground.",
     "tidal": "Wading is slow and wobbly. Cross by the tracks, not in the middle of a fight.",
     "reef": "Get across the shallows quickly. Whoever stands in them gets hurt more.",
-    "lava": "Only two ways over the lava. Send somebody over each.",
+    "lava": "Only two ways over the lava. Line everyone up first, then cross together.",
     "dunes": "Get to the top of the dunes first. High ground keeps you safe.",
     "gardens": "Water in between, and little bridges. Get over them before they reach you.",
     "steppe": "Wide open: riders go where they like. Keep spears near your bows.",

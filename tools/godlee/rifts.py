@@ -35,7 +35,7 @@ REGIONS = {"clanghammer": ["clanghammer", "lower-works"], "emberglen": ["embergl
            "sunmarch": ["sunmarch", "qanat-wells"], "cloudspire": ["cloudspire", "kite-meadow"]}
 # who speaks for each land, their look, and where they stand at the lighthouse and at the camp
 LEADER = {"clanghammer": ("bodge", "bodge", "Foreman Bodge", (5, 9), (4, 6)),
-          "emberglen": ("grimma", "grimma", "Chief Grimma", (8, 11), (8, 6)),
+          "emberglen": ("grimma", "grimma", "Chief Grimma", (13, 11), (8, 6)),
           "sunmarch": ("farrokh", "farrokh", "Farrokh the merchant", (11, 11), (22, 8)),
           "cloudspire": ("pasang", "pasang", "Elder Pasang", (18, 8), (16, 11))}
 AMENDS_COST = 150

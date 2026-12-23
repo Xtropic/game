@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import story from "../../data/godlee/story.json";
 import { attrsAt } from "../../src/cast/attributes";
 import { seeded } from "../../src/battle/rules";
-import { ARMY_BATTLES, createArmy, give, live, matchUp, playTrick, terrainAt, tick, withoutAbsent, type ArmyDef, type ArmyState, type Company } from "../../src/army/army";
+import { ARMY_BATTLES, createArmy, give, led, live, matchUp, playTrick, terrainAt, tick, withoutAbsent, type ArmyDef, type ArmyState, type Company } from "../../src/army/army";
 import { regionBattle } from "../../src/army/fields";
 import { LANDS, REALMS, spireArmy } from "../../src/edition/kingdom";
 import { holds, type Flags, type Step, type Story } from "../../src/story/story";
@@ -16,8 +16,8 @@ const idle: Way = () => {};
 /** Sends everybody at whoever is nearest. */
 const charge: Way = (s, i) => { if (i % 10) return; for (const c of live(s, "ours")) { const t = live(s, "theirs").sort((a, b) => far(a, c) - far(b, c))[0]; if (t && !c.pending && !c.order.target) give(s, c.id, { kind: "attack", target: t.id }); } };
 /** Follows the green arrows (`good` 7), whoever is nearest (0) or the red ones (-7), one order at a time every few seconds as a player would, and plays the trick when the fighting starts. */
-const pick = (good: number): Way => (s, i) => {
-  if (i % 20) return; const th = live(s, "theirs"); if (s.ready <= 0 && th.some((t) => t.engaged > 0)) playTrick(s);
+const pick = (good: number, every = 20): Way => (s, i) => {
+  if (i % every) return; const th = live(s, "theirs"); if (s.ready <= 0 && th.some((t) => t.engaged > 0)) playTrick(s);
   const val = (c: Company, t: Company): number => far(t, c) * 0.5 - good * matchUp(c.kind, t.kind) + 2 * live(s, "ours").filter((o) => o !== c && o.order.target === t.id).length;
   for (const c of live(s, "ours")) { if (c.pending) continue; const now = th.find((t) => t.id === c.order.target), t = [...th].sort((a, b) => val(c, a) - val(c, b))[0]; if (t && (!now || val(c, t) < val(c, now) - 4)) { give(s, c.id, { kind: "attack", target: t.id }); return; } }
 };
@@ -77,6 +77,17 @@ describe("God Lee's army battles", () => {
       console.log(`${flags === FEW ? "few" : "many"} L${lv}: think ${t.toFixed(2)} charge ${c.toFixed(2)} idle ${i.toFixed(2)}`); expect(t).toBeGreaterThan(0.85); expect(c, "charging blindly").toBeLessThan(0.95); expect(i, "sitting still").toBeLessThan(0.3);
     }
   }, 120000);
+  it("a boy giving one order every seven seconds wins most marches by the green arrows, forts and all", { timeout: 120000 }, async () => {
+    const lost: string[] = []; let n = 0, won = 0;
+    for (const r of REALMS) { await breathe(); const wild = !!r.wild, d = regionBattle(r, true, wild ? "bandits" : "armada", Math.max(6, Math.round(((r.fort ?? r.wild ?? 8) + 2) * 1.1) + 2), ARMY_BATTLES["gl-assault"], LANDS[r.land] ?? r.name);
+      const w = [[FEW, 11], [MANY, 11], [MANY, 18]].filter(([f, lv]) => play(d, f as Flags, lv as number, pick(7, 70), 1).won).length; n += 3; won += w; if (!w) lost.push(r.id); }
+    console.log(`one order every 7 s: ${won} of ${n} marches`); expect(lost).toEqual([]); expect(won / n).toBeGreaterThan(0.85);
+  });
+  it("a company doing what Lee told it is never said to need an order", () => {
+    const s = createArmy(ARMY_BATTLES["gl-pass"], Object.fromEntries(ARMY_BATTLES["gl-pass"].ours.map((c) => [c.id, { attrs: attrsAt("rhea", 11) }])), [], 10), rng = seeded(1), [a, b] = s.cos.filter((c) => c.side === "ours");
+    give(s, a.id, { kind: "hold", dig: true });
+    for (let i = 0; !s.over && i < 700; i++) { tick(s, 0.1, rng); if (a.state === "ok") expect(led(s, a)).toBe(true); if (i > 460 && b.state === "ok") expect(led(s, b)).toBe(false); }
+  });
   it("whoever marches on late comes onto dry land, in reach", async () => {
     for (const d of [...FIELDS.map((f) => f.def), ...["gl-pass", "gl-headland", "gl-spire"].map((id) => ARMY_BATTLES[id])]) {
       const def = withoutAbsent(d, MANY), s = createArmy(def, Object.fromEntries(def.ours.filter((c, i) => !i || c.officer).map((c) => [c.id, { attrs: attrsAt("rhea", 16) }])), def.stratagems[0].id, 10), rng = seeded(3), was = new Set(s.cos.map((c) => c.id));
@@ -123,5 +134,14 @@ describe("broken and mended alliances", () => {
       console.log(`the Spire with ${friends === MANY ? "many" : "no"} recruits, wins of 12 by which friends are lost: ${rate.map((r, m) => `${m.toString(2)}:${r}`).join(" ")}`); rate.forEach((r, m) => expect(r, `broken ${m.toString(2)}`).toBeGreaterThanOrEqual(9));
     }
     expect(at(0).every((r) => r.won)).toBe(true);
+    // every mix of lost friends, played well, slowly, and by sending everybody at whoever is nearest
+    for (const friends of [{}, MANY] as Flags[]) {
+      const by: number[][] = [[], [], [], [], []];
+      for (let m = 0; m < 16; m++) { const lost = lands.filter((_, i) => m & (1 << i)), d = spireArmy(withoutAbsent(ARMY_BATTLES["gl-spire"], friends), Object.fromEntries(lost.map((l) => [`kd.broken.${l}`, true]))); let won = 0;
+        for (const way of [think, pick(7, 70), nearest]) { await breathe(); for (const lv of [16, 22, 30, 40]) for (const seed of [1, 2]) if (play(d, friends, lv, way, seed).won) won++; }
+        by[lost.length].push(won); }
+      const avg = by.map((b) => b.reduce((x, y) => x + y, 0) / b.length); console.log(`the Spire, wins of 24 with 0 to 4 lands lost: ${avg.map((a) => a.toFixed(1)).join(" ")}`);
+      avg.slice(1).forEach((a, i) => expect(a, `losing ${i + 1} is no easier than losing ${i}`).toBeLessThanOrEqual(avg[i] + 0.5)); expect(avg[4]).toBeLessThan(avg[0] - 4);
+    }
   });
 });

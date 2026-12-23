@@ -230,6 +230,6 @@ const SPIRE_CO: Record<string, string> = { clang: "clanghammer", ember: "embergl
 export function spireArmy<D extends { hard?: number; ours: { id: string }[]; theirs: { level?: number }[] }>(def: D, f: Flags): D {
   const lost = Object.values(SPIRE_CO).filter((l) => f[`kd.broken.${l}`]).length;
   if (!lost) return def;
-  const ours = def.ours.filter((c) => !(SPIRE_CO[c.id] && f[`kd.broken.${SPIRE_CO[c.id]}`])), few = Math.min(1, ours.length / 8) ** 1.2; // with nobody left to send, hard is hard enough: it must never be hopeless
-  return { ...def, hard: (def.hard ?? 1) * (1 + 0.03 * lost) * few, ours, theirs: def.theirs.map((c) => ({ ...c, level: (c.level ?? 6) + lost })) };
+  const ours = def.ours.filter((c) => !(SPIRE_CO[c.id] && f[`kd.broken.${SPIRE_CO[c.id]}`])), few = Math.min(1, ours.length / 8) ** 0.76; // a small side is hard enough to win with: never hopeless
+  return { ...def, hard: (def.hard ?? 1) * (1 + 0.16 * lost) * few /* the foe is already cut to match a smaller side (evenUp), so this has to more than make up for it */, ours, theirs: def.theirs.map((c) => ({ ...c, level: (c.level ?? 6) + lost })) };
 }

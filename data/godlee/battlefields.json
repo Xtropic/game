@@ -2256,7 +2256,7 @@
   "type": "lava",
   "look": "ember",
   "tip": "Only two ways over the lava. Choose which one to guard.",
-  "go": "Only two ways over the lava. Send somebody over each.",
+  "go": "Only two ways over the lava. Line everyone up first, then cross together.",
   "trick": {
    "id": "shimmer",
    "name": "Walk out of the shimmer",
@@ -2524,7 +2524,7 @@
   "type": "lava",
   "look": "ash",
   "tip": "Only two ways over the lava. Choose which one to guard.",
-  "go": "Only two ways over the lava. Send somebody over each.",
+  "go": "Only two ways over the lava. Line everyone up first, then cross together.",
   "trick": {
    "id": "shimmer",
    "name": "Walk out of the shimmer",
@@ -2675,7 +2675,7 @@
   "type": "lava",
   "look": "cinder",
   "tip": "Only two ways over the lava. Choose which one to guard.",
-  "go": "Only two ways over the lava. Send somebody over each.",
+  "go": "Only two ways over the lava. Line everyone up first, then cross together.",
   "trick": {
    "id": "shimmer",
    "name": "Walk out of the shimmer",

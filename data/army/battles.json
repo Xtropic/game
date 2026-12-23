@@ -2988,7 +2988,7 @@
    },
    "simple": true,
    "foe": "armada",
-   "hard": 1.27,
+   "hard": 1.2,
    "grow": 0.13,
    "quit": "Carry on",
    "tip": "One gap in the wall. Hold it, and watch the rocks on the right.",
@@ -3337,7 +3337,7 @@
    },
    "simple": true,
    "foe": "armada",
-   "hard": 1.27,
+   "hard": 1.36,
    "quit": "Have a rest",
    "tip": "One bridge over the stream. Hit them while they're crossing.",
    "name": "The Clanghammer pass",
@@ -4202,7 +4202,7 @@
    },
    "simple": true,
    "foe": "gloam",
-   "hard": 0.95,
+   "hard": 0.76,
    "grow": 0.07,
    "quit": "Have a rest",
    "most": 6,
@@ -4627,7 +4627,7 @@
     {
      "id": "steam",
      "name": "Snooze's steam carts",
-     "text": "Clanghammer's steam carts roll out and fog the crossing. Anyone fighting at the channel fights slower.",
+     "text": "The steam carts roll out and fog the crossing. Anyone fighting at the channel fights slower.",
      "opinions": {
       "hero": "\"Fog at the crossing. They'll have to come through it to reach us.\""
      },
