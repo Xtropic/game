@@ -50,6 +50,7 @@ def cut(spec):
     for x0, y0, x1, y1 in SLABS.get(name, ()):
         H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; m = b[..., 2] > b[..., 0] + 8; b[..., 3][ndi.binary_dilation(m, iterations=2)] = 0
     if name in ("tidewhistle/belltower", "puddlebrook/watermill"): a[: int(a.shape[0] * .065)] = 0  # just the dome; the mill without scraps of its flag
+    if name == "puddlebrook/salthut": H, W = a.shape[:2]; a[: int(H * .229), int(W * .75): int(W * .815)] = 0  # a rope going up from its chimney into empty air
     if name == "tidewhistle/belltower":  # planks behind the bell, where a scrap was cut away
         H, W = a.shape[:2]; y0, y1, x0, x1 = int(.355 * H), int(.45 * H), int(.09 * W), int(.215 * W); b = a[y0:y1, x0:x1]; g = b[..., :3]; odd = (b[..., 3] < 250) | (g[..., 1] > g[..., 0] - 22) & (g.max(-1) > 60)
         m = ndi.binary_dilation(odd, iterations=4); wood = np.array([np.median(r[~k], 0) if (~k).sum() > 4 else (0, 0, 0) for r, k in zip(g, m)]); wood[wood.sum(-1) < 30] = (116, 72, 44); b[m, :3] = np.broadcast_to(wood[:, None], g.shape)[m]; b[m, 3] = 255
