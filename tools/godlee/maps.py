@@ -24,7 +24,7 @@ class G:
 OUT = os.path.join(os.path.dirname(__file__), "../../data/maps")
 
 
-def soft(c, k=.4):
+def soft(c, k=.2):
     """A lamp's colour turned down: it is added on top of the people too, and a strong one turns Lee's black clothes tan."""
     return sum(int((c >> s & 255) * k) << s for s in (16, 8, 0))
 
