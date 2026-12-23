@@ -135517,8 +135517,15 @@
       "mood": "heroic"
      },
      {
-      "say": "",
-      "text": "Heavy footsteps crunch up the slope behind Lee. Brakk has followed him all the way from the valley."
+      "if": {
+       "not": "chair.brakk"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "Heavy footsteps crunch up the slope behind Lee. Brakk has followed him all the way from the valley."
+       }
+      ]
      },
      {
       "if": {

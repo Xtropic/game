@@ -5,6 +5,7 @@ import { autoJoins, recruitAttrs } from "../../src/edition/company";
 import { holds } from "../../src/story/story";
 import { ARMY_BATTLES, createArmy, give, live, matchUp, playTrick, tick, withoutAbsent, type Company } from "../../src/army/army";
 import { seeded } from "../../src/battle/rules";
+import story from "../../data/godlee/story.json";
 
 type F = Record<string, string | number | boolean>;
 
@@ -41,5 +42,22 @@ describe("Hetty", () => {
       }
       expect(s.over, `level ${lv}, seed ${sd}`).toBe("won");
     }
+  });
+});
+
+describe("Brakk on the lava field", () => {
+  // Once in the council, Brakk can lead a company in the army battle, so can't then turn up behind Lee as if just arriving.
+  const said = (f: F): string[] => {
+    const out: string[] = [];
+    const walk = (steps: Record<string, unknown>[] = []): void => { for (const st of steps) {
+      if (typeof st.text === "string") out.push(st.text);
+      if ("if" in st) walk((holds(st.if as never, { flags: f, quests: {} } as never) ? st.then : st.else) as never);
+    } };
+    walk((story as unknown as { scripts: Record<string, Record<string, unknown>[]> }).scripts.vent); return out;
+  };
+  it("follows Lee up the slope only when not already in the battle, and fights Slag beside Lee either way", () => {
+    const here = said({ stage: "g54", "chair.brakk": true }), late = said({ stage: "g54", glBrakkSoft: true });
+    expect(here.join(" ")).not.toMatch(/followed him all the way/); expect(here.join(" ")).toMatch(/Together, lightbulb/);
+    expect(late.join(" ")).toMatch(/followed him all the way/); expect(late.join(" ")).toMatch(/I fight for Emberglen/);
   });
 });

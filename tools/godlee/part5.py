@@ -293,7 +293,9 @@ def add(G):
                  "lose": [n("The diggers hold both crossings. But they are all so busy at the ends that nobody is watching the middle. Lee picks his way over the cooled black crust, all the way to the drill.")]},
                 sett(glLavaField=True),
             ]),
-            mood("heroic"), n("Heavy footsteps crunch up the slope behind Lee. Brakk has followed him all the way from the valley."),
+            mood("heroic"),
+            # once Brakk has a chair at the lighthouse, Brakk came with Lee and may just have led a company over the lava
+            iff({"not": "chair.brakk"}, [n("Heavy footsteps crunch up the slope behind Lee. Brakk has followed him all the way from the valley.")]),
             iff({"flag": "glBrakkSoft"}, [
                 say("brakk", "I fight for Emberglen. Not for you, lightbulb. Just so we're clear."),
             ], [
