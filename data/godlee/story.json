@@ -752,6 +752,11 @@
   "corporal": "A corporal",
   "marnie": "Marnie Fudge",
   "minnow": "Minnow",
+  "kennel1": "The newt in the pot",
+  "kennel2": "The sootwing",
+  "kennel3": "The coal beetle",
+  "kennel4": "The tide newt",
+  "kennel5": "The loftbuck",
   "joss": "Joss Tarrow",
   "elsie": "Elsie",
   "pettifer": "Miss Pettifer",
@@ -103532,79 +103537,17 @@
      "text": "Got it! Under the flower pot there's a mossy newt. It looks at Lee, looks at the pot, and pulls the pot back down."
     },
     {
-     "sfx": "hop"
-    },
-    {
-     "set": {
-      "inc.escape.out1": true
-     }
-    },
-    {
-     "add": {
-      "inc.escape.n": 1
-     }
-    },
-    {
      "if": {
-      "atLeast": {
-       "inc.escape.n": 2
-      }
+      "flag": "inc.escape.bag"
      },
      "then": [
       {
-       "if": {
-        "atLeast": {
-         "inc.escape.n": 3
-        }
-       },
-       "then": [
-        {
-         "if": {
-          "atLeast": {
-           "inc.escape.n": 4
-          }
-         },
-         "then": [
-          {
-           "if": {
-            "atLeast": {
-             "inc.escape.n": 5
-            }
-           },
-           "then": [
-            {
-             "set": {
-              "quest.inc-escape.2": true
-             }
-            },
-            {
-             "toast": "All 5 are home. Go and see Marnie, by the kennel."
-            }
-           ],
-           "else": [
-            {
-             "toast": "Critters home: 4 of 5"
-            }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "toast": "Critters home: 3 of 5"
-          }
-         ]
-        }
-       ],
-       "else": [
-        {
-         "toast": "Critters home: 2 of 5"
-        }
-       ]
+       "run": "inc.escape.coax1"
       }
      ],
      "else": [
       {
-       "toast": "Critters home: 1 of 5"
+       "toast": "It won't budge. Marnie has a bag that might help, by the kennel."
       }
      ]
     }
@@ -103691,79 +103634,17 @@
      "text": "A sootwing has moved in on Nan's rug, as near to the fire as it can get. It's a chimney bird. It must think that this is a hotel."
     },
     {
-     "sfx": "hop"
-    },
-    {
-     "set": {
-      "inc.escape.out2": true
-     }
-    },
-    {
-     "add": {
-      "inc.escape.n": 1
-     }
-    },
-    {
      "if": {
-      "atLeast": {
-       "inc.escape.n": 2
-      }
+      "flag": "inc.escape.bag"
      },
      "then": [
       {
-       "if": {
-        "atLeast": {
-         "inc.escape.n": 3
-        }
-       },
-       "then": [
-        {
-         "if": {
-          "atLeast": {
-           "inc.escape.n": 4
-          }
-         },
-         "then": [
-          {
-           "if": {
-            "atLeast": {
-             "inc.escape.n": 5
-            }
-           },
-           "then": [
-            {
-             "set": {
-              "quest.inc-escape.2": true
-             }
-            },
-            {
-             "toast": "All 5 are home. Go and see Marnie, by the kennel."
-            }
-           ],
-           "else": [
-            {
-             "toast": "Critters home: 4 of 5"
-            }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "toast": "Critters home: 3 of 5"
-          }
-         ]
-        }
-       ],
-       "else": [
-        {
-         "toast": "Critters home: 2 of 5"
-        }
-       ]
+       "run": "inc.escape.coax2"
       }
      ],
      "else": [
       {
-       "toast": "Critters home: 1 of 5"
+       "toast": "It won't budge. Marnie has a bag that might help, by the kennel."
       }
      ]
     }
@@ -103844,79 +103725,17 @@
      "text": "Two round eyes in the dark. It's a coal beetle, covered in cobwebs, and extremely proud of every one."
     },
     {
-     "sfx": "hop"
-    },
-    {
-     "set": {
-      "inc.escape.out3": true
-     }
-    },
-    {
-     "add": {
-      "inc.escape.n": 1
-     }
-    },
-    {
      "if": {
-      "atLeast": {
-       "inc.escape.n": 2
-      }
+      "flag": "inc.escape.bag"
      },
      "then": [
       {
-       "if": {
-        "atLeast": {
-         "inc.escape.n": 3
-        }
-       },
-       "then": [
-        {
-         "if": {
-          "atLeast": {
-           "inc.escape.n": 4
-          }
-         },
-         "then": [
-          {
-           "if": {
-            "atLeast": {
-             "inc.escape.n": 5
-            }
-           },
-           "then": [
-            {
-             "set": {
-              "quest.inc-escape.2": true
-             }
-            },
-            {
-             "toast": "All 5 are home. Go and see Marnie, by the kennel."
-            }
-           ],
-           "else": [
-            {
-             "toast": "Critters home: 4 of 5"
-            }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "toast": "Critters home: 3 of 5"
-          }
-         ]
-        }
-       ],
-       "else": [
-        {
-         "toast": "Critters home: 2 of 5"
-        }
-       ]
+       "run": "inc.escape.coax3"
       }
      ],
      "else": [
       {
-       "toast": "Critters home: 1 of 5"
+       "toast": "It won't budge. Marnie has a bag that might help, by the kennel."
       }
      ]
     }
@@ -103997,79 +103816,17 @@
      "text": "A tide newt is sitting by the rowing boat, waiting for somebody to row it. By the look of it, it has been waiting for some time."
     },
     {
-     "sfx": "hop"
-    },
-    {
-     "set": {
-      "inc.escape.out4": true
-     }
-    },
-    {
-     "add": {
-      "inc.escape.n": 1
-     }
-    },
-    {
      "if": {
-      "atLeast": {
-       "inc.escape.n": 2
-      }
+      "flag": "inc.escape.bag"
      },
      "then": [
       {
-       "if": {
-        "atLeast": {
-         "inc.escape.n": 3
-        }
-       },
-       "then": [
-        {
-         "if": {
-          "atLeast": {
-           "inc.escape.n": 4
-          }
-         },
-         "then": [
-          {
-           "if": {
-            "atLeast": {
-             "inc.escape.n": 5
-            }
-           },
-           "then": [
-            {
-             "set": {
-              "quest.inc-escape.2": true
-             }
-            },
-            {
-             "toast": "All 5 are home. Go and see Marnie, by the kennel."
-            }
-           ],
-           "else": [
-            {
-             "toast": "Critters home: 4 of 5"
-            }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "toast": "Critters home: 3 of 5"
-          }
-         ]
-        }
-       ],
-       "else": [
-        {
-         "toast": "Critters home: 2 of 5"
-        }
-       ]
+       "run": "inc.escape.coax4"
       }
      ],
      "else": [
       {
-       "toast": "Critters home: 1 of 5"
+       "toast": "It won't budge. Marnie has a bag that might help, by the kennel."
       }
      ]
     }
@@ -104150,79 +103907,17 @@
      "text": "The loftbuck has eaten half the flower bed. It looks Lee in the eye, and eats one more."
     },
     {
-     "sfx": "hop"
-    },
-    {
-     "set": {
-      "inc.escape.out5": true
-     }
-    },
-    {
-     "add": {
-      "inc.escape.n": 1
-     }
-    },
-    {
      "if": {
-      "atLeast": {
-       "inc.escape.n": 2
-      }
+      "flag": "inc.escape.bag"
      },
      "then": [
       {
-       "if": {
-        "atLeast": {
-         "inc.escape.n": 3
-        }
-       },
-       "then": [
-        {
-         "if": {
-          "atLeast": {
-           "inc.escape.n": 4
-          }
-         },
-         "then": [
-          {
-           "if": {
-            "atLeast": {
-             "inc.escape.n": 5
-            }
-           },
-           "then": [
-            {
-             "set": {
-              "quest.inc-escape.2": true
-             }
-            },
-            {
-             "toast": "All 5 are home. Go and see Marnie, by the kennel."
-            }
-           ],
-           "else": [
-            {
-             "toast": "Critters home: 4 of 5"
-            }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "toast": "Critters home: 3 of 5"
-          }
-         ]
-        }
-       ],
-       "else": [
-        {
-         "toast": "Critters home: 2 of 5"
-        }
-       ]
+       "run": "inc.escape.coax5"
       }
      ],
      "else": [
       {
-       "toast": "Critters home: 1 of 5"
+       "toast": "It won't budge. Marnie has a bag that might help, by the kennel."
       }
      ]
     }
@@ -167550,6 +167245,831 @@
     ]
    }
   ],
+  "inc.escape.coax1": [
+   {
+    "choose": "What does Lee get out of the bag?",
+    "options": [
+     {
+      "label": "The warm brick, wrapped in a sock",
+      "do": [
+       {
+        "say": "kennel1",
+        "text": "It pats the brick. It offers the brick its pot. The brick doesn't want it."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax1"
+       }
+      ]
+     },
+     {
+      "label": "The dark box, with a lid",
+      "do": [
+       {
+        "say": "kennel1",
+        "text": "It lifts the pot, looks into the box, says something short in newt, and puts the pot down again."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax1"
+       }
+      ]
+     },
+     {
+      "label": "The bucket of sea water",
+      "do": [
+       {
+        "say": "kennel1",
+        "text": "It gets a drip on its nose, and shuts the pot like a door."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax1"
+       }
+      ]
+     },
+     {
+      "label": "The bunch of flowers",
+      "do": [
+       {
+        "say": "kennel1",
+        "text": "It plants one, in the hole on top. Now it's a flower pot with a flower in it, running away."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax1"
+       }
+      ]
+     },
+     {
+      "label": "The spare flower pot, a size bigger",
+      "do": [
+       {
+        "say": "kennel1",
+        "text": "Out of the old one, into the new one. There's room to turn round! It sits down inside it, and waits to be carried home."
+       },
+       {
+        "sfx": "hop"
+       },
+       {
+        "set": {
+         "inc.escape.out1": true
+        }
+       },
+       {
+        "add": {
+         "inc.escape.n": 1
+        }
+       },
+       {
+        "if": {
+         "atLeast": {
+          "inc.escape.n": 2
+         }
+        },
+        "then": [
+         {
+          "if": {
+           "atLeast": {
+            "inc.escape.n": 3
+           }
+          },
+          "then": [
+           {
+            "if": {
+             "atLeast": {
+              "inc.escape.n": 4
+             }
+            },
+            "then": [
+             {
+              "if": {
+               "atLeast": {
+                "inc.escape.n": 5
+               }
+              },
+              "then": [
+               {
+                "set": {
+                 "quest.inc-escape.2": true
+                }
+               },
+               {
+                "toast": "All 5 are home. Go and see Marnie, by the kennel."
+               }
+              ],
+              "else": [
+               {
+                "toast": "Critters home: 4 of 5"
+               }
+              ]
+             }
+            ],
+            "else": [
+             {
+              "toast": "Critters home: 3 of 5"
+             }
+            ]
+           }
+          ],
+          "else": [
+           {
+            "toast": "Critters home: 2 of 5"
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "toast": "Critters home: 1 of 5"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Nothing yet. Watch it a bit longer",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "inc.escape.coax2": [
+   {
+    "choose": "What does Lee get out of the bag?",
+    "options": [
+     {
+      "label": "The warm brick, wrapped in a sock",
+      "do": [
+       {
+        "say": "kennel2",
+        "text": "It hugs the brick. It hugs the sock. It walks home behind them with its eyes shut, bumping into things."
+       },
+       {
+        "sfx": "hop"
+       },
+       {
+        "set": {
+         "inc.escape.out2": true
+        }
+       },
+       {
+        "add": {
+         "inc.escape.n": 1
+        }
+       },
+       {
+        "if": {
+         "atLeast": {
+          "inc.escape.n": 2
+         }
+        },
+        "then": [
+         {
+          "if": {
+           "atLeast": {
+            "inc.escape.n": 3
+           }
+          },
+          "then": [
+           {
+            "if": {
+             "atLeast": {
+              "inc.escape.n": 4
+             }
+            },
+            "then": [
+             {
+              "if": {
+               "atLeast": {
+                "inc.escape.n": 5
+               }
+              },
+              "then": [
+               {
+                "set": {
+                 "quest.inc-escape.2": true
+                }
+               },
+               {
+                "toast": "All 5 are home. Go and see Marnie, by the kennel."
+               }
+              ],
+              "else": [
+               {
+                "toast": "Critters home: 4 of 5"
+               }
+              ]
+             }
+            ],
+            "else": [
+             {
+              "toast": "Critters home: 3 of 5"
+             }
+            ]
+           }
+          ],
+          "else": [
+           {
+            "toast": "Critters home: 2 of 5"
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "toast": "Critters home: 1 of 5"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "The dark box, with a lid",
+      "do": [
+       {
+        "say": "kennel2",
+        "text": "It gets into the box, finds that there's no fire in there, and gets out again, very slowly, so that Lee knows it's cross."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax2"
+       }
+      ]
+     },
+     {
+      "label": "The bucket of sea water",
+      "do": [
+       {
+        "say": "kennel2",
+        "text": "It looks at the bucket. It looks at Lee. It moves the bucket away from the fire with one foot."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax2"
+       }
+      ]
+     },
+     {
+      "label": "The bunch of flowers",
+      "do": [
+       {
+        "say": "kennel2",
+        "text": "It sneezes. Now they're black flowers."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax2"
+       }
+      ]
+     },
+     {
+      "label": "The spare flower pot, a size bigger",
+      "do": [
+       {
+        "say": "kennel2",
+        "text": "It wears the pot as a hat, and goes back to looking at the fire."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax2"
+       }
+      ]
+     },
+     {
+      "label": "Nothing yet. Watch it a bit longer",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "inc.escape.coax3": [
+   {
+    "choose": "What does Lee get out of the bag?",
+    "options": [
+     {
+      "label": "The warm brick, wrapped in a sock",
+      "do": [
+       {
+        "say": "kennel3",
+        "text": "It rolls the brick into a corner and sits as far away from it as it can. Too bright, too hot, too socky."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax3"
+       }
+      ]
+     },
+     {
+      "label": "The dark box, with a lid",
+      "do": [
+       {
+        "say": "kennel3",
+        "text": "In it goes, cobwebs and all. The lid shuts by itself. From inside comes a small, happy hum."
+       },
+       {
+        "sfx": "hop"
+       },
+       {
+        "set": {
+         "inc.escape.out3": true
+        }
+       },
+       {
+        "add": {
+         "inc.escape.n": 1
+        }
+       },
+       {
+        "if": {
+         "atLeast": {
+          "inc.escape.n": 2
+         }
+        },
+        "then": [
+         {
+          "if": {
+           "atLeast": {
+            "inc.escape.n": 3
+           }
+          },
+          "then": [
+           {
+            "if": {
+             "atLeast": {
+              "inc.escape.n": 4
+             }
+            },
+            "then": [
+             {
+              "if": {
+               "atLeast": {
+                "inc.escape.n": 5
+               }
+              },
+              "then": [
+               {
+                "set": {
+                 "quest.inc-escape.2": true
+                }
+               },
+               {
+                "toast": "All 5 are home. Go and see Marnie, by the kennel."
+               }
+              ],
+              "else": [
+               {
+                "toast": "Critters home: 4 of 5"
+               }
+              ]
+             }
+            ],
+            "else": [
+             {
+              "toast": "Critters home: 3 of 5"
+             }
+            ]
+           }
+          ],
+          "else": [
+           {
+            "toast": "Critters home: 2 of 5"
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "toast": "Critters home: 1 of 5"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "The bucket of sea water",
+      "do": [
+       {
+        "say": "kennel3",
+        "text": "Its cobwebs get wet. It looks at Lee for a long time. Lee says sorry to a beetle."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax3"
+       }
+      ]
+     },
+     {
+      "label": "The bunch of flowers",
+      "do": [
+       {
+        "say": "kennel3",
+        "text": "It holds them upside down, by the petals, to be polite."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax3"
+       }
+      ]
+     },
+     {
+      "label": "The spare flower pot, a size bigger",
+      "do": [
+       {
+        "say": "kennel3",
+        "text": "It knocks on the pot. It doesn't get in. There's a hole in the top, and light might come through it."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax3"
+       }
+      ]
+     },
+     {
+      "label": "Nothing yet. Watch it a bit longer",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "inc.escape.coax4": [
+   {
+    "choose": "What does Lee get out of the bag?",
+    "options": [
+     {
+      "label": "The warm brick, wrapped in a sock",
+      "do": [
+       {
+        "say": "kennel4",
+        "text": "Tsssss. It leaves one wet footprint on the brick, and watches it dry up. It looks worried."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax4"
+       }
+      ]
+     },
+     {
+      "label": "The dark box, with a lid",
+      "do": [
+       {
+        "say": "kennel4",
+        "text": "It looks inside for the tide. No tide."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax4"
+       }
+      ]
+     },
+     {
+      "label": "The bucket of sea water",
+      "do": [
+       {
+        "say": "kennel4",
+        "text": "SPLOSH. It gets in, holds on to the rim with both hands, and nods at Lee. Row!"
+       },
+       {
+        "sfx": "hop"
+       },
+       {
+        "set": {
+         "inc.escape.out4": true
+        }
+       },
+       {
+        "add": {
+         "inc.escape.n": 1
+        }
+       },
+       {
+        "if": {
+         "atLeast": {
+          "inc.escape.n": 2
+         }
+        },
+        "then": [
+         {
+          "if": {
+           "atLeast": {
+            "inc.escape.n": 3
+           }
+          },
+          "then": [
+           {
+            "if": {
+             "atLeast": {
+              "inc.escape.n": 4
+             }
+            },
+            "then": [
+             {
+              "if": {
+               "atLeast": {
+                "inc.escape.n": 5
+               }
+              },
+              "then": [
+               {
+                "set": {
+                 "quest.inc-escape.2": true
+                }
+               },
+               {
+                "toast": "All 5 are home. Go and see Marnie, by the kennel."
+               }
+              ],
+              "else": [
+               {
+                "toast": "Critters home: 4 of 5"
+               }
+              ]
+             }
+            ],
+            "else": [
+             {
+              "toast": "Critters home: 3 of 5"
+             }
+            ]
+           }
+          ],
+          "else": [
+           {
+            "toast": "Critters home: 2 of 5"
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "toast": "Critters home: 1 of 5"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "The bunch of flowers",
+      "do": [
+       {
+        "say": "kennel4",
+        "text": "It puts them in the rowing boat, very neatly, and goes on waiting."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax4"
+       }
+      ]
+     },
+     {
+      "label": "The spare flower pot, a size bigger",
+      "do": [
+       {
+        "say": "kennel4",
+        "text": "It fills the pot with sand, turns it over, and takes it off. A castle! But it isn't going anywhere."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax4"
+       }
+      ]
+     },
+     {
+      "label": "Nothing yet. Watch it a bit longer",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "inc.escape.coax5": [
+   {
+    "choose": "What does Lee get out of the bag?",
+    "options": [
+     {
+      "label": "The warm brick, wrapped in a sock",
+      "do": [
+       {
+        "say": "kennel5",
+        "text": "It eats the sock. It leaves the brick."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax5"
+       }
+      ]
+     },
+     {
+      "label": "The dark box, with a lid",
+      "do": [
+       {
+        "say": "kennel5",
+        "text": "It eats the lid."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax5"
+       }
+      ]
+     },
+     {
+      "label": "The bucket of sea water",
+      "do": [
+       {
+        "say": "kennel5",
+        "text": "It tastes one drop, pulls a terrible face, and has six daisies to take the taste away."
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax5"
+       }
+      ]
+     },
+     {
+      "label": "The bunch of flowers",
+      "do": [
+       {
+        "say": "kennel5",
+        "text": "It follows the bunch all the way home, one bite at a time. By the kennel door there are only stalks. It eats the stalks."
+       },
+       {
+        "sfx": "hop"
+       },
+       {
+        "set": {
+         "inc.escape.out5": true
+        }
+       },
+       {
+        "add": {
+         "inc.escape.n": 1
+        }
+       },
+       {
+        "if": {
+         "atLeast": {
+          "inc.escape.n": 2
+         }
+        },
+        "then": [
+         {
+          "if": {
+           "atLeast": {
+            "inc.escape.n": 3
+           }
+          },
+          "then": [
+           {
+            "if": {
+             "atLeast": {
+              "inc.escape.n": 4
+             }
+            },
+            "then": [
+             {
+              "if": {
+               "atLeast": {
+                "inc.escape.n": 5
+               }
+              },
+              "then": [
+               {
+                "set": {
+                 "quest.inc-escape.2": true
+                }
+               },
+               {
+                "toast": "All 5 are home. Go and see Marnie, by the kennel."
+               }
+              ],
+              "else": [
+               {
+                "toast": "Critters home: 4 of 5"
+               }
+              ]
+             }
+            ],
+            "else": [
+             {
+              "toast": "Critters home: 3 of 5"
+             }
+            ]
+           }
+          ],
+          "else": [
+           {
+            "toast": "Critters home: 2 of 5"
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "toast": "Critters home: 1 of 5"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "The spare flower pot, a size bigger",
+      "do": [
+       {
+        "say": "kennel5",
+        "text": "It looks in the pot. There's nothing growing in there. What sort of person brings an empty pot?"
+       },
+       {
+        "set": {
+         "inc.escape.slip": true
+        }
+       },
+       {
+        "run": "inc.escape.coax5"
+       }
+      ]
+     },
+     {
+      "label": "Nothing yet. Watch it a bit longer",
+      "do": []
+     }
+    ]
+   }
+  ],
   "inc.escape.ask": [
    {
     "choose": "What does Lee say?",
@@ -167761,6 +168281,33 @@
     },
     "then": [
      {
+      "if": {
+       "not": [
+        "inc.escape.slip",
+        "inc.escape.praised"
+       ]
+      },
+      "then": [
+       {
+        "set": {
+         "inc.escape.praised": true
+        }
+       },
+       {
+        "say": "marnie",
+        "text": "\"Five out of five, and first time, every one! You LOOKED. Most people only chase.\""
+       },
+       {
+        "add": {
+         "have.salve": 1
+        }
+       },
+       {
+        "toast": "Found: Honey salve"
+       }
+      ]
+     },
+     {
       "say": "marnie",
       "text": "\"All five, and the flower pot! Right. Now then. Which of you left my door open?\""
      },
@@ -167780,6 +168327,19 @@
      {
       "say": "marnie",
       "text": "\"Two on the headland. The rest like it warm, or dark, or wet, so try Nan's fire, the cellar and the cove.\""
+     },
+     {
+      "set": {
+       "inc.escape.bag": true
+      }
+     },
+     {
+      "say": "marnie",
+      "text": "\"Take my bag: a warm brick, a dark box, a bucket of sea water, a bunch of flowers and a spare pot. There's one thing in there for each of them.\""
+     },
+     {
+      "say": "marnie",
+      "text": "\"Watch what they're doing before you choose. A critter always tells you what it wants. It just doesn't do it out loud.\""
      },
      {
       "toast": "Find the five critters. They're in no danger at all."

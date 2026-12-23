@@ -141,7 +141,8 @@ def escape(I):
             ("in:cellar", 3, 1, "Something in the dark", "Two round eyes in the dark. It's a coal beetle, covered in cobwebs, and extremely proud of every one."),
             (COVE, 9, 10, "Somebody by the boat", "A tide newt is sitting by the rowing boat, waiting for somebody to row it. By the look of it, it has been waiting for some time."),
             (LH, 17, 5, "Something in the flowers", "The loftbuck has eaten half the flower bed. It looks Lee in the eye, and eats one more.")), 1):
-        a = I.person(f"out{i}", mp, x, y, name, [n(text), sfx("hop"), sett(**{f"inc.escape.out{i}": True}), {"add": {"inc.escape.n": 1}}, *count], here(no=[f"inc.escape.out{i}"]))
+        home = [sfx("hop"), sett(**{f"inc.escape.out{i}": True}), {"add": {"inc.escape.n": 1}}, *count]
+        a = I.person(f"out{i}", mp, x, y, name, [n(text), *(I.test(ID, i, home) or home)], here(no=[f"inc.escape.out{i}"]))
         if i == 1: a["flee"] = [8, 11, 15, 15]
     own = [mood("tender"), n("Nobody says anything. The sandwich gets smaller. Then it stops."), k("It was me. I went to make a sandwich. I forgot the door, and then I was too frightened to say."),
            m("Thank you. That's a harder thing to catch than a newt. You're still mucking out."), k("I know."), *I.end(ID, "owned"), m("And you, Lee. That was well herded. These are for you."), *C.gives(["pasty", "salve"])]
@@ -149,8 +150,8 @@ def escape(I):
              k("You didn't have to do that. Nobody's ever done that."), *I.end(ID, "covered"), n("She gives Lee the other half of the sandwich. It's cheese. It's a very good sandwich."), *C.gives(["pasty"])]
     ask = [choose("What does Lee say?", opt('"It was me. Sorry, Marnie."', cover), opt("Say nothing, and look at Minnow", own), opt("Blame the newt in the flower pot", [m("That newt can't reach the latch. I've seen it try. Have another go."), {"run": "inc.escape.ask"}]))]
     S["inc.escape.ask"] = ask
-    S["inc.escape.marnie"] = [iff({"flag": f"{Q}.2"}, [m("All five, and the flower pot! Right. Now then. Which of you left my door open?"), n("Minnow goes very pink. She's holding half a sandwich. She looks at Lee."), {"run": "inc.escape.ask"}],
-        [m("They're OUT! Five of my lodgers! They're not lost, they're only being silly. There's nowhere for them to go but here."), m("Two on the headland. The rest like it warm, or dark, or wet, so try Nan's fire, the cellar and the cove."), toast("Find the five critters. They're in no danger at all.")])]
+    S["inc.escape.marnie"] = [iff({"flag": f"{Q}.2"}, [*(I.test(ID, 9) or []), m("All five, and the flower pot! Right. Now then. Which of you left my door open?"), n("Minnow goes very pink. She's holding half a sandwich. She looks at Lee."), {"run": "inc.escape.ask"}],
+        [m("They're OUT! Five of my lodgers! They're not lost, they're only being silly. There's nowhere for them to go but here."), m("Two on the headland. The rest like it warm, or dark, or wet, so try Nan's fire, the cellar and the cove."), *(I.test(ID, 0) or []), toast("Find the five critters. They're in no danger at all.")])]
     I.person("marnie", LH, 6, 14, "Marnie Fudge", [{"run": "inc.escape.marnie"}], here())
     I.person("minnow", LH, 9, 14, "Minnow", [iff({"flag": f"{Q}.2"}, [k("Um. I think Marnie wants to ask us something.")], [k("I don't know who left it open. It could have been anybody. Anybody who likes sandwiches.")])], here())
     owned, covered, later = "inc.escape.owned", "inc.escape.covered", "inc.escape.later"

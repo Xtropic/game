@@ -88,5 +88,25 @@ def last(G):
         if a["id"] == "hq-stores": a["talk"] = cross([n("SHUT, says a notice on the stores. THE QUARTERMASTER IS BUSY EATING CHEESE, APPARENTLY.")], a["talk"])
 
 
+BAG = dict(brick="The warm brick, wrapped in a sock", box="The dark box, with a lid", sea="The bucket of sea water", flowers="The bunch of flowers", pot="The spare flower pot, a size bigger")
+WANTS = {  # each of the five: its name, what it wants, and what it thinks of everything (nobody's voice: they are read, not heard)
+    1: ("The newt in the pot", "pot", dict(brick="It pats the brick. It offers the brick its pot. The brick doesn't want it.", box="It lifts the pot, looks into the box, says something short in newt, and puts the pot down again.", sea="It gets a drip on its nose, and shuts the pot like a door.", flowers="It plants one, in the hole on top. Now it's a flower pot with a flower in it, running away.",
+        pot="Out of the old one, into the new one. There's room to turn round! It sits down inside it, and waits to be carried home.")),
+    2: ("The sootwing", "brick", dict(brick="It hugs the brick. It hugs the sock. It walks home behind them with its eyes shut, bumping into things.", box="It gets into the box, finds that there's no fire in there, and gets out again, very slowly, so that Lee knows it's cross.", sea="It looks at the bucket. It looks at Lee. It moves the bucket away from the fire with one foot.", flowers="It sneezes. Now they're black flowers.", pot="It wears the pot as a hat, and goes back to looking at the fire.")),
+    3: ("The coal beetle", "box", dict(brick="It rolls the brick into a corner and sits as far away from it as it can. Too bright, too hot, too socky.", box="In it goes, cobwebs and all. The lid shuts by itself. From inside comes a small, happy hum.", sea="Its cobwebs get wet. It looks at Lee for a long time. Lee says sorry to a beetle.", flowers="It holds them upside down, by the petals, to be polite.", pot="It knocks on the pot. It doesn't get in. There's a hole in the top, and light might come through it.")),
+    4: ("The tide newt", "sea", dict(brick="Tsssss. It leaves one wet footprint on the brick, and watches it dry up. It looks worried.", box="It looks inside for the tide. No tide.", sea="SPLOSH. It gets in, holds on to the rim with both hands, and nods at Lee. Row!", flowers="It puts them in the rowing boat, very neatly, and goes on waiting.", pot="It fills the pot with sand, turns it over, and takes it off. A castle! But it isn't going anywhere.")),
+    5: ("The loftbuck", "flowers", dict(brick="It eats the sock. It leaves the brick.", box="It eats the lid.", sea="It tastes one drop, pulls a terrible face, and has six daisies to take the taste away.", flowers="It follows the bunch all the way home, one bite at a time. By the kennel door there are only stalks. It eats the stalks.", pot="It looks in the pot. There's nothing growing in there. What sort of person brings an empty pot?")),
+}
+def coax(I, i, home=None):
+    """Marnie's bag has five things in it, one for each of the five, and what each of them is doing gives away what it wants. A wrong one is only funny; get all
+    five right first time (nothing in inc.escape.slip) and she has something extra to say, and to give."""
+    G = I.G; say, iff, opt, choose, sett, S = (G[k] for k in ("say", "iff", "opt", "choose", "sett", "S")); m = lambda t: say("marnie", t)
+    if i == 0: return [sett(**{"inc.escape.bag": True}), m("Take my bag: a warm brick, a dark box, a bucket of sea water, a bunch of flowers and a spare pot. There's one thing in there for each of them."), m("Watch what they're doing before you choose. A critter always tells you what it wants. It just doesn't do it out loud.")]
+    if i == 9: return [iff({"not": ["inc.escape.slip", "inc.escape.praised"]}, [sett(**{"inc.escape.praised": True}), m("Five out of five, and first time, every one! You LOOKED. Most people only chase."), *I.C.gives(["salve"])])]
+    name, want, thinks = WANTS[i]; who = f"kennel{i}"; G["cast"][who] = name; again = {"run": f"inc.escape.coax{i}"}; line = lambda t: {"say": who, "text": t}
+    S[f"inc.escape.coax{i}"] = [choose("What does Lee get out of the bag?", *[opt(BAG[k], [line(thinks[k]), *(home if k == want else [sett(**{"inc.escape.slip": True}), again])]) for k in BAG], opt("Nothing yet. Watch it a bit longer", []))]
+    return [iff({"flag": "inc.escape.bag"}, [again], [G["toast"]("It won't budge. Marnie has a bag that might help, by the kennel.")])]
+
+
 FOLK = {"inc-trooper": dict(of="scout")}
-ALL = {"perrin": patrol, "larder": larder}
+ALL = {"perrin": patrol, "larder": larder, "escape": coax}
