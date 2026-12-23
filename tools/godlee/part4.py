@@ -162,6 +162,7 @@ def add(G):
         ]),
     ]
     S["bellFreed"] = [
+        sett(glGrisleOut=True),
         mood("triumph"),
         n("Lee grips the needle with both hands, points a steady Spark down into it, and pulls."),
         n("It comes out with a shriek. Light floods back into the bronze, green and gold, and the great bell swings, all by itself, and rings."),
@@ -176,7 +177,7 @@ def add(G):
     S["springTide"] = [
         fade("Midnight. The spring tide."),
         sett(light="night"),
-        goto(TW, 27, 12, "down"),
+        goto(TW, 29, 14, "right"),  # at the water's edge, with the whole grey ship in view
         mood("tension"),
         n("The full moon is huge over the sea. The water climbs the stilts, and climbs, and climbs."),
         n("Then, with a groan like a whale waking up, the whole shell shifts. It lifts off the reef. Tidewhistle is floating."),
@@ -186,14 +187,13 @@ def add(G):
         choose("Skarra's crew are trapped in the flooding ship. What does Lee do?",
                opt("Go back for them", [
                    mood("heroic"), say(LEE, "They're still people. Charlee, with me!"),
-                   sett(glSavedCrew=True),
                    {"battle": "gl-flood", "win": [run("crewSaved")]},
                ]),
                opt("Get the town to safety", [
                    say(LEE, "Everyone up the ridge! Hold on to something!"),
                    n("Lee and Kade and Ami herd the whole town up to the high side of the shell. The grey ship rolls, and groans, and slides under."),
-                   n("A moment later, grey heads bob up beside the shell, spluttering and coughing. Doldrum's lifeboat hauls them in, one soggy sailor at a time. They're safe, but the ship and everything on it is gone."),
                    sett(glLeftCrew=True),
+                   n("A moment later, grey heads bob up beside the shell, spluttering and coughing. Doldrum's lifeboat hauls them in, one soggy sailor at a time. They're safe, but the ship and everything on it is gone."),
                    run("tideAfter"),
                ])),
     ]
@@ -201,7 +201,7 @@ def add(G):
         mood("tender"),
         n("Lee wrenches the hatch open. Water and grey sailors spill out together, coughing, gasping. Charlee drags the last one out by his collar."),
         n("Behind them, the grey ship rolls and slides under, and takes half of Tidewhistle's market stalls with it, and the old treasure chest from the harbour office."),
-        sett(glTreasureLost=True),
+        sett(glTreasureLost=True, glSavedCrew=True),  # the ship is gone from the water once it has slid under
         say("sailor", "You came back. Why did you come back? We're the enemy."),
         say(LEE, "You were drowning."),
         n("The sailor looks at him for a long time."),
@@ -257,7 +257,7 @@ def add(G):
         actor("kade-tw", TW, 3, 13, "kade", [say("kade", "I'll keep the boat ready.")], {"stage": ["g41", "g43"]}),
         actor("tw1", TW, 9, 7, "tidewhistler1", [say("shellfolk", "The bell used to ring every high tide. You could set your tea by it.")], {"stage": ["g41", "g43"]}, "A Tidewhistler"),
         actor("tw2", TW, 21, 13, "tidewhistler2", [say("shellfolk2", "My front step's underwater. My FRONT step.")], {"stage": ["g41", "g43"]}, "A Tidewhistler"),
-        actor("grisle", BH, 8, 4, "grisle", [run("bell")], {"stage": "g43"}, "Lieutenant Grisle"),
+        actor("grisle", BH, 8, 4, "grisle", [run("bell")], {"stage": "g43", "not": "glGrisleOut"}, "Lieutenant Grisle"),
         actor("clatter-lh", LH, 12, 9, "clatter", [say("clatter", "Spymaster's report: Snooze sleeps standing up. Nobody believes her.")], {"flag": "chair.clatter", "stage": "g49"}),
     ])
     steps.extend([

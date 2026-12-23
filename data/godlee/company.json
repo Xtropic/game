@@ -188,7 +188,7 @@
   "look": "doldrum",
   "short": "Doldrum",
   "when": {
-   "flag": "glBellRung"
+   "flag": "glPageEyes"
   },
   "arch": "commander",
   "up": [

@@ -24,6 +24,11 @@ class G:
 OUT = os.path.join(os.path.dirname(__file__), "../../data/maps")
 
 
+def soft(c, k=.2):
+    """A lamp's colour turned down: it is added on top of the people too, and a strong one turns Lee's black clothes tan."""
+    return sum(int((c >> s & 255) * k) << s for s in (16, 8, 0))
+
+
 def save(id, name, music, legend, g, spawn, rest=False, **more):
     rows = g.rows()
     for r in rows:
@@ -84,8 +89,8 @@ t.rect(23, 12, 30, 12, "."); t.rect(5, 14, 10, 14, "."); t.put(6, 14, "."); t.re
 t.rect(30, 11, 31, 13, "."); t.put(31, 12, "e")
 t.rect(0, 8, 4, 8, "."); t.put(0, 8, "e")          # the lane west to Brookside (the harbour is down the steps)
 save("gl-puddlebrook", "Puddlebrook", "town", LEGEND_TOWN, t, (11, 7),
-     lights=[dict(x=x, y=y, r=r, color=c, when={"stage": ["g3", "g108"]}) for x, y, r, c in ((12, 10, 3, 0xffb45a), (15, 9, 2.6, 0xff9a70), (19, 10, 3, 0xffb45a), (10, 7, 2.4, 0xffd070), (17, 7, 2.4, 0xff9a70), (22, 8, 2.4, 0xffd070), (12, 13, 3, 0xffc870), (15, 13, 3.4, 0xffc870), (20, 13, 3, 0xffc870), (13, 17, 2.8, 0xffc870))]
-     + [dict(x=16, y=11, r=6.5, color=0x5a4426, when={"stage": "g108", "flag": "glBertramLit"}), dict(x=24, y=11, r=4, color=0xffb45a, when={"stage": "g108", "flag": "glBertramLit"}), dict(x=8, y=10, r=4, color=0xffb45a, when={"stage": "g108", "flag": "glBertramLit"})])  # the light of the paper lanterns, the stalls and Bertram's great lantern
+     lights=[dict(x=x, y=y, r=r, color=soft(c), when={"stage": ["g3", "g108"]}) for x, y, r, c in ((12, 10, 3, 0xffb45a), (15, 9, 2.6, 0xff9a70), (19, 10, 3, 0xffb45a), (10, 7, 2.4, 0xffd070), (17, 7, 2.4, 0xff9a70), (22, 8, 2.4, 0xffd070), (12, 13, 3, 0xffc870), (15, 13, 3.4, 0xffc870), (20, 13, 3, 0xffc870), (13, 17, 2.8, 0xffc870))]
+     + [dict(x=16, y=11, r=6.5, color=soft(0x5a4426), when={"stage": "g108", "flag": "glBertramLit"}), dict(x=24, y=11, r=4, color=soft(0xffb45a), when={"stage": "g108", "flag": "glBertramLit"}), dict(x=8, y=10, r=4, color=soft(0xffb45a), when={"stage": "g108", "flag": "glBertramLit"})])  # the light of the paper lanterns, the stalls and Bertram's great lantern
 
 # ---------------- Lee's shed: half-built gadgets everywhere ----------------
 LEGEND_SHED = {"#": "iwall", "_": "plank", "t": "table", "x": "crate", "k": "shelf", "b": "bed", "e": "exit"}
@@ -284,7 +289,8 @@ for (x, y) in [(9, 4), (24, 4), (3, 11), (30, 9)]: tw.put(x, y, "T")
 tw.rect(4, 12, 29, 12, "."); tw.rect(16, 7, 16, 21, ".")
 tw.put(16, 10, "p"); tw.put(16, 21, "R")
 tw.put(33, 12, "e")                                                  # the boardwalk east to the mangroves
-save("gl-tidewhistle", "Tidewhistle", "town", LEGEND_TW, tw, (1, 12))
+save("gl-tidewhistle", "Tidewhistle", "town", LEGEND_TW, tw, (1, 12),
+     lights=[dict(x=33.4, y=13.8, r=4.8, color=0x303c58, when={"stage": "g44", "not": ["glSavedCrew", "glLeftCrew"]})])  # the full moon on the grey ship, until it goes under
 
 LEGEND_BELL = {"#": "iwall", "_": "plank", "o": "boiler", "k": "shelf", "e": "exit", "x": "crate"}
 bh = G(13, 10, "_")
@@ -445,7 +451,7 @@ LEGEND_ST = {"#": "iwall", "_": "plank", "w": "well", "e": "exit", "S": "stonewa
 st = G(15, 12, "_")
 st.rect(0, 0, 14, 0, "#"); st.rect(0, 11, 14, 11, "#"); st.rect(0, 0, 0, 11, "#"); st.rect(14, 0, 14, 11, "#")
 st.put(7, 3, "w"); st.put(4, 2, "p"); st.put(10, 2, "p"); st.put(2, 6, "S"); st.put(12, 6, "S"); st.put(7, 11, "e")
-save("gl-spiretop", "The top of the Grey Spire", "sombre", LEGEND_ST, st, (7, 10), lights=[dict(x=7, y=3, r=4.6, color=0xffe0a0), dict(x=7, y=7, r=4), *[dict(x=x, y=y, r=2.8, color=0xc8b0ff) for x, y in ((4, 2), (10, 2), (2, 5), (12, 5))]])
+save("gl-spiretop", "The top of the Grey Spire", "sombre", LEGEND_ST, st, (7, 10), lights=[dict(x=7, y=3, r=4.6, color=soft(0xffe0a0)), dict(x=7, y=7, r=4, color=soft(0xffb45a)), *[dict(x=x, y=y, r=2.8, color=0xc8b0ff) for x, y in ((4, 2), (10, 2), (2, 5), (12, 5))]])
 
 # ---------------- Puddlebrook's districts (Mathew 2026-12-12: towns must be big enough for an adventure) ----------------
 # The Harbour: down the cliff steps. Sand, the quay and two piers, Old Salt's hut, the net loft, the fish market,
