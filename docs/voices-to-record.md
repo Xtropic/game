@@ -1,7 +1,7 @@
 # Voices still to record
 
 Made by `tools/godlee/vochanges.py 25bef7d2`: lines added or changed since the voices were recorded from `25bef7d2`.
-10 to record, 0 no longer used, 1881 in all.
+10 to record, 0 no longer used, 1907 in all.
 
 ## To record
 

@@ -47,6 +47,14 @@ def lines():
             for key in ("win", "lose"):
                 if ("duel" in st or "army" in st) and key in st: walk(st[key])
     for sid, steps in s["scripts"].items(): walk(steps)
+    # what the family and Captain Ami say when Lee walks up to them, last; other small talk (Lee's own, the narrator's) stays text only
+    def chat(x):
+        if isinstance(x, dict):
+            if x.get("say") in VOICE and x["say"] not in ("", "rhea") and x.get("text"): walk([{"say": x["say"], "text": x["text"]}])
+            for v in x.values(): chat(v)
+        elif isinstance(x, list):
+            for v in x: chat(v)
+    chat(s)
     return out
 
 def envelope(path):
