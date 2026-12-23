@@ -56,7 +56,7 @@ export abstract class MiniScene implements Scene {
   protected place(): void {
     this.hud.x = (this.W - this.hud.width) / 2; this.hud.y = this.H * 0.06;
     this.foot.x = (this.W - this.foot.width) / 2; this.foot.y = this.H * 0.94 - this.foot.height;
-    if (this.phase !== "intro" && this.phase !== "over" && this.phase !== "end") { this.plate(this.hud); this.plate(this.foot); }
+    if (this.phase !== "over" && this.phase !== "end") { this.plate(this.hud); this.plate(this.foot); }
   }
   /** The result card: everything else dimmed, the words on their own plate, a bit bigger. */
   protected card(y: number, x = (this.W - this.hud.width) / 2): void { this.dimAll(0.55); this.foot.text = ""; this.hud.x = x; this.hud.y = this.H * y; this.plate(this.hud); }
