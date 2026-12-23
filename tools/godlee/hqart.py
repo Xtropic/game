@@ -108,3 +108,17 @@ def pottednewt(im, d, k, _="1"):  # the mossy newt, wearing a flower pot
     p = Image.open("public-godlee/battle/gl-newt.webp").convert("RGBA"); p = p.crop(p.getbbox()); w = int(.96 * k); p = p.resize((w, round(p.height * w / p.width))); im.alpha_composite(p, (int(.02 * k), int(1.24 * k) - p.height))
     shade(im, (.2 * k, .02 * k, .8 * k, .56 * k), (204, 108, 70), lambda m: m.polygon([(.32 * k, .04 * k), (.68 * k, .04 * k), (.76 * k, .44 * k), (.24 * k, .44 * k)], fill=255), .65, 1.25, 5)
     shade(im, (.18 * k, .38 * k, .82 * k, .56 * k), (214, 120, 78), lambda m: m.rounded_rectangle((.19 * k, .39 * k, .81 * k, .54 * k), 10, fill=255), .7, 1.25, 5)
+
+
+@thing(1.0, .7)
+def biscuittin(im, d, k, _="1"):  # Nan's biscuit tin, with its lid off
+    shade(im, (.12 * k, .2 * k, .72 * k, .68 * k), (196, 66, 58), lambda m: m.rounded_rectangle((.13 * k, .24 * k, .71 * k, .67 * k), 12, fill=255), .7, 1.25, 5); d.ellipse((.13 * k, .14 * k, .71 * k, .34 * k), fill=(92, 60, 44), outline=INK, width=4)
+    for x, y in ((.2, .15), (.36, .13), (.5, .16)): d.ellipse((x * k, y * k, (x + .15) * k, (y + .13) * k), fill=(226, 178, 106), outline=(150, 104, 54), width=3)
+    d.rounded_rectangle((.24 * k, .42 * k, .6 * k, .56 * k), 6, fill=(250, 236, 200), outline=INK, width=3); d.line((.3 * k, .49 * k, .54 * k, .49 * k), fill=(120, 70, 60), width=7); shade(im, (.62 * k, .46 * k, .98 * k, .68 * k), (214, 84, 72), lambda m: m.ellipse((.63 * k, .47 * k, .97 * k, .67 * k), fill=255), .75, 1.25, 4)
+
+
+@thing(1.7, .8)
+def blanketbed(im, d, k, _="1"):  # one blanket, for two, and half a loaf
+    shade(im, (.04 * k, .16 * k, 1.24 * k, .76 * k), (96, 130, 170), lambda m: m.polygon([(.08 * k, .3 * k), (.5 * k, .18 * k), (1.18 * k, .24 * k), (1.22 * k, .66 * k), (.62 * k, .74 * k), (.06 * k, .66 * k)], fill=255), .7, 1.2, 5)
+    for a in (.3, .55, .8, 1.02): d.line((a * k, .24 * k, (a - .06) * k, .7 * k), fill=(214, 196, 150), width=10)
+    shade(im, (1.26 * k, .38 * k, 1.68 * k, .7 * k), (206, 150, 86), lambda m: m.pieslice((1.1 * k, .38 * k, 1.66 * k, .7 * k), 270, 90, fill=255), .7, 1.25, 4); d.ellipse((1.31 * k, .4 * k, 1.44 * k, .68 * k), fill=(250, 232, 192), outline=INK, width=3)

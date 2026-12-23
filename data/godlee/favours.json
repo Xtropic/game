@@ -1168,5 +1168,14 @@
    "All five are home. Go and see Marnie, outside the kennel."
   ],
   "city": true
+ },
+ "inc-larder": {
+  "name": "The larder thief",
+  "where": "The old lighthouse",
+  "steps": [
+   "Food keeps going from the stores. Look for clues by the stores, in Nan's cottage, and in the cellar under the lamp room.",
+   "Two people are living down in the cove. Go and see."
+  ],
+  "city": true
  }
 }

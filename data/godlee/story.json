@@ -748,6 +748,9 @@
   "reddaway": "Mrs Reddaway",
   "marnie": "Marnie Fudge",
   "minnow": "Minnow",
+  "joss": "Joss Tarrow",
+  "elsie": "Elsie",
+  "pettifer": "Miss Pettifer",
   "bodge": "Foreman Bodge",
   "pasang": "Elder Pasang",
   "farrokh": "Farrokh the merchant",
@@ -103807,6 +103810,1042 @@
    "name": "Minnow"
   },
   {
+   "id": "inc-pettifer",
+   "map": "gl-lighthouse",
+   "x": 10,
+   "y": 13,
+   "look": "inc-pettifer",
+   "talk": [
+    {
+     "run": "inc.larder.pettifer"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.1"
+    ],
+    "not": [
+     "quest.inc-larder.end"
+    ]
+   },
+   "name": "Miss Pettifer"
+  },
+  {
+   "id": "inc-clue1",
+   "map": "gl-lighthouse",
+   "x": 9,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A trail of crumbs, and two sets of footprints. One is big. The other is very small, and has jumped in every puddle."
+    },
+    {
+     "set": {
+      "inc.larder.clue1": true
+     }
+    },
+    {
+     "add": {
+      "inc.larder.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.larder.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.larder.n": 3
+        }
+       },
+       "then": [
+        {
+         "set": {
+          "quest.inc-larder.2": true
+         }
+        },
+        {
+         "toast": "The trail goes down to the cove."
+        }
+       ],
+       "else": [
+        {
+         "toast": "Clues: 2 of 3"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Clues: 1 of 3"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.1"
+    ],
+    "not": [
+     "quest.inc-larder.end",
+     "inc.larder.clue1"
+    ]
+   },
+   "name": "Crumbs"
+  },
+  {
+   "id": "inc-clue2",
+   "map": "gl-in-hq-cottage",
+   "x": 7,
+   "y": 5,
+   "look": "inc-tin",
+   "talk": [
+    {
+     "say": "",
+     "text": "Nan's biscuit tin. Four biscuits have gone. In their place there's a button, and a scrap of paper that says SORRY."
+    },
+    {
+     "set": {
+      "inc.larder.clue2": true
+     }
+    },
+    {
+     "add": {
+      "inc.larder.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.larder.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.larder.n": 3
+        }
+       },
+       "then": [
+        {
+         "set": {
+          "quest.inc-larder.2": true
+         }
+        },
+        {
+         "toast": "The trail goes down to the cove."
+        }
+       ],
+       "else": [
+        {
+         "toast": "Clues: 2 of 3"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Clues: 1 of 3"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.1"
+    ],
+    "not": [
+     "quest.inc-larder.end",
+     "inc.larder.clue2"
+    ]
+   },
+   "name": "Nan's biscuit tin"
+  },
+  {
+   "id": "inc-clue3",
+   "map": "gl-in-hq-cellar",
+   "x": 5,
+   "y": 3,
+   "look": "inc-blanket",
+   "talk": [
+    {
+     "say": "",
+     "text": "Somebody has slept down here. One blanket, for two. One loaf, cut in half, and only the small half has been eaten."
+    },
+    {
+     "set": {
+      "inc.larder.clue3": true
+     }
+    },
+    {
+     "add": {
+      "inc.larder.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.larder.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.larder.n": 3
+        }
+       },
+       "then": [
+        {
+         "set": {
+          "quest.inc-larder.2": true
+         }
+        },
+        {
+         "toast": "The trail goes down to the cove."
+        }
+       ],
+       "else": [
+        {
+         "toast": "Clues: 2 of 3"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Clues: 1 of 3"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.1"
+    ],
+    "not": [
+     "quest.inc-larder.end",
+     "inc.larder.clue3"
+    ]
+   },
+   "name": "A blanket"
+  },
+  {
+   "id": "inc-joss",
+   "map": "gl-hq-cove",
+   "x": 9,
+   "y": 6,
+   "look": "inc-joss",
+   "talk": [
+    {
+     "run": "inc.larder.meet"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.1",
+     "quest.inc-larder.2"
+    ],
+    "not": [
+     "quest.inc-larder.end"
+    ]
+   },
+   "name": "A man by the cliff"
+  },
+  {
+   "id": "inc-elsie",
+   "map": "gl-hq-cove",
+   "x": 8,
+   "y": 6,
+   "look": "inc-elsie",
+   "talk": [
+    {
+     "say": "elsie",
+     "text": "\"I've got a bucket. It's my cheese bucket.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.1",
+     "quest.inc-larder.2"
+    ],
+    "not": [
+     "quest.inc-larder.end"
+    ]
+   },
+   "name": "A little girl"
+  },
+  {
+   "id": "inc-pettifer-after",
+   "map": "gl-lighthouse",
+   "x": 10,
+   "y": 13,
+   "look": "inc-pettifer",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.larder.before"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "inc.larder.job"
+       },
+       "then": [
+        {
+         "say": "pettifer",
+         "text": "\"He's asked me to be godmother to a horse. I said yes. I don't know what it involves.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "pettifer",
+         "text": "\"A milk cart came this morning. There was no bill. The driver said to tell the boy with the dog that it's for the cave.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.larder.later"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "inc.larder.job"
+         },
+         "then": [
+          {
+           "say": "pettifer",
+           "text": "\"He's put the cheeses in order of smell. It's the cleverest thing I've ever seen. I'm still cross.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "pettifer",
+           "text": "\"I've been leaving a cheese out at night, just in case. Nobody comes for it. I don't like that as much as I thought I would.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "inc.larder.job"
+         },
+         "then": [
+          {
+           "say": "pettifer",
+           "text": "\"So THAT'S how you get a job here? I filled in a form, Lee. I filled it in three times. It wanted to know my shoe size.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "pettifer",
+           "text": "\"Rules are rules. I did give the little one my lunch. That isn't a rule. That's a sandwich.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.end"
+    ]
+   },
+   "name": "Miss Pettifer"
+  },
+  {
+   "id": "inc-joss-after",
+   "map": "gl-lighthouse",
+   "x": 11,
+   "y": 14,
+   "look": "inc-joss",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.larder.before"
+     },
+     "then": [
+      {
+       "say": "joss",
+       "text": "\"I've got my milk round back, every village on the road. The first churn always comes here.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.larder.later"
+       },
+       "then": [
+        {
+         "say": "joss",
+         "text": "\"I've paid for the biscuits as well. Nan gave me my button back. She'd sewn it on to a new coat.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "joss",
+         "text": "\"I've counted the cheeses twice. There are nine. There'll be nine tomorrow, too.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.larder.job"
+    ]
+   },
+   "name": "Joss Tarrow"
+  },
+  {
+   "id": "inc-elsie-after",
+   "map": "gl-lighthouse",
+   "x": 12,
+   "y": 15,
+   "look": "inc-elsie",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.larder.before"
+     },
+     "then": [
+      {
+       "say": "elsie",
+       "text": "\"I'm not scared of the dark. I lived in a cave. I told everybody that, when the lamp went out, and then I held their hands.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.larder.later"
+       },
+       "then": [
+        {
+         "say": "elsie",
+         "text": "\"I've got my own bed! It hasn't even got any crabs in it.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "elsie",
+         "text": "\"Dad says we live here now. Is there still cheese?\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.larder.job"
+    ]
+   },
+   "name": "Elsie"
+  },
+  {
+   "id": "inc-list",
+   "map": "gl-lighthouse",
+   "x": 11,
+   "y": 14,
+   "look": "inc-list",
+   "talk": [
+    {
+     "say": "",
+     "text": "ONE CHEESE, PAID. ONE LOAF, PAID. FOUR BISCUITS, PAID. ONE JAR OF JAM. NO, TWO, I'VE ASKED HER. PAID. THANK YOU FOR THE SUPPER. J. TARROW."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.larder.firm",
+     "inc.larder.later"
+    ]
+   },
+   "name": "A list, pinned up"
+  },
+  {
    "id": "rift-bodge",
    "map": "gl-lighthouse",
    "x": 5,
@@ -130438,7 +131477,43 @@
                      "toast": "The critters are out! Marnie is outside the kennel."
                     }
                    ],
-                   "else": []
+                   "else": [
+                    {
+                     "if": {
+                      "flag": [
+                       "chair.snooze"
+                      ],
+                      "not": [
+                       "quest.inc-larder.1"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "quest.inc-larder.1": true,
+                        "inc.on": true
+                       }
+                      },
+                      {
+                       "mark": "inc.last"
+                      },
+                      {
+                       "say": "",
+                       "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+                      },
+                      {
+                       "look": {
+                        "x": 10,
+                        "y": 13
+                       }
+                      },
+                      {
+                       "toast": "Miss Pettifer, by the stores, would like a word."
+                      }
+                     ],
+                     "else": []
+                    }
+                   ]
                   }
                  ]
                 }
@@ -130603,7 +131678,43 @@
                      "toast": "The critters are out! Marnie is outside the kennel."
                     }
                    ],
-                   "else": []
+                   "else": [
+                    {
+                     "if": {
+                      "flag": [
+                       "chair.snooze"
+                      ],
+                      "not": [
+                       "quest.inc-larder.1"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "quest.inc-larder.1": true,
+                        "inc.on": true
+                       }
+                      },
+                      {
+                       "mark": "inc.last"
+                      },
+                      {
+                       "say": "",
+                       "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+                      },
+                      {
+                       "look": {
+                        "x": 10,
+                        "y": 13
+                       }
+                      },
+                      {
+                       "toast": "Miss Pettifer, by the stores, would like a word."
+                      }
+                     ],
+                     "else": []
+                    }
+                   ]
                   }
                  ]
                 }
@@ -130798,7 +131909,43 @@
                      "toast": "The critters are out! Marnie is outside the kennel."
                     }
                    ],
-                   "else": []
+                   "else": [
+                    {
+                     "if": {
+                      "flag": [
+                       "chair.snooze"
+                      ],
+                      "not": [
+                       "quest.inc-larder.1"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "quest.inc-larder.1": true,
+                        "inc.on": true
+                       }
+                      },
+                      {
+                       "mark": "inc.last"
+                      },
+                      {
+                       "say": "",
+                       "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+                      },
+                      {
+                       "look": {
+                        "x": 10,
+                        "y": 13
+                       }
+                      },
+                      {
+                       "toast": "Miss Pettifer, by the stores, would like a word."
+                      }
+                     ],
+                     "else": []
+                    }
+                   ]
                   }
                  ]
                 }
@@ -130912,7 +132059,43 @@
                  "toast": "The critters are out! Marnie is outside the kennel."
                 }
                ],
-               "else": []
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.snooze"
+                  ],
+                  "not": [
+                   "quest.inc-larder.1"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "quest.inc-larder.1": true,
+                    "inc.on": true
+                   }
+                  },
+                  {
+                   "mark": "inc.last"
+                  },
+                  {
+                   "say": "",
+                   "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+                  },
+                  {
+                   "look": {
+                    "x": 10,
+                    "y": 13
+                   }
+                  },
+                  {
+                   "toast": "Miss Pettifer, by the stores, would like a word."
+                  }
+                 ],
+                 "else": []
+                }
+               ]
               }
              ]
             }
@@ -131112,6 +132295,102 @@
       {
        "set": {
         "inc.escape.later": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "quest.inc-larder.end",
+    "not": "inc.larder.later"
+   },
+   "do": [
+    {
+     "if": {
+      "sameStage": "inc.larder.at"
+     },
+     "then": [
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "inc.larder.later": true
+         }
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "inc.larder.later": true
        }
       }
      ]
@@ -160691,6 +161970,242 @@
      },
      {
       "toast": "Find the five critters. They're in no danger at all."
+     }
+    ]
+   }
+  ],
+  "inc.larder.pettifer": [
+   {
+    "if": {
+     "flag": "quest.inc-larder.2"
+    },
+    "then": [
+     {
+      "say": "pettifer",
+      "text": "\"Two of them? In the cove? Then be careful, Lee. Or be kind. I can never tell which one comes first.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "pettifer",
+      "text": "\"Eleven cheeses on Monday. Nine today. I'm only the assistant, but I can count to eleven.\""
+     },
+     {
+      "say": "pettifer",
+      "text": "\"It isn't the critters, they'd have left the rind. Look for clues, Lee. Out here, in Nan's kitchen, and down in that cellar.\""
+     }
+    ]
+   }
+  ],
+  "inc.larder.meet": [
+   {
+    "if": {
+     "flag": "inc.larder.met"
+    },
+    "then": [
+     {
+      "say": "joss",
+      "text": "\"We're still here. I said that we would be.\""
+     }
+    ],
+    "else": [
+     {
+      "set": {
+       "inc.larder.met": true
+      }
+     },
+     {
+      "say": "",
+      "text": "A man gets up fast, and stands in front of a little girl. She has jam all round her mouth."
+     },
+     {
+      "say": "joss",
+      "text": "\"It was me. All of it. She doesn't know. She thinks that we're on holiday.\""
+     },
+     {
+      "say": "elsie",
+      "text": "\"We ARE on holiday. We live in a cave, and there's cheese.\""
+     },
+     {
+      "say": "joss",
+      "text": "\"I'm Joss. I had a cart, and a milk round, all the way to Greyford. Then the grey ships shut the road, and nobody wanted a man with no road.\""
+     },
+     {
+      "say": "joss",
+      "text": "\"I was going to pay it all back. I know that's what everybody says.\""
+     }
+    ]
+   },
+   {
+    "choose": "What does Lee say?",
+    "options": [
+     {
+      "label": "Offer him a job in the stores, and a fair share",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "joss",
+        "text": "\"A job? A real one? With a hat?\""
+       },
+       {
+        "say": "elsie",
+        "text": "\"Is the holiday over?\""
+       },
+       {
+        "say": "joss",
+        "text": "\"No, love. It's just got a lot better.\""
+       },
+       {
+        "set": {
+         "inc.larder": "job",
+         "inc.larder.job": true,
+         "quest.inc-larder.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.larder.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.larder.before": true
+          }
+         }
+        ]
+       },
+       {
+        "toast": "Joss works in the stores now. He and Elsie have a room on the headland."
+       }
+      ]
+     },
+     {
+      "label": "It has to stop, and he has to pay it back",
+      "do": [
+       {
+        "say": "joss",
+        "text": "\"That's fair. It's more than fair. You could have shouted.\""
+       },
+       {
+        "say": "",
+        "text": "Joss writes it all down, even the crusts. Lee makes sure that they both get a hot supper, and Hobb's bakery in Puddlebrook could use a carter."
+       },
+       {
+        "say": "elsie",
+        "text": "\"Bye, cave! Bye, cheese!\""
+       },
+       {
+        "set": {
+         "inc.larder": "firm",
+         "inc.larder.firm": true,
+         "quest.inc-larder.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.larder.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.larder.before": true
+          }
+         }
+        ]
+       },
+       {
+        "toast": "Joss and Elsie have gone to find work in Puddlebrook."
+       }
+      ]
+     },
+     {
+      "label": "Go away and think about it",
+      "do": [
+       {
+        "say": "joss",
+        "text": "\"Take as long as you like. We're not going anywhere. That's rather the trouble.\""
+       }
+      ]
      }
     ]
    }

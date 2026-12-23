@@ -127,7 +127,40 @@ def escape(I):
             [k("I keep thinking about it. I'm all right. I'm just thinking about it.")])], [iff({"flag": later}, [k("I'm Assistant Keeper now! There's a badge. I made the badge.")], [k("My legs were like jelly. But then it was over. It's much worse before than after, isn't it?")])])])], I.when(f"{Q}.end"), "inc-minnow")
 
 
-ALL = [washed, escape]
+FOLK.update({"inc-joss": dict(of="th-cook", hue=140), "inc-elsie": dict(of="eg-steamkid", hue=-75, head=.37), "inc-pettifer": dict(of="hg-clerk", hue=110), "inc-list": dict(made="doorsign", h=1.0), "inc-tin": dict(made="biscuittin", h=.55), "inc-blanket": dict(made="blanketbed", h=.65)})
+def larder(I):
+    """Food is going missing from the stores. Whoever it is, they're hungry, not wicked."""
+    G, C = I.G, I.C; n, say, iff, opt, choose, sett, toast, sfx, mood, fade, S = (G[k] for k in ("n", "say", "iff", "opt", "choose", "sett", "toast", "sfx", "mood", "fade", "S")); ID = "larder"; Q = f"quest.inc-{ID}"
+    G["cast"].update(joss="Joss Tarrow", elsie="Elsie", pettifer="Miss Pettifer"); j, e, p = (lambda t: say("joss", t)), (lambda t: say("elsie", t)), (lambda t: say("pettifer", t)); here = lambda *f, no=(): I.when(f"{Q}.1", *f, no=[f"{Q}.end", *no])
+    I.begin(ID, "The larder thief", ["Food keeps going from the stores. Look for clues by the stores, in Nan's cottage, and in the cellar under the lamp room.", "Two people are living down in the cove. Go and see."], [
+        n("Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."), {"look": {"x": 10, "y": 13}}, toast("Miss Pettifer, by the stores, would like a word.")], needs=("chair.snooze",))
+    S["inc.larder.pettifer"] = [iff({"flag": f"{Q}.2"}, [p("Two of them? In the cove? Then be careful, Lee. Or be kind. I can never tell which one comes first.")],
+        [p("Eleven cheeses on Monday. Nine today. I'm only the assistant, but I can count to eleven."), p("It isn't the critters, they'd have left the rind. Look for clues, Lee. Out here, in Nan's kitchen, and down in that cellar.")])]
+    I.person("pettifer", LH, 10, 13, "Miss Pettifer", [{"run": "inc.larder.pettifer"}], here())
+    N = 3; count = [sett(**{f"{Q}.2": True}), toast("The trail goes down to the cove.")]
+    for i in range(N - 1, 0, -1): count = [iff({"atLeast": {"inc.larder.n": i + 1}}, count, [toast(f"Clues: {i} of {N}")])]
+    for i, (m, x, y, name, text) in enumerate(((LH, 9, 15, "Crumbs", "A trail of crumbs, and two sets of footprints. One is big. The other is very small, and has jumped in every puddle."),
+            ("in:cottage", 6, 4, "Nan's biscuit tin", "Nan's biscuit tin. Four biscuits have gone. In their place there's a button, and a scrap of paper that says SORRY."),
+            ("in:cellar", 4, 2, "A blanket", "Somebody has slept down here. One blanket, for two. One loaf, cut in half, and only the small half has been eaten.")), 1):
+        I.person(f"clue{i}", m, x, y, name, [n(text), sett(**{f"inc.larder.clue{i}": True}), {"add": {"inc.larder.n": 1}}, *count], here(no=[f"inc.larder.clue{i}"]), ("glint", "inc-tin", "inc-blanket")[i - 1])
+    job = [mood("tender"), j("A job? A real one? With a hat?"), e("Is the holiday over?"), j("No, love. It's just got a lot better."), *I.end(ID, "job"), toast("Joss works in the stores now. He and Elsie have a room on the headland.")]
+    firm = [j("That's fair. It's more than fair. You could have shouted."), n("Joss writes it all down, even the crusts. Lee makes sure that they both get a hot supper, and Hobb's bakery in Puddlebrook could use a carter."), e("Bye, cave! Bye, cheese!"), *I.end(ID, "firm"), toast("Joss and Elsie have gone to find work in Puddlebrook.")]
+    S["inc.larder.meet"] = [iff({"flag": "inc.larder.met"}, [j("We're still here. I said that we would be.")], [sett(**{"inc.larder.met": True}),
+        n("A man gets up fast, and stands in front of a little girl. She has jam all round her mouth."), j("It was me. All of it. She doesn't know. She thinks that we're on holiday."), e("We ARE on holiday. We live in a cave, and there's cheese."),
+        j("I'm Joss. I had a cart, and a milk round, all the way to Greyford. Then the grey ships shut the road, and nobody wanted a man with no road."), j("I was going to pay it all back. I know that's what everybody says.")]),
+        choose("What does Lee say?", opt("Offer him a job in the stores, and a fair share", job), opt("It has to stop, and he has to pay it back", firm), opt("Go away and think about it", [j("Take as long as you like. We're not going anywhere. That's rather the trouble.")]))]
+    I.person("joss", COVE, 9, 6, "A man by the cliff", [{"run": "inc.larder.meet"}], here(f"{Q}.2"), "inc-joss")
+    I.person("elsie", COVE, 8, 6, "A little girl", [e("I've got a bucket. It's my cheese bucket.")], here(f"{Q}.2"), "inc-elsie")
+    job, firm, later = "inc.larder.job", "inc.larder.firm", "inc.larder.later"
+    I.person("pettifer-after", LH, 10, 13, "Miss Pettifer", [iff({**LATE, "flag": f"inc.{ID}.before"}, [iff({"flag": job}, [p("He's asked me to be godmother to a horse. I said yes. I don't know what it involves.")], [p("A milk cart came this morning. There was no bill. The driver said to tell the boy with the dog that it's for the cave.")])],
+        [iff({"flag": later}, [iff({"flag": job}, [p("He's put the cheeses in order of smell. It's the cleverest thing I've ever seen. I'm still cross.")], [p("I've been leaving a cheese out at night, just in case. Nobody comes for it. I don't like that as much as I thought I would.")])],
+        [iff({"flag": job}, [p("So THAT'S how you get a job here? I filled in a form, Lee. I filled it in three times. It wanted to know my shoe size.")], [p("Rules are rules. I did give the little one my lunch. That isn't a rule. That's a sandwich.")])])])], I.when(f"{Q}.end"), "inc-pettifer")
+    I.person("joss-after", LH, 11, 14, "Joss Tarrow", [iff({**LATE, "flag": f"inc.{ID}.before"}, [j("I've got my milk round back, every village on the road. The first churn always comes here.")], [iff({"flag": later}, [j("I've paid for the biscuits as well. Nan gave me my button back. She'd sewn it on to a new coat.")], [j("I've counted the cheeses twice. There are nine. There'll be nine tomorrow, too.")])])], I.when(job), "inc-joss")
+    I.person("elsie-after", LH, 12, 15, "Elsie", [iff({**LATE, "flag": f"inc.{ID}.before"}, [e("I'm not scared of the dark. I lived in a cave. I told everybody that, when the lamp went out, and then I held their hands.")], [iff({"flag": later}, [e("I've got my own bed! It hasn't even got any crabs in it.")], [e("Dad says we live here now. Is there still cheese?")])])], I.when(job), "inc-elsie")
+    I.person("list", LH, 11, 14, "A list, pinned up", [n("ONE CHEESE, PAID. ONE LOAF, PAID. FOUR BISCUITS, PAID. ONE JAR OF JAM. NO, TWO, I'VE ASKED HER. PAID. THANK YOU FOR THE SUPPER. J. TARROW.")], I.when(firm, later))
+
+
+ALL = [washed, escape, larder]
 
 
 def add(G, C):

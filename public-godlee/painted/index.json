@@ -4590,8 +4590,8 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     1782,
-     424,
+     510,
+     846,
      96,
      49
     ]
@@ -4642,7 +4642,7 @@
     "file": "hq-folk.webp",
     "h": 1.9,
     "r": [
-     1178,
+     1408,
      424,
      102,
      320
@@ -4652,7 +4652,7 @@
     "file": "hq-folk.webp",
     "h": 1.85,
     "r": [
-     1282,
+     1512,
      424,
      153,
      320
@@ -4663,8 +4663,8 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     1633,
-     424,
+     98,
+     846,
      59,
      76
     ]
@@ -4674,8 +4674,8 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     1694,
-     424,
+     422,
+     846,
      86,
      52
     ]
@@ -4705,7 +4705,7 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     1437,
+     1831,
      424,
      96,
      120
@@ -4760,10 +4760,73 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     1535,
+     1929,
      424,
      96,
      105
+    ]
+   },
+   "inc-joss": {
+    "file": "hq-folk.webp",
+    "h": 1.85,
+    "r": [
+     1178,
+     424,
+     124,
+     330
+    ]
+   },
+   "inc-elsie": {
+    "file": "hq-folk.webp",
+    "h": 1.15,
+    "r": [
+     1667,
+     424,
+     162,
+     320
+    ]
+   },
+   "inc-pettifer": {
+    "file": "hq-folk.webp",
+    "h": 1.85,
+    "r": [
+     1304,
+     424,
+     102,
+     330
+    ]
+   },
+   "inc-list": {
+    "h": 1.0,
+    "still": true,
+    "file": "hq-folk.webp",
+    "r": [
+     0,
+     846,
+     96,
+     105
+    ]
+   },
+   "inc-tin": {
+    "h": 0.55,
+    "still": true,
+    "file": "hq-folk.webp",
+    "r": [
+     324,
+     846,
+     96,
+     67
+    ]
+   },
+   "inc-blanket": {
+    "h": 0.65,
+    "still": true,
+    "file": "hq-folk.webp",
+    "r": [
+     159,
+     846,
+     163,
+     76
     ]
    }
   }
