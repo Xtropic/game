@@ -111,7 +111,7 @@ export function baseDay(inp: DayInput): DayOutput {
   const b = f["base.build"];
   if (typeof b === "string" && b) {
     const need = BUILDINGS[b].levels[levelOf(f, b) + 1]?.work ?? 0, done = num(f, "base.work") + (skill("build") + (f.brannocBuilder ? 2 : 0)) * fed; // Brannoc, off the fighting line after Sallow, runs the works
-    if (done >= need) { f[`base.lv.${b}`] = levelOf(f, b) + 1; f["base.build"] = ""; f["base.work"] = 0; lines.push(`The ${BUILDINGS[b].levels[levelOf(f, b)].name.toLowerCase()} is finished.`); }
+    if (done >= need) { f[`base.lv.${b}`] = levelOf(f, b) + 1; f["base.build"] = ""; f["base.work"] = 0; lines.push(`The ${BUILDINGS[b].levels[levelOf(f, b)].name.toLowerCase()} is finished.`.replace("The ami", "Ami")); }
     else { f["base.work"] = Math.round(done * 10) / 10; if (skill("build") === 0) lines.push(`Nobody is building: the ${BUILDINGS[b].name.toLowerCase()} waits.`); }
   }
 
