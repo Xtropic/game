@@ -7,7 +7,7 @@ its saved voices (`voicestudio voices list`), then each character's approved aft
   Daddy       clone 7f478e69 at speed 0.85, echo-tail expander, house master with the halved EQ (DADDY_SOFT)
   Jude        designed voice 765338a9 at speed 0.95, +7 semitones ("very posh little lord")
   Grandad     real clone 59a941b5;  Granny  real clone b7c04f74;  Captain Ami  clone 4f46d9e5 (Amy, with permission)
-  Narrator    designed voice 18424317 at speed 0.92
+  Narrator    e6bada5c, a clone of an invented voice
 Every line: 3 takes (seeds 7, 23, 41), each transcribed by VoiceStudio; the take that gets the most words right is kept.
 Then the house master: per-character matching EQ (voices/house_eq.json from the casting), 80 Hz to 8 kHz, -18 LUFS.
 
@@ -36,7 +36,7 @@ CAST = {
     "grandad": ("59a941b5", None, "", "GRANDAD"),
     "granny": ("b7c04f74", None, "", "GRANNY"),
     "marisol": ("4f46d9e5", None, "", ""),
-    "": ("7c970846", None, "", "NARRATOR"),  # one fixed British voice, cloned from a line Mathew passed; the old one was only a description, so every line came out as a new speaker, some of them American (23 Dec)
+    "": ("e6bada5c", None, "", "NARRATOR"),  # one fixed British voice, "Warm adventurer man", picked by Mathew on 23 December and cloned from the audition so that every line is the same speaker
 }
 words = lambda s: re.findall(r"[a-z']+", s.lower().replace("-", " "))
 
