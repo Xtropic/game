@@ -488,6 +488,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (a1.map !== this.map.file.id || !holds(a1.when, this.where())) continue;
       const a = a1.flee ? { ...a1, ...this.runaway(a1).at } : a1;
       if (this.followers.some((f) => f.id === a.id)) continue;
+      if (a.home && !this.baseStaying().includes(a.home)) continue; // away with Lee, or guarding a realm
       staged.add(a.id.split("-")[0]);
       const frames = this.sheet(a.look === "glint" ? "elder" : a.look);
       const sprite = new Sprite(a.look === "note" ? this.noteTex : a.look === "glint" ? this.glintTex : frames.down[0]);
@@ -828,7 +829,7 @@ export class ExploreScene implements Scene, StoryHost {
   private waitDay(): string {
     const f = this.flags, here = this.map.file.id;
     if (GODLEE) {
-      if (here !== "gl-lighthouse") return "Days only pass while you wait at the lighthouse. Away from home, a day passes each time the story moves on.";
+      if (here !== "gl-lighthouse" && !here.startsWith("gl-in-hq-") && here !== "gl-hq-cove") return "Days only pass while you wait at the lighthouse. Away from home, a day passes each time the story moves on.";
       const [gs, gn] = String(f["base.waited"] ?? "").split(":"), done = gs === String(f.stage ?? "") ? Number(gn) || 0 : 0;
       if (done >= WAIT_DAYS && f.stage !== "g110") return "That's enough waiting for now. The lighthouse keeps working while Lee is away: a day passes each time the story moves on.";
       f["base.waited"] = `${String(f.stage ?? "")}:${done + 1}`;

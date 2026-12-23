@@ -1,0 +1,125 @@
+// The lighthouse's incidents (tools/godlee/hqincidents.py), with an Xbox pad (navigator.getGamepads faked; no key is pressed): how each one starts,
+// every choice, what Lee sees afterwards and much later, and when they must not start. ONLY=perrin,escape runs some of them.
+import { createRequire } from "node:module"; const { chromium } = createRequire(import.meta.url)("playwright");
+import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
+const root = process.env.DIST ? resolve(process.env.DIST) : fileURLToPath(new URL("../../dist-godlee/", import.meta.url));
+const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".mp3": "audio/mpeg" };
+const server = createServer(async (q, r) => { try { const p = join(root, decodeURIComponent(new URL(q.url, "http://x").pathname).replace(/\/$/, "/index.html")); const body = await readFile(p); r.writeHead(200, { "content-type": types[extname(p)] ?? "application/octet-stream" }); r.end(body); } catch { r.writeHead(404); r.end(); } }).listen(0);
+let failed = false; const fail = (m) => { console.error("FAIL:", m); failed = true; process.exitCode = 1; }, ok = (m) => console.log("ok:", m), check = (c, m) => (c ? ok(m) : fail(m));
+mkdirSync("test-results", { recursive: true });
+const LH = "gl-lighthouse", A = 0, UP = 12, DOWN = 13, LEFT = 14, RIGHT = 15;
+// the lighthouse's lessons start by themselves the first time Lee is there: they have all been had
+const LESSONS = {"tut.ledger": true, "thanked.humdrum.lhamo": true, "pinned.humdrum.lhamo": true, "thanked.humdrum.wren": true, "pinned.humdrum.wren": true, "thanked.muddlewood.nan": true, "pinned.muddlewood.nan": true, "thanked.morning.azar": true, "pinned.morning.azar": true};
+const b = await chromium.launch();
+try {
+  const page = await b.newPage({ viewport: { width: 640, height: 360 } }); page.setDefaultTimeout(60000);
+  await page.addInitScript(() => { const pad = { id: "Xbox Wireless Controller (STANDARD GAMEPAD)", index: 0, connected: true, mapping: "standard", timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })) }; window.__pad = pad; navigator.getGamepads = () => [pad, null, null, null]; });
+  const errs = []; page.on("pageerror", (e) => errs.push(e.stack.slice(0, 400)));
+  await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.waitForFunction(() => window.__lull?.explore);
+  const hold = (i, on) => page.evaluate(([i, on]) => { const x = window.__pad.buttons[i]; x.pressed = on; x.value = on ? 1 : 0; }, [i, on]);
+  const btn = async (i, ms = 90) => { await hold(i, true); await page.waitForTimeout(ms); await hold(i, false); await page.waitForTimeout(130); };
+  const ex = () => page.evaluate(() => { const s = window.__lull.scene(), d = window.__lull.explore(); return { ...d, feet: s.feetTile(), options: (s.dialog.options ?? []).map((o) => o.label) }; });
+  const flags = () => page.evaluate(() => ({ ...window.__lull.game.flags }));
+  const read = async () => { const said = []; for (let i = 0; i < 80; i++) { const d = await ex(); if (d.choosing) return { ...d, said }; if (d.dialog) { if (said.at(-1) !== d.dialog) said.push(d.dialog); await btn(A); continue; } if (d.joining) { await btn(A); continue; } if (d.busy || d.fading) { await page.waitForTimeout(120); continue; } return { ...d, said }; } return { ...(await ex()), said }; };
+  const set = async (stage, more, map, x, y) => { more = { ...LESSONS, ...more }; await page.evaluate(([stage, more, map, x, y]) => { const l = window.__lull, s = l.scene(); s.runner.queue = []; s.runner.waiting = false; s.dialog.close?.(); for (const [k, v] of Object.entries({ opened: true, stage, "guide.basics": 1, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1, "chair.nan": true, glKind: true, ...more })) if (v === null) delete l.game.flags[k]; else l.game.flags[k] = v; l.goto(map, x, y); l.game.scenes.top.changed(); }, [stage, more, map, x, y]); await page.waitForTimeout(500); await read(); };
+  const pick = async (want) => { const l = (await ex()).options, i = l.indexOf(want); if (i < 0) { fail(`no "${want}" in ${JSON.stringify(l)}`); return; } for (let k = 0; k < i; k++) await btn(DOWN); await btn(A); await page.waitForTimeout(250); };
+  const face = (dir) => btn(dir, 60);
+  const step = async (dir, until, ms = 4000) => { await hold(dir, true); for (let t = 0; t < ms; t += 60) { await page.waitForTimeout(60); if (until(await ex())) break; } await hold(dir, false); await page.waitForTimeout(250); return read(); };
+  const here = () => page.evaluate(() => window.__lull.scene().shown.map((s) => s.a.id));
+  const built = (k) => Object.fromEntries(["workshop", "kennel", "hall", "garden"].flatMap((r) => [1, 2, 3].slice(0, k).map((i) => [`hq.${r}${i}`, true])));
+
+  const only = process.env.ONLY?.split(","), part = async (id, fn) => { if (only && !only.includes(id)) return; const which = id.split("-")[0]; if (id.includes("-") && !(await there(which))) { console.log("left out:", which); return; } console.log("--", id); await wipe(); await fn(); };
+  const there = (id) => page.evaluate((id) => window.__lull.scene().story.actors.some((a) => a.id.startsWith({ perrin: "inc-perrin", escape: "inc-out", larder: "inc-joss", spoon: "inc-homeboard" }[id])), id); // an incident left out of the game is left out here
+  const wipe = () => page.evaluate(() => { const f = window.__lull.game.flags; for (const k of Object.keys(f)) if (/^(inc\.|quest\.inc-)/.test(k)) delete f[k]; });
+  const f = async (k) => (await flags())[k], seen = async (id) => (await here()).includes(id), said = (d, re) => d.said.some((t) => re.test(t));
+  const BASE = { ...built(1), "chair.marisol": true, "chair.snooze": true, "chair.mayor": true, "riftScene.clanghammer": true, "riftScene.emberglen": true };
+  /** Home by the dock, up the steps and onto the headland. */
+  const homecoming = async (stage, more = {}) => { await set(stage, { ...BASE, ...more }, LH, 16, 17); await hold(UP, true); for (let t = 0; t < 4000; t += 60) { await page.waitForTimeout(60); const e = await ex(); if (e.dialog || e.feet[1] <= 12) break; } await hold(UP, false); await page.waitForTimeout(150); return read(); };
+  /** Stands beside somebody (on whichever side is free), turns to them, and talks. */
+  const talk = async (id, stage, map) => {
+    const at = await (async () => { await set(stage, {}, map, ...DOOR[map]); return page.evaluate((id) => { const s = window.__lull.scene(), a = s.shown.find((x) => x.a.id === id)?.a; return a && [a.x, a.y]; }, id); })();
+    if (!at) { fail(`${id} isn't on ${map} at ${stage}`); return { said: [], options: [] }; }
+    for (const [dx, dy, dir] of [[0, 1, UP], [-1, 0, RIGHT], [1, 0, LEFT], [0, -1, DOWN]]) {
+      await set(stage, {}, map, at[0] + dx, at[1] + dy); const e = await ex(); if (e.feet[0] !== at[0] + dx || e.feet[1] !== at[1] + dy) continue;
+      await face(dir); await btn(A); const d = await read(); if (d.said.length || d.choosing) return d;
+    }
+    fail(`nobody could talk to ${id}`); return { said: [], options: [] };
+  };
+  const DOOR = { [LH]: [16, 13], "gl-hq-cove": [12, 6], "gl-in-hq-cottage": [5, 6], "gl-in-hq-kennel": [5, 6], "gl-in-hq-cellar": [5, 4], "gl-in-hq-hall": [6, 7], "gl-lamproom": [6, 8] };
+
+  await part("quiet", async () => {
+    // not while anything else is going on
+    for (const [why, stage, more] of [["Bodge is waiting", "g36", { "riftScene.clanghammer": null }], ["Grimma is waiting", "g60", { "riftScene.emberglen": null }], ["Pasang is waiting", "g51", { "kd.own.yak-pass": "lee" }], ["a broken realm's envoy is waiting", "g51", { "kd.own.yak-pass": null, "kd.broken.emberglen": true }], ["visiting day", "g70", { "kd.broken.emberglen": null }], ["the lamp is out", "g79", {}], ["the ledger isn't explained", "g51", { "tut.ledger": null }], ["before the council", "g35", {}]]) {
+      await homecoming(stage, more); check(!(await flags())["inc.on"], `nothing starts: ${why}`); await wipe(); }
+  });
+
+  for (const way of ["stay", "sent"]) await part(`perrin-${way}`, async () => {
+      let d = await homecoming("g51", { "kd.own.yak-pass": null, "kd.broken.emberglen": null }); check(said(d, /wind gets up/) && (await f("quest.inc-perrin.1")), "the storm");
+      d = await homecoming("g52"); check(!said(d, /./) && !(await f("quest.inc-escape.1")), "nothing else starts while Perrin is in the cove");
+      await talk("inc-hobday", "g51", LH); d = await talk("inc-perrin", "g51", "gl-hq-cove"); check(said(d, /let go of it/) && d.options.length === 3, "Perrin tells Lee, and there are three things to do");
+      await pick("Ask what people up on the headland think first"); await read(); d = await talk("inc-hobday", "g51", LH); check(said(d, /he's cold/), "Hobday would keep him"); d = await talk("inc-reddaway", "g51", LH); check(said(d, /red gate/), "Mrs Reddaway would not");
+      d = await talk("inc-perrin", "g51", "gl-hq-cove"); check(said(d, /still here/), "he's still there"); await pick(way === "stay" ? "Bring him up to the lighthouse" : "Send him home on Ami's boat, with food and a coat"); d = await read();
+      check(d.map === (way === "stay" ? "gl-in-hq-cottage" : "gl-hq-cove") && (await f(`inc.perrin.${way}`)) && !(await f("inc.on")), `${way}: done, and nothing else is going on`);
+      d = await talk(way === "stay" ? "inc-reddaway" : "inc-hobday", "g51", LH); check(said(d, way === "stay" ? /not ready/ : /I'd have kept him/), `${way}: somebody disagrees`);
+      await homecoming("g51"); check(!(await f("inc.on")) && !(await f("inc.perrin.later")), "nothing more that stage");
+      await set("g53", {}, LH, 18, 9); await step(LEFT, (e) => e.feet[0] < 17, 900); check(await f("inc.perrin.later"), "a stage later");
+      if (way === "stay") { d = await talk("inc-perrin-in", "g53", "gl-in-hq-cottage"); check(said(d, /YELLOW/), "the door was yellow"); d = await talk("inc-perrin-in", "g104", "gl-in-hq-cottage"); check(said(d, /knock/), "and much later"); }
+      else { d = await talk("inc-bottle", "g53", "gl-hq-cove"); check(said(d, /DOOR IS YELLOW/) && !(await seen("inc-bottle")), "a letter in a bottle, once"); }
+      for (const id of ["inc-hobday", "inc-reddaway"]) { const x = await talk(id, "g53", LH), y = await talk(id, "g104", LH); check(x.said.length && y.said.length && x.said[0] !== y.said[0], `${id} has something new to say later, and later still`); }
+      for (const st of ["g70", "g72", "g79", "g80"]) { await set(st, {}, LH, 16, 13); check(!(await here()).some((i) => i.startsWith("inc-")), `${st}: none of them in the way`); }
+  });
+  await part("perrin-gone", async () => {
+    await homecoming("g66"); check(await f("quest.inc-perrin.1"), "it can start as late as g66"); await set("g70", {}, LH, 18, 9); await step(LEFT, (e) => e.feet[0] < 17, 900); check((await f("inc.perrin")) === "gone" && !(await f("inc.on")), "nobody came: he went home by himself");
+    let d = await talk("inc-chalk", "g104", "gl-hq-cove"); check(said(d, /LEAVING THE LAMP ON/), "and left a note"); check(!(await seen("inc-perrin")), "he isn't there as well");
+    await wipe(); await homecoming("g110"); check(!(await f("quest.inc-perrin.1")), "never after the war");
+  });
+
+  for (const way of ["owned", "covered"]) await part(`escape-${way}`, async () => {
+    const DONE = { "quest.inc-perrin.1": true, "quest.inc-perrin.end": true, "inc.perrin": "sent", "inc.perrin.sent": true, "inc.perrin.later": true };
+    const kith = () => page.evaluate(() => JSON.stringify(window.__lull.game.kith ?? null)), before = await kith();
+    await homecoming("g51", { ...DONE, "hq.kennel1": null }); check(!(await f("quest.inc-escape.1")), "no kennel, no escape");
+      await wipe(); let d = await homecoming(way === "owned" ? "g60" : "g52", DONE); const st = way === "owned" ? "g60" : "g52"; check(said(d, /flower pot/), `it starts at ${st}`);
+      d = await talk("inc-marnie", st, LH); check(said(d, /not lost/), "Marnie says that they're safe"); const marnie = (await flags())["quest.inc-escape.2"]; check(!marnie, "not done yet");
+      for (const [i, m] of [[2, "gl-in-hq-cottage"], [3, "gl-in-hq-cellar"], [4, "gl-hq-cove"], [5, LH]]) { d = await talk(`inc-out${i}`, st, m); check(d.said.length > 0 && (await f(`inc.escape.out${i}`)) && !(await seen(`inc-out${i}`)), `critter ${i} goes home: ${d.said}`); }
+      // the flower pot runs: chase it
+      // the way there, one tile at a time, round whatever stands in between
+      await set(st, {}, LH, 13, 14); let held = -1; for (let t = 0; t < 500; t++) { const v = await page.evaluate(() => { const s = window.__lull.scene(), a = s.shown.find((x) => x.a.id === "inc-out1")?.a; if (!a || window.__lull.explore().dialog) return null; const f = s.feetTile(), to = [Math.round(a.x), Math.round(a.y)], from = { [f.join()]: null }, todo = [f]; for (const [x, y] of todo) { if (x === to[0] && y === to[1]) break; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = [x + dx, y + dy], k = n.join(); if (k in from || s.map.solidAt(...n) || s.shown.some((o) => o.a !== a && Math.round(o.a.x) === n[0] && Math.round(o.a.y) === n[1])) continue; from[k] = [x, y]; todo.push(n); } } let at = to; while (from[at.join()] && from[at.join()].join() !== f.join()) at = from[at.join()]; return { f, at }; });
+        if (!v) break; const [dx, dy] = [v.at[0] - v.f[0], v.at[1] - v.f[1]], k = dx > 0 ? RIGHT : dx < 0 ? LEFT : dy > 0 ? DOWN : UP; if (k !== held) { if (held >= 0) await hold(held, false); await hold(k, true); held = k; } await page.waitForTimeout(50); } if (held >= 0) await hold(held, false);
+      d = await read(); check(await f("inc.escape.out1"), "the flower pot is caught"); check((await f("inc.escape.n")) === 5 && (await f("quest.inc-escape.2")), "all five are home");
+      d = await talk("inc-marnie", st, LH); check(said(d, /half a sandwich/) && d.options.length === 3, "whose fault was it?"); await pick("Blame the newt in the flower pot"); d = await read(); check(said(d, /can't reach the latch/) && d.options.length === 3, "not the newt's");
+      const c0 = await f("have.pasty") ?? 0; await pick(way === "owned" ? "Say nothing, and look at Minnow" : '"It was me. Sorry, Marnie."'); d = await read(); check((await f(`inc.escape.${way}`)) && !(await f("inc.on")) && (await f("have.pasty")) === c0 + 1, `${way}: done`);
+      await set(st, {}, LH, 16, 13); check(!(await seen("inc-marnie")) && (await seen("inc-sign")), "they've gone in, and there's a sign");
+      d = await talk("inc-sign", st, LH); check(said(d, way === "owned" ? /ASSISTANT KEEPER/ : /THIS MEANS LEE/), "the sign says whose fault it was"); d = await talk("inc-minnow-in", st, "gl-in-hq-kennel"); check(d.said.length > 0, "Minnow is in the kennel");
+      await set(way === "owned" ? "g61" : "g53", {}, LH, 18, 9); await step(LEFT, (e) => e.feet[0] < 17, 900); check(await f("inc.escape.later"), "later");
+      if (way === "covered") { d = await talk("inc-minnow-in", "g69", "gl-in-hq-kennel"); check(said(d, /I told her/), "Minnow owns up by herself"); d = await talk("inc-sign", "g69", LH); check(said(d, /crossed out/), "and the sign is put right"); }
+      d = await talk("inc-minnow-in", "g104", "gl-in-hq-kennel"); check(said(d, /not one of them ran/), "much later"); d = await talk("inc-marnie-in", "g104", "gl-in-hq-kennel"); check(d.said.length > 0, "Marnie");
+    check((await kith()) === before, "Lee's own critters were never touched");
+  });
+
+  const DONE = { ...Object.fromEntries(["perrin", "escape"].flatMap((i) => [[`quest.inc-${i}.1`, true], [`quest.inc-${i}.end`, true], [`inc.${i}.later`, true]])) }, after = async (stage) => { await set(stage, {}, LH, 18, 9); await step(LEFT, (e) => e.feet[0] < 17, 900); };
+  for (const way of ["job", "firm"]) await part(`larder-${way}`, async () => {
+    let d = await homecoming("g54", DONE); check(said(d, /ABOUT a cheese/), "it starts"); d = await talk("inc-pettifer", "g54", LH); check(said(d, /count to eleven/), "Miss Pettifer tells Lee"); check(!(await seen("inc-joss")), "nobody on the headland yet");
+    for (const [i, m] of [[1, LH], [2, "gl-in-hq-cottage"], [3, "gl-in-hq-cellar"]]) { await set("g54", {}, "gl-hq-cove", 12, 6); check(!(await seen("inc-joss")), "nobody in the cove until the clues are found"); d = await talk(`inc-clue${i}`, "g54", m); check(await f(`inc.larder.clue${i}`), `clue ${i}: ${d.said}`); }
+    d = await talk("inc-joss", "g54", "gl-hq-cove"); check(said(d, /on holiday/) && d.options.length === 3, "Joss and Elsie"); await pick("Go away and think about it"); await read(); d = await talk("inc-joss", "g54", "gl-hq-cove"); check(said(d, /still here/), "they wait");
+    await pick(way === "job" ? "Offer him a job in the stores, and a fair share" : "It has to stop, and he has to pay it back"); await read(); check((await f(`inc.larder.${way}`)) && !(await f("inc.on")), `${way}: done`);
+    const first = await talk("inc-pettifer-after", "g54", LH); await after("g55"); check(await f("inc.larder.later"), "later"); const second = await talk("inc-pettifer-after", "g55", LH), third = await talk("inc-pettifer-after", "g104", LH); check(new Set([first, second, third].map((x) => x.said.join())).size === 3 && third.said.length === 1, "Miss Pettifer has three different things to say");
+    if (way === "job") { for (const id of ["inc-joss-after", "inc-elsie-after"]) { const a = await talk(id, "g55", LH), b = await talk(id, "g104", LH); check(a.said.length && b.said.length && a.said[0] !== b.said[0], `${id} lives here now`); } } else { d = await talk("inc-list", "g55", LH); check(said(d, /FOUR BISCUITS, PAID/), "the list, paid"); }
+  });
+  for (const way of ["drawer", "meeting", "board"]) await part(`spoon-${way}`, async () => {
+    const D2 = { ...DONE, "quest.inc-larder.1": true, "quest.inc-larder.end": true, "inc.larder.later": true, "hurtle.done": null };
+    let d = await homecoming("g55", { ...D2, "kd.broken.clanghammer": true, "amends.clanghammer.1": true }); check(!(await f("quest.inc-spoon.1")), "not while Snooze has bigger things to be cross about"); await wipe();
+    d = await homecoming("g55", { ...D2, "kd.broken.clanghammer": null, "amends.clanghammer.1": null }); check(said(d, /about a spoon/), "it starts");
+    d = await talk("snooze-lh", "g55", LH); check(said(d, /Forty spoons/) && !d.options.includes("I'm ready to settle this"), "Snooze's side"); await pick("It's only a spoon"); await read();
+    d = await talk("mayor-lh", "g55", LH); check(said(d, /perfectly good spoon/) && d.options.includes("I'm ready to settle this"), "the Mayor's side, and then Lee may settle it"); await pick("I'm ready to settle this"); d = await read(); check(d.options.length === 3 && !d.options.some((o) => /counts/.test(o)), "only two sides to take, so far"); await pick("Not yet"); await read();
+    if (way === "board") { d = await talk("mayor-lh", "g55", LH); await pick("Who came to the meeting?"); d = await read(); check(said(d, /some use to somebody/), "why the Mayor wants a meeting"); d = await talk("mayor-lh", "g55", LH); await pick("I'm ready to settle this"); d = await read(); check(d.options.length === 3, "one half isn't enough"); await pick("Not yet"); await read(); d = await talk("snooze-lh", "g55", LH); await pick("What happens when you've counted them?"); d = await read(); check(said(d, /walked in/), "why Snooze counts"); }
+    d = await talk("snooze-lh", "g55", LH); await pick("I'm ready to settle this"); await read(); await pick({ drawer: "Snooze is right. The spoon goes back", meeting: "The Mayor is right. He can keep the spoon", board: "One of you counts. One of you calls. Do it together" }[way]); d = await read(); check((await f(`inc.spoon.${way}`)) && !(await f("inc.on")), `${way}: settled`);
+    d = await talk(way === "board" ? "inc-homeboard" : "inc-notice", "g55", LH); check(d.said.length === 1, `there's something to see: ${d.said}`); d = await talk("mayor-lh", "g55", LH); check(!said(d, /spoon/), "the Mayor is himself again"); await after("g56"); check(await f("inc.spoon.later"), "later");
+    for (const id of ["mayor-lh", "snooze-lh"]) { const a = await talk(id, "g104", LH), b = await talk(id, "g104", LH); if (!a.said.length) console.log(JSON.stringify(a), await page.evaluate(() => JSON.stringify(window.__lull.game.flags))); check(a.said.length === 1 && a.said[0] !== b.said[0], `${id}, much later, once: ${a.said}`); }
+  });
+  await part("late", async () => { // everything else can still be met once the war is over, one after another
+    for (const id of ["escape", "larder", "spoon"]) { if (!(await there(id))) continue; await homecoming("g110"); check(await f(`quest.inc-${id}.1`), `${id} starts at g110`); await homecoming("g110"); await set("g110", { [`quest.inc-${id}.end`]: true, "inc.on": false }, LH, 16, 13); await read(); check((await f(`inc.${id}.before`)) === undefined, "and nobody says that they were here before"); }
+    await homecoming("g110"); check(!(await f("inc.on")), "then all is quiet");
+  });
+  if (errs.length) fail(errs.join("\n")); else ok("no page errors");
+} finally { await b.close(); server.close(); }
+console.log(failed ? "hqincidents: FAILED" : "hqincidents: passed");

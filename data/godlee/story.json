@@ -743,6 +743,14 @@
   "tenzin": "Brother Tenzin",
   "yangchen": "Yangchen",
   "bramble": "Bramble",
+  "perrin": "Perrin",
+  "hobday": "Hobday",
+  "reddaway": "Mrs Reddaway",
+  "marnie": "Marnie Fudge",
+  "minnow": "Minnow",
+  "joss": "Joss Tarrow",
+  "elsie": "Elsie",
+  "pettifer": "Miss Pettifer",
   "bodge": "Foreman Bodge",
   "pasang": "Elder Pasang",
   "farrokh": "Farrokh the merchant",
@@ -4785,8 +4793,105 @@
    "look": "mayor",
    "talk": [
     {
-     "say": "mayor",
-     "text": "\"ANNOUNCING... the weather! It's nice!\""
+     "if": {
+      "stage": [
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69",
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "quest.inc-spoon.1",
+      "not": "quest.inc-spoon.end"
+     },
+     "then": [
+      {
+       "run": "inc.spoon.mayor"
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": [
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107",
+         "g108",
+         "g109",
+         "g110"
+        ],
+        "flag": "inc.spoon.before",
+        "not": "inc.spoon.told-mayor"
+       },
+       "then": [
+        {
+         "run": "inc.spoon.mayor2"
+        },
+        {
+         "set": {
+          "inc.spoon.told-mayor": true
+         }
+        }
+       ],
+       "else": [
+        {
+         "say": "mayor",
+         "text": "\"ANNOUNCING... the weather! It's nice!\""
+        }
+       ]
+      }
+     ]
     }
    ],
    "when": {
@@ -5003,7 +5108,104 @@
            ],
            "else": [
             {
-             "run": "snoozeTalk"
+             "if": {
+              "stage": [
+               "g30",
+               "g31",
+               "g32",
+               "g33",
+               "g34",
+               "g35",
+               "g36",
+               "g37",
+               "g38",
+               "g39",
+               "g40",
+               "g41",
+               "g42",
+               "g43",
+               "g44",
+               "g45",
+               "g46",
+               "g47",
+               "g48",
+               "g49",
+               "g50",
+               "g51",
+               "g52",
+               "g53",
+               "g54",
+               "g55",
+               "g56",
+               "g57",
+               "g58",
+               "g59",
+               "g60",
+               "g61",
+               "g62",
+               "g63",
+               "g64",
+               "g65",
+               "g66",
+               "g67",
+               "g68",
+               "g69",
+               "g100",
+               "g101",
+               "g102",
+               "g103",
+               "g104",
+               "g105",
+               "g106",
+               "g107",
+               "g108",
+               "g109",
+               "g110"
+              ],
+              "flag": "quest.inc-spoon.1",
+              "not": "quest.inc-spoon.end"
+             },
+             "then": [
+              {
+               "run": "inc.spoon.snooze"
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "stage": [
+                 "g100",
+                 "g101",
+                 "g102",
+                 "g103",
+                 "g104",
+                 "g105",
+                 "g106",
+                 "g107",
+                 "g108",
+                 "g109",
+                 "g110"
+                ],
+                "flag": "inc.spoon.before",
+                "not": "inc.spoon.told-snooze"
+               },
+               "then": [
+                {
+                 "run": "inc.spoon.snooze2"
+                },
+                {
+                 "set": {
+                  "inc.spoon.told-snooze": true
+                 }
+                }
+               ],
+               "else": [
+                {
+                 "run": "snoozeTalk"
+                }
+               ]
+              }
+             ]
             }
            ]
           }
@@ -5023,7 +5225,104 @@
          ],
          "else": [
           {
-           "run": "snoozeTalk"
+           "if": {
+            "stage": [
+             "g30",
+             "g31",
+             "g32",
+             "g33",
+             "g34",
+             "g35",
+             "g36",
+             "g37",
+             "g38",
+             "g39",
+             "g40",
+             "g41",
+             "g42",
+             "g43",
+             "g44",
+             "g45",
+             "g46",
+             "g47",
+             "g48",
+             "g49",
+             "g50",
+             "g51",
+             "g52",
+             "g53",
+             "g54",
+             "g55",
+             "g56",
+             "g57",
+             "g58",
+             "g59",
+             "g60",
+             "g61",
+             "g62",
+             "g63",
+             "g64",
+             "g65",
+             "g66",
+             "g67",
+             "g68",
+             "g69",
+             "g100",
+             "g101",
+             "g102",
+             "g103",
+             "g104",
+             "g105",
+             "g106",
+             "g107",
+             "g108",
+             "g109",
+             "g110"
+            ],
+            "flag": "quest.inc-spoon.1",
+            "not": "quest.inc-spoon.end"
+           },
+           "then": [
+            {
+             "run": "inc.spoon.snooze"
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "stage": [
+               "g100",
+               "g101",
+               "g102",
+               "g103",
+               "g104",
+               "g105",
+               "g106",
+               "g107",
+               "g108",
+               "g109",
+               "g110"
+              ],
+              "flag": "inc.spoon.before",
+              "not": "inc.spoon.told-snooze"
+             },
+             "then": [
+              {
+               "run": "inc.spoon.snooze2"
+              },
+              {
+               "set": {
+                "inc.spoon.told-snooze": true
+               }
+              }
+             ],
+             "else": [
+              {
+               "run": "snoozeTalk"
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -98880,6 +99179,28 @@
        "text": "Level 3. Gadgets hit 45% harder."
       }
      ]
+    },
+    {
+     "choose": "Go inside?",
+     "options": [
+      {
+       "label": "Go in",
+       "do": [
+        {
+         "goto": {
+          "map": "gl-in-hq-workshop",
+          "x": 5,
+          "y": 6,
+          "facing": "up"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "when": {
@@ -99092,6 +99413,28 @@
        "text": "Level 3. Twelve levels stronger."
       }
      ]
+    },
+    {
+     "choose": "Go inside?",
+     "options": [
+      {
+       "label": "Go in",
+       "do": [
+        {
+         "goto": {
+          "map": "gl-in-hq-kennel",
+          "x": 5,
+          "y": 6,
+          "facing": "up"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "when": {
@@ -99162,6 +99505,28 @@
     {
      "say": "",
      "text": "The council hall. Two council calls a fight instead of one."
+    },
+    {
+     "choose": "Go inside?",
+     "options": [
+      {
+       "label": "Go in",
+       "do": [
+        {
+         "goto": {
+          "map": "gl-in-hq-hall",
+          "x": 6,
+          "y": 7,
+          "facing": "up"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "when": {
@@ -99231,6 +99596,28 @@
    "talk": [
     {
      "run": "hqGarden"
+    },
+    {
+     "choose": "Go inside?",
+     "options": [
+      {
+       "label": "Go in",
+       "do": [
+        {
+         "goto": {
+          "map": "gl-in-hq-garden",
+          "x": 5,
+          "y": 6,
+          "facing": "up"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "when": {
@@ -99911,6 +100298,5571 @@
     "flag": "hq.dock1"
    },
    "name": "Ami's boat"
+  },
+  {
+   "id": "hq-chair",
+   "map": "gl-in-hq-cottage",
+   "x": 4,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-chair": true
+     }
+    },
+    {
+     "say": "",
+     "text": "A note on the armchair, in Nan's writing: GONE TO SEE ABOUT SOMETHING. KETTLE'S ON. I HAVE COUNTED THE BISCUITS."
+    }
+   ],
+   "name": "Nan's armchair"
+  },
+  {
+   "id": "hq-kettle",
+   "map": "gl-in-hq-cottage",
+   "x": 3,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-kettle": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Nan's kettle. It hasn't been off the boil since the day she moved in. Nobody is allowed to ask how."
+    }
+   ],
+   "name": "Nan's kettle"
+  },
+  {
+   "id": "hq-bench",
+   "map": "gl-in-hq-workshop",
+   "x": 2,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-bench": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Lee's bench. Everything on it is almost finished. Some of it has been almost finished for weeks."
+    }
+   ],
+   "name": "Lee's workbench"
+  },
+  {
+   "id": "hq-beds",
+   "map": "gl-in-hq-kennel",
+   "x": 2,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-beds": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Every bed has a name chalked over it. One just says BISCUIT THIEF. Charlee looks the other way."
+    }
+   ],
+   "name": "The critters' beds"
+  },
+  {
+   "id": "hq-table",
+   "map": "gl-in-hq-hall",
+   "x": 6,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-table": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Somebody has carved NO ELBOWS into the long table. Somebody else has carved an elbow."
+    }
+   ],
+   "name": "The long table"
+  },
+  {
+   "id": "hq-pots",
+   "map": "gl-in-hq-garden",
+   "x": 2,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-pots": true
+     }
+    },
+    {
+     "say": "",
+     "text": "It's warm in here, and it smells of mint. The glass lets the sunlight in, and stops the warm air blowing away."
+    }
+   ],
+   "name": "Rows of pots"
+  },
+  {
+   "id": "hq-in-lhamo",
+   "map": "gl-in-hq-cottage",
+   "x": 7,
+   "y": 4,
+   "look": "rc-lhamo",
+   "talk": [
+    {
+     "say": "lhamo",
+     "text": "\"Tilly and I have been having the same argument about milk for years. We're both enjoying it very much.\""
+    }
+   ],
+   "name": "Master Lhamo",
+   "home": "lhamo"
+  },
+  {
+   "id": "hq-in-fizz",
+   "map": "gl-in-hq-workshop",
+   "x": 5,
+   "y": 2,
+   "look": "rc-fizz",
+   "talk": [
+    {
+     "say": "fizz",
+     "text": "\"I've given all your spanners names, so they don't get lost. That one's Susan.\""
+    }
+   ],
+   "name": "Fizz",
+   "home": "fizz"
+  },
+  {
+   "id": "hq-in-tock",
+   "map": "gl-in-hq-workshop",
+   "x": 6,
+   "y": 5,
+   "look": "rc-tock",
+   "talk": [
+    {
+     "say": "tock",
+     "text": "\"Nothing to shovel in here, so I've been sweeping. It's like shovelling, only politer.\""
+    }
+   ],
+   "name": "Stoker Tock",
+   "home": "tock"
+  },
+  {
+   "id": "hq-sleeper0",
+   "map": "gl-in-hq-kennel",
+   "x": 1,
+   "y": 6,
+   "look": "hq-pup",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-sleeper0": true
+     }
+    },
+    {
+     "say": "",
+     "text": "It fetches Lee a slipper. It's the wrong slipper, and it isn't Lee's, but it's very proud."
+    }
+   ],
+   "name": "A thornpup"
+  },
+  {
+   "id": "hq-sleeper1",
+   "map": "gl-in-hq-kennel",
+   "x": 9,
+   "y": 6,
+   "look": "hq-doe",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-sleeper1": true
+     }
+    },
+    {
+     "say": "",
+     "text": "It looks at Lee's pocket. It looks at Lee. It looks at the pocket again. It knows."
+    }
+   ],
+   "name": "A terrace doe"
+  },
+  {
+   "id": "hq-in-mo",
+   "map": "gl-in-hq-kennel",
+   "x": 4,
+   "y": 3,
+   "look": "rc-mo",
+   "talk": [
+    {
+     "say": "mo",
+     "text": "\"Shh! Zoom's asleep in somebody's slipper. If you see anyone hopping, you don't know anything.\""
+    }
+   ],
+   "name": "Mo",
+   "home": "mo"
+  },
+  {
+   "id": "hq-in-wren",
+   "map": "gl-in-hq-kennel",
+   "x": 6,
+   "y": 5,
+   "look": "wren",
+   "talk": [
+    {
+     "say": "wren",
+     "text": "\"They all like to sleep facing the door. They want to be the first to see who's come home.\""
+    }
+   ],
+   "name": "Keeper Wren",
+   "home": "wren"
+  },
+  {
+   "id": "hq-in-crumb",
+   "map": "gl-in-hq-hall",
+   "x": 4,
+   "y": 3,
+   "look": "rc-crumb",
+   "talk": [
+    {
+     "say": "crumb",
+     "text": "\"Sit down, love, before it goes cold. Then sit down again. There's pudding.\""
+    }
+   ],
+   "name": "Mrs Crumb",
+   "home": "crumb"
+  },
+  {
+   "id": "hq-in-bertram",
+   "map": "gl-in-hq-hall",
+   "x": 9,
+   "y": 6,
+   "look": "bertram",
+   "talk": [
+    {
+     "say": "bertram",
+     "text": "\"I carried this table in all by MYSELF! Then they said it was the wrong way round. So I carried it out, and I carried it in again!\""
+    }
+   ],
+   "name": "Big Bertram",
+   "home": "bertram"
+  },
+  {
+   "id": "hq-in-roya",
+   "map": "gl-in-hq-garden",
+   "x": 4,
+   "y": 5,
+   "look": "rc-roya",
+   "talk": [
+    {
+     "say": "roya",
+     "text": "\"Don't pull that one up! It isn't a weed. It's a carrot with big ideas.\""
+    }
+   ],
+   "name": "Gardener Roya",
+   "home": "roya"
+  },
+  {
+   "id": "hq-in-hesketh",
+   "map": "gl-in-hq-garden",
+   "x": 6,
+   "y": 5,
+   "look": "rc-hesketh",
+   "talk": [
+    {
+     "say": "hesketh",
+     "text": "\"The bees do the flowers, and I do the toast. We all know our jobs.\""
+    }
+   ],
+   "name": "Old Mother Hesketh",
+   "home": "hesketh"
+  },
+  {
+   "id": "hq-trapdoor",
+   "map": "gl-lamproom",
+   "x": 10,
+   "y": 8,
+   "look": "hq-trapdoor",
+   "talk": [
+    {
+     "say": "",
+     "text": "The old keeper's way down to the beach. The ladder goes all the way down inside the wall, and yes, it's as long as you'd think."
+    },
+    {
+     "choose": "Climb down?",
+     "options": [
+      {
+       "label": "Down we go",
+       "do": [
+        {
+         "goto": {
+          "map": "gl-in-hq-cellar",
+          "x": 2,
+          "y": 2,
+          "facing": "down"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "A trapdoor"
+  },
+  {
+   "id": "hq-cellar",
+   "map": "gl-in-hq-cellar",
+   "x": 8,
+   "y": 1,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-cellar": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Barrels, a very big knot, and a hundred years of dust. Somebody has left a lamp burning, so that nobody trips over the dust."
+    }
+   ],
+   "name": "Old barrels"
+  },
+  {
+   "id": "hq-pool",
+   "map": "gl-hq-cove",
+   "x": 13,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-pool": true
+     }
+    },
+    {
+     "say": "",
+     "text": "A rock pool. The tide comes in and fills it twice a day, like a bath that runs itself."
+    }
+   ],
+   "name": "A rock pool"
+  },
+  {
+   "id": "hq-boat",
+   "map": "gl-hq-cove",
+   "x": 7,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-boat": true
+     }
+    },
+    {
+     "say": "",
+     "text": "A little blue rowing boat. In faded white paint, along the side: PROPERTY OF THE KEEPER. HANDS OFF. THIS MEANS YOU, GULLS."
+    }
+   ],
+   "name": "An old rowing boat"
+  },
+  {
+   "id": "hq-in-saran",
+   "map": "gl-hq-cove",
+   "x": 18,
+   "y": 13,
+   "look": "rc-saran",
+   "talk": [
+    {
+     "say": "saran",
+     "text": "\"No ice to cut through, and the fish come right up to say hello. It's almost cheating.\""
+    }
+   ],
+   "name": "Old Saran",
+   "home": "saran"
+  },
+  {
+   "id": "hq-in-beachkid",
+   "map": "gl-hq-cove",
+   "x": 16,
+   "y": 9,
+   "look": "rc-beachkid",
+   "talk": [
+    {
+     "say": "beachkid",
+     "text": "\"I've found four shells, a boot, and another boot. They're both left ones. I'm looking for somebody very unusual.\""
+    }
+   ],
+   "name": "Hekla",
+   "home": "beachkid"
+  },
+  {
+   "id": "hq-gull1-find",
+   "map": "gl-lighthouse",
+   "x": 23,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the rock there's a little brass gull. Scratched under its feet: GULL ONE. IT IS RAINING."
+    },
+    {
+     "set": {
+      "hq.gull1": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "not": "hq.gull1"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull2-find",
+   "map": "gl-in-hq-cottage",
+   "x": 9,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "There's a little brass gull holding up the end of Nan's bookcase. Scratched under it: GULL TWO. STILL RAINING."
+    },
+    {
+     "set": {
+      "hq.gull2": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull2"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull3-find",
+   "map": "gl-lamproom",
+   "x": 1,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A little brass gull, under the end of the bed. Scratched under it: GULL THREE. POLISHED THE LAMP. RAINING."
+    },
+    {
+     "set": {
+      "hq.gull3": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "not": "hq.gull3"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull4-find",
+   "map": "gl-in-hq-workshop",
+   "x": 8,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The builders dug up a little brass gull, and used it to stop a barrel rolling. GULL FOUR. TAUGHT A REAL GULL TO SIT."
+    },
+    {
+     "set": {
+      "hq.gull4": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull4"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull5-find",
+   "map": "gl-in-hq-kennel",
+   "x": 2,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Something in the straw. A little brass gull, slightly chewed. GULL FIVE. THE REAL GULL HAS TAUGHT ME TO SIT."
+    },
+    {
+     "set": {
+      "hq.gull5": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull5"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull6-find",
+   "map": "gl-in-hq-hall",
+   "x": 10,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Somebody's been using a little brass gull as a doorstop. GULL SIX. HAVE EATEN ALL THE BISCUITS. RAINING."
+    },
+    {
+     "set": {
+      "hq.gull6": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull6"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull7-find",
+   "map": "gl-in-hq-garden",
+   "x": 8,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A little brass gull, up to its neck in a flower pot. GULL SEVEN. TRIED TO GROW A TOMATO. IT DROWNED."
+    },
+    {
+     "set": {
+      "hq.gull7": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull7"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull8-find",
+   "map": "gl-in-hq-cellar",
+   "x": 9,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A little brass gull on the cellar floor. It must have fallen off its peg. GULL EIGHT. HID THE REST, FOR SOMETHING TO DO."
+    },
+    {
+     "set": {
+      "hq.gull8": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull8"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull9-find",
+   "map": "gl-hq-cove",
+   "x": 20,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A little brass gull, wedged behind the rock. GULL NINE. IS THAT THE SUN? NO. IT WAS A MAN IN A YELLOW HAT."
+    },
+    {
+     "set": {
+      "hq.gull9": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull9"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull10-find",
+   "map": "gl-hq-cove",
+   "x": 17,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Right at the end of the jetty, a little brass gull looks out to sea. GULL TEN. IT CAN'T RAIN FOR EVER."
+    },
+    {
+     "set": {
+      "hq.gull10": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull10"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gullrail",
+   "map": "gl-in-hq-cellar",
+   "x": 6,
+   "y": 1,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "hq.gulls.done"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Ten brass gulls in a row, all shining. One of them looks a bit smug."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 10
+        }
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "Lee sets the last gull on its peg. Click. Behind the rail, a little door swings open."
+        },
+        {
+         "say": "",
+         "text": "Inside there's a purse, one more gull, no bigger than a thumb, and one more note. TOLD YOU IT WOULD STOP."
+        },
+        {
+         "set": {
+          "hq.gulls.done": true
+         }
+        },
+        {
+         "pay": -100,
+         "then": []
+        },
+        {
+         "add": {
+          "have.gl-brassgull": 1
+         }
+        },
+        {
+         "toast": "Found: 100 coin and The keeper's brass gull"
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "A brass rail with ten little pegs. Scratched into the stone above it: TEN GULLS. HID THEM ALL MYSELF. IT WAS RAINING AND I WAS BORED."
+        },
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 9
+          }
+         },
+         "then": [
+          {
+           "toast": "Brass gulls: 9 of 10"
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 8
+            }
+           },
+           "then": [
+            {
+             "toast": "Brass gulls: 8 of 10"
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 7
+              }
+             },
+             "then": [
+              {
+               "toast": "Brass gulls: 7 of 10"
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 6
+                }
+               },
+               "then": [
+                {
+                 "toast": "Brass gulls: 6 of 10"
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 5
+                  }
+                 },
+                 "then": [
+                  {
+                   "toast": "Brass gulls: 5 of 10"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 4
+                    }
+                   },
+                   "then": [
+                    {
+                     "toast": "Brass gulls: 4 of 10"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 3
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 3 of 10"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "atLeast": {
+                         "hq.gulls": 2
+                        }
+                       },
+                       "then": [
+                        {
+                         "toast": "Brass gulls: 2 of 10"
+                        }
+                       ],
+                       "else": [
+                        {
+                         "if": {
+                          "atLeast": {
+                           "hq.gulls": 1
+                          }
+                         },
+                         "then": [
+                          {
+                           "toast": "Brass gulls: 1 of 10"
+                          }
+                         ],
+                         "else": [
+                          {
+                           "toast": "Brass gulls: none of 10 yet"
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "The gull rail"
+  },
+  {
+   "id": "inc-perrin",
+   "map": "gl-hq-cove",
+   "x": 5,
+   "y": 8,
+   "look": "inc-perrin-grey",
+   "talk": [
+    {
+     "run": "inc.perrin.meet"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1"
+    ],
+    "not": [
+     "quest.inc-perrin.end"
+    ]
+   },
+   "name": "A boy in a grey jersey"
+  },
+  {
+   "id": "inc-hobday",
+   "map": "gl-lighthouse",
+   "x": 18,
+   "y": 13,
+   "look": "inc-hobday",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.perrin.before"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "inc.perrin.stay"
+       },
+       "then": [
+        {
+         "say": "hobday",
+         "text": "\"That lad was up all night when the lamp went out, filling buckets. Nobody asked him to.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "hobday",
+         "text": "\"You did right by him, I think. I still look down at that beach whenever it's stormy.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.perrin.later"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "inc.perrin.stay"
+         },
+         "then": [
+          {
+           "say": "hobday",
+           "text": "\"He's teaching me to peel a potato in one go. I'm sixty-eight. I thought I knew how to peel a potato.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "hobday",
+           "text": "\"Your spare coat came back in the post, washed and mended. That's a good home he's got.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "inc.perrin.stay"
+         },
+         "then": [
+          {
+           "say": "hobday",
+           "text": "\"I'd have done the same. Mind you, I don't sleep next door to him, and Mrs Reddaway does.\""
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "inc.perrin.sent"
+           },
+           "then": [
+            {
+             "say": "hobday",
+             "text": "\"You were fair to him, and he's got a coat. But he was shaking, Lee. I'd have kept him.\""
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "inc.perrin.met"
+             },
+             "then": [
+              {
+               "say": "hobday",
+               "text": "\"One of theirs? He's a boy, and he's cold. When I was a boy I did what I was told as well. It took me years to stop.\""
+              },
+              {
+               "say": "hobday",
+               "text": "\"Mind you, I'm not the one they took a street from. Ask Mrs Reddaway.\""
+              }
+             ],
+             "else": [
+              {
+               "say": "hobday",
+               "text": "\"Did you see that storm? I've lost my hat. If you see a hat going past, it's mine.\""
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-perrin.1"
+    ]
+   },
+   "name": "Hobday"
+  },
+  {
+   "id": "inc-reddaway",
+   "map": "gl-lighthouse",
+   "x": 19,
+   "y": 11,
+   "look": "inc-reddaway",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.perrin.before"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "inc.perrin.stay"
+       },
+       "then": [
+        {
+         "say": "reddaway",
+         "text": "\"I knitted that boy a second jumper. Don't look at me like that. The first one had shrunk.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "reddaway",
+         "text": "\"I've been thinking about that boy. If he ever comes back, tell him that I've got wool.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.perrin.later"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "inc.perrin.stay"
+         },
+         "then": [
+          {
+           "say": "reddaway",
+           "text": "\"I still can't look at that grey jersey. So I've knitted him a new one. That's all it is. It's not a present.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "reddaway",
+           "text": "\"He had a bundle of letters to his sister inside that jersey, Hobday says. They never let him post one. I didn't know that.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "inc.perrin.stay"
+         },
+         "then": [
+          {
+           "say": "reddaway",
+           "text": "\"You didn't ask us, did you? I'm sleeping at the other end of the row tonight. I'm not cross with you, Lee. I'm just not ready.\""
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "inc.perrin.sent"
+           },
+           "then": [
+            {
+             "say": "reddaway",
+             "text": "\"Thank you. I'll sleep tonight. I wouldn't have wished him any harm. I just couldn't have passed him the salt.\""
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "inc.perrin.met"
+             },
+             "then": [
+              {
+               "say": "reddaway",
+               "text": "\"I had a red gate, and a street full of flowers. Then a grey ship came. I still can't see what colour anything is on that street.\""
+              },
+              {
+               "say": "reddaway",
+               "text": "\"Maybe he's sorry. I hope he is. But I came here to feel safe, and I'd hear him through the wall.\""
+              }
+             ],
+             "else": [
+              {
+               "say": "reddaway",
+               "text": "\"That wind took all my washing. Every sock. The gulls look very smart.\""
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-perrin.1"
+    ]
+   },
+   "name": "Mrs Reddaway"
+  },
+  {
+   "id": "inc-perrin-in",
+   "map": "gl-in-hq-cottage",
+   "x": 3,
+   "y": 5,
+   "look": "inc-perrin",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.perrin.before"
+     },
+     "then": [
+      {
+       "say": "perrin",
+       "text": "\"When the war's over I'm going home to visit. I'm going to knock on our front door, and stand back, and look at it.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "perrin",
+       "text": "\"It's YELLOW! Our front door. I was drying a plate and there it was. I painted it quickly, before it could go away. Look, over there on the wall.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.perrin.stay",
+     "inc.perrin.later"
+    ]
+   },
+   "name": "Perrin"
+  },
+  {
+   "id": "inc-perrin-new",
+   "map": "gl-in-hq-cottage",
+   "x": 3,
+   "y": 4,
+   "look": "inc-perrin-grey",
+   "talk": [
+    {
+     "say": "perrin",
+     "text": "\"I've dried all the plates. Is there anything else? I'd like there to be something else.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.perrin.stay"
+    ],
+    "not": [
+     "inc.perrin.later"
+    ]
+   },
+   "name": "Perrin"
+  },
+  {
+   "id": "inc-bottle",
+   "map": "gl-hq-cove",
+   "x": 14,
+   "y": 10,
+   "look": "inc-bottle",
+   "talk": [
+    {
+     "say": "",
+     "text": "A letter in a bottle. HOME SAFE. THE DOOR IS YELLOW. I STOOD AND LOOKED AT IT FOR SO LONG THAT MY SISTER THOUGHT I WAS SELLING SOMETHING. THANK YOU FOR THE COAT. PERRIN."
+    },
+    {
+     "say": "",
+     "text": "He's put a little painting in with it. Lee knows just where to hang that."
+    },
+    {
+     "set": {
+      "inc.perrin.bottle": true
+     }
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.perrin.sent",
+     "inc.perrin.later"
+    ],
+    "not": [
+     "inc.perrin.bottle"
+    ]
+   },
+   "name": "A bottle on the sand"
+  },
+  {
+   "id": "inc-chalk",
+   "map": "gl-hq-cove",
+   "x": 5,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Chalked on the rock, above the tide line: A FISHING BOAT IS TAKING ME HOME. THANK YOU FOR LEAVING THE LAMP ON."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.perrin.gone"
+    ]
+   },
+   "name": "Writing on the rock"
+  },
+  {
+   "id": "inc-out1",
+   "map": "gl-lighthouse",
+   "x": 11,
+   "y": 13,
+   "look": "inc-out1",
+   "talk": [
+    {
+     "say": "",
+     "text": "Got it! Under the flower pot there's a mossy newt. It looks at Lee, looks at the pot, and pulls the pot back down."
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "set": {
+      "inc.escape.out1": true
+     }
+    },
+    {
+     "add": {
+      "inc.escape.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.escape.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.escape.n": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "inc.escape.n": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "inc.escape.n": 5
+            }
+           },
+           "then": [
+            {
+             "set": {
+              "quest.inc-escape.2": true
+             }
+            },
+            {
+             "toast": "All 5 are home. Go and see Marnie, by the kennel."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Critters home: 4 of 5"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Critters home: 3 of 5"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Critters home: 2 of 5"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Critters home: 1 of 5"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end",
+     "inc.escape.out1"
+    ]
+   },
+   "name": "A flower pot, running",
+   "flee": [
+    7,
+    11,
+    15,
+    15
+   ]
+  },
+  {
+   "id": "inc-out2",
+   "map": "gl-in-hq-cottage",
+   "x": 6,
+   "y": 5,
+   "look": "inc-out2",
+   "talk": [
+    {
+     "say": "",
+     "text": "A sootwing is asleep on Nan's rug, on its back, with its feet to the fire. It's a chimney bird. It must think that this is a hotel."
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "set": {
+      "inc.escape.out2": true
+     }
+    },
+    {
+     "add": {
+      "inc.escape.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.escape.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.escape.n": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "inc.escape.n": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "inc.escape.n": 5
+            }
+           },
+           "then": [
+            {
+             "set": {
+              "quest.inc-escape.2": true
+             }
+            },
+            {
+             "toast": "All 5 are home. Go and see Marnie, by the kennel."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Critters home: 4 of 5"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Critters home: 3 of 5"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Critters home: 2 of 5"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Critters home: 1 of 5"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end",
+     "inc.escape.out2"
+    ]
+   },
+   "name": "Somebody on Nan's rug"
+  },
+  {
+   "id": "inc-out3",
+   "map": "gl-in-hq-cellar",
+   "x": 4,
+   "y": 2,
+   "look": "inc-out3",
+   "talk": [
+    {
+     "say": "",
+     "text": "Two round eyes in the dark. It's a coal beetle, covered in cobwebs, and extremely proud of every one."
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "set": {
+      "inc.escape.out3": true
+     }
+    },
+    {
+     "add": {
+      "inc.escape.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.escape.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.escape.n": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "inc.escape.n": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "inc.escape.n": 5
+            }
+           },
+           "then": [
+            {
+             "set": {
+              "quest.inc-escape.2": true
+             }
+            },
+            {
+             "toast": "All 5 are home. Go and see Marnie, by the kennel."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Critters home: 4 of 5"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Critters home: 3 of 5"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Critters home: 2 of 5"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Critters home: 1 of 5"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end",
+     "inc.escape.out3"
+    ]
+   },
+   "name": "Something in the dark"
+  },
+  {
+   "id": "inc-out4",
+   "map": "gl-hq-cove",
+   "x": 9,
+   "y": 10,
+   "look": "inc-out4",
+   "talk": [
+    {
+     "say": "",
+     "text": "A tide newt is sitting by the rowing boat, waiting for somebody to row it. By the look of it, it has been waiting for some time."
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "set": {
+      "inc.escape.out4": true
+     }
+    },
+    {
+     "add": {
+      "inc.escape.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.escape.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.escape.n": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "inc.escape.n": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "inc.escape.n": 5
+            }
+           },
+           "then": [
+            {
+             "set": {
+              "quest.inc-escape.2": true
+             }
+            },
+            {
+             "toast": "All 5 are home. Go and see Marnie, by the kennel."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Critters home: 4 of 5"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Critters home: 3 of 5"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Critters home: 2 of 5"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Critters home: 1 of 5"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end",
+     "inc.escape.out4"
+    ]
+   },
+   "name": "Somebody by the boat"
+  },
+  {
+   "id": "inc-out5",
+   "map": "gl-lighthouse",
+   "x": 17,
+   "y": 5,
+   "look": "inc-out5",
+   "talk": [
+    {
+     "say": "",
+     "text": "The loftbuck has eaten half the flower bed. It's starting on the little sign that says DO NOT EAT."
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "set": {
+      "inc.escape.out5": true
+     }
+    },
+    {
+     "add": {
+      "inc.escape.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.escape.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.escape.n": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "inc.escape.n": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "inc.escape.n": 5
+            }
+           },
+           "then": [
+            {
+             "set": {
+              "quest.inc-escape.2": true
+             }
+            },
+            {
+             "toast": "All 5 are home. Go and see Marnie, by the kennel."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Critters home: 4 of 5"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Critters home: 3 of 5"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Critters home: 2 of 5"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Critters home: 1 of 5"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end",
+     "inc.escape.out5"
+    ]
+   },
+   "name": "Something in the flowers"
+  },
+  {
+   "id": "inc-marnie",
+   "map": "gl-lighthouse",
+   "x": 7,
+   "y": 14,
+   "look": "inc-marnie",
+   "talk": [
+    {
+     "run": "inc.escape.marnie"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end"
+    ]
+   },
+   "name": "Marnie Fudge"
+  },
+  {
+   "id": "inc-minnow",
+   "map": "gl-lighthouse",
+   "x": 9,
+   "y": 14,
+   "look": "inc-minnow",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.inc-escape.2"
+     },
+     "then": [
+      {
+       "say": "minnow",
+       "text": "\"Um. I think Marnie wants to ask us something.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "minnow",
+       "text": "\"I don't know who left it open. It could have been anybody. Anybody who likes sandwiches.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end"
+    ]
+   },
+   "name": "Minnow"
+  },
+  {
+   "id": "inc-sign",
+   "map": "gl-lighthouse",
+   "x": 7,
+   "y": 13,
+   "look": "inc-sign",
+   "talk": [
+    {
+     "if": {
+      "flag": "inc.escape.owned"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "SHUT THIS DOOR. I MEAN ME. SIGNED, MINNOW, ASSISTANT KEEPER."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.escape.told"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "SHUT THIS DOOR. THIS MEANS LEE. The last word has been crossed out, and MINNOW is written in, very neatly."
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "SHUT THIS DOOR. THIS MEANS LEE."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.end"
+    ]
+   },
+   "name": "A sign by the kennel"
+  },
+  {
+   "id": "inc-marnie-in",
+   "map": "gl-in-hq-kennel",
+   "x": 8,
+   "y": 3,
+   "look": "inc-marnie",
+   "talk": [
+    {
+     "if": {
+      "flag": "inc.escape.covered",
+      "not": "inc.escape.told"
+     },
+     "then": [
+      {
+       "say": "marnie",
+       "text": "\"I've known who it was since the sandwich. I'm just waiting to be told.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "marnie",
+       "text": "\"I've got a helper who checks the door nine times. I timed her. We'd have been quicker to brick it up.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.end"
+    ]
+   },
+   "name": "Marnie Fudge"
+  },
+  {
+   "id": "inc-minnow-in",
+   "map": "gl-in-hq-kennel",
+   "x": 7,
+   "y": 6,
+   "look": "inc-minnow",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.escape.before"
+     },
+     "then": [
+      {
+       "set": {
+        "inc.escape.told": true
+       }
+      },
+      {
+       "say": "minnow",
+       "text": "\"When the lamp went out, not one of them ran. I'd shut the door. I sat with my back against it all night, just in case.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.escape.covered"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "inc.escape.later"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "inc.escape.told"
+           },
+           "then": [
+            {
+             "say": "minnow",
+             "text": "\"I've still got five Saturdays to go. It's fine. I like Saturdays.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "minnow",
+             "text": "\"I told her. It was me, not you. I couldn't eat my sandwiches. So I've got your Saturdays now, and this is to say thank you.\""
+            },
+            {
+             "set": {
+              "inc.escape.told": true
+             }
+            },
+            {
+             "add": {
+              "have.gingerbrew": 1
+             }
+            },
+            {
+             "toast": "Found: Hot ginger brew"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "minnow",
+           "text": "\"I keep thinking about it. I'm all right. I'm just thinking about it.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "inc.escape.later"
+         },
+         "then": [
+          {
+           "say": "minnow",
+           "text": "\"I'm Assistant Keeper now! There's a badge. I made the badge.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "minnow",
+           "text": "\"My legs were like jelly. But then it was over. It's much worse before than after, isn't it?\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.end"
+    ]
+   },
+   "name": "Minnow"
+  },
+  {
+   "id": "inc-pettifer",
+   "map": "gl-lighthouse",
+   "x": 10,
+   "y": 13,
+   "look": "inc-pettifer",
+   "talk": [
+    {
+     "run": "inc.larder.pettifer"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.1"
+    ],
+    "not": [
+     "quest.inc-larder.end"
+    ]
+   },
+   "name": "Miss Pettifer"
+  },
+  {
+   "id": "inc-clue1",
+   "map": "gl-lighthouse",
+   "x": 9,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A trail of crumbs, and two sets of footprints. One is big. The other is very small, and has jumped in every puddle."
+    },
+    {
+     "set": {
+      "inc.larder.clue1": true
+     }
+    },
+    {
+     "add": {
+      "inc.larder.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.larder.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.larder.n": 3
+        }
+       },
+       "then": [
+        {
+         "set": {
+          "quest.inc-larder.2": true
+         }
+        },
+        {
+         "toast": "The trail goes down to the cove."
+        }
+       ],
+       "else": [
+        {
+         "toast": "Clues: 2 of 3"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Clues: 1 of 3"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.1"
+    ],
+    "not": [
+     "quest.inc-larder.end",
+     "inc.larder.clue1"
+    ]
+   },
+   "name": "Crumbs"
+  },
+  {
+   "id": "inc-clue2",
+   "map": "gl-in-hq-cottage",
+   "x": 7,
+   "y": 5,
+   "look": "inc-tin",
+   "talk": [
+    {
+     "say": "",
+     "text": "Nan's biscuit tin. Four biscuits have gone. In their place there's a button, and a scrap of paper that says SORRY."
+    },
+    {
+     "set": {
+      "inc.larder.clue2": true
+     }
+    },
+    {
+     "add": {
+      "inc.larder.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.larder.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.larder.n": 3
+        }
+       },
+       "then": [
+        {
+         "set": {
+          "quest.inc-larder.2": true
+         }
+        },
+        {
+         "toast": "The trail goes down to the cove."
+        }
+       ],
+       "else": [
+        {
+         "toast": "Clues: 2 of 3"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Clues: 1 of 3"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.1"
+    ],
+    "not": [
+     "quest.inc-larder.end",
+     "inc.larder.clue2"
+    ]
+   },
+   "name": "Nan's biscuit tin"
+  },
+  {
+   "id": "inc-clue3",
+   "map": "gl-in-hq-cellar",
+   "x": 5,
+   "y": 3,
+   "look": "inc-blanket",
+   "talk": [
+    {
+     "say": "",
+     "text": "Somebody has slept down here. One blanket, for two. One loaf, cut in half, and only the small half has been eaten."
+    },
+    {
+     "set": {
+      "inc.larder.clue3": true
+     }
+    },
+    {
+     "add": {
+      "inc.larder.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.larder.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.larder.n": 3
+        }
+       },
+       "then": [
+        {
+         "set": {
+          "quest.inc-larder.2": true
+         }
+        },
+        {
+         "toast": "The trail goes down to the cove."
+        }
+       ],
+       "else": [
+        {
+         "toast": "Clues: 2 of 3"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Clues: 1 of 3"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.1"
+    ],
+    "not": [
+     "quest.inc-larder.end",
+     "inc.larder.clue3"
+    ]
+   },
+   "name": "A blanket"
+  },
+  {
+   "id": "inc-joss",
+   "map": "gl-hq-cove",
+   "x": 9,
+   "y": 6,
+   "look": "inc-joss",
+   "talk": [
+    {
+     "run": "inc.larder.meet"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.1",
+     "quest.inc-larder.2"
+    ],
+    "not": [
+     "quest.inc-larder.end"
+    ]
+   },
+   "name": "A man by the cliff"
+  },
+  {
+   "id": "inc-elsie",
+   "map": "gl-hq-cove",
+   "x": 8,
+   "y": 6,
+   "look": "inc-elsie",
+   "talk": [
+    {
+     "say": "elsie",
+     "text": "\"I've got a bucket. It's my cheese bucket.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.1",
+     "quest.inc-larder.2"
+    ],
+    "not": [
+     "quest.inc-larder.end"
+    ]
+   },
+   "name": "A little girl"
+  },
+  {
+   "id": "inc-pettifer-after",
+   "map": "gl-lighthouse",
+   "x": 10,
+   "y": 13,
+   "look": "inc-pettifer",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.larder.before"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "inc.larder.job"
+       },
+       "then": [
+        {
+         "say": "pettifer",
+         "text": "\"He's asked me to be godmother to a horse. I said yes. I don't know what it involves.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "pettifer",
+         "text": "\"A milk cart came this morning. There was no bill. The driver said to tell the boy with the dog that it's for the cave.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.larder.later"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "inc.larder.job"
+         },
+         "then": [
+          {
+           "say": "pettifer",
+           "text": "\"He's put the cheeses in order of smell. It's the cleverest thing I've ever seen. I'm still cross.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "pettifer",
+           "text": "\"I've been leaving a cheese out at night, just in case. Nobody comes for it. I don't like that as much as I thought I would.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "inc.larder.job"
+         },
+         "then": [
+          {
+           "say": "pettifer",
+           "text": "\"So THAT'S how you get a job here? I filled in a form, Lee. I filled it in three times. It wanted to know my shoe size.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "pettifer",
+           "text": "\"Rules are rules. I did give the little one my lunch. That isn't a rule. That's a sandwich.\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-larder.end"
+    ]
+   },
+   "name": "Miss Pettifer"
+  },
+  {
+   "id": "inc-joss-after",
+   "map": "gl-lighthouse",
+   "x": 11,
+   "y": 14,
+   "look": "inc-joss",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.larder.before"
+     },
+     "then": [
+      {
+       "say": "joss",
+       "text": "\"I've got my milk round back, every village on the road. The first churn always comes here.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.larder.later"
+       },
+       "then": [
+        {
+         "say": "joss",
+         "text": "\"I've paid for the biscuits as well. Nan gave me my button back. She'd sewn it on to a new coat.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "joss",
+         "text": "\"I've counted the cheeses twice. There are nine. There'll be nine tomorrow, too.\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.larder.job"
+    ]
+   },
+   "name": "Joss Tarrow"
+  },
+  {
+   "id": "inc-elsie-after",
+   "map": "gl-lighthouse",
+   "x": 12,
+   "y": 15,
+   "look": "inc-elsie",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.larder.before"
+     },
+     "then": [
+      {
+       "say": "elsie",
+       "text": "\"I'm not scared of the dark. I lived in a cave. I told everybody that, when the lamp went out, and then I held their hands.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.larder.later"
+       },
+       "then": [
+        {
+         "say": "elsie",
+         "text": "\"I've got my own bed! It hasn't even got any crabs in it.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "elsie",
+         "text": "\"Dad says we live here now. Is there still cheese?\""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.larder.job"
+    ]
+   },
+   "name": "Elsie"
+  },
+  {
+   "id": "inc-list",
+   "map": "gl-lighthouse",
+   "x": 11,
+   "y": 14,
+   "look": "inc-list",
+   "talk": [
+    {
+     "say": "",
+     "text": "ONE CHEESE, PAID. ONE LOAF, PAID. FOUR BISCUITS, PAID. ONE JAR OF JAM. NO, TWO, I'VE ASKED HER. PAID. THANK YOU FOR THE SUPPER. J. TARROW."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.larder.firm",
+     "inc.larder.later"
+    ]
+   },
+   "name": "A list, pinned up"
+  },
+  {
+   "id": "inc-homeboard",
+   "map": "gl-lighthouse",
+   "x": 17,
+   "y": 8,
+   "look": "inc-homeboard",
+   "talk": [
+    {
+     "if": {
+      "flag": "inc.spoon.later"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "WHO'S HOME: every hook is full. Somebody has added CHARLEE, twice, in case he goes out and comes back."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "WHO'S HOME. There's a hook for everybody at the lighthouse. Lee's is at the top."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.spoon.board"
+    ]
+   },
+   "name": "Who's home"
+  },
+  {
+   "id": "inc-notice",
+   "map": "gl-lighthouse",
+   "x": 17,
+   "y": 8,
+   "look": "inc-notice",
+   "talk": [
+    {
+     "if": {
+      "flag": "inc.spoon.meeting"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "MEETING TONIGHT. SUBJECT: MORE MEETINGS. PLEASE BRING YOUR OWN SPOON."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "THE MAYOR'S MEETING WILL NOW BE HELD IN A WHISPER. PLEASE LEAN IN."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-spoon.end"
+    ],
+    "not": [
+     "inc.spoon.board"
+    ]
+   },
+   "name": "A notice"
   },
   {
    "id": "rift-bodge",
@@ -102184,8 +108136,93 @@
    ],
    "do": [
     {
-     "say": "",
-     "text": "Nan's cottage. It smells of toast and old books. Her kettle is already on."
+     "if": {
+      "stage": [
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69",
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "if": {
+        "not": "hq.cottage.in"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "Nan's cottage. It smells of toast and old books. Her kettle is already on."
+        },
+        {
+         "set": {
+          "hq.cottage.in": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-in-hq-cottage",
+        "x": 5,
+        "y": 6,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Nan's cottage. It smells of toast and old books. Her kettle is already on."
+      }
+     ]
     }
    ]
   },
@@ -121394,6 +127431,257 @@
      }
     }
    ]
+  },
+  {
+   "map": "gl-in-hq-cottage",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lighthouse",
+      "x": 12,
+      "y": 6,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "at": [
+    12,
+    5
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": [
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69",
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "if": {
+        "not": "hq.cottage.in"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "Nan's cottage. It smells of toast and old books. Her kettle is already on."
+        },
+        {
+         "set": {
+          "hq.cottage.in": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-in-hq-cottage",
+        "x": 5,
+        "y": 6,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Nan's cottage. It smells of toast and old books. Her kettle is already on."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hq-workshop",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lighthouse",
+      "x": 25,
+      "y": 10,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hq-kennel",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lighthouse",
+      "x": 5,
+      "y": 14,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hq-hall",
+   "at": [
+    6,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lighthouse",
+      "x": 14,
+      "y": 15,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hq-garden",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lighthouse",
+      "x": 22,
+      "y": 5,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hq-cellar",
+   "at": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lamproom",
+      "x": 9,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hq-cellar",
+   "at": [
+    5,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-hq-cove",
+      "x": 12,
+      "y": 5,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hq-cove",
+   "at": [
+    12,
+    4
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-hq-cellar",
+      "x": 5,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hq-cove",
+   "at": [
+    13,
+    4
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-hq-cellar",
+      "x": 5,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
   }
  ],
  "zones": [
@@ -126163,6 +132451,1453 @@
    "do": [
     {
      "run": "mw.finale"
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g70",
+     "g71",
+     "g72",
+     "g73",
+     "g74",
+     "g75",
+     "g76",
+     "g77",
+     "g78",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "quest.inc-perrin.1",
+    "not": "quest.inc-perrin.end"
+   },
+   "do": [
+    {
+     "set": {
+      "inc.perrin": "gone",
+      "inc.perrin.gone": true,
+      "quest.inc-perrin.end": true,
+      "inc.on": false
+     }
+    },
+    {
+     "mark": "inc.perrin.at"
+    },
+    {
+     "if": {
+      "stage": [
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69"
+      ]
+     },
+     "then": [
+      {
+       "set": {
+        "inc.perrin.before": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    15,
+    10,
+    17,
+    15
+   ],
+   "when": {
+    "stage": [
+     "g36"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger",
+     "riftScene.clanghammer"
+    ],
+    "not": "inc.on"
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": [
+              {
+               "if": {
+                "sameStage": "inc.last"
+               },
+               "then": [],
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.marisol"
+                  ],
+                  "not": [
+                   "quest.inc-perrin.1"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "quest.inc-perrin.1": true,
+                    "inc.on": true
+                   }
+                  },
+                  {
+                   "mark": "inc.last"
+                  },
+                  {
+                   "mood": "tension"
+                  },
+                  {
+                   "sfx": "wind"
+                  },
+                  {
+                   "say": "",
+                   "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
+                  },
+                  {
+                   "look": {
+                    "x": 6,
+                    "y": 7
+                   }
+                  },
+                  {
+                   "say": "",
+                   "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
+                  },
+                  {
+                   "toast": "Go down the trapdoor in the lamp room, to the cove."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "hq.kennel1"
+                    ],
+                    "not": [
+                     "quest.inc-escape.1"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-escape.1": true,
+                      "inc.on": true
+                     }
+                    },
+                    {
+                     "mark": "inc.last"
+                    },
+                    {
+                     "sfx": "hop"
+                    },
+                    {
+                     "look": {
+                      "x": 6,
+                      "y": 13
+                     }
+                    },
+                    {
+                     "say": "",
+                     "text": "The kennel door is wide open. The kennel door is never open."
+                    },
+                    {
+                     "say": "",
+                     "text": "Something small and round goes past at great speed, wearing a flower pot."
+                    },
+                    {
+                     "toast": "The critters are out! Marnie is outside the kennel."
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": [
+                       "chair.snooze"
+                      ],
+                      "not": [
+                       "quest.inc-larder.1"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "quest.inc-larder.1": true,
+                        "inc.on": true
+                       }
+                      },
+                      {
+                       "mark": "inc.last"
+                      },
+                      {
+                       "say": "",
+                       "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+                      },
+                      {
+                       "look": {
+                        "x": 10,
+                        "y": 13
+                       }
+                      },
+                      {
+                       "toast": "Miss Pettifer, by the stores, would like a word."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": [
+                         "chair.snooze",
+                         "chair.mayor"
+                        ],
+                        "not": [
+                         "quest.inc-spoon.1",
+                         "kd.broken.clanghammer",
+                         "kd.broken.puddlebrook"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "quest.inc-spoon.1": true,
+                          "inc.on": true
+                         }
+                        },
+                        {
+                         "mark": "inc.last"
+                        },
+                        {
+                         "sfx": "clank"
+                        },
+                        {
+                         "look": {
+                          "x": 16,
+                          "y": 8
+                         }
+                        },
+                        {
+                         "say": "",
+                         "text": "There's a row going on up on the headland. It seems to be about a spoon."
+                        },
+                        {
+                         "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    15,
+    10,
+    17,
+    15
+   ],
+   "when": {
+    "stage": [
+     "g60"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger",
+     "riftScene.emberglen"
+    ],
+    "not": "inc.on"
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": [
+              {
+               "if": {
+                "sameStage": "inc.last"
+               },
+               "then": [],
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.marisol"
+                  ],
+                  "not": [
+                   "quest.inc-perrin.1"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "quest.inc-perrin.1": true,
+                    "inc.on": true
+                   }
+                  },
+                  {
+                   "mark": "inc.last"
+                  },
+                  {
+                   "mood": "tension"
+                  },
+                  {
+                   "sfx": "wind"
+                  },
+                  {
+                   "say": "",
+                   "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
+                  },
+                  {
+                   "look": {
+                    "x": 6,
+                    "y": 7
+                   }
+                  },
+                  {
+                   "say": "",
+                   "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
+                  },
+                  {
+                   "toast": "Go down the trapdoor in the lamp room, to the cove."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "hq.kennel1"
+                    ],
+                    "not": [
+                     "quest.inc-escape.1"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-escape.1": true,
+                      "inc.on": true
+                     }
+                    },
+                    {
+                     "mark": "inc.last"
+                    },
+                    {
+                     "sfx": "hop"
+                    },
+                    {
+                     "look": {
+                      "x": 6,
+                      "y": 13
+                     }
+                    },
+                    {
+                     "say": "",
+                     "text": "The kennel door is wide open. The kennel door is never open."
+                    },
+                    {
+                     "say": "",
+                     "text": "Something small and round goes past at great speed, wearing a flower pot."
+                    },
+                    {
+                     "toast": "The critters are out! Marnie is outside the kennel."
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": [
+                       "chair.snooze"
+                      ],
+                      "not": [
+                       "quest.inc-larder.1"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "quest.inc-larder.1": true,
+                        "inc.on": true
+                       }
+                      },
+                      {
+                       "mark": "inc.last"
+                      },
+                      {
+                       "say": "",
+                       "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+                      },
+                      {
+                       "look": {
+                        "x": 10,
+                        "y": 13
+                       }
+                      },
+                      {
+                       "toast": "Miss Pettifer, by the stores, would like a word."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": [
+                         "chair.snooze",
+                         "chair.mayor"
+                        ],
+                        "not": [
+                         "quest.inc-spoon.1",
+                         "kd.broken.clanghammer",
+                         "kd.broken.puddlebrook"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "quest.inc-spoon.1": true,
+                          "inc.on": true
+                         }
+                        },
+                        {
+                         "mark": "inc.last"
+                        },
+                        {
+                         "sfx": "clank"
+                        },
+                        {
+                         "look": {
+                          "x": 16,
+                          "y": 8
+                         }
+                        },
+                        {
+                         "say": "",
+                         "text": "There's a row going on up on the headland. It seems to be about a spoon."
+                        },
+                        {
+                         "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    15,
+    10,
+    17,
+    15
+   ],
+   "when": {
+    "stage": [
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger"
+    ],
+    "not": "inc.on"
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": [
+              {
+               "if": {
+                "sameStage": "inc.last"
+               },
+               "then": [],
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.marisol"
+                  ],
+                  "not": [
+                   "quest.inc-perrin.1"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "quest.inc-perrin.1": true,
+                    "inc.on": true
+                   }
+                  },
+                  {
+                   "mark": "inc.last"
+                  },
+                  {
+                   "mood": "tension"
+                  },
+                  {
+                   "sfx": "wind"
+                  },
+                  {
+                   "say": "",
+                   "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
+                  },
+                  {
+                   "look": {
+                    "x": 6,
+                    "y": 7
+                   }
+                  },
+                  {
+                   "say": "",
+                   "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
+                  },
+                  {
+                   "toast": "Go down the trapdoor in the lamp room, to the cove."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "hq.kennel1"
+                    ],
+                    "not": [
+                     "quest.inc-escape.1"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-escape.1": true,
+                      "inc.on": true
+                     }
+                    },
+                    {
+                     "mark": "inc.last"
+                    },
+                    {
+                     "sfx": "hop"
+                    },
+                    {
+                     "look": {
+                      "x": 6,
+                      "y": 13
+                     }
+                    },
+                    {
+                     "say": "",
+                     "text": "The kennel door is wide open. The kennel door is never open."
+                    },
+                    {
+                     "say": "",
+                     "text": "Something small and round goes past at great speed, wearing a flower pot."
+                    },
+                    {
+                     "toast": "The critters are out! Marnie is outside the kennel."
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": [
+                       "chair.snooze"
+                      ],
+                      "not": [
+                       "quest.inc-larder.1"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "quest.inc-larder.1": true,
+                        "inc.on": true
+                       }
+                      },
+                      {
+                       "mark": "inc.last"
+                      },
+                      {
+                       "say": "",
+                       "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+                      },
+                      {
+                       "look": {
+                        "x": 10,
+                        "y": 13
+                       }
+                      },
+                      {
+                       "toast": "Miss Pettifer, by the stores, would like a word."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": [
+                         "chair.snooze",
+                         "chair.mayor"
+                        ],
+                        "not": [
+                         "quest.inc-spoon.1",
+                         "kd.broken.clanghammer",
+                         "kd.broken.puddlebrook"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "quest.inc-spoon.1": true,
+                          "inc.on": true
+                         }
+                        },
+                        {
+                         "mark": "inc.last"
+                        },
+                        {
+                         "sfx": "clank"
+                        },
+                        {
+                         "look": {
+                          "x": 16,
+                          "y": 8
+                         }
+                        },
+                        {
+                         "say": "",
+                         "text": "There's a row going on up on the headland. It seems to be about a spoon."
+                        },
+                        {
+                         "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    15,
+    10,
+    17,
+    15
+   ],
+   "when": {
+    "stage": [
+     "g110"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger"
+    ],
+    "not": "inc.on"
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": [
+              {
+               "if": {
+                "flag": [
+                 "hq.kennel1"
+                ],
+                "not": [
+                 "quest.inc-escape.1"
+                ]
+               },
+               "then": [
+                {
+                 "set": {
+                  "quest.inc-escape.1": true,
+                  "inc.on": true
+                 }
+                },
+                {
+                 "mark": "inc.last"
+                },
+                {
+                 "sfx": "hop"
+                },
+                {
+                 "look": {
+                  "x": 6,
+                  "y": 13
+                 }
+                },
+                {
+                 "say": "",
+                 "text": "The kennel door is wide open. The kennel door is never open."
+                },
+                {
+                 "say": "",
+                 "text": "Something small and round goes past at great speed, wearing a flower pot."
+                },
+                {
+                 "toast": "The critters are out! Marnie is outside the kennel."
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.snooze"
+                  ],
+                  "not": [
+                   "quest.inc-larder.1"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "quest.inc-larder.1": true,
+                    "inc.on": true
+                   }
+                  },
+                  {
+                   "mark": "inc.last"
+                  },
+                  {
+                   "say": "",
+                   "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+                  },
+                  {
+                   "look": {
+                    "x": 10,
+                    "y": 13
+                   }
+                  },
+                  {
+                   "toast": "Miss Pettifer, by the stores, would like a word."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "chair.snooze",
+                     "chair.mayor"
+                    ],
+                    "not": [
+                     "quest.inc-spoon.1",
+                     "kd.broken.clanghammer",
+                     "kd.broken.puddlebrook"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-spoon.1": true,
+                      "inc.on": true
+                     }
+                    },
+                    {
+                     "mark": "inc.last"
+                    },
+                    {
+                     "sfx": "clank"
+                    },
+                    {
+                     "look": {
+                      "x": 16,
+                      "y": 8
+                     }
+                    },
+                    {
+                     "say": "",
+                     "text": "There's a row going on up on the headland. It seems to be about a spoon."
+                    },
+                    {
+                     "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                    }
+                   ],
+                   "else": []
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "quest.inc-perrin.end",
+    "not": "inc.perrin.later"
+   },
+   "do": [
+    {
+     "if": {
+      "sameStage": "inc.perrin.at"
+     },
+     "then": [
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "inc.perrin.later": true
+         }
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "inc.perrin.later": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "quest.inc-escape.end",
+    "not": "inc.escape.later"
+   },
+   "do": [
+    {
+     "if": {
+      "sameStage": "inc.escape.at"
+     },
+     "then": [
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "inc.escape.later": true
+         }
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "inc.escape.later": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "quest.inc-larder.end",
+    "not": "inc.larder.later"
+   },
+   "do": [
+    {
+     "if": {
+      "sameStage": "inc.larder.at"
+     },
+     "then": [
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "inc.larder.later": true
+         }
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "inc.larder.later": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "quest.inc-spoon.end",
+    "not": "inc.spoon.later"
+   },
+   "do": [
+    {
+     "if": {
+      "sameStage": "inc.spoon.at"
+     },
+     "then": [
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "inc.spoon.later": true
+         }
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "inc.spoon.later": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -155362,6 +163097,1235 @@
      {
       "label": "Not yet",
       "do": []
+     }
+    ]
+   }
+  ],
+  "inc.perrin.meet": [
+   {
+    "if": {
+     "flag": "inc.perrin.met"
+    },
+    "then": [
+     {
+      "say": "perrin",
+      "text": "\"I'm still here. I didn't know where else to be.\""
+     }
+    ],
+    "else": [
+     {
+      "mood": "tension"
+     },
+     {
+      "set": {
+       "inc.perrin.met": true
+      }
+     },
+     {
+      "say": "",
+      "text": "A boy is sitting behind the rocks, wet through, in an Armada jersey. The colour has gone out of him, right to the ends of his fingers."
+     },
+     {
+      "say": "perrin",
+      "text": "\"Please don't shout. I'm not with them. I was, this morning.\""
+     },
+     {
+      "say": "perrin",
+      "text": "\"They were taking the fishing boats from a village. All of them, and it was all they had. I was meant to hold the rope. I let go of it.\""
+     },
+     {
+      "say": "perrin",
+      "text": "\"Then the storm came. I don't know if I fell in or jumped.\""
+     },
+     {
+      "say": "perrin",
+      "text": "\"I've been trying to think what colour our front door is, at home. I can't. I've been trying all day.\""
+     }
+    ]
+   },
+   {
+    "choose": "What does Lee do?",
+    "options": [
+     {
+      "label": "Bring him up to the lighthouse",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "",
+        "text": "Lee holds out a hand. It takes a long time. Then a cold grey one takes hold of it."
+       },
+       {
+        "say": "perrin",
+        "text": "\"They'll be angry that I'm gone. I don't think they'll know my name, though. Nobody ever asked it. It's Perrin.\""
+       },
+       {
+        "fade": "Up through the tunnel, slowly, to Nan's fire."
+       },
+       {
+        "set": {
+         "inc.perrin": "stay",
+         "inc.perrin.stay": true,
+         "quest.inc-perrin.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.perrin.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.perrin.before": true
+          }
+         }
+        ]
+       },
+       {
+        "goto": {
+         "map": "gl-in-hq-cottage",
+         "x": 3,
+         "y": 5,
+         "facing": "up"
+        }
+       },
+       {
+        "say": "perrin",
+        "text": "\"It's warm. I'd forgotten that it could be.\""
+       },
+       {
+        "toast": "Perrin is staying at the cottage."
+       }
+      ]
+     },
+     {
+      "label": "Send him home on Ami's boat, with food and a coat",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "",
+        "text": "Lee fetches bread, cheese and his own spare coat. It's too small. Perrin puts it on anyway, and does up every button."
+       },
+       {
+        "say": "perrin",
+        "text": "\"Nobody asked me what I wanted before. I want to go home. My name's Perrin. In case anybody comes looking.\""
+       },
+       {
+        "fade": "Captain Ami's boat slips out on the evening tide, close to the shore, with no lamp lit."
+       },
+       {
+        "set": {
+         "inc.perrin": "sent",
+         "inc.perrin.sent": true,
+         "quest.inc-perrin.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.perrin.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.perrin.before": true
+          }
+         }
+        ]
+       },
+       {
+        "goto": {
+         "map": "gl-hq-cove",
+         "x": 6,
+         "y": 8,
+         "facing": "left"
+        }
+       },
+       {
+        "say": "",
+        "text": "The beach is empty again. There's one grey glove on the sand."
+       },
+       {
+        "toast": "Perrin is on his way home."
+       }
+      ]
+     },
+     {
+      "label": "Ask what people up on the headland think first",
+      "do": [
+       {
+        "say": "perrin",
+        "text": "\"I'll wait. I'm good at waiting.\""
+       },
+       {
+        "toast": "Two people are talking about it, up on the headland."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "inc.escape.ask": [
+   {
+    "choose": "What does Lee say?",
+    "options": [
+     {
+      "label": "\"It was me. Sorry, Marnie.\"",
+      "do": [
+       {
+        "say": "marnie",
+        "text": "\"YOU? With your own hands? Well, well. Then you'll muck out the kennel, like anybody else would.\""
+       },
+       {
+        "fade": "An hour later, Lee knows a great deal more about straw."
+       },
+       {
+        "say": "minnow",
+        "text": "\"You didn't have to do that. Nobody's ever done that.\""
+       },
+       {
+        "set": {
+         "inc.escape": "covered",
+         "inc.escape.covered": true,
+         "quest.inc-escape.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.escape.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.escape.before": true
+          }
+         }
+        ]
+       },
+       {
+        "say": "",
+        "text": "She gives Lee the other half of the sandwich. It's cheese. It's a very good sandwich."
+       },
+       {
+        "add": {
+         "have.pasty": 1
+        }
+       },
+       {
+        "toast": "Found: Yard pasty"
+       }
+      ]
+     },
+     {
+      "label": "Say nothing, and look at Minnow",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "",
+        "text": "Nobody says anything. The sandwich gets smaller. Then it stops."
+       },
+       {
+        "say": "minnow",
+        "text": "\"It was me. I went to make a sandwich. I forgot the door, and then I was too frightened to say.\""
+       },
+       {
+        "say": "marnie",
+        "text": "\"Thank you. That's a harder thing to catch than a newt. You're still mucking out.\""
+       },
+       {
+        "say": "minnow",
+        "text": "\"I know.\""
+       },
+       {
+        "set": {
+         "inc.escape": "owned",
+         "inc.escape.owned": true,
+         "quest.inc-escape.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.escape.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.escape.before": true
+          }
+         }
+        ]
+       },
+       {
+        "say": "marnie",
+        "text": "\"And you, Lee. That was well herded. These are for you.\""
+       },
+       {
+        "add": {
+         "have.pasty": 1
+        }
+       },
+       {
+        "add": {
+         "have.salve": 1
+        }
+       },
+       {
+        "toast": "Found: Yard pasty and Honey salve"
+       }
+      ]
+     },
+     {
+      "label": "Blame the newt in the flower pot",
+      "do": [
+       {
+        "say": "marnie",
+        "text": "\"That newt can't reach the latch. I've seen it try. Have another go.\""
+       },
+       {
+        "run": "inc.escape.ask"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "inc.escape.marnie": [
+   {
+    "if": {
+     "flag": "quest.inc-escape.2"
+    },
+    "then": [
+     {
+      "say": "marnie",
+      "text": "\"All five, and the flower pot! Right. Now then. Which of you left my door open?\""
+     },
+     {
+      "say": "",
+      "text": "Minnow goes very pink. She's holding half a sandwich. She looks at Lee."
+     },
+     {
+      "run": "inc.escape.ask"
+     }
+    ],
+    "else": [
+     {
+      "say": "marnie",
+      "text": "\"They're OUT! All five of my lodgers! They're not lost, they're only being silly. There's nowhere for them to go but here.\""
+     },
+     {
+      "say": "marnie",
+      "text": "\"Two on the headland. The rest like it warm, or dark, or wet, so try Nan's fire, the cellar and the cove.\""
+     },
+     {
+      "toast": "Find the five critters. They're in no danger at all."
+     }
+    ]
+   }
+  ],
+  "inc.larder.pettifer": [
+   {
+    "if": {
+     "flag": "quest.inc-larder.2"
+    },
+    "then": [
+     {
+      "say": "pettifer",
+      "text": "\"Two of them? In the cove? Then be careful, Lee. Or be kind. I can never tell which one comes first.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "pettifer",
+      "text": "\"Eleven cheeses on Monday. Nine today. I'm only the assistant, but I can count to eleven.\""
+     },
+     {
+      "say": "pettifer",
+      "text": "\"It isn't the critters, they'd have left the rind. Look for clues, Lee. Out here, in Nan's kitchen, and down in that cellar.\""
+     }
+    ]
+   }
+  ],
+  "inc.larder.meet": [
+   {
+    "if": {
+     "flag": "inc.larder.met"
+    },
+    "then": [
+     {
+      "say": "joss",
+      "text": "\"We're still here. I said that we would be.\""
+     }
+    ],
+    "else": [
+     {
+      "set": {
+       "inc.larder.met": true
+      }
+     },
+     {
+      "say": "",
+      "text": "A man gets up fast, and stands in front of a little girl. She has jam all round her mouth."
+     },
+     {
+      "say": "joss",
+      "text": "\"It was me. All of it. She doesn't know. She thinks that we're on holiday.\""
+     },
+     {
+      "say": "elsie",
+      "text": "\"We ARE on holiday. We live in a cave, and there's cheese.\""
+     },
+     {
+      "say": "joss",
+      "text": "\"I'm Joss. I had a cart, and a milk round, all the way to Greyford. Then the grey ships shut the road, and nobody wanted a man with no road.\""
+     },
+     {
+      "say": "joss",
+      "text": "\"I was going to pay it all back. I know that's what everybody says.\""
+     }
+    ]
+   },
+   {
+    "choose": "What does Lee say?",
+    "options": [
+     {
+      "label": "Offer him a job in the stores, and a fair share",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "joss",
+        "text": "\"A job? A real one? With a hat?\""
+       },
+       {
+        "say": "elsie",
+        "text": "\"Is the holiday over?\""
+       },
+       {
+        "say": "joss",
+        "text": "\"No, love. It's just got a lot better.\""
+       },
+       {
+        "set": {
+         "inc.larder": "job",
+         "inc.larder.job": true,
+         "quest.inc-larder.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.larder.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.larder.before": true
+          }
+         }
+        ]
+       },
+       {
+        "toast": "Joss works in the stores now. He and Elsie have a room on the headland."
+       }
+      ]
+     },
+     {
+      "label": "It has to stop, and he has to pay it back",
+      "do": [
+       {
+        "say": "joss",
+        "text": "\"That's fair. It's more than fair. You could have shouted.\""
+       },
+       {
+        "say": "",
+        "text": "Joss writes it all down, even the crusts. Lee makes sure that they both get a hot supper, and Hobb's bakery in Puddlebrook could use a carter."
+       },
+       {
+        "say": "elsie",
+        "text": "\"Bye, cave! Bye, cheese!\""
+       },
+       {
+        "set": {
+         "inc.larder": "firm",
+         "inc.larder.firm": true,
+         "quest.inc-larder.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.larder.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.larder.before": true
+          }
+         }
+        ]
+       },
+       {
+        "toast": "Joss and Elsie have gone to find work in Puddlebrook."
+       }
+      ]
+     },
+     {
+      "label": "Go away and think about it",
+      "do": [
+       {
+        "say": "joss",
+        "text": "\"Take as long as you like. We're not going anywhere. That's rather the trouble.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "inc.spoon.snooze": [
+   {
+    "if": {
+     "flag": "inc.spoon.s"
+    },
+    "then": [
+     {
+      "say": "snooze",
+      "text": "\"Thirty-nine, Lee. I've counted again.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "snooze",
+      "text": "\"Forty spoons. I count them every night. Last night there were thirty-nine, and I know exactly who's got the other one.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "inc.spoon.s": true
+    }
+   },
+   {
+    "if": {
+     "flag": "inc.spoon.m",
+     "not": "quest.inc-spoon.2"
+    },
+    "then": [
+     {
+      "set": {
+       "quest.inc-spoon.2": true
+      }
+     },
+     {
+      "toast": "Both of them want Lee to settle it."
+     }
+    ]
+   },
+   {
+    "choose": "What does Lee say?",
+    "options": [
+     {
+      "label": "It's only a spoon",
+      "do": [
+       {
+        "say": "snooze",
+        "text": "\"That's what HE said.\""
+       }
+      ]
+     },
+     {
+      "label": "I'll get you another spoon",
+      "do": [
+       {
+        "say": "snooze",
+        "text": "\"I don't want another spoon. Then I'd have forty, and it would be a lie.\""
+       }
+      ]
+     },
+     {
+      "label": "What happens when you've counted them?",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "snooze",
+        "text": "\"One spoon each, Lee. If they're all back in the drawer at night, then everybody came home and had their supper.\""
+       },
+       {
+        "say": "snooze",
+        "text": "\"The night that the ships came to Clanghammer, I had eleven left over. I sat there with the drawer open till they'd all walked in. I've counted ever since.\""
+       },
+       {
+        "set": {
+         "inc.spoon.why1": true
+        }
+       }
+      ]
+     },
+     {
+      "label": "I'm ready to settle this",
+      "do": [
+       {
+        "run": "inc.spoon.settle"
+       }
+      ],
+      "when": {
+       "flag": "quest.inc-spoon.2"
+      }
+     }
+    ]
+   }
+  ],
+  "inc.spoon.mayor": [
+   {
+    "if": {
+     "flag": "inc.spoon.m"
+    },
+    "then": [
+     {
+      "say": "mayor",
+      "text": "\"I stand by my spoon!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "mayor",
+      "text": "\"It was a perfectly good spoon, and I needed something to bang on the table! I was calling a MEETING!\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "inc.spoon.m": true
+    }
+   },
+   {
+    "if": {
+     "flag": "inc.spoon.s",
+     "not": "quest.inc-spoon.2"
+    },
+    "then": [
+     {
+      "set": {
+       "quest.inc-spoon.2": true
+      }
+     },
+     {
+      "toast": "Both of them want Lee to settle it."
+     }
+    ]
+   },
+   {
+    "choose": "What does Lee say?",
+    "options": [
+     {
+      "label": "Couldn't you just shout?",
+      "do": [
+       {
+        "say": "mayor",
+        "text": "\"I DID shout. I ALWAYS shout.\""
+       }
+      ]
+     },
+     {
+      "label": "Give it back, please",
+      "do": [
+       {
+        "say": "mayor",
+        "text": "\"I shall give it back when she stops calling me a cutlery burglar!\""
+       }
+      ]
+     },
+     {
+      "label": "Who came to the meeting?",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "mayor",
+        "text": "\"Ah. Well. Nobody, as it happens.\""
+       },
+       {
+        "say": "mayor",
+        "text": "\"In Puddlebrook I'd bang a spoon and the whole square would come. Everybody here is so busy, and so brave. I only wanted to be some use to somebody.\""
+       },
+       {
+        "set": {
+         "inc.spoon.why2": true
+        }
+       }
+      ]
+     },
+     {
+      "label": "I'm ready to settle this",
+      "do": [
+       {
+        "run": "inc.spoon.settle"
+       }
+      ],
+      "when": {
+       "flag": "quest.inc-spoon.2"
+      }
+     }
+    ]
+   }
+  ],
+  "inc.spoon.settle": [
+   {
+    "choose": "How does Lee settle it?",
+    "options": [
+     {
+      "label": "Snooze is right. The spoon goes back",
+      "do": [
+       {
+        "say": "snooze",
+        "text": "\"Forty. Thank you. That's all I wanted.\""
+       },
+       {
+        "say": "mayor",
+        "text": "\"Quite right. A rule is a rule. I'll hold my meetings... quietly.\""
+       },
+       {
+        "set": {
+         "inc.spoon": "drawer",
+         "inc.spoon.drawer": true,
+         "quest.inc-spoon.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.spoon.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.spoon.before": true
+          }
+         }
+        ]
+       },
+       {
+        "toast": "The spoon is back in its drawer."
+       }
+      ]
+     },
+     {
+      "label": "The Mayor is right. He can keep the spoon",
+      "do": [
+       {
+        "say": "mayor",
+        "text": "\"SPLENDID! Meeting at six! Bring a chair!\""
+       },
+       {
+        "say": "snooze",
+        "text": "\"Thirty-nine, then. I'll just lie there and wonder. I do that anyway.\""
+       },
+       {
+        "set": {
+         "inc.spoon": "meeting",
+         "inc.spoon.meeting": true,
+         "quest.inc-spoon.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.spoon.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.spoon.before": true
+          }
+         }
+        ]
+       },
+       {
+        "toast": "The Mayor keeps the spoon."
+       }
+      ]
+     },
+     {
+      "label": "One of you counts. One of you calls. Do it together",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "mayor",
+        "text": "\"You want to know who's home. And I... could READ IT OUT! Every night! LOUDLY!\""
+       },
+       {
+        "say": "snooze",
+        "text": "\"Every name?\""
+       },
+       {
+        "say": "mayor",
+        "text": "\"EVERY name!\""
+       },
+       {
+        "say": "",
+        "text": "By teatime there's a board outside, with a hook for everybody. At sundown the Mayor reads it out, and each time somebody shouts \"Here!\", Snooze hangs up a name."
+       },
+       {
+        "say": "snooze",
+        "text": "\"All home.\""
+       },
+       {
+        "say": "mayor",
+        "text": "\"ALL HOME!\""
+       },
+       {
+        "set": {
+         "inc.spoon": "board",
+         "inc.spoon.board": true,
+         "quest.inc-spoon.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.spoon.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.spoon.before": true
+          }
+         }
+        ]
+       },
+       {
+        "toast": "Nobody can remember what happened to the spoon."
+       }
+      ],
+      "when": {
+       "flag": [
+        "inc.spoon.why1",
+        "inc.spoon.why2"
+       ]
+      }
+     },
+     {
+      "label": "Not yet",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "inc.spoon.snooze2": [
+   {
+    "if": {
+     "flag": "inc.spoon.board"
+    },
+    "then": [
+     {
+      "say": "snooze",
+      "text": "\"The night the lamp went out, he read that list in the pitch dark. Every single name shouted back. I very nearly nodded off.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "inc.spoon.meeting"
+      },
+      "then": [
+       {
+        "say": "snooze",
+        "text": "\"I carved a new fortieth spoon out of a chair leg. It isn't the same. But it's been a comfort.\""
+       }
+      ],
+      "else": [
+       {
+        "say": "snooze",
+        "text": "\"He never touched the spoons again. I left one out for him once. He didn't notice. I was a bit sorry.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "inc.spoon.mayor2": [
+   {
+    "if": {
+     "flag": "inc.spoon.board"
+    },
+    "then": [
+     {
+      "say": "mayor",
+      "text": "\"I read that list in the dark, you know, the night the lamp went out. It's the best speech I ever made. It was only names.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "inc.spoon.meeting"
+      },
+      "then": [
+       {
+        "say": "mayor",
+        "text": "\"Somebody came to my last meeting! Mr Pottle! He was lost, but he stayed!\""
+       }
+      ],
+      "else": [
+       {
+        "say": "mayor",
+        "text": "\"When the lamp went out I banged two saucepan lids together. They ALL came to that one.\""
+       }
+      ]
      }
     ]
    }

@@ -143,5 +143,11 @@
  "gl-in-tidewhistle-stars": "tide",
  "gl-in-tidewhistle-limpets": "tide",
  "gl-in-tidewhistle-potter": "tide",
- "gl-in-tidewhistle-tip": "tide"
+ "gl-in-tidewhistle-tip": "tide",
+ "gl-in-hq-cottage": "puddle",
+ "gl-in-hq-workshop": "tide",
+ "gl-in-hq-kennel": "tide",
+ "gl-in-hq-hall": "tide",
+ "gl-in-hq-garden": "tide",
+ "gl-in-hq-cellar": "tide"
 }

@@ -1151,5 +1151,40 @@
    "Help Bramblebeard to see."
   ],
   "city": true
+ },
+ "inc-perrin": {
+  "name": "Somebody in the cove",
+  "where": "The old lighthouse",
+  "steps": [
+   "After the storm, Charlee heard something down below. Take the trapdoor in the lamp room, and go through the cellar to the cove."
+  ],
+  "city": true
+ },
+ "inc-escape": {
+  "name": "The great kennel escape",
+  "where": "The old lighthouse",
+  "steps": [
+   "Five of the kennel's lodgers are out: two on the headland, one in Nan's cottage, one in the cellar and one in the cove.",
+   "All five are home. Go and see Marnie, outside the kennel."
+  ],
+  "city": true
+ },
+ "inc-larder": {
+  "name": "The larder thief",
+  "where": "The old lighthouse",
+  "steps": [
+   "Food keeps going from the stores. Look for clues by the stores, in Nan's cottage, and in the cellar under the lamp room.",
+   "Two people are living down in the cove. Go and see."
+  ],
+  "city": true
+ },
+ "inc-spoon": {
+  "name": "A spoon",
+  "where": "The old lighthouse",
+  "steps": [
+   "Forewoman Snooze and Mayor Pennyworth have fallen out over a spoon. Hear what each of them has to say.",
+   "Snooze and the Mayor want Lee to settle it. Talk to either of them again. You can ask them more first."
+  ],
+  "city": true
  }
 }

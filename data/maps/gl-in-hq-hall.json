@@ -1,0 +1,38 @@
+{
+ "id": "gl-in-hq-hall",
+ "name": "The council hall",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "#############",
+  "#_____ss____#",
+  "#xx___ss____#",
+  "#___________#",
+  "#xx__ttt__xx#",
+  "#___________#",
+  "#___________#",
+  "#m_________m#",
+  "######e######"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 6,
+   "y": 7
+  }
+ ]
+}

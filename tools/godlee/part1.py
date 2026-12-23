@@ -816,6 +816,7 @@ import quests; quests.add(globals())  # favours asked by district recruits, and 
 cities.finish(globals())
 company.add(globals())  # recruits: join cards, party, army and lighthouse jobs
 hq.add(globals())  # the lighthouse works: buildings paid for with coin and recruits
+import hqrooms; hqrooms.add(globals())  # the rooms inside them
 import rifts; rifts.add(globals())  # rifts with allies: envoys at the lighthouse, cold words if Lee marches on a friend, ending changes
 # nobody is up in the square and down in the harbour at the same time (the first days)
 for _id, _up in (("hb-salt", ("g1", "g2", "g3")), ("hb-mo", ("g1", "g2", "g3", "g8", "g9", "g10")), ("hb-pottle", ("g1", "g2", "g3", "g8", "g9"))):
