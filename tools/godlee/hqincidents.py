@@ -33,7 +33,7 @@ class Incidents:
     def begin(I, id, name, steps, scene, needs=(), late=True, where="The old lighthouse", block=()):
         """scene: what happens as it starts. steps: what the notebook says to do. needs: flags that must be on."""
         sett = I.G["sett"]; I.favours[f"inc-{id}"] = dict(name=name, where=where, steps=steps, city=True)
-        I.all.append((id, needs, late, block, [sett(**{f"quest.inc-{id}.1": True, "inc.on": True, "inc.note": False, "inc.note2": False, f"quest.inc-{id}-note.1": False, f"quest.inc-{id}-note.2": False}), I.G["iff"]({"sameStage": "inc.last"}, [{"mark": "inc.last2"}]), {"mark": "inc.last"}, *scene]))
+        I.all.append((id, needs, late, block, [sett(**{f"quest.inc-{id}.1": True, "inc.on": True, "inc.note": False, f"quest.inc-{id}-note.1": False}), I.G["iff"]({"not": "inc.lift.from"}, [sett(**{"inc.lift": False})]), I.G["iff"]({"sameStage": "inc.last"}, [{"mark": "inc.last2"}]), {"mark": "inc.last"}, *scene]))
     def end(I, id, chose): return [I.G["sett"](**{f"inc.{id}": chose, f"inc.{id}.{chose}": True, f"quest.inc-{id}.end": True, "inc.on": False}), {"mark": f"inc.{id}.at"}, I.G["iff"]({"stage": WINDOW}, [I.G["sett"](**{f"inc.{id}.before": True})])]
     def finish(I):
         for a in I.C.actors: assert not a["id"].startswith("inc-") or a["look"] == "glint" or a["look"] in FOLK, (a["id"], a["look"])
@@ -56,18 +56,27 @@ class Incidents:
         p = os.path.join(cities.DATA, "godlee", "favours.json"); d = json.load(open(p)); d.update(I.favours)
         with open(p, "w") as f: json.dump(d, f, indent=1); f.write("\n")
     def nudge(I, free):
-        """A gull with a note from Nan, once for each incident, one at a time, and how to get home on the Quests page: by Ami's boat, or until there's a dock, how to get one."""
-        iff, sett, n, toast = (I.G[k] for k in ("iff", "sett", "n", "toast")); out = []; zones = I.G["zones"]
+        """A gull with a note from Nan, once for each incident, one at a time. He can always go: by the boat from Ami's dock or, until that is built, she comes to
+        fetch him for this one errand (inc.lift), waits at the jetty (inc.lift.from: the town he came from) for as long as it takes, and brings him back."""
+        iff, sett, n, toast, say, choose, opt, fade, goto, actor = (I.G[k] for k in ("iff", "sett", "n", "toast", "say", "choose", "opt", "fade", "goto", "actor")); out = []; zones = I.G["zones"]; home = I.favours[f"inc-{I.all[0][0]}"]["where"]
         for id, needs, _l, block, _do in reversed(I.all):
-            q = f"quest.inc-{id}-note"; out = [iff({**({"flag": list(needs)} if needs else {}), "not": [f"quest.inc-{id}.1", f"inc.{id}.told", *block]}, [sett(**{f"inc.{id}.told": True, "inc.note": True, f"{q}.1": True}), iff({"flag": "hq.dock1"}, [sett(**{f"{q}.2": True})]),
-                n("A gull lands on Lee's hat, coughs politely, and holds out a note."), n(NOTES[id]), toast("How to get home is on the Quests page. There's no hurry.")], out)]
-            I.favours[f"inc-{id}-note"] = dict(name="A note from Nan", where=I.favours[f"inc-{id}"]["where"], city=True, steps=["Something's up at the lighthouse. The story will bring you home by and by. To go sooner, build Ami's dock in Nan's ledger, and her boat will fetch you.",
-                "Something's up at the lighthouse. Captain Ami's boat will take you home. It's waiting where you first came into each big town. There's no hurry."])
-        for m, areas in TOWNS.items():  # where the story takes him
-            for area in areas: zones.append({"map": m, "area": area, "when": {"stage": QUIET, "flag": ["chair.nan", "tut.ledger"], "not": ["inc.on", "inc.note"]}, "do": free([iff({"sameStage": "inc.last"}, [], out)])})
-            zones.append({"map": m, "area": [0, 0, 200, 200], "when": {"flag": ["inc.note", "hq.dock1"], "not": "inc.note2"}, "do": [sett(**{"inc.note2": True}), *[iff({"flag": f"quest.inc-{id}-note.1"}, [sett(**{f"quest.inc-{id}-note.2": True})]) for id, *_ in I.all]]})
-        # from visiting day on, an old note is put away
-        zones.append({"map": LH, "area": [0, 0, 200, 200], "when": {"stage": hq.stages(70, 110), "flag": "inc.note"}, "do": [sett(**{"inc.note": False, "inc.note2": False, **{f"quest.inc-{id}-note.{k}": False for id, *_ in I.all for k in (1, 2)}})]})
+            out = [iff({**({"flag": list(needs)} if needs else {}), "not": [f"quest.inc-{id}.1", f"inc.{id}.told", *block]}, [sett(**{f"inc.{id}.told": True, "inc.note": True, f"quest.inc-{id}-note.1": True}), iff({"not": "hq.dock1"}, [sett(**{"inc.lift": True})]),
+                n("A gull lands on Lee's hat, coughs politely, and holds out a note."), n(NOTES[id]), toast("Captain Ami can take you home and back. See the Quests page.")], out)]
+            I.favours[f"inc-{id}-note"] = dict(name="A note from Nan", where=home, city=True, steps=["Something's up at the lighthouse. Captain Ami will take you home, and bring you back again. Look for her, or for her boat, where you first came into town. There's no hurry."])
+        I.favours["inc-lift"] = dict(name="The way back", where=home, city=True, steps=["When you're ready to go back, Captain Ami's boat is waiting on the jetty. She'll wait for as long as you like."])
+        ami = {a: next(s for s in I.G["S"][a] if s.get("say") == "marisol") for a in ("hqDock", "hqDockBack")}; back = []  # only what she already says
+        for m, name, x, y, after in hq.DOCK:
+            if m not in TOWNS: continue
+            for area in TOWNS[m]: zones.append({"map": m, "area": area, "when": {"stage": QUIET, "flag": ["chair.nan", "chair.marisol", "tut.ledger"], "not": ["inc.on", "inc.note", "inc.lift"]}, "do": free([iff({"sameStage": "inc.last"}, [], out)])})
+            boat = next(a for a in I.G["actors"] if a["id"] == f"hq-boat-{m}")
+            I.G["actors"].append(actor(f"inc-lift-{m}", m, boat["x"], boat["y"], "marisol", [ami["hqDockBack"], choose("Sail home?", opt("Yes, back to the lighthouse", [sett(**{"inc.lift.from": m, "quest.inc-lift.1": True}), fade("Back across the water to the lighthouse."), goto(LH, 16, 17, "up"), toast("Captain Ami will wait on the jetty, to take you back.")]), opt("Not yet", []))],
+                {"stage": hq.HQ_STAGES, "flag": "inc.lift", "not": "hq.dock1"}, "Captain Ami"))  # herself, not a sparkle: a boat is hard to spot in a desert
+            # one errand, one lift: it's over once he is back and what the note was about is settled
+            back.append({**opt(f"Sail to {name}", [fade(f"Captain Ami's boat sails for {name}."), sett(**{"inc.lift.from": False, "quest.inc-lift.1": False}), iff({"not": ["inc.note", "inc.on"]}, [sett(**{"inc.lift": False})]), goto(m, x, y, "down")]), "when": {"stage": [s for s in hq.HQ_STAGES if int(s[1:]) >= after], "eq": {"inc.lift.from": m}}})
+        x, y = next(b[4] for b in hq.BUILDINGS if b[0] == "dock"); I.G["actors"].append(actor("inc-lift-home", LH, x, y, "glint", [ami["hqDock"], choose("Where should Ami's boat go?", *back, opt("Not now", []))], {"stage": hq.HQ_STAGES, "flag": "inc.lift.from", "not": "hq.dock1"}, "Ami's boat"))
+        # once there's a dock she's always there; and from visiting day on, an old note is put away
+        zones.append({"map": LH, "area": [0, 0, 200, 200], "when": {"flag": ["hq.dock1", "quest.inc-lift.1"]}, "do": [sett(**{"inc.lift": False, "inc.lift.from": False, "quest.inc-lift.1": False})]})
+        zones.append({"map": LH, "area": [0, 0, 200, 200], "when": {"stage": hq.stages(70, 110), "flag": "inc.note"}, "do": [sett(**{"inc.note": False, "inc.lift": False, **{f"quest.inc-{id}-note.1": False for id, *_ in I.all}})]})
 
 
 FOLK.update({"inc-perrin-grey": dict(of="ch-boy", faded=.92), "inc-perrin": dict(of="ch-boy", hue=-130, light=1.08), "inc-hobday": dict(of="mw-twig", hue=175), "inc-reddaway": dict(of="mw-nutter", hue=-60), "inc-yellowdoor": dict(made="yellowdoor", h=.8), "inc-bottle": dict(made="bottle", h=.55)})

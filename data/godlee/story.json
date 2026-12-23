@@ -105568,6 +105568,601 @@
    "name": "A notice"
   },
   {
+   "id": "inc-lift-gl-emberglen",
+   "map": "gl-emberglen",
+   "x": 17,
+   "y": 21,
+   "look": "marisol",
+   "talk": [
+    {
+     "say": "marisol",
+     "text": "\"Back to the lighthouse, mate?\""
+    },
+    {
+     "choose": "Sail home?",
+     "options": [
+      {
+       "label": "Yes, back to the lighthouse",
+       "do": [
+        {
+         "set": {
+          "inc.lift.from": "gl-emberglen",
+          "quest.inc-lift.1": true
+         }
+        },
+        {
+         "fade": "Back across the water to the lighthouse."
+        },
+        {
+         "goto": {
+          "map": "gl-lighthouse",
+          "x": 16,
+          "y": 17,
+          "facing": "up"
+         }
+        },
+        {
+         "toast": "Captain Ami will wait on the jetty, to take you back."
+        }
+       ]
+      },
+      {
+       "label": "Not yet",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "inc.lift",
+    "not": "hq.dock1"
+   },
+   "name": "Captain Ami"
+  },
+  {
+   "id": "inc-lift-gl-sunmarch",
+   "map": "gl-sunmarch",
+   "x": 3,
+   "y": 10,
+   "look": "marisol",
+   "talk": [
+    {
+     "say": "marisol",
+     "text": "\"Back to the lighthouse, mate?\""
+    },
+    {
+     "choose": "Sail home?",
+     "options": [
+      {
+       "label": "Yes, back to the lighthouse",
+       "do": [
+        {
+         "set": {
+          "inc.lift.from": "gl-sunmarch",
+          "quest.inc-lift.1": true
+         }
+        },
+        {
+         "fade": "Back across the water to the lighthouse."
+        },
+        {
+         "goto": {
+          "map": "gl-lighthouse",
+          "x": 16,
+          "y": 17,
+          "facing": "up"
+         }
+        },
+        {
+         "toast": "Captain Ami will wait on the jetty, to take you back."
+        }
+       ]
+      },
+      {
+       "label": "Not yet",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "inc.lift",
+    "not": "hq.dock1"
+   },
+   "name": "Captain Ami"
+  },
+  {
+   "id": "inc-lift-gl-frostmoor",
+   "map": "gl-frostmoor",
+   "x": 16,
+   "y": 20,
+   "look": "marisol",
+   "talk": [
+    {
+     "say": "marisol",
+     "text": "\"Back to the lighthouse, mate?\""
+    },
+    {
+     "choose": "Sail home?",
+     "options": [
+      {
+       "label": "Yes, back to the lighthouse",
+       "do": [
+        {
+         "set": {
+          "inc.lift.from": "gl-frostmoor",
+          "quest.inc-lift.1": true
+         }
+        },
+        {
+         "fade": "Back across the water to the lighthouse."
+        },
+        {
+         "goto": {
+          "map": "gl-lighthouse",
+          "x": 16,
+          "y": 17,
+          "facing": "up"
+         }
+        },
+        {
+         "toast": "Captain Ami will wait on the jetty, to take you back."
+        }
+       ]
+      },
+      {
+       "label": "Not yet",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "inc.lift",
+    "not": "hq.dock1"
+   },
+   "name": "Captain Ami"
+  },
+  {
+   "id": "inc-lift-home",
+   "map": "gl-lighthouse",
+   "x": 18,
+   "y": 19,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "marisol",
+     "text": "\"Where to, mate? She's quick as, and she never gets seasick. I do, but she doesn't.\""
+    },
+    {
+     "choose": "Where should Ami's boat go?",
+     "options": [
+      {
+       "label": "Sail to Emberglen",
+       "do": [
+        {
+         "fade": "Captain Ami's boat sails for Emberglen."
+        },
+        {
+         "set": {
+          "inc.lift.from": false,
+          "quest.inc-lift.1": false
+         }
+        },
+        {
+         "if": {
+          "not": [
+           "inc.note",
+           "inc.on"
+          ]
+         },
+         "then": [
+          {
+           "set": {
+            "inc.lift": false
+           }
+          }
+         ]
+        },
+        {
+         "goto": {
+          "map": "gl-emberglen",
+          "x": 16,
+          "y": 21,
+          "facing": "down"
+         }
+        }
+       ],
+       "when": {
+        "stage": [
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69",
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107",
+         "g108",
+         "g109",
+         "g110"
+        ],
+        "eq": {
+         "inc.lift.from": "gl-emberglen"
+        }
+       }
+      },
+      {
+       "label": "Sail to Sunmarch",
+       "do": [
+        {
+         "fade": "Captain Ami's boat sails for Sunmarch."
+        },
+        {
+         "set": {
+          "inc.lift.from": false,
+          "quest.inc-lift.1": false
+         }
+        },
+        {
+         "if": {
+          "not": [
+           "inc.note",
+           "inc.on"
+          ]
+         },
+         "then": [
+          {
+           "set": {
+            "inc.lift": false
+           }
+          }
+         ]
+        },
+        {
+         "goto": {
+          "map": "gl-sunmarch",
+          "x": 2,
+          "y": 10,
+          "facing": "down"
+         }
+        }
+       ],
+       "when": {
+        "stage": [
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69",
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107",
+         "g108",
+         "g109",
+         "g110"
+        ],
+        "eq": {
+         "inc.lift.from": "gl-sunmarch"
+        }
+       }
+      },
+      {
+       "label": "Sail to Frostmoor",
+       "do": [
+        {
+         "fade": "Captain Ami's boat sails for Frostmoor."
+        },
+        {
+         "set": {
+          "inc.lift.from": false,
+          "quest.inc-lift.1": false
+         }
+        },
+        {
+         "if": {
+          "not": [
+           "inc.note",
+           "inc.on"
+          ]
+         },
+         "then": [
+          {
+           "set": {
+            "inc.lift": false
+           }
+          }
+         ]
+        },
+        {
+         "goto": {
+          "map": "gl-frostmoor",
+          "x": 15,
+          "y": 20,
+          "facing": "down"
+         }
+        }
+       ],
+       "when": {
+        "stage": [
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69",
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107",
+         "g108",
+         "g109",
+         "g110"
+        ],
+        "eq": {
+         "inc.lift.from": "gl-frostmoor"
+        }
+       }
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "inc.lift.from",
+    "not": "hq.dock1"
+   },
+   "name": "Ami's boat"
+  },
+  {
    "id": "rift-bodge",
    "map": "gl-lighthouse",
    "x": 5,
@@ -132157,10 +132752,20 @@
                     "quest.inc-perrin.1": true,
                     "inc.on": true,
                     "inc.note": false,
-                    "inc.note2": false,
-                    "quest.inc-perrin-note.1": false,
-                    "quest.inc-perrin-note.2": false
+                    "quest.inc-perrin-note.1": false
                    }
+                  },
+                  {
+                   "if": {
+                    "not": "inc.lift.from"
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "inc.lift": false
+                     }
+                    }
+                   ]
                   },
                   {
                    "if": {
@@ -132216,10 +132821,20 @@
                       "quest.inc-escape.1": true,
                       "inc.on": true,
                       "inc.note": false,
-                      "inc.note2": false,
-                      "quest.inc-escape-note.1": false,
-                      "quest.inc-escape-note.2": false
+                      "quest.inc-escape-note.1": false
                      }
+                    },
+                    {
+                     "if": {
+                      "not": "inc.lift.from"
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "inc.lift": false
+                       }
+                      }
+                     ]
                     },
                     {
                      "if": {
@@ -132272,10 +132887,20 @@
                         "quest.inc-larder.1": true,
                         "inc.on": true,
                         "inc.note": false,
-                        "inc.note2": false,
-                        "quest.inc-larder-note.1": false,
-                        "quest.inc-larder-note.2": false
+                        "quest.inc-larder-note.1": false
                        }
+                      },
+                      {
+                       "if": {
+                        "not": "inc.lift.from"
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "inc.lift": false
+                         }
+                        }
+                       ]
                       },
                       {
                        "if": {
@@ -132324,10 +132949,20 @@
                           "quest.inc-spoon.1": true,
                           "inc.on": true,
                           "inc.note": false,
-                          "inc.note2": false,
-                          "quest.inc-spoon-note.1": false,
-                          "quest.inc-spoon-note.2": false
+                          "quest.inc-spoon-note.1": false
                          }
+                        },
+                        {
+                         "if": {
+                          "not": "inc.lift.from"
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "inc.lift": false
+                           }
+                          }
+                         ]
                         },
                         {
                          "if": {
@@ -132375,10 +133010,20 @@
                             "quest.inc-perrin.1": true,
                             "inc.on": true,
                             "inc.note": false,
-                            "inc.note2": false,
-                            "quest.inc-perrin-note.1": false,
-                            "quest.inc-perrin-note.2": false
+                            "quest.inc-perrin-note.1": false
                            }
+                          },
+                          {
+                           "if": {
+                            "not": "inc.lift.from"
+                           },
+                           "then": [
+                            {
+                             "set": {
+                              "inc.lift": false
+                             }
+                            }
+                           ]
                           },
                           {
                            "if": {
@@ -132433,10 +133078,20 @@
                               "quest.inc-escape.1": true,
                               "inc.on": true,
                               "inc.note": false,
-                              "inc.note2": false,
-                              "quest.inc-escape-note.1": false,
-                              "quest.inc-escape-note.2": false
+                              "quest.inc-escape-note.1": false
                              }
+                            },
+                            {
+                             "if": {
+                              "not": "inc.lift.from"
+                             },
+                             "then": [
+                              {
+                               "set": {
+                                "inc.lift": false
+                               }
+                              }
+                             ]
                             },
                             {
                              "if": {
@@ -132488,10 +133143,20 @@
                                 "quest.inc-larder.1": true,
                                 "inc.on": true,
                                 "inc.note": false,
-                                "inc.note2": false,
-                                "quest.inc-larder-note.1": false,
-                                "quest.inc-larder-note.2": false
+                                "quest.inc-larder-note.1": false
                                }
+                              },
+                              {
+                               "if": {
+                                "not": "inc.lift.from"
+                               },
+                               "then": [
+                                {
+                                 "set": {
+                                  "inc.lift": false
+                                 }
+                                }
+                               ]
                               },
                               {
                                "if": {
@@ -132539,10 +133204,20 @@
                                   "quest.inc-spoon.1": true,
                                   "inc.on": true,
                                   "inc.note": false,
-                                  "inc.note2": false,
-                                  "quest.inc-spoon-note.1": false,
-                                  "quest.inc-spoon-note.2": false
+                                  "quest.inc-spoon-note.1": false
                                  }
+                                },
+                                {
+                                 "if": {
+                                  "not": "inc.lift.from"
+                                 },
+                                 "then": [
+                                  {
+                                   "set": {
+                                    "inc.lift": false
+                                   }
+                                  }
+                                 ]
                                 },
                                 {
                                  "if": {
@@ -132683,10 +133358,20 @@
                     "quest.inc-perrin.1": true,
                     "inc.on": true,
                     "inc.note": false,
-                    "inc.note2": false,
-                    "quest.inc-perrin-note.1": false,
-                    "quest.inc-perrin-note.2": false
+                    "quest.inc-perrin-note.1": false
                    }
+                  },
+                  {
+                   "if": {
+                    "not": "inc.lift.from"
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "inc.lift": false
+                     }
+                    }
+                   ]
                   },
                   {
                    "if": {
@@ -132742,10 +133427,20 @@
                       "quest.inc-escape.1": true,
                       "inc.on": true,
                       "inc.note": false,
-                      "inc.note2": false,
-                      "quest.inc-escape-note.1": false,
-                      "quest.inc-escape-note.2": false
+                      "quest.inc-escape-note.1": false
                      }
+                    },
+                    {
+                     "if": {
+                      "not": "inc.lift.from"
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "inc.lift": false
+                       }
+                      }
+                     ]
                     },
                     {
                      "if": {
@@ -132798,10 +133493,20 @@
                         "quest.inc-larder.1": true,
                         "inc.on": true,
                         "inc.note": false,
-                        "inc.note2": false,
-                        "quest.inc-larder-note.1": false,
-                        "quest.inc-larder-note.2": false
+                        "quest.inc-larder-note.1": false
                        }
+                      },
+                      {
+                       "if": {
+                        "not": "inc.lift.from"
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "inc.lift": false
+                         }
+                        }
+                       ]
                       },
                       {
                        "if": {
@@ -132850,10 +133555,20 @@
                           "quest.inc-spoon.1": true,
                           "inc.on": true,
                           "inc.note": false,
-                          "inc.note2": false,
-                          "quest.inc-spoon-note.1": false,
-                          "quest.inc-spoon-note.2": false
+                          "quest.inc-spoon-note.1": false
                          }
+                        },
+                        {
+                         "if": {
+                          "not": "inc.lift.from"
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "inc.lift": false
+                           }
+                          }
+                         ]
                         },
                         {
                          "if": {
@@ -132901,10 +133616,20 @@
                             "quest.inc-perrin.1": true,
                             "inc.on": true,
                             "inc.note": false,
-                            "inc.note2": false,
-                            "quest.inc-perrin-note.1": false,
-                            "quest.inc-perrin-note.2": false
+                            "quest.inc-perrin-note.1": false
                            }
+                          },
+                          {
+                           "if": {
+                            "not": "inc.lift.from"
+                           },
+                           "then": [
+                            {
+                             "set": {
+                              "inc.lift": false
+                             }
+                            }
+                           ]
                           },
                           {
                            "if": {
@@ -132959,10 +133684,20 @@
                               "quest.inc-escape.1": true,
                               "inc.on": true,
                               "inc.note": false,
-                              "inc.note2": false,
-                              "quest.inc-escape-note.1": false,
-                              "quest.inc-escape-note.2": false
+                              "quest.inc-escape-note.1": false
                              }
+                            },
+                            {
+                             "if": {
+                              "not": "inc.lift.from"
+                             },
+                             "then": [
+                              {
+                               "set": {
+                                "inc.lift": false
+                               }
+                              }
+                             ]
                             },
                             {
                              "if": {
@@ -133014,10 +133749,20 @@
                                 "quest.inc-larder.1": true,
                                 "inc.on": true,
                                 "inc.note": false,
-                                "inc.note2": false,
-                                "quest.inc-larder-note.1": false,
-                                "quest.inc-larder-note.2": false
+                                "quest.inc-larder-note.1": false
                                }
+                              },
+                              {
+                               "if": {
+                                "not": "inc.lift.from"
+                               },
+                               "then": [
+                                {
+                                 "set": {
+                                  "inc.lift": false
+                                 }
+                                }
+                               ]
                               },
                               {
                                "if": {
@@ -133065,10 +133810,20 @@
                                   "quest.inc-spoon.1": true,
                                   "inc.on": true,
                                   "inc.note": false,
-                                  "inc.note2": false,
-                                  "quest.inc-spoon-note.1": false,
-                                  "quest.inc-spoon-note.2": false
+                                  "quest.inc-spoon-note.1": false
                                  }
+                                },
+                                {
+                                 "if": {
+                                  "not": "inc.lift.from"
+                                 },
+                                 "then": [
+                                  {
+                                   "set": {
+                                    "inc.lift": false
+                                   }
+                                  }
+                                 ]
                                 },
                                 {
                                  "if": {
@@ -133239,10 +133994,20 @@
                     "quest.inc-perrin.1": true,
                     "inc.on": true,
                     "inc.note": false,
-                    "inc.note2": false,
-                    "quest.inc-perrin-note.1": false,
-                    "quest.inc-perrin-note.2": false
+                    "quest.inc-perrin-note.1": false
                    }
+                  },
+                  {
+                   "if": {
+                    "not": "inc.lift.from"
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "inc.lift": false
+                     }
+                    }
+                   ]
                   },
                   {
                    "if": {
@@ -133298,10 +134063,20 @@
                       "quest.inc-escape.1": true,
                       "inc.on": true,
                       "inc.note": false,
-                      "inc.note2": false,
-                      "quest.inc-escape-note.1": false,
-                      "quest.inc-escape-note.2": false
+                      "quest.inc-escape-note.1": false
                      }
+                    },
+                    {
+                     "if": {
+                      "not": "inc.lift.from"
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "inc.lift": false
+                       }
+                      }
+                     ]
                     },
                     {
                      "if": {
@@ -133354,10 +134129,20 @@
                         "quest.inc-larder.1": true,
                         "inc.on": true,
                         "inc.note": false,
-                        "inc.note2": false,
-                        "quest.inc-larder-note.1": false,
-                        "quest.inc-larder-note.2": false
+                        "quest.inc-larder-note.1": false
                        }
+                      },
+                      {
+                       "if": {
+                        "not": "inc.lift.from"
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "inc.lift": false
+                         }
+                        }
+                       ]
                       },
                       {
                        "if": {
@@ -133406,10 +134191,20 @@
                           "quest.inc-spoon.1": true,
                           "inc.on": true,
                           "inc.note": false,
-                          "inc.note2": false,
-                          "quest.inc-spoon-note.1": false,
-                          "quest.inc-spoon-note.2": false
+                          "quest.inc-spoon-note.1": false
                          }
+                        },
+                        {
+                         "if": {
+                          "not": "inc.lift.from"
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "inc.lift": false
+                           }
+                          }
+                         ]
                         },
                         {
                          "if": {
@@ -133457,10 +134252,20 @@
                             "quest.inc-perrin.1": true,
                             "inc.on": true,
                             "inc.note": false,
-                            "inc.note2": false,
-                            "quest.inc-perrin-note.1": false,
-                            "quest.inc-perrin-note.2": false
+                            "quest.inc-perrin-note.1": false
                            }
+                          },
+                          {
+                           "if": {
+                            "not": "inc.lift.from"
+                           },
+                           "then": [
+                            {
+                             "set": {
+                              "inc.lift": false
+                             }
+                            }
+                           ]
                           },
                           {
                            "if": {
@@ -133515,10 +134320,20 @@
                               "quest.inc-escape.1": true,
                               "inc.on": true,
                               "inc.note": false,
-                              "inc.note2": false,
-                              "quest.inc-escape-note.1": false,
-                              "quest.inc-escape-note.2": false
+                              "quest.inc-escape-note.1": false
                              }
+                            },
+                            {
+                             "if": {
+                              "not": "inc.lift.from"
+                             },
+                             "then": [
+                              {
+                               "set": {
+                                "inc.lift": false
+                               }
+                              }
+                             ]
                             },
                             {
                              "if": {
@@ -133570,10 +134385,20 @@
                                 "quest.inc-larder.1": true,
                                 "inc.on": true,
                                 "inc.note": false,
-                                "inc.note2": false,
-                                "quest.inc-larder-note.1": false,
-                                "quest.inc-larder-note.2": false
+                                "quest.inc-larder-note.1": false
                                }
+                              },
+                              {
+                               "if": {
+                                "not": "inc.lift.from"
+                               },
+                               "then": [
+                                {
+                                 "set": {
+                                  "inc.lift": false
+                                 }
+                                }
+                               ]
                               },
                               {
                                "if": {
@@ -133621,10 +134446,20 @@
                                   "quest.inc-spoon.1": true,
                                   "inc.on": true,
                                   "inc.note": false,
-                                  "inc.note2": false,
-                                  "quest.inc-spoon-note.1": false,
-                                  "quest.inc-spoon-note.2": false
+                                  "quest.inc-spoon-note.1": false
                                  }
+                                },
+                                {
+                                 "if": {
+                                  "not": "inc.lift.from"
+                                 },
+                                 "then": [
+                                  {
+                                   "set": {
+                                    "inc.lift": false
+                                   }
+                                  }
+                                 ]
                                 },
                                 {
                                  "if": {
@@ -133758,10 +134593,20 @@
                   "quest.inc-escape.1": true,
                   "inc.on": true,
                   "inc.note": false,
-                  "inc.note2": false,
-                  "quest.inc-escape-note.1": false,
-                  "quest.inc-escape-note.2": false
+                  "quest.inc-escape-note.1": false
                  }
+                },
+                {
+                 "if": {
+                  "not": "inc.lift.from"
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "inc.lift": false
+                   }
+                  }
+                 ]
                 },
                 {
                  "if": {
@@ -133814,10 +134659,20 @@
                     "quest.inc-larder.1": true,
                     "inc.on": true,
                     "inc.note": false,
-                    "inc.note2": false,
-                    "quest.inc-larder-note.1": false,
-                    "quest.inc-larder-note.2": false
+                    "quest.inc-larder-note.1": false
                    }
+                  },
+                  {
+                   "if": {
+                    "not": "inc.lift.from"
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "inc.lift": false
+                     }
+                    }
+                   ]
                   },
                   {
                    "if": {
@@ -133866,10 +134721,20 @@
                       "quest.inc-spoon.1": true,
                       "inc.on": true,
                       "inc.note": false,
-                      "inc.note2": false,
-                      "quest.inc-spoon-note.1": false,
-                      "quest.inc-spoon-note.2": false
+                      "quest.inc-spoon-note.1": false
                      }
+                    },
+                    {
+                     "if": {
+                      "not": "inc.lift.from"
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "inc.lift": false
+                       }
+                      }
+                     ]
                     },
                     {
                      "if": {
@@ -133917,10 +134782,20 @@
                         "quest.inc-escape.1": true,
                         "inc.on": true,
                         "inc.note": false,
-                        "inc.note2": false,
-                        "quest.inc-escape-note.1": false,
-                        "quest.inc-escape-note.2": false
+                        "quest.inc-escape-note.1": false
                        }
+                      },
+                      {
+                       "if": {
+                        "not": "inc.lift.from"
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "inc.lift": false
+                         }
+                        }
+                       ]
                       },
                       {
                        "if": {
@@ -133972,10 +134847,20 @@
                           "quest.inc-larder.1": true,
                           "inc.on": true,
                           "inc.note": false,
-                          "inc.note2": false,
-                          "quest.inc-larder-note.1": false,
-                          "quest.inc-larder-note.2": false
+                          "quest.inc-larder-note.1": false
                          }
+                        },
+                        {
+                         "if": {
+                          "not": "inc.lift.from"
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "inc.lift": false
+                           }
+                          }
+                         ]
                         },
                         {
                          "if": {
@@ -134023,10 +134908,20 @@
                             "quest.inc-spoon.1": true,
                             "inc.on": true,
                             "inc.note": false,
-                            "inc.note2": false,
-                            "quest.inc-spoon-note.1": false,
-                            "quest.inc-spoon-note.2": false
+                            "quest.inc-spoon-note.1": false
                            }
+                          },
+                          {
+                           "if": {
+                            "not": "inc.lift.from"
+                           },
+                           "then": [
+                            {
+                             "set": {
+                              "inc.lift": false
+                             }
+                            }
+                           ]
                           },
                           {
                            "if": {
@@ -134099,11 +134994,13 @@
     ],
     "flag": [
      "chair.nan",
+     "chair.marisol",
      "tut.ledger"
     ],
     "not": [
      "inc.on",
-     "inc.note"
+     "inc.note",
+     "inc.lift"
     ]
    },
    "do": [
@@ -134170,12 +135067,12 @@
                   },
                   {
                    "if": {
-                    "flag": "hq.dock1"
+                    "not": "hq.dock1"
                    },
                    "then": [
                     {
                      "set": {
-                      "quest.inc-perrin-note.2": true
+                      "inc.lift": true
                      }
                     }
                    ]
@@ -134189,7 +135086,7 @@
                    "text": "BIG STORM COMING. I HAVE THE WASHING IN. COME AND SEE THAT WE'RE ALL RIGHT, WHEN YOU CAN. NAN."
                   },
                   {
-                   "toast": "How to get home is on the Quests page. There's no hurry."
+                   "toast": "Captain Ami can take you home and back. See the Quests page."
                   }
                  ],
                  "else": [
@@ -134213,12 +135110,12 @@
                     },
                     {
                      "if": {
-                      "flag": "hq.dock1"
+                      "not": "hq.dock1"
                      },
                      "then": [
                       {
                        "set": {
-                        "quest.inc-escape-note.2": true
+                        "inc.lift": true
                        }
                       }
                      ]
@@ -134232,7 +135129,7 @@
                      "text": "THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN."
                     },
                     {
-                     "toast": "How to get home is on the Quests page. There's no hurry."
+                     "toast": "Captain Ami can take you home and back. See the Quests page."
                     }
                    ],
                    "else": [
@@ -134256,12 +135153,12 @@
                       },
                       {
                        "if": {
-                        "flag": "hq.dock1"
+                        "not": "hq.dock1"
                        },
                        "then": [
                         {
                          "set": {
-                          "quest.inc-larder-note.2": true
+                          "inc.lift": true
                          }
                         }
                        ]
@@ -134275,7 +135172,7 @@
                        "text": "SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN."
                       },
                       {
-                       "toast": "How to get home is on the Quests page. There's no hurry."
+                       "toast": "Captain Ami can take you home and back. See the Quests page."
                       }
                      ],
                      "else": [
@@ -134302,12 +135199,12 @@
                         },
                         {
                          "if": {
-                          "flag": "hq.dock1"
+                          "not": "hq.dock1"
                          },
                          "then": [
                           {
                            "set": {
-                            "quest.inc-spoon-note.2": true
+                            "inc.lift": true
                            }
                           }
                          ]
@@ -134321,7 +135218,7 @@
                          "text": "TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN."
                         },
                         {
-                         "toast": "How to get home is on the Quests page. There's no hurry."
+                         "toast": "Captain Ami can take you home and back. See the Quests page."
                         }
                        ],
                        "else": []
@@ -134363,11 +135260,13 @@
     ],
     "flag": [
      "chair.nan",
+     "chair.marisol",
      "tut.ledger"
     ],
     "not": [
      "inc.on",
-     "inc.note"
+     "inc.note",
+     "inc.lift"
     ]
    },
    "do": [
@@ -134434,12 +135333,12 @@
                   },
                   {
                    "if": {
-                    "flag": "hq.dock1"
+                    "not": "hq.dock1"
                    },
                    "then": [
                     {
                      "set": {
-                      "quest.inc-perrin-note.2": true
+                      "inc.lift": true
                      }
                     }
                    ]
@@ -134453,7 +135352,7 @@
                    "text": "BIG STORM COMING. I HAVE THE WASHING IN. COME AND SEE THAT WE'RE ALL RIGHT, WHEN YOU CAN. NAN."
                   },
                   {
-                   "toast": "How to get home is on the Quests page. There's no hurry."
+                   "toast": "Captain Ami can take you home and back. See the Quests page."
                   }
                  ],
                  "else": [
@@ -134477,12 +135376,12 @@
                     },
                     {
                      "if": {
-                      "flag": "hq.dock1"
+                      "not": "hq.dock1"
                      },
                      "then": [
                       {
                        "set": {
-                        "quest.inc-escape-note.2": true
+                        "inc.lift": true
                        }
                       }
                      ]
@@ -134496,7 +135395,7 @@
                      "text": "THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN."
                     },
                     {
-                     "toast": "How to get home is on the Quests page. There's no hurry."
+                     "toast": "Captain Ami can take you home and back. See the Quests page."
                     }
                    ],
                    "else": [
@@ -134520,12 +135419,12 @@
                       },
                       {
                        "if": {
-                        "flag": "hq.dock1"
+                        "not": "hq.dock1"
                        },
                        "then": [
                         {
                          "set": {
-                          "quest.inc-larder-note.2": true
+                          "inc.lift": true
                          }
                         }
                        ]
@@ -134539,7 +135438,7 @@
                        "text": "SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN."
                       },
                       {
-                       "toast": "How to get home is on the Quests page. There's no hurry."
+                       "toast": "Captain Ami can take you home and back. See the Quests page."
                       }
                      ],
                      "else": [
@@ -134566,12 +135465,12 @@
                         },
                         {
                          "if": {
-                          "flag": "hq.dock1"
+                          "not": "hq.dock1"
                          },
                          "then": [
                           {
                            "set": {
-                            "quest.inc-spoon-note.2": true
+                            "inc.lift": true
                            }
                           }
                          ]
@@ -134585,7 +135484,7 @@
                          "text": "TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN."
                         },
                         {
-                         "toast": "How to get home is on the Quests page. There's no hurry."
+                         "toast": "Captain Ami can take you home and back. See the Quests page."
                         }
                        ],
                        "else": []
@@ -134611,77 +135510,6 @@
    ]
   },
   {
-   "map": "gl-emberglen",
-   "area": [
-    0,
-    0,
-    200,
-    200
-   ],
-   "when": {
-    "flag": [
-     "inc.note",
-     "hq.dock1"
-    ],
-    "not": "inc.note2"
-   },
-   "do": [
-    {
-     "set": {
-      "inc.note2": true
-     }
-    },
-    {
-     "if": {
-      "flag": "quest.inc-perrin-note.1"
-     },
-     "then": [
-      {
-       "set": {
-        "quest.inc-perrin-note.2": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "flag": "quest.inc-escape-note.1"
-     },
-     "then": [
-      {
-       "set": {
-        "quest.inc-escape-note.2": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "flag": "quest.inc-larder-note.1"
-     },
-     "then": [
-      {
-       "set": {
-        "quest.inc-larder-note.2": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "flag": "quest.inc-spoon-note.1"
-     },
-     "then": [
-      {
-       "set": {
-        "quest.inc-spoon-note.2": true
-       }
-      }
-     ]
-    }
-   ]
-  },
-  {
    "map": "gl-sunmarch",
    "area": [
     9,
@@ -134698,11 +135526,13 @@
     ],
     "flag": [
      "chair.nan",
+     "chair.marisol",
      "tut.ledger"
     ],
     "not": [
      "inc.on",
-     "inc.note"
+     "inc.note",
+     "inc.lift"
     ]
    },
    "do": [
@@ -134769,12 +135599,12 @@
                   },
                   {
                    "if": {
-                    "flag": "hq.dock1"
+                    "not": "hq.dock1"
                    },
                    "then": [
                     {
                      "set": {
-                      "quest.inc-perrin-note.2": true
+                      "inc.lift": true
                      }
                     }
                    ]
@@ -134788,7 +135618,7 @@
                    "text": "BIG STORM COMING. I HAVE THE WASHING IN. COME AND SEE THAT WE'RE ALL RIGHT, WHEN YOU CAN. NAN."
                   },
                   {
-                   "toast": "How to get home is on the Quests page. There's no hurry."
+                   "toast": "Captain Ami can take you home and back. See the Quests page."
                   }
                  ],
                  "else": [
@@ -134812,12 +135642,12 @@
                     },
                     {
                      "if": {
-                      "flag": "hq.dock1"
+                      "not": "hq.dock1"
                      },
                      "then": [
                       {
                        "set": {
-                        "quest.inc-escape-note.2": true
+                        "inc.lift": true
                        }
                       }
                      ]
@@ -134831,7 +135661,7 @@
                      "text": "THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN."
                     },
                     {
-                     "toast": "How to get home is on the Quests page. There's no hurry."
+                     "toast": "Captain Ami can take you home and back. See the Quests page."
                     }
                    ],
                    "else": [
@@ -134855,12 +135685,12 @@
                       },
                       {
                        "if": {
-                        "flag": "hq.dock1"
+                        "not": "hq.dock1"
                        },
                        "then": [
                         {
                          "set": {
-                          "quest.inc-larder-note.2": true
+                          "inc.lift": true
                          }
                         }
                        ]
@@ -134874,7 +135704,7 @@
                        "text": "SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN."
                       },
                       {
-                       "toast": "How to get home is on the Quests page. There's no hurry."
+                       "toast": "Captain Ami can take you home and back. See the Quests page."
                       }
                      ],
                      "else": [
@@ -134901,12 +135731,12 @@
                         },
                         {
                          "if": {
-                          "flag": "hq.dock1"
+                          "not": "hq.dock1"
                          },
                          "then": [
                           {
                            "set": {
-                            "quest.inc-spoon-note.2": true
+                            "inc.lift": true
                            }
                           }
                          ]
@@ -134920,7 +135750,7 @@
                          "text": "TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN."
                         },
                         {
-                         "toast": "How to get home is on the Quests page. There's no hurry."
+                         "toast": "Captain Ami can take you home and back. See the Quests page."
                         }
                        ],
                        "else": []
@@ -134962,11 +135792,13 @@
     ],
     "flag": [
      "chair.nan",
+     "chair.marisol",
      "tut.ledger"
     ],
     "not": [
      "inc.on",
-     "inc.note"
+     "inc.note",
+     "inc.lift"
     ]
    },
    "do": [
@@ -135033,12 +135865,12 @@
                   },
                   {
                    "if": {
-                    "flag": "hq.dock1"
+                    "not": "hq.dock1"
                    },
                    "then": [
                     {
                      "set": {
-                      "quest.inc-perrin-note.2": true
+                      "inc.lift": true
                      }
                     }
                    ]
@@ -135052,7 +135884,7 @@
                    "text": "BIG STORM COMING. I HAVE THE WASHING IN. COME AND SEE THAT WE'RE ALL RIGHT, WHEN YOU CAN. NAN."
                   },
                   {
-                   "toast": "How to get home is on the Quests page. There's no hurry."
+                   "toast": "Captain Ami can take you home and back. See the Quests page."
                   }
                  ],
                  "else": [
@@ -135076,12 +135908,12 @@
                     },
                     {
                      "if": {
-                      "flag": "hq.dock1"
+                      "not": "hq.dock1"
                      },
                      "then": [
                       {
                        "set": {
-                        "quest.inc-escape-note.2": true
+                        "inc.lift": true
                        }
                       }
                      ]
@@ -135095,7 +135927,7 @@
                      "text": "THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN."
                     },
                     {
-                     "toast": "How to get home is on the Quests page. There's no hurry."
+                     "toast": "Captain Ami can take you home and back. See the Quests page."
                     }
                    ],
                    "else": [
@@ -135119,12 +135951,12 @@
                       },
                       {
                        "if": {
-                        "flag": "hq.dock1"
+                        "not": "hq.dock1"
                        },
                        "then": [
                         {
                          "set": {
-                          "quest.inc-larder-note.2": true
+                          "inc.lift": true
                          }
                         }
                        ]
@@ -135138,7 +135970,7 @@
                        "text": "SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN."
                       },
                       {
-                       "toast": "How to get home is on the Quests page. There's no hurry."
+                       "toast": "Captain Ami can take you home and back. See the Quests page."
                       }
                      ],
                      "else": [
@@ -135165,12 +135997,12 @@
                         },
                         {
                          "if": {
-                          "flag": "hq.dock1"
+                          "not": "hq.dock1"
                          },
                          "then": [
                           {
                            "set": {
-                            "quest.inc-spoon-note.2": true
+                            "inc.lift": true
                            }
                           }
                          ]
@@ -135184,7 +136016,7 @@
                          "text": "TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN."
                         },
                         {
-                         "toast": "How to get home is on the Quests page. There's no hurry."
+                         "toast": "Captain Ami can take you home and back. See the Quests page."
                         }
                        ],
                        "else": []
@@ -135204,77 +136036,6 @@
          ]
         }
        ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "map": "gl-sunmarch",
-   "area": [
-    0,
-    0,
-    200,
-    200
-   ],
-   "when": {
-    "flag": [
-     "inc.note",
-     "hq.dock1"
-    ],
-    "not": "inc.note2"
-   },
-   "do": [
-    {
-     "set": {
-      "inc.note2": true
-     }
-    },
-    {
-     "if": {
-      "flag": "quest.inc-perrin-note.1"
-     },
-     "then": [
-      {
-       "set": {
-        "quest.inc-perrin-note.2": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "flag": "quest.inc-escape-note.1"
-     },
-     "then": [
-      {
-       "set": {
-        "quest.inc-escape-note.2": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "flag": "quest.inc-larder-note.1"
-     },
-     "then": [
-      {
-       "set": {
-        "quest.inc-larder-note.2": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "flag": "quest.inc-spoon-note.1"
-     },
-     "then": [
-      {
-       "set": {
-        "quest.inc-spoon-note.2": true
-       }
       }
      ]
     }
@@ -135297,11 +136058,13 @@
     ],
     "flag": [
      "chair.nan",
+     "chair.marisol",
      "tut.ledger"
     ],
     "not": [
      "inc.on",
-     "inc.note"
+     "inc.note",
+     "inc.lift"
     ]
    },
    "do": [
@@ -135368,12 +136131,12 @@
                   },
                   {
                    "if": {
-                    "flag": "hq.dock1"
+                    "not": "hq.dock1"
                    },
                    "then": [
                     {
                      "set": {
-                      "quest.inc-perrin-note.2": true
+                      "inc.lift": true
                      }
                     }
                    ]
@@ -135387,7 +136150,7 @@
                    "text": "BIG STORM COMING. I HAVE THE WASHING IN. COME AND SEE THAT WE'RE ALL RIGHT, WHEN YOU CAN. NAN."
                   },
                   {
-                   "toast": "How to get home is on the Quests page. There's no hurry."
+                   "toast": "Captain Ami can take you home and back. See the Quests page."
                   }
                  ],
                  "else": [
@@ -135411,12 +136174,12 @@
                     },
                     {
                      "if": {
-                      "flag": "hq.dock1"
+                      "not": "hq.dock1"
                      },
                      "then": [
                       {
                        "set": {
-                        "quest.inc-escape-note.2": true
+                        "inc.lift": true
                        }
                       }
                      ]
@@ -135430,7 +136193,7 @@
                      "text": "THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN."
                     },
                     {
-                     "toast": "How to get home is on the Quests page. There's no hurry."
+                     "toast": "Captain Ami can take you home and back. See the Quests page."
                     }
                    ],
                    "else": [
@@ -135454,12 +136217,12 @@
                       },
                       {
                        "if": {
-                        "flag": "hq.dock1"
+                        "not": "hq.dock1"
                        },
                        "then": [
                         {
                          "set": {
-                          "quest.inc-larder-note.2": true
+                          "inc.lift": true
                          }
                         }
                        ]
@@ -135473,7 +136236,7 @@
                        "text": "SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN."
                       },
                       {
-                       "toast": "How to get home is on the Quests page. There's no hurry."
+                       "toast": "Captain Ami can take you home and back. See the Quests page."
                       }
                      ],
                      "else": [
@@ -135500,12 +136263,12 @@
                         },
                         {
                          "if": {
-                          "flag": "hq.dock1"
+                          "not": "hq.dock1"
                          },
                          "then": [
                           {
                            "set": {
-                            "quest.inc-spoon-note.2": true
+                            "inc.lift": true
                            }
                           }
                          ]
@@ -135519,7 +136282,7 @@
                          "text": "TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN."
                         },
                         {
-                         "toast": "How to get home is on the Quests page. There's no hurry."
+                         "toast": "Captain Ami can take you home and back. See the Quests page."
                         }
                        ],
                        "else": []
@@ -135545,7 +136308,7 @@
    ]
   },
   {
-   "map": "gl-frostmoor",
+   "map": "gl-lighthouse",
    "area": [
     0,
     0,
@@ -135554,64 +136317,17 @@
    ],
    "when": {
     "flag": [
-     "inc.note",
-     "hq.dock1"
-    ],
-    "not": "inc.note2"
+     "hq.dock1",
+     "quest.inc-lift.1"
+    ]
    },
    "do": [
     {
      "set": {
-      "inc.note2": true
+      "inc.lift": false,
+      "inc.lift.from": false,
+      "quest.inc-lift.1": false
      }
-    },
-    {
-     "if": {
-      "flag": "quest.inc-perrin-note.1"
-     },
-     "then": [
-      {
-       "set": {
-        "quest.inc-perrin-note.2": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "flag": "quest.inc-escape-note.1"
-     },
-     "then": [
-      {
-       "set": {
-        "quest.inc-escape-note.2": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "flag": "quest.inc-larder-note.1"
-     },
-     "then": [
-      {
-       "set": {
-        "quest.inc-larder-note.2": true
-       }
-      }
-     ]
-    },
-    {
-     "if": {
-      "flag": "quest.inc-spoon-note.1"
-     },
-     "then": [
-      {
-       "set": {
-        "quest.inc-spoon-note.2": true
-       }
-      }
-     ]
     }
    ]
   },
@@ -135673,15 +136389,11 @@
     {
      "set": {
       "inc.note": false,
-      "inc.note2": false,
+      "inc.lift": false,
       "quest.inc-perrin-note.1": false,
-      "quest.inc-perrin-note.2": false,
       "quest.inc-escape-note.1": false,
-      "quest.inc-escape-note.2": false,
       "quest.inc-larder-note.1": false,
-      "quest.inc-larder-note.2": false,
-      "quest.inc-spoon-note.1": false,
-      "quest.inc-spoon-note.2": false
+      "quest.inc-spoon-note.1": false
      }
     }
    ]

@@ -1192,8 +1192,7 @@
   "where": "The old lighthouse",
   "city": true,
   "steps": [
-   "Something's up at the lighthouse. The story will bring you home by and by. To go sooner, build Ami's dock in Nan's ledger, and her boat will fetch you.",
-   "Something's up at the lighthouse. Captain Ami's boat will take you home. It's waiting where you first came into each big town. There's no hurry."
+   "Something's up at the lighthouse. Captain Ami will take you home, and bring you back again. Look for her, or for her boat, where you first came into town. There's no hurry."
   ]
  },
  "inc-larder-note": {
@@ -1201,8 +1200,7 @@
   "where": "The old lighthouse",
   "city": true,
   "steps": [
-   "Something's up at the lighthouse. The story will bring you home by and by. To go sooner, build Ami's dock in Nan's ledger, and her boat will fetch you.",
-   "Something's up at the lighthouse. Captain Ami's boat will take you home. It's waiting where you first came into each big town. There's no hurry."
+   "Something's up at the lighthouse. Captain Ami will take you home, and bring you back again. Look for her, or for her boat, where you first came into town. There's no hurry."
   ]
  },
  "inc-escape-note": {
@@ -1210,8 +1208,7 @@
   "where": "The old lighthouse",
   "city": true,
   "steps": [
-   "Something's up at the lighthouse. The story will bring you home by and by. To go sooner, build Ami's dock in Nan's ledger, and her boat will fetch you.",
-   "Something's up at the lighthouse. Captain Ami's boat will take you home. It's waiting where you first came into each big town. There's no hurry."
+   "Something's up at the lighthouse. Captain Ami will take you home, and bring you back again. Look for her, or for her boat, where you first came into town. There's no hurry."
   ]
  },
  "inc-perrin-note": {
@@ -1219,8 +1216,15 @@
   "where": "The old lighthouse",
   "city": true,
   "steps": [
-   "Something's up at the lighthouse. The story will bring you home by and by. To go sooner, build Ami's dock in Nan's ledger, and her boat will fetch you.",
-   "Something's up at the lighthouse. Captain Ami's boat will take you home. It's waiting where you first came into each big town. There's no hurry."
+   "Something's up at the lighthouse. Captain Ami will take you home, and bring you back again. Look for her, or for her boat, where you first came into town. There's no hurry."
+  ]
+ },
+ "inc-lift": {
+  "name": "The way back",
+  "where": "The old lighthouse",
+  "city": true,
+  "steps": [
+   "When you're ready to go back, Captain Ami's boat is waiting on the jetty. She'll wait for as long as you like."
   ]
  }
 }

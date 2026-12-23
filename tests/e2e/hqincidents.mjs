@@ -32,7 +32,7 @@ try {
   const there = (id) => page.evaluate((id) => window.__lull.scene().story.actors.some((a) => a.id.startsWith({ perrin: "inc-perrin", escape: "inc-out", larder: "inc-joss", spoon: "inc-homeboard" }[id])), id); // an incident left out of the game is left out here
   const wipe = () => page.evaluate(() => { const f = window.__lull.game.flags; for (const k of Object.keys(f)) if (/^(inc\.|quest\.inc-)/.test(k)) delete f[k]; });
   const f = async (k) => (await flags())[k], seen = async (id) => (await here()).includes(id), said = (d, re) => d.said.some((t) => re.test(t));
-  const BASE = { ...built(1), "chair.marisol": true, "chair.snooze": true, "chair.mayor": true, "riftScene.clanghammer": true, "riftScene.emberglen": true };
+  const BASE = { ...built(1), "base.lv.kennel": 1, "chair.marisol": true, "chair.snooze": true, "chair.mayor": true, "riftScene.clanghammer": true, "riftScene.emberglen": true };
   /** Home by the dock, up the steps and onto the headland. */
   const homecoming = async (stage, more = {}) => { await set(stage, { ...BASE, ...more }, LH, 16, 17); await hold(UP, true); for (let t = 0; t < 4000; t += 60) { await page.waitForTimeout(60); const e = await ex(); if (e.dialog || e.feet[1] <= 12) break; } await hold(UP, false); await page.waitForTimeout(150); return read(); };
   /** Stands beside somebody (on whichever side is free), turns to them, and talks. */
@@ -40,12 +40,13 @@ try {
     const at = await (async () => { await set(stage, {}, map, ...DOOR[map]); return page.evaluate((id) => { const s = window.__lull.scene(), a = s.shown.find((x) => x.a.id === id)?.a; return a && [a.x, a.y]; }, id); })();
     if (!at) { fail(`${id} isn't on ${map} at ${stage}`); return { said: [], options: [] }; }
     for (const [dx, dy, dir] of [[0, 1, UP], [-1, 0, RIGHT], [1, 0, LEFT], [0, -1, DOWN]]) {
+      if (await page.evaluate(([x, y]) => window.__lull.scene().shown.some((s) => s.a.x === x && s.a.y === y), [at[0] + dx, at[1] + dy])) continue; // somebody else is standing there
       await set(stage, {}, map, at[0] + dx, at[1] + dy); const e = await ex(); if (e.feet[0] !== at[0] + dx || e.feet[1] !== at[1] + dy) continue;
       await face(dir); await btn(A); const d = await read(); if (d.said.length || d.choosing) return d;
     }
     fail(`nobody could talk to ${id}`); return { said: [], options: [] };
   };
-  const DOOR = { "gl-emberglen": [16, 19], [LH]: [16, 13], "gl-hq-cove": [12, 6], "gl-in-hq-cottage": [5, 6], "gl-in-hq-kennel": [5, 6], "gl-in-hq-cellar": [5, 4], "gl-in-hq-hall": [6, 7], "gl-lamproom": [6, 8] };
+  const DOOR = { "gl-emberglen": [16, 19], "gl-sunmarch": [14, 18], "gl-frostmoor": [13, 18], [LH]: [16, 13], "gl-hq-cove": [12, 6], "gl-in-hq-cottage": [5, 6], "gl-in-hq-kennel": [5, 6], "gl-in-hq-cellar": [5, 4], "gl-in-hq-hall": [6, 7], "gl-lamproom": [6, 8] };
 
 
   for (const way of ["stay", "sent"]) await part(`perrin-${way}`, async () => {
@@ -73,7 +74,7 @@ try {
   for (const way of ["owned", "covered"]) await part(`escape-${way}`, async () => {
     const DONE = { "quest.inc-perrin.1": true, "quest.inc-perrin.end": true, "inc.perrin": "sent", "inc.perrin.sent": true, "inc.perrin.later": true };
     const kith = () => page.evaluate(() => JSON.stringify(window.__lull.game.kith ?? null)), before = await kith();
-    await homecoming("g51", { ...DONE, "hq.kennel1": null }); check(!(await f("quest.inc-escape.1")), "no kennel, no escape");
+    await homecoming("g51", { ...DONE, "hq.kennel1": null, "base.lv.kennel": 0 }); check(!(await f("quest.inc-escape.1")), "no kennel, no escape");
       await wipe(); let d = await homecoming(way === "owned" ? "g60" : "g52", DONE); const st = way === "owned" ? "g60" : "g52"; check(said(d, /flower pot/), `it starts at ${st}`);
       d = await talk("inc-marnie", st, LH); check(said(d, /not lost/), "Marnie says that they're safe"); const marnie = (await flags())["quest.inc-escape.2"]; check(!marnie, "not done yet");
       for (const [i, m] of [[2, "gl-in-hq-cottage"], [3, "gl-in-hq-cellar"], [4, "gl-hq-cove"], [5, LH]]) { d = await talk(`inc-out${i}`, st, m); check(d.said.length > 0 && (await f(`inc.escape.out${i}`)) && !(await seen(`inc-out${i}`)), `critter ${i} goes home: ${d.said}`); }
@@ -112,13 +113,13 @@ try {
     d = await talk(way === "board" ? "inc-homeboard" : "inc-notice", "g55", LH); check(d.said.length === 1, `there's something to see: ${d.said}`); d = await talk("mayor-lh", "g55", LH); check(d.said.length === 1, `the Mayor has something to say about it: ${d.said}`); d = await talk("mayor-lh", "g55", LH); check(said(d, /ANNOUNCING/), "and then he is himself again"); await after("g56"); check(await f("inc.spoon.later"), "later");
     for (const id of ["mayor-lh", "snooze-lh"]) { const a = await talk(id, "g104", LH), b = await talk(id, "g104", LH); if (!a.said.length) console.log(JSON.stringify(a), await page.evaluate(() => JSON.stringify(window.__lull.game.flags))); check(a.said.length === 1 && a.said[0] !== b.said[0], `${id}, much later, once: ${a.said}`); }
   });
+  const CROSS = { "gl-emberglen": [16, 19], "gl-sunmarch": [14, 18], "gl-frostmoor": [13, 18] }, away = async (stage, map, more = {}) => { await set(stage, { ...BASE, ...more }, map, ...CROSS[map]); await hold(UP, true); for (let t = 0; t < 3500; t += 60) { await page.waitForTimeout(60); const e = await ex(); if (e.dialog || e.feet[1] <= CROSS[map][1] - 5) break; } await hold(UP, false); await page.waitForTimeout(150); return read(); };
+  const GULL = /gull lands/, quest = async (id, k) => await f(`quest.inc-${id}-note.${k}`);
   await part("nudge", async () => {
-    const CROSS = { "gl-emberglen": [16, 19], "gl-sunmarch": [14, 18], "gl-frostmoor": [13, 18] }, away = async (stage, map, more = {}) => { await set(stage, { ...BASE, ...more }, map, ...CROSS[map]); await hold(UP, true); for (let t = 0; t < 3500; t += 60) { await page.waitForTimeout(60); const e = await ex(); if (e.dialog || e.feet[1] <= CROSS[map][1] - 5) break; } await hold(UP, false); await page.waitForTimeout(150); return read(); };
-    const GULL = /gull lands/, quest = async (id, k) => await f(`quest.inc-${id}-note.${k}`);
     let d = await away("g50", "gl-emberglen"); check(!said(d, GULL), "no gull while the chiefs are shouting"); d = await away("g54", "gl-emberglen"); check(!said(d, GULL), "nor while the spring is dying");
-    d = await away("g51", "gl-emberglen", { "tut.ledger": null }); check(!said(d, GULL), "nor before Lee knows what the ledger is"); d = await away("g51", "gl-emberglen"); check(said(d, GULL) && said(d, /BIG STORM/) && (await quest("perrin", 1)) && !(await quest("perrin", 2)), "a note from Nan, and the way home without a dock");
+    d = await away("g51", "gl-emberglen", { "tut.ledger": null }); check(!said(d, GULL), "nor before Lee knows what the ledger is"); d = await away("g51", "gl-emberglen"); check(said(d, GULL) && said(d, /BIG STORM/) && (await quest("perrin", 1)) && (await f("inc.lift")), "a note from Nan, and a lift, as there is no dock");
     check((await ex()).stage === "g51", "the story hasn't moved"); d = await away("g52", "gl-emberglen"); check(!said(d, GULL), "one note at a time");
-    await away("g52", "gl-emberglen", { "hq.dock1": true }); check(await quest("perrin", 2), "once there's a dock, it says so");
+    await set("g52", { "hq.dock1": true, "base.lv.dock": 1 }, "gl-emberglen", 16, 19); check((await seen("hq-boat-gl-emberglen")) && !(await seen("inc-lift-gl-emberglen")), "once there's a dock, it's the usual boat");
     const boat = await talk("hq-boat-gl-emberglen", "g52", "gl-emberglen"); check(boat.options.includes("Yes, back to the lighthouse"), "Ami's boat is there"); await pick("Yes, back to the lighthouse"); await read(); await hold(UP, true); for (let t = 0; t < 4000; t += 60) { await page.waitForTimeout(60); if ((await ex()).dialog) break; } await hold(UP, false); d = await read(); check(said(d, /wind gets up/) && !(await quest("perrin", 1)), "home: the storm, and the note is put away");
     d = await away("g62", "gl-sunmarch"); check(!said(d, GULL), "no notes while Perrin is waiting"); await wipe();
     const had = { "quest.inc-perrin.1": true, "quest.inc-perrin.end": true, "inc.perrin.later": true }; // the thief is written about before there was ever a kennel: he still comes first
@@ -126,6 +127,15 @@ try {
     await wipe(); d = await away("g64", "gl-frostmoor", had); check(said(d, /NOTHING IS ON FIRE/), "Frostmoor"); await set("g70", {}, LH, 18, 9); await step(LEFT, (e) => e.feet[0] < 17, 900); check(!(await quest("escape", 1)) && !(await f("inc.note")), "an old note is put away on visiting day"); d = await away("g64", "gl-frostmoor"); check(!said(d, /ON FIRE/), "never the same note twice");
     // the story brings him home at g60: two may happen, never at once
     await wipe(); await homecoming("g60"); check((await f("quest.inc-perrin.1")) && !(await f("quest.inc-escape.1")), "g60: the first"); await homecoming("g60", { "quest.inc-perrin.end": true, "inc.on": false }); check(await f("quest.inc-escape.1"), "g60: the second, once the first is over"); await homecoming("g60", { "quest.inc-escape.end": true, "inc.on": false }); check(!(await f("quest.inc-larder.1")), "g60: no third");
+  });
+  // no dock: Ami comes to fetch him, waits, and brings him back; then it's over
+  for (const [stage, map, from] of [["g62", "gl-sunmarch", "Sunmarch"], ["g64", "gl-frostmoor", "Frostmoor"]]) await part(`lift${from}`, async () => {
+      let d; const none = { "hq.dock1": null, "base.lv.dock": 0 }, lift = `inc-lift-${map}`, go = async () => { const a = await talk(lift, stage, map); if (!a.options.length) console.log("instead:", a.said); await pick("Yes, back to the lighthouse"); return read(); }, ret = async () => { d = await talk("inc-lift-home", stage, LH); check(d.options.join() === `Sail to ${from},Not now`, `${from}: back to where he was, and nowhere else`); await pick(`Sail to ${from}`); return read(); };
+      await set(stage, { ...BASE, ...none }, map, ...CROSS[map]); check(!(await seen(lift)), `${from}: no boat before the note`); d = await away(stage, map, none); check(said(d, GULL) && (await seen(lift)), `${from}: the note, and Ami's boat`);
+      d = await go(); check(d.map === LH && (await f("quest.inc-lift.1")), `${from}: home, and the notebook says how to get back`); d = await ret(); check(d.map === map && (await seen(lift)) && (await f("inc.note")), `${from}: back too soon: she'll still take him`);
+      await go(); await hold(UP, true); for (let t = 0; t < 4000; t += 60) { await page.waitForTimeout(60); if ((await ex()).dialog) break; } await hold(UP, false); d = await read(); check(said(d, /wind gets up/) && !(await f("inc.note")), `${from}: what it was about`);
+      d = await ret(); check(d.map === map && (await seen(lift)), `${from}: back in the middle of it: she'll still take him home`); await go(); await set(stage, { "quest.inc-perrin.end": true, "inc.on": false }, LH, 16, 17); check(await seen("inc-lift-home"), `${from}: errand done, she's still waiting`);
+      d = await ret(); check(d.map === map && !(await seen(lift)) && !(await f("inc.lift")) && !(await f("quest.inc-lift.1")) && d.stage === stage, `${from}: back where he was, the lift is over, and so is the errand`); d = await away(stage, map); check(!said(d, GULL), `${from}: no second note that stage`);
   });
   await part("late", async () => { // everything else can still be met once the war is over, one after another
     for (const id of ["escape", "larder", "spoon"]) { if (!(await there(id))) continue; await homecoming("g110"); check(await f(`quest.inc-${id}.1`), `${id} starts at g110`); await homecoming("g110"); await set("g110", { [`quest.inc-${id}.end`]: true, "inc.on": false }, LH, 16, 13); await read(); check((await f(`inc.${id}.before`)) === undefined, "and nobody says that they were here before"); }
