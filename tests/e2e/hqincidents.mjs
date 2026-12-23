@@ -120,7 +120,7 @@ try {
     const kith = () => page.evaluate(() => JSON.stringify(window.__lull.game.kith ?? null)), before = await kith();
     await homecoming("g51", { ...DONE, "hq.kennel1": null, "base.lv.kennel": 0 }); check(!(await f("quest.inc-escape.1")), "no kennel, no escape");
       await wipe(); let d = await homecoming(way === "owned" ? "g60" : "g52", DONE); const st = way === "owned" ? "g60" : "g52"; check(said(d, /flower pot/), `it starts at ${st}`);
-      if (way === "covered" && (await page.evaluate(() => !!window.__lull.scene().story.scripts["inc.escape.coax1"]))) { await chase(st); d = await read(); check((await f("inc.escape.sat")) && !(await f("inc.escape.out1")) && (await seen("inc-sat1")) && !(await seen("inc-out1")), "caught before he has met Marnie: it sits down, and doesn't run off again"); }
+      if (way === "covered" && (await page.evaluate(() => !!window.__lull.scene().story.scripts["inc.escape.coax1"]))) { await chase(st); d = await read(); { const b = await talk("inc-sat1", st, LH); check(said(b, /sitting very still/) && !b.choosing, "it can be talked to, from the front"); } check((await f("inc.escape.sat")) && !(await f("inc.escape.out1")) && (await seen("inc-sat1")) && !(await seen("inc-out1")), "caught before he has met Marnie: it sits down, and doesn't run off again"); }
       d = await talk("inc-marnie", st, LH); check(said(d, /not lost/), "Marnie says that they're safe"); const marnie = (await flags())["quest.inc-escape.2"]; check(!marnie, "not done yet");
       for (const [i, m] of [[2, "gl-in-hq-cottage"], [3, "gl-in-hq-cellar"], [4, "gl-hq-cove"], [5, LH]]) { d = await talk(`inc-out${i}`, st, m); d = await coax(i, d, way === "owned" && i > 3); check(d.said.length > 0 && (await f(`inc.escape.out${i}`)) && !(await seen(`inc-out${i}`)), `critter ${i} goes home: ${d.said}`); }
       // the flower pot runs: chase it
@@ -141,7 +141,7 @@ try {
   const DONE = { ...Object.fromEntries(["perrin", "escape"].flatMap((i) => [[`quest.inc-${i}.1`, true], [`quest.inc-${i}.end`, true], [`inc.${i}.later`, true]])) }, after = async (stage) => { await set(stage, {}, LH, 18, 9); await step(LEFT, (e) => e.feet[0] < 17, 900); };
   for (const way of ["job", "firm"]) await part(`larder-${way}`, async () => {
     let d = await homecoming("g54", DONE); check(said(d, /ABOUT a cheese/), "it starts"); d = await talk("inc-pettifer", "g54", LH); check(said(d, /count to eleven/), "Miss Pettifer tells Lee"); check(!(await seen("inc-joss")), "nobody on the headland yet");
-    for (const [i, m] of [[1, LH], [2, "gl-in-hq-cottage"], [3, "gl-in-hq-cellar"]]) { await set("g54", {}, "gl-hq-cove", 12, 6); check(!(await seen("inc-joss")), "nobody in the cove until the clues are found"); d = await talk(`inc-clue${i}`, "g54", m); check(await f(`inc.larder.clue${i}`), `clue ${i}: ${d.said}`); }
+    for (const [i, m] of [[1, LH], [2, "gl-in-hq-cottage"], [3, "gl-in-hq-cellar"]]) { await set("g54", {}, "gl-hq-cove", 12, 6); check(!(await seen("inc-joss")), "nobody in the cove until the blanket is found"); d = await talk(`inc-clue${i}`, "g54", m); check(await f(`inc.larder.clue${i}`), `clue ${i}: ${d.said}`); }
     const hard = await page.evaluate(() => !!window.__lull.scene().story.scripts["inc.larder.guess"]);
     if (hard && way === "job") { // its challenge, if it's in the game: who, and where
       check(!(await f("quest.inc-larder.3")), "three clues aren't an answer yet"); d = await talk("inc-pettifer", "g54", LH); check(said(d, /who's been at my cheese/) && d.options.length === 5, "Miss Pettifer asks what he thinks");
