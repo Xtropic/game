@@ -94470,7 +94470,7 @@
   {
    "id": "wild-clanghammer",
    "map": "gl-clanghammer",
-   "x": 27,
+   "x": 23,
    "y": 7,
    "look": "glint",
    "talk": [
@@ -134271,13 +134271,13 @@
         "text": "Lee and Kade and Ami herd the whole town up to the high side of the shell. The grey ship rolls, and groans, and slides under."
        },
        {
-        "say": "",
-        "text": "A moment later, grey heads bob up beside the shell, spluttering and coughing. Doldrum's lifeboat hauls them in, one soggy sailor at a time. They're safe, but the ship and everything on it is gone."
-       },
-       {
         "set": {
          "glLeftCrew": true
         }
+       },
+       {
+        "say": "",
+        "text": "A moment later, grey heads bob up beside the shell, spluttering and coughing. Doldrum's lifeboat hauls them in, one soggy sailor at a time. They're safe, but the ship and everything on it is gone."
        },
        {
         "run": "tideAfter"

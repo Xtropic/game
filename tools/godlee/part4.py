@@ -192,8 +192,8 @@ def add(G):
                opt("Get the town to safety", [
                    say(LEE, "Everyone up the ridge! Hold on to something!"),
                    n("Lee and Kade and Ami herd the whole town up to the high side of the shell. The grey ship rolls, and groans, and slides under."),
-                   n("A moment later, grey heads bob up beside the shell, spluttering and coughing. Doldrum's lifeboat hauls them in, one soggy sailor at a time. They're safe, but the ship and everything on it is gone."),
                    sett(glLeftCrew=True),
+                   n("A moment later, grey heads bob up beside the shell, spluttering and coughing. Doldrum's lifeboat hauls them in, one soggy sailor at a time. They're safe, but the ship and everything on it is gone."),
                    run("tideAfter"),
                ])),
     ]
