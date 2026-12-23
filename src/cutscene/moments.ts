@@ -403,7 +403,7 @@ const greykeep: CutDef = { id: "gl-keep", hold: 5, shots: [
 ] };
 /** His cold hand on Charlee's paw, and the gold draining out. */
 const drained: CutDef = { id: "gl-drained", hold: 4, shots: [
-  { dur: 4.2, from: C(164, 90, 1), to: C(162, 94, 1.12), into: "cut", ease: "linear", cues: [[0.4, () => sfx.miss()]], layers: [
+  { dur: 4.2, from: C(164, 90, 1), to: C(162, 90, 1.06), into: "cut", ease: "linear", cues: [[0.4, () => sfx.miss()]], layers: [
     L(1, (g, f) => { greyhall(g, f); const k = smooth(0.8, 3.6, f.t); fig(g, "umbrax", 214, 146, 104, { flip: true, rot: -0.1 }); fig(g, "lee", 86, 152, 96, { rot: 0.05 });
       fig(g, "charlee", 158, 154, 54); fig(g, "charlee", 158, 154, 54, { filter: GREY, alpha: k, shadow: false }); glow(g, 184, 138, 26 + k * 18, `rgba(210,205,240,${0.3 + k * 0.4})`);
       for (let i = 0; i < 18; i++) { const p = (f.T * 0.5 + rnd(i, 1)) % 1; g.fillStyle = `rgba(255,214,120,${(1 - p) * 0.9 * (1 - k * 0.8)})`; g.fillRect(150 + (rnd(i, 2) - 0.5) * 40 + p * 60, 134 - p * 34, 1.8, 1.8); } }),
