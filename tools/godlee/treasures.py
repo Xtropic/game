@@ -18,7 +18,7 @@ TREASURES = [
     ("tr-basalt", "Basalt column", "gl-springcave",
      "A six-sided stone pillar. Lava that cools slowly shrinks and cracks into columns like this, the way mud cracks as it dries.",
      "Kingdom: every realm's walls stand stronger (+2 defence)."),
-    ("tr-atlas", "Sunken atlas page", "gl-doors",
+    ("tr-atlas", "Sunken atlas page", "gl-sunken",
      "A page from a very old atlas. Old map makers drew the coasts they had sailed and left the rest blank, or drew sea serpents in it.",
      "Kingdom: marches on Armada forts go better (+1 attack)."),
     ("tr-lamp", "Qanat clay lamp", "gl-qanat",
@@ -27,7 +27,7 @@ TREASURES = [
     ("tr-meteorite", "Meteorite chip", "gl-frozenlake",
      "A heavy black stone with a crust like burnt toffee. Most meteorites are rock; some are mostly iron and nickel from deep inside a broken asteroid.",
      "Critters: the critter travelling with Lee fights two levels stronger."),
-    ("tr-honeycomb", "Wild honeycomb", "gl-eastroad",
+    ("tr-honeycomb", "Wild honeycomb", "gl-orchard",
      "Wax cells, every one a hexagon. Bees build hexagons because they fit together with no gaps and use the least wax.",
      "Critters: a critter offered a treat is more likely to make friends."),
 ]
@@ -40,7 +40,7 @@ def add(G):
     for tid, name, m, fact, does in TREASURES:
         data["items"][tid] = dict(name=name, heal=0, who="one", text=f"{fact} {does}", treasure=True)
         taken = [(a["x"], a["y"]) for a in actors if a["map"] == m]
-        at = spot_on(m, taken, 0, open_around=4, extra=("plank", "bridge"))
+        at = (5, 17) if tid == "tr-honeycomb" else spot_on(m, taken, 0, open_around=4, extra=("plank", "bridge"))  # the honeycomb: under the orchard's hives
         assert at, f"no spot for {tid} in {m}"
         S[f"find.{tid}"] = [n(f"Something is tucked out of sight here. Lee digs it out: a {name.lower()}!"), n(fact),
                             sett(**{f"have.{tid}": 1}), toast(f"Treasure: {name}. {does} (Menu > Items)")]

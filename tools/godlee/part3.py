@@ -322,7 +322,8 @@ def add(G):
             fade("Back to the lighthouse."),
             goto(LH, 16, 15, "up"),
             say("nan", "A page from my journal? Show me. Then go and look in the map room. If they're following my old notes, I want to know where they're going."),
-        ], [n("Not yet. Something's wrong with this village.")]),
+        ], [iff({"stage": [f"g{i}" for i in (*range(34, 70), *range(100, 111))], "flag": ["glNeedle", "hq.dock1"]}, [run("hqDockBack")],  # long since put right: he came by boat, so sail home
+                [n("Not yet. Something's wrong with this village.")])]),
     ]
 
     # ---------------- Clanghammer ----------------
