@@ -27,7 +27,7 @@ export const glKindOf = (id: string, species: string): string => (id === "ash" ?
 const GL_ART: Record<string, string> = { "gl-crab": "glcrab" };
 /** Critters with a card picture of their own (not a battle painting). */
 const GL_CARD: Record<string, HTMLImageElement> = {};
-if (GODLEE && typeof document !== "undefined") { const im = new Image(); im.src = "critters/starwing.webp"; GL_CARD["gl-starwing"] = im; }
+if (GODLEE && typeof document !== "undefined") { const im = new Image(); im.src = "battle/starwing.webp"; GL_CARD["gl-starwing"] = im; }
 
 import { critterName } from "../edition/critters";
 import { personFile } from "../world/painted";

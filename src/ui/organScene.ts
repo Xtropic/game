@@ -31,6 +31,7 @@ export class OrganScene extends MiniScene {
     this.draw();
   }
   private draw(): void {
+    this.dimAll(0); // the plates behind the words are drawn afresh each frame
     const { W, H } = this, g = this.g.clear(), ink = 0x2a1a12, u = Math.min(W / 16, H / 9), base = H * 0.74;
     g.rect(0, 0, W, H).fill(0x4a3230); for (let y = 0; y < 14; y++) for (let x = -1; x < 16; x++) g.rect((x + (y % 2) / 2) * W / 15 + 2, y * H * 0.055 + 2, W / 15 - 4, H * 0.055 - 4).fill((x * 7 + y * 3) % 5 ? 0x6a443c : 0x74493f);
     g.rect(0, base, W, H).fill(0x7c6c60);
@@ -47,7 +48,7 @@ export class OrganScene extends MiniScene {
     g.roundRect(W / 2 - u * 4.3, base - u * 0.72, u * 8.6, u * 0.72, 8).fill(0x8a3a30).stroke({ color: ink, width: 5 }); for (let i = 0; i < 9; i++) g.circle(W / 2 + (i - 4) * u * 0.9, base - u * 0.36, 5).fill(0xdaaa4a);
     if (this.phase === "copy" || this.phase === "good") TUNES[this.n].forEach((_, i) => g.circle(W / 2 + (i - (TUNES[this.n].length - 1) / 2) * 26, H * 0.17, 8).fill(i < this.at ? 0xf2c440 : 0x2a1a14).stroke({ color: 0xf2c440, width: 2 }));
     const leave = `${keyFor("cancel")}: leave`;
-    if (this.phase === "intro") { g.rect(0, 0, W, H).fill({ color: 0, alpha: 0.6 }); this.hud.text = `THE STEAM ORGAN\n\nMaestro Bombardo plays a tune. Play it back to him!\nLong pipes sing low. Short pipes sing high.\n\n${this.press()} to start · ${keyFor("cancel")} to leave`; this.foot.text = ""; this.place(); this.hud.y = H * 0.24; return; }
+    if (this.phase === "intro") { g.rect(0, 0, W, H).fill({ color: 0, alpha: 0.6 }); this.hud.text = `THE STEAM ORGAN\n\nMaestro Bombardo plays a tune. Play it back to him!\nLong pipes sing low. Short pipes sing high.\n\n${this.press()} to start · ${keyFor("cancel")} to leave`; this.foot.text = ""; this.place(); this.hud.y = H * 0.24; this.plate(this.hud); return; }
     this.foot.text = this.phase === "free" ? leave : `${KEYS.map((k) => keyFor(k)).join("  ")}: the four pipes   ·   ${leave}`;
     this.hud.text = this.phase === "listen" ? `Tune ${this.n + 1} of ${TUNES.length}. Listen...` : this.phase === "copy" ? "Now you!" : this.phase === "good" ? ["Bravo!", "BRAVISSIMO!", "He is weeping into his hat! It puts the hat out!"][this.n] : this.phase === "oops" ? (this.wrong > 1 ? "Watch which pipe lights up. Once more!" : "Ah! A new tune. But not THIS tune. Listen again!") : "The organ is yours! Play whatever you like.";
     this.place();

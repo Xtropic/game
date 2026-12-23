@@ -32,7 +32,7 @@ export class DerbyRace {
       { name: "Bap", lane: 1, y: 1, x: 0, speed: 7.4, roll: 0, col: 0xf2c42a, you: true, rolls: 0 },
       { name: "Speedy (Mo's)", lane: 0, y: 0, x: 0, speed: 8.2, roll: 0, col: 0x8a8a9a, rolls: 0 },
       { name: "Crumpet (the small girl's)", lane: 2, y: 2, x: 0, speed: 7.9, roll: 0, col: 0xa07a5a, rolls: 0 },
-      { name: "Gerald (Mr Pottle's)", lane: 1, y: 1, x: 0, speed: 8.0, roll: 0, col: 0x5a6a5a, rolls: 0 },
+      { name: "Gerald (Mr Pottle's)", lane: 1, y: 1, x: -2, speed: 8.0, roll: 0, col: 0x5a6a5a, rolls: 0 },
     ];
   }
   patchAt(lane: number, x: number) { return this.patches.find((p) => p.lane === lane && x >= p.x && x < p.x + p.len); }
@@ -121,7 +121,7 @@ export class DerbyScene implements Scene {
     this.cheer = this.phase === "run" ? 0.4 + Math.min(1, bap.x / TRACK) : this.phase === "over" ? 1.6 : 0.2;
     const now = performance.now() / 1000;
     this.crowd.forEach((sp, i) => { const h = H * [0.3, 0.25, 0.3, 0.22, 0.17, 0.23][i], k = sp.texture.height > 1 ? h / sp.texture.height : 0; sp.scale.set(k); sp.x = W * (0.1 + i * 0.16); sp.y = top + h * 0.3 - Math.abs(Math.sin(now * 6 + i * 1.7)) * this.cheer * 9; });
-    const sx = (x: number) => 40 + (x - camX) * unit;
+    const sx = (x: number) => W * 0.13 + (x - camX) * unit;
     for (let l = 0; l < LANES; l++) g.rect(0, top + l * laneH, W, laneH - 4).fill(l % 2 ? 0xb08455 : 0xbd925f).rect(0, top + l * laneH, W, 5).fill({ color: 0xffe2b0, alpha: 0.35 }).rect(0, top + (l + 1) * laneH - 12, W, 8).fill({ color: 0x3a2412, alpha: 0.35 }); // planks
     for (let x = Math.floor(camX / 5) * 5; x < camX + W / unit; x += 5) { g.rect(sx(x), top, 2, laneH * LANES - 4).fill({ color: 0x5a4028, alpha: 0.4 }); for (let l = 0; l < LANES; l++) for (let k = 0; k < 2; k++) g.ellipse(sx(x) + unit * (1.2 + k * 2.1), top + l * laneH + laneH * (0.3 + ((x * 7 + l * 3 + k) % 5) * 0.1), unit * 0.9, 2).fill({ color: 0x6a4826, alpha: 0.22 }); }
     for (const p of r.patches) {
@@ -142,13 +142,14 @@ export class DerbyScene implements Scene {
     for (const rn of r.runners) g.circle(bx + Math.min(1, rn.x / TRACK) * bw, by + 5, rn.you ? 10 : 7).fill(rn.col).stroke({ color: 0xffffff, width: rn.you ? 2.5 : 1 });
     const press = device.taps ? "Tap" : `Press ${keyFor("confirm")}`;
     this.hud.text = this.phase === "intro"
-      ? `ISOPOD DERBY\n\nBap is Lee's rubber ducky woodlouse, and he hates losing.\nSteer him up and down. The warm LAMPS make him hurry. The damp MOSS makes him dawdle.\nAnts tickle him into a ball!\n\nReach Expert to win 2 honey salves. Reach Master to win a cap.${this.best ? `\nYour best so far: ${["", "Rookie", "Pro", "Expert", "Master", "Legend"][this.best]}.` : ""}\n\n${press} to start    ${keyFor("cancel")} to leave`
+      ? `ISOPOD DERBY\n\nBap is Lee's rubber ducky woodlouse, and he hates losing.\nSteer him with ${keyFor("up")} and ${keyFor("down")}. The warm LAMPS make him hurry. The damp MOSS makes him dawdle.\nAnts tickle him into a ball!\n\nReach Expert to win 2 honey salves. Reach Master to win a cap.${this.best ? `\nYour best so far: ${["", "Rookie", "Pro", "Expert", "Master", "Legend"][this.best]}.` : ""}\n\n${press} to start    ${keyFor("cancel")} to leave`
       : this.phase === "count" ? String(Math.ceil(this.clock))
       : this.phase === "run" ? bap.roll > 0 ? "Bap has rolled up. Ants!" : `Bap is ${["", "1st", "2nd", "3rd", "4th"][this.liveplace()]}`
       : `${["", "1st", "2nd", "3rd", "4th"][r.place()]} place! Rank: ${["", "Rookie", "Pro", "Expert", "Master", "Legend"][r.rank()]}${r.rank() >= 4 && this.best < 4 ? "\nPrize: the Ducky yellow cap!" : ""}\n\n${press} to finish`;
     this.hud.x = (W - this.hud.width) / 2; this.hud.y = this.phase === "intro" || this.phase === "over" ? (H - this.hud.height) / 2 : H * 0.06;
     this.hud.style.fontSize = this.phase === "count" ? 56 : this.phase === "intro" ? 20 : 26;
     this.veil.clear(); if (this.phase === "intro" || this.phase === "over") this.veil.rect(0, 0, W, H).fill({ color: 0x0a0610, alpha: this.phase === "intro" ? 0.68 : 0.55 });
+    if (this.phase !== "intro") this.veil.roundRect(this.hud.x - 18, this.hud.y - 8, this.hud.width + 36, this.hud.height + 16, 14).fill({ color: 0x140c18, alpha: 0.76 });
   }
   private liveplace(): number { const b = this.race.runners[0]; return 1 + this.race.runners.slice(1).filter((r) => (r.finish !== undefined) || r.x > b.x).length; }
 }

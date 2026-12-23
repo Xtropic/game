@@ -124,7 +124,7 @@ export class TitleScene implements Scene {
     }
     const ok = device.taps ? "Tap" : keyFor("confirm"), back = keyFor("cancel");
     this.hint.text = this.picking
-      ? `How hard should the fights be?${"\n".repeat(9)}You can change this any time: Menu > Settings > Difficulty.\n${ok}: choose     ${back}: go back`
+      ? `How hard should the fights be?${"\n".repeat(10)}You can change this any time:\nMenu > Settings > Difficulty.\n${ok}: choose     ${back}: go back`
       : this.confirming
       ? `Start a brand new game?\n${this.losing()}\n\n${ok}: yes, start again     ${back}: no, go back`
       : `${ok} to choose${this.game.saves.kept ? "" : "\n\nWarning: this browser won't keep saved games. Progress will be lost when it closes."}`;

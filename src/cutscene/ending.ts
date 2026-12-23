@@ -35,6 +35,7 @@ const WENT: [string, string][] = [["gurgle", "Old Clonk has a home that fits"], 
 const list = (title: string, lines: string[]): Shot => ({ dur: 3 + lines.length * 0.6, from: C(160, 90, 1.02), to: C(160, 90, 1.05), ease: "linear", into: "dissolve", vignette: 0.4, cues: lines.map((_, i) => [0.5 + i * 0.5, () => sfx.pickup()] as [number, () => void]), layers: [L(0.4, (g) => { place(g, "shed", 0.5, 0.4, 1.5, "brightness(0.5)"); })],
   over: (g, fr) => { g.textAlign = "left"; g.lineJoin = "round"; const gap = lines.length > 6 ? 13.5 : 17, y0 = 100 - ((lines.length - 1) * gap) / 2; words(g, fr.t, title, "", 160, y0 - (gap > 14 ? 18 : 14), 13); lines.forEach((s, i) => { const a = clamp01((fr.t - 0.5 - i * 0.5) / 0.25); g.globalAlpha = a; g.font = `bold 9.5px ${F}`; const y = y0 + i * gap + 3; g.strokeStyle = "rgba(10,6,16,0.9)"; g.lineWidth = 2; lantern(g, 56, y - 3, 1.1); g.textAlign = "left"; g.strokeText(s, 68, y); g.fillStyle = "#fff4dc"; g.fillText(s, 68, y); }); g.globalAlpha = 1; } });
 
+const count = (n: number): string => ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][n] ?? String(n);
 /** What Lee did, one picture at a time. */
 export function remember(f: Flags, all: Pet[]): CutDef {
   const pets = all.filter((p) => p.id !== "ash"); // Charlee has his own place in every picture
@@ -47,7 +48,7 @@ export function remember(f: Flags, all: Pet[]): CutDef {
   shots.push(land("greyvillage", 0.5, 0.45, 1.3, "Greyford", "You gave it its colour back.", false, [["hetty", 196, 108, 36]]));
   shots.push(land("clanghammer", 0.5, 0.42, 1.5, "Clanghammer", ch[0], ch[1], ch[1] ? [] : [["b/rc-snooze", 196, 110, 44]]));
   shots.push(land("tidewhistle", 0.5, 0.5, 1.6, "Tidewhistle", "It was sinking. Now it floats.", false, [["clatter", 194, 110, 42]]));
-  shots.push(land("emberglen", 0.46, 0.45, 1.7, "Emberglen", eg[0], eg[1], eg[1] ? [] : [["grimma", 190, 112, 42], ["bolli", 214, 114, 42]]));
+  shots.push(land("emberglen", 0.46, 0.45, 1.7, "Emberglen", eg[0], eg[1], eg[1] ? [] : [["grimma", 62, 112, 42], ["bolli", 88, 114, 42]]));
   shots.push(land("sunmarch", 0.5, 0.45, 1.6, "Sunmarch", sm[0], sm[1], sm[1] ? [] : [["azar", 196, 112, 42]]));
   shots.push(land("frostmoor", 0.42, 0.42, 1.7, "Frostmoor", "You followed Charlee's nose and brought the hounds home.", false, [["oyun", 198, 112, 42], ["charlee", 128, 112, 28]]));
 
@@ -70,14 +71,14 @@ export function remember(f: Flags, all: Pet[]): CutDef {
 
   // everybody who joined, walking past
   const who = friendsOf(f), n = who.length;
-  if (n) { const step = 17, span = n * step; shots.push(page(n === 1 ? "One friend came to stay at the lighthouse." : `${n} friends came to stay at the lighthouse.`, "They came because you asked.", [
+  if (n) { const step = 17, span = n * step; shots.push(page(n === 1 ? "One friend came to stay at the lighthouse." : `${count(n)} friends came to stay at the lighthouse.`, "They came because you asked.", [
     L(0, (g) => { sky(g, [[0, "#3a7ac8"], [0.7, "#a8d8f0"], [1, "#fff0d0"]]); }), L(0.2, (g) => ridge(g, 3, 96, 22, "#5a8ab0", "#a8c8d8", "rgba(255,255,255,0.7)")),
     L(1, (g, fr) => { g.fillStyle = "#6a9a48"; g.fillRect(-120, 104, VW + 240, 120); g.fillStyle = "#d8b880"; g.fillRect(-120, 110, VW + 240, 9); const from = Math.min(150, 300 - 40), x0 = n > 14 ? from - (fr.t / Math.min(10, 2.5 + n * 0.17)) * (span - 200) : 160 - span / 2 + step / 2; who.forEach((id, i) => { const x = x0 + i * step - (n > 14 ? 110 : 0); if (x > -60 && x < VW + 60) fig(g, id, x, 114 + (i % 2) * 4 - Math.abs(Math.sin(fr.T * 6 + i)) * 1.4, 56); }); }),
   ], { dur: Math.min(10, 3.4 + n * 0.17), from: C(160, 88, 1), to: C(160, 88, 1.02) })); }
 
   // every critter, with the name it was given
   const seen = pets.map((p) => ({ ...p, look: critterLook(p.id, p.species).split(":")[0] })).filter((p) => p.look === "starwing" || p.id === "gl-starwing" || hasPaintedFig(p.look)).map((p) => (p.id === "gl-starwing" ? { ...p, look: "starwing" } : p));
-  for (let i = 0; i < Math.min(18, seen.length); i += 6) { const row = seen.slice(i, i + 6); shots.push(page(i ? "...and them." : pets.length === 1 ? "One critter trusted you." : `${pets.length} critters trusted you.`, "", [
+  for (let i = 0; i < Math.min(18, seen.length); i += 6) { const row = seen.slice(i, i + 6); shots.push(page(i ? "...and them." : pets.length === 1 ? "One critter trusted you." : `${count(pets.length)} critters trusted you.`, "", [
     L(1, (g, fr) => { place(g, "orchard", 0.5, 0.4, 1.8, "saturate(1.1) brightness(1.05)"); row.forEach((p, k) => { const x = 160 + (k - (row.length - 1) / 2) * 46, y = 84 + (k % 2) * 13, hop = Math.max(0, Math.sin(fr.T * 4 + k * 1.3)) * 4; g.save(); g.translate(x, y - hop); const s = fr.t < 0.2 + k * 0.12 ? 0 : 1; g.scale(s, s); fig(g, `b/${p.look}`, 0, 0, p.look === "starwing" ? 48 : 34); g.restore(); if (s) { let z = 8; g.font = `bold ${z}px ${F}`; const w = g.measureText(p.name).width; if (w > 44) { z *= 44 / w; g.font = `bold ${z}px ${F}`; } g.textAlign = "center"; g.lineWidth = 2; g.strokeStyle = "rgba(20,30,10,0.9)"; g.strokeText(p.name, x, y + 11); g.fillStyle = "#fff"; g.fillText(p.name, x, y + 11); } }); }),
   ], { cues: [[0.3, () => sfx.pickup()]], dur: 3.8 })); }
 

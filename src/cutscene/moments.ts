@@ -164,7 +164,7 @@ const greyship: CutDef = { id: "gl-greyship", hold: 5, shots: [
     L(1, (g, f) => { rooftops(g, "#4a4450", null, f.T, 6); }),
   ] },
 ] };
-const burst: CutDef = { id: "gl-burst", hold: 6, shots: [
+const burst: CutDef = { id: "gl-burst", hold: 4, shots: [
   { dur: 2.3, from: C(160, 88, 1.1), to: C(158, 76, 1.5), ease: "in", shake: (p) => p * 3.4, cues: [[0.1, () => sfx.miss()], [1.2, () => sfx.heal()]], layers: [
     L(0.3, (g) => { place(g, "puddlebrook", 0.48, 0.44, 2.2, GREY); wash(g, "rgba(10,8,20,0.55)"); }),
     L(1, (g, f) => { fig(g, "charlee", 218, 152, 44, { flip: true, filter: "saturate(0.4) brightness(0.7)" }); fig(g, "lee", 156, 154, 108, { filter: "saturate(0.5) brightness(0.65)" }); const k = f.p * f.p; g.save(); g.globalCompositeOperation = "lighter"; glow(g, 157, 84, 8 + k * 90, `rgba(255,205,90,${0.3 + k * 0.7})`); orb(g, 157, 84, 1 + k * 7, "#fffbe8", "rgba(255,214,110,0.8)", 12 + k * 60); g.restore(); }),
@@ -185,7 +185,7 @@ const burst: CutDef = { id: "gl-burst", hold: 6, shots: [
 ] };
 
 // ------------------------------------------------------------------ Part 2: a friend, the Clash, the choice
-const race: CutDef = { id: "gl-race", hold: 6, shots: [
+const race: CutDef = { id: "gl-race", hold: 1, shots: [
   { dur: 3.4, from: C(150, 88, 1.12), to: C(166, 84, 1), cues: [[0.1, () => sfx.swing()], [1.1, () => sfx.swing()]], layers: [
     L(0, (g) => { sky(g, [[0, "#3a8ad8"], [0.6, "#9ad4f4"], [1, "#eaf6ff"]]); orb(g, 262, 30, 9, "#fffbe0", "rgba(255,240,180,0.8)", 60); }),
     L(0.2, (g) => { ridge(g, 3, 104, 34, "#7aa0c8", "#b8d4ea", "rgba(255,255,255,0.8)"); }),
@@ -229,8 +229,7 @@ const ordinary: CutDef = { id: "gl-ordinary", hold: 5, shots: [
     L(1, (g, f) => { place(g, "arena", 0.5, 0.5, 1.05); const gr = g.createLinearGradient(0, -40, 0, VH); gr.addColorStop(0, "rgba(60,40,96,0.72)"); gr.addColorStop(1, "rgba(210,110,80,0.34)"); g.fillStyle = gr; g.fillRect(-60, -60, VW + 120, VH + 120);
       ship(g, 246 + f.T * 1.6, 18, 0.32, f.T); ship(g, 292 + f.T * 1.6, 30, 0.22, f.T);
       fig(g, "charlee", 206, 124, 38, { flip: true }); fig(g, "lee", 184, 122, 62, { flip: true });
-      g.save(); g.beginPath(); g.rect(110, 40, 80, 82); g.clip(); fig(g, "nan", 150, 140, 54, { shadow: false }); g.restore(); // sat down on the sand
-      g.fillStyle = "rgba(214,170,110,0.9)"; g.beginPath(); g.ellipse(150, 122, 15, 2.6, 0, 0, 7); g.fill(); g.fillStyle = "#f4ead8"; g.fillRect(168, 117, 4, 4); }),
+      fig(g, "nan", 158, 124, 46, { rot: 0.1 }); }), // small, and leaning on Lee
   ] },
 ] };
 const spark: CutDef = { id: "gl-spark", hold: 2, shots: [
@@ -317,7 +316,7 @@ const godlee: CutDef = { id: "gl-godlee", hold: 4, shots: [
     L(0, (g, f) => { sky(g, [[0, "#20265e"], [0.5, "#6a4a9a"], [1, "#ffb870"]]); rainbow(g, 218, 84, f.T, 1); }),
     L(0.5, (g, f) => cloudSea(g, 134, f.T, "#fff0cc", "#c890b0", 4, 4)),
     L(1, (g, f) => { const y = 154 - smooth(0, 2.5, f.t) * 8 + Math.sin(f.T * 1.6) * 1.6; glow(g, 218, 84, 92, "rgba(255,226,140,0.75)"); fig(g, "b/glgod", 218, y, 104, { shadow: false }); halo(g, 215, y - 108, 1.3, f.T); fig(g, "charlee", 142, 146, 44); }),
-    L(0, (g, f) => words(g, f.t, "GOD LEE", "", 84, 76, 32, { at: 0.5 })),
+    L(0, (g, f) => words(g, f.t, "GOD LEE", "", 100, 76, 28, { at: 0.5 })),
   ] },
 ] };
 
@@ -363,7 +362,9 @@ const lanterns2: CutDef = { id: "gl-lanterns", hold: 3, shots: [
     L(0.1, (g, f) => { sky(g, [[0, "#0c0e30"], [0.5, "#33306e"], [1, "#a8607a"]]); stars(g, 90, f.T, 0.9, 110); }),
     L(0.4, (g, f) => { g.save(); g.globalAlpha = smooth(0.5, 1.8, f.t); lanterns(g, 46, f.T + 9); g.restore(); }),
     L(0.8, (g, f) => rooftops(g, "#1c1426", "#ffd27a", f.T, 10)),
-    L(1, (g, f) => { const k = smooth(0.1, 0.7, f.t); fig(g, "bertram", 134, 156, 90); fig(g, "b/glgod", 194, 156, 86, { flip: true }); lantern(g, 164, 100, 1 + k * 1.6, "255,205,100"); }),
+    L(1, (g, f) => { const k = smooth(0.1, 0.7, f.t); fig(g, "bertram", 134, 156, 90);
+      g.fillStyle = "#4a2f1c"; g.strokeStyle = "#1c110a"; g.lineWidth = 0.5; g.beginPath(); g.ellipse(136, 69.4, 5.2, 5, 0, Math.PI, 0); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.ellipse(136, 69.6, 7, 1.3, 0, 0, Math.PI * 2); g.fill(); g.stroke(); // his hat: what's under it is a surprise for later
+      fig(g, "b/glgod", 194, 156, 86, { flip: true }); lantern(g, 164, 100, 1 + k * 1.6, "255,205,100"); }),
   ] },
 ] };
 /** The star-stone, cracked right round; k is how wide the crack has opened (0..1). */

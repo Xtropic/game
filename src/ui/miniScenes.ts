@@ -102,9 +102,9 @@ export class PottleScene extends MiniScene {
   private clock = 0; private showAt = 0; private flash = 0; private slipped = false; private lastPress: Move | null = null;
   /** A painted figure doing a move: k runs 0..1 through it. */
   private act(sp: Sprite, x: number, y: number, h: number, m: Move | null, hat: number, k: number): void {
-    const t = Math.max(0, Math.min(1, k)), arc = Math.sin(t * Math.PI);
+    const t = Math.max(0, Math.min(1, k)), arc = Math.sin(t * Math.PI), c = Math.cos(t * Math.PI * 4), spun = (c < 0 ? -1 : 1) * Math.max(0.35, Math.abs(c)); // never edge-on, or he vanishes
     this.g.ellipse(x, y, h * 0.16, h * 0.03).fill({ color: 0x000000, alpha: 0.28 });
-    this.stand(sp, x, y - (m === "hop" ? arc * h * 0.2 : 0), h, m === "spin" ? Math.cos(t * Math.PI * 4) || 0.02 : 1);
+    this.stand(sp, x, y - (m === "hop" ? arc * h * 0.2 : 0), h, m === "spin" ? spun : 1);
     sp.rotation = m === "bow" ? arc * 0.62 : m === "tip" ? arc * -0.06 : 0; if (m === "bow") sp.scale.y *= 1 - arc * 0.12;
     if (m === "tip") { const hy = y - h * (0.97 + arc * 0.13), w = h * 0.12; this.hats.ellipse(x, hy, w, w * 0.34).fill(hat).stroke({ color: 0x1a120a, width: 2.5 }).ellipse(x, hy - w * 0.3, w * 0.72, w * 0.36).fill(hat).ellipse(x + w * 0.8, hy + w * 0.08, w * 0.55, w * 0.16).fill(hat).stroke({ color: 0x1a120a, width: 2 }); }
   }
@@ -464,8 +464,8 @@ export class LeafScene extends MiniScene {
     for (let k = 1; k < 4; k++) this.g.moveTo(bx - bw + (k * bw) / 2, byy).lineTo(bx - bw * 0.75 + (k * bw * 0.75) / 2, byy + H * 0.07).stroke({ color: 0x6a4618, width: 2 });
     this.g.ellipse(bx, byy, bw, H * 0.012).fill(0x6a4618);
     if (this.phase === "play") {
-      this.hud.text = `Leaves caught: ${this.caught}     Time: ${Math.ceil(Math.max(0, this.left))}`;
-      this.foot.text = `${keyFor("left")} / ${keyFor("right")}: move the basket   ·   ${keyFor("cancel")}: stop`;
+      this.hud.text = `Leaves caught: ${this.caught}     Time: ${Math.ceil(Math.max(0, this.left))}\n${keyFor("left")} / ${keyFor("right")}: move   ·   ${keyFor("cancel")}: stop`;
+      this.foot.text = "";
     } else {
       this.dimAll(0.55);
       this.hud.text = `${this.t >= 24.9 ? "Time's up!" : "That's plenty."}\n\nLee caught ${this.caught} leaves.${this.caught >= 20 ? " Nan's twenty, and more!" : this.caught >= 12 ? " Not bad at all." : " The rest blew off the mountain."}\n\n${this.press()} to carry on`;

@@ -195,6 +195,7 @@ export class ExploreScene implements Scene, StoryHost {
   private company = new CompanyPanel();
   private notes = new NotesPanel();
   private menu = new GameMenu();
+  private cardDue = false;
   private base = new BasePanel();
   private shop = new ShopPanel();
   private ring = new TourneyPanel();
@@ -341,7 +342,7 @@ export class ExploreScene implements Scene, StoryHost {
     else if (this.flags.ended === "act1") { this.flags.ended = false; this.runner.run([{ run: "act2Start" }]); } // a save made where Act I used to end
     else if (this.flags.ended === "act2") { this.flags.ended = false; this.runner.run([{ run: "act3Start" }]); } // ...or where Act II did
     else if (this.flags.ended === "act3") { this.flags.ended = false; this.runner.run([{ run: "act4Start" }]); } // ...or where Act III did
-    else if (this.flags.ended) this.end(String(this.flags.ended)); else this.save("auto");
+    else if (this.flags.ended) this.cardDue = true; /* the last card waits until the title screen has gone */ else this.save("auto");
   }
 
   private beginStory(): void {
@@ -1818,6 +1819,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.base.open) { if (!this.base.update(inp)) this.settle = true; return; }
     if (this.shop.open) { if (!this.shop.update(inp)) this.settle = true; return; }
     if (this.ring.open) { if (!this.ring.update(inp)) this.settle = true; return; }
+    if (this.cardDue) { this.cardDue = false; this.end(String(this.flags.ended)); return; }
     if (this.ended) { if (inp.wasPressed("confirm")) this.carryOn(); return; }
     if (this.dialog.open) {
       this.dialog.update(dt);
@@ -2008,7 +2010,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.guideButton.x = this.menuButton.x - this.guideButtonBg.width - 14; this.guideButton.y = this.screen.h - this.guideButtonBg.height - this.edge.y - 2;
     }
     this.guideButton.visible = this.game.scenes.top === this && !this.menu.open && !this.ended && !this.dialog.open && !this.pageUp;
-    this.menuButton.visible = !this.dialog.open && !this.pageUp;
+    this.menuButton.visible = !this.dialog.open && !this.pageUp && !this.ended;
     const gp = unread ? 0.5 + 0.5 * Math.sin(this.game.playSeconds * 4) : 0;
     this.guideButtonBg.tint = unread ? (gp > 0.5 ? 0xffffff : 0xffe0a0) : 0xffffff; this.guideButton.alpha = unread ? 1 : 0.85;
     const lc = this.ledgerCell();

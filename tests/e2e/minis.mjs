@@ -94,7 +94,7 @@ if (await open("light", "gl-lamproom", 2, 5, "up", "g40")) {
       return best; });
     for (const i of sol) { await page.evaluate((i) => { window.__lull.game.scenes.top.cur = i; }, i); await tap("Enter", 60); }
     if (lv === 2) await page.screenshot({ path: "test-results/mini-light.png" });
-    await page.waitForTimeout(1500); await tap("Enter", 120);
+    await page.waitForFunction(() => { const s = window.__lull.game.scenes.top; return s.phase !== "lit" || s.clock > 1.45; }); await tap("Enter", 120); // a slow machine's clock runs behind
   }
   await tap("Enter", 200); await back("light");
   const f = await page.evaluate(() => window.__lull.game.flags);

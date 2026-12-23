@@ -86,11 +86,11 @@ export function haze(g: G, y: number, h: number, col: string): void {
   const gr = g.createLinearGradient(0, y - h, 0, y + h); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.5, col); gr.addColorStop(1, "rgba(0,0,0,0)");
   g.fillStyle = gr; g.fillRect(-200, y - h, VW + 400, h * 2);
 }
-/** Shafts of light fanning out from a point (low sun through cloud). */
+/** Shafts of light fanning out from a point (low sun through cloud), or all the way round it when there are more than nine. */
 export function rays(g: G, x: number, y: number, t: number, col: string, n = 9, len = 260): void {
   g.save(); g.globalCompositeOperation = "lighter";
   for (let i = 0; i < n; i++) {
-    const a = Math.PI * (0.55 + (i / n) * 0.9) + Math.sin(t * 0.3 + i) * 0.02, w = 0.03 + rnd(i, 4) * 0.05;
+    const a = Math.PI * (n > 9 ? (i / n) * 2 : 0.55 + (i / n) * 0.9) + Math.sin(t * 0.3 + i) * 0.02, w = 0.03 + rnd(i, 4) * 0.05;
     const gr = g.createRadialGradient(x, y, 0, x, y, len); gr.addColorStop(0, col); gr.addColorStop(1, "rgba(0,0,0,0)");
     g.globalAlpha = 0.25 + 0.2 * Math.sin(t * 0.6 + i * 1.7);
     g.fillStyle = gr; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a - w) * len, y + Math.sin(a - w) * len); g.lineTo(x + Math.cos(a + w) * len, y + Math.sin(a + w) * len); g.fill();
