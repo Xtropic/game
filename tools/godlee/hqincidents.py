@@ -18,7 +18,7 @@ AFTER = ["g110"]                    # and, once everything is over, the ones nob
 # Away from home, a gull brings a note from Nan that something is up (nudge(), below): only in the quiet stretches of the story, and in the
 # middle of a town, away from where its scenes happen.
 QUIET = ["g51", "g52", "g62", "g64"]
-NOTES = dict(perrin="BIG STORM COMING. I HAVE THE WASHING IN. COME AND SEE THAT WE'RE ALL RIGHT, WHEN YOU CAN. NAN.", escape="THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN.",
+NOTES = dict(perrin="BIG STORM COMING. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN.", escape="THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN.",
              larder="SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN.", spoon="TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN.")
 TOWNS = {"gl-emberglen": [[5, 5, 9, 10], [14, 13, 18, 17]], "gl-sunmarch": [[9, 6, 20, 8], [11, 14, 18, 17]], "gl-frostmoor": [[13, 8, 16, 14]]}
 BATTLE = "public-godlee/battle/gl-"
@@ -34,8 +34,8 @@ class Incidents:
     def begin(I, id, name, steps, scene, needs=(), late=True, where="The old lighthouse", block=()):
         """scene: what happens as it starts. steps: what the notebook says to do. needs: flags that must be on."""
         sett = I.G["sett"]; I.favours[f"inc-{id}"] = dict(name=name, where=where, steps=steps, city=True)
-        I.all.append((id, needs, late, block, [sett(**{f"quest.inc-{id}.1": True, "inc.on": True, "inc.note": False, f"quest.inc-{id}-note.1": False}), I.G["iff"]({"not": "inc.lift.from"}, [sett(**{"inc.lift": False})]), I.G["iff"]({"sameStage": "inc.last"}, [{"mark": "inc.last2"}]), {"mark": "inc.last"}, *scene]))
-    def end(I, id, chose): return [I.G["sett"](**{f"inc.{id}": chose, f"inc.{id}.{chose}": True, f"quest.inc-{id}.end": True, "inc.on": False}), {"mark": f"inc.{id}.at"}, I.G["iff"]({"stage": WINDOW}, [I.G["sett"](**{f"inc.{id}.before": True})])]
+        I.all.append((id, needs, late, block, [sett(**{f"quest.inc-{id}.1": True, "inc.on": True, "inc.note": False, f"quest.inc-{id}-note.1": False}), I.G["iff"]({"not": "hq.dock1"}, [sett(**{"inc.lift": True})]), I.G["iff"]({"sameStage": "inc.last"}, [{"mark": "inc.last2"}]), {"mark": "inc.last"}, *scene]))
+    def end(I, id, chose): return [I.G["sett"](**{f"inc.{id}": chose, f"inc.{id}.{chose}": True, f"quest.inc-{id}.end": True, "inc.on": False}), {"mark": f"inc.{id}.at"}, I.G["iff"]({"not": "inc.lift.from"}, [I.G["sett"](**{"inc.lift": False, "quest.inc-lift2.1": False})]), I.G["iff"]({"stage": WINDOW}, [I.G["sett"](**{f"inc.{id}.before": True})])]
     def finish(I):
         for a in I.C.actors: assert not a["id"].startswith("inc-") or a["look"] == "glint" or a["look"] in FOLK, (a["id"], a["look"])
         iff, sett = I.G["iff"], I.G["sett"]; ids = lambda late: [x for x in I.all if x[2] or not late]
@@ -64,20 +64,25 @@ class Incidents:
             out = [iff({**({"flag": list(needs)} if needs else {}), "not": [f"quest.inc-{id}.1", f"inc.{id}.told", *block]}, [sett(**{f"inc.{id}.told": True, "inc.note": True, f"quest.inc-{id}-note.1": True}), iff({"not": "hq.dock1"}, [sett(**{"inc.lift": True})]),
                 n("A gull lands on Lee's hat, coughs politely, and holds out a note."), n(NOTES[id]), toast("Captain Ami can take you home and back. See the Quests page.")], out)]
             I.favours[f"inc-{id}-note"] = dict(name="A note from Nan", where=home, city=True, steps=["Something's up at the lighthouse. Captain Ami will take you home, and bring you back again. Look for her, or for her boat, where you first came into town. There's no hurry."])
+        I.favours["inc-lift2"] = dict(name="Unfinished business", where=home, city=True, steps=["You left something unfinished at the lighthouse. Captain Ami will take you home, and bring you back again. Look for her where you first came into town. There's no hurry."])
         I.favours["inc-lift"] = dict(name="The way back", where=home, city=True, steps=["When you're ready to go back, Captain Ami's boat is waiting on the jetty. She'll wait for as long as you like."])
         ami = {a: next(s for s in I.G["S"][a] if s.get("say") == "marisol") for a in ("hqDock", "hqDockBack")}; back = []  # only what she already says
         for m, name, x, y, after in hq.DOCK:
             if m not in TOWNS: continue
             for area in TOWNS[m]: zones.append({"map": m, "area": area, "when": {"stage": QUIET, "flag": ["chair.nan", "chair.marisol", "tut.ledger"], "not": ["inc.on", "inc.note", "inc.lift"]}, "do": free([iff({"sameStage": "inc.last"}, [], out)])})
+            zones.append({"map": m, "area": [0, 0, 200, 200], "when": {"flag": ["inc.lift", "inc.on"], "not": ["hq.dock1", "quest.inc-lift2.1"]}, "do": [sett(**{"quest.inc-lift2.1": True})]})
             boat = next(a for a in I.G["actors"] if a["id"] == f"hq-boat-{m}")
-            I.G["actors"].append(actor(f"inc-lift-{m}", m, boat["x"], boat["y"], "marisol", [ami["hqDockBack"], choose("Sail home?", opt("Yes, back to the lighthouse", [sett(**{"inc.lift.from": m, "quest.inc-lift.1": True}), fade("Back across the water to the lighthouse."), goto(LH, 16, 17, "up"), toast("Captain Ami will wait on the jetty, to take you back.")]), opt("Not yet", []))],
-                {"stage": hq.HQ_STAGES, "flag": "inc.lift", "not": "hq.dock1"}, "Captain Ami"))  # herself, not a sparkle: a boat is hard to spot in a desert
+            I.G["actors"].append(actor(f"inc-lift-{m}", m, boat["x"], boat["y"], "marisol", [ami["hqDockBack"], choose("Sail home?", opt("Yes, back to the lighthouse", [sett(**{"inc.lift.from": m, "quest.inc-lift.1": True, "quest.inc-lift2.1": False}), fade("Back across the water to the lighthouse."), goto(LH, 16, 17, "up"), toast("Captain Ami will wait on the jetty, to take you back.")]), opt("Not yet", []))],
+                {"stage": [s for s in hq.HQ_STAGES if s != "g67"], "flag": "inc.lift", "not": "hq.dock1"}, "Captain Ami"))  # (not in the middle of Frostmoor's sad scene)
+            # herself, not a sparkle: a boat is hard to spot in a desert
             # one errand, one lift: it's over once he is back and what the note was about is settled
             back.append({**opt(f"Sail to {name}", [fade(f"Captain Ami's boat sails for {name}."), sett(**{"inc.lift.from": False, "quest.inc-lift.1": False}), iff({"not": ["inc.note", "inc.on"]}, [sett(**{"inc.lift": False})]), goto(m, x, y, "down")]), "when": {"stage": [s for s in hq.HQ_STAGES if int(s[1:]) >= after], "eq": {"inc.lift.from": m}}})
-        x, y = next(b[4] for b in hq.BUILDINGS if b[0] == "dock"); I.G["actors"].append(actor("inc-lift-home", LH, x, y, "glint", [ami["hqDock"], choose("Where should Ami's boat go?", *back, opt("Not now", []))], {"stage": hq.HQ_STAGES, "flag": "inc.lift.from", "not": "hq.dock1"}, "Ami's boat"))
+        I.G["S"]["inc.lift.home"] = [ami["hqDock"], choose("Where should Ami's boat go?", *back, opt("Not now", []))]
+        x, y = next(b[4] for b in hq.BUILDINGS if b[0] == "dock"); I.G["actors"].append(actor("inc-lift-home", LH, x, y, "glint", [{"run": "inc.lift.home"}], {"stage": hq.HQ_STAGES, "flag": "inc.lift.from", "not": "hq.dock1"}, "Ami's boat"))
         # once there's a dock she's always there; and from visiting day on, an old note is put away
-        zones.append({"map": LH, "area": [0, 0, 200, 200], "when": {"flag": ["hq.dock1", "quest.inc-lift.1"]}, "do": [sett(**{"inc.lift": False, "inc.lift.from": False, "quest.inc-lift.1": False})]})
-        zones.append({"map": LH, "area": [0, 0, 200, 200], "when": {"stage": hq.stages(70, 110), "flag": "inc.note"}, "do": [sett(**{"inc.note": False, "inc.lift": False, **{f"quest.inc-{id}-note.1": False for id, *_ in I.all}})]})
+        zones.append({"map": LH, "area": [0, 0, 200, 200], "when": {"flag": ["hq.dock1", "quest.inc-lift.1"]}, "do": [sett(**{"inc.lift": False, "quest.inc-lift2.1": False, "inc.lift.from": False, "quest.inc-lift.1": False})]})
+        zones.append({"map": LH, "area": [0, 0, 200, 200], "when": {"stage": hq.stages(70, 79), "flag": "inc.lift", "not": "inc.note"}, "do": [sett(**{"inc.lift": False, "quest.inc-lift2.1": False})]})
+        zones.append({"map": LH, "area": [0, 0, 200, 200], "when": {"stage": hq.stages(70, 110), "flag": "inc.note"}, "do": [sett(**{"inc.note": False, "inc.lift": False, "quest.inc-lift2.1": False, **{f"quest.inc-{id}-note.1": False for id, *_ in I.all}})]})
 
 
 FOLK.update({"inc-perrin-grey": dict(of="ch-boy", faded=.92), "inc-perrin": dict(of="ch-boy", hue=-130, light=1.08), "inc-hobday": dict(of="mw-twig", hue=175), "inc-reddaway": dict(of="mw-nutter", hue=-60), "inc-yellowdoor": dict(made="yellowdoor", h=.8), "inc-bottle": dict(made="bottle", h=.55)})
@@ -92,7 +97,7 @@ def washed(I):
     here = I.when(f"{Q}.1", no=[f"{Q}.end"], stages=WINDOW)
     hand = [mood("tender"), n("Lee holds out a hand. It takes a long time. Then a cold grey one takes hold of it."), q("They'll be angry that I'm gone. I don't think they'll know my name, though. Nobody ever asked it."), p("It's Perrin.")]
     keep = [fade("Up through the tunnel, slowly, to Nan's fire."), *I.end(ID, "stay"), goto("gl-in-hq-cottage", 2, 4, "right"), p("It's warm. I'd forgotten that it could be."), toast("Perrin is staying at the cottage.")]
-    coat = [mood("tender"), n("Lee fetches bread, cheese and his own spare coat. It's too small. Perrin puts it on anyway, and does up every button."), q("Nobody asked me what I wanted before. I want to go home."), p("My name's Perrin. In case anybody comes looking.")]
+    coat = [mood("tender"), n("Lee fetches bread, cheese and his own spare coat. It's too small. Perrin puts it on anyway, and does up every button."), q("Home? You'd let me go home? Nobody ever asked me what I wanted, before."), p("My name's Perrin. In case anybody comes looking.")]
     send = [fade("Captain Ami's boat slips out on the evening tide, close to the shore, with no lamp lit."), *I.end(ID, "sent"), goto(COVE, 6, 8, "left"), n("The beach is empty again. There's one grey glove on the sand."), toast("Perrin is on his way home.")]
     past = I.test(ID, I.when(f"{Q}.1", stages=WINDOW), f"{Q}.end", keep, send); way = lambda plan, steps: past(plan) if past else steps
     pick = [choose("What does Lee do?", opt("Bring him up to the lighthouse", [*hand, *way("stay", keep)]), opt("Send him home on Ami's boat, with food and a coat", [*coat, *way("sent", send)]), opt("Ask what people up on the headland think first", [q("I'll wait. I'm good at waiting."), toast("Two people are talking about it, up on the headland.")]))]
@@ -103,14 +108,14 @@ def washed(I):
     I.person("perrin", COVE, 5, 8, "A boy in a grey jersey", [iff({"flag": "inc.patrol"}, [{"run": "inc.patrol.rocks"}], [{"run": "inc.perrin.meet"}])] if past else [{"run": "inc.perrin.meet"}], {**here, "not": [f"{Q}.end", "inc.patrol.2"]}, "inc-perrin-grey")
     # two people who don't agree, and who don't agree with Lee either
     stay, sent, later = "inc.perrin.stay", "inc.perrin.sent", "inc.perrin.later"
-    I.person("hobday", LH, 18, 13, "Hobday", [iff({**LATE, "flag": f"inc.{ID}.before"}, [iff({"flag": stay}, [h("That lad was up all night when the lamp went out, carrying blankets. Nobody asked him to.")], [iff({"flag": sent}, [h("You did right by him, I think. I still look down at that beach whenever it's stormy.")], [h("I go down to that cove after every storm now, with a lamp. Just in case.")])])],
-        [iff({"flag": later}, [iff({"flag": stay}, [h("He's teaching me to peel a potato in one go. I'm sixty-eight. I thought I knew how to peel a potato.")], [iff({"flag": sent}, [h("Captain Ami brought your spare coat back, washed and mended. That's a good home he's got.")], [h("Somebody was down in that cove, after the storm. I saw the writing. I wish I'd gone and looked.")])])],
+    I.person("hobday", LH, 18, 13, "Hobday", [iff({**LATE, "flag": f"inc.{ID}.before"}, [iff({"flag": stay}, [h("That lad was up all night when the lamp went out, carrying blankets. Nobody asked him to.")], [iff({"flag": sent}, [h("You did right by him, I think. I still look down at that beach whenever it's stormy.")], [iff({"flag": "inc.perrin.met"}, [h("That lad went home on a fishing boat. I'd have liked to say goodbye.")], [h("Somebody was down in that cove, after the storm. I saw the writing. I wish I'd gone and looked.")]), h("I go down there after every storm now, with a lamp. Just in case.")])])],
+        [iff({"flag": later}, [iff({"flag": stay}, [h("He's teaching me to peel a potato in one go. I'm sixty-eight. I thought I knew how to peel a potato.")], [h("Captain Ami brought your spare coat back, washed and mended. That's a good home he's got.")])],
         [iff({"flag": stay}, [h("I'd have done the same. Mind you, I don't have to sleep under the same roof as him, and Mrs Reddaway does.")], [iff({"flag": sent}, [h("You were fair to him, and he's got a coat. But he was shaking, Lee. I'd have kept him.")],
         [iff({"flag": "inc.perrin.met"}, [h("One of theirs? He's a boy, and he's cold. When I was a boy I did what I was told as well. It took me years to stop."), h("Mind you, I'm not the one they took a street from. Ask Mrs Reddaway.")], [h("Did you see that storm? I've lost my umbrella. If you see an umbrella going past, it's mine.")])])])])])], I.when(f"{Q}.1"))
-    I.person("reddaway", LH, 19, 11, "Mrs Reddaway", [iff({**LATE, "flag": f"inc.{ID}.before"}, [iff({"flag": stay}, [r("I knitted that boy a second jumper. Don't look at me like that. The first one had shrunk.")], [iff({"flag": sent}, [r("I've been thinking about that boy. If he ever comes back, tell him that I've got wool.")], [r("I've knitted some blankets for that cove. Somebody might need them, one night. Anybody might.")])])],
-        [iff({"flag": later}, [iff({"flag": stay}, [r("I still can't look at that grey jersey. So I've knitted him a new one. That's all it is. It's not a present.")], [iff({"flag": sent}, [r("He had a bundle of letters to his sister inside that jersey. Captain Ami saw them. They never let him post one. I didn't know that.")], [r("I thought I heard somebody crying, the night of that storm. I told myself it was the wind.")])])],
-        [iff({"flag": stay}, [r("You didn't ask us, did you? I'm sleeping up in the lamp room tonight. I'm not cross with you, Lee. I'm just not ready.")], [iff({"flag": sent}, [r("Thank you. I'll sleep tonight. I wouldn't have wished him any harm. I just couldn't have passed him the salt.")],
-        [iff({"flag": "inc.perrin.met"}, [r("I had a red gate, and a street full of flowers. Then a grey ship came. They say that the colour's come back now. I can't see it yet. I only see it grey."), r("Maybe he's sorry. I hope he is. But I came here to feel safe, and I'd hear him through the wall.")], [r("That wind took all my washing. Every sock. The gulls look very smart.")])])])])])], I.when(f"{Q}.1"))
+    I.person("reddaway", LH, 19, 11, "Mrs Reddaway", [iff({**LATE, "flag": f"inc.{ID}.before"}, [iff({"flag": stay}, [r("I knitted that boy a second jumper. Don't look at me like that. The first one had shrunk.")], [iff({"flag": sent}, [r("I've been thinking about that boy. If he ever comes back, tell him that I've got wool.")], [iff({"flag": "inc.perrin.met"}, [r("He went before I'd made up my mind about him. I wish I'd been quicker.")], [r("I thought I heard somebody crying, the night of that storm. I told myself it was the wind.")]), r("I've knitted some blankets for that cove. Somebody might need them, one night. Anybody might.")])]), iff({"stage": AFTER}, [r("I went home to look, last week. The gate's red, Lee. It's as red as anything.")])],
+        [iff({"flag": later}, [iff({"flag": stay}, [r("I still can't look at that grey jersey. So I've knitted him a new one. That's all it is. It's not a present.")], [r("He had a bundle of letters to his sister inside that jersey. Captain Ami saw them. They never let him post one. I didn't know that.")])],
+        [iff({"flag": stay}, [iff({"flag": "inc.perrin.asked"}, [r("You did ask me. I'll give you that.")], [r("You didn't ask us, did you?")]), r("I'm sleeping up in the lamp room tonight. I'm not cross with you, Lee. I'm just not ready.")], [iff({"flag": sent}, [r("Thank you. I'll sleep tonight. I wouldn't have wished him any harm. I just couldn't have passed him the salt.")],
+        [iff({"flag": "inc.perrin.met"}, [r("I had a red gate, and a street full of flowers. Then a grey ship came. They say that the colour's come back now. I can't see it yet. I only see it grey."), sett(**{"inc.perrin.asked": True}), r("Maybe he's sorry. I hope he is. But I came here to feel safe, and I'd hear him through the wall.")], [r("That wind took all my washing. Every sock. The gulls look very smart.")])])])])])], I.when(f"{Q}.1"))
     # afterwards: he stays, and the colour comes back; or a bottle comes in on the tide
     I.person("perrin-in", "in:cottage", 2, 4, "Perrin", [iff({**LATE, "flag": f"inc.{ID}.before"}, [p("The war's over, so I'm going home to visit. I'm going to knock on our front door, and stand back, and look at it.")],
         [p("It's YELLOW! Our front door. I was drying a plate and there it was. I painted it quickly, before it could go away. Look, over there on the wall.")])], I.when(stay, later), "inc-perrin")
@@ -121,7 +126,7 @@ def washed(I):
     art = C.roomart[C.rooms["cottage"][0]]["items"]
     for w in ({"flag": [stay, later]}, {"flag": "inc.perrin.bottle"}): art.append(dict(pic="made/yellowdoor", x=1 + 1.95, y=0, w=.55, dy=0, flat=True, when=w))
     # nobody came in time: he has gone by himself, and he's all right
-    G["zones"].append({"map": LH, "area": [0, 0, 200, 200], "when": {"stage": hq.stages(70, 110), "flag": f"{Q}.1", "not": f"{Q}.end"}, "do": I.end(ID, "gone")})
+    G["zones"].append({"map": LH, "area": [0, 0, 200, 200], "when": {"stage": hq.stages(70, 110), "flag": f"{Q}.1", "not": f"{Q}.end"}, "do": [*I.end(ID, "gone"), sett(**{"inc.perrin.before": True})]})
     I.person("chalk", COVE, 5, 7, "Writing on the rock", [n("Chalked on the rock, above the tide line: A FISHING BOAT IS TAKING ME HOME. THANK YOU FOR LEAVING THE LAMP ON.")], I.when("inc.perrin.gone"), "glint")
 
 
@@ -146,7 +151,7 @@ def escape(I):
         if i == 1: a["flee"] = [8, 11, 15, 15]
     own = [mood("tender"), n("Nobody says anything. The sandwich gets smaller. Then it stops."), k("It was me. I went to make a sandwich. I forgot the door, and then I was too frightened to say."),
            m("Thank you. That's a harder thing to catch than a newt. You're still mucking out."), k("I know."), *I.end(ID, "owned"), m("And you, Lee. That was well herded. These are for you."), *C.gives(["pasty", "salve"])]
-    cover = [m("YOU? With your own hands? Well, well. Then you'll muck out the kennel, like anybody else would."), fade("An hour later, Lee knows a great deal more about straw."),
+    cover = [m("YOU? With your own hands? Well, well. Then you'll muck out the kennel today, and every Saturday, like anybody else would."), fade("An hour later, Lee knows a great deal more about straw."),
              k("You didn't have to do that. Nobody's ever done that."), *I.end(ID, "covered"), n("She gives Lee the other half of the sandwich. It's cheese. It's a very good sandwich."), *C.gives(["pasty"])]
     ask = [choose("What does Lee say?", opt('"It was me. Sorry, Marnie."', cover), opt("Say nothing, and look at Minnow", own), opt("Blame the newt in the flower pot", [m("That newt can't reach the latch. I've seen it try. Have another go."), {"run": "inc.escape.ask"}]))]
     S["inc.escape.ask"] = ask
@@ -157,8 +162,9 @@ def escape(I):
     owned, covered, later = "inc.escape.owned", "inc.escape.covered", "inc.escape.later"
     I.person("sign", LH, 7, 13, "A sign by the kennel", [iff({"flag": owned}, [n("SHUT THIS DOOR. I MEAN ME. SIGNED, MINNOW, ASSISTANT KEEPER.")], [iff({"flag": "inc.escape.told"}, [n("SHUT THIS DOOR. THIS MEANS LEE. The last word has been crossed out, and MINNOW is written in, very neatly.")], [n("SHUT THIS DOOR. THIS MEANS LEE.")])])], I.when(f"{Q}.end"))
     I.person("marnie-in", "in:kennel", 7, 2, "Marnie Fudge", [iff({"flag": covered, "not": "inc.escape.told"}, [m("I've known who it was since the sandwich. I'm just waiting to be told.")], [m("I've got a helper who checks the door nine times. I timed her. We'd have been quicker to brick it up.")])], I.when(f"{Q}.end"), "inc-marnie")
-    I.person("minnow-in", "in:kennel", 6, 5, "Minnow", [iff({**LATE, "flag": f"inc.{ID}.before"}, [sett(**{"inc.escape.told": True}), k("When the lamp went out, not one of them ran. I'd shut the door. I sat with my back against it all night, just in case.")],
-        [iff({"flag": covered}, [iff({"flag": later}, [iff({"flag": "inc.escape.told"}, [k("I've still got five Saturdays to go. It's fine. I like Saturdays.")], [k("I told her. It was me, not you. I couldn't eat my sandwiches. So I've got your Saturdays now, and this is to say thank you."), sett(**{"inc.escape.told": True}), *C.gives(["gingerbrew"])])],
+    own_up = [k("I told her. It was me, not you. I couldn't eat my sandwiches. So I've got your Saturdays now, and this is to say thank you."), sett(**{"inc.escape.told": True}), *C.gives(["gingerbrew"])]
+    I.person("minnow-in", "in:kennel", 6, 5, "Minnow", [iff({**LATE, "flag": f"inc.{ID}.before"}, [iff({"flag": covered, "not": "inc.escape.told"}, own_up, [k("When the lamp went out, not one of them ran. I'd shut the door. I sat with my back against it all night, just in case.")])],
+        [iff({"flag": covered}, [iff({"flag": later}, [iff({"flag": "inc.escape.told"}, [k("I've still got five Saturdays to go. It's fine. I like Saturdays.")], own_up)],
             [k("I keep thinking about it. I'm all right. I'm just thinking about it.")])], [iff({"flag": later}, [k("I'm Assistant Keeper now! There's a badge. I made the badge.")], [k("My legs were like jelly. But then it was over. It's much worse before than after, isn't it?")])])])], I.when(f"{Q}.end"), "inc-minnow")
 
 
@@ -218,10 +224,10 @@ def spoon(I):
     S["inc.spoon.settle"] = [choose("How does Lee settle it?", opt("Snooze is right. The spoon goes back", one), opt("The Mayor is right. He can keep the spoon", two), {**opt("One of you counts. One of you calls. Do it together", three), "when": {"flag": ["inc.spoon.why1", "inc.spoon.why2"]}}, opt("Not yet", []))]
     drawer, meeting, board, later = (f"inc.spoon.{k}" for k in ("drawer", "meeting", "board", "later"))
     three = lambda who, b, mt, d: [iff({"flag": board}, [who(b)], [iff({"flag": meeting}, [who(mt)], [who(d)])])]
-    S["inc.spoon.snooze1"] = three(s, "Everybody's home. I heard them all say so. I'm still short of a spoon, and do you know, I don't mind.", "Thirty-nine. I counted twice. Don't look at me like that, I'm only saying.", "Forty, Lee. Every night this week.")
+    S["inc.spoon.snooze1"] = three(s, "Everybody's home. I heard them all say so. I'm still short of a spoon, and do you know, I don't mind.", "Thirty-nine. I counted twice. Don't look at me like that, I'm only saying.", "Forty, Lee. Forty! I counted them again, just because it was nice.")
     S["inc.spoon.mayor1"] = three(m, "I've been practising the names. CHARLEE is my favourite. It has such a good echo!", "Two people came to my meeting! One of them was me!", "I tried banging on the table with a carrot. It isn't the same. It's also now soup.")
     # if Lee marches on her home while this is going on, a spoon is the last thing anybody is thinking about
-    G["zones"].append({"map": LH, "area": [0, 0, 200, 200], "when": {"flag": [f"{Q}.1", "kd.broken.clanghammer"], "not": f"{Q}.end"}, "do": [sett(**{f"{Q}.end": True, "inc.spoon": "dropped", "inc.spoon.dropped": True, "inc.on": False})]})
+    G["zones"].append({"map": LH, "area": [0, 0, 200, 200], "when": {"flag": [f"{Q}.1", "kd.broken.clanghammer"], "not": f"{Q}.end"}, "do": [sett(**{f"{Q}.end": True, "inc.spoon": "dropped", "inc.spoon.dropped": True, "inc.on": False}), iff({"not": "inc.lift.from"}, [sett(**{"inc.lift": False, "quest.inc-lift2.1": False})])]})
     S["inc.spoon.snooze2"] = [iff({"flag": board}, [s("The night the lamp went out, he read that list in the pitch dark. One of ours didn't answer. He left the hook empty, and read it out every night till it was full.")], [iff({"flag": meeting}, [s("I carved a new fortieth spoon out of a chair leg. It isn't the same. But it's been a comfort.")], [s("He never touched the spoons again. I left one out for him once. He didn't notice. I was a bit sorry.")])])]
     S["inc.spoon.mayor2"] = [iff({"flag": board}, [m("I've written a great many speeches. That list is the best one, you know. It's only names.")], [iff({"flag": meeting}, [m("Somebody came to my last meeting! Mr Pottle! He was lost, but he stayed!")], [m("When the lamp went out I banged two saucepan lids together. They ALL came to that one.")])])]
     I.test(ID)
@@ -240,9 +246,12 @@ def add(G, C):
 
 def last(G):
     """At the very end of part1.py: Snooze and the Mayor say it where they always stand, before anything else they've got to say."""
-    if spoon not in ALL: return
-    iff, sett = G["iff"], G["sett"]; run = lambda k: {"run": f"inc.spoon.{k}"}
+    iff, sett = G["iff"], G["sett"]
+    for a in G["actors"]:
+        if a["id"] == "marisol-lh": a["talk"] = [iff({"stage": hq.HQ_STAGES, "flag": "inc.lift.from", "not": "hq.dock1"}, [{"run": "inc.lift.home"}], a["talk"])]  # she said she'd wait
     hqchallenges.last(G)
+    if spoon not in ALL: return
+    run = lambda k: {"run": f"inc.spoon.{k}"}
     for a in G["actors"]:
         if a["id"] in ("snooze-lh", "mayor-lh"):
-            k = a["id"][:-3]; was = a["talk"]; a["talk"] = [iff({"stage": hq.HQ_STAGES, "flag": f"quest.inc-spoon.1", "not": f"quest.inc-spoon.end"}, [run(k)], [iff({**LATE, "flag": "inc.spoon.before", "not": f"inc.spoon.told-{k}"}, [run(k + "2"), sett(**{f"inc.spoon.told-{k}": True})], [iff({"stage": WINDOW, "flag": f"quest.inc-spoon.end", "not": [f"inc.spoon.said-{k}", "inc.spoon.dropped"]}, [run(k + "1"), sett(**{f"inc.spoon.said-{k}": True})], was)])])]
+            k = a["id"][:-3]; was = a["talk"]; a["talk"] = [iff({"stage": hq.HQ_STAGES, "flag": f"quest.inc-spoon.1", "not": f"quest.inc-spoon.end"}, [run(k)], [iff({**LATE, "flag": "inc.spoon.before", "not": f"inc.spoon.told-{k}"}, [run(k + "2"), sett(**{f"inc.spoon.told-{k}": True})], [iff({"stage": [*WINDOW, *AFTER], "flag": f"quest.inc-spoon.end", "not": [f"inc.spoon.said-{k}", "inc.spoon.dropped"]}, [run(k + "1"), sett(**{f"inc.spoon.said-{k}": True})], was)])])]

@@ -76,7 +76,7 @@ try {
       await pick("Ask what people up on the headland think first"); await read(); d = await talk("inc-hobday", "g51", LH); check(said(d, /he's cold/), "Hobday would keep him"); d = await talk("inc-reddaway", "g51", LH); check(said(d, /red gate/), "Mrs Reddaway would not");
       d = await talk("inc-perrin", "g51", "gl-hq-cove"); check(said(d, /still here/), "he's still there"); await pick(way === "stay" ? "Bring him up to the lighthouse" : "Send him home on Ami's boat, with food and a coat"); d = await read(); if (await f("inc.patrol")) d = await past(way === "stay"); // its challenge, if it's in the game
       check(d.map === (way === "stay" ? "gl-in-hq-cottage" : "gl-hq-cove") && (await f(`inc.perrin.${way}`)) && !(await f("inc.on")), `${way}: done, and nothing else is going on`);
-      d = await talk(way === "stay" ? "inc-reddaway" : "inc-hobday", "g51", LH); check(said(d, way === "stay" ? /not ready/ : /I'd have kept him/), `${way}: somebody disagrees`);
+      d = await talk(way === "stay" ? "inc-reddaway" : "inc-hobday", "g51", LH); check(said(d, way === "stay" ? /not ready/ : /I'd have kept him/) && (way === "sent" || said(d, /You did ask me/)), `${way}: somebody disagrees, and remembers being asked`);
       await homecoming("g51"); check(!(await f("inc.on")) && !(await f("inc.perrin.later")), "nothing more that stage");
       await set("g53", {}, LH, 18, 9); await step(LEFT, (e) => e.feet[0] < 17, 900); check(await f("inc.perrin.later"), "a stage later");
       if (way === "stay") { d = await talk("inc-perrin-in", "g53", "gl-in-hq-cottage"); check(said(d, /YELLOW/), "the door was yellow"); d = await talk("inc-perrin-in", "g104", "gl-in-hq-cottage"); check(said(d, /knock/), "and much later"); }
@@ -88,6 +88,7 @@ try {
     await homecoming("g66"); check(await f("quest.inc-perrin.1"), "it can start as late as g66"); await set("g70", {}, LH, 18, 9); await step(LEFT, (e) => e.feet[0] < 17, 900); check((await f("inc.perrin")) === "gone" && !(await f("inc.on")), "nobody came: he went home by himself");
     let d = await talk("inc-chalk", "g104", "gl-hq-cove"); check(said(d, /LEAVING THE LAMP ON/), "and left a note"); check(!(await seen("inc-perrin")), "he isn't there as well");
     for (const id of ["inc-hobday", "inc-reddaway"]) { const x = await talk(id, "g110", LH); check(x.said.length && !said(x, /coat|that boy|letters/), `${id} never met him: ${x.said}`); }
+    await set("g104", { "inc.perrin.met": true }, LH, 16, 13); for (const [id, re] of [["inc-hobday", /said? goodbye|say goodbye/], ["inc-reddaway", /made up my mind/]]) { const x = await talk(id, "g104", LH); check(said(x, re), `${id} remembers him, if Lee met him and left him there: ${x.said}`); }
     await wipe(); await homecoming("g110"); check(!(await f("quest.inc-perrin.1")), "never after the war");
   });
 
@@ -115,6 +116,7 @@ try {
       d = await talk("inc-sign", st, LH); check(said(d, way === "owned" ? /ASSISTANT KEEPER/ : /THIS MEANS LEE/), "the sign says whose fault it was"); d = await talk("inc-minnow-in", st, "gl-in-hq-kennel"); check(d.said.length > 0, "Minnow is in the kennel");
       await set(way === "owned" ? "g61" : "g53", {}, LH, 18, 9); await step(LEFT, (e) => e.feet[0] < 17, 900); check(await f("inc.escape.later"), "later");
       if (way === "covered") { d = await talk("inc-minnow-in", "g69", "gl-in-hq-kennel"); check(said(d, /I told her/), "Minnow owns up by herself"); d = await talk("inc-sign", "g69", LH); check(said(d, /crossed out/), "and the sign is put right"); }
+      if (way === "covered") { await set("g104", { "inc.escape.told": false }, "gl-in-hq-kennel", 5, 6); d = await talk("inc-minnow-in", "g104", "gl-in-hq-kennel"); check(said(d, /I told her/), "if Lee hasn't been back since, she tells him that first"); }
       d = await talk("inc-minnow-in", "g104", "gl-in-hq-kennel"); check(said(d, /not one of them ran/), "much later"); d = await talk("inc-marnie-in", "g104", "gl-in-hq-kennel"); check(d.said.length > 0, "Marnie");
     check((await kith()) === before, "Lee's own critters were never touched");
   });
@@ -180,12 +182,13 @@ try {
   });
   // no dock: Ami comes to fetch him, waits, and brings him back; then it's over
   for (const [stage, map, from] of [["g62", "gl-sunmarch", "Sunmarch"], ["g64", "gl-frostmoor", "Frostmoor"]]) await part(`lift${from}`, async () => {
-      let d; const none = { "hq.dock1": null, "base.lv.dock": 0 }, lift = `inc-lift-${map}`, go = async () => { const a = await talk(lift, stage, map); if (!a.options.length) console.log("instead:", a.said); await pick("Yes, back to the lighthouse"); return read(); }, ret = async () => { d = await talk("inc-lift-home", stage, LH); check(d.options.join() === `Sail to ${from},Not now`, `${from}: back to where he was, and nowhere else`); await pick(`Sail to ${from}`); return read(); };
+      let d; const none = { "hq.dock1": null, "base.lv.dock": 0 }, lift = `inc-lift-${map}`, go = async () => { const a = await talk(lift, stage, map); if (!a.options.length) console.log("instead:", a.said); await pick("Yes, back to the lighthouse"); return read(); }, ret = async (who = "inc-lift-home") => { d = await talk(who, stage, LH); check(d.options.join() === `Sail to ${from},Not now`, `${from}: back to where he was, and nowhere else`); await pick(`Sail to ${from}`); return read(); };
       await set(stage, { ...BASE, ...none }, map, ...CROSS[map]); check(!(await seen(lift)), `${from}: no boat before the note`); d = await away(stage, map, none); check(said(d, GULL) && (await seen(lift)), `${from}: the note, and Ami's boat`);
-      d = await go(); check(d.map === LH && (await f("quest.inc-lift.1")), `${from}: home, and the notebook says how to get back`); d = await ret(); check(d.map === map && (await seen(lift)) && (await f("inc.note")), `${from}: back too soon: she'll still take him`);
+      d = await go(); check(d.map === LH && (await f("quest.inc-lift.1")), `${from}: home, and the notebook says how to get back`); d = await ret("marisol-lh"); check(d.map === map && (await seen(lift)) && (await f("inc.note")), `${from}: back too soon: she'll still take him`);
       await go(); await hold(UP, true); for (let t = 0; t < 4000; t += 60) { await page.waitForTimeout(60); if ((await ex()).dialog) break; } await hold(UP, false); d = await read(); check(said(d, /wind gets up/) && !(await f("inc.note")), `${from}: what it was about`);
       d = await ret(); check(d.map === map && (await seen(lift)), `${from}: back in the middle of it: she'll still take him home`); await go(); await set(stage, { "quest.inc-perrin.end": true, "inc.on": false }, LH, 16, 17); check(await seen("inc-lift-home"), `${from}: errand done, she's still waiting`);
       d = await ret(); check(d.map === map && !(await seen(lift)) && !(await f("inc.lift")) && !(await f("quest.inc-lift.1")) && d.stage === stage, `${from}: back where he was, the lift is over, and so is the errand`); d = await away(stage, map); check(!said(d, GULL), `${from}: no second note that stage`);
+      if (from === "Sunmarch") { await wipe(); await homecoming("g60", none); check((await f("inc.on")) && (await f("inc.lift")), "something starts at g60, and the story takes him away"); await away("g62", map, none); check((await seen(lift)) && (await f("quest.inc-lift2.1")), "Ami will take him home to finish it"); await go(); check(!(await f("quest.inc-lift2.1")), "home"); await ret(); }
   });
   await part("oldsave", async () => { // a game saved half way through a gentle version goes on in the challenge
     const on = (id, more) => ({ ...BASE, ...DONE, "quest.inc-perrin.end": id !== "perrin", "quest.inc-escape.end": id !== "escape", [`quest.inc-${id}.1`]: true, "inc.on": true, "inc.last": "g54", ...more }); let d;
