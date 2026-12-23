@@ -37,12 +37,12 @@ def add(G):
            things=[("made/cottagewindow", 2.6, -1, 1.4), ("made/cottagewindow", 5.6, -1, 1.4), ("made/frame", 4.4, -1, .9), ("made/rug:a83a34", 2, 5, 5), ("made/hearth", 0, 1, 1.8, 2, 2), ("made/bookcase2", 7, 1, 2, 2, 2), ("made/armchair", 3, 2, 1.4, 1), ("made/kettle", 2, 1, .95, 1)])
     C.room("workshop", "The workshop", ["_________", "_________", "_________", "_________", "_________", "_________"], region="tide", floor="plank", walls=("brick", "b0745a"),
            things=[("made/cottagewindow", 4, -1, 1.4), ("made/frame", 2.4, -1, .9), ("made/workbench", 0, 1, 3, 3, 2), ("made/barrel", 8, 5, 1, 1), ("made/rug:3a6a90", 2.4, 4, 4)])
-    grow("workshop", "hq.workshop2", "made/forge", 7, 1, 1.7, 2); grow("workshop", "hq.workshop2", "made/wheel", .6, -1, 1.3)
+    grow("workshop", "hq.workshop2", "made/forge", 7, 1, 1.7, 2, 2); grow("workshop", "hq.workshop2", "made/wheel", .6, -1, 1.3)
     grow("workshop", "hq.workshop3", "made/clockwork", 0, 4, 2.0, 2, 2); grow("workshop", "hq.workshop3", "made/anvil", 7, 3, 1.8, 2)
     C.room("kennel", "The critter kennel", ["_________", "_________", "_________", "_________", "_________", "y_______y"], region="tide", floor="plank", tables=["mug"], walls=("wood", "a87848"),
            things=[("made/cottagewindow", 2, -1, 1.4), ("made/cottagewindow", 5.6, -1, 1.4), ("made/hay", 0, 1, 1.1, 1), ("made/hay", 1, 1, 1.1, 1), ("made/barrel", 8, 4, 1, 1)])
     grow("kennel", "hq.kennel2", "made/log", 5, 1, 2.6, 3); grow("kennel", "hq.kennel2", "made/cushions:4", 0, 3, 1.9, 2)
-    grow("kennel", "hq.kennel3", "made/swing", 7, 3, 2.0, 2); grow("kennel", "hq.kennel3", "made/bunting", 2, -1, 5)
+    grow("kennel", "hq.kennel3", "made/cushions", 7, 3, 1.9, 2); grow("kennel", "hq.kennel3", "made/bunting", 2, -1, 5)
     C.room("hall", "The council hall", ["___________", "___________", "___________", "____ttt____", "___________", "___________", "m_________m"], region="tide", floor="plank", tables=["pie", "mug", "book"], walls=("stone", "c8bca4"),
            things=[("made/cottagewindow", 1.2, -1, 1.4), ("made/cottagewindow", 8.4, -1, 1.4), ("made/hearth", 5, 1, 1.9, 2, 2), ("made/rug:a83a34", 2.5, 5, 6)])
     grow("hall", "hq.hall2", "made/table2:mugs-pie", 0, 3, 2, 2); grow("hall", "hq.hall2", "made/table2:pie-mugs", 9, 3, 2, 2)
@@ -72,7 +72,7 @@ def add(G):
     home("lhamo", "cottage", 6, 3, "rc-lhamo", "Tilly and I have been having the same argument about milk for years. We're both enjoying it very much.")
     home("fizz", "workshop", 4, 1, "rc-fizz", "I've given all your spanners names, so they don't get lost. That one's Susan.")
     home("tock", "workshop", 5, 4, "rc-tock", "Nothing to shovel in here, so I've been sweeping. It's like shovelling, only politer.")
-    for i, (x, y, look) in enumerate(((0, 5, "hq-pup"), (8, 5, "hq-doe"))): a = C.thing(f"sleeper{i}", "in:kennel", x, y, "A sleepy critter", ["*It opens one eye, sees that it's only Lee, and goes back to its dream. Its feet are running."], look)
+    for i, (x, y, look, name, line) in enumerate(((0, 5, "hq-pup", "A thornpup", "*It fetches Lee a slipper. It's the wrong slipper, and it isn't Lee's, but it's very proud."), (8, 5, "hq-doe", "A terrace doe", "*It looks at Lee's pocket. It looks at Lee. It looks at the pocket again. It knows."))): C.thing(f"sleeper{i}", "in:kennel", x, y, name, [line], look)
     home("mo", "kennel", 3, 2, "rc-mo", "Shh! Zoom's asleep in somebody's slipper. If you see anyone hopping, you don't know anything.")
     home("wren", "kennel", 5, 4, "wren", "They all like to sleep facing the door. They want to be the first to see who's come home.")
     home("crumb", "hall", 3, 2, "rc-crumb", "Sit down, love, before it goes cold. Then sit down again. There's pudding.")
@@ -91,31 +91,31 @@ def add(G):
     C.check(); print(f"The lighthouse: {len(C.rooms)} rooms, and the cove")
 
 
-FOLK = {"hq-trapdoor": dict(made="trapdoor", h=.95), "hq-pup": dict(src="public-godlee/battle/gl-market-thornpup.webp", h=1.0, still=True), "hq-doe": dict(src="public-godlee/battle/gl-terrace-doe.webp", h=1.1, still=True)}  # drawn by: python3 -c "import cityart, hqrooms; cityart.people(hqrooms.FOLK, 'hq')", in tools/godlee
+FOLK = {"hq-trapdoor": dict(made="trapdoor", h=.5), "hq-pup": dict(src="public-godlee/battle/gl-market-thornpup.webp", h=1.0, still=True), "hq-doe": dict(src="public-godlee/battle/gl-terrace-doe.webp", h=1.1, still=True)}  # drawn by: python3 -c "import cityart, hqrooms; cityart.people(hqrooms.FOLK, 'hq')", in tools/godlee
 
 
 def under(G, C, home):
     """Under the tower: a trapdoor in the lamp room, a cellar, a short tunnel, and a cove at the foot of the headland."""
     n, opt, choose, goto = (G[k] for k in ("n", "opt", "choose", "goto")); LAMP = "gl-lamproom"
     C.room("cellar", "The keeper's cellar", ["_________", "_________", "_________", "###___###", "###___###"], region="tide", floor="plank", walls=("stone", "cdbf9f"),
-           things=[("made/ladder", .6, 0, .9), ("made/gullrail", 2.2, -1, 6.4), ("made/barrel", 8, 0, 1, 1), ("made/barrel:apples", 7, 0, 1, 1), ("made/crate:books", 0, 2, 1, 1), ("made/rug:3a6a90", 2.7, 2, 3.6), ("made/glow", 3.3, 2, 2.4)])
+           things=[("made/ladder", .6, 0, .9), ("made/gullrail", 2.2, -1, 6.4), ("made/barrel", 8, 0, 1, 1), ("made/barrel:apples", 7, 0, 1, 1), ("made/crate:books", 0, 2, 1, 1), ("made/lantern", 6, 2, .9, 1), ("made/bigknot", 7, 2, 1.3, 1), ("made/glow", 3.3, 4, 2.6)])
     cellar, ex, h, _ = C.rooms["cellar"]
-    a = G["actor"]("hq-trapdoor", LAMP, 10, 8, "hq-trapdoor", [n("There's a trapdoor in the floor, with a brass ring worn smooth. A warm breeze is coming up round the edges. It smells of the sea."),
+    a = G["actor"]("hq-trapdoor", LAMP, 10, 8, "hq-trapdoor", [n("The old keeper's way down to the beach. The ladder goes all the way down inside the wall, and yes, it's as long as you'd think."),
         choose("Climb down?", opt("Down we go", [goto(cellar, 2, 2, "down")]), opt("Not now", []))], OPEN, "A trapdoor"); C.actors.append(a)
     C.way(cellar, 2, 1, LAMP, 9, 8, "down")  # up the ladder again
 
-    C.region = "tide"; m = C.district("gl-hq-cove", "The keeper's cove", 26, 16, start=(12, 6), fill="water", stone=True, grade={"sand": ((236, 212, 160), .5, 1.1), "cliff": ((176, 164, 146), .5, 1.25)})
+    C.region = "tide"; m = C.district("gl-hq-cove", "The keeper's cove", 26, 16, start=(12, 6), fill="water", stone=True, grade={"sand": ((236, 212, 160), .5, 1.1), "cliff": ((186, 176, 158), .72, 1.2, .55)})
     m.rect(3, 0, 22, 4, "c"); m.rect(2, 1, 2, 4, "c"); m.rect(23, 1, 23, 3, "c"); m.land(3, 5, 22, 12, "%", 1.3, 5); m.rect(4, 5, 21, 6, "%"); m.rect(4, 5, 8, 5, ","); m.rect(18, 5, 21, 5, ",")
     m.put(12, 4, "e"); m.put(13, 4, "e"); m.flat("made/tunnel", 11.3, 4, 3.4)
     m.rect(17, 11, 18, 14, "_")
-    m.prop("made/rock:2", 5, 7, 1.4, solid=1); m.prop("made/rock:3", 21, 8, 1.4, solid=1); m.prop("made/drynet", 14.6, 6, 2.6, solid=2); m.prop("made/firepit", 9, 9, 1.4, solid=1); m.prop("made/log", 10, 8, 2.4, solid=2); m.prop("made/bench", 19, 7, 1.9, solid=2)
+    m.prop("made/rock:2", 5, 7, 1.4, solid=1); m.prop("made/rock:3", 20, 8, 1.4, solid=1); m.prop("made/drynet", 14.6, 6, 2.6, solid=2); m.prop("made/log", 10, 8, 2.4, solid=2); m.prop("made/bench", 19, 7, 1.9, solid=2)
     m.prop("made/rowboat", 6, 10, 3, solid=3); m.flat("made/rockpool", 13, 9, 2.2); m.flat("made/rockpool", 7.2, 7, 1.8)
-    m.prop("made/seaarch", 20.6, 14, 3.6, solid=0); m.prop("made/sailboat", 1.0, 14, 3.4, solid=0); m.prop("made/puffincliff", 15, 3, 3, solid=0)
-    for x, y, i in ((4.2, 5, 1), (7, 5, 2), (18.3, 5, 3), (20.4, 5, 1)): m.prop(f"made/tuft:{i}", x, y, 1.3, solid=0)
-    m.prop("made/lantern", 11, 5, 1); m.prop("made/lantern", 15, 5, 1)
+    m.prop("made/seaarch", 22.5, 14.4, 3.6, solid=0); m.prop("made/sailboat", 1.0, 14, 3.4, solid=0); m.prop("made/puffincliff", 15, 3, 3, solid=0)
+    for x, y, i in ((4.2, 5, "grass"), (7, 5, "fern"), (18.6, 5, "daisies"), (20.4, 5, "grass")): m.prop(f"made/tuft:{i}", x, y, 1.3, solid=0)
+    m.prop("made/lantern", 11, 5, 1); m.prop("made/lantern", 14, 5, 1)
     C.way(cellar, ex, h - 1, m.id, 12, 5, "down"); C.steps[-1]["at"] = [ex, h - 1]
     for x in (12, 13): C.way(m.id, x, 4, cellar, ex, h - 2, "up")
-    C.thing("cellar", "in:cellar", 7, 0, "Old barrels", ["*Barrels, ropes and a hundred years of dust. But there's daylight at the far end, and somebody has left a lamp burning."])
+    C.thing("cellar", "in:cellar", 7, 0, "Old barrels", ["*Barrels, a very big knot, and a hundred years of dust. Somebody has left a lamp burning, so that nobody trips over the dust."])
     C.thing("pool", m.id, 13, 9, "A rock pool", ["*A rock pool. The tide comes in and fills it twice a day, like a bath that runs itself."])
     C.thing("boat", m.id, 7, 10, "An old rowing boat", ["*A little blue rowing boat. In faded white paint, along the side: PROPERTY OF THE KEEPER. HANDS OFF. THIS MEANS YOU, GULLS."])
     home("saran", m.id, 18, 13, "rc-saran", "No ice to cut through, and the fish come right up to say hello. It's almost cheating.")

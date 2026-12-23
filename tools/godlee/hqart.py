@@ -2,13 +2,12 @@
 from cityart import ImageDraw, INK, np, shade, thing
 
 
-@thing(1.3, .95)
-def trapdoor(im, d, k, _="1"):  # a trapdoor in a wooden floor, a little open, with daylight under it
-    shade(im, (.03 * k, .10 * k, 1.27 * k, .93 * k), (92, 62, 40), lambda m: m.rounded_rectangle((.05 * k, .12 * k, 1.25 * k, .91 * k), 9, fill=255), .7, 1.1, 5)
-    d.rectangle((.13 * k, .74 * k, 1.17 * k, .86 * k), fill=(255, 226, 150))
-    for i in range(5): c = (176, 124, 76) if i % 2 else (188, 136, 86); shade(im, ((.12 + i * .212) * k, .16 * k, (.33 + i * .212) * k, .76 * k), c, lambda m, i=i: m.rectangle(((.13 + i * .212) * k, .17 * k, (.325 + i * .212) * k, .75 * k), fill=255), .8, 1.15, 2)
-    for y in (.27, .60): d.rectangle((.13 * k, y * k, 1.17 * k, (y + .05) * k), fill=(74, 66, 64)); [d.ellipse((x * k, (y + .01) * k, (x + .03) * k, (y + .04) * k), fill=(160, 152, 146)) for x in (.2, .63, 1.07)]
-    d.ellipse((.55 * k, .37 * k, .75 * k, .57 * k), outline=(86, 60, 20), width=15); d.ellipse((.565 * k, .38 * k, .735 * k, .55 * k), outline=(236, 192, 92), width=8)
+@thing(1.0, .52)
+def trapdoor(im, d, k, _="1"):  # a trapdoor, shut, lying flat in a wooden floor
+    shade(im, (.01 * k, .02 * k, .99 * k, .51 * k), (92, 62, 40), lambda m: m.rounded_rectangle((.02 * k, .03 * k, .98 * k, .5 * k), 7, fill=255), .75, 1.1, 4)
+    for i in range(4): c = (176, 124, 76) if i % 2 else (188, 136, 86); shade(im, ((.07 + i * .215) * k, .07 * k, (.285 + i * .215) * k, .46 * k), c, lambda m, i=i: m.rectangle(((.075 + i * .215) * k, .075 * k, (.28 + i * .215) * k, .455 * k), fill=255), .85, 1.1, 2)
+    for y in (.12, .36): d.rectangle((.09 * k, y * k, .91 * k, (y + .035) * k), fill=(74, 66, 64))
+    d.ellipse((.42 * k, .19 * k, .58 * k, .33 * k), outline=(86, 60, 20), width=11); d.ellipse((.43 * k, .195 * k, .57 * k, .32 * k), outline=(236, 192, 92), width=6)
 
 
 @thing(1.0, 2.6)

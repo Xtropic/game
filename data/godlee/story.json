@@ -99618,10 +99618,10 @@
     },
     {
      "say": "",
-     "text": "It opens one eye, sees that it's only Lee, and goes back to its dream. Its feet are running."
+     "text": "It fetches Lee a slipper. It's the wrong slipper, and it isn't Lee's, but it's very proud."
     }
    ],
-   "name": "A sleepy critter"
+   "name": "A thornpup"
   },
   {
    "id": "hq-sleeper1",
@@ -99637,10 +99637,10 @@
     },
     {
      "say": "",
-     "text": "It opens one eye, sees that it's only Lee, and goes back to its dream. Its feet are running."
+     "text": "It looks at Lee's pocket. It looks at Lee. It looks at the pocket again. It knows."
     }
    ],
-   "name": "A sleepy critter"
+   "name": "A terrace doe"
   },
   {
    "id": "hq-in-mo",
@@ -99741,7 +99741,7 @@
    "talk": [
     {
      "say": "",
-     "text": "There's a trapdoor in the floor, with a brass ring worn smooth. A warm breeze is coming up round the edges. It smells of the sea."
+     "text": "The old keeper's way down to the beach. The ladder goes all the way down inside the wall, and yes, it's as long as you'd think."
     },
     {
      "choose": "Climb down?",
@@ -99837,7 +99837,7 @@
     },
     {
      "say": "",
-     "text": "Barrels, ropes and a hundred years of dust. But there's daylight at the far end, and somebody has left a lamp burning."
+     "text": "Barrels, a very big knot, and a hundred years of dust. Somebody has left a lamp burning, so that nobody trips over the dust."
     }
    ],
    "name": "Old barrels"
