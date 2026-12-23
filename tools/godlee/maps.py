@@ -192,7 +192,7 @@ for y in range(3, 14):
         if ((x - 10.5) / 7.4) ** 2 + ((y - 8) / 5.0) ** 2 < 1: ar.put(x, y, "-")
 [ar.put(x, y, "S") for y in range(1, 15) for x in range(1, 21) if ((x - 10.5) / 7.9) ** 2 + ((y - 8) / 5.2) ** 2 >= 1 and not (6 < x < 15 and y > 11)]  # the crowd's steps: nobody walks on those
 ar.put(3, 3, "p"); ar.put(18, 3, "p"); ar.put(15, 12, "S"); ar.put(10, 15, "e"); ar.put(11, 15, "e")
-save("gl-arena", "The Grand Clash", "town", LEGEND_ARENA, ar, (10, 14))
+save("gl-arena", "The Grand Clash", "town", LEGEND_ARENA, ar, (10, 14), lights=[dict(x=8, y=10, r=4, when={"stage": "g27", "flag": "glClashNight"})])
 
 # ================= Part 3: the lighthouse and Clanghammer =================
 # ---------------- the lighthouse headland: Lee's HQ ----------------

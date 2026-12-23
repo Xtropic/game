@@ -4923,7 +4923,7 @@
     "flat": true,
     "when": {
      "stage": "g27",
-     "flag": "glClashDone"
+     "flag": "glClashNight"
     }
    }
   ]

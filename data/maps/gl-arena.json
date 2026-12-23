@@ -2,6 +2,17 @@
  "id": "gl-arena",
  "name": "The Grand Clash",
  "music": "town",
+ "lights": [
+  {
+   "x": 8,
+   "y": 10,
+   "r": 4,
+   "when": {
+    "stage": "g27",
+    "flag": "glClashNight"
+   }
+  }
+ ],
  "legend": {
   "S": "stonewall",
   ":": "cobble",

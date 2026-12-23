@@ -462,7 +462,7 @@ def add(G):
     ]
     S["spark"] = [
         fade("That night. The ruins of the arena."),
-        sett(light="night"),
+        sett(light="night", glClashNight=True),
         mood("sad"),
         n("Lee sits in the broken arena by a little fire. Charlee is pressed against his side. He keeps seeing Nan sitting on the sand. He keeps seeing Kade's face."),
         say(LEE, "If I'd been stronger. If I'd been faster. If I'd been better at it."),
@@ -525,7 +525,8 @@ def add(G):
         actor("pip", CS, 28, 13, "pip", [run("pip")], {"stage": ["g24", "g25", "g26"]}),
         actor("kade-clash", AR, 15, 13, "glint", [say("kade", "Go on, lightbulb! Pip's cheering for you. Well. For the dog.")], {"stage": "g27", "not": "glPipGone"}, "Kade and Pip"),  # painted among the crowd, Pip on his shoulders
         actor("kade-alone", AR, 12, 13, "kade", [n("Kade keeps looking round the empty stands.")], {"stage": "g27", "flag": "glKadeAlone"}),
-        actor("nan-dome", AR, 10, 7, "nan", [n("Nan is looking at her hands.")], {"stage": "g27", "flag": "glNanDome"}),
+        actor("nan-dome", AR, 10, 7, "nan", [n("Nan is looking at her hands.")], {"stage": "g27", "flag": "glNanDome", "not": "glClashNight"}),
+        actor("nan-fire", AR, 7, 11, "nan", [n("Nan is looking at her hands.")], {"stage": "g27", "flag": "glClashNight"}),
         actor("jude-clash", CS, 15, 9, "jude", [run("judeCam")], {"stage": "g27", "flag": "glFamilyCome"}),
         actor("liftman", CS, 17, 22, "fisher", [say("liftman", "Lift's for going down. You've only just come up.")], {"stage": ["g21", "g22", "g23", "g24", "g25", "g26", "g27"]}, "The lift keeper"),
         actor("brakk-town", CS, 19, 13, "brakk", [say("brakk", "Grand Clash, lightbulb. I'll see you on the sand.")], {"stage": ["g24", "g25", "g26"]}),

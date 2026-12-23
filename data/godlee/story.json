@@ -4291,7 +4291,25 @@
    ],
    "when": {
     "stage": "g27",
-    "flag": "glNanDome"
+    "flag": "glNanDome",
+    "not": "glClashNight"
+   }
+  },
+  {
+   "id": "nan-fire",
+   "map": "gl-arena",
+   "x": 7,
+   "y": 11,
+   "look": "nan",
+   "talk": [
+    {
+     "say": "",
+     "text": "Nan is looking at her hands."
+    }
+   ],
+   "when": {
+    "stage": "g27",
+    "flag": "glClashNight"
    }
   },
   {
@@ -129927,7 +129945,8 @@
    },
    {
     "set": {
-     "light": "night"
+     "light": "night",
+     "glClashNight": true
     }
    },
    {
