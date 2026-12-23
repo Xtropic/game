@@ -79,3 +79,16 @@ def carrotbed(im, d, k, _="1"):  # a raised bed of carrots, one of them with big
         x = .36 + i * .38; big = 1.55 if i == 4 else 1
         d.polygon([((x - .06 * big) * k, .70 * k), ((x + .06 * big) * k, .70 * k), ((x + .03) * k, .84 * k), ((x - .03) * k, .84 * k)], fill=(238, 130, 44)); d.ellipse(((x - .065 * big) * k, (.70 - .05 * big) * k, (x + .065 * big) * k, .75 * k), fill=(246, 144, 54))
         for a in (-.5, -.25, 0, .25, .5): X, Y = x + a * .3 * big, .68 - (.36 - abs(a) * .18) * big; d.line((x * k, .68 * k, X * k, Y * k), fill=(74, 146, 62), width=11); [d.line(((x + (X - x) * t) * k, (.68 + (Y - .68) * t) * k, (x + (X - x) * t + s * .05) * k, (.68 + (Y - .68) * t - .05) * k), fill=(98, 172, 76), width=7) for t in (.45, .65, .85) for s in (-1, 1)]
+
+
+@thing(.62, .8)
+def yellowdoor(im, d, k, _="1"):  # Perrin's painting: a yellow front door
+    shade(im, (.02 * k, .02 * k, .6 * k, .78 * k), (120, 82, 54), lambda m: m.rounded_rectangle((.02 * k, .02 * k, .6 * k, .78 * k), 8, fill=255), .75, 1.2, 4); d.rectangle((.08 * k, .08 * k, .54 * k, .72 * k), fill=(196, 222, 232))
+    d.rectangle((.08 * k, .58 * k, .54 * k, .72 * k), fill=(150, 190, 120)); d.rectangle((.19 * k, .15 * k, .43 * k, .64 * k), fill=(250, 246, 232)); d.rectangle((.22 * k, .18 * k, .40 * k, .64 * k), fill=(250, 202, 44), outline=(176, 126, 20), width=4)
+    d.ellipse((.36 * k, .40 * k, .39 * k, .43 * k), fill=INK); d.rectangle((.27 * k, .24 * k, .35 * k, .32 * k), fill=(170, 214, 232), outline=(176, 126, 20), width=3); [d.ellipse((x * k, .58 * k, (x + .06) * k, .64 * k), fill=(224, 84, 84)) for x in (.10, .46)]
+
+
+@thing(.9, .55)
+def bottle(im, d, k, _="1"):  # a green bottle on the sand, with a letter rolled up in it
+    shade(im, (.04 * k, .14 * k, .86 * k, .48 * k), (110, 184, 150), lambda m: (m.rounded_rectangle((.05 * k, .15 * k, .62 * k, .46 * k), 30, fill=255), m.polygon([(.56 * k, .20 * k), (.80 * k, .26 * k), (.80 * k, .36 * k), (.56 * k, .42 * k)], fill=255)), .7, 1.4, 4)
+    d.rounded_rectangle((.14 * k, .23 * k, .52 * k, .38 * k), 10, fill=(250, 240, 208), outline=(170, 146, 96), width=3); d.line((.33 * k, .23 * k, .33 * k, .38 * k), fill=(206, 62, 54), width=7); d.rectangle((.79 * k, .26 * k, .88 * k, .36 * k), fill=(176, 124, 76), outline=INK, width=3)

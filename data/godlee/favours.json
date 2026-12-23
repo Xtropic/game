@@ -1151,5 +1151,13 @@
    "Help Bramblebeard to see."
   ],
   "city": true
+ },
+ "inc-perrin": {
+  "name": "Somebody in the cove",
+  "where": "The old lighthouse",
+  "steps": [
+   "After the storm, Charlee heard something down below. Take the trapdoor in the lamp room, and go through the cellar to the cove."
+  ],
+  "city": true
  }
 }

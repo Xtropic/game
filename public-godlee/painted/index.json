@@ -4590,7 +4590,7 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     783,
+     1627,
      0,
      96,
      49
@@ -4601,7 +4601,7 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     0,
+     436,
      0,
      387,
      420
@@ -4612,10 +4612,72 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     389,
+     825,
      0,
      392,
      420
+    ]
+   },
+   "inc-perrin-grey": {
+    "file": "hq-folk.webp",
+    "h": 1.35,
+    "r": [
+     0,
+     0,
+     216,
+     422
+    ]
+   },
+   "inc-perrin": {
+    "file": "hq-folk.webp",
+    "h": 1.35,
+    "r": [
+     218,
+     0,
+     216,
+     422
+    ]
+   },
+   "inc-hobday": {
+    "file": "hq-folk.webp",
+    "h": 1.9,
+    "r": [
+     1219,
+     0,
+     102,
+     320
+    ]
+   },
+   "inc-reddaway": {
+    "file": "hq-folk.webp",
+    "h": 1.85,
+    "r": [
+     1323,
+     0,
+     153,
+     320
+    ]
+   },
+   "inc-yellowdoor": {
+    "h": 0.8,
+    "still": true,
+    "file": "hq-folk.webp",
+    "r": [
+     1478,
+     0,
+     59,
+     76
+    ]
+   },
+   "inc-bottle": {
+    "h": 0.55,
+    "still": true,
+    "file": "hq-folk.webp",
+    "r": [
+     1539,
+     0,
+     86,
+     52
     ]
    }
   }
@@ -59308,7 +59370,45 @@
   "S": 1,
   "ground": "ground.webp",
   "apron": 3,
-  "interim": true
+  "interim": true,
+  "sheet": "sheet.webp",
+  "fronts": [
+   {
+    "r": [
+     0,
+     0,
+     52,
+     66
+    ],
+    "x": 2.948,
+    "y": 0.312,
+    "base": 0.262,
+    "k": 0.010417,
+    "when": {
+     "flag": [
+      "inc.perrin.stay",
+      "inc.perrin.later"
+     ]
+    },
+    "flat": true
+   },
+   {
+    "r": [
+     0,
+     0,
+     52,
+     66
+    ],
+    "x": 2.948,
+    "y": 0.312,
+    "base": 0.262,
+    "k": 0.010417,
+    "when": {
+     "flag": "inc.perrin.bottle"
+    },
+    "flat": true
+   }
+  ]
  },
  "gl-in-hq-workshop": {
   "dir": "in-hq-workshop/",

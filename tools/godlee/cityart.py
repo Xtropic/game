@@ -1022,6 +1022,8 @@ def people(figs, name="folk", tall=None):
             w = np.where(skin, 0, np.clip((sat - .12) / .12, 0, 1)); w[: int(a.shape[0] * o.get("head", .19))] = 0  # clothes only: never the face, hands or hair
             w = ndi.gaussian_filter(w, .8)[..., None]
             a[..., :3] = np.clip(rgb * (1 - w) + _hue(rgb, o.get("hue", 0)) * o.get("light", 1) * w, 0, 255)
+            if o.get("faded"):  # somebody the Grey has touched: the colour has gone, most of all at the edges (hands and feet)
+                keep = (1 - o["faded"]) * np.ones(a.shape[:2]); keep[: int(a.shape[0] * .24)] = .45; keep = ndi.gaussian_filter(keep, 6)[..., None]; a[..., :3] = a[..., :3] * keep + a[..., :3].mean(-1, keepdims=True) * (1 - keep)
             if o.get("tint"):  # grey clothes have no colour to turn: dye them
                 g = np.where(skin | (sat > .22), 0, 1.0); g[: int(a.shape[0] * o.get("head", .19))] = 0; g = ndi.gaussian_filter(g, .8)[..., None]; a[..., :3] = a[..., :3] * (1 - g) + np.clip(rgb.mean(-1, keepdims=True) * _hex(o["tint"]) / 128, 0, 255) * g
             if o.get("boots"):  # warm felt boots over bare legs and sandals: (rrggbb, how far down they start)

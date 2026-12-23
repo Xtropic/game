@@ -743,6 +743,9 @@
   "tenzin": "Brother Tenzin",
   "yangchen": "Yangchen",
   "bramble": "Bramble",
+  "perrin": "Perrin",
+  "hobday": "Hobday",
+  "reddaway": "Mrs Reddaway",
   "bodge": "Foreman Bodge",
   "pasang": "Elder Pasang",
   "farrokh": "Farrokh the merchant",
@@ -101769,6 +101772,754 @@
    "name": "The gull rail"
   },
   {
+   "id": "inc-perrin",
+   "map": "gl-hq-cove",
+   "x": 5,
+   "y": 8,
+   "look": "inc-perrin-grey",
+   "talk": [
+    {
+     "run": "inc.perrin.meet"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1"
+    ],
+    "not": [
+     "quest.inc-perrin.end"
+    ]
+   },
+   "name": "A boy in a grey jersey"
+  },
+  {
+   "id": "inc-hobday",
+   "map": "gl-lighthouse",
+   "x": 18,
+   "y": 13,
+   "look": "inc-hobday",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.perrin.before"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "inc.perrin.stay"
+       },
+       "then": [
+        {
+         "say": "hobday",
+         "text": "\"That lad was up all night when the lamp went out, filling buckets. Nobody asked him to.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "hobday",
+         "text": "\"You did right by him, I think. I still look down at that beach whenever it's stormy.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.perrin.later"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "inc.perrin.stay"
+         },
+         "then": [
+          {
+           "say": "hobday",
+           "text": "\"He's teaching me to peel a potato in one go. I'm sixty-eight. I thought I knew how to peel a potato.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "hobday",
+           "text": "\"Your spare coat came back in the post, washed and mended. That's a good home he's got.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "inc.perrin.stay"
+         },
+         "then": [
+          {
+           "say": "hobday",
+           "text": "\"I'd have done the same. Mind you, I don't sleep next door to him, and Mrs Reddaway does.\""
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "inc.perrin.sent"
+           },
+           "then": [
+            {
+             "say": "hobday",
+             "text": "\"You were fair to him, and he's got a coat. But he was shaking, Lee. I'd have kept him.\""
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "inc.perrin.met"
+             },
+             "then": [
+              {
+               "say": "hobday",
+               "text": "\"One of theirs? He's a boy, and he's cold. When I was a boy I did what I was told as well. It took me years to stop.\""
+              },
+              {
+               "say": "hobday",
+               "text": "\"Mind you, I'm not the one they took a street from. Ask Mrs Reddaway.\""
+              }
+             ],
+             "else": [
+              {
+               "say": "hobday",
+               "text": "\"Did you see that storm? I've lost my hat. If you see a hat going past, it's mine.\""
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-perrin.1"
+    ]
+   },
+   "name": "Hobday"
+  },
+  {
+   "id": "inc-reddaway",
+   "map": "gl-lighthouse",
+   "x": 19,
+   "y": 11,
+   "look": "inc-reddaway",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.perrin.before"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "inc.perrin.stay"
+       },
+       "then": [
+        {
+         "say": "reddaway",
+         "text": "\"I knitted that boy a second jumper. Don't look at me like that. The first one had shrunk.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "reddaway",
+         "text": "\"I've been thinking about that boy. If he ever comes back, tell him that I've got wool.\""
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.perrin.later"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "inc.perrin.stay"
+         },
+         "then": [
+          {
+           "say": "reddaway",
+           "text": "\"I still can't look at that grey jersey. So I've knitted him a new one. That's all it is. It's not a present.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "reddaway",
+           "text": "\"He had a bundle of letters to his sister inside that jersey, Hobday says. They never let him post one. I didn't know that.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "inc.perrin.stay"
+         },
+         "then": [
+          {
+           "say": "reddaway",
+           "text": "\"You didn't ask us, did you? I'm sleeping at the other end of the row tonight. I'm not cross with you, Lee. I'm just not ready.\""
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "inc.perrin.sent"
+           },
+           "then": [
+            {
+             "say": "reddaway",
+             "text": "\"Thank you. I'll sleep tonight. I wouldn't have wished him any harm. I just couldn't have passed him the salt.\""
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "flag": "inc.perrin.met"
+             },
+             "then": [
+              {
+               "say": "reddaway",
+               "text": "\"I had a red gate, and a street full of flowers. Then a grey ship came. I still can't see what colour anything is on that street.\""
+              },
+              {
+               "say": "reddaway",
+               "text": "\"Maybe he's sorry. I hope he is. But I came here to feel safe, and I'd hear him through the wall.\""
+              }
+             ],
+             "else": [
+              {
+               "say": "reddaway",
+               "text": "\"That wind took all my washing. Every sock. The gulls look very smart.\""
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-perrin.1"
+    ]
+   },
+   "name": "Mrs Reddaway"
+  },
+  {
+   "id": "inc-perrin-in",
+   "map": "gl-in-hq-cottage",
+   "x": 3,
+   "y": 5,
+   "look": "inc-perrin",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.perrin.before"
+     },
+     "then": [
+      {
+       "say": "perrin",
+       "text": "\"When the war's over I'm going home to visit. I'm going to knock on our front door, and stand back, and look at it.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "perrin",
+       "text": "\"It's YELLOW! Our front door. I was drying a plate and there it was. I painted it quickly, before it could go away. Look, over there on the wall.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.perrin.stay",
+     "inc.perrin.later"
+    ]
+   },
+   "name": "Perrin"
+  },
+  {
+   "id": "inc-perrin-new",
+   "map": "gl-in-hq-cottage",
+   "x": 3,
+   "y": 4,
+   "look": "inc-perrin-grey",
+   "talk": [
+    {
+     "say": "perrin",
+     "text": "\"I've dried all the plates. Is there anything else? I'd like there to be something else.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.perrin.stay"
+    ],
+    "not": [
+     "inc.perrin.later"
+    ]
+   },
+   "name": "Perrin"
+  },
+  {
+   "id": "inc-bottle",
+   "map": "gl-hq-cove",
+   "x": 14,
+   "y": 10,
+   "look": "inc-bottle",
+   "talk": [
+    {
+     "say": "",
+     "text": "A letter in a bottle. HOME SAFE. THE DOOR IS YELLOW. I STOOD AND LOOKED AT IT FOR SO LONG THAT MY SISTER THOUGHT I WAS SELLING SOMETHING. THANK YOU FOR THE COAT. PERRIN."
+    },
+    {
+     "say": "",
+     "text": "He's put a little painting in with it. Lee knows just where to hang that."
+    },
+    {
+     "set": {
+      "inc.perrin.bottle": true
+     }
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.perrin.sent",
+     "inc.perrin.later"
+    ],
+    "not": [
+     "inc.perrin.bottle"
+    ]
+   },
+   "name": "A bottle on the sand"
+  },
+  {
+   "id": "inc-chalk",
+   "map": "gl-hq-cove",
+   "x": 5,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Chalked on the rock, above the tide line: A FISHING BOAT IS TAKING ME HOME. THANK YOU FOR LEAVING THE LAMP ON."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.perrin.gone"
+    ]
+   },
+   "name": "Writing on the rock"
+  },
+  {
    "id": "rift-bodge",
    "map": "gl-lighthouse",
    "x": 5,
@@ -128134,6 +128885,681 @@
    "do": [
     {
      "run": "mw.finale"
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g70",
+     "g71",
+     "g72",
+     "g73",
+     "g74",
+     "g75",
+     "g76",
+     "g77",
+     "g78",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "quest.inc-perrin.1",
+    "not": "quest.inc-perrin.end"
+   },
+   "do": [
+    {
+     "set": {
+      "inc.perrin": "gone",
+      "inc.perrin.gone": true,
+      "quest.inc-perrin.end": true,
+      "inc.on": false
+     }
+    },
+    {
+     "mark": "inc.perrin.at"
+    },
+    {
+     "if": {
+      "stage": [
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69"
+      ]
+     },
+     "then": [
+      {
+       "set": {
+        "inc.perrin.before": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    13,
+    10,
+    17,
+    15
+   ],
+   "when": {
+    "stage": [
+     "g36"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger",
+     "riftScene.clanghammer"
+    ],
+    "not": "inc.on"
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": [
+              {
+               "if": {
+                "sameStage": "inc.last"
+               },
+               "then": [],
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.marisol"
+                  ],
+                  "not": [
+                   "quest.inc-perrin.1"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "quest.inc-perrin.1": true,
+                    "inc.on": true
+                   }
+                  },
+                  {
+                   "mark": "inc.last"
+                  },
+                  {
+                   "mood": "tension"
+                  },
+                  {
+                   "sfx": "wind"
+                  },
+                  {
+                   "say": "",
+                   "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
+                  },
+                  {
+                   "look": {
+                    "x": 6,
+                    "y": 7
+                   }
+                  },
+                  {
+                   "say": "",
+                   "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
+                  },
+                  {
+                   "toast": "Go down the trapdoor in the lamp room, to the cove."
+                  }
+                 ],
+                 "else": []
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    13,
+    10,
+    17,
+    15
+   ],
+   "when": {
+    "stage": [
+     "g60"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger",
+     "riftScene.emberglen"
+    ],
+    "not": "inc.on"
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": [
+              {
+               "if": {
+                "sameStage": "inc.last"
+               },
+               "then": [],
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.marisol"
+                  ],
+                  "not": [
+                   "quest.inc-perrin.1"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "quest.inc-perrin.1": true,
+                    "inc.on": true
+                   }
+                  },
+                  {
+                   "mark": "inc.last"
+                  },
+                  {
+                   "mood": "tension"
+                  },
+                  {
+                   "sfx": "wind"
+                  },
+                  {
+                   "say": "",
+                   "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
+                  },
+                  {
+                   "look": {
+                    "x": 6,
+                    "y": 7
+                   }
+                  },
+                  {
+                   "say": "",
+                   "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
+                  },
+                  {
+                   "toast": "Go down the trapdoor in the lamp room, to the cove."
+                  }
+                 ],
+                 "else": []
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    13,
+    10,
+    17,
+    15
+   ],
+   "when": {
+    "stage": [
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger"
+    ],
+    "not": "inc.on"
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": [
+              {
+               "if": {
+                "sameStage": "inc.last"
+               },
+               "then": [],
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.marisol"
+                  ],
+                  "not": [
+                   "quest.inc-perrin.1"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "quest.inc-perrin.1": true,
+                    "inc.on": true
+                   }
+                  },
+                  {
+                   "mark": "inc.last"
+                  },
+                  {
+                   "mood": "tension"
+                  },
+                  {
+                   "sfx": "wind"
+                  },
+                  {
+                   "say": "",
+                   "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
+                  },
+                  {
+                   "look": {
+                    "x": 6,
+                    "y": 7
+                   }
+                  },
+                  {
+                   "say": "",
+                   "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
+                  },
+                  {
+                   "toast": "Go down the trapdoor in the lamp room, to the cove."
+                  }
+                 ],
+                 "else": []
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    13,
+    10,
+    17,
+    15
+   ],
+   "when": {
+    "stage": [
+     "g110"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger"
+    ],
+    "not": "inc.on"
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "quest.inc-perrin.end",
+    "not": "inc.perrin.later"
+   },
+   "do": [
+    {
+     "if": {
+      "sameStage": "inc.perrin.at"
+     },
+     "then": [
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "inc.perrin.later": true
+         }
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "inc.perrin.later": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -157229,6 +158655,250 @@
      {
       "label": "Not yet",
       "do": []
+     }
+    ]
+   }
+  ],
+  "inc.perrin.meet": [
+   {
+    "if": {
+     "flag": "inc.perrin.met"
+    },
+    "then": [
+     {
+      "say": "perrin",
+      "text": "\"I'm still here. I didn't know where else to be.\""
+     }
+    ],
+    "else": [
+     {
+      "mood": "tension"
+     },
+     {
+      "set": {
+       "inc.perrin.met": true
+      }
+     },
+     {
+      "say": "",
+      "text": "A boy is sitting behind the rocks, wet through, in an Armada jersey. The colour has gone out of him, right to the ends of his fingers."
+     },
+     {
+      "say": "perrin",
+      "text": "\"Please don't shout. I'm not with them. I was, this morning.\""
+     },
+     {
+      "say": "perrin",
+      "text": "\"They were taking the fishing boats from a village. All of them, and it was all they had. I was meant to hold the rope. I let go of it.\""
+     },
+     {
+      "say": "perrin",
+      "text": "\"Then the storm came. I don't know if I fell in or jumped.\""
+     },
+     {
+      "say": "perrin",
+      "text": "\"I've been trying to think what colour our front door is, at home. I can't. I've been trying all day.\""
+     }
+    ]
+   },
+   {
+    "choose": "What does Lee do?",
+    "options": [
+     {
+      "label": "Bring him up to the lighthouse",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "",
+        "text": "Lee holds out a hand. It takes a long time. Then a cold grey one takes hold of it."
+       },
+       {
+        "say": "perrin",
+        "text": "\"They'll be angry that I'm gone. I don't think they'll know my name, though. Nobody ever asked it. It's Perrin.\""
+       },
+       {
+        "fade": "Up through the tunnel, slowly, to Nan's fire."
+       },
+       {
+        "set": {
+         "inc.perrin": "stay",
+         "inc.perrin.stay": true,
+         "quest.inc-perrin.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.perrin.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.perrin.before": true
+          }
+         }
+        ]
+       },
+       {
+        "goto": {
+         "map": "gl-in-hq-cottage",
+         "x": 3,
+         "y": 5,
+         "facing": "up"
+        }
+       },
+       {
+        "say": "perrin",
+        "text": "\"It's warm. I'd forgotten that it could be.\""
+       },
+       {
+        "toast": "Perrin is staying at the cottage."
+       }
+      ]
+     },
+     {
+      "label": "Send him home on Ami's boat, with food and a coat",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "",
+        "text": "Lee fetches bread, cheese and his own spare coat. It's too small. Perrin puts it on anyway, and does up every button."
+       },
+       {
+        "say": "perrin",
+        "text": "\"Nobody asked me what I wanted before. I want to go home. My name's Perrin. In case anybody comes looking.\""
+       },
+       {
+        "fade": "Captain Ami's boat slips out on the evening tide, close to the shore, with no lamp lit."
+       },
+       {
+        "set": {
+         "inc.perrin": "sent",
+         "inc.perrin.sent": true,
+         "quest.inc-perrin.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.perrin.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.perrin.before": true
+          }
+         }
+        ]
+       },
+       {
+        "goto": {
+         "map": "gl-hq-cove",
+         "x": 6,
+         "y": 8,
+         "facing": "left"
+        }
+       },
+       {
+        "say": "",
+        "text": "The beach is empty again. There's one grey glove on the sand."
+       },
+       {
+        "toast": "Perrin is on his way home."
+       }
+      ]
+     },
+     {
+      "label": "Ask what people up on the headland think first",
+      "do": [
+       {
+        "say": "perrin",
+        "text": "\"I'll wait. I'm good at waiting.\""
+       },
+       {
+        "toast": "Two people are talking about it, up on the headland."
+       }
+      ]
      }
     ]
    }

@@ -82,6 +82,7 @@ def add(G):
 
     under(G, C, home)
     gulls(G, C)
+    import hqincidents; hqincidents.add(G, C)  # what happens here between the big scenes
 
     # ---------------- written out and checked ----------------
     for m in C.maps.values(): C.tidy(m); m.write()
@@ -91,7 +92,7 @@ def add(G):
     C.check(); print(f"The lighthouse: {len(C.rooms)} rooms, and the cove")
 
 
-FOLK = {"hq-trapdoor": dict(made="trapdoor", h=.5), "hq-pup": dict(src="public-godlee/battle/gl-market-thornpup.webp", h=1.0, still=True), "hq-doe": dict(src="public-godlee/battle/gl-terrace-doe.webp", h=1.1, still=True)}  # drawn by: python3 -c "import cityart, hqrooms; cityart.people(hqrooms.FOLK, 'hq')", in tools/godlee
+FOLK = {"hq-trapdoor": dict(made="trapdoor", h=.5), "hq-pup": dict(src="public-godlee/battle/gl-market-thornpup.webp", h=1.0, still=True), "hq-doe": dict(src="public-godlee/battle/gl-terrace-doe.webp", h=1.1, still=True)}  # drawn with hqincidents.py's people: see there
 
 
 def under(G, C, home):
