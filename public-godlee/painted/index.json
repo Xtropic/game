@@ -4887,10 +4887,8 @@
     "base": 0,
     "flat": true,
     "when": {
-     "stage": [
-      "g27",
-      "g28"
-     ]
+     "stage": "g27",
+     "not": "glPipGone"
     }
    },
    {
@@ -4906,11 +4904,9 @@
     "base": 0,
     "flat": true,
     "when": {
-     "stage": [
-      "g27",
-      "g28"
-     ],
-     "flag": "glFamilyCome"
+     "stage": "g27",
+     "flag": "glFamilyCome",
+     "not": "glJudeSafe"
     }
    }
   ]

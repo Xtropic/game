@@ -21,6 +21,7 @@ def add(G):
     objectives.update({
         "g30": "Light the old lighthouse lamp (the tower, top left).",
         "g31": "Kade's sky-boat is at the jetty. Time for a visit home.",
+        "g32?glNeedle": "The needle is broken. There's a little girl by the swing, south of the well.",
         "g32": "Greyford has gone grey. Find out why.",
         "g33": "Look through the map room shelves, top of the tower.",
         "g34": "Fly to Clanghammer and get the great engine going.",
@@ -33,7 +34,7 @@ def add(G):
     goals.update({
         "g30": {LH: [6, 6], LAMP: [8, 2]},
         "g31": {LH: [17, 19], LAMP: [6, 9], PB: [31, 12]},
-        "g32": {GV: [11, 8]},
+        "g32": {GV + "?glNeedle": [14, 12], GV: [11, 8]},
         "g33": {GV: [23, 8], LH: [6, 6], LAMP: [2, 2]},
         "g34": {LH: [17, 19], LAMP: [6, 9], CH + "?glEngine": [14, 9], CH + "?glWater": [15, 7], CH + "?glGears": [26, 18], CH: [15, 7]},
         "g35": {CH: [0, 11], LH: [16, 17], LAMP: [6, 9]},

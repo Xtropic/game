@@ -3,7 +3,7 @@
 // Kade, the council) keep their colour everywhere. The Gloam's own painting is grey already, all but the red pennants.
 import type { Flags } from "../story/story";
 
-const DRAINED = /^gl-(greyvillage|in-grey\d|doors|keep)$/;
+const DRAINED = /^gl-(greyvillage|in-grey\d|doors|keep|arena)$/;
 export const greyPlace = (map: string, f: Flags): boolean => f.light === "ash" && (DRAINED.test(map) || (map === "gl-lighthouse" && (f.stage === "g79" || f.stage === "g80"))); // the lighthouse the morning after the raid
 export function greyPerson(id: string, map: string, f: Flags): boolean {
   if (id === "hetty") return !f.glGaveHetty; // she gave her light away: only a gift brings it back

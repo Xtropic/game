@@ -52,8 +52,7 @@ await choose(0);
 await read();
 await expect("the kite lifts Lee to Skyreef", (s) => s.map === "gl-skyreef" && s.flags?.["realm.skyreef"] !== false);
 await talkAt(17, 9, "up");
-if (!/knot/.test((await choose(0))?.dialog ?? "")) fail("Haldis asks for a knot"); // first she asks whether Lee will help
-await choose(0); await read();
+await choose(2); // a bowline: the answers are not in the order they were written await read();
 const c1 = await page.evaluate(() => ({ bridge: window.__lull.game.flags.glSkyBridge, cap: window.__lull.game.flags.glCapSkyreef, realm: window.__lull.game.flags["realm.skyreef"] }));
 if (!c1.bridge || !c1.cap || !c1.realm) fail("skyreef: " + JSON.stringify(c1)); else console.log("ok: bowline holds, Skyreef cap");
 await talkAt(25, 12, "down"); await read();

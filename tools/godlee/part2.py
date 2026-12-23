@@ -419,7 +419,7 @@ def add(G):
             n("And Jude, who has never been scared of anything in his life, climbs straight over the barrier and marches into the middle of the arena shouting 'UNHAND MY LEE, YOU GREAT GREY TEAPOT!'"),
             n("Skarra looks down at Jude. Then up at Orla, white-faced in the front row with the baby. Then back at Lee. Something clicks behind her eyes."),
             say("skarra", "Well. Now I know what matters to you."),
-            n("Daddy vaults the barrier, scoops Jude up under one arm like a rugby ball, and runs."),
+            n("Daddy vaults the barrier, scoops Jude up under one arm like a rugby ball, and runs."), sett(glJudeSafe=True),
         ]),
         choose("Troopers are in the stands, and Skarra is heading for her ship. What does Lee do?",
                opt("Save the crowd", [
@@ -450,7 +450,7 @@ def add(G):
         n("The dome holds. And holds. Nan's knees shake. The light gets thinner. Thinner."),
         n("The grey ships give up and slide away into the clouds."),
         n("The dome flickers out. Nan sits down very suddenly on the sand, with tea down her front."),
-        sett(light="dusk"),
+        sett(light="dusk", glPipGone=True),
         say(LEE, "Nan! Nan, are you all right?"),
         say("nan", "I'm fine, dear. I'm perfectly fine. I'm just... ordinary now."),
         say("nan", "That was the last of it. My light. All of it. I gave it away."),
@@ -523,7 +523,8 @@ def add(G):
         actor("wren", CS, 3, 14, "wren", [run("wren")], {"stage": ["g23", "g24", "g25", "g26", "g27", "g29"]}),
         actor("kade", CS, 30, 12, "kade", [run("kade")], {"stage": ["g24", "g25", "g26"]}),
         actor("pip", CS, 28, 13, "pip", [run("pip")], {"stage": ["g24", "g25", "g26", "g27"]}),
-        actor("kade-clash", AR, 12, 13, "kade", [say("kade", "Go on, lightbulb! Pip's cheering for you. Well. For the dog.")], {"stage": "g27", "not": "glClashDone"}),
+        actor("kade-clash", AR, 15, 13, "glint", [say("kade", "Go on, lightbulb! Pip's cheering for you. Well. For the dog.")], {"stage": "g27", "not": "glPipGone"}, "Kade and Pip"),  # painted among the crowd, Pip on his shoulders
+        actor("kade-alone", AR, 12, 13, "kade", [n("Kade keeps looking round the empty stands.")], {"stage": "g27", "flag": "glPipGone"}),
         actor("jude-clash", CS, 15, 9, "jude", [run("judeCam")], {"stage": "g27", "flag": "glFamilyCome"}),
         actor("liftman", CS, 17, 22, "fisher", [say("liftman", "Lift's for going down. You've only just come up.")], {"stage": ["g21", "g22", "g23", "g24", "g25", "g26", "g27"]}, "The lift keeper"),
         actor("brakk-town", CS, 19, 13, "brakk", [say("brakk", "Grand Clash, lightbulb. I'll see you on the sand.")], {"stage": ["g24", "g25", "g26"]}),

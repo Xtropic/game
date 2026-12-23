@@ -236,7 +236,7 @@ HUNG = dict(puddle="pans", tide="net", ember="herbs", cloud="herbs", sun="herbs"
 # what makes each room somebody's own: shelf, hung and table say what is on them; crate and hay what those are; more: (picture, x, y, width) lying flat
 ROOMS = {
     "shed": dict(shelf=["pots", "mixed", "books"], table=["table3:cog-lamp-iron"], crate=["crate:books", "barrel"], bed="b8443a", window=[], hung=None, rug=(3.4, 5.6, 3.6), glow=(5.0, 4.6)),
-    "teashop": dict(shelf=["teapots"], table=["counter2:jar-towel", "table2:mug-mug"], crate=["bigteapot:3f7f8a", "barrel:water"], bed="a83a34", plant="0", window=[], hung=None, rug=(3.4, 6.7, 4.2), glow=(5.4, 5.2)),
+    "teashop": dict(shelf=["teapots"], table=["counter2:jar-towel", "table2:mugs-mugs"], crate=["bigteapot:3f7f8a", "barrel:water"], bed="a83a34", plant="0", window=[], hung=None, rug=(3.4, 6.7, 4.2), glow=(5.4, 5.2)),
     "in-home": dict(shelf=["books"], table={(4, 1): "table1:mug", (8, 4): "armchair"}, crate="cot", window=[1.8, 7.8], frames=[(3.9, 2)], hung=(4.9, "pans"), rug=(3.6, 6, 4.2), bed="2f4f8a", plant="1", glow=(6.6, 5.6)),
     "in-grans": dict(shelf=["mixed"], table=["table1:pie"], window=[5.6], frames=[(4.4, 5)], bed="c86a8a", glow=(3.5, 4.4), hung=None),
     "in-bakery": dict(shelf=["pots"], counter="pie", crate="crate:straw", window=[4.8], hung=(6.6, "pans"), rug=(3.7, 5.4, 3.6)),
@@ -359,7 +359,7 @@ def arena():  # a good painting with two torn flags: floor laid over them, then 
         for x, src, w in ((3.02, 4.02, 100), (17.55, 15.9, 165)): im.paste(im.crop((int(src * 100), 302, int(src * 100) + w, 425)), (int(x * 100), 302))
         im.save(keep, lossless=True)
     red, gold = "made/pennant:c4483c", "made/pennant:e0b040"
-    A.join("gl-arena", [], things=[("made/bunting", x, 2.05, 4.6) for x in (2.0, 6.5, 11.0, 15.5)] + [(red, 3.3, 4.0, 1.3), (gold, 17.5, 4.0, 1.3), ("made/lamppost", 2.4, 4.0, 1.1), ("made/lamppost", 18.6, 4.0, 1.1), ("made/lamppost", 2.4, 14.6, 1.1)])
+    A.join("gl-arena", [], things=[("made/bunting", x, 2.05, 4.6) for x in (2.0, 6.5, 11.0, 15.5)] + [(red, 3.3, 4.0, 1.3), (gold, 17.5, 4.0, 1.3), ("made/lamppost", 2.4, 4.0, 1.1), ("made/lamppost", 18.6, 4.0, 1.1)])
     # the stands: three steps round the sand behind a painted wall, and on the day of the Clash a crowd on them (Cloudspire's people; the front row is Lee's family, if they came)
     im = Image.open(P).convert("RGBA"); k = im.width / 22; r = np.random.default_rng(6); idx = json.load(open("public-godlee/painted/index.json")); figs = idx["_people"]["figs"]; at = lambda t, a, b: ((11 + a * math.cos(t)) * k, (8.5 + b * math.sin(t)) * k)
     way = lambda t: 1.02 < t % (2 * math.pi) < 2.12  # the way in, at the bottom
@@ -374,14 +374,19 @@ def arena():  # a good painting with two torn flags: floor laid over them, then 
     for a, b in ((10.5, 7.0), (9.6, 6.2), (8.7, 5.5)): ring(d, a, b, (96, 88, 82, 255), 1.0); ring(d, a, b - .06, (176, 166, 152, 255), .8)
     im.alpha_composite(steps.filter(ImageFilter.GaussianBlur(1.5))); ts = np.arange(0, 2 * math.pi, 2 * math.pi / 100); wall(ImageDraw.Draw(im), ts); im.convert("RGB").save(P, quality=84, method=6)
     def fig(n, h=None): f = figs[n]; q = Image.open("public-godlee/painted/people/" + f["file"]).convert("RGBA"); q = q.crop((f["r"][0], f["r"][1], f["r"][0] + f["r"][2], f["r"][1] + f["r"][3])) if f.get("r") else q; q = q.crop(q.getbbox()); h = (h or f["h"]) * .86 * k; return q.resize((max(1, round(q.width * h / q.height)), round(h)), Image.LANCZOS)
-    folk = [fig(n) for n in "cs-tash cs-dema cs-chimi cs-namgay cs-ugyen cs-wangdi cs-karma cs-lhaden cs-zam cs-tsomo cs-choden cs-hatboy cs-yeshi cs-pelden cs-pem cs-jigme cs-gembo cs-rabten cs-kezang cs-phuntsho cs-pelmo cs-samten cs-norzom cs-penjor cs-choezom cs-zangpo fisher baker kid riveter".split()]
-    crowd = Image.new("RGBA", im.size, (0, 0, 0, 0)); spots = [(at(t + r.uniform(-.02, .02), a, b), int(r.integers(len(folk)))) for a, b, n in ((8.55, 5.45, 46), (9.5, 6.2, 50), (10.4, 7.0, 54)) for t in np.arange(0, 2 * math.pi, 2 * math.pi / n) if not way(t - .05) and not way(t + .05)]
+    folk = [fig(n) for n in "cs-tash cs-dema cs-chimi cs-namgay cs-ugyen cs-wangdi cs-karma cs-lhaden cs-zam cs-tsomo cs-hatboy cs-yeshi cs-pelden cs-pem cs-jigme cs-gembo cs-rabten cs-kezang cs-phuntsho cs-pelmo cs-samten cs-norzom cs-penjor cs-choezom cs-zangpo fisher baker kid riveter".split()]
+    crowd = Image.new("RGBA", im.size, (0, 0, 0, 0)); spots = [(at(t + r.uniform(-.02, .02), a, b), 0) for a, b, n in ((8.55, 5.45, 46), (9.5, 6.2, 50), (10.4, 7.0, 54)) for t in np.arange(0, 2 * math.pi, 2 * math.pi / n) if not way(t - .05) and not way(t + .05)]
+    done = []  # nobody beside or behind their own double
+    for p, _ in spots:
+        if 3.2 * k < p[0] < 6.6 * k and p[1] > 12.4 * k: continue  # room for Lee's family
+        near = {m for q, m in done if math.dist(p, q) < 3.2 * k}; done.append((p, int(r.choice([m for m in range(len(folk)) if m not in near]))))
+    spots = done
     def stand(c, q, x, y): y = min(y + .12 * k, c.height - 2); c.alpha_composite(q, (int(max(0, min(c.width - q.width, x - q.width / 2))), int(max(0, y - q.height))))
     for (x, y), n in sorted(spots, key=lambda s: s[0][1]): stand(crowd, folk[n] if r.random() < .5 else ImageOps.mirror(folk[n]), x, y)
-    wall(ImageDraw.Draw(crowd), [t for t in ts if t > math.pi * .98]); stand(crowd, fig("pip"), 15.4 * k, 13.75 * k)
+    wall(ImageDraw.Draw(crowd), [t for t in ts if t > math.pi * .98]); stand(crowd, fig("pip"), 15.62 * k, 13.12 * k); stand(crowd, fig("kade"), 15.5 * k, 13.95 * k)  # she is on his shoulders
     kin = Image.new("RGBA", (int(4 * k), int(2.4 * k)), (0, 0, 0, 0)); [stand(kin, fig(n), x * k, 2.2 * k) for n, x in (("mum", .6), ("loughlan", 1.45), ("dad", 2.3), ("jude", 3.2))]
     sheet = Image.new("RGBA", (im.width, im.height + kin.height + 2), (0, 0, 0, 0)); sheet.paste(crowd, (0, 0)); sheet.paste(kin, (0, im.height + 2)); sheet.save("public-godlee/painted/arena/sheet.webp", quality=80, method=6)
-    idx["gl-arena"].update(sheet="sheet.webp", fronts=[dict(r=[0, 0, *im.size], x=0, y=0, k=round(1 / k, 6), base=0, flat=True, when=dict(stage=["g27", "g28"])), dict(r=[0, im.height + 2, *kin.size], x=3.3, y=11.75, k=round(1 / k, 6), base=0, flat=True, when=dict(stage=["g27", "g28"], flag="glFamilyCome"))])
+    idx["gl-arena"].update(sheet="sheet.webp", fronts=[dict(r=[0, 0, *im.size], x=0, y=0, k=round(1 / k, 6), base=0, flat=True, when={"stage": "g27", "not": "glPipGone"}), dict(r=[0, im.height + 2, *kin.size], x=3.3, y=11.75, k=round(1 / k, 6), base=0, flat=True, when={"stage": "g27", "flag": "glFamilyCome", "not": "glJudeSafe"})])
     json.dump(idx, open("public-godlee/painted/index.json", "w"), indent=1); print("arena", im.size, [os.path.getsize("public-godlee/painted/arena/" + f) // 1024 for f in ("ground.webp", "sheet.webp")])
 
 if __name__ == "__main__":

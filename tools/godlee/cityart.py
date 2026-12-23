@@ -589,6 +589,7 @@ def stallcover(im, d, k, col="6a7488"):  # a market stall under a cloth, tied do
 def ontop(im, k, x, y, what):  # one small thing standing on a table, its foot at x, y
     q = ImageDraw.Draw(im); b = lambda x0, y0, x1, y1, c, r=.03: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.rounded_rectangle(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), int(r * k), fill=255), .6, 1.3, 2)
     o = lambda x0, y0, x1, y1, c: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.ellipse(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), fill=255), .6, 1.3, 2)
+    if what == "mugs": return [ontop(im, k, x + i, y, "mug") for i in (-.3, .02, .34)] and None  # three in a row
     if what == "mug": q.arc(((x + .04) * k, (y - .2) * k, (x + .2) * k, (y - .05) * k), 270, 90, fill=INK[:3], width=8); b(-.12, -.24, .1, 0, (206, 92, 62)); o(-.12, -.28, .1, -.18, (92, 58, 40))
     elif what == "pie": o(-.26, -.14, .26, .04, (236, 232, 222)); o(-.2, -.24, .2, -.02, (222, 164, 86)); q.line(((x - .08) * k, (y - .17) * k, (x + .08) * k, (y - .1) * k), fill=(150, 92, 44), width=5)
     elif what == "cog":

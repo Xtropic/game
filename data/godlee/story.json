@@ -780,6 +780,7 @@
   "g29": "Rest at the tea shop.",
   "g30": "Light the old lighthouse lamp (the tower, top left).",
   "g31": "Kade's sky-boat is at the jetty. Time for a visit home.",
+  "g32?glNeedle": "The needle is broken. There's a little girl by the swing, south of the well.",
   "g32": "Greyford has gone grey. Find out why.",
   "g33": "Look through the map room shelves, top of the tower.",
   "g34": "Fly to Clanghammer and get the great engine going.",
@@ -1964,6 +1965,10 @@
    ]
   },
   "g32": {
+   "gl-greyvillage?glNeedle": [
+    14,
+    12
+   ],
    "gl-greyvillage": [
     11,
     8
@@ -4241,9 +4246,9 @@
   {
    "id": "kade-clash",
    "map": "gl-arena",
-   "x": 12,
+   "x": 15,
    "y": 13,
-   "look": "kade",
+   "look": "glint",
    "talk": [
     {
      "say": "kade",
@@ -4252,7 +4257,25 @@
    ],
    "when": {
     "stage": "g27",
-    "not": "glClashDone"
+    "not": "glPipGone"
+   },
+   "name": "Kade and Pip"
+  },
+  {
+   "id": "kade-alone",
+   "map": "gl-arena",
+   "x": 12,
+   "y": 13,
+   "look": "kade",
+   "talk": [
+    {
+     "say": "",
+     "text": "Kade keeps looking round the empty stands."
+    }
+   ],
+   "when": {
+    "stage": "g27",
+    "flag": "glPipGone"
    }
   },
   {
@@ -129735,6 +129758,11 @@
      {
       "say": "",
       "text": "Daddy vaults the barrier, scoops Jude up under one arm like a rugby ball, and runs."
+     },
+     {
+      "set": {
+       "glJudeSafe": true
+      }
      }
     ]
    },
@@ -129839,7 +129867,8 @@
    },
    {
     "set": {
-     "light": "dusk"
+     "light": "dusk",
+     "glPipGone": true
     }
    },
    {
