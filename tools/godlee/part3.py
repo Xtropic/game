@@ -610,7 +610,7 @@ def add(G):
         actor("hettymum", GV, 12, 11, "hettymum", [run("hettyMum")], {"stage": ["g32", "g33"]}),
         actor("grey1", GV, 7, 8, "baker", [iff({"flag": "glNeedle"}, [say("greyfolk", "Was I asleep? I feel like I've been asleep for a week.")], [n("A villager sits grey and still, staring at nothing.")])], {"stage": ["g32", "g33"]}, "A villager"),
         actor("grey2", GV, 18, 6, "fisher", [iff({"flag": "glNeedle"}, [say("greyfolk", "My washing's blue again! I'd forgotten it was blue!")], [n("A villager stands grey and still by her washing line.")])], {"stage": ["g32", "g33"]}, "A villager"),
-        actor("kade-gv", GV, 2, 8, "kade", [say("kade", "I'll mind the boat.")], {"stage": ["g32", "g33"]}),
+        actor("kade-gv", GV, 2, 9, "kade", [say("kade", "I'll mind the boat.")], {"stage": ["g32", "g33"]}),
         # Clanghammer
         actor("snooze", CH, 14, 9, "snooze", [run("snoozeTalk")], {"stage": ["g34", "g35", "g36"], "not": "chair.snooze"}),
         actor("riveter1", CH, 6, 12, "riveter", [say("riveter", "Engine's the heart of the town. No engine, no nothing.")], {"stage": ["g34", "g35", "g36"]}),

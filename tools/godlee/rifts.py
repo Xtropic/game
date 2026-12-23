@@ -34,10 +34,10 @@ NAME = {"clanghammer": "Clanghammer", "emberglen": "Emberglen", "sunmarch": "Sun
 REGIONS = {"clanghammer": ["clanghammer", "lower-works"], "emberglen": ["emberglen", "fire-terraces"],
            "sunmarch": ["sunmarch", "qanat-wells"], "cloudspire": ["cloudspire", "kite-meadow"]}
 # who speaks for each land, their look, and where they stand at the lighthouse and at the camp
-# Grimma (g60) and Farrokh (g70) take turns at (11, 11): clear of the workshop crate, and not behind the great hall's roof once it is built
+# Grimma stands at (11, 11) and Farrokh at (8, 11), as both may come to make amends at once: clear of the workshop crate, and not behind the great hall's roof once it is built
 LEADER = {"clanghammer": ("bodge", "bodge", "Foreman Bodge", (5, 9), (4, 6)),
           "emberglen": ("grimma", "grimma", "Chief Grimma", (11, 11), (8, 6)),
-          "sunmarch": ("farrokh", "farrokh", "Farrokh the merchant", (11, 11), (22, 8)),
+          "sunmarch": ("farrokh", "farrokh", "Farrokh the merchant", (8, 11), (22, 8)),
           "cloudspire": ("pasang", "pasang", "Elder Pasang", (18, 8), (16, 11))}
 AMENDS_COST = 150
 def after(a): return [s for s in HQ if int(s[1:]) >= a]
@@ -175,7 +175,7 @@ def add(G):
         return actor(f"norbu-{beside}", m, x, y, "norbu", [n("Norbu chews thoughtfully.")], when, "Norbu")
     for key in LANDS:
         who, look, name, at, _ = LEADER[key]
-        when = {"stage": win[key], "not": f"riftScene.{key}"}
+        when = {"stage": win[key], "not": [f"riftScene.{key}", f"kd.broken.{key}"]}  # once they have fallen out, he comes to make amends instead
         if key == "cloudspire": when["eq"] = {"kd.own.yak-pass": "lee"}
         actors.append(actor(f"rift-{who}", LH, at[0], at[1], look, [run(scene[key])], when, name))
         if key == "cloudspire": actors.append(norbu(f"rift-{who}", LH, at[0] + 1, at[1], when))

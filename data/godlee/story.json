@@ -5354,7 +5354,7 @@
    "id": "kade-gv",
    "map": "gl-greyvillage",
    "x": 2,
-   "y": 8,
+   "y": 9,
    "look": "kade",
    "talk": [
     {
@@ -71704,7 +71704,7 @@
    "map": "gl-hd-step",
    "x": 21,
    "y": 13,
-   "look": "cs-man2",
+   "look": "cs-rinchen",
    "talk": [
     {
      "if": {
@@ -71949,7 +71949,7 @@
    "map": "gl-hd-step",
    "x": 11,
    "y": 13,
-   "look": "cs-girl2",
+   "look": "cs-yudon",
    "talk": [
     {
      "if": {
@@ -72181,7 +72181,7 @@
    "map": "gl-hd-green",
    "x": 28,
    "y": 20,
-   "look": "cs-man1",
+   "look": "cs-gembo",
    "talk": [
     {
      "if": {
@@ -94710,7 +94710,7 @@
   {
    "id": "wild-clanghammer",
    "map": "gl-clanghammer",
-   "x": 23,
+   "x": 27,
    "y": 7,
    "look": "glint",
    "talk": [
@@ -96903,7 +96903,7 @@
   {
    "id": "q-nell-find",
    "map": "gl-clanghammer",
-   "x": 7,
+   "x": 8,
    "y": 7,
    "look": "glint",
    "talk": [
@@ -97501,7 +97501,7 @@
   {
    "id": "q-flick-4",
    "map": "gl-cloudspire",
-   "x": 21,
+   "x": 6,
    "y": 17,
    "look": "rc-flick",
    "talk": [
@@ -99373,7 +99373,10 @@
      "g35",
      "g36"
     ],
-    "not": "riftScene.clanghammer"
+    "not": [
+     "riftScene.clanghammer",
+     "kd.broken.clanghammer"
+    ]
    },
    "name": "Foreman Bodge"
   },
@@ -99392,14 +99395,17 @@
     "stage": [
      "g60"
     ],
-    "not": "riftScene.emberglen"
+    "not": [
+     "riftScene.emberglen",
+     "kd.broken.emberglen"
+    ]
    },
    "name": "Chief Grimma"
   },
   {
    "id": "rift-farrokh",
    "map": "gl-lighthouse",
-   "x": 11,
+   "x": 8,
    "y": 11,
    "look": "farrokh",
    "talk": [
@@ -99411,7 +99417,10 @@
     "stage": [
      "g70"
     ],
-    "not": "riftScene.sunmarch"
+    "not": [
+     "riftScene.sunmarch",
+     "kd.broken.sunmarch"
+    ]
    },
    "name": "Farrokh the merchant"
   },
@@ -99480,7 +99489,10 @@
      "g109",
      "g110"
     ],
-    "not": "riftScene.cloudspire",
+    "not": [
+     "riftScene.cloudspire",
+     "kd.broken.cloudspire"
+    ],
     "eq": {
      "kd.own.yak-pass": "lee"
     }
@@ -99553,7 +99565,10 @@
      "g109",
      "g110"
     ],
-    "not": "riftScene.cloudspire",
+    "not": [
+     "riftScene.cloudspire",
+     "kd.broken.cloudspire"
+    ],
     "eq": {
      "kd.own.yak-pass": "lee"
     }
@@ -99791,7 +99806,7 @@
   {
    "id": "amends-sunmarch-1",
    "map": "gl-lighthouse",
-   "x": 11,
+   "x": 8,
    "y": 11,
    "look": "farrokh",
    "talk": [
@@ -99855,7 +99870,7 @@
   {
    "id": "amends-sunmarch-2",
    "map": "gl-lighthouse",
-   "x": 11,
+   "x": 8,
    "y": 11,
    "look": "farrokh",
    "talk": [

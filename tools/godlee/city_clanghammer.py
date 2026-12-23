@@ -101,7 +101,7 @@ def ways(C):
     """The gates from the old town. Top town: tunnels in its east and west walls, below the road, a stair in its south wall. Lower Works: both ends of the canal,
     and a stone walk over the lock gate, so both banks can be walked."""
     C.patch(CH, {**{(x, y): "cobble" for x in (1, 30) for y in (14, 15)}, **{(x, y): "exit" for x in (0, 31) for y in (14, 15)},
-                 (9, 20): "steps", (10, 20): "steps", (9, 21): "exit", (10, 21): "exit"})
+                 (9, 20): "steps", (10, 20): "steps", (9, 21): "exit", (10, 21): "exit", **{(x, y): "rock" for x in (0, 1, 2, 3, 28, 29, 30, 31) for y in (5, 6) if (x, y) != (28, 6)}})  # two old ways out that led nowhere, over painted rock
     for y in (14, 15): C.way(CH, 31, y, YD, 1, y - 6, "right"); C.way(CH, 0, y, TR, 46, y - 2, "left")
     C.way(CH, 9, 21, MK, 23, 2); C.way(CH, 10, 21, MK, 24, 2)
     C.patch(LW, {(0, 9): "exit", (31, 17): "exit", (15, 13): "water", **{(12, y): "steps" for y in range(12, 16)}}); C.way(LW, 0, 9, MK, 46, 19, "left"); C.way(LW, 31, 17, OD, 1, 25, "right")
