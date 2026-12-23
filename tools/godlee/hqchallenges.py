@@ -65,7 +65,7 @@ def larder(I):
     G = I.G; say, iff, opt, choose, sett, toast, S = (G[k] for k in ("say", "iff", "opt", "choose", "sett", "toast", "S")); Q = "quest.inc-larder"; found = f"{Q}.3"
     p, s = (lambda t: say("pettifer", t)), (lambda t: say("snooze", t)); again = {"run": "inc.larder.who"}; where = {"run": "inc.larder.where"}; look = opt("Go and look at the clues again", [])
     st = I.favours["inc-larder"]["steps"]; st.insert(1, "Miss Pettifer wants to know what you think happened. You can look at all three clues again first: by the stores, in Nan's cottage, and in the cellar.")
-    S["inc.larder.guess"] = [iff({"flag": "inc.larder.blamed"}, [p("You might go and say sorry to Forewoman Snooze first. I would. She's sharpening a pencil.")],
+    S["inc.larder.guess"] = [iff({"flag": "inc.larder.blamed", "not": "kd.broken.clanghammer"}, [p("You might go and say sorry to Forewoman Snooze first. I would. She's sharpening a pencil.")],
         [iff({"flag": "inc.larder.who"}, [p("One grown-up, and one little one. So where have they got to?"), where], [p("Well? You've seen the crumbs, the biscuit tin and the blanket. So who's been at my cheese?"), again])])]
     S["inc.larder.who"] = [G["mood"]("mystery"), choose("Who does Lee think it was?",
         opt("Two of the kennel critters, a big one and a small one", [p("And which of them can write SORRY? Have another look in that biscuit tin."), toast("Look again: Nan's biscuit tin.")]),
@@ -85,7 +85,7 @@ def larder(I):
 def last(G):
     """At the end of part1.py: while Snooze is cross, she says so before anything else, and the stores are shut."""
     if "larder" not in ALL: return
-    import hq; iff, n = G["iff"], G["n"]; cross = lambda do, was: [iff({"stage": hq.HQ_STAGES, "flag": "inc.larder.blamed"}, do, was)]
+    import hq; iff, n = G["iff"], G["n"]; cross = lambda do, was: [iff({"stage": hq.HQ_STAGES, "flag": "inc.larder.blamed", "not": "kd.broken.clanghammer"}, do, was)]
     for a in G["actors"]:
         if a["id"] == "snooze-lh": a["talk"] = cross([{"run": "inc.larder.sorry"}], a["talk"])
         if a["id"] == "hq-stores": a["talk"] = cross([n("SHUT, says a notice on the stores. THE QUARTERMASTER IS BUSY EATING CHEESE, APPARENTLY.")], a["talk"])
@@ -136,8 +136,8 @@ def sides(I):
         [iff({"flag": "inc.spoon.m"}, [p("I put forty chairs out for that meeting. At seven o'clock I put forty chairs away again. He held the door open for me."), p("He never said a word, Lee. And he ALWAYS says a word. I'd ask him about that, if I were you, and not about the spoon."), sett(**{"inc.spoon.p": True})], [p("I'm for the Mayor! I'm not sure what about. You'd better ask him.")])])])]
     I.person("gilda", LH, 21, 7, "Gilda", [{"run": "inc.spoon.gilda"}], here()); I.person("peck", LH, 13, 7, "Mr Peck", [{"run": "inc.spoon.peck"}], here())
     I.person("side1", LH, 20, 8, "A sign", [G["n"]("FORTY SPOONS OR NO SUPPER. It's written on a pillowcase.")], here(atLeast={T: 1}, **{"not": [f"{Q}.end", "inc.spoon.down"]}), "inc-pillow")
-    I.person("side2", LH, 14, 6, "Another sign", [G["n"]("BANG TWICE FOR THE MAYOR. Underneath, somebody has been banging.")], here(atLeast={T: 2}), "inc-bang"); I.person("side3", LH, 17, 8, "A chalk line", [G["n"]("A chalk line. One end says SPOONS and the other says SPEECHES. A gull is standing exactly in the middle, eating the chalk.")], here(atLeast={T: 3}), "inc-chalk")
+    I.person("side2", LH, 14, 6, "Another sign", [G["n"]("BANG TWICE FOR THE MAYOR. Underneath, somebody has been banging.")], here(atLeast={T: 2}), "inc-bang"); I.person("side3", LH, 17, 8, "A chalk line", [G["n"]("A chalk line. One end says SPOONS and the other says SPEECHES. Something has been pecking at the middle.")], here(atLeast={T: 3}), "inc-chalk")
 
 
-FOLK = {"inc-trooper": dict(of="scout"), "inc-gilda": dict(of="th-granny", hue=150), "inc-peck": dict(of="ch-carter2", hue=150), "inc-chalk": dict(made="chalkline", h=1.8), "inc-pillow": dict(made="pillowsign", h=1.5), "inc-bang": dict(made="bangsign", h=1.4)}
+FOLK = {"inc-trooper": dict(of="scout"), "inc-gilda": dict(of="tidewhistler2", hue=-18), "inc-peck": dict(of="riveter", hue=170), "inc-chalk": dict(made="chalkline", h=1.8), "inc-pillow": dict(made="pillowsign", h=1.5), "inc-bang": dict(made="bangsign", h=1.4)}
 ALL = {"perrin": patrol, "larder": larder, "escape": coax, "spoon": sides}

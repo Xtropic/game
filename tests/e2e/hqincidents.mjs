@@ -156,6 +156,7 @@ try {
     d = await talk("inc-joss", "g54", "gl-hq-cove"); check(said(d, /on holiday/) && d.options.length === 3, "Joss and Elsie"); await pick("Go away and think about it"); await read(); d = await talk("inc-joss", "g54", "gl-hq-cove"); check(said(d, /still here/), "they wait");
     await pick(way === "job" ? "Offer him a job in the stores, and a fair share" : "It has to stop. Pay it all back, and find work in town"); await read(); check((await f(`inc.larder.${way}`)) && !(await f("inc.on")), `${way}: done`);
     const first = await talk("inc-pettifer-after", "g54", LH); check(said(first, /without me/) === (hard && way === "firm"), "Miss Pettifer notices if he found them by himself"); await after("g55"); check(await f("inc.larder.later"), "later"); const second = await talk("inc-pettifer-after", "g55", LH), third = await talk("inc-pettifer-after", "g104", LH); check(new Set([first, second, third].map((x) => x.said.join())).size === 3 && third.said.length === 1, "Miss Pettifer has three different things to say");
+    if (way === "job") { await set("g55", { glSavedCrew: true, "met.gale": null, ...built(1) }, "gl-in-hq-hall", 6, 7); await hold(DOWN, true); for (let t = 0; t < 3000; t += 60) { await page.waitForTimeout(60); if ((await ex()).map === LH) break; } await hold(DOWN, false); await read(); await step(LEFT, (e) => e.feet[0] <= 11, 2500); check((await ex()).feet[0] <= 12, `out of the hall and away, with everybody about: ${(await ex()).feet}`); await set("g55", { glSavedCrew: null }, LH, 16, 13); }
     if (way === "job") { for (const id of ["inc-joss-after", "inc-elsie-after"]) { const a = await talk(id, "g55", LH), b = await talk(id, "g104", LH); check(a.said.length && b.said.length && a.said[0] !== b.said[0], `${id} lives here now`); } } else { d = await talk("inc-list", "g55", LH); check(said(d, /FOUR BISCUITS, PAID/), "the list, paid"); }
   });
   for (const way of ["drawer", "meeting", "board"]) await part(`spoon-${way}`, async () => {
@@ -219,6 +220,7 @@ try {
     await homecoming("g110"); check(!(await f("inc.on")), "then all is quiet");
   });
   await part("quiet", async () => {
+    await homecoming("g36", { "hq.kennel1": null, "base.lv.kennel": 0, "chair.snooze": null }); check(!(await f("quest.inc-perrin.1")), "no storm on the eve of sailing"); await wipe();
     // not while anything else is going on
     for (const [why, stage, more] of [["Bodge is waiting", "g36", { "riftScene.clanghammer": null }], ["Grimma is waiting", "g60", { "riftScene.emberglen": null }], ["Pasang is waiting", "g51", { "kd.own.yak-pass": "lee" }], ["a broken realm's envoy is waiting", "g51", { "kd.own.yak-pass": null, "kd.broken.emberglen": true }], ["visiting day", "g70", { "kd.broken.emberglen": null }], ["the lamp is out", "g79", {}], ["the ledger isn't explained", "g51", { "tut.ledger": null }], ["before the council", "g35", {}]]) {
       await homecoming(stage, more); check(!(await flags())["inc.on"], `nothing starts: ${why}`); await wipe(); }
