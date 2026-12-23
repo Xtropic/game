@@ -10,7 +10,7 @@ const server = createServer(async (req, res) => { try { const p = join(root, dec
 const url = `http://127.0.0.1:${server.address().port}/`, fail = (m) => { console.error("FAIL:", m); process.exitCode = 1; };
 const browser = await chromium.launch(); await mkdir("test-results", { recursive: true });
 async function start(query, out) {
-  const page=await browser.newPage({viewport:PART==="games"?{width:1280,height:720}:{width:1920,height:1080}});
+  const page=await browser.newPage({viewport:PART==="games2"?{width:800,height:450}:PART==="games"?{width:1280,height:720}:{width:1920,height:1080}});
   const errors=[]; page.on("pageerror",e=>errors.push(e.message)); page.on("console",m=>m.type()==="error"&&!/vo\/|packs\.json/.test(m.location()?.url??"")&&errors.push(m.text()+" "+(m.location()?.url??"")));
   await page.addInitScript(()=>{ const pad={id:"Xbox",index:0,connected:true,mapping:"standard",timestamp:0,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,touched:false,value:0}))}; window.__pad=pad; navigator.getGamepads=()=>[pad,null,null,null]; });
   await page.goto(url+query); await page.waitForFunction(()=>window.__lull?.explore);
@@ -26,7 +26,7 @@ async function start(query, out) {
   return {page,btn,ex,top,shot,flags,run,steps,stop,errors,wait:ms=>page.waitForTimeout(ms)};
 }
 const A=0,B=1,UP=12,DOWN=13,LEFT=14,RIGHT=15;
-const PART=process.argv[2]??"cuts"; // cuts, endings (moments-endings.mjs) or games (moments-games.mjs): three runs, as one would be too long for a slow machine
+const PART=process.argv[2]??"cuts"; // cuts, endings (moments-endings.mjs) games (moments-games.mjs) or games2: four runs, as one would be too long for a slow machine
 if(PART==="cuts"){ // the moments
 const ids="gl-morning,gl-greyship,gl-burst,gl-burst-ship,gl-burst-well,gl-race,gl-dock,gl-dome,gl-ordinary,gl-spark,gl-lamp,gl-blaze,gl-greyface,gl-lampdies,gl-reunion,gl-bridge,gl-bridge-dad,gl-skye,gl-keep,gl-drained,gl-godlee,gl-march,gl-spire,gl-colours,gl-nanlight,gl-lanterns,gl-hatch,gl-slap,gl-starfall,gl-lantern".split(",");
 { const g=await start("?title&tv&cut","open"); for(let i=0;i<40&&await g.top()!=="title";i++) await g.wait(500); await g.wait(1500); await g.shot("title"); await g.btn(A); await g.wait(1200); await g.shot("difficulty"); await g.stop(); }
@@ -72,7 +72,8 @@ if(which==="a"){ await page.goto(url+"?title&tv"); await page.waitForFunction(()
 await g.btn(A); await wait(900); await shot("after"); { const s=await g.ex(); if(s.stage!=="g110"||s.map!=="gl-puddlebrook") fail(`ending ${which} doesn't carry on: ${s.map} ${s.stage}`); else console.log("ok: ending",which,"and on to",s.map); }
 await g.stop();
 }
-if(PART==="games"){ // the minigames
+const LATER=["crane","organ","island"]; // these need steering: a small window, or a machine with no graphics card is too slow for them (moments-games2.mjs)
+if(PART.startsWith("games")){ // the minigames
 // plays each minigame with the pad: well, badly and quitting; says how long each took and what the last card said
 const g=await start("?tv","mini"); const {btn,ex,shot,flags,steps,wait,page}=g;
 await wait(800); for(let i=0;i<80;i++){const s=await ex(); if(!s.dialog&&!s.busy&&!s.fading)break; await btn(A);}
@@ -95,14 +96,14 @@ const drive={
  async island(){ await wait(600); for(let i=0;i<4;i++){ await btn([RIGHT,DOWN,A,A][i]); await wait(400);} await shot("island-play"); },
 };
 const settle=async()=>{ for(let i=0;i<60;i++){const s=await ex(); if(!s.dialog&&!s.busy&&!s.fading)return; await btn(A);} };
-for(const id of Object.keys(ID)) for(const how of ["good","bad","quit"]){ 
+for(const id of Object.keys(ID).filter(id=>LATER.includes(id)===(PART==="games2"))) for(const how of ["good","bad","quit"]){ 
   await steps([{minigame:id}]); await wait(500); if(await top()!==ID[id]){ fail(`${id} did not open`); continue; }
   if(how==="good") await shot(id+"-intro");
   const t=Date.now();
   if(how==="quit"){ await btn(A); await wait(id==="derby"?4500:900); await shot(id+"-mid"); { const n=await S("s=>s.veil?.context?.instructions?.length??0"); if(n>40) fail(`${id}: ${n} plates piled up behind the words`); } await btn(B); await wait(500); for(let i=0;i<4&&await top()===ID[id];i++){ await btn(A); await wait(300); } if(await top()!=="explore") fail(`${id}: leaving it does not work`); else console.log("ok:",id,"can be left"); }
   else { await btn(A); await wait(200); await drive[id](how==="good"); const secs=((Date.now()-t)/1000).toFixed(0); await wait(400); await shot(`${id}-${how}-end`); console.log(id,how,secs+"s",JSON.stringify(await text()).replace(/\\n/g," / ")); for(let i=0;i<5&&await top()===ID[id];i++){ await btn(i<2?A:B); await wait(400);} if(await top()===ID[id]) fail(`${id} (${how}) will not close`); }
   await shot(`${id}-${how}-after`); await settle(); }
-{ const f=await page.evaluate(()=>window.__lull.game.flags); for(const k of ["derby","pottle","why","light","cave"]) if(!(f["rank."+k]>=(k==="derby"?1:4))) fail(`${k} rank ${f["rank."+k]}`); for(const k of ["won.crane","won.organ"]) if(!f[k]) fail("no "+k); }
+{ const f=await page.evaluate(()=>window.__lull.game.flags); if(PART==="games") for(const k of ["derby","pottle","why","light","cave"]) if(!(f["rank."+k]>=(k==="derby"?1:4))) fail(`${k} rank ${f["rank."+k]}`); if(PART==="games2") for(const k of ["won.crane","won.organ"]) if(!f[k]) fail("no "+k); }
 await g.stop();
 }
 await browser.close(); server.close();
