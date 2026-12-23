@@ -381,7 +381,7 @@ def quests(C):
     C.recruit("una", "Una", "Geyser-watcher", "back", ["r.steam", "r.orders"], "scout", "eg-una", ("scholar", ["wits"], ["grit"]))
     C.person("una", SR, 39, 6, "eg-una", "Una the geyser-watcher", ["Deep down, the water gets hotter than boiling. But it CAN'T boil, because all the water on top is squashing it.", "Then a bit gets out, there's less squash, and it all boils at once. WHOOSH! That's a geyser."])
     up = "eg.up"; sett, run, iff = (C.G[k] for k in ("sett", "run", "iff"))
-    C.G["S"]["egWhoosh"] = [sett(**{up: True, "view.up": 4}), {"sfx": "burp"}, *C.lines(None, ["*WHOOOOOOOOSH!"]), sett(**{up: False, "view.up": 0})]
+    C.G["S"]["egWhoosh"] = [sett(**{up: True, "view.up": 4}), {"sfx": "whoosh"}, *C.lines(None, ["*WHOOOOOOOOSH!"]), sett(**{up: False, "view.up": 0})]
     C.thing("spout", SR, 36, 3, "Old Grumbler, going off", ["*WHOOSH!"], "eg-spout", {"flag": up})
     C.thing("chairs", SR, 34, 4, "A row of chairs", ["*Somebody has put out a row of chairs. One of them has a goat's hoofprints on it.", C.G["choose"]("Sit down and wait for Old Grumbler?", C.G["opt"]("Wait... wait... NOW!", [run("egWhoosh"), *C.lines(None, ["*Everybody claps. Charlee is wet again."])]), C.G["opt"]("Not now", []))], when={"flag": "quest.eggeyser.end"})
     C.quest("eggeyser", "The geyser that couldn't tell the time", "una", ["Shh. That's Old Grumbler. He's a geyser. He goes off, WHOOSH, higher than a house!", "Everybody says he does it whenever he likes. I don't think so. I think he's got a PATTERN. But I fell asleep, and I missed him. Three times.", "Other people must have noticed. Will you ask them what time it was?"],

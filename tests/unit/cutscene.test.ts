@@ -64,3 +64,8 @@ describe("cut scenes", () => {
     }
   });
 });
+
+it("the Starwing looks like the dragon that hatched, wherever it is drawn", async () => {
+  const { critterLook } = await import("../../src/edition/company");
+  expect(critterLook("gl-starwing", "mistwing")).toBe("starwing"); expect(critterLook("wild1", "mistwing")).toBe("mistwing");
+});

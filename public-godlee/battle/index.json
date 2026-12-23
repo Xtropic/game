@@ -35,12 +35,14 @@
  "mistwing": {
   "file": "mistwing.webp",
   "rig": "beast",
-  "h": 30
+  "h": 30,
+  "left": true
  },
  "glass-delver": {
   "file": "glass-delver.webp",
   "rig": "beast",
-  "h": 28
+  "h": 28,
+  "left": true
  },
  "brakk": {
   "file": "brakk.webp",
@@ -55,7 +57,8 @@
  "glcrab": {
   "file": "glcrab.webp",
   "rig": "beast",
-  "h": 26
+  "h": 26,
+  "left": true
  },
  "slabguardian": {
   "file": "slabguardian.webp",
@@ -103,7 +106,8 @@
  "gl-strider": {
   "file": "gl-strider.webp",
   "rig": "beast",
-  "h": 36
+  "h": 36,
+  "left": true
  },
  "gl-bellower": {
   "file": "gl-bellower.webp",
@@ -132,7 +136,8 @@
  "gl-market-thornpup": {
   "file": "gl-market-thornpup.webp",
   "rig": "beast",
-  "h": 30
+  "h": 30,
+  "left": true
  },
  "gl-spirecrest": {
   "file": "gl-spirecrest.webp",
@@ -167,7 +172,8 @@
  "gl-tide-newt": {
   "file": "gl-tide-newt.webp",
   "rig": "beast",
-  "h": 26
+  "h": 26,
+  "left": true
  },
  "gl-sootwing": {
   "file": "gl-sootwing.webp",
@@ -313,8 +319,7 @@
  "ridgecat": {
   "file": "ridgecat.webp",
   "rig": "beast",
-  "h": 34,
-  "left": true
+  "h": 34
  },
  "saltminer": {
   "file": "saltminer.webp",
@@ -618,7 +623,8 @@
  "roarcat": {
   "file": "roarcat.webp",
   "rig": "beast",
-  "h": 34
+  "h": 34,
+  "left": true
  },
  "thunder-runner": {
   "file": "thunder-runner.webp",
@@ -640,7 +646,8 @@
  "marsh-bellow": {
   "file": "marsh-bellow.webp",
   "rig": "beast",
-  "h": 34
+  "h": 34,
+  "left": true
  },
  "saltcrag": {
   "file": "saltcrag.webp",
@@ -877,7 +884,8 @@
  "dune-leaper": {
   "file": "dune-leaper.webp",
   "rig": "beast",
-  "h": 34
+  "h": 34,
+  "left": true
  },
  "dusk-climber": {
   "file": "dusk-climber.webp",
@@ -1143,8 +1151,7 @@
  "heir-first-light": {
   "file": "heir-first-light.webp",
   "rig": "beast",
-  "h": 34,
-  "left": true
+  "h": 34
  },
  "heir-first-loftbuck": {
   "file": "heir-first-loftbuck.webp",
@@ -1191,6 +1198,23 @@
   "file": "gl-tingull.webp",
   "rig": "beast",
   "h": 60,
+  "left": true
+ },
+ "glimmercat": {
+  "file": "glimmercat.webp",
+  "rig": "beast",
+  "h": 28,
+  "left": true
+ },
+ "swoopcat": {
+  "file": "swoopcat.webp",
+  "rig": "beast",
+  "h": 28
+ },
+ "war-drummer": {
+  "file": "war-drummer.webp",
+  "rig": "beast",
+  "h": 40,
   "left": true
  }
 }

@@ -102,11 +102,11 @@ export class PottleScene extends MiniScene {
   private clock = 0; private showAt = 0; private flash = 0; private slipped = false; private lastPress: Move | null = null;
   /** A painted figure doing a move: k runs 0..1 through it. */
   private act(sp: Sprite, x: number, y: number, h: number, m: Move | null, hat: number, k: number): void {
-    const t = Math.max(0, Math.min(1, k)), arc = Math.sin(t * Math.PI), c = Math.cos(t * Math.PI * 4), spun = (c < 0 ? -1 : 1) * Math.max(0.35, Math.abs(c)); // never edge-on, or he vanishes
+    const t = Math.max(0, Math.min(1, k)), arc = Math.sin(t * Math.PI), c = Math.cos(t * Math.PI * 4), spun = (c < 0 ? -1 : 1) * Math.max(0.75, Math.abs(c)); // never edge-on, or he vanishes
     this.g.ellipse(x, y, h * 0.16, h * 0.03).fill({ color: 0x000000, alpha: 0.28 });
     this.stand(sp, x, y - (m === "hop" ? arc * h * 0.2 : 0), h, m === "spin" ? spun : 1);
-    sp.rotation = m === "bow" ? arc * 0.62 : m === "tip" ? arc * -0.06 : 0; if (m === "bow") sp.scale.y *= 1 - arc * 0.12;
-    if (m === "tip") { const hy = y - h * (0.97 + arc * 0.13), w = h * 0.12; this.hats.ellipse(x, hy, w, w * 0.34).fill(hat).stroke({ color: 0x1a120a, width: 2.5 }).ellipse(x, hy - w * 0.3, w * 0.72, w * 0.36).fill(hat).ellipse(x + w * 0.8, hy + w * 0.08, w * 0.55, w * 0.16).fill(hat).stroke({ color: 0x1a120a, width: 2 }); }
+    sp.rotation = m === "bow" ? arc * 0.62 : m === "tip" ? arc * -0.17 : 0; if (m === "bow") sp.scale.y *= 1 - arc * 0.12;
+    if (m === "tip") for (const d of [-1, 0, 1]) { const a = -Math.PI / 2 - arc * 0.17 + d * 0.5, r = h * 0.1, cx = x - Math.sin(arc * 0.17) * h, cy = y - h * 0.95; this.hats.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r).lineTo(cx + Math.cos(a) * r * (1.2 + arc * 0.7), cy + Math.sin(a) * r * (1.2 + arc * 0.7)).stroke({ color: hat, width: 5, cap: "round" }); } // a twinkle off his own hat
   }
   private bubble = new Text({ text: "Hmm.", style: { fontFamily: FONT, fontSize: 30, fontWeight: "bold", fill: "#2a2a2a" } });
   private hats = new Graphics();
@@ -272,7 +272,7 @@ export class LightScene extends MiniScene {
         ps.forEach((p, i) => { const ex = p.x - at.x, ey = p.y - at.y, along = ex * dx + ey * dy, side = Math.abs(ex * dy) + Math.abs(ey * dx); if (along > 0) { const d = along + side * 2; if (d < bestD) { bestD = d; bestI = i; } } });
         if (bestI >= 0) { this.cur = bestI; sfx.next(); }
       }
-      if (this.ok() && at) { this.puzzle.turn(at.x, at.y); sfx.bump(); if (this.puzzle.solved()) { this.phase = "lit"; this.clock = 0; sfx.join();
+      if (this.ok() && at) { this.puzzle.turn(at.x, at.y); sfx.bump(); if (this.puzzle.solved()) { this.phase = "lit"; this.clock = 0; sfx.win();
         this.rec.cleared |= 1 << this.li; if (this.puzzle.turns <= this.pars[this.li]) this.rec.par |= 1 << this.li; } }
     } else if (this.phase === "lit") { if (this.inp.wasPressed("cancel")) { this.finish(this.rank()); return; } this.clock += dt; if (this.clock > 1.4 && this.ok()) { if (this.li + 1 >= LEVELS.length) this.phase = "over"; else { this.li++; this.load(); this.phase = "play"; } } }
     else if (this.ok() || this.inp.wasPressed("cancel")) this.finish(this.rank());
@@ -428,7 +428,7 @@ export class LeafScene extends MiniScene {
     if (this.phase === "intro") {
       this.dimAll(0); this.intro("LEAF CATCH", "Catch the leaves in the basket before they land.\nThey swing as they fall, so go to where a leaf is GOING to be.");
       this.place();
-      if (this.ok()) { this.phase = "play"; sfx.join(); }
+      if (this.ok()) { this.phase = "play"; sfx.choose(); }
       if (this.inp.wasPressed("cancel")) this.finish(0);
       return;
     }
@@ -447,7 +447,7 @@ export class LeafScene extends MiniScene {
         else if (l.y > 1 && l.y < 2) { l.y = 9; this.missed++; }
       }
       this.leaves = this.leaves.filter((l) => l.y < 2);
-      if (this.left <= 0) { this.phase = "end"; this.leaves = []; sfx.join(); }
+      if (this.left <= 0) { this.phase = "end"; this.leaves = []; sfx.win(); }
     }
     // leaves
     for (const l of this.leaves) {
@@ -457,7 +457,7 @@ export class LeafScene extends MiniScene {
       this.g.poly([...pt(-r * 1.4, 0), ...pt(0, -r * 0.6), ...pt(r * 1.4, 0), ...pt(0, r * 0.6)]).fill(l.col).stroke({ color: 0x5a3010, width: 1.5 });
       this.g.moveTo(...(pt(-r * 1.4, 0) as [number, number])).lineTo(...(pt(r * 1.4, 0) as [number, number])).stroke({ color: 0x5a3010, width: 1 });
     }
-    this.stand(this.lee, this.x * W, H * 0.97, H * 0.34); // Lee behind his basket
+    this.stand(this.lee, this.x * W, H * 0.925, H * 0.3); // Lee behind his basket
     // basket
     const bx = this.x * W, byy = 0.86 * H, bw = W * 0.075;
     this.g.poly([bx - bw, byy, bx + bw, byy, bx + bw * 0.75, byy + H * 0.07, bx - bw * 0.75, byy + H * 0.07]).fill(0xa8783a).stroke({ color: 0x5a3a14, width: 3 });

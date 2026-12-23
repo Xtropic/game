@@ -583,7 +583,7 @@ export class BattleScene implements Scene {
         this.co2.push((function* (self: BattleScene): Co { yield* self.frames(0.38, (p) => { v.fall = p; }); if (!foe) return; yield 0.35; yield* self.frames(0.6, (p) => { v.fade = 1 - p; }); v.out = true; })(this));
       } else if (e.t === "rescue") { // Charlee runs in from the side to save Lee
         this.saving = true;
-        const v = this.vis.get(e.id)!; v.out = false; v.fade = 1; v.ox = -120; v.pose = "run"; sfx.join?.();
+        const v = this.vis.get(e.id)!; v.out = false; v.fade = 1; v.ox = -120; v.pose = "run"; sfx.heal(); // a short bell: the recruit fanfare lasts six seconds, too long in a fight
         this.banner = { text: `${PARTNER.toUpperCase()} TO THE RESCUE!`, t: 0, good: true };
         if (GODLEE && !this.game.flags["coach.rescue"]) { this.rescueTip = true; this.coachOffered.add("rescue"); } // first time: say what just happened
         yield* this.moveTo(e.id, unit(this.s, e.id).at[0], unit(this.s, e.id).at[1], 0.5); v.pose = "brace"; yield 0.45; // in front of Lee long enough to be seen
@@ -700,7 +700,7 @@ export class BattleScene implements Scene {
     }
     if (this.rescueTip) return `${PARTNER} took that blow for you, but he can only do it once a fight! Heal up, or finish them fast.`;
     if (all.includes("gl.whistle") && this.calming()) return steer(["gl.whistle"], "Pick Soft whistle to calm a critter, then it may make friends."); // the one tip that matters here, until one is calm
-    if (GODLEE) {
+    if (GODLEE && !this.calming()) {
       const first: [string, (k: string) => boolean, (name: string) => string][] = [
         ["call", (k) => this.coachKind(k) === "call", (nm) => `${PARTNER} has raced in to help! Pick ${nm}.`],
         ["team", (k) => this.coachKind(k) === "team", (nm) => `The TEAM bar is full enough: your critter's big move! Pick ${nm}.`],
@@ -825,8 +825,11 @@ export class BattleScene implements Scene {
         if (inp.wasPressed("cancel")) this.mode = "menu";
         else if (inp.wasPressed("confirm") && ts.length) this.choice = { skill: ks[this.cursor], target: ts[Math.min(this.tcursor, ts.length - 1)].id };
       }
-    } else if (this.mode === "over" && this.easier() && inp.wasPressed("cancel")) { settings.set("difficulty", 0); this.done();
-      this.addFx({ kind: "grade", x: CW / 2, y: 22, text: "Story fights are on: gentler from now", col: "#cfe8b0", dur: 3.4, size: 7 }); return; }
+    } else if (this.mode === "over" && this.easier() && inp.wasPressed("cancel")) { settings.set("difficulty", 0); const was = this.autoTiming; this.done();
+      this.fx = this.fx.filter((f) => f.kind !== "grade"); // one message for both helps, not two on top of each other
+      this.addFx({ kind: "grade", x: CW / 2, y: 22, text: "Story fights are on: gentler from now", col: "#cfe8b0", dur: 3.4, size: 7 });
+      if (this.autoTiming && !was) this.addFx({ kind: "grade", x: CW / 2, y: 32, text: `Auto timing is on too: ${keyFor("timing")} turns it off.`, col: "#f2e3c4", dur: 3.4, size: 5 });
+      return; }
     else if (this.mode === "over" && inp.wasPressed("confirm")) { this.done(); return; }
 
     // the battle speed setting hurries the animations along, but never a timing ring

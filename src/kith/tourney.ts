@@ -30,12 +30,13 @@ export interface Tourney {
 }
 export const KITH_RANKS = data.ranks as string[];
 export const TOURNEYS = data.events as unknown as Tourney[];
-/** God Lee: from Frostmoor (g64) until Lee talks to Kade there (g67 ends) is the only time every ring is open: after that the
+/** God Lee: from Frostmoor (g64) until Lee goes into the ice gorge (g65 ends) is the only time every ring is open: Kade is hurt there, the Crown
+ *  is shut that night (g67, city_frostmoor.py), and after that the
  *  story carries him off to the last battle, and Ami's boat waits. Says so while a ring is still to be won, else "". */
 export function ringsClosing(f: Flags): string {
   const s = Number(String(f.stage ?? "").slice(1));
-  if (!GODLEE || s < 64 || s > 67 || f["won.tourney.frost-crown"]) return "";
-  return "Every ring is open now, but only until Lee sits down with Kade at the Frostmoor camp. After that, they wait until the big battle is over.";
+  if (!GODLEE || s < 64 || s > 65 || f["won.tourney.frost-crown"]) return "";
+  return "Every ring is open now, but only until Lee goes into the ice gorge. After that, they wait until the big battle is over.";
 }
 /** God Lee: what the rival has noticed lately, by how far the story has got ("g41" is 41); "" before there is any. */
 export const rivalNews = (stage: string): string => ((data as { rivalNews?: { since: number; text: string }[] }).rivalNews ?? []).filter((n) => Number(stage.slice(1)) >= n.since).pop()?.text ?? "";

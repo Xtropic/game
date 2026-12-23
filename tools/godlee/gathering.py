@@ -63,17 +63,29 @@ SENDERS = {
                  ("Captain Ami", "The Groaning Countess, off Tidewhistle. Something on board's still knocking. Somebody should go and see who it is.")),
     "kettle": (stages(51, 69), [("grimma", GRIMMA), ("bolli", BOLLI), ("grimma-home", GRIMMA), ("bolli-home", BOLLI)],
                ("Grimma and Bolli", "We are BOTH writing this. The All's Well bell has stopped. Please see if Hrefna is all right. The stair is at the Black Sand Beach.")),
-    "morning": (stages(61, 69), [("azar", [("azar", "See that dark place, over the dunes? The House of a Thousand Mornings. When I was small it lit up the whole caravan road."), ("azar", "It's gone dark. I run past it with my eyes shut now. I don't like doing that. I keep falling over.")])],
-                 ("Speedy Azar", "The House of a Thousand Mornings has gone dark, and the caravans keep missing the road. I'd go, but I'm late.")),
+    "morning": (stages(61, 69), [("azar", [("azar", "See that dark place, over the dunes? The House of a Thousand Mornings. When I was small it lit up the whole caravan road."), ("azar", "It's gone dark. I walk past it with my eyes shut now. I don't like doing that. I keep falling over.")])],
+                 ("Speedy Azar", "The House of a Thousand Mornings has gone dark, and the caravans keep missing the road. I'm on my way there. I should arrive by spring.")),
     "glitterway": (stages(64, 69), [], ("Grandmother Oyun", "The hounds won't stop howling at the glacier. They only howl like that for somebody who's been left behind.")),
-    "muddlewood": (stages(30, 69), [("nan-lh", [("nan", "Wren says the grey ships came in low over the Muddlewood, and all the whisperlings have hidden."), ("nan", "There's an old guardian in there. His eyes aren't what they were. I don't think he can tell who's a friend any more.")])],
+    "muddlewood": (stages(33, 69), [("nan-lh", [("nan", "Wren says the grey ships came in low over the Muddlewood, and all the whisperlings have hidden."), ("nan", "There's an old guardian in there. His eyes aren't what they were. I don't think he can tell who's a friend any more. The path's east of the Greyford orchards.")])],
                    ("Keeper Wren", "Every whisperling in the Muddlewood has gone into hiding, and the old guardian's upset. Be polite to him.")),
 }
+# Once it's done, whoever asked says so, once, the next time Lee talks to them: place, the actors who may say it, speaker, line
+THANKS = [
+    ("gurgle", ["hb-salt"], "fisher", "Slept right through last night, all nineteen of them. So did I. First time since that star came down."),
+    ("humdrum", ["wren", "q-wren"], "wren", "Hear that? It's humming again! Every critter on this mountain's gone to sleep. One of them's on my foot."),
+    ("humdrum", ["q-lhamo"], "lhamo", "The mountain's humming, and every window in the street is open. You went and looked first. Thank you, Lee."),
+    ("hurtle", ["snooze", "snooze-lh"], "snooze", "Magnus Plum is off that cart! Winnie sent me a letter. It just says BING BONG. Good work, you two."),
+    ("countess", ["marisol-lh", "ami-after"], "marisol", "Heard you went back for that poor old captain. Good on ya, mate. Next time I hear somebody knocking, I'm stopping. Lost or not."),
+    ("kettle", ["grimma", "grimma-home"], "grimma", "The bell rang this morning. I cried into my porridge. Thank you. Tell NOBODY."),
+    ("kettle", ["bolli", "bolli-home"], "bolli", "ALL'S WELL! Did you hear it? Both clans woke up at once, and had a row about who heard it first! Thank you, Lee!"),
+    ("morning", ["azar"], "azar", "The House is lit again. I walked past it with my eyes open. It took all morning. Thank you."),
+    ("muddlewood", ["nan-lh", "nan-after"], "nan", "Wren says the whisperlings are out again. And the old guardian can see who his friends are. Thank you, love."),
+]
 ASKS = {"kettle": "emberglen", "hurtle": "clanghammer", "morning": "sunmarch", "humdrum": "cloudspire"}  # nobody asks a favour of Lee once he has broken with their land
 
 
 def add(G):
-    n, say, sett, iff, mood, run, actor = (G[k] for k in ("n", "say", "sett", "iff", "mood", "run", "actor"))
+    n, say, sett, iff, mood, run, actor, toast = (G[k] for k in ("n", "say", "sett", "iff", "mood", "run", "actor", "toast"))
     S, actors, cast = G["S"], G["actors"], G["cast"]
     here = lambda p: any(os.path.exists(os.path.join(HERE, f"{kind}_{p}.py")) for kind in ("adv", "city"))
     by_id = {a["id"]: a for a in actors}; by_id["q-lhamo"] = next(a for a in actors if a["id"].startswith("q-lhamo-"))
@@ -88,6 +100,26 @@ def add(G):
             if p == "hurtle" and here("clanghammer"): a["talk"] = [iff({"flag": "ch.settled"}, a["talk"], a["talk"][0]["else"])]  # Snooze's own town first: the mine once that job is finished or turned down
         pinned.insert(0, iff({"stage": [s for s in open_ if int(s[1:]) >= 30], "not": [f"{p}.done", "glNotesFull"]}, [
             n(f"Pinned underneath, a note from {writer}: \"{note}\""), {"add": {"glNotes": 1}}, iff({"atLeast": {"glNotes": 3}}, [sett(glNotesFull=True)])]))
+    for p, who, speaker, line in THANKS:
+        if not here(p): continue
+        S[f"thanks.{p}.{speaker}"] = [say(speaker, line), sett(**{f"thanked.{p}.{speaker}": True})]
+        for a in actors:
+            if a["id"] in who or a["id"].rsplit("-", 1)[0] in who and a["id"].startswith("q-"):
+                a["talk"] = [iff({"stage": stages(7, 69) + ["g110"], "flag": f"{p}.done", "not": [f"thanked.{p}.{speaker}"] + ([f"kd.broken.{ASKS[p]}"] if p in ASKS else [])},
+                                 [run(f"thanks.{p}.{speaker}")] + (a["talk"] if a["id"] == "azar" else []), a["talk"])]
+    for p, speaker, when in (("humdrum", "wren", {"flag": "met.wren"}), ("humdrum", "lhamo", {"flag": "met.lhamo"}), ("muddlewood", "nan", {"stage": stages(37, 69)})):
+        if here(p):  # by now they live at the lighthouse and stand nowhere else: they catch Lee at the board
+            S["hqNews"].append(iff({**when, "flag": [f"{p}.done", *filter(None, [when.get("flag")])], "not": f"thanked.{p}.{speaker}"}, [run(f"thanks.{p}.{speaker}")]))
+    if here("morning"):  # Azar is only in Sunmarch for a day or two: after that, a note on the lighthouse board
+        S["hqNews"].append(iff({"flag": "morning.done", "not": ["thanked.morning.azar", "kd.broken.sunmarch"]}, [
+            n("A postcard from Speedy Azar: \"The House is lit again. I walked past it with my eyes open. It took all morning. Thank you.\""), sett(**{"thanked.morning.azar": True})]))
+    # a corner message when one goes up, so that it's read: one message, even when Wren and Lhamo pin theirs together
+    for p, by, open_, flags in (("humdrum", "lhamo", stages(30, 69) + stages(100, 110), ["met.lhamo"]), ("humdrum", "wren", stages(30, 69) + stages(100, 110), ["met.wren"]),
+                                ("muddlewood", "nan", stages(37, 69), []), ("morning", "azar", stages(30, 69) + stages(100, 110), [])):
+        if here(p):
+            also = [iff({"flag": "met.wren"}, [sett(**{"pinned.humdrum.wren": True})])] if by == "lhamo" else []
+            G["zones"].append({"map": "gl-lighthouse", "area": [0, 0, 200, 200], "when": {"stage": open_, "flag": ["chair.mayor", f"{p}.done", *flags], "not": [f"thanked.{p}.{by}", f"pinned.{p}.{by}"] + (["kd.broken.sunmarch"] if by == "azar" else [])},
+                               "do": [toast("Something new is pinned to the notice board."), sett(**{f"pinned.{p}.{by}": True}), *also]})
     if pinned: S["hqNews"].extend([sett(glNotes=0, glNotesFull=False), *pinned])  # the three newest: the board is a reminder, not a list of jobs
 
     if here("higglebridge"):
@@ -104,7 +136,7 @@ def add(G):
             [say("marisol", "The bridge is still down, so you'll want a boat. Build me a dock, it's in Nan's ledger, and I'll run you to every ring there is.")]),
         sett(glLeague=True),
     ]
-    a = by_id["marisol-lh"]; a["talk"] = [iff({"stage": stages(35, 69), "flag": "glKind", "not": "glLeague"}, [run("wrenLetter")], a["talk"])]
+    a = by_id["marisol-lh"]; a["talk"] = [iff({"stage": stages(49, 69), "flag": "glKind", "not": "glLeague"}, [run("wrenLetter")], a["talk"])]
 
     # ---------------- the camp, the night before ----------------
     def few(rows, k, full, told):

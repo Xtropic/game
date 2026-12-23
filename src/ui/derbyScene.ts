@@ -30,7 +30,7 @@ export class DerbyRace {
     }
     this.runners = [
       { name: "Bap", lane: 1, y: 1, x: 0, speed: 7.4, roll: 0, col: 0xf2c42a, you: true, rolls: 0 },
-      { name: "Speedy (Mo's)", lane: 0, y: 0, x: 0, speed: 8.2, roll: 0, col: 0x8a8a9a, rolls: 0 },
+      { name: "Zoom (Mo's)", lane: 0, y: 0, x: 0, speed: 8.2, roll: 0, col: 0x8a8a9a, rolls: 0 },
       { name: "Crumpet (the small girl's)", lane: 2, y: 2, x: 0, speed: 7.9, roll: 0, col: 0xa07a5a, rolls: 0 },
       { name: "Gerald (Mr Pottle's)", lane: 1, y: 1, x: -4, speed: 8.0, roll: 0, col: 0x5a6a5a, rolls: 0 },
     ];
@@ -103,7 +103,7 @@ export class DerbyScene implements Scene {
       const rolls = this.race.runners[0].rolls;
       this.race.step(dt);
       if (this.race.runners[0].rolls > rolls) sfx.bump();
-      if (this.race.done()) { this.phase = "over"; sfx.join(); }
+      if (this.race.done()) { this.phase = "over"; sfx.win(); }
     } else if (ok || inp.wasPressed("cancel")) this.finish(this.race.rank());
     if (!this.gone) this.draw();
   }

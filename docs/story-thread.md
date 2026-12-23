@@ -57,7 +57,7 @@ the spark at the end. The adventure places already have the forgotten people. **
 - **Recruits:** each joining line gives one reason why a lighthouse, now. A map-maker because the edges are going grey; a lamplighter because it's the biggest lamp there is.
   At the Spire, one line if Lee has lots: "There aren't enough tents."
 - **Critters:** they feel the grey first (Greyford's thornpups already show it). Wren: "They know before we do. Look after them, and they'll warn you."
-- **The League:** Wren sends him after the lighthouse is lit: "Any critter can fight. I want to know which ones will *stay*." Its winner brings one company to the Spire ("Wren's critters", using the same `if` that recruits' companies use), and stands with Lee on Lantern Night.
+- **The League:** Wren sends him once he is home from Tidewhistle (her letter waits its turn, behind the news from the lands): "Any critter can fight. I want to know which ones will *stay*." Its winner brings one company to the Spire ("Wren's critters", using the same `if` that recruits' companies use), and stands with Lee on Lantern Night.
 - **Kingdom map and rifts:** every region at peace is a lamp the lighthouse can see. Nan, if Lee marches on a friend: "You can take a place, Lee. You can't take a friend." The rifts already do the rest.
 - **Lamp-room games:** Light Bender is Lightkeeper practice. When Lee aims a beam at the Spire, he learned it here.
 - **Hats:** at the second Lantern Night, Loughlan wears whichever hat Lee found last.

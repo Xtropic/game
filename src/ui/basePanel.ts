@@ -71,6 +71,7 @@ import { CRITTERS, critterName } from "../edition/critters";
 import { LORE, PET_NAMES, familyLore, kindLore } from "../kith/lore";
 import { FOOD } from "../kith/befriend";
 import { paintedImage } from "../battle/painted";
+import { readable, safe, sofa } from "./safe";
 /** A kind of critter as the player knows it: its Haloria name in God Lee. */
 const spName = (sp: string): string | undefined => (GODLEE ? critterName(sp) : undefined) ?? SPECIES[sp]?.name;
 /** Lee's map of Haloria for the Kingdom page, loaded the first time it is shown. */
@@ -316,7 +317,7 @@ export class BasePanel {
     if (this.f[`coach.${page}`]) return 0;
     const steps = this.coachSteps(); if (!steps) return 0;
     const at = steps.findIndex((st) => !st.done());
-    if (at < 0) { this.f[`coach.${page}`] = true; this.msg = `You've got it! That's how the ${TAB_NAMES[page].toLowerCase()} page works.`; sfx.join(); return 0; }
+    if (at < 0) { this.f[`coach.${page}`] = true; this.msg = `You've got it! That's how the ${TAB_NAMES[page].toLowerCase()} page works.`; sfx.quest(); return 0; }
     const t = this.text(`Try it (${at + 1} of ${steps.length}): ${steps[at].text}`, 0, 0, fs, "#fff4b0", true, W - 60);
     const h = t.height + 14, y = fy, box = new Graphics().roundRect(x0 + 18, y, W - 36, h, 8).fill({ color: 0x3a2a08, alpha: 0.96 }).roundRect(x0 + 18, y, W - 36, h, 8).stroke({ color: 0xffd860, width: 2 });
     this.view.removeChild(t); this.view.addChild(box, t); t.x = x0 + 30; t.y = y + 7;
@@ -351,7 +352,7 @@ export class BasePanel {
     if (!st) { // not found yet: a hint of where to look, or what to breed
       y += this.text("???", x, y, fs + 6, "#8a7e68", true).height + 6;
       const sec = SECRETS.find((x) => x.id === sp);
-      const hint = sec ? `A secret critter. Only breeding can make one, and only rarely. ${sec.hint}` : where ? `Lives in ${where.join(" and ")}. Look for a rustling spot there (a small star)${FOOD[CRITTERS[sp]?.family ?? ""] ? `, and take ${FOOD[CRITTERS[sp].family]} as a treat` : ""}.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
+      const hint = sec ? `A secret critter. Only breeding can make one, and only rarely. ${sec.hint}` : where ? `Lives in ${new Intl.ListFormat("en-GB").format(where)}. Look for a rustling spot there (a small star)${FOOD[CRITTERS[sp]?.family ?? ""] ? `, and take ${FOOD[CRITTERS[sp].family]} as a treat` : ""}.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
       this.text(hint, x, y, fs - 1, "#bfae8e", false, w); return;
     }
     // its painting, its name, its lore
@@ -422,7 +423,7 @@ export class BasePanel {
     const f = this.f, g = this.host.game, own = owner(f, r.id), m = marchOf(f), out: { label: string; note: string; do: (dir: number) => void }[] = [];
     if (own === "lee") {
       const w = wallOf(f, r.id), cost = WALL_COST[w + 1];
-      out.push({ label: cost ? `Build walls (level ${w + 1}): ${cost} coin` : "Walls: as strong as they get", note: "Walls make a realm much harder to take.", do: () => {
+      out.push({ label: cost ? `Build walls (level ${w + 1}): ${cost} coin` : "Walls: as strong as they get", note: "Walls make it much harder for the Armada to break in, and help you hold it.", do: () => {
         if (!cost) { this.msg = "The walls are as strong as they get."; return; }
         if (g.coin < cost) { this.msg = `Walls cost ${cost} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
         g.coin -= cost; f[`kd.wall.${r.id}`] = w + 1; sfx.pickup(); this.msg = `${r.name} has level ${w + 1} walls.`; } });
@@ -432,7 +433,7 @@ export class BasePanel {
         if (next) f[`kd.garrison.${r.id}`] = next; else delete f[`kd.garrison.${r.id}`];
         this.msg = next ? `${this.name(next)} guards ${r.name}.` : `Nobody guards ${r.name} now.`; sfx.bump(); } });
       if (m && m.to === r.id && this.host.lead) out.push({ label: "Lead the defence yourself", note: "Fight the battle now, with every company you have.", do: () => {
-        const lead = this.host.lead!; this.close(); lead(r.id, false, (won) => { this.host.game.flags["kd.lastNews"] = siegeFought(this.host.game.flags, m, won); }); } });
+        const lead = this.host.lead!; this.close(); lead(r.id, false, (won) => { this.host.game.flags["kd.lastNews"] = siegeFought(this.host.game.flags, m, won, this.host.game); }); } });
     }
     if (own === "lee" && LANDS[r.land] && f[`kd.rift.${r.land}`] && !f[`kd.broken.${r.land}`]) out.push({ label: `Make peace with ${LANDS[r.land]}`, note: "Talk it through and stay friends. The rift closes, and Lee can't march on them.", do: () => {
       delete f[`kd.rift.${r.land}`]; sfx.pickup(); this.msg = `Lee and ${LANDS[r.land]} shake hands. Friends again.`; } });
@@ -559,6 +560,7 @@ export class BasePanel {
   // ---- drawing ----
 
   private text(t: string, x: number, y: number, size: number, fill: string, bold = false, wrap = 0): Text {
+    if (GODLEE) size = readable(size);
     const o = new Text({ text: t, style: { ...serif(size, fill, bold), ...(wrap ? { wordWrap: true, wordWrapWidth: wrap, lineHeight: Math.round(size * 1.35) } : {}) } });
     o.x = x; o.y = y; this.view.addChild(o); return o;
   }
@@ -612,8 +614,8 @@ export class BasePanel {
     const teachTab: Partial<Record<(typeof ALL_TABS)[number], string>> = { Forge: "gear", Pens: "pens", Train: "training", Roads: "roads" };
     const lesson = teachTab[TABS[this.tab]]; if (lesson) teach(this.host.game, lesson);
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
-    const w = this.w, h = this.h, tall = h > w, W = Math.min(780, w - 16), H = Math.min(tall ? 1100 : GODLEE ? 600 : 480, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
-    const small = W < 620, touch = device.touch, fs = small ? (touch ? 14 : 13) : 15, g = this.host.game;
+    const w = this.w, h = this.h, tall = h > w, far = GODLEE && sofa() && !tall, m = safe(w, h), W = far ? Math.min(1000, w - 2 * m.x) : Math.min(780, w - 16), H = far ? Math.min(760, h - 2 * m.y) : Math.min(tall ? 1100 : GODLEE ? 600 : 480, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
+    const small = W < 620, touch = device.touch, fs = small ? (touch ? 14 : 13) : far ? 18 : 15, g = this.host.game;
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0, alpha: 0.6 }); dim.eventMode = "static"; this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
     // title: what this is
@@ -624,7 +626,7 @@ export class BasePanel {
       const tx = x0 + 12 + (i % perRow) * tw, ty = y0 + 44 + Math.floor(i / perRow) * 40, on = i === this.tab;
       this.view.addChild(new Graphics().roundRect(tx, ty, tw - 6, 34, 5).fill({ color: on ? 0x5a4018 : 0x221a12, alpha: 0.95 }).roundRect(tx, ty, tw - 6, 34, 5).stroke({ color: on ? GOLD : 0x4a3c28, width: on ? 2 : 1 }));
       this.hit(tx, ty, tw - 6, 34, () => { this.tab = i; this.i = 0; this.sub = "list"; });
-      const label = new Text({ text: TAB_NAMES[t], style: serif(small ? 13 : 14, on ? "#fff4dc" : "#c8b898", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + 17; this.view.addChild(label);
+      const label = new Text({ text: TAB_NAMES[t], style: serif(small ? 13 : far ? 16 : 14, on ? "#fff4dc" : "#c8b898", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + 17; this.view.addChild(label);
     });
     const short = h < 520;
     const help = this.text(`${TAB_HELP[TABS[this.tab]]}  (${device.taps ? "The Guide explains" : `${keyFor("guide")}:`} how it all works)`, x0 + 16, y0 + 44 + rowsH + 8, fs, "#fff4dc", false, W - 32);
@@ -636,9 +638,9 @@ export class BasePanel {
     const top = st.y + st.height + 12;
     this.view.addChild(new Graphics().rect(x0 + 12, top - 6, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
     const msgLines = GODLEE ? Math.max(1, Math.ceil(this.msg.length / 105)) : 1, coachOn = GODLEE && !this.f[`coach.${TABS[this.tab]}`] && !!this.coachSteps();
-    const footH = touch ? (short ? (this.msg ? 30 : 10) : 64) : 46 + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) + (coachOn ? Math.round(fs * 2.8) + 24 : 0) : 0); // a long day report and the Try it box get room of their own
+    const footH = touch ? (short ? (this.msg ? 30 : 10) : 64) : (far ? 54 : 46) + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) + (coachOn ? Math.round(fs * 2.8) + 24 : 0) : 0); // a long day report and the Try it box get room of their own
     let body = { x: x0 + 14, y: top, w: W - 28, h: y0 + H - footH - top };
-    let listW = Math.round(small ? Math.min(160, body.w * 0.42) : Math.min(260, body.w * 0.33));
+    let listW = Math.round(small ? Math.min(160, body.w * 0.42) : Math.min(far ? 340 : 260, body.w * 0.33));
     if (this.tab !== this.lastPage) { this.lastPage = this.tab; this.scroller.reset(); }
     this.band = null;
     if (body.w < 480 && tall) { // narrow and upright: the list in a band on top, the page under it across the whole width
@@ -796,8 +798,9 @@ export class BasePanel {
       this.hit(x, y, w, rh, () => { this.sub = "part"; this.part = 3; this.mate = (this.mate + 1) % Math.max(1, others.length); }, onM);
       this.text("Breed with", x + 10, y + 4, fs - 2, "#a89a80");
       const c = m ? canBreed(k, m) : { ok: false, why: "" };
-      this.text(`◂ ${m ? `${m.name} (${spName(m.species) ?? m.species})` : "nobody"} ▸   ${c.ok ? "" : c.why ?? ""}`, x + 10, y + fs + 4, fs, onM ? "#fff4dc" : "#e8dcc0", onM, w - 20);
+      this.text(`◂ ${m ? `${m.name} (${spName(m.species) ?? m.species})` : "nobody"} ▸`, x + 10, y + fs + 4, fs, onM ? "#fff4dc" : "#e8dcc0", onM, w - 20);
       y += rh + 4;
+      if (!c.ok && c.why) y += this.text(c.why, x + 10, y, fs - 2, "#e8b8a0", false, w - 20).height + 4; // under the row: a long reason ran onto the next one
       if (m && c.ok) { // say what kind of foal this pair will most likely make, and whether the company has raised one before
         const o = breedOutlook(k, m), had = new Set(Object.values(g.kith).map((x) => x.species)), nm = (x: string) => spName(x) ?? x;
         const fresh = !had.has(o.likely), pct = Math.round(o.chance * 100);
@@ -879,8 +882,7 @@ export class BasePanel {
     this.text(say("Who goes? (Enter sends, Esc back)", "Who goes? Tap one to send it."), x, y, fs - 1, "#e0c070", true); y += fs + 8;
     here.forEach((id, i) => {
       const k = g.kith[id], on = i === this.part, rh = fs + 14, no = cannotSend(f, k, e, reachable(f, e.land));
-      if (y + rh > b.y + b.h) return;
-      this.hit(x, y, w, rh, () => { this.part = i; this.sendOff(); }, on);
+      this.hit(x, y, w, rh, () => { this.part = i; this.sendOff(); }, on); // the page scrolls to the lit row
       this.text(`${k.name} · level ${k.level}`, x + 10, y + 5, fs - 1, on ? "#fff4dc" : "#e8dcc0", on);
       this.text(no ?? `${Math.round(odds(k, e) * 100)}% to meet the goal`, x + w * 0.5, y + 6, fs - 3, no ? "#e8b8a0" : "#b8e0a0", false, w * 0.5 - 10);
       y += rh + 2;

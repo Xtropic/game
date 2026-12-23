@@ -1,6 +1,6 @@
 // God Lee's cut scenes, painted live over the game's own place paintings: the lantern rising on Lantern Night and
 // the star falling into the quarry. Wordless, like the others: the lines that follow carry the words.
-import { sfx } from "../audio/music";
+import { FUNNY, sfx } from "../audio/music";
 import type { CutDef } from "./cutsceneScene";
 import { VH, VW, glow, orb, sky, stars, type G } from "./kit";
 import { C, L, MOMENTS, night, place } from "./moments";
@@ -43,7 +43,7 @@ const starfall: CutDef = {
       }),
       L(0.8, (g, f) => rim(g, f.T)),
     ] },
-    { dur: 4.4, from: C(160, 100, 1.5), to: C(160, 104, 1.75), into: "white", shake: (p) => Math.max(0, 3 * (1 - p * 4)), cues: [[0.05, () => sfx.bump()]], layers: [
+    { dur: 4.4, from: C(160, 100, 1.5), to: C(160, 104, 1.75), into: "white", shake: (p) => Math.max(0, 3 * (1 - p * 4)), cues: [[0.05, () => FUNNY.star()]], layers: [
       L(0, (g) => sky(g, [[0, "#0a0c24"], [1, "#2e3060"]])),
       L(1, (g, f) => {
         place(g, "quarry", 0.5, 0.6, 1.4, "brightness(0.6) saturate(0.75)"); night(g, 0.4);
@@ -62,7 +62,7 @@ const starfall: CutDef = {
 const lanternNight: CutDef = {
   id: "gl-lantern", music: "hope",
   shots: [
-    { dur: 4.8, from: C(160, 100, 1.15), to: C(160, 76, 1), layers: [
+    { dur: 4.8, from: C(160, 100, 1.15), to: C(160, 76, 1), cues: [[0.2, () => sfx.heal()]], layers: [
       L(0, (g, f) => { sky(g, [[0, "#1a1440"], [0.5, "#6a3a6a"], [0.85, "#e8805a"], [1, "#ffb070"]]); stars(g, 50, f.T, 0.7, 60); }),
       L(0.5, (g, f) => {
         // paper lanterns going up all over the town, and Bertram's big one ahead of the rest

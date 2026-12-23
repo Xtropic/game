@@ -45,7 +45,7 @@ export class CraneScene extends MiniScene {
     this.draw();
   }
   private start(n: number): void { this.n = n; this.out = LIFTS[n].from; this.high = 0; this.over = 0; if (n === 0) this.back = 0.05; }
-  private won(): void { this.phase = "won"; this.over = 0; sfx.join(); }
+  private won(): void { this.phase = "won"; this.over = 0; sfx.win(); }
 
   private draw(): void {
     this.dimAll(0); // the plates behind the words are drawn afresh each frame
@@ -84,7 +84,7 @@ export class CraneScene extends MiniScene {
     g.moveTo(dx, dy).lineTo(dx + Math.cos(ang(this.tilt)) * R * 0.86, dy + Math.sin(ang(this.tilt)) * R * 0.86).stroke({ color: 0x2a2a30, width: 6 }); g.circle(dx, dy, 7).fill(0x2a2a30);
     const lr = `${keyFor("left")} / ${keyFor("right")}: slide the iron weight`;
     if (this.phase === "intro") { g.rect(0, 0, W, H).fill({ color: 0, alpha: 0.62 }); this.hud.text = `BIG MARIGOLD\n\nA crane is a see-saw. The load pulls her nose down. The iron weight pulls her back up. The further along the arm a thing is, the harder it pulls.\n\n${this.press()} to start · ${keyFor("cancel")} to leave`; this.foot.text = ""; this.place(); this.hud.y = H * 0.24; this.plate(this.hud); return; }
-    this.foot.text = L.from !== L.to && this.high >= 1 ? `${lr}   ·   ${keyFor("up")} / ${keyFor("down")}: send the wheel out, or bring it back` : `${lr}   ·   ${keyFor("cancel")}: leave`;
+    this.foot.text = this.phase === "won" ? "" : L.from !== L.to && this.high >= 1 ? `${lr}   ·   ${keyFor("up")} / ${keyFor("down")}: send the wheel out, or bring it back` : `${lr}   ·   ${keyFor("cancel")}: leave`;
     this.hud.text = this.phase === "won" ? `${["Up she goes! That's the way.", "Twice the load, so twice as far back. You've GOT it!", "Down the shaft, as smooth as butter! The whole Yard is cheering."][this.n]}\n${this.press()}` : this.oops > 0 ? "Whoa! Down we come. No harm done. When the wheel goes out a bit, the weight goes back a bit." : `Hob: ${L.say}`;
     this.place();
   }

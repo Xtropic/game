@@ -9,7 +9,7 @@ import { lastHat } from "../edition/hats";
 import { keyFor, padState, padWords } from "../core/input";
 import { device, say } from "../core/device";
 import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
-import { FUNNY, sfx, trackFor } from "../audio/music";
+import { FUNNY, newsSound, sfx, trackFor } from "../audio/music";
 import { CompanyPanel, JoinCards, glKindOf, joinerFor } from "../ui/joinCard";
 import { LORE, PET_NAMES } from "../kith/lore";
 import { PAL_COVER, foughtTogether } from "../kith/compat";
@@ -67,6 +67,7 @@ import { MINIGAMES } from "../edition/minigames";
 import { IslandScene, MILESTONES } from "../ui/islandScene";
 import { FIELD_NOTES } from "../edition/fieldNotes";
 import { PaintedPlace, battleBg, paintedMap, poseFig, type Fig as PaintFig } from "./painted";
+import { greyPerson, greyPlace } from "./grey";
 import { TOWN, isTown } from "./town";
 import { train } from "../kith/training";
 import { ShopPanel } from "../ui/shopPanel";
@@ -421,10 +422,10 @@ export class ExploreScene implements Scene, StoryHost {
   private dropFig(sp: Sprite): void { const f = this.figs.get(sp); if (f) { f.view.destroy({ children: true }); this.figs.delete(sp); } }
   private clearFigs(): void { for (const [sp, f] of this.figs) { f.view.destroy({ children: true }); sp.renderable = true; } this.figs.clear(); }
   /** The painted figure for a pixel sprite, made on first use; null if this look has no painting here. */
-  private figFor(sprite: Sprite, look: string): PaintFig | null {
+  private figFor(sprite: Sprite, look: string, grey = false): PaintFig | null {
     if (!this.painted?.ready) return null;
     let f = this.figs.get(sprite);
-    if (!f) { const made = this.painted.figure(look); if (!made) return null; f = made; this.figs.set(sprite, f); this.people.addChild(f.view); }
+    if (!f) { const made = this.painted.figure(look, grey); if (!made) return null; f = made; this.figs.set(sprite, f); this.people.addChild(f.view); }
     sprite.renderable = false; return f;
   }
 
@@ -447,6 +448,9 @@ export class ExploreScene implements Scene, StoryHost {
     return doors;
   }
 
+  private rungFor: string | null = null;
+  /** A menu, shop, ledger, ring or list has the buttons, not Lee's feet. */
+  get panelUp(): boolean { return [this.menu, this.base, this.shop, this.ring, this.company, this.notes, this.namer].some((p) => p.open); }
   /** Re-reads what has changed on this map (a rising tide, an opened gate). If the ground went from under Lee, he
    *  steps to the nearest dry tile, so nothing can ever trap him. */
   private restate(): void {
@@ -495,10 +499,12 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.player.sprite.parent) this.people.addChild(this.player.sprite);
     const stage = String(this.flags.stage ?? "");
     this.objective.text = this.objectiveFor(stage);
+    if (this.rungFor !== null && this.rungFor !== stage && this.objective.text) sfx.quest(); // a goal done, and a new one on the screen
+    this.rungFor = stage;
     const aim = aimNow(this.map.file, this.where()); this.goal = aim ? aim.at ?? null : goalFor(this.story, this.where()); // an adventure place says what to try next
     this.chapter.text = this.flags.rank && this.flags.hero !== "corran" ? String(this.flags.rank) : "";
     if (this.game.width) this.chapter.x = this.game.width - this.chapter.width - this.edge.x - 8;
-    this.atmos.setLight(String(this.flags.light ?? "day"));
+    this.atmos.setLight(String(this.flags.light ?? "day")); this.painted?.setGrey(greyPlace(this.map.file.id, this.flags));
     this.restate();
     this.drawFog();
     this.drawMeter(); this.drawWounds();
@@ -758,7 +764,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.game.touch && t.startsWith("Walk with the arrow keys")) t = "Tilt or drag to walk. Tap A to talk. Follow the gold needle.";
     else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Left stick to walk, RT to run, A to talk. Follow the gold needle.";
     if (padState.used) t = padWords(t.replace(/\bQ \(X on a controller\)/g, "X"));
-    this.toastLabel.text = t; this.toastTime = Math.max(2.6, t.length / 14); if (t.startsWith("Found")) sfx.pickup(); }
+    this.toastLabel.text = t; this.toastTime = Math.max(2.6, t.length / 14); newsSound(t); }
   changed(): void { this.settled = !!this.map.file.states; if (this.settled) this.sceneRan = true; /* a lever pulled is kept too */ if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
 
   /** Each time the story moves on: the rank's pay and what pacts and held nations send in. A promotion says what it opens. */
@@ -781,7 +787,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!f["base.open"] || st === this.baseStage) return;
     if (!this.baseStage) { this.baseStage = st; return; } // a game just loaded: no day passes
     this.baseStage = st;
-    const lines = this.baseWork(); if (lines) this.toast(GODLEE ? `The lighthouse: ${lines}` : `Thornwick: ${lines}`);
+    const lines = this.baseWork(), n = Number(st.slice(1)); if (lines && !(GODLEE && n >= 70 && n <= 99)) this.toast(GODLEE ? `The lighthouse: ${lines}` : `Thornwick: ${lines}`);
   }
   private works = "";
   /** Redraws Thornwick in place when a building has gone up while Rhea is standing in it. */
@@ -1101,7 +1107,8 @@ export class ExploreScene implements Scene, StoryHost {
       }
       if (id === "thornwick-raid") { const r = raidOver(this.game.flags, this.game.coin, won); this.game.coin = r.coin; lines.unshift(r.line); }
       this.refresh(); done(won);
-      if (lines.length) this.runner.run(lines.map((text) => ({ say: "", text })));
+      if (GODLEE) { const lv = lines.map((t) => t.match(/^(.+?) reaches level (\d+)/)).filter((m): m is RegExpMatchArray => !!m).map((m) => `${m[1]} is now level ${m[2]}!`); if (lv.length) this.toast(lv.join("  ·  ")); } // one short line, as after a fight: boxes of numbers would cut into the scene
+      else if (lines.length) this.runner.run(lines.map((text) => ({ say: "", text })));
       this.save("auto");
     }, () => this.rng(), { stratagems: this.hero() === "rhea" ? rankOf(this.flags).stratagems : 1 }));
   }
@@ -1307,7 +1314,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (i >= t.rounds.length) {
         const c = champions(this.flags, t, team); this.game.coin += c.coin;
         sfx.join(); this.save("auto");
-        this.runner.run([{ say: "", text: `${t.name}: your kith win it. The crowd is on its feet.` }, ...c.lines.map((text) => ({ say: "", text })), ...rival("after")]);
+        this.runner.run([{ say: "", text: `${t.name}: your ${GODLEE ? "critters" : "kith"} win it. The crowd is on its feet.` }, ...c.lines.map((text) => ({ say: "", text })), ...rival("after")]);
         return;
       }
       const top = Math.max(...t.rounds[i].foes.map((x) => x.level));
@@ -1316,7 +1323,7 @@ export class ExploreScene implements Scene, StoryHost {
           ...(GODLEE ? [{ say: "", text: `${top > Math.max(...team.map((k) => k.level)) ? `They were level ${top}. ` : ""}A few drills first will help (lighthouse ledger: Training). Good timing helps too.` }] : [])]); });
       if (t.rival && i === t.rounds.length - 1) { // the rival has her say before the final
         const wait = (): void => { if (this.runner.busy) setTimeout(wait, 150); else fight(); };
-        setTimeout(() => { const news = rivalNews(String(this.flags.stage ?? "")); const said = rival("before"); this.runner.run([...said.slice(0, -1), ...(news ? [{ say: t.rival!.who, text: news }] : []), ...said.slice(-1)]); wait(); }, 600);
+        setTimeout(() => { const news = t.needs ? rivalNews(String(this.flags.stage ?? "")) : ""; /* not at the first show: she has yet to say who she is */ const said = rival("before"); this.runner.run([...said.slice(0, -1), ...(news ? [{ say: t.rival!.who, text: news }] : []), ...said.slice(-1)]); wait(); }, 600);
       } else setTimeout(fight, i ? 600 : 200);
     };
     round(0);
@@ -1785,7 +1792,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.flags.opened && this.flags.stage === this.story.start.stage && this.story.scripts.opening && !this.runner.busy) { this.flags.opened = true; this.runner.run([{ run: "opening" }]); }
     const inp = this.game.input;
     if (this.map.file.world) { const k = this.accessKey(); if (k !== this.openKey) { this.openKey = k; this.drawFog(); } }
-    if (this.toastTime > 0) { this.toastTime -= dt; this.toastLabel.y = Math.max(56, this.objective.visible && this.objective.text ? this.objective.y + this.objective.height + 12 : 56); if (this.toastTime <= 0) this.toastLabel.text = ""; }
+    if (this.held) this.toastLabel.visible = false; // small notices wait until the big picture has gone
+    else if (this.toastTime > 0) { this.toastLabel.visible = true; this.toastTime -= dt; this.toastLabel.y = Math.max(56, this.objective.visible && this.objective.text ? this.objective.y + this.objective.height + 12 : 56); if (this.toastTime <= 0) this.toastLabel.text = ""; }
     if (this.bannerTime > 0) { this.bannerTime -= dt; this.banner.alpha = Math.min(1, this.bannerTime / 0.6); if (this.bannerTime <= 0) this.banner.text = ""; }
     this.drawNeedle(); this.drawPaws();
     if (this.held) { const v = this.held.sc.view; if (this.held.lines < 0) v.alpha -= dt * 2.5; if ((this.runner.busy || this.dialog.open) && v.alpha > 0) this.held.sc.idle(dt); else this.dropHeld(); }
@@ -1808,7 +1816,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.joins.showing) { if (this.joins.canClose && (inp.wasPressed("confirm") || inp.wasPressed("cancel"))) this.joins.close(); return; }
     if (GODLEE) this.applyNames();
     if (this.namer.open) { if (!this.namer.update(inp)) this.settle = true; return; }
-    if (GODLEE && this.flags.stage === "g67" && !this.flags["tip.rings"] && this.flags["won.tourney.puddle-show"] && this.free()) { this.flags["tip.rings"] = true; const c = ringsClosing(this.flags); if (c) this.toast(`The Critter League: ${c}`); }
+    if (GODLEE && (this.flags.stage === "g64" || this.flags.stage === "g65") && !this.flags["tip.rings"] && this.flags["won.tourney.puddle-show"] && this.free()) { this.flags["tip.rings"] = true; const c = ringsClosing(this.flags); if (c) this.toast(`The Critter League: ${c}`); }
     if (GODLEE && !this.flags["tip.sniff"] && this.flags.stage !== "g1" && this.followers.some((f) => f.id === "ash") && this.free()) { this.flags["tip.sniff"] = true; this.toast(`New: press ${keyFor("sing")} and ${PARTNER} sniffs out treasure, things to find and hiding critters nearby.`); }
     if (GODLEE && this.nameQueue.length && !this.runner.busy && !this.dialog.open && !this.menu.open && this.game.scenes.top === this) this.askName(this.nameQueue.shift()!);
     if (inp.wasPressed("guide")) { openGuide(this.game, this.base.open ? "thornwick" : this.shop.open ? "items" : this.ring.open ? "tourney" : undefined); return; }
@@ -1824,8 +1832,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.dialog.open) {
       this.dialog.update(dt);
       if (this.dialog.choosing) {
-        if (inp.wasPressed("up") || inp.wasPressed("left")) this.dialog.move(-1);
-        if (inp.wasPressed("down") || inp.wasPressed("right")) this.dialog.move(1);
+        if (inp.wasPressed("up") || inp.wasPressed("left")) { this.dialog.move(-1); sfx.bump(); }
+        if (inp.wasPressed("down") || inp.wasPressed("right")) { this.dialog.move(1); sfx.bump(); }
         if (inp.wasPressed("confirm")) this.picked(this.dialog.pick());
         return;
       }
@@ -1876,8 +1884,10 @@ export class ExploreScene implements Scene, StoryHost {
     const was = { x: this.player.x, y: this.player.y };
     if (this.map.file.world && Math.abs(nx - bx) < 0.01 && Math.abs(ny - by) < 0.01) this.bumpBorder(a.x, a.y);
     this.player.x = nx - BOX.ox; this.player.y = ny - BOX.oy;
+    const strides = Math.floor(this.player.step / 2);
     this.player.step += dt * (inp.isHeld("run") ? 12 : 8);
     if (this.player.x !== was.x || this.player.y !== was.y) {
+      if (GODLEE && Math.floor(this.player.step / 2) !== strides) { const [tx, ty] = this.feetTile(); sfx.step(this.map.kindAt(tx, ty) ?? ""); }
       this.trail.unshift({ x: this.player.x, y: this.player.y, facing: this.player.facing });
       if (this.trail.length > 200) this.trail.length = 200;
     }
@@ -1927,8 +1937,8 @@ export class ExploreScene implements Scene, StoryHost {
       this.painted.setWellBroken(!!this.flags.glWellBroken);
       this.painted.setBuilt((k) => (k[0] === "!" ? !this.flags[k.slice(1)] : !!this.flags[k])); this.painted.setSome((c) => holds(c, this.where())); // "!flag": there until it's set
       this.painted.setFestival(lit && ["g3", "g4", "g5", "g6", "g7", "g108"].includes(stage), lit && (stage === "g3" || stage === "g108")); // g108: the second Lantern Night
-      const place = (sp: Sprite, look: string, fx: number, fy: number, facing: Facing, moving: boolean): void => {
-        const f = this.figFor(sp, look); if (!f) return;
+      const place = (sp: Sprite, look: string, fx: number, fy: number, facing: Facing, moving: boolean, grey = false): void => {
+        const f = this.figFor(sp, look, grey); if (!f) return;
         f.view.visible = sp.visible;
         const dist = Math.hypot(fx - f.view.x, fy - f.view.y), first = f.view.x === 0 && f.view.y === 0;
         poseFig(f, fx, fy, first || dist > 12 ? 0 : dist, moving && dist > 0.01, facing === "left" ? -1 : facing === "right" ? 1 : 0, dt);
@@ -1954,7 +1964,7 @@ export class ExploreScene implements Scene, StoryHost {
       const h = this.bound; if (h) { h.t += dt; if (h.t >= h.d) this.bound = null; }
       for (const n of this.shown) { let [fx, fy] = feetOf(n.sprite.x, n.sprite.y);
         if (h && h.id === n.a.id && h.t < h.d) { const k = h.t / h.d, hops = Math.max(2, Math.round(Math.hypot(h.dx, h.dy) / 40)); fx += h.dx * (1 - k); fy += h.dy * (1 - k) - Math.abs(Math.sin(k * Math.PI * hops)) * 14; } // bounding along to its new place
-        place(n.sprite, n.a.look, fx, fy, "down", false);
+        place(n.sprite, n.a.look, fx, fy, "down", false, greyPerson(n.a.id, this.map.file.id, this.flags));
         const ball = this.figs.get(n.sprite) as (PaintFig & { over?: boolean }) | undefined, rolls = !!this.rail?.turn && this.rail.who === n.a.id; // a ball turns over as it rolls, about its own middle, and never leaves its groove
         if (ball && (rolls || ball.over)) { const r = this.rail, hh = (ball.hpx ?? 16) / 2; let i = 1; if (r) while (i < r.len.length - 1 && r.len[i] < r.at) i++; const a = rolls && r ? (r.at / hh) * (r.pts[i] && r.pts[i][0] < r.pts[i - 1][0] ? -1 : 1) : 0; ball.over = rolls; ball.body.rotation = a; ball.body.position.set(-Math.sin(a) * hh, (Math.cos(a) - 1) * hh); }
         if (n.a.deck) depth[depth.length - 1].k = fy - 18; /* what he stands on is always behind him */ }

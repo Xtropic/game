@@ -26,9 +26,11 @@ export function stars(g: G, n: number, t: number, alpha = 1, maxY = 110): void {
     const r = rnd(i, 5) > 0.93 ? 0.7 : 0.35; g.fillRect(x, y, r, r);
   }
 }
+/** The same colour, see-through: a glow that fades to clear black leaves a dirty ring on a bright sky. */
+const clear = (col: string): string => col.replace(/^(rgba\([^)]*,)[^,)]*\)$/, "$10)");
 /** A sun or moon with a soft halo. */
 export function orb(g: G, x: number, y: number, r: number, core: string, halo: string, haloR = r * 6): void {
-  const h = g.createRadialGradient(x, y, r * 0.5, x, y, haloR); h.addColorStop(0, halo); h.addColorStop(1, "rgba(0,0,0,0)");
+  const h = g.createRadialGradient(x, y, r * 0.5, x, y, haloR); h.addColorStop(0, halo); h.addColorStop(1, clear(halo));
   g.fillStyle = h; g.fillRect(x - haloR, y - haloR, haloR * 2, haloR * 2);
   g.fillStyle = core; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
 }
@@ -150,7 +152,7 @@ export function houses(g: G, list: House[], t: number, wall: string, roof: strin
   }
 }
 export function glow(g: G, x: number, y: number, r: number, col: string): void {
-  const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, "rgba(0,0,0,0)");
+  const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, clear(col));
   g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
 }
 

@@ -13,8 +13,8 @@ import { VH, VW, clamp01, cloudSea, embers, glow, orb, rays, ridge, rnd, sky, sm
 export interface Pet { id: string; name: string; species: string; }
 const F = "Georgia, serif";
 /** One line along the bottom of the picture, big enough for the far side of the room, and a smaller one under it. */
-function line(g: G, t: number, big: string, small = ""): void {
-  const a = clamp01((t - 0.35) / 0.5), b = clamp01((t - 0.9) / 0.5), y = small ? 137 : 143;
+function line(g: G, t: number, big: string, small = "", out = 1): void { // out: gone again before the next picture melts in
+  const a = clamp01((t - 0.35) / 0.5) * out, b = clamp01((t - 0.9) / 0.5) * out, y = small ? 137 : 143;
   const gr = g.createLinearGradient(0, 100, 0, 162); gr.addColorStop(0, "rgba(8,6,16,0)"); gr.addColorStop(0.55, `rgba(8,6,16,${0.72 * a})`); gr.addColorStop(1, `rgba(8,6,16,${0.85 * a})`); g.fillStyle = gr; g.fillRect(-120, 100, VW + 240, 90);
   g.textAlign = "center"; g.lineJoin = "round"; g.strokeStyle = "rgba(10,6,16,0.85)";
   let s = 11.5; g.font = `bold ${s}px ${F}`; const w = g.measureText(big).width; if (w > 272) { s *= 272 / w; g.font = `bold ${s}px ${F}`; }
@@ -23,7 +23,7 @@ function line(g: G, t: number, big: string, small = ""): void {
   g.globalAlpha = 1;
 }
 const chime: [number, () => void][] = [[0.35, () => sfx.heal()]];
-const page = (big: string, small: string, layers: Shot["layers"], o: Partial<Shot> = {}): Shot => ({ dur: 3.4, from: C(152, 90, 1.1), to: C(168, 88, 1.02), ease: "linear", into: "dissolve", vignette: 0.35, cues: chime, layers, over: (g, f) => line(g, f.t, big, small), ...o });
+const page = (big: string, small: string, layers: Shot["layers"], o: Partial<Shot> = {}): Shot => ({ dur: 3.4, from: C(152, 90, 1.1), to: C(168, 88, 1.02), ease: "linear", into: "dissolve", vignette: 0.35, cues: chime, layers, over: (g, f) => { g.save(); line(g, f.t, big, small, clamp01(((1 - f.p) * (o.dur ?? 3.4)) / 0.45)); g.restore(); }, ...o });
 /** A land: its own painting, Lee and Charlee standing in it. A friendship still broken shows a little of the grey. */
 const land = (id: string, fx: number, fy: number, z: number, big: string, small: string, sad = false, who: [string, number, number, number][] = []): Shot => page(big, small, [
   L(1, (g) => { place(g, id, fx, fy, z, sad ? "saturate(0.35) brightness(0.8)" : "saturate(1.1)"); for (const [w, x, y, h] of who) fig(g, w, x, y, h, { flip: x > 160 }); }),
