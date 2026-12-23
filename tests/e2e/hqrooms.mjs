@@ -9,8 +9,8 @@ let failed = false; const fail = (m) => { console.error("FAIL:", m); failed = tr
 mkdirSync("test-results", { recursive: true });
 const LH = "gl-lighthouse", A = 0, UP = 12, DOWN = 13, LEFT = 14, RIGHT = 15;
 const HOME = ["lhamo", "fizz", "tock", "mo", "wren", "crumb", "bertram", "roya", "hesketh", "saran", "beachkid"];
-// the lighthouse's lessons start by themselves the first time Lee is there: they have all been had
-const LESSONS = {"tut.ledger": true, "thanked.humdrum.lhamo": true, "pinned.humdrum.lhamo": true, "thanked.humdrum.wren": true, "pinned.humdrum.wren": true, "thanked.muddlewood.nan": true, "pinned.muddlewood.nan": true, "thanked.morning.azar": true, "pinned.morning.azar": true};
+// the lighthouse's lessons start by themselves the first time Lee is there: they have all been had; and no incident (hqincidents.mjs) starts in the middle of this
+const LESSONS = {"inc.on": true, "tut.ledger": true, "thanked.humdrum.lhamo": true, "pinned.humdrum.lhamo": true, "thanked.humdrum.wren": true, "pinned.humdrum.wren": true, "thanked.muddlewood.nan": true, "pinned.muddlewood.nan": true, "thanked.morning.azar": true, "pinned.morning.azar": true};
 const b = await chromium.launch();
 try {
   const page = await b.newPage({ viewport: { width: 640, height: 360 } }); page.setDefaultTimeout(60000);

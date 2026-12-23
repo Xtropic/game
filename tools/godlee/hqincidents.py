@@ -38,7 +38,7 @@ class Incidents:
             return out
         free = lambda do: [iff({"eq": {"kd.own.yak-pass": "lee"}, "not": "riftScene.cloudspire"}, [], do)]
         for r in ("clanghammer", "emberglen", "sunmarch", "cloudspire"): free = (lambda f, r: lambda do: [iff({"flag": f"kd.broken.{r}", "not": f"amends.{r}.1"}, [], f(do))])(free, r)
-        zone = lambda stages, do, *flags: I.G["zones"].append({"map": LH, "area": [13, 10, 17, 15], "when": {"stage": stages, "flag": ["chair.nan", "tut.ledger", *flags], "not": "inc.on"}, "do": do})
+        zone = lambda stages, do, *flags: I.G["zones"].append({"map": LH, "area": [15, 10, 17, 15], "when": {"stage": stages, "flag": ["chair.nan", "tut.ledger", *flags], "not": "inc.on"}, "do": do})
         spaced = lambda: free([iff({"sameStage": "inc.last"}, [], first(False))])
         zone(["g36"], spaced(), "riftScene.clanghammer"); zone(["g60"], spaced(), "riftScene.emberglen"); zone([s for s in WINDOW if s not in ("g36", "g60")], spaced()); zone(AFTER, free(first(True)))
         for id, *_ in I.all:  # "later" is the first stage after it ended (or, once everything is over, the next time Lee is home)
