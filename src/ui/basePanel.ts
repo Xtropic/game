@@ -400,7 +400,8 @@ export class BasePanel {
       y += this.text(`Compatibility ${c.pct}%  ${compatHearts(c.pct)}  ${compatWord(c.pct)}`, x, y, fs, c.pct >= 60 ? "#ff9ab0" : "#d8c0b0", true, w).height + 3;
       y += this.text(`${c.why.length ? `${cap(c.why.join(". "))}. ` : ""}${harder > 0 ? `${k.name} hits ${harder}% harder beside ${this.name(id)}` : harder < 0 ? `${k.name} hits ${-harder}% softer beside ${this.name(id)}` : `${k.name} hits as hard as usual`}${c.pct >= PAL_COVER ? ", and jumps in front of any blow, even a piercing one" : ""}. Fighting side by side brings them closer.`, x, y, fs - 2, "#d8ccb4", false, w).height + 6;
       const mv = critterSkills(k.id, k.species).map((m) => (SKILL_BOOK as Record<string, { name: string; note: string }>)[m]).filter(Boolean);
-      y += this.text(`Every time ${this.name(id)} attacks, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
+      if (away(this.f, k.id)) y += this.text(`${k.name} is away on a trip, and joins in again when it is back.`, x, y, fs - 1, "#e8b8a0", false, w).height + 6;
+      else y += this.text(`Every time ${this.name(id)} attacks, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
       if (mv.length) y += this.text(`${this.name(id)} can also order its own moves in a fight: ${mv.map((m) => `${m.name}: ${m.note.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase())}`).join("; ")}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6; }
     else y += this.text("No critter yet. Critters wait at the kennel until you give one to someone.", x, y, fs - 1, "#d8ccb4", false, w).height + 6;
     const best = Object.values(g.kith).filter((q) => q.id !== "ash" && q.id !== k?.id).map((q) => ({ q, p: compatWith(this.f, id, q).pct })).sort((p, q) => q.p - p.p).slice(0, 3);
@@ -417,7 +418,8 @@ export class BasePanel {
   /** Friends who could guard a realm: at the lighthouse, not travelling, not guarding somewhere else. */
   private guards(realm: string): string[] {
     const elsewhere = new Set(REALMS.filter((r) => r.id !== realm).map((r) => garrisonOf(this.f, r.id)).filter(Boolean));
-    return this.host.staying().filter((id) => !elsewhere.has(id));
+    const now = garrisonOf(this.f, realm); // the one on guard now is in the round too, and the order never changes, so pressing on reaches everybody
+    return [...new Set([...this.host.staying(), ...(now ? [now] : [])])].filter((id) => !elsewhere.has(id)).sort();
   }
   private realmActs(): { label: string; note: string; do: (dir: number) => void }[] {
     const r = this.realms()[this.i]; if (!r || !kingdomOpen(this.f)) return [];
@@ -831,7 +833,7 @@ export class BasePanel {
       const onB = this.sub === "part" && this.part === 4;
       this.hit(x, y, w, fs + 16, () => { this.sub = "part"; this.part = 4; this.breedNow(); }, onB);
       const bredToday = Number(this.f["base.bred.day"] ?? -1) === Number(this.f["base.day"] ?? 0);
-      this.text(!c.ok ? "Breed them (not this pair)" : bredToday ? "Bred today: wait a day (Buildings > wait a day)" : "Breed them (one litter a day)", x + 10, y + 6, fs, c.ok ? (onB ? "#fff4dc" : "#e0c070") : "#8a7e68", onB);
+      this.text(!c.ok ? "Breed them (not this pair)" : bredToday ? `Bred today: wait a day (Buildings > ${GODLEE ? "Let a day pass" : "wait a day"})` : "Breed them (one litter a day)", x + 10, y + 6, fs, c.ok ? (onB ? "#fff4dc" : "#e0c070") : "#8a7e68", onB);
       y += fs + 20;
     }
     this.text(device.taps ? "Tap a line to change it." : kb(this.sub === "part" ? "Up and Down choose, Left and Right change. Esc when done." : "Enter to change how it's raised, or to breed."), x, y + 4, fs - 2, "#9a8e78");

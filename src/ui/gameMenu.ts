@@ -507,7 +507,7 @@ export class GameMenu {
     "Text speed": "How fast words appear when a line isn't spoken.",
     "How-it-works cards": "A card explaining each new system the first time you meet it. The Guide (G) keeps every page either way.",
     "Cut scenes": "Short wordless scenes at the story's big moments. Esc skips one.",
-    "Move cut-ins": "The flash of the fighter and the move's name when a finisher, kith art or Call goes in.",
+    "Move cut-ins": `The flash of the fighter and the move's name when a finisher, ${GODLEE ? "team move or call" : "kith art or Call"} goes in.`,
     "Battle speed": "Hurries fights along. Timing rings keep their pace.",
     "Auto timing": "Hits and braces land well without pressing. T in a fight.",
     "Always run": "Run without holding Shift.",

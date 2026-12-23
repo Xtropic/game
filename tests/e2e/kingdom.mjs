@@ -40,6 +40,11 @@ try {
   let f = await F();
   if (f["kd.wall.cloudspire"] !== 1) fail(`walls not built (${f["kd.wall.cloudspire"]})`); else ok("walls built at Cloudspire");
   if (!f["kd.garrison.cloudspire"]) fail("nobody on guard at Cloudspire"); else ok(`${f["kd.garrison.cloudspire"]} guards Cloudspire`);
+  // pressing on goes round every friend who could stand guard, not the same two
+  const free = await page.evaluate(() => window.__lull.game.scenes.top.base.guards("cloudspire")), met = new Set(), first = f["kd.garrison.cloudspire"];
+  for (let i = 0; i <= free.length + 1; i++) { met.add((await F())["kd.garrison.cloudspire"]); await key("Enter", 300); }
+  const missed = free.filter((id) => !met.has(id)); if (missed.length) fail(`never offered for guard: ${missed.join(", ")}`); else ok(`all ${free.length} friends at home can be put on guard`);
+  for (let i = 0; i <= free.length && (await F())["kd.garrison.cloudspire"] !== first; i++) await key("Enter", 300);
   await key("Escape", 300); await key("Escape", 300);
   // days pass until a march is on the road
   for (let st = 43; st <= 49 && !(await F())["kd.march"]; st++) { await page.evaluate((st) => { const l = window.__lull; l.game.flags.stage = `g${st}`; l.game.scenes.top.changed(); }, st); await page.waitForTimeout(500); await settle(); }

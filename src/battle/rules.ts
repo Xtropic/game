@@ -171,8 +171,8 @@ export function setDifficulty(s: BattleState, d: Difficulty): void {
   if (d === 1 || (GODLEE && (s.def.practice || s.def.coach))) return; // lessons stay as written
   const b = s.boost ?? { hp: 1, hit: 1 }; // Story is gentler than the fight as written, whatever the boost
   const more = FOES.hard[s.def.id ?? ""] ?? 1; // how much of Hard's extra this fight takes
-  const hp = d === 0 ? 0.65 / b.hp : 1 + 0.3 * more;
-  s.foeDmg = d === 0 ? 0.7 / b.hit : 1 + 0.25 * more;
+  const hp = d === 0 ? Math.min(1, 0.65 / b.hp) /* never tougher than on Normal, where Lee alone already meets softer foes */ : 1 + 0.3 * more;
+  s.foeDmg = d === 0 ? Math.min(0.7, 0.7 / b.hit) : 1 + 0.25 * more;
   if (GODLEE) s.nerve = (s.nerve ?? 1) / hp; // nerve keeps step with health
   for (const f of sideOf(s, "foe")) {
     f.maxHp = Math.max(1, Math.round(f.maxHp * hp)); f.hp = f.maxHp;
