@@ -57,9 +57,9 @@ function cloudStrip(lit: string, shade: string): HTMLCanvasElement {
   const c = cv.getContext("2d")!, im = c.createImageData(W, H), L = rgb(lit), S = rgb(shade);
   const fbm = (x: number, y: number) => { let a = 0, amp = 0.55, f = 1; for (let o = 0; o < 4; o++) { a += vnoise(x * f, y * f, 16 * f) * amp; amp *= 0.5; f *= 2; } return a; };
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const nx = (x / W) * 16, ny = (y / H) * 3, n = fbm(nx, ny), up = fbm(nx, ny - 0.12);
+    const nx = (x / W) * 16, ny = (y / H) * 3, j = Math.max(0, (x / W - 0.85) / 0.15), at = (v: number) => (j ? fbm(nx, v) * (1 - j) + fbm(nx - 16, v) * j : fbm(nx, v)), n = at(ny), up = at(ny - 0.12); // the end runs into the start, so the strip repeats with no join
     const edge = n - 0.36 - (1 - y / H) * 0.22; // thinner toward the top: the billows' tops
-    const a = Math.max(0, Math.min(1, edge * 6)), light = Math.max(0, Math.min(1, 0.55 + (n - up) * 5 + (1 - y / H) * 0.3));
+    const a = Math.max(0, Math.min(1, (edge - Math.max(0, 0.3 - y / H, y / H - 0.7) * 1.1) * 6)), light = Math.max(0, Math.min(1, 0.55 + (n - up) * 5 + (1 - y / H) * 0.3));
     const p = (y * W + x) * 4;
     im.data[p] = S[0] + (L[0] - S[0]) * light; im.data[p + 1] = S[1] + (L[1] - S[1]) * light; im.data[p + 2] = S[2] + (L[2] - S[2]) * light; im.data[p + 3] = a * 255;
   }

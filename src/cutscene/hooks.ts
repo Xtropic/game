@@ -60,6 +60,7 @@ export const GODLEE_HOOKS: Hook[] = [
   { scene: "gl-colours", script: "umbraxEnd", line: "Colour comes flooding back into the land", when: "after" },
   { scene: "gl-lanterns", script: "bertram2", line: "God Lee touches the lantern" },
   { scene: "gl-hatch", script: "hatch", line: "The egg splits open" },
+  { scene: "gl-slap", script: "hatch", line: "The slap rings out" },
   { scene: "gl-remember", script: "riftEnding", when: "end" },
   { scene: "gl-credits", script: "hatch", line: "Thank you for playing God Lee", when: "after" },
 ];

@@ -52,7 +52,7 @@ export class CutsceneScene implements Scene {
   private prev = document.createElement("canvas");
   private tex: Texture | null = null;
   private sprite = new Sprite();
-  private skipText = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 17, fill: "#e8dcc2", fontStyle: "italic" } });
+  private skipText = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 17, fill: "#f4ead2", fontStyle: "italic", dropShadow: { color: 0, distance: 1, blur: 4, alpha: 0.95 } } });
   private game!: Game;
   private T = 0;
   private shot = 0;
@@ -173,7 +173,7 @@ export class CutsceneScene implements Scene {
     g.fillStyle = "#000"; g.fillRect(0, 0, W, bar); g.fillRect(0, H - bar, W, bar);
     this.tex.source.update();
     this.skipText.text = device.taps ? "Skip ▸" : `${keyFor("confirm")}: next    ${keyFor("cancel")}: skip`;
-    this.skipText.alpha = Math.max(0.5, 1 - this.T / 4);
+    this.skipText.alpha = Math.max(0.85, 1 - this.T / 4);
   }
 }
 

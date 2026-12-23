@@ -385,6 +385,16 @@ const hatch: CutDef = { id: "gl-hatch", hold: 2, shots: [
   ] },
 ] };
 
-export const MOMENTS: CutDef[] = [morning, greyship, burst, race, dock, dome, ordinary, spark, lamp, blaze, greyface, lampdies, reunion, skye, godlee, colours, lanterns2, hatch];
+/** The dream comes true: one slap, with permission, on the baldest head in Haloria. Holds until Bertram has said thank you. */
+const slap: CutDef = { id: "gl-slap", hold: 2, shots: [
+  { dur: 2.6, from: C(160, 84, 1.2), to: C(160, 88, 1.06), into: "cut", ease: "out", shake: (p) => (p < 0.35 ? 3.5 * (1 - p / 0.35) : 0), cues: [[0.02, () => sfx.hit()], [0.35, () => sfx.pickup()]], layers: [
+    L(1, (g, f) => { place(g, "quarry", 0.5, 0.6, 1.5, "brightness(0.75)"); night(g, 0.2); lanterns(g, 14, f.T);
+      fig(g, "jude", 44, 150, 46); fig(g, "bertram", 160, 158, 104, { rot: 0.05 * Math.sin(f.t * 22) * Math.exp(-f.t * 2.5) }); fig(g, "dad", 110, 158, 104, { rot: 0.1 });
+      const r = 1 - Math.exp(-f.t * 9), fade = Math.max(0.35, 1 - f.t * 0.35); g.strokeStyle = `rgba(255,236,150,${fade})`; g.lineWidth = 1.8; g.lineCap = "round"; // the dinner gong
+      for (let i = 0; i < 9; i++) { const a = Math.PI * (1.02 + i / 8.35), q = i % 2 ? 0.8 : 1; g.beginPath(); g.moveTo(162 + Math.cos(a) * 11, 60 + Math.sin(a) * 11); g.lineTo(162 + Math.cos(a) * (11 + 15 * r * q), 60 + Math.sin(a) * (11 + 15 * r * q)); g.stroke(); } }),
+  ], over: (g, f) => words(g, f.t, "SLAP!", "", 244, 66, 30, { at: 0.02, col: "#ffd451" }) },
+] };
+
+export const MOMENTS: CutDef[] = [morning, greyship, burst, race, dock, dome, ordinary, spark, lamp, blaze, greyface, lampdies, reunion, skye, godlee, colours, lanterns2, hatch, slap];
 /** Scenes painted afresh from the save each time, because who is in them depends on what Lee has done. */
 export const MADE: Record<string, (f: Flags) => CutDef> = { "gl-march": march, "gl-spire": spiretop };
