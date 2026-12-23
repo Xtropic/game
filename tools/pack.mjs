@@ -86,6 +86,9 @@ export function pack(dist, text = !!process.env.PACK_TEXT) {
 export function check(dist, src) {
   const bad = [], built = list(dist), at = readFileSync(join(dist, "index.html"), "utf8").match(/name="packs" content="([^"]+)"/)?.[1];
   if (built.length > MAX_FILES) bad.push(`the build has ${built.length} files (at most ${MAX_FILES})`);
+  // The host won't let anybody open the page without signing in while one file holds media it can't review (vite.config.ts).
+  for (const f of built.filter((f) => /\.(js|css|html)$/.test(f))) for (const m of readFileSync(join(dist, f), "utf8").matchAll(/data:(image|video|audio|font|application)\/[\w.+-]+/g))
+    if (!/^data:image\/(png|jpeg|gif|webp)$/.test(m[0])) bad.push(`${f} holds ${m[0]}, which the host can't review for public sharing`);
   if (!at) return [...bad, "the build isn't packed"];
   const index = JSON.parse(readFileSync(join(dist, at), "utf8"));
   const packs = index.packs.map((p) => { const b = readFileSync(join(dist, p)); if (b.length > MAX_PACK) bad.push(`${p} is ${(b.length / 1e6).toFixed(1)} MB`); return p.endsWith(".json") ? Buffer.from(JSON.parse(b), "base64") : b; });
