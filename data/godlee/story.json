@@ -815,6 +815,7 @@
   "g69": "",
   "g70": "Visiting day! Show everyone round: Jude, Daddy and Orla.",
   "g72": "The Armada! Get to Loughlan's pram.",
+  "g72@gl-lamproom": "Stay with the family.",
   "g79": "",
   "g80": "Set off east (the cliff path, east edge).",
   "g81": "Follow the trail east.",
@@ -7251,9 +7252,96 @@
     }
    ],
    "when": {
+    "stage": "g72",
+    "not": "glRaidOver"
+   },
+   "name": "Loughlan"
+  },
+  {
+   "id": "lamp-nan",
+   "map": "gl-lamproom",
+   "x": 3,
+   "y": 6,
+   "look": "nan",
+   "talk": [],
+   "when": {
+    "stage": "g72"
+   },
+   "name": "Nan Tilly"
+  },
+  {
+   "id": "lamp-mum",
+   "map": "gl-lamproom",
+   "x": 11,
+   "y": 4,
+   "look": "mum",
+   "talk": [],
+   "when": {
+    "stage": "g72"
+   },
+   "name": "Orla"
+  },
+  {
+   "id": "lamp-dad",
+   "map": "gl-lamproom",
+   "x": 9,
+   "y": 6,
+   "look": "dad",
+   "talk": [],
+   "when": {
+    "stage": "g72"
+   },
+   "name": "Daddy"
+  },
+  {
+   "id": "lamp-jude",
+   "map": "gl-lamproom",
+   "x": 9,
+   "y": 4,
+   "look": "jude",
+   "talk": [],
+   "when": {
+    "stage": "g72"
+   },
+   "name": "Jude"
+  },
+  {
+   "id": "lamp-pram",
+   "map": "gl-lamproom",
+   "x": 11,
+   "y": 5,
+   "look": "loughlan",
+   "talk": [],
+   "when": {
     "stage": "g72"
    },
    "name": "Loughlan"
+  },
+  {
+   "id": "lamp-kade",
+   "map": "gl-lamproom",
+   "x": 3,
+   "y": 3,
+   "look": "kade",
+   "talk": [],
+   "when": {
+    "stage": "g72",
+    "flag": "glStairKade"
+   },
+   "name": "Kade"
+  },
+  {
+   "id": "lamp-skarra",
+   "map": "gl-lamproom",
+   "x": 2,
+   "y": 2,
+   "look": "skarra",
+   "talk": [],
+   "when": {
+    "stage": "g72",
+    "flag": "glStairSkarra"
+   },
+   "name": "Commander Skarra"
   },
   {
    "id": "rootwarden",
@@ -138091,7 +138179,7 @@
     "goto": {
      "map": "gl-lamproom",
      "x": 6,
-     "y": 7,
+     "y": 6,
      "facing": "up"
     }
    },
@@ -138114,6 +138202,12 @@
    {
     "say": "nan",
     "text": "\"The old stair. Only my journal knew about that...\""
+   },
+   {
+    "set": {
+     "glStairKade": true,
+     "glStairSkarra": true
+    }
    },
    {
     "say": "",
@@ -138167,8 +138261,16 @@
        },
        {
         "set": {
-         "glWentWithKade": true
+         "glWentWithKade": true,
+         "glStairKade": false,
+         "glStairSkarra": false
         }
+       },
+       {
+        "alone": true
+       },
+       {
+        "hero": "ash"
        }
       ]
      },
@@ -138184,8 +138286,21 @@
         "text": "Skarra moves faster than anyone has ever seen anyone move. She grabs Charlee by the scruff, star-stone still in his mouth, and is down the stair before Lee can blink."
        },
        {
+        "set": {
+         "glStairSkarra": false
+        }
+       },
+       {
+        "alone": true
+       },
+       {
         "say": "kade",
         "text": "\"Lee, I'm sorry! She'll give him back when you give up the Light yourself! That's what they said! I'm SORRY!\""
+       },
+       {
+        "set": {
+         "glStairKade": false
+        }
        },
        {
         "say": "",
@@ -138195,9 +138310,6 @@
         "set": {
          "glRefusedKade": true
         }
-       },
-       {
-        "alone": true
        }
       ]
      }
@@ -138220,8 +138332,16 @@
     "text": "A small girl. Grey from head to toe, in a yellow coat. Waving."
    },
    {
-    "say": "rhea",
-    "text": "\"Pip.\""
+    "if": {
+     "flag": "glWentWithKade"
+    },
+    "then": [],
+    "else": [
+     {
+      "say": "rhea",
+      "text": "\"Pip.\""
+     }
+    ]
    },
    {
     "say": "",
