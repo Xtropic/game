@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { REALMS, REALM, MAP_AT, attackResult, canAttack, canBetray, defence, spireArmy, kingdomDay, marchOf, need, odds, owner, siegeResult } from "../../src/edition/kingdom";
+import { REALMS, REALM, MAP_AT, attackResult, canAttack, canBetray, defence, spireArmy, kingdomDay, marchOf, need, odds, owner, siegeFought, siegeResult, townsBack } from "../../src/edition/kingdom";
 import { mapSeen } from "../../src/ui/mapFog";
 import { NEUTRAL } from "../../src/cast/attributes";
 
@@ -20,7 +20,7 @@ describe("God Lee kingdom", () => {
     const m = marchOf(f); expect(m?.left).toBe(2); expect(out.lines.join(" ")).toMatch(/marching/);
     out = kingdomDay(f, 0, () => undefined, 0, () => 0.5); expect(marchOf(f)?.left).toBe(1);
     out = kingdomDay(f, 0, () => undefined, 0, () => 0.5); expect(marchOf(f)).toBeUndefined();
-    expect(out.lines.join(" ")).toMatch(/held|fallen|broke through/);
+    expect(out.lines.join(" ")).toMatch(/held|raided/);
   });
   it("walls and a garrison make a realm far safer", () => {
     const f = { stage: "g40", "kd.wall.cloudspire": 2 };
@@ -28,11 +28,37 @@ describe("God Lee kingdom", () => {
     expect(odds(14, 7)).toBe(1); expect(odds(4, 9)).toBeLessThan(0.2);
   });
   it("a lost realm can be won back, and a won fort pays once", () => {
-    const f: Record<string, string | number | boolean> = { stage: "g40" };
-    siegeResult(f, { from: "grey-watch", to: "cloudspire", left: 0 }, () => undefined, () => 0);
+    // Cloudspire used to be lost here at g40. Since story audit round 3 the story's own towns can't be captured before the
+    // ending (g110): Lantern Night was being held in a town the ledger said was the Armada's. After it, they can.
+    const f: Record<string, string | number | boolean> = { stage: "g110" };
+    siegeResult(f, { from: "grey-watch", to: "cloudspire", left: 0 }, () => undefined, () => 0, { coin: 0 });
     expect(owner(f, "cloudspire")).toBe("grey"); expect(canAttack(f, "cloudspire")).toBe(true);
     const a = attackResult(f, "grey-watch", true); expect(owner(f, "grey-watch")).toBe("lee"); expect(a.coin).toBeGreaterThan(40);
     expect(attackResult(f, "grey-watch", true).coin).toBe(20);
+  });
+  it("until the ending a lost defence at a town is a raid: some coin and a level of wall, never the town", () => {
+    const f: Record<string, string | number | boolean> = { stage: "g50", "chair.nan": true, "kd.wall.puddlebrook": 2 }, m = { from: "grey-watch", to: "puddlebrook", left: 0 }, purse = { coin: 100 };
+    const said = siegeResult(f, m, () => undefined, (() => { let i = 0; return () => (i++ ? 1 : -9); })(), purse);
+    expect(said).toMatch(/^Puddlebrook was raided!.*25 coin and pulled down a wall/); expect(purse.coin).toBe(75); expect(f["kd.wall.puddlebrook"]).toBe(1); expect(owner(f, "puddlebrook")).toBe("lee");
+    // the same when Lee led it and lost; a rich realm loses no more than 60
+    const rich = { coin: 5000 }; siegeFought(f, m, false, rich); expect(rich.coin).toBe(4940); expect(f["kd.wall.puddlebrook"]).toBe(0);
+    // no coin and no wall: nothing goes below nothing
+    const none = { coin: 0 }; expect(siegeFought(f, m, false, none)).toMatch(/found no coin to take/); expect(none.coin).toBe(0); expect(f["kd.wall.puddlebrook"]).toBe(0); expect(owner(f, "puddlebrook")).toBe("lee");
+    // the day's own reckoning takes it too
+    const g: Record<string, string | number | boolean> = { stage: "g50", "chair.nan": true, "kd.day": 200, "kd.march": "grey-watch>cloudspire:1" }, day = kingdomDay(g, 40, () => undefined, 0, () => 0.5);
+    expect(day.lines.join(" ")).toMatch(/Cloudspire was raided/); expect(day.coin).toBeGreaterThan(0); expect(owner(g, "cloudspire")).toBe("lee");
+  });
+  it("a region Lee claimed himself can still be lost, and nobody marches from the camp on", () => {
+    const f: Record<string, string | number | boolean> = { stage: "g50", "chair.nan": true, "kd.own.gull-point": "lee", "kd.own.grey-watch": "lee" }, purse = { coin: 100 };
+    for (const to of ["gull-point", "grey-watch"]) { expect(siegeFought(f, { from: "grey-harbour", to, left: 0 }, false, purse)).toMatch(/has fallen/); expect(owner(f, to)).toBe("grey"); expect(canAttack(f, to)).toBe(true); }
+    expect(purse.coin).toBe(100);
+    const camp: Record<string, string | number | boolean> = { stage: "g100", "chair.nan": true, "kd.march": "grey-watch>cloudspire:1" };
+    expect(kingdomDay(camp, 0, () => undefined, 0, () => 0).lines.join(" ")).not.toMatch(/Armada/);
+  });
+  it("towns lost in an older save go back to Lee once; forts, wild land and later losses stay as they are", () => {
+    const f: Record<string, string | number | boolean> = { stage: "g108", "kd.own.puddlebrook": "grey", "kd.own.gull-point": "grey", "kd.own.clanghammer": "lee", "kd.was.clanghammer": "grey" };
+    townsBack(f); expect(owner(f, "puddlebrook")).toBe("lee"); expect(owner(f, "gull-point")).toBe("grey"); expect(need(f, "clanghammer")).toBe(0);
+    f.stage = "g110"; f["kd.own.puddlebrook"] = "grey"; townsBack(f); expect(owner(f, "puddlebrook")).toBe("grey");
   });
   it("bandit country can be claimed, and must be held or it rises up", () => {
     const f: Record<string, string | number | boolean> = { stage: "g35", "chair.nan": true };

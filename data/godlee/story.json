@@ -454,7 +454,7 @@
   "sunmarch-soupman": "Karim, who sells soup",
   "sunmarch-counter": "Grandfather Homayun, who sits in the middle",
   "sunmarch-mirab2": "Behrooz, the water-master",
-  "sunmarch-knots": "Bibi Mahin the carpet-mender",
+  "sunmarch-knots": "Bibi Zohreh the carpet-mender",
   "sunmarch-carpetkid": "Sohrab, who is under a carpet",
   "sunmarch-tapper": "Javad, who taps",
   "sunmarch-melonman": "Farhad the melon man",
@@ -4040,6 +4040,23 @@
     {
      "if": {
       "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
        "g24",
        "g25",
        "g26",
@@ -4085,23 +4102,88 @@
        "g66",
        "g67",
        "g68",
-       "g69"
+       "g69",
+       "g110"
       ],
+      "flag": "humdrum.done",
       "not": [
-       "humdrum.done",
-       "quest.humdrum.1",
-       "sent.humdrum",
+       "thanked.humdrum.wren",
        "kd.broken.cloudspire"
       ]
      },
      "then": [
       {
-       "run": "send.humdrum.wren"
+       "run": "thanks.humdrum.wren"
       }
      ],
      "else": [
       {
-       "run": "wren"
+       "if": {
+        "stage": [
+         "g24",
+         "g25",
+         "g26",
+         "g27",
+         "g28",
+         "g29",
+         "g30",
+         "g31",
+         "g32",
+         "g33",
+         "g34",
+         "g35",
+         "g36",
+         "g37",
+         "g38",
+         "g39",
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ],
+        "not": [
+         "humdrum.done",
+         "quest.humdrum.1",
+         "sent.humdrum",
+         "kd.broken.cloudspire"
+        ]
+       },
+       "then": [
+        {
+         "run": "send.humdrum.wren"
+        }
+       ],
+       "else": [
+        {
+         "run": "wren"
+        }
+       ]
       }
      ]
     }
@@ -4321,6 +4403,29 @@
     {
      "if": {
       "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
+       "g24",
+       "g25",
+       "g26",
+       "g27",
+       "g28",
+       "g29",
        "g30",
        "g31",
        "g32",
@@ -4360,22 +4465,77 @@
        "g66",
        "g67",
        "g68",
-       "g69"
+       "g69",
+       "g110"
       ],
+      "flag": "muddlewood.done",
       "not": [
-       "muddlewood.done",
-       "quest.muddlewood.1",
-       "sent.muddlewood"
+       "thanked.muddlewood.nan"
       ]
      },
      "then": [
       {
-       "run": "send.muddlewood.nan-lh"
+       "run": "thanks.muddlewood.nan"
       }
      ],
      "else": [
       {
-       "run": "nanLH"
+       "if": {
+        "stage": [
+         "g33",
+         "g34",
+         "g35",
+         "g36",
+         "g37",
+         "g38",
+         "g39",
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ],
+        "not": [
+         "muddlewood.done",
+         "quest.muddlewood.1",
+         "sent.muddlewood"
+        ]
+       },
+       "then": [
+        {
+         "run": "send.muddlewood.nan-lh"
+        }
+       ],
+       "else": [
+        {
+         "run": "nanLH"
+        }
+       ]
       }
      ]
     }
@@ -4439,114 +4599,35 @@
    "talk": [
     {
      "if": {
-      "flag": "ch.settled"
-     },
-     "then": [
-      {
-       "if": {
-        "stage": [
-         "g35",
-         "g36",
-         "g37",
-         "g38",
-         "g39",
-         "g40",
-         "g41",
-         "g42",
-         "g43",
-         "g44",
-         "g45",
-         "g46",
-         "g47",
-         "g48",
-         "g49",
-         "g50",
-         "g51",
-         "g52",
-         "g53",
-         "g54",
-         "g55",
-         "g56",
-         "g57",
-         "g58",
-         "g59",
-         "g60",
-         "g61",
-         "g62",
-         "g63",
-         "g64",
-         "g65",
-         "g66",
-         "g67",
-         "g68",
-         "g69"
-        ],
-        "not": [
-         "hurtle.done",
-         "quest.hurtle.1",
-         "sent.hurtle",
-         "kd.broken.clanghammer"
-        ]
-       },
-       "then": [
-        {
-         "run": "send.hurtle.snooze-lh"
-        }
-       ],
-       "else": [
-        {
-         "if": {
-          "flag": "kd.broken.clanghammer"
-         },
-         "then": [
-          {
-           "say": "snooze",
-           "text": "\"I'm still your quartermaster, Lee. But you marched on my home. Give me a while. Hearts take longer to mend than pipes.\""
-          }
-         ],
-         "else": [
-          {
-           "run": "snoozeTalk"
-          }
-         ]
-        }
-       ]
-      }
-     ],
-     "else": [
-      {
-       "if": {
-        "flag": "kd.broken.clanghammer"
-       },
-       "then": [
-        {
-         "say": "snooze",
-         "text": "\"I'm still your quartermaster, Lee. But you marched on my home. Give me a while. Hearts take longer to mend than pipes.\""
-        }
-       ],
-       "else": [
-        {
-         "run": "snoozeTalk"
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "when": {
-    "flag": "chair.snooze"
-   }
-  },
-  {
-   "id": "marisol-lh",
-   "map": "gl-lighthouse",
-   "x": 14,
-   "y": 19,
-   "look": "marisol",
-   "talk": [
-    {
-     "if": {
       "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
+       "g24",
+       "g25",
+       "g26",
+       "g27",
+       "g28",
+       "g29",
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
        "g35",
        "g36",
        "g37",
@@ -4581,6 +4662,153 @@
        "g66",
        "g67",
        "g68",
+       "g69",
+       "g110"
+      ],
+      "flag": "hurtle.done",
+      "not": [
+       "thanked.hurtle.snooze",
+       "kd.broken.clanghammer"
+      ]
+     },
+     "then": [
+      {
+       "run": "thanks.hurtle.snooze"
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "ch.settled"
+       },
+       "then": [
+        {
+         "if": {
+          "stage": [
+           "g35",
+           "g36",
+           "g37",
+           "g38",
+           "g39",
+           "g40",
+           "g41",
+           "g42",
+           "g43",
+           "g44",
+           "g45",
+           "g46",
+           "g47",
+           "g48",
+           "g49",
+           "g50",
+           "g51",
+           "g52",
+           "g53",
+           "g54",
+           "g55",
+           "g56",
+           "g57",
+           "g58",
+           "g59",
+           "g60",
+           "g61",
+           "g62",
+           "g63",
+           "g64",
+           "g65",
+           "g66",
+           "g67",
+           "g68",
+           "g69"
+          ],
+          "not": [
+           "hurtle.done",
+           "quest.hurtle.1",
+           "sent.hurtle",
+           "kd.broken.clanghammer"
+          ]
+         },
+         "then": [
+          {
+           "run": "send.hurtle.snooze-lh"
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer"
+           },
+           "then": [
+            {
+             "say": "snooze",
+             "text": "\"I'm still your quartermaster, Lee. But you marched on my home. Give me a while. Hearts take longer to mend than pipes.\""
+            }
+           ],
+           "else": [
+            {
+             "run": "snoozeTalk"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.clanghammer"
+         },
+         "then": [
+          {
+           "say": "snooze",
+           "text": "\"I'm still your quartermaster, Lee. But you marched on my home. Give me a while. Hearts take longer to mend than pipes.\""
+          }
+         ],
+         "else": [
+          {
+           "run": "snoozeTalk"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "flag": "chair.snooze"
+   }
+  },
+  {
+   "id": "marisol-lh",
+   "map": "gl-lighthouse",
+   "x": 14,
+   "y": 19,
+   "look": "marisol",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
        "g69"
       ],
       "flag": "glKind",
@@ -4595,6 +4823,49 @@
       {
        "if": {
         "stage": [
+         "g7",
+         "g8",
+         "g9",
+         "g10",
+         "g11",
+         "g12",
+         "g13",
+         "g14",
+         "g15",
+         "g16",
+         "g17",
+         "g18",
+         "g19",
+         "g20",
+         "g21",
+         "g22",
+         "g23",
+         "g24",
+         "g25",
+         "g26",
+         "g27",
+         "g28",
+         "g29",
+         "g30",
+         "g31",
+         "g32",
+         "g33",
+         "g34",
+         "g35",
+         "g36",
+         "g37",
+         "g38",
+         "g39",
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
          "g50",
          "g51",
          "g52",
@@ -4614,23 +4885,61 @@
          "g66",
          "g67",
          "g68",
-         "g69"
+         "g69",
+         "g110"
         ],
+        "flag": "countess.done",
         "not": [
-         "countess.done",
-         "quest.countess.1",
-         "sent.countess"
+         "thanked.countess.marisol"
         ]
        },
        "then": [
         {
-         "run": "send.countess.marisol-lh"
+         "run": "thanks.countess.marisol"
         }
        ],
        "else": [
         {
-         "say": "marisol",
-         "text": "\"The sea's that way, mate. Probably.\""
+         "if": {
+          "stage": [
+           "g50",
+           "g51",
+           "g52",
+           "g53",
+           "g54",
+           "g55",
+           "g56",
+           "g57",
+           "g58",
+           "g59",
+           "g60",
+           "g61",
+           "g62",
+           "g63",
+           "g64",
+           "g65",
+           "g66",
+           "g67",
+           "g68",
+           "g69"
+          ],
+          "not": [
+           "countess.done",
+           "quest.countess.1",
+           "sent.countess"
+          ]
+         },
+         "then": [
+          {
+           "run": "send.countess.marisol-lh"
+          }
+         ],
+         "else": [
+          {
+           "say": "marisol",
+           "text": "\"The sea's that way, mate. Probably.\""
+          }
+         ]
         }
        ]
       }
@@ -4931,58 +5240,145 @@
    "talk": [
     {
      "if": {
-      "flag": "ch.settled"
+      "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
+       "g24",
+       "g25",
+       "g26",
+       "g27",
+       "g28",
+       "g29",
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69",
+       "g110"
+      ],
+      "flag": "hurtle.done",
+      "not": [
+       "thanked.hurtle.snooze",
+       "kd.broken.clanghammer"
+      ]
      },
      "then": [
       {
+       "run": "thanks.hurtle.snooze"
+      }
+     ],
+     "else": [
+      {
        "if": {
-        "stage": [
-         "g35",
-         "g36",
-         "g37",
-         "g38",
-         "g39",
-         "g40",
-         "g41",
-         "g42",
-         "g43",
-         "g44",
-         "g45",
-         "g46",
-         "g47",
-         "g48",
-         "g49",
-         "g50",
-         "g51",
-         "g52",
-         "g53",
-         "g54",
-         "g55",
-         "g56",
-         "g57",
-         "g58",
-         "g59",
-         "g60",
-         "g61",
-         "g62",
-         "g63",
-         "g64",
-         "g65",
-         "g66",
-         "g67",
-         "g68",
-         "g69"
-        ],
-        "not": [
-         "hurtle.done",
-         "quest.hurtle.1",
-         "sent.hurtle",
-         "kd.broken.clanghammer"
-        ]
+        "flag": "ch.settled"
        },
        "then": [
         {
-         "run": "send.hurtle.snooze"
+         "if": {
+          "stage": [
+           "g35",
+           "g36",
+           "g37",
+           "g38",
+           "g39",
+           "g40",
+           "g41",
+           "g42",
+           "g43",
+           "g44",
+           "g45",
+           "g46",
+           "g47",
+           "g48",
+           "g49",
+           "g50",
+           "g51",
+           "g52",
+           "g53",
+           "g54",
+           "g55",
+           "g56",
+           "g57",
+           "g58",
+           "g59",
+           "g60",
+           "g61",
+           "g62",
+           "g63",
+           "g64",
+           "g65",
+           "g66",
+           "g67",
+           "g68",
+           "g69"
+          ],
+          "not": [
+           "hurtle.done",
+           "quest.hurtle.1",
+           "sent.hurtle",
+           "kd.broken.clanghammer"
+          ]
+         },
+         "then": [
+          {
+           "run": "send.hurtle.snooze"
+          }
+         ],
+         "else": [
+          {
+           "run": "snoozeTalk"
+          }
+         ]
         }
        ],
        "else": [
@@ -4990,11 +5386,6 @@
          "run": "snoozeTalk"
         }
        ]
-      }
-     ],
-     "else": [
-      {
-       "run": "snoozeTalk"
       }
      ]
     }
@@ -5584,6 +5975,50 @@
     {
      "if": {
       "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
+       "g24",
+       "g25",
+       "g26",
+       "g27",
+       "g28",
+       "g29",
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
        "g51",
        "g52",
        "g53",
@@ -5602,23 +6037,61 @@
        "g66",
        "g67",
        "g68",
-       "g69"
+       "g69",
+       "g110"
       ],
+      "flag": "kettle.done",
       "not": [
-       "kettle.done",
-       "quest.kettle.1",
-       "sent.kettle",
+       "thanked.kettle.grimma",
        "kd.broken.emberglen"
       ]
      },
      "then": [
       {
-       "run": "send.kettle.grimma"
+       "run": "thanks.kettle.grimma"
       }
      ],
      "else": [
       {
-       "run": "grimma"
+       "if": {
+        "stage": [
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ],
+        "not": [
+         "kettle.done",
+         "quest.kettle.1",
+         "sent.kettle",
+         "kd.broken.emberglen"
+        ]
+       },
+       "then": [
+        {
+         "run": "send.kettle.grimma"
+        }
+       ],
+       "else": [
+        {
+         "run": "grimma"
+        }
+       ]
       }
      ]
     }
@@ -5642,6 +6115,50 @@
     {
      "if": {
       "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
+       "g24",
+       "g25",
+       "g26",
+       "g27",
+       "g28",
+       "g29",
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
        "g51",
        "g52",
        "g53",
@@ -5660,23 +6177,61 @@
        "g66",
        "g67",
        "g68",
-       "g69"
+       "g69",
+       "g110"
       ],
+      "flag": "kettle.done",
       "not": [
-       "kettle.done",
-       "quest.kettle.1",
-       "sent.kettle",
+       "thanked.kettle.bolli",
        "kd.broken.emberglen"
       ]
      },
      "then": [
       {
-       "run": "send.kettle.bolli"
+       "run": "thanks.kettle.bolli"
       }
      ],
      "else": [
       {
-       "run": "bolli"
+       "if": {
+        "stage": [
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ],
+        "not": [
+         "kettle.done",
+         "quest.kettle.1",
+         "sent.kettle",
+         "kd.broken.emberglen"
+        ]
+       },
+       "then": [
+        {
+         "run": "send.kettle.bolli"
+        }
+       ],
+       "else": [
+        {
+         "run": "bolli"
+        }
+       ]
       }
      ]
     }
@@ -5854,6 +6409,60 @@
     {
      "if": {
       "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
+       "g24",
+       "g25",
+       "g26",
+       "g27",
+       "g28",
+       "g29",
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
        "g61",
        "g62",
        "g63",
@@ -5862,26 +6471,88 @@
        "g66",
        "g67",
        "g68",
-       "g69"
+       "g69",
+       "g110"
       ],
+      "flag": "morning.done",
       "not": [
-       "morning.done",
-       "quest.morning.1",
-       "sent.morning",
+       "thanked.morning.azar",
        "kd.broken.sunmarch"
       ]
      },
      "then": [
       {
-       "run": "send.morning.azar"
+       "run": "thanks.morning.azar"
       },
       {
-       "run": "azarGo"
+       "if": {
+        "stage": [
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ],
+        "not": [
+         "morning.done",
+         "quest.morning.1",
+         "sent.morning",
+         "kd.broken.sunmarch"
+        ]
+       },
+       "then": [
+        {
+         "run": "send.morning.azar"
+        },
+        {
+         "run": "azarGo"
+        }
+       ],
+       "else": [
+        {
+         "run": "azarGo"
+        }
+       ]
       }
      ],
      "else": [
       {
-       "run": "azarGo"
+       "if": {
+        "stage": [
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ],
+        "not": [
+         "morning.done",
+         "quest.morning.1",
+         "sent.morning",
+         "kd.broken.sunmarch"
+        ]
+       },
+       "then": [
+        {
+         "run": "send.morning.azar"
+        },
+        {
+         "run": "azarGo"
+        }
+       ],
+       "else": [
+        {
+         "run": "azarGo"
+        }
+       ]
       }
      ]
     }
@@ -6639,7 +7310,7 @@
      "else": [
       {
        "say": "hetty",
-       "text": "\"I'm not grey! Look! I'm PINK!\""
+       "text": "\"You came! Push me? There isn't a swing. I've looked.\""
       }
      ]
     }
@@ -6648,6 +7319,50 @@
     "stage": "g108"
    },
    "name": "Hetty"
+  },
+  {
+   "id": "kade-ln2",
+   "map": "gl-puddlebrook",
+   "x": 18,
+   "y": 14,
+   "look": "kade",
+   "talk": [
+    {
+     "if": {
+      "flag": "glKadeWith"
+     },
+     "then": [
+      {
+       "say": "kade",
+       "text": "\"Pip keeps counting the lanterns. She was in the dark a long time. I'm letting her count.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "kade",
+       "text": "\"I didn't think anybody would want me here. Then Orla put a plate down in front of me. Thank you, Lee. For Pip. For all of it.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": "g108"
+   }
+  },
+  {
+   "id": "pip-ln2",
+   "map": "gl-puddlebrook",
+   "x": 19,
+   "y": 14,
+   "look": "pip",
+   "talk": [
+    {
+     "run": "pipHug"
+    }
+   ],
+   "when": {
+    "stage": "g108"
+   }
   },
   {
    "id": "jude-ln2",
@@ -6882,51 +7597,132 @@
    "talk": [
     {
      "if": {
-      "flag": "kd.broken.clanghammer"
+      "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
+       "g24",
+       "g25",
+       "g26",
+       "g27",
+       "g28",
+       "g29",
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69",
+       "g110"
+      ],
+      "flag": "muddlewood.done",
+      "not": [
+       "thanked.muddlewood.nan"
+      ]
      },
      "then": [
       {
-       "say": "nan",
-       "text": "\"Clanghammer never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Clanghammer now. But talking is always worth one more try.\""
+       "run": "thanks.muddlewood.nan"
       }
-     ]
-    },
-    {
-     "if": {
-      "flag": "kd.broken.emberglen"
-     },
-     "then": [
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.clanghammer"
+       },
+       "then": [
+        {
+         "say": "nan",
+         "text": "\"Clanghammer never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Clanghammer now. But talking is always worth one more try.\""
+        }
+       ]
+      },
+      {
+       "if": {
+        "flag": "kd.broken.emberglen"
+       },
+       "then": [
+        {
+         "say": "nan",
+         "text": "\"Emberglen never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Emberglen now. But talking is always worth one more try.\""
+        }
+       ]
+      },
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch"
+       },
+       "then": [
+        {
+         "say": "nan",
+         "text": "\"Sunmarch never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Sunmarch now. But talking is always worth one more try.\""
+        }
+       ]
+      },
+      {
+       "if": {
+        "flag": "kd.broken.cloudspire"
+       },
+       "then": [
+        {
+         "say": "nan",
+         "text": "\"Cloudspire never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Cloudspire now. But talking is always worth one more try.\""
+        }
+       ]
+      },
       {
        "say": "nan",
-       "text": "\"Emberglen never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Emberglen now. But talking is always worth one more try.\""
+       "text": "\"The Light's in good hands. Go on, love. The world's a big place. Go and have a look at it.\""
       }
      ]
-    },
-    {
-     "if": {
-      "flag": "kd.broken.sunmarch"
-     },
-     "then": [
-      {
-       "say": "nan",
-       "text": "\"Sunmarch never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Sunmarch now. But talking is always worth one more try.\""
-      }
-     ]
-    },
-    {
-     "if": {
-      "flag": "kd.broken.cloudspire"
-     },
-     "then": [
-      {
-       "say": "nan",
-       "text": "\"Cloudspire never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Cloudspire now. But talking is always worth one more try.\""
-      }
-     ]
-    },
-    {
-     "say": "nan",
-     "text": "\"The Light's in good hands. Go on, love. The world's a big place. Go and have a look at it.\""
     }
    ],
    "when": {
@@ -6993,38 +7789,119 @@
    "look": "marisol",
    "talk": [
     {
-     "say": "marisol",
-     "text": "\"Ship's ready whenever you are, mate. Wherever you're headed, I'll find the way. Probably.\""
-    },
-    {
-     "choose": "Sail with Captain Ami?",
-     "options": [
+     "if": {
+      "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
+       "g24",
+       "g25",
+       "g26",
+       "g27",
+       "g28",
+       "g29",
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69",
+       "g110"
+      ],
+      "flag": "countess.done",
+      "not": [
+       "thanked.countess.marisol"
+      ]
+     },
+     "then": [
       {
-       "label": "Sail to the lighthouse (Light Bender, Shadow Cave, Island Maker)",
-       "do": [
-        {
-         "fade": "Over the sea to the lighthouse."
-        },
-        {
-         "goto": {
-          "map": "gl-lamproom",
-          "x": 6,
-          "y": 8,
-          "facing": "up"
-         }
-        },
-        {
-         "say": "",
-         "text": "Captain Ami drops Lee at the lighthouse. Up the stairs, the lamp room: the mirror bench, the shadow wall and the island basin are all here. Talk to Ami by the door to sail home."
-        }
-       ]
+       "run": "thanks.countess.marisol"
+      }
+     ],
+     "else": [
+      {
+       "say": "marisol",
+       "text": "\"Ship's ready whenever you are, mate. Wherever you're headed, I'll find the way. Probably.\""
       },
       {
-       "label": "Stay in Puddlebrook",
-       "do": [
+       "choose": "Sail with Captain Ami?",
+       "options": [
         {
-         "say": "marisol",
-         "text": "\"Righto. No worries. I'll be here. Probably.\""
+         "label": "Sail to the lighthouse (Light Bender, Shadow Cave, Island Maker)",
+         "do": [
+          {
+           "fade": "Over the sea to the lighthouse."
+          },
+          {
+           "goto": {
+            "map": "gl-lamproom",
+            "x": 6,
+            "y": 8,
+            "facing": "up"
+           }
+          },
+          {
+           "say": "",
+           "text": "Captain Ami drops Lee at the lighthouse. Up the stairs, the lamp room: the mirror bench, the shadow wall and the island basin are all here. Talk to Ami by the door to sail home."
+          }
+         ]
+        },
+        {
+         "label": "Stay in Puddlebrook",
+         "do": [
+          {
+           "say": "marisol",
+           "text": "\"Righto. No worries. I'll be here. Probably.\""
+          }
+         ]
         }
        ]
       }
@@ -7079,6 +7956,38 @@
    "name": "Captain Ami"
   },
   {
+   "id": "kade-after",
+   "map": "gl-puddlebrook",
+   "x": 22,
+   "y": 10,
+   "look": "kade",
+   "talk": [
+    {
+     "say": "kade",
+     "text": "\"Orla says dinner is every Sunday. She says it isn't a question.\""
+    }
+   ],
+   "when": {
+    "stage": "g110"
+   }
+  },
+  {
+   "id": "pip-after",
+   "map": "gl-puddlebrook",
+   "x": 23,
+   "y": 10,
+   "look": "pip",
+   "talk": [
+    {
+     "say": "pip",
+     "text": "\"I drew Charlee again. I've used up all the yellow.\""
+    }
+   ],
+   "when": {
+    "stage": "g110"
+   }
+  },
+  {
    "id": "skye-after",
    "map": "gl-puddlebrook",
    "x": 20,
@@ -7095,8 +8004,7 @@
     }
    ],
    "when": {
-    "stage": "g110",
-    "flag": "glSkyeHome"
+    "stage": "g110"
    },
    "name": "Skye"
   },
@@ -10566,132 +11474,213 @@
    "talk": [
     {
      "if": {
-      "flag": "glStar",
+      "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
+       "g24",
+       "g25",
+       "g26",
+       "g27",
+       "g28",
+       "g29",
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69",
+       "g110"
+      ],
+      "flag": "gurgle.done",
       "not": [
-       "gurgle.sent",
-       "quest.gurgle.1",
-       "gurgle.done"
+       "thanked.gurgle.fisher"
       ]
      },
      "then": [
       {
+       "run": "thanks.gurgle.fisher"
+      }
+     ],
+     "else": [
+      {
        "if": {
-        "stage": [
-         "g7",
-         "g12",
-         "g72",
-         "g79"
+        "flag": "glStar",
+        "not": [
+         "gurgle.sent",
+         "quest.gurgle.1",
+         "gurgle.done"
         ]
        },
        "then": [
         {
-         "run": "hbSalt"
-        }
-       ],
-       "else": [
-        {
-         "say": "fisher",
-         "text": "\"Lee! Over here, lad. You've got good ears. Do an old man a favour.\""
-        },
-        {
          "if": {
           "stage": [
+           "g7",
            "g12",
-           "g13",
-           "g20",
-           "g21",
-           "g22",
-           "g23",
-           "g24",
-           "g25",
-           "g26",
-           "g27",
-           "g29",
-           "g30",
-           "g31",
-           "g32",
-           "g33",
-           "g34",
-           "g35",
-           "g36",
-           "g40",
-           "g41",
-           "g43",
-           "g49",
-           "g50",
-           "g51",
-           "g52",
-           "g53",
-           "g54",
-           "g55",
-           "g59",
-           "g60",
-           "g61",
-           "g62",
-           "g64",
-           "g65",
-           "g67",
-           "g69",
-           "g70",
            "g72",
-           "g79",
-           "g80",
-           "g81",
-           "g82",
-           "g83",
-           "g85",
-           "g89",
-           "g90",
-           "g91",
-           "g93",
-           "g95",
-           "g99",
-           "g100",
-           "g103",
-           "g108",
-           "g109",
-           "g110"
+           "g79"
           ]
          },
          "then": [
           {
-           "say": "fisher",
-           "text": "\"It's the seals. They've not been right for days. Singing at the rocks half the night, all nineteen of them.\""
+           "run": "hbSalt"
           }
          ],
          "else": [
           {
            "say": "fisher",
-           "text": "\"It's the seals. They've not been right since that star came down. Singing at the sky half the night, all nineteen of them.\""
+           "text": "\"Lee! Over here, lad. You've got good ears. Do an old man a favour.\""
+          },
+          {
+           "if": {
+            "stage": [
+             "g12",
+             "g13",
+             "g20",
+             "g21",
+             "g22",
+             "g23",
+             "g24",
+             "g25",
+             "g26",
+             "g27",
+             "g29",
+             "g30",
+             "g31",
+             "g32",
+             "g33",
+             "g34",
+             "g35",
+             "g36",
+             "g40",
+             "g41",
+             "g43",
+             "g49",
+             "g50",
+             "g51",
+             "g52",
+             "g53",
+             "g54",
+             "g55",
+             "g59",
+             "g60",
+             "g61",
+             "g62",
+             "g64",
+             "g65",
+             "g67",
+             "g69",
+             "g70",
+             "g72",
+             "g79",
+             "g80",
+             "g81",
+             "g82",
+             "g83",
+             "g85",
+             "g89",
+             "g90",
+             "g91",
+             "g93",
+             "g95",
+             "g99",
+             "g100",
+             "g103",
+             "g108",
+             "g109",
+             "g110"
+            ]
+           },
+           "then": [
+            {
+             "say": "fisher",
+             "text": "\"It's the seals. They've not been right for days. Singing at the rocks half the night, all nineteen of them.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "fisher",
+             "text": "\"It's the seals. They've not been right since that star came down. Singing at the sky half the night, all nineteen of them.\""
+            }
+           ]
+          },
+          {
+           "say": "fisher",
+           "text": "\"Young Pearl's gone along the rocks to find out what's the matter. I'd go with her, but somebody has to watch the tide.\""
+          },
+          {
+           "say": "rhea",
+           "text": "\"Which way?\""
+          },
+          {
+           "say": "fisher",
+           "text": "\"East, right along the harbour, past the last of the rocks. Tell her Salt sent you. And tell her I want my good lamp back.\""
+          },
+          {
+           "set": {
+            "gurgle.sent": true
+           }
+          },
+          {
+           "toast": "Pearl needs a hand: the rock pools, at the east end of the harbour."
           }
          ]
-        },
+        }
+       ],
+       "else": [
         {
-         "say": "fisher",
-         "text": "\"Young Pearl's gone along the rocks to find out what's the matter. I'd go with her, but somebody has to watch the tide.\""
-        },
-        {
-         "say": "rhea",
-         "text": "\"Which way?\""
-        },
-        {
-         "say": "fisher",
-         "text": "\"East, right along the harbour, past the last of the rocks. Tell her Salt sent you. And tell her I want my good lamp back.\""
-        },
-        {
-         "set": {
-          "gurgle.sent": true
-         }
-        },
-        {
-         "toast": "Pearl needs a hand: the rock pools, at the east end of the harbour."
+         "run": "hbSalt"
         }
        ]
-      }
-     ],
-     "else": [
-      {
-       "run": "hbSalt"
       }
      ]
     }
@@ -40610,7 +41599,7 @@
      ]
     }
    ],
-   "name": "Bibi Mahin the carpet-mender"
+   "name": "Bibi Zohreh the carpet-mender"
   },
   {
    "id": "sunmarch-carpetkid",
@@ -42385,12 +43374,12 @@
              },
              "then": [
               {
-               "toast": "Good! Still to go: Bibi Mahin the carpet-mender."
+               "toast": "Good! Still to go: Bibi Zohreh the carpet-mender."
               }
              ],
              "else": [
               {
-               "toast": "Good! Still to go: Bibi Mahin the carpet-mender and Behzad."
+               "toast": "Good! Still to go: Bibi Zohreh the carpet-mender and Behzad."
               }
              ]
             }
@@ -42927,12 +43916,12 @@
              },
              "then": [
               {
-               "toast": "Good! Still to go: Bibi Mahin the carpet-mender."
+               "toast": "Good! Still to go: Bibi Zohreh the carpet-mender."
               }
              ],
              "else": [
               {
-               "toast": "Good! Still to go: Bibi Mahin the carpet-mender and Ziba."
+               "toast": "Good! Still to go: Bibi Zohreh the carpet-mender and Ziba."
               }
              ]
             }
@@ -94064,8 +95053,8 @@
   {
    "id": "ring-puddle-show",
    "map": "gl-puddlebrook",
-   "x": 21,
-   "y": 14,
+   "x": 29,
+   "y": 11,
    "look": "glint",
    "talk": [
     {
@@ -94265,8 +95254,8 @@
   {
    "id": "q-peg",
    "map": "gl-puddlebrook",
-   "x": 10,
-   "y": 7,
+   "x": 27,
+   "y": 6,
    "look": "rc-peg",
    "talk": [
     {
@@ -95822,8 +96811,8 @@
   {
    "id": "q-crumb-0",
    "map": "gl-puddlebrook",
-   "x": 29,
-   "y": 13,
+   "x": 11,
+   "y": 11,
    "look": "rc-crumb",
    "talk": [
     {
@@ -96040,7 +97029,89 @@
    "look": "wren",
    "talk": [
     {
-     "run": "story.wren.3"
+     "if": {
+      "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
+       "g24",
+       "g25",
+       "g26",
+       "g27",
+       "g28",
+       "g29",
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69",
+       "g110"
+      ],
+      "flag": "humdrum.done",
+      "not": [
+       "thanked.humdrum.wren",
+       "kd.broken.cloudspire"
+      ]
+     },
+     "then": [
+      {
+       "run": "thanks.humdrum.wren"
+      }
+     ],
+     "else": [
+      {
+       "run": "story.wren.3"
+      }
+     ]
     }
    ],
    "when": {
@@ -96188,6 +97259,23 @@
     {
      "if": {
       "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
        "g24",
        "g25",
        "g26",
@@ -96233,23 +97321,88 @@
        "g66",
        "g67",
        "g68",
-       "g69"
+       "g69",
+       "g110"
       ],
+      "flag": "humdrum.done",
       "not": [
-       "humdrum.done",
-       "quest.humdrum.1",
-       "sent.humdrum",
+       "thanked.humdrum.lhamo",
        "kd.broken.cloudspire"
       ]
      },
      "then": [
       {
-       "run": "send.humdrum.q-lhamo"
+       "run": "thanks.humdrum.lhamo"
       }
      ],
      "else": [
       {
-       "run": "story.lhamo.5"
+       "if": {
+        "stage": [
+         "g24",
+         "g25",
+         "g26",
+         "g27",
+         "g28",
+         "g29",
+         "g30",
+         "g31",
+         "g32",
+         "g33",
+         "g34",
+         "g35",
+         "g36",
+         "g37",
+         "g38",
+         "g39",
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ],
+        "not": [
+         "humdrum.done",
+         "quest.humdrum.1",
+         "sent.humdrum",
+         "kd.broken.cloudspire"
+        ]
+       },
+       "then": [
+        {
+         "run": "send.humdrum.q-lhamo"
+        }
+       ],
+       "else": [
+        {
+         "run": "story.lhamo.5"
+        }
+       ]
       }
      ]
     }
@@ -96714,8 +97867,8 @@
   {
    "id": "q-bertram-15",
    "map": "gl-puddlebrook",
-   "x": 26,
-   "y": 7,
+   "x": 12,
+   "y": 6,
    "look": "rc-bertram",
    "talk": [
     {
@@ -98763,6 +99916,50 @@
     {
      "if": {
       "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
+       "g24",
+       "g25",
+       "g26",
+       "g27",
+       "g28",
+       "g29",
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
        "g51",
        "g52",
        "g53",
@@ -98781,53 +99978,91 @@
        "g66",
        "g67",
        "g68",
-       "g69"
+       "g69",
+       "g110"
       ],
+      "flag": "kettle.done",
       "not": [
-       "kettle.done",
-       "quest.kettle.1",
-       "sent.kettle",
+       "thanked.kettle.grimma",
        "kd.broken.emberglen"
       ]
      },
      "then": [
       {
-       "run": "send.kettle.grimma-home"
+       "run": "thanks.kettle.grimma"
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "kd.broken.emberglen"
+        "stage": [
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ],
+        "not": [
+         "kettle.done",
+         "quest.kettle.1",
+         "sent.kettle",
+         "kd.broken.emberglen"
+        ]
        },
        "then": [
         {
-         "say": "grimma",
-         "text": "\"You sent soldiers into our valley, Lee. Ashfell and Steamrift both remember.\""
-        },
-        {
-         "say": "grimma",
-         "text": "\"If you ever want to say sorry, you know where the steps are.\""
+         "run": "send.kettle.grimma-home"
         }
        ],
        "else": [
         {
          "if": {
-          "flag": "kd.rift.emberglen"
+          "flag": "kd.broken.emberglen"
          },
          "then": [
           {
            "say": "grimma",
-           "text": "\"We're still not friends on this, Lee.\""
+           "text": "\"You sent soldiers into our valley, Lee. Ashfell and Steamrift both remember.\""
+          },
+          {
+           "say": "grimma",
+           "text": "\"If you ever want to say sorry, you know where the steps are.\""
           }
          ],
          "else": [
           {
-           "say": "grimma",
-           "text": "\"The spring's warm on both sides. I check every morning. With my toe.\""
-          },
-          {
-           "run": "egSent"
+           "if": {
+            "flag": "kd.rift.emberglen"
+           },
+           "then": [
+            {
+             "say": "grimma",
+             "text": "\"We're still not friends on this, Lee.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "grimma",
+             "text": "\"The spring's warm on both sides. I check every morning. With my toe.\""
+            },
+            {
+             "run": "egSent"
+            }
+           ]
           }
          ]
         }
@@ -98877,6 +100112,50 @@
     {
      "if": {
       "stage": [
+       "g7",
+       "g8",
+       "g9",
+       "g10",
+       "g11",
+       "g12",
+       "g13",
+       "g14",
+       "g15",
+       "g16",
+       "g17",
+       "g18",
+       "g19",
+       "g20",
+       "g21",
+       "g22",
+       "g23",
+       "g24",
+       "g25",
+       "g26",
+       "g27",
+       "g28",
+       "g29",
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
        "g51",
        "g52",
        "g53",
@@ -98895,49 +100174,87 @@
        "g66",
        "g67",
        "g68",
-       "g69"
+       "g69",
+       "g110"
       ],
+      "flag": "kettle.done",
       "not": [
-       "kettle.done",
-       "quest.kettle.1",
-       "sent.kettle",
+       "thanked.kettle.bolli",
        "kd.broken.emberglen"
       ]
      },
      "then": [
       {
-       "run": "send.kettle.bolli-home"
+       "run": "thanks.kettle.bolli"
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "kd.broken.emberglen"
+        "stage": [
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ],
+        "not": [
+         "kettle.done",
+         "quest.kettle.1",
+         "sent.kettle",
+         "kd.broken.emberglen"
+        ]
        },
        "then": [
         {
-         "say": "bolli",
-         "text": "\"I'm not angry, Lee. I'm sad. I thought we were friends.\""
+         "run": "send.kettle.bolli-home"
         }
        ],
        "else": [
         {
          "if": {
-          "flag": "kd.rift.emberglen"
+          "flag": "kd.broken.emberglen"
          },
          "then": [
           {
            "say": "bolli",
-           "text": "\"Grimma's still upset with you. I hope you two can sort it out.\""
+           "text": "\"I'm not angry, Lee. I'm sad. I thought we were friends.\""
           }
          ],
          "else": [
           {
-           "say": "bolli",
-           "text": "\"Bun? Baked in the hot ground all day. Grimma had three. She says she had one.\""
-          },
-          {
-           "run": "egSent"
+           "if": {
+            "flag": "kd.rift.emberglen"
+           },
+           "then": [
+            {
+             "say": "bolli",
+             "text": "\"Grimma's still upset with you. I hope you two can sort it out.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "bolli",
+             "text": "\"Bun? Baked in the hot ground all day. Grimma had three. She says she had one.\""
+            },
+            {
+             "run": "egSent"
+            }
+           ]
           }
          ]
         }
@@ -123808,6 +125125,331 @@
      "run": "tutLedger"
     }
    ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "chair.mayor",
+     "humdrum.done",
+     "met.lhamo"
+    ],
+    "not": [
+     "thanked.humdrum.lhamo",
+     "pinned.humdrum.lhamo"
+    ]
+   },
+   "do": [
+    {
+     "toast": "Something new is pinned to the notice board."
+    },
+    {
+     "set": {
+      "pinned.humdrum.lhamo": true
+     }
+    },
+    {
+     "if": {
+      "flag": "met.wren"
+     },
+     "then": [
+      {
+       "set": {
+        "pinned.humdrum.wren": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "chair.mayor",
+     "humdrum.done",
+     "met.wren"
+    ],
+    "not": [
+     "thanked.humdrum.wren",
+     "pinned.humdrum.wren"
+    ]
+   },
+   "do": [
+    {
+     "toast": "Something new is pinned to the notice board."
+    },
+    {
+     "set": {
+      "pinned.humdrum.wren": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "chair.mayor",
+     "muddlewood.done"
+    ],
+    "not": [
+     "thanked.muddlewood.nan",
+     "pinned.muddlewood.nan"
+    ]
+   },
+   "do": [
+    {
+     "toast": "Something new is pinned to the notice board."
+    },
+    {
+     "set": {
+      "pinned.muddlewood.nan": true
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "chair.mayor",
+     "morning.done"
+    ],
+    "not": [
+     "thanked.morning.azar",
+     "pinned.morning.azar",
+     "kd.broken.sunmarch"
+    ]
+   },
+   "do": [
+    {
+     "toast": "Something new is pinned to the notice board."
+    },
+    {
+     "set": {
+      "pinned.morning.azar": true
+     }
+    }
+   ]
   }
  ],
  "looks": [
@@ -127313,7 +128955,7 @@
          },
          {
           "say": "wren",
-          "text": "\"Mammals! They make milk for their young, and every one has hair, even whales, a few whiskers at least. This thornpup's an orphan. Not all thornpups are grumpy like the ones on the cliff path: raised kindly, they're as soft as kittens. She's yours.\""
+          "text": "\"Like mammals, they make milk for their young. And every mammal has hair, you know. Even whales have a few whiskers. This thornpup's an orphan. Not all thornpups are grumpy like the ones on the cliff path: raised kindly, they're as soft as kittens. She's yours.\""
          },
          {
           "set": {
@@ -127326,13 +128968,13 @@
            "species": "reedcat",
            "level": 2,
            "id": "gl-starter",
-           "name": "Bramble",
+           "name": "Burdock",
            "temperament": "curious"
           }
          },
          {
           "say": "",
-          "text": "Bramble joins Lee's team."
+          "text": "Burdock joins Lee's team."
          }
         ]
        },
@@ -127345,7 +128987,7 @@
          },
          {
           "say": "wren",
-          "text": "\"Reptiles and amphibians. An amphibian starts life in water and grows lungs later. This newt can regrow a lost leg, bones and all.\""
+          "text": "\"Like a newt, this one starts life in water and grows lungs later. And like a newt, it can regrow a lost leg, bones and all.\""
          },
          {
           "set": {
@@ -127377,7 +129019,7 @@
          },
          {
           "say": "wren",
-          "text": "\"Birds are living dinosaurs, you know. Their bones are hollow, braced inside like a bridge. This little one rides warm air without flapping.\""
+          "text": "\"Like birds, they have bones that are hollow, braced inside like a bridge. And birds are living dinosaurs, you know. This little one rides warm air without flapping.\""
          },
          {
           "set": {
@@ -129303,12 +130945,16 @@
        },
        {
         "say": "",
-        "text": "The needle cracks right down the middle. Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."
+        "text": "The needle cracks right down the middle."
        },
        {
         "set": {
          "light": "day"
         }
+       },
+       {
+        "say": "",
+        "text": "Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."
        },
        {
         "say": "",
@@ -129438,6 +131084,11 @@
           "mood": "wonder"
          },
          {
+          "set": {
+           "glGaveHetty": true
+          }
+         },
+         {
           "say": "",
           "text": "The colour comes into Hetty like water into a sponge: rosy cheeks, a yellow dress, mud on her knees. She blinks."
          },
@@ -129456,11 +131107,6 @@
          {
           "say": "",
           "text": "Then Charlee leans against him, warm all down one side, and the cold goes away. On the way home, Charlee sleeps the whole trip."
-         },
-         {
-          "set": {
-           "glGaveHetty": true
-          }
          }
         ]
        },
@@ -130994,6 +132640,102 @@
     ]
    },
    {
+    "if": {
+     "flag": [
+      "humdrum.done",
+      "met.wren"
+     ],
+     "not": "thanked.humdrum.wren"
+    },
+    "then": [
+     {
+      "run": "thanks.humdrum.wren"
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": [
+      "humdrum.done",
+      "met.lhamo"
+     ],
+     "not": "thanked.humdrum.lhamo"
+    },
+    "then": [
+     {
+      "run": "thanks.humdrum.lhamo"
+     }
+    ]
+   },
+   {
+    "if": {
+     "stage": [
+      "g37",
+      "g38",
+      "g39",
+      "g40",
+      "g41",
+      "g42",
+      "g43",
+      "g44",
+      "g45",
+      "g46",
+      "g47",
+      "g48",
+      "g49",
+      "g50",
+      "g51",
+      "g52",
+      "g53",
+      "g54",
+      "g55",
+      "g56",
+      "g57",
+      "g58",
+      "g59",
+      "g60",
+      "g61",
+      "g62",
+      "g63",
+      "g64",
+      "g65",
+      "g66",
+      "g67",
+      "g68",
+      "g69"
+     ],
+     "flag": [
+      "muddlewood.done"
+     ],
+     "not": "thanked.muddlewood.nan"
+    },
+    "then": [
+     {
+      "run": "thanks.muddlewood.nan"
+     }
+    ]
+   },
+   {
+    "if": {
+     "flag": "morning.done",
+     "not": [
+      "thanked.morning.azar",
+      "kd.broken.sunmarch"
+     ]
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "A postcard from Speedy Azar: \"The House is lit again. I walked past it with my eyes open. It took all morning. Thank you.\""
+     },
+     {
+      "set": {
+       "thanked.morning.azar": true
+      }
+     }
+    ]
+   },
+   {
     "set": {
      "glNotes": 0,
      "glNotesFull": false
@@ -131002,9 +132744,6 @@
    {
     "if": {
      "stage": [
-      "g30",
-      "g31",
-      "g32",
       "g33",
       "g34",
       "g35",
@@ -131136,7 +132875,7 @@
     "then": [
      {
       "say": "",
-      "text": "Pinned underneath, a note from Speedy Azar: \"The House of a Thousand Mornings has gone dark, and the caravans keep missing the road. I'd go, but I'm late.\""
+      "text": "Pinned underneath, a note from Speedy Azar: \"The House of a Thousand Mornings has gone dark, and the caravans keep missing the road. I'm on my way there. I should arrive by spring.\""
      },
      {
       "add": {
@@ -135448,6 +137187,18 @@
    },
    {
     "mood": ""
+   },
+   {
+    "if": {
+     "flag": "chair.snooze",
+     "not": "kd.broken.sunmarch"
+    },
+    "then": [
+     {
+      "say": "snooze",
+      "text": "\"That's ten more barrels of Sunmarch's well water gone north. Frostmoor's is frozen solid, and there's hardly a stick of firewood to melt it.\""
+     }
+    ]
    }
   ],
   "judeWhy": [
@@ -138071,7 +139822,7 @@
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
+            "text": "Azar's caravan didn't come. The desert road behind the camp stays empty all night."
            },
            {
             "say": "",
@@ -138099,7 +139850,7 @@
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
+            "text": "Azar's caravan didn't come. The desert road behind the camp stays empty all night."
            },
            {
             "mood": "hope"
@@ -138115,7 +139866,7 @@
           "then": [
            {
             "say": "",
-            "text": "They came. Nearly all of them. Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+            "text": "They came. Nearly all of them. Azar's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
             "mood": "sad"
@@ -138139,7 +139890,7 @@
           "else": [
            {
             "say": "",
-            "text": "They came. Nearly all of them. Farrokh's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+            "text": "They came. Nearly all of them. Azar's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
             "mood": "sad"
@@ -138184,7 +139935,7 @@
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
+            "text": "Azar's caravan didn't come. The desert road behind the camp stays empty all night."
            },
            {
             "say": "",
@@ -138208,7 +139959,7 @@
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
+            "text": "Azar's caravan didn't come. The desert road behind the camp stays empty all night."
            },
            {
             "mood": "hope"
@@ -138224,7 +139975,7 @@
           "then": [
            {
             "say": "",
-            "text": "They came. Nearly all of them. Both clans from Emberglen, Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+            "text": "They came. Nearly all of them. Both clans from Emberglen, Azar's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
             "mood": "sad"
@@ -138244,7 +139995,7 @@
           "else": [
            {
             "say": "",
-            "text": "They came. Nearly all of them. Both clans from Emberglen, Farrokh's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+            "text": "They came. Nearly all of them. Both clans from Emberglen, Azar's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
             "mood": "sad"
@@ -138292,7 +140043,7 @@
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
+            "text": "Azar's caravan didn't come. The desert road behind the camp stays empty all night."
            },
            {
             "say": "",
@@ -138316,7 +140067,7 @@
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
+            "text": "Azar's caravan didn't come. The desert road behind the camp stays empty all night."
            },
            {
             "mood": "hope"
@@ -138332,7 +140083,7 @@
           "then": [
            {
             "say": "",
-            "text": "They came. Nearly all of them. Riveters from Clanghammer, Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+            "text": "They came. Nearly all of them. Riveters from Clanghammer, Azar's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
             "mood": "sad"
@@ -138352,7 +140103,7 @@
           "else": [
            {
             "say": "",
-            "text": "They came. Nearly all of them. Riveters from Clanghammer, Farrokh's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+            "text": "They came. Nearly all of them. Riveters from Clanghammer, Azar's caravan, sky-boats from Cloudspire, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
             "mood": "sad"
@@ -138389,7 +140140,7 @@
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
+            "text": "Azar's caravan didn't come. The desert road behind the camp stays empty all night."
            },
            {
             "say": "",
@@ -138409,7 +140160,7 @@
            },
            {
             "say": "",
-            "text": "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."
+            "text": "Azar's caravan didn't come. The desert road behind the camp stays empty all night."
            },
            {
             "mood": "hope"
@@ -138425,7 +140176,7 @@
           "then": [
            {
             "say": "",
-            "text": "They came. Nearly all of them. Riveters from Clanghammer, both clans from Emberglen, Farrokh's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
+            "text": "They came. Nearly all of them. Riveters from Clanghammer, both clans from Emberglen, Azar's caravan, sailors from Tidewhistle, Frostmoor's hounds, and the Root Warden with a sack of seeds."
            },
            {
             "mood": "sad"
@@ -139386,8 +141137,50 @@
     }
    },
    {
+    "if": {
+     "flag": "glGaveHetty"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Hetty from Greyford is here, pink as a peach, laughing her head off at nothing."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Hetty from Greyford is here, pink-cheeked again now the colour has flooded back over every land, laughing her head off at nothing."
+     },
+     {
+      "set": {
+       "recruited.hetty": true
+      }
+     }
+    ]
+   },
+   {
     "say": "",
-    "text": "Hetty from Greyford is here, pink-cheeked again now the colour has flooded back over every land, laughing her head off at nothing. Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf."
+    "text": "Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf."
+   },
+   {
+    "mood": "tender"
+   },
+   {
+    "if": {
+     "flag": "glKadeWith"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Kade and Pip are at the long table. This time he isn't looking in through a window. Orla has put a second helping on both their plates."
+     }
+    ],
+    "else": [
+     {
+      "say": "",
+      "text": "Kade stands at the edge of the square, with Pip holding his hand. Orla looks at him for a moment. Then she pulls out two chairs."
+     }
+    ]
    },
    {
     "if": {
@@ -139409,6 +141202,9 @@
       "text": "Then they do the routine together, perfectly in time. Tip. Hop, hop. Spin. \"Hmm.\""
      }
     ]
+   },
+   {
+    "mood": "triumph"
    },
    {
     "if": {
@@ -139911,6 +141707,16 @@
     ]
    }
   ],
+  "pipHug": [
+   {
+    "say": "pip",
+    "text": "\"Golden cloud. You're still gold.\""
+   },
+   {
+    "say": "",
+    "text": "Pip puts both arms round Charlee's neck, and he shuts his eyes."
+   }
+  ],
   "bertram2": [
    {
     "mood": "tender"
@@ -140094,7 +141900,7 @@
    },
    {
     "say": "",
-    "text": "Daddy lowers the frying pan very slowly. His lip wobbles. He had been so close. The biggest egg in the world, right there, and it had turned into a bird."
+    "text": "Daddy lowers the frying pan very slowly. His lip wobbles. He had been so close. The biggest egg in the world, right there, and it had hatched into a Starwing."
    },
    {
     "say": "",
@@ -147748,7 +149554,7 @@
     "then": [
      {
       "say": "morning-mahin",
-      "text": "\"Peace on you, and mind the dome. You're Lee. Azar said you'd come. She said, \"He's small, he asks questions, and he fixed a boiler.\"\""
+      "text": "\"Peace on you, and mind the dome. You're Lee. Azar said you'd come. He said, \"He's small, he asks questions, and he brought our water back.\"\""
      }
     ],
     "else": [
@@ -152347,7 +154153,7 @@
    },
    {
     "say": "farrokh",
-    "text": "\"He's called Speedy, after Azar. She says it's the nicest thing anybody's ever named after her. He eats speedily.\""
+    "text": "\"He's called Speedy, after Azar. He says it's the nicest thing anybody's ever named after him. He eats speedily.\""
    },
    {
     "mood": "tension"
@@ -158975,7 +160781,7 @@
    },
    {
     "say": "azar",
-    "text": "\"It's gone dark. I run past it with my eyes shut now. I don't like doing that. I keep falling over.\""
+    "text": "\"It's gone dark. I walk past it with my eyes shut now. I don't like doing that. I keep falling over.\""
    },
    {
     "set": {
@@ -158990,11 +160796,110 @@
    },
    {
     "say": "nan",
-    "text": "\"There's an old guardian in there. His eyes aren't what they were. I don't think he can tell who's a friend any more.\""
+    "text": "\"There's an old guardian in there. His eyes aren't what they were. I don't think he can tell who's a friend any more. The path's east of the Greyford orchards.\""
    },
    {
     "set": {
      "sent.muddlewood": true
+    }
+   }
+  ],
+  "thanks.gurgle.fisher": [
+   {
+    "say": "fisher",
+    "text": "\"Slept right through last night, all nineteen of them. So did I. First time since that star came down.\""
+   },
+   {
+    "set": {
+     "thanked.gurgle.fisher": true
+    }
+   }
+  ],
+  "thanks.humdrum.wren": [
+   {
+    "say": "wren",
+    "text": "\"Hear that? It's humming again! Every critter on this mountain's gone to sleep. One of them's on my foot.\""
+   },
+   {
+    "set": {
+     "thanked.humdrum.wren": true
+    }
+   }
+  ],
+  "thanks.humdrum.lhamo": [
+   {
+    "say": "lhamo",
+    "text": "\"The mountain's humming, and every window in the street is open. You went and looked first. Thank you, Lee.\""
+   },
+   {
+    "set": {
+     "thanked.humdrum.lhamo": true
+    }
+   }
+  ],
+  "thanks.hurtle.snooze": [
+   {
+    "say": "snooze",
+    "text": "\"Magnus Plum is off that cart! Winnie sent me a letter. It just says BING BONG. Good work, you two.\""
+   },
+   {
+    "set": {
+     "thanked.hurtle.snooze": true
+    }
+   }
+  ],
+  "thanks.countess.marisol": [
+   {
+    "say": "marisol",
+    "text": "\"Heard you went back for that poor old captain. Good on ya, mate. Next time I hear somebody knocking, I'm stopping. Lost or not.\""
+   },
+   {
+    "set": {
+     "thanked.countess.marisol": true
+    }
+   }
+  ],
+  "thanks.kettle.grimma": [
+   {
+    "say": "grimma",
+    "text": "\"The bell rang this morning. I cried into my porridge. Thank you. Tell NOBODY.\""
+   },
+   {
+    "set": {
+     "thanked.kettle.grimma": true
+    }
+   }
+  ],
+  "thanks.kettle.bolli": [
+   {
+    "say": "bolli",
+    "text": "\"ALL'S WELL! Did you hear it? Both clans woke up at once, and had a row about who heard it first! Thank you, Lee!\""
+   },
+   {
+    "set": {
+     "thanked.kettle.bolli": true
+    }
+   }
+  ],
+  "thanks.morning.azar": [
+   {
+    "say": "azar",
+    "text": "\"The House is lit again. I walked past it with my eyes open. It took all morning. Thank you.\""
+   },
+   {
+    "set": {
+     "thanked.morning.azar": true
+    }
+   }
+  ],
+  "thanks.muddlewood.nan": [
+   {
+    "say": "nan",
+    "text": "\"Wren says the whisperlings are out again. And the old guardian can see who his friends are. Thank you, love.\""
+   },
+   {
+    "set": {
+     "thanked.muddlewood.nan": true
     }
    }
   ],

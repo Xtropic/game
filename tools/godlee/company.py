@@ -26,7 +26,7 @@ COMPANY = [
     dict(id="mayor", name="Mayor Pennyworth", role="Herald", row="back", skills=["r.speech", "r.sling"], job="trade", join={"chair": "mayor"}),
     dict(id="rootwarden", name="The Root Warden", role="Keeper of roots", row="front", skills=["r.roots", "r.shield"], job="build", join={"chair": "root"}),
     # story friends: they join when their part of the story is done
-    dict(id="hetty", name="Hetty", role="Tinkerer", row="back", skills=["r.zap", "r.patch"], job="craft", join={"auto": {"flag": "glNeedle"}}),
+    dict(id="hetty", name="Hetty", role="Tinkerer", row="back", skills=["r.zap", "r.patch"], job="craft", join={"auto": {"flag": ["glGaveHetty", "glHettyDone"]}}),
     dict(id="doldrum", name="Harbourmistress Doldrum", role="Harbourmistress", row="back", skills=["r.cannon", "r.orders"], job="trade", join={"auto": {"flag": "glBellRung"}}),
     dict(id="grimma", name="Chief Grimma", role="Fire-keeper", row="front", skills=["r.ember", "r.hammer"], job="build", join={"auto": {"flag": "glDebateDone"}}),
     dict(id="bolli", name="Chief Bolli", role="Steam-keeper", row="back", skills=["r.steam", "r.tonic"], job="heal", join={"auto": {"flag": "glDebateDone"}}),

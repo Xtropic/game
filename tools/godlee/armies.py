@@ -157,6 +157,7 @@ ARMIES = {
             dict(id="bolts-w", name="Bolt throwers", kind="bow", at=[8, 1.5]),
             dict(id="bolts-e", name="Rivet slingers", kind="bow", at=[23, 1.5]),
             dict(id="tinkers", officer="hetty", name="Hetty's tinkers", kind="bow", at=[19, 2.2], **{"if": "recruited.hetty"}),
+            dict(id="stokers", name="The boiler stokers", kind="bow", at=[19, 2.2], unless="recruited.hetty"),  # the pass must hold when Hetty never joined
         ],
         theirs=[
             dict(id="a-foot1", name="Armada troopers", kind="foot", at=[13, 16], officer="warden", level=4),
@@ -209,7 +210,7 @@ ARMIES = {
                  opinions={"hero": "\"Sound is just air wobbling. Loud air wobbling.\""}, effect=dict(enemyMorale=10)),
         ],
         won="The Armada falls back", lost="The Armada is through the gate",
-        wonNote="The realm holds.", lostNote="The realm falls to the Armada.",
+        wonNote="The realm holds.", lostNote="The home guard falls back from the gate.",
     ),
     "gl-assault": dict(
         name="March on the fort", attack=True,

@@ -116,7 +116,7 @@ def add(G):
     S["riftSun"] = [
         n("Farrokh the merchant ties his camel to the lighthouse fence. The camel starts eating the fence."),
         say(LEE, "Your camel's eating my fence."),
-        say("farrokh", "He's called Speedy, after Azar. She says it's the nicest thing anybody's ever named after her. He eats speedily."),
+        say("farrokh", "He's called Speedy, after Azar. He says it's the nicest thing anybody's ever named after him. He eats speedily."),
         mood("tension"),
         n("Farrokh stops smiling."),
         say("farrokh", "Lee. Your lighthouse has been sending barrels of our well water north to Frostmoor."),
@@ -314,7 +314,7 @@ def add(G):
         "cloudspire": ("sky-boats from Cloudspire", "No sky-boats came from Cloudspire. Lee looks for Pasang's banner on the ridge. It isn't there."),
         "clanghammer": ("riveters from Clanghammer", "No riveters came from Clanghammer. Snooze stands by the fire on her own, looking at the empty space where they should be."),
         "emberglen": ("both clans from Emberglen", "Nobody came from Emberglen. Not Ashfell, not Steamrift."),
-        "sunmarch": ("Farrokh's caravan", "Farrokh's caravan didn't come. The desert road behind the camp stays empty all night."),
+        "sunmarch": ("Azar's caravan", "Azar's caravan didn't come. The desert road behind the camp stays empty all night."),
     }
     def march(left):
         came = [BANNER[k][0] for k in LANDS if k not in left] + ["sailors from Tidewhistle", "Frostmoor's hounds", "the Root Warden with a sack of seeds"]
