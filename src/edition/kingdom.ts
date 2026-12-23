@@ -109,8 +109,9 @@ export const heldBy = (f: Flags, id: string): string => { const o = owner(f, id)
 export const wallOf = (f: Flags, id: string): number => num(f, `kd.wall.${id}`);
 export const garrisonOf = (f: Flags, id: string): string | undefined => (typeof f[`kd.garrison.${id}`] === "string" && f[`kd.garrison.${id}`] ? (f[`kd.garrison.${id}`] as string) : undefined);
 
-/** The Armada marches no more from the camp on the night before the Spire. What it took before can still be won back. */
-export const warOver = (f: Flags): boolean => stageNum(f) >= 100;
+/** The Armada marches no more from the camp on the night before the Spire. What it took before can still be won back.
+ *  Nor from Kade's fall to Nan's "the sky's been empty for days" (g67 to g69): sad scenes, and she has to be right. */
+export const warOver = (f: Flags): boolean => stageNum(f) >= 100 || (stageNum(f) >= 67 && stageNum(f) <= 69);
 
 export interface March { from: string; to: string; left: number; }
 export function marchOf(f: Flags): March | undefined {

@@ -55,6 +55,12 @@ describe("God Lee kingdom", () => {
     const camp: Record<string, string | number | boolean> = { stage: "g100", "chair.nan": true, "kd.march": "grey-watch>cloudspire:1" };
     expect(kingdomDay(camp, 0, () => undefined, 0, () => 0).lines.join(" ")).not.toMatch(/Armada/);
   });
+  it("no march lands or sets out in the sad days at Frostmoor (g67 to g69), and they start again after", () => {
+    const day = (stage: string, march = "") => { const f: Record<string, string | number | boolean> = { stage, "chair.nan": true, "kd.march": march }; return { f, said: kingdomDay(f, 100, () => undefined, 0, () => 0).lines.join(" ") }; };
+    for (const stage of ["g67", "g68", "g69"]) for (const march of ["", "grey-watch>cloudspire:1", "grey-watch>cloudspire:3"]) { const { f, said } = day(stage, march); expect(said, stage).not.toMatch(/Armada|raided/); expect(f["kd.march"], stage).toBe(""); }
+    for (const stage of ["g66", "g70"]) { const { f, said } = day(stage); expect(said, stage).toMatch(/the Armada is marching/); expect(f["kd.march"], stage).not.toBe(""); }
+    expect(day("g66", "grey-watch>cloudspire:1").said).toMatch(/Cloudspire was raided/);
+  });
   it("towns lost in an older save go back to Lee once; forts, wild land and later losses stay as they are", () => {
     const f: Record<string, string | number | boolean> = { stage: "g108", "kd.own.puddlebrook": "grey", "kd.own.gull-point": "grey", "kd.own.clanghammer": "lee", "kd.was.clanghammer": "grey" };
     townsBack(f); expect(owner(f, "puddlebrook")).toBe("lee"); expect(owner(f, "gull-point")).toBe("grey"); expect(need(f, "clanghammer")).toBe(0);
