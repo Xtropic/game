@@ -39,7 +39,7 @@ function grouper(dist) {
   for (const [m, d] of Object.entries(places)) if (m !== "_people") dirs[d.dir.replace(/\/$/, "")] ??= land[m];
   return (f) => {
     const [a, b, c] = f.split("/");
-    if (b === "index.json") return "start";
+    if (b === "index.json" || b === "title.webp") return "start";
     if (a !== "painted") return a;
     if (b === "people") return "people";
     return c && dirs[b] ? `land-${dirs[b]}` : "places";
