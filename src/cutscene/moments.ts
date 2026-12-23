@@ -429,15 +429,15 @@ const bridgeDad: CutDef = { id: "gl-bridge-dad", hold: 10, shots: [
 const kneel = (g: G, id: string, x: number, y: number, h: number, o: FigOpts = {}): void => above(g, y, () => fig(g, id, x, y + h * 0.27, h, { ...o, shadow: false }));
 /** Beaten, and fast asleep, with her father beside her. */
 const asleep: CutDef = { id: "gl-asleep", hold: 3, shots: [
-  { dur: 3.8, from: C(176, 92, 1.12), to: C(172, 92, 1.3), into: "fade", cues: [[0.6, () => sfx.heal()]], layers: [
+  { dur: 3.8, from: C(168, 88, 1), to: C(170, 84, 1.05), into: "fade", cues: [[0.6, () => sfx.heal()]], layers: [
     L(1, (g, f) => { greybridge(g, f); glow(g, 178, 100, 70, `rgba(255,190,130,${0.35 * smooth(0.6, 3, f.t)})`); kneel(g, "skarra", 192, 146, 100, { flip: true, rot: -0.14 }); fig(g, "npc3", 154, 146, 104, { rot: 0.07 }); }),
   ] },
 ] };
 /** Nan Tilly and the boy she lost: beside him if Lee told her the truth, in the doorway if he didn't. */
 const mother = (told: boolean): CutDef => ({ id: told ? "gl-mother" : "gl-doorway", hold: told ? 5 : 3, shots: [
-  { dur: 4, from: told ? C(180, 92, 1.1) : C(150, 90, 1.02), to: told ? C(190, 92, 1.3) : C(170, 90, 1.08), into: "fade", cues: [[0.5, () => sfx.heal()]], layers: [
+  { dur: 4, from: C(160, 86, 1), to: C(told ? 166 : 160, 83, 1.04), into: "fade", cues: [[0.5, () => sfx.heal()]], layers: [
     L(1, (g, fr) => { greyhall(g, fr); const k = told ? smooth(1, 3.4, fr.t) : 0;
-      if (!told) { g.fillStyle = "#c8a878"; g.fillRect(22, 48, 44, 80); glow(g, 44, 104, 60, "rgba(255,214,150,0.4)"); }
+      if (!told) { g.fillStyle = "#17161e"; g.fillRect(17, 43, 58, 85); const d = g.createLinearGradient(0, 48, 0, 128); d.addColorStop(0, "#7a6650"); d.addColorStop(1, "#e0bc84"); g.fillStyle = d; g.fillRect(22, 48, 48, 80); glow(g, 44, 104, 60, "rgba(255,214,150,0.4)"); }
       glow(g, 206, 84, 50, `rgba(255,190,120,${0.45 * k})`); fig(g, "umbrax", 222, 138, 104, { flip: true }); fig(g, "nan", told ? 192 : 46, told ? 142 : 134, 80);
       fig(g, "b/glgod", 112, 152, 96, { shadow: false }); halo(g, 110, 51, 1.1, fr.T); fig(g, "charlee", told ? 58 : 152, 152, 46); }),
   ] },
