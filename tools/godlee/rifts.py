@@ -34,8 +34,9 @@ NAME = {"clanghammer": "Clanghammer", "emberglen": "Emberglen", "sunmarch": "Sun
 REGIONS = {"clanghammer": ["clanghammer", "lower-works"], "emberglen": ["emberglen", "fire-terraces"],
            "sunmarch": ["sunmarch", "qanat-wells"], "cloudspire": ["cloudspire", "kite-meadow"]}
 # who speaks for each land, their look, and where they stand at the lighthouse and at the camp
+# Grimma (g60) and Farrokh (g70) take turns at (11, 11): clear of the workshop crate, and not behind the great hall's roof once it is built
 LEADER = {"clanghammer": ("bodge", "bodge", "Foreman Bodge", (5, 9), (4, 6)),
-          "emberglen": ("grimma", "grimma", "Chief Grimma", (13, 11), (8, 6)),
+          "emberglen": ("grimma", "grimma", "Chief Grimma", (11, 11), (8, 6)),
           "sunmarch": ("farrokh", "farrokh", "Farrokh the merchant", (11, 11), (22, 8)),
           "cloudspire": ("pasang", "pasang", "Elder Pasang", (18, 8), (16, 11))}
 AMENDS_COST = 150

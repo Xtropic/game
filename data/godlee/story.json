@@ -99143,7 +99143,7 @@
   {
    "id": "rift-grimma",
    "map": "gl-lighthouse",
-   "x": 13,
+   "x": 11,
    "y": 11,
    "look": "grimma",
    "talk": [
@@ -99440,7 +99440,7 @@
   {
    "id": "amends-emberglen-1",
    "map": "gl-lighthouse",
-   "x": 13,
+   "x": 11,
    "y": 11,
    "look": "grimma",
    "talk": [
@@ -99504,7 +99504,7 @@
   {
    "id": "amends-emberglen-2",
    "map": "gl-lighthouse",
-   "x": 13,
+   "x": 11,
    "y": 11,
    "look": "grimma",
    "talk": [
