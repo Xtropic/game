@@ -6025,7 +6025,8 @@
     }
    ],
    "when": {
-    "stage": "g43"
+    "stage": "g43",
+    "not": "glGrisleOut"
    },
    "name": "Lieutenant Grisle"
   },
@@ -7405,7 +7406,7 @@
    "id": "kade-ln2",
    "map": "gl-puddlebrook",
    "x": 18,
-   "y": 14,
+   "y": 15,
    "look": "kade",
    "talk": [
     {
@@ -94469,7 +94470,7 @@
   {
    "id": "wild-clanghammer",
    "map": "gl-clanghammer",
-   "x": 23,
+   "x": 27,
    "y": 7,
    "look": "glint",
    "talk": [
@@ -100809,7 +100810,7 @@
   {
    "id": "loughlan-ln2",
    "map": "gl-puddlebrook",
-   "x": 14,
+   "x": 15,
    "y": 13,
    "look": "loughlan",
    "talk": [
@@ -130495,7 +130496,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"\"Lightwells. Greyford, the small one, in the well. Clanghammer, the great one, under the engine. Tidewhistle, the tide bell.\"\""
+      "text": "\"Lightwells. Greyford, the small one, in the well. Clanghammer, the great one, under the engine. Tidewhistle, the tide bell.\""
      },
      {
       "say": "nan",
@@ -134157,6 +134158,11 @@
   ],
   "bellFreed": [
    {
+    "set": {
+     "glGrisleOut": true
+    }
+   },
+   {
     "mood": "triumph"
    },
    {
@@ -134202,9 +134208,9 @@
    {
     "goto": {
      "map": "gl-tidewhistle",
-     "x": 27,
-     "y": 12,
-     "facing": "down"
+     "x": 29,
+     "y": 14,
+     "facing": "right"
     }
    },
    {
@@ -134242,11 +134248,6 @@
        {
         "say": "rhea",
         "text": "\"They're still people. Charlee, with me!\""
-       },
-       {
-        "set": {
-         "glSavedCrew": true
-        }
        },
        {
         "battle": "gl-flood",
@@ -134300,7 +134301,8 @@
    },
    {
     "set": {
-     "glTreasureLost": true
+     "glTreasureLost": true,
+     "glSavedCrew": true
     }
    },
    {
@@ -134377,7 +134379,7 @@
    },
    {
     "say": "rhea",
-    "text": "\"\"He has my eyes. He has his father's laugh.\"\""
+    "text": "\"He has my eyes. He has his father's laugh.\""
    },
    {
     "say": "rhea",
@@ -135740,7 +135742,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"\"The grey sickness has me. The doctors say nothing can be done. My boy sat with me all night and held my hand. His hands were so warm. In the morning, I could breathe again.\"\""
+      "text": "\"The grey sickness has me. The doctors say nothing can be done. My boy sat with me all night and held my hand. His hands were so warm. In the morning, I could breathe again.\""
      },
      {
       "say": "",
@@ -135748,7 +135750,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"\"You never asked why you got better. I gave it to you, Mother. All of my light. Every last bit. And you thought I had simply turned bad.\"\""
+      "text": "\"You never asked why you got better. I gave it to you, Mother. All of my light. Every last bit. And you thought I had simply turned bad.\""
      },
      {
       "say": "",

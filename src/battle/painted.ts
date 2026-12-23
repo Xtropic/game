@@ -128,6 +128,25 @@ function field(rig: Rig, u: number, v: number, o: Pose, lean: number, aspect: nu
 }
 
 const COLS = 12, ROWS = 18;
+/**
+ * In a fight each cell is slanted and stretched to meet its neighbours, not only moved, so a figure leaning into a
+ * strike stays in one piece (moved cells showed as stair-steps down a long coat). Same number of pictures drawn.
+ */
+function bent(g: CanvasRenderingContext2D, img: CanvasImageSource, rig: Rig, o: Pose, lean: number, cols: number, rows: number, sw: number, sh: number, cw: number, ch: number, W: number, H: number): void {
+  const m = g.getTransform(), at = (u: number, v: number) => field(rig, u, v, o, lean, W / H), px = sw / cw, py = sh / ch, e = 1e-6; // e: the legs part exactly on a line between columns, so a cell only looks inside itself
+  for (let c = 0; c < cols; c++) {
+    let top = at((c + 0.5) / cols, 1);
+    for (let r = 0; r < rows; r++) {
+      const v = 1 - (r + 0.5) / rows, low = at((c + 0.5) / cols, 1 - (r + 1) / rows), left = at(c / cols + e, v), right = at((c + 1) / cols - e, v);
+      const a = 1 + (right[0] - left[0]) * H / cw, b = (right[1] - left[1]) * H / cw, k = (low[0] - top[0]) * H / ch, d = 1 + (low[1] - top[1]) * H / ch;
+      const x = -W / 2 + (c + 0.5) * cw + (top[0] + low[0] + left[0] + right[0]) / 4 * H, y = -H + (r + 0.5) * ch + (top[1] + low[1] + left[1] + right[1]) / 4 * H;
+      g.setTransform(m.a * a + m.c * b, m.b * a + m.d * b, m.a * k + m.c * d, m.b * k + m.d * d, m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f);
+      // a pixel more on every side, of the picture as well, so no seam shows
+      g.drawImage(img, c * sw - px, r * sh - py, sw + 2 * px, sh + 2 * py, -cw / 2 - 1, -ch / 2 - 1, cw + 2, ch + 2);
+      top = low;
+    }
+  }
+}
 /** A see-through figure is painted solid here first: its cells overlap by a hair, which shows as a grid when each is see-through. */
 let ghost: HTMLCanvasElement | null = null;
 
@@ -186,6 +205,7 @@ export function drawPainted(g: CanvasRenderingContext2D, look: string, x: number
   // the world's walk squeezes the legs together, which a coarse grid shows as steps: it gets a finer one
   const cols = o.stride != null ? 24 : COLS, rows = o.stride != null ? 48 : ROWS;
   const sw = iw / cols, sh = ih / rows, cw = W / cols, ch = H / rows;
+  if (o.stride == null) { bent(g, img, rig, o, lean, cols, rows, sw, sh, cw, ch, W, H); g.restore(); return; }
   for (let r = 0; r < rows; r++) {
     const v = 1 - (r + 0.5) / rows;
     for (let c = 0; c < cols; c++) {
