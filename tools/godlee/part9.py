@@ -87,7 +87,7 @@ def add(G):
             n("Behind the door are cages. In the biggest one, curled up asleep with his flat cap over his face, is Lee."),
             n("Charlee barks once. Lee sits bolt upright. They look at each other through the bars."),
             say(LEE, "Charlee? CHARLEE?"),
-            sett(glCageBoy=False),
+            sett(glCageBoy=False, glCageDog=True),  # from here the player is Lee: the two of them change sides of the bars, and nobody vanishes
             {"hero": LEE},
         ], [
             sett(glCageDog=True),
