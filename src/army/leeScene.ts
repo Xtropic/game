@@ -46,6 +46,8 @@ export class LeeArmyScene extends ArmyScene {
   private fightTick = 0; private paperTick = 0; private overAt = 0; private swapped = 0; private last = 0; private pull = 0.5;
   private cardBars: { id: string; x: number; y: number; w: number }[] = []; private trickBar?: { x: number; y: number; w: number; h: number };
   private get them(): Troop { return this.def.coach ? "straw" : this.def.foe ?? "armada"; }
+  /** Fighting people who were Lee's friends: no confetti, no cheering and no jokes. */
+  private get sad(): boolean { return this.def.foe === "land"; }
   private get armada(): boolean { return this.them === "armada" || this.them === "gloam"; }
 
   override enter(game: Game): void {
@@ -115,7 +117,7 @@ export class LeeArmyScene extends ArmyScene {
   private trick(): void {
     if (!this.s.trick) return;
     if (!playTrick(this.s)) { this.word(this.def.terrain[0].length / 2, 2, `Ready in ${Math.ceil(this.s.ready)}`, 0xffffff); sfx.bump(); return; }
-    this.s.log.pop(); this.shout(`${this.s.trick.name}!`, GOLD); sfx.sing(); sfx.beat(true); if (this.def.coach) this.lesson("trick");
+    this.unplayed = false; this.s.log.pop(); this.shout(`${this.s.trick.name}!`, GOLD); sfx.sing(); sfx.beat(true); if (this.def.coach) this.lesson("trick");
   }
   private pick(d: number): void {
     const ours = live(this.s, "ours"); if (!ours.length) return;
@@ -144,7 +146,7 @@ export class LeeArmyScene extends ArmyScene {
     if (!live(this.s, "ours").some((c) => c.id === this.sel)) this.sel = live(this.s, "ours")[0]?.id ?? null;
     this.fightTick -= dt * this.speed; if (this.fightTick <= 0 && live(this.s).some((c) => c.engaged > 0.5)) { this.fightTick = 0.55; sfx.swing(); }
     if (this.s.over && this.step()) { this.s.over = null; this.key = ""; } // the drill isn't done till every step is
-    if (this.s.over) { this.phase = "over"; this.overAt = this.clock; this.focus = -1; this.spots = []; this.key = ""; this.banner?.text.destroy(); this.banner = undefined; if (this.s.over === "won") { sfx.join(); this.shout("Hooray! We did it!", GOLD); } else sfx.miss(); }
+    if (this.s.over) { this.phase = "over"; this.overAt = this.clock; this.focus = -1; this.spots = []; this.key = ""; this.banner?.text.destroy(); this.banner = undefined; if (this.s.over === "won") { if (this.sad) this.shout("It's over.", 0xffffff); else { sfx.join(); this.shout("Hooray! We did it!", GOLD); } } else sfx.miss(); }
   }
   /** The council and the result: move between the buttons, A presses, X the other thing a row can do. */
   private menu(): void {
@@ -164,11 +166,11 @@ export class LeeArmyScene extends ArmyScene {
   protected override next(): void { this.introAt++; if (this.introAt >= this.def.intro.length) { this.phase = "council"; this.focus = -1; this.spots = []; } this.key = ""; sfx.bump(); }
   /** To the field (the browser tests call this too). */
   protected override toField(): void {
-    this.clear(); this.s = this.build(); this.phase = "field"; this.sel = this.def.ours[0].id; this.paused = false; this.speed = 1; this.key = ""; this.stepNo = 0;
+    this.clear(); this.s = this.build(); this.unplayed = true; this.phase = "field"; this.sel = this.def.ours[0].id; this.paused = false; this.speed = 1; this.key = ""; this.stepNo = 0;
     const c = this.s.cos.find((q) => q.id === this.sel); this.cur = { x: c?.x ?? 0, y: c?.y ?? 0, on: !device.taps };
-    sfx.count(true); if (!this.def.coach) this.shout(this.def.attack ? "Break them all!" : "Hold them off!", GOLD);
+    sfx.count(true); if (!this.def.coach) this.shout(this.sad ? "Forward." : this.def.attack ? "Break them all!" : "Hold them off!", GOLD);
   }
-  private tried = false;
+  private tried = false; private unplayed = true;
   /** Every defeat makes the next try a little easier. */
   private again(): void { this.tried = true; this.def = { ...this.def, hard: Math.max(0.6, (this.def.hard ?? 1) * 0.94) }; this.clear(); this.phase = "council"; this.focus = -1; this.spots = []; this.s = this.build(); this.key = ""; sfx.choose(); }
   private clear(): void {
@@ -248,7 +250,7 @@ export class LeeArmyScene extends ArmyScene {
       if (v.shown > n && co.state === "ok") for (let i = n; i < v.shown; i++) this.bits.push({ kind: "star", t: 0, life: 0.7, x: co.x + (Math.random() - 0.5) * 1.6, y: co.y - 0.4, dx: 0, dy: -1, col: GOLD });
       v.shown = n; v.cheer = Math.max(0, v.cheer - dt);
       const fx = Math.cos(v.ang), fy = Math.sin(v.ang), sx = -fy, sy = fx, right = Math.abs(fx) > 0.25 ? fx > 0 : co.side === "ours" ? co.x < mid : co.x > mid, rout = co.state === "routing";
-      const moving = rout || co.shaken > 0 || (co.order.kind !== "hold" && co.engaged <= 0), fighting = co.engaged > 0.5 && !rout && co.shaken <= 0, party = (won && co.side === "ours") || v.cheer > 0;
+      const moving = rout || co.shaken > 0 || (co.order.kind !== "hold" && co.engaged <= 0), fighting = co.engaged > 0.5 && !rout && co.shaken <= 0, party = (won && !this.sad && co.side === "ours") || v.cheer > 0;
       const power = s.power > 0 ? s.trick?.effect.power?.kind : undefined, trick = power && !rout && TRICK_LOOK[power].on === co.side ? power : undefined; // the trick shows on everybody it works on, for as long as it works
       const run = rout ? !right : right, scale = (c * (big ? 1.36 : 1.24)) / TALL, seed = co.id.length * 1.7 + co.id.charCodeAt(co.id.length - 1), troop = co.side === "ours" ? "ours" : this.them;
       for (let i = 0; i < n; i++) {
@@ -307,9 +309,9 @@ export class LeeArmyScene extends ArmyScene {
 
   /** A company gives up and runs: say so, and let the others cheer. */
   private ran(co: Company): void {
-    for (const c of live(this.s, co.side === "ours" ? "theirs" : "ours")) { const v = this.seen.get(c.id); if (v) v.cheer = 1.6; }
-    if (co.side === "theirs") sfx.good(this.s.cos.filter((c) => c.side === "theirs" && c.state !== "ok").length); else sfx.miss();
-    const said = this.def.coach ? ["Flump!"] : ["Run away!", "Leg it!", "I want my tea!", "We're going home!", "Not the hat!"];
+    for (const c of live(this.s, co.side === "ours" ? "theirs" : "ours")) { const v = this.seen.get(c.id); if (v && !this.sad) v.cheer = 1.6; }
+    if (co.side === "theirs") { if (!this.sad) sfx.good(this.s.cos.filter((c) => c.side === "theirs" && c.state !== "ok").length); } else sfx.miss();
+    const said = this.def.coach ? ["Flump!"] : this.sad ? ["Fall back!"] : ["Run away!", "Leg it!", "I want my tea!", "We're going home!", "Not the hat!"];
     this.word(co.x, co.y - 1, co.side === "theirs" ? said[Math.floor(Math.random() * said.length)] : "Back to camp!", 0xffffff);
     for (let i = 0; i < 6; i++) this.bits.push({ kind: "puff", t: 0, life: 0.7, x: co.x + (Math.random() - 0.5) * 2, y: co.y, dx: Math.random() - 0.5, dy: -0.7, col: 0xffffff });
   }
@@ -328,7 +330,7 @@ export class LeeArmyScene extends ArmyScene {
 
   private drawBits(dt: number): void {
     const o = this.over, { c } = this.box; this.paperTick += dt;
-    if (this.phase === "over" && this.s.over === "won" && this.paperTick > 0.035) { this.paperTick = 0; this.bits.push({ kind: "paper", t: 0, life: 3.2, x: Math.random() * this.def.terrain[0].length, y: -1.5, dx: (Math.random() - 0.5) * 2, dy: 4 + Math.random() * 3, col: [GOLD, BLUE, 0xff7ab0, GOOD, 0xffffff][Math.floor(Math.random() * 5)] }); }
+    if (this.phase === "over" && this.s.over === "won" && !this.sad && this.paperTick > 0.035) { this.paperTick = 0; this.bits.push({ kind: "paper", t: 0, life: 3.2, x: Math.random() * this.def.terrain[0].length, y: -1.5, dx: (Math.random() - 0.5) * 2, dy: 4 + Math.random() * 3, col: [GOLD, BLUE, 0xff7ab0, GOOD, 0xffffff][Math.floor(Math.random() * 5)] }); }
     this.bits = this.bits.filter((b) => {
       b.t += dt; b.x += b.dx * dt; b.y += b.dy * dt; const f = b.t / b.life; if (f >= 1) { b.text?.destroy(); return false; }
       const x = b.x * c, y = b.y * c;
@@ -356,7 +358,7 @@ export class LeeArmyScene extends ArmyScene {
 
   // ---------------- the panel, the council and the result ----------------
   private status(co: Company): [string, number] {
-    if (this.phase === "over") return this.s.over === "won" ? ["Hooray!", GOLD] : ["Getting their puff back", 0xffe39a];
+    if (this.phase === "over") return this.s.over === "won" && !this.sad ? ["Hooray!", GOLD] : ["Getting their puff back", 0xffe39a];
     if (co.shaken > 0) return ["Frightened!", BAD];
     if (heart(co) < 0.28) return ["Nearly done in!", BAD];
     if (co.engaged > 0 && !led(this.s, co)) return ["Needs an order!", 0xffb060];
@@ -406,8 +408,8 @@ export class LeeArmyScene extends ArmyScene {
     let b = y0 + H - 60; this.chart(x + 6, b, pw - 12); b -= 48;
     this.button(`${k("Space", "X")}${this.paused ? "Go!" : "Pause"}`, x + 10, b, (pw - 28) / 2, 40, () => this.stop(), this.paused); this.button(`${k("T", "LT")}Speed ${this.speed}`, x + 18 + (pw - 28) / 2, b, (pw - 28) / 2, 40, () => { this.speed = this.speed % 3 + 1; });
     if (st) { b -= 92; this.button("", x + 10, b, pw - 20, 84, () => this.trick(), ready); this.trickBar = { x: x + 18, y: b + 72, w: pw - 36, h: 7 };
-      this.fit(this.txt(`${k("R", "Y")}${st.name}`, x + 20, b + 5, 19, ready ? GOLD : 0xa89878), pw - 40); const d = this.txt(this.s.over ? this.s.over === "won" ? "Well done, everybody." : "Better luck next time." : this.s.power > 0 ? "It's working!" : ready ? st.effect.power!.does : "Getting ready again...", x + 20, b + 28, 16, ready || this.s.power > 0 ? 0xf2e3c4 : 0xa89878, false, pw - 40); d.style.lineHeight = 19; }
-    if (this.paused && this.phase === "field") { const p = this.txt("PAUSED: give your orders, then carry on", 0, fy + fh - 44, 24, 0xffffff, true, 0, 6); p.x = mx + fw / 2 - p.width / 2; }
+      this.fit(this.txt(`${k("R", "Y")}${st.name}`, x + 20, b + 5, 19, ready ? GOLD : 0xa89878), pw - 40); const d = this.txt(this.s.over ? this.s.over === "won" ? this.sad ? "" : "Well done, everybody." : "Better luck next time." : this.s.power > 0 ? "It's working!" : ready ? st.effect.power!.does : "Getting ready again...", x + 20, b + 28, 16, ready || this.s.power > 0 ? 0xf2e3c4 : 0xa89878, false, pw - 40); d.style.lineHeight = 19; }
+    if (this.paused && this.phase === "field" && !this.def.coach) { const p = this.txt("PAUSED: give your orders, then carry on", 0, fy + fh - 44, 24, 0xffffff, true, 0, 6); p.x = mx + fw / 2 - p.width / 2; }
     if (this.phase === "field") { const hint = this.fit(this.txt(pad ? "Stick: move     A: pick, attack or go     RB: next company     Y: trick     X: pause" : device.taps ? "Tap a blue company, then where it should go, or who to attack" : "Arrows: move     Enter: pick, attack or go     Tab: next company     R: trick     Space: pause", 0, h - my - 24, 17, 0xfff4dc, true, 0, 4), fw - 10); hint.x = mx + fw / 2 - hint.width / 2; this.panel.addChildAt(new Graphics().roundRect(hint.x - 10, hint.y - 3, hint.width + 20, hint.height + 6, 8).fill({ color: 0x1a120c, alpha: 0.72 }), 0); }
   }
   private card(c: Company, x: number, y: number, w: number, h: number): void {
@@ -438,7 +440,7 @@ export class LeeArmyScene extends ArmyScene {
       this.face({ ...co, officer: this.officerOf[cd.id] }, x + 20, y + 4, rowH - 13); const g = new Graphics(); badge(g, cd.kind, x + rowH + 24, my2, 12, BLUE);
       const stars = Math.max(1, Math.min(5, Math.round((worth(co) / avg) * 3))); for (let k = 0; k < 5; k++) g.star(x + 16 + col - 92 + k * 18, my2, 5, 8, 3.6).fill({ color: k < stars ? GOLD : 0x4a3e28 });
       this.panel.addChild(g);
-      const who = i ? this.officerOf[cd.id] ? RECRUIT[this.officerOf[cd.id]]?.short ?? this.nameOf(this.officerOf[cd.id]) : "needs a leader" : "", room = col - rowH - 150, nm = this.fit(this.txt(cd.name, x + rowH + 42, my2 - 12, 18, 0xfff4dc), who && !cd.name.includes(who) ? room * 0.6 : room);
+      const who = i ? this.officerOf[cd.id] ? RECRUIT[this.officerOf[cd.id]]?.short ?? this.nameOf(this.officerOf[cd.id]) : cd.officer === "mayor" ? "" /* the Mayor leads his own */ : "needs a leader" : "", room = col - rowH - 150, nm = this.fit(this.txt(cd.name, x + rowH + 42, my2 - 12, 18, 0xfff4dc), who && !cd.name.includes(who) ? room * 0.6 : room);
       if (who && !cd.name.includes(who)) this.fit(this.txt(who === "needs a leader" ? who : `led by ${who}`, x + rowH + 50 + nm.width, my2 - 10, 16, 0xbfae8e, false), room - nm.width - 8);
       y += rowH;
     });
@@ -466,20 +468,20 @@ export class LeeArmyScene extends ArmyScene {
   private drawOver(): void {
     const { mx, fw, h } = this.box, s = this.s, won = s.over === "won", bw = Math.min(640, fw - 20), x = mx + (fw - bw) / 2, bh = won ? 268 : this.def.stake ? 340 : 290, y = (h - bh) / 2;
     this.frame(x, y, bw, bh); const mid = (t: string, yy: number, size: number, fill: number, bold = false) => { const o = this.txt(t, 0, yy, size, fill, bold, bw - 50); o.style.align = "center"; o.x = x + (bw - o.width) / 2; return o.height; };
-    let yy = y + 14; yy += mid(won ? "VICTORY!" : "Everyone fall back!", yy, won ? 54 : 34, won ? GOLD : 0xffc8b8, true) + 4;
+    let yy = y + 14; yy += mid(won ? this.sad ? "The battle is won" : "VICTORY!" : "Everyone fall back!", yy, won && !this.sad ? 54 : 34, won ? GOLD : 0xffc8b8, true) + 4;
     yy += mid(won ? `${this.def.won}. ${this.def.wonNote ?? ""}` : `${this.def.lost}. Nobody is hurt, only out of puff.`, yy, 20, 0xf2e3c4) + 8;
-    if (won) { const star = [...s.cos, ...s.waiting].filter((c) => c.side === "ours").sort((a, b) => b.broke * 100 + b.kills - a.broke * 100 - a.kills)[0]; if (star) mid(`Star of the battle: ${star.name}${star.broke ? `, who sent ${star.broke} running` : ""}!`, yy, 20, GOLD, true); }
+    if (won && this.sad) mid("Nobody is hurt. Nobody feels much like cheering, either.", yy, 20, 0xf2e3c4); else if (won) { const star = [...s.cos, ...s.waiting].filter((c) => c.side === "ours").sort((a, b) => b.broke * 100 + b.kills - a.broke * 100 - a.kills)[0]; if (star) mid(`Star of the battle: ${star.name}${star.broke ? `, who sent ${star.broke} running` : ""}!`, yy, 20, GOLD, true); }
     else { yy += mid(`Tip: ${this.tip()}`, yy, 19, 0xcfe8b0) + 8; if (this.def.stake) mid(this.def.stake, yy, 19, 0xffc8b8, true); }
     if (this.clock - this.overAt < (won ? 2.4 : 1.6)) return; // a moment to see it, so a button being mashed doesn't skip it
     const ok = device.taps ? "" : padState.used ? "A: " : "Enter: ";
-    if (won) this.button(`${ok}Hooray!`, x + bw / 2 - 90, y + bh - 60, 180, 44, () => this.finish(), true);
+    if (won) this.button(`${ok}${this.sad ? "Go on" : "Hooray!"}`, x + bw / 2 - 90, y + bh - 60, 180, 44, () => this.finish(), true);
     else { this.button(`${ok}Try again`, x + bw / 2 - 210, y + bh - 60, 200, 44, () => this.again(), true); this.button(this.def.quit ?? "Go home", x + bw / 2 + 10, y + bh - 60, 200, 44, () => this.finish()); }
   }
   /** One useful thing to try next time, from what went wrong. */
   private tip(): string {
     const s = this.s, mine = new Set([...s.cos, ...s.waiting].filter((c) => c.side === "ours").map((c) => c.kind)), kinds = Object.keys(BEATS) as Kind[], worst = s.cos.filter((c) => c.side === "ours").sort((a, b) => b.badHurt / b.max - a.badHurt / a.max)[0];
+    if (this.unplayed && s.trick) return `don't forget your trick, ${s.trick.name}. Play it when the fighting starts.`;
     if (worst && worst.badHurt > worst.max * 0.25) { const foe = kinds.find((k) => BEATS[k] === worst.kind)!, help = kinds.find((k) => BEATS[k] === foe)!; if (!mine.has(help)) return `${KIND_WORD[foe].toLowerCase()} beat ${KIND_WORD[worst.kind].toLowerCase()}. Keep your ${KIND_WORD[worst.kind].toLowerCase()} away from them, and go where the arrows are green.`; return `${KIND_WORD[foe].toLowerCase()} beat ${KIND_WORD[worst.kind].toLowerCase()}. Send your ${KIND_WORD[help].toLowerCase()} at them instead, and look for the green arrows.`; }
-    if (!s.ready && s.trick) return `don't forget your trick, ${s.trick.name}. Play it when the fighting starts.`;
     return "pick each company a fight it is good at: follow the green arrows.";
   }
 }

@@ -1,6 +1,7 @@
 // The kingdom's army battles, each on its region's own ground (tools/godlee/battlefields.py writes the fields) and
 // against whoever really holds it: the Armada, that region's bandits, or a land Lee has broken with.
 import data from "../../data/godlee/battlefields.json";
+import { verb } from "../edition/kingdom";
 import type { ArmyDef, CompanyDef, Kind, PlanStep, Stratagem } from "./army";
 
 interface Side { terrain: string[]; cross: [number, number][]; at: [number, number][]; }
@@ -33,9 +34,9 @@ export function regionBattle(region: { id: string; name: string }, attack: boole
   const place = region.name.replace(/^The /, "the "); // in the middle of a sentence
   const who = holder === "bandits" ? them[0].name : holder === "land" ? `${land}'s home guard` : "The Armada";
   return {
-    ...base, foe: holder, hard: attack ? (holder === "armada" ? 0.93 : 1.03) * (["lava", "terraces", "works", "snowpass", "icefield"].includes(f.type) ? 0.88 : 1) /* few crossings: whoever marches there is caught on them */ : 0.97, grow: attack ? (holder === "armada" ? 0 : 0.08) : 0.07, ...(holder === "bandits" ? { foeName: "Bandits" } : holder === "land" ? { foeName: land } : {}), name: `${attack ? "March on" : "Defend"} ${place}`, look: f.look, tip: attack ? f.go : f.tip, terrain: side.terrain, theirs, plan, stratagems: [f.trick, ...base.stratagems],
+    ...base, foe: holder, hard: attack ? (holder === "armada" ? 0.93 : 1.03) * (["lava", "terraces", "works", "snowpass", "icefield"].includes(f.type) ? 0.88 : 1) /* few crossings: whoever marches there is caught on them */ : f.type === "dunes" || f.type === "lava" ? 0.79 : 0.85, grace: 9 /* time for a slow player to give everybody an order */, grow: attack ? (holder === "armada" ? 0 : 0.08) : 0.07, ...(holder === "bandits" ? { foeName: "Bandits" } : holder === "land" ? { foeName: land } : {}), name: `${attack ? "March on" : "Defend"} ${place}`, look: f.look, tip: attack ? f.go : f.tip, terrain: side.terrain, theirs, plan, stratagems: [f.trick, ...base.stratagems],
     commander: { ...base.commander, name: holder === "bandits" ? "Their chief" : base.commander.name, level },
-    intro: attack ? [`${who} ${/s$/.test(who) && holder === "bandits" ? "hold" : "holds"} ${place}. ${base.intro[1]}`] : [`The Grey Armada has marched on ${place}. ${base.intro[1]}`],
-    ...(attack ? { won: `${region.name} is won`, lost: "Driven back to camp", wonNote: "It's Lee's now.", lostNote: "Everyone gets back to camp. Try again." } : {}),
+    intro: attack ? [`${who} ${/s$/.test(who) && holder === "bandits" ? "hold" : "holds"} ${place}. ${holder === "land" ? "They were Lee's friends once. Win when they've all fallen back." : base.intro[1]}`] : [`The Grey Armada has marched on ${place}. ${base.intro[1]}`],
+    ...(attack ? { won: `${region.name} ${verb(region.name, "is", "are")} won`, lost: "Driven back to camp", wonNote: verb(region.name, "It's Lee's now.", "They're Lee's now."), lostNote: "Everyone gets back to camp. Try again." } : {}),
   };
 }

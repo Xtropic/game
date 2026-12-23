@@ -95,6 +95,23 @@ try {
   await key("Escape", 900); if ((await F())["kd.broken.emberglen"]) fail("calling it off broke the alliance"); else ok("called off, and still friends");
   // the ledger's other pages at television size
   await settle(); await ledger(0); for (let i = 0; i < 8; i++) { await shot(`tab-${i}`); await key("ArrowRight", 400); }
+  // after the ending: the page says how days pass, plural places read properly, and beating a former friend is quiet
+  await key("Escape", 600); const seen = () => page.evaluate(() => { const out = [], walk = (c) => { if (c.visible === false) return; if (typeof c.text === "string") out.push(c.text); c.children?.forEach(walk); }; walk(window.__lull.game.app.stage); return out.join(" | "); });
+  await page.evaluate(() => { const g = window.__lull.game; Object.assign(g.flags, { stage: "g110", glAfter: true, "kd.broken.emberglen": true, "kd.own.red-dunes": "lee", "kd.was.red-dunes": "wild", "kd.march": "" }); g.coin = 300; g.scenes.top.changed(); }); await page.waitForTimeout(700); await settle();
+  await ledger(2); await go("red-dunes"); await page.waitForTimeout(400); await shot("11-after-ending");
+  if (!/days pass only when Lee says so/.test(await seen())) fail("the Kingdom page doesn't say how days pass after the ending"); else ok("after the ending, the page says how days pass");
+  await go("emberglen"); await key("Enter", 400); const on = await page.evaluate(() => window.__lull.game.scenes.top.base.realmActs().findIndex((a) => /Lee leading/.test(a.label)));
+  if (on < 0) fail("no march on a former friend after the ending");
+  else {
+    for (let i = 0; i < on; i++) await key("ArrowDown", 250); await key("Enter", 1500); await waitArmy(); await council(); await shot("12-former-friend-council");
+    for (let i = 0; i < 6 && (await page.evaluate(() => window.__lull.armyState()?.phase)) === "council"; i++) await key("Enter", 700);
+    await page.evaluate(() => { for (const c of window.__lull.game.scenes.top.s.cos) if (c.side === "theirs") c.morale = 0; }); // they all give up, as at the end of a won battle
+    for (let i = 0; i < 60 && (await page.evaluate(() => window.__lull.armyState()?.phase)) === "field"; i++) await page.waitForTimeout(300);
+    if ((await page.evaluate(() => window.__lull.armyState()?.phase)) === "field") await page.evaluate(() => { window.__lull.game.scenes.top.s.over = "won"; });
+    for (let i = 0; i < 60 && !/Go on/.test(await seen()); i++) await page.waitForTimeout(300);
+    const w = await seen(), paper = await page.evaluate(() => window.__lull.game.scenes.top.bits.filter((q) => q.kind === "paper").length); await shot("13-former-friend-won");
+    if (!/The battle is won/.test(w) || /Hooray|VICTORY|Star of the battle|Not the hat/.test(w) || paper) fail(`beating a former friend isn't quiet (${paper} bits of confetti): ${w.slice(0, 400)}`); else ok("beating a former friend: no confetti, cheers or jokes");
+  }
   if (errs.length) fail(errs.join("\n"));
 } finally { await b.close(); server.close(); }
 console.log(failed ? "kingdom: FAILED" : "kingdom: passed");

@@ -66,7 +66,7 @@ import { RECRUIT, compatWith, critterLook, critterSkills } from "../edition/comp
 import { PAL_COVER, compatHearts, compatPower, compatWord, lovesOf } from "../kith/compat";
 import SKILL_BOOK from "../../data/battle/skills.json";
 import { fogTexture, mapSeen } from "./mapFog";
-import { MAP_AT, MARCH_COST, LANDS, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, canBetray, defence, garrisonOf, heldBy, hold, kingdomOpen, marchOf, need, owner, siegeFought, strength, the, wallOf, type Realm } from "../edition/kingdom";
+import { MAP_AT, MARCH_COST, LANDS, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, canBetray, defence, garrisonOf, heldBy, hold, kingdomOpen, marchOf, need, owner, siegeFought, strength, the, verb, wallOf, type Realm } from "../edition/kingdom";
 import { CRITTERS, critterName } from "../edition/critters";
 import { LORE, PET_NAMES, familyLore, kindLore } from "../kith/lore";
 import { FOOD } from "../kith/befriend";
@@ -427,7 +427,7 @@ export class BasePanel {
       out.push({ label: cost ? `Build walls (level ${w + 1}): ${cost} coin` : "Walls: as strong as they get", note: "Walls make it much harder for the Armada to break in, and help you hold it.", do: () => {
         if (!cost) { this.msg = "The walls are as strong as they get."; return; }
         if (g.coin < cost) { this.msg = `Walls cost ${cost} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
-        g.coin -= cost; f[`kd.wall.${r.id}`] = w + 1; sfx.pickup(); this.msg = `${r.name} has level ${w + 1} walls.`; } });
+        g.coin -= cost; f[`kd.wall.${r.id}`] = w + 1; sfx.pickup(); this.msg = `${r.name} ${verb(r.name, "has", "have")} level ${w + 1} walls.`; } });
       const list = [undefined, ...this.guards(r.id)], now = garrisonOf(f, r.id);
       out.push({ label: `On guard: ${now ? this.name(now) : "nobody"}`, note: "A friend on guard leads the defence. They stop working at the lighthouse while they guard.", do: (dir) => {
         const k = list.indexOf(now), next = list[(k + (dir < 0 ? list.length - 1 : 1)) % list.length];
@@ -487,11 +487,12 @@ export class BasePanel {
     if (!kingdomOpen(f)) { this.text("Lee is far from home just now. His regions look after themselves until he's back.", x, y, fs - 1, "#e8b8a0", false, w); return; }
     if (owner(f, r.id) === "lee") {
       y += this.text(`Sends ${r.income} coin a day. Defence ${Math.round(defence(f, r.id, garrisonOf(f, r.id) ? this.host.officer?.(garrisonOf(f, r.id)!) : undefined))}.`, x, y, fs - 1, "#b8d0a0", false, w).height + 4;
+      if (f.stage === "g110") y += this.text("The story is over, so days pass only when Lee says so: Buildings page, \"Let a day pass\".", x, y, fs - 1, "#d8ccb4", false, w).height + 4;
       const nd = need(f, r.id), gd = garrisonOf(f, r.id), hd = hold(f, r.id, gd ? this.host.officer?.(gd) : undefined);
       if (nd) y += this.text(hd >= nd ? `Held firmly (needs ${nd}, has ${Math.round(hd)}).` : `Not held firmly enough: needs ${nd}, has ${Math.round(hd)}. Build walls or put a stronger friend on guard, or it may rise up.`, x, y, fs - 1, hd >= nd ? "#b8d0a0" : "#e8b8a0", hd < nd, w).height + 4;
       if (f[`kd.rift.${r.land}`] && !f[`kd.broken.${r.land}`] && !f[`kd.own.${r.id}`]) y += this.text(`A rift with ${LANDS[r.land]}: make peace, or march on them (it breaks the alliance).`, x, y, fs - 1, "#e8c890", true, w).height + 4;
       if (m && m.to === r.id) y += this.text(`The Armada from ${the(m.from)} arrives in ${m.left} day${m.left === 1 ? "" : "s"} (strength ${strength(f, m.from)}).`, x, y, fs - 1, "#e8b8a0", true, w).height + 4;
-    } else y += this.text(`Held by ${heldBy(f, r.id)}: strength ${strength(f, r.id)}. ${canAttack(f, r.id) ? `Take it and it sends ${r.income} coin a day${need({ ...this.f, [`kd.was.${r.id}`]: owner(this.f, r.id), [`kd.own.${r.id}`]: "lee" }, r.id) ? ", but it must be held" : ""}.` : owner(f, r.id) === "rival" ? `Lee can only march on ${LANDS[r.land]} once the Gloam is beaten. Say sorry before then, if they give him the chance, and they may be friends again.` : "Lee needs a region next to it before he can march on it."}`, x, y, fs - 1, "#e8b8a0", false, w).height + 4;
+    } else y += this.text(`Held by ${heldBy(f, r.id)}: strength ${strength(f, r.id)}. ${canAttack(f, r.id) ? `${verb(r.name, "Take it and it sends", "Take them and they send")} ${r.income} coin a day${need({ ...this.f, [`kd.was.${r.id}`]: owner(this.f, r.id), [`kd.own.${r.id}`]: "lee" }, r.id) ? `, but ${verb(r.name, "it", "they")} must be held` : ""}.` : owner(f, r.id) === "rival" ? `Lee can only march on ${LANDS[r.land]} once the Gloam is beaten. Say sorry before then, if they give him the chance, and they may be friends again.` : "Lee needs a region next to it before he can march on it."}`, x, y, fs - 1, "#e8b8a0", false, w).height + 4;
     y += 6;
     const acts = this.realmActs();
     acts.forEach((a, k) => {

@@ -2,9 +2,10 @@
 // last battle and the ending can be reached whatever friends Lee has broken with or won back.
 import { afterEach, describe, expect, it } from "vitest";
 import story from "../../data/godlee/story.json";
-import { attrsAt } from "../../src/cast/attributes";
+import { attrsAt, PEOPLE } from "../../src/cast/attributes";
+import "../../src/edition/company"; // gives his recruits their attributes
 import { seeded } from "../../src/battle/rules";
-import { ARMY_BATTLES, createArmy, give, led, live, matchUp, playTrick, terrainAt, tick, withoutAbsent, type ArmyDef, type ArmyState, type Company } from "../../src/army/army";
+import { ARMY_BATTLES, createArmy, give, led, live, matchUp, playTrick, suggestOfficers, terrainAt, tick, withoutAbsent, type ArmyDef, type ArmyState, type Company } from "../../src/army/army";
 import { regionBattle } from "../../src/army/fields";
 import { LANDS, REALMS, spireArmy } from "../../src/edition/kingdom";
 import { holds, type Flags, type Step, type Story } from "../../src/story/story";
@@ -93,6 +94,22 @@ describe("God Lee's army battles", () => {
     const s = createArmy(ARMY_BATTLES["gl-pass"], Object.fromEntries(ARMY_BATTLES["gl-pass"].ours.map((c) => [c.id, { attrs: attrsAt("rhea", 11) }])), [], 10), rng = seeded(1), [a, b] = s.cos.filter((c) => c.side === "ours");
     give(s, a.id, { kind: "hold", dig: true });
     for (let i = 0; !s.over && i < 700; i++) { tick(s, 0.1, rng); if (a.state === "ok") expect(led(s, a)).toBe(true); if (i > 460 && b.state === "ok") expect(led(s, b)).toBe(false); }
+  });
+  it("a slow boy wins about two in three defences or more on a first try, and the wrong match-ups still lose", { timeout: 120000 }, async () => {
+    // his real friends lead the companies here, as in the game (they aren't all as strong as Lee)
+    const real = (d: ArmyDef, flags: Flags, lv: number, way: Way, seed: number): boolean => {
+      const def = withoutAbsent(d, flags), pool = Object.keys(flags).filter((k) => PEOPLE[k.split(".")[1]]).map((k) => ({ id: k.split(".")[1], attrs: attrsAt(k.split(".")[1], lv) })), lee = attrsAt("rhea", lv), by = new Map([["rhea", lee], ...pool.map((q) => [q.id, q.attrs] as const)]);
+      const s = createArmy(def, Object.fromEntries(Object.entries(suggestOfficers(def, pool, "rhea")).map(([c, id]) => [c, { attrs: by.get(id)! }])), def.stratagems[0].id, lee.wits), rng = seeded(seed);
+      for (let i = 0; !s.over && i < 4500; i++) { way(s, i); tick(s, 0.1, rng); } return s.over === "won"; };
+    const said: string[] = [];
+    for (const id of ["sunmarch", "emberglen", "greyford", "lower-works", "cloudspire", "clanghammer", "tidewhistle", "frostmoor"]) {
+      const r = REALMS.find((q) => q.id === id)!, L = Math.round(6 + Math.max(0, Math.max(30, r.from ?? 0) - 28) * 0.3), forts = REALMS.filter((q) => q.fort && q.next.includes(id)).map((q) => q.fort!); let won = 0, bad = 0, n = 0;
+      for (const fort of forts.length ? forts : [8]) for (const flags of [FEW, MANY]) for (const trick of [0, 1]) for (const every of [50, 70, 90]) for (const lv of [L, L + 4]) { await breathe();
+        const d0 = regionBattle(r, false, "armada", Math.max(6, Math.round((fort + Math.floor((Math.max(30, r.from ?? 0) - 30) / 6)) * 1.1) + 2) /* the forts grow as days pass */, ARMY_BATTLES["gl-defend"], LANDS[r.land] ?? r.name), d = { ...d0, stratagems: [d0.stratagems[trick]] };
+        n++; if (real(d, flags, lv, pick(7, every), 1)) won++; if (real(d, flags, lv, pick(-7, every), 1)) bad++; }
+      said.push(`${id} ${Math.round((100 * won) / n)}% (wrong ${Math.round((100 * bad) / n)}%)`); expect(won / n, `${id}, slowly`).toBeGreaterThan(0.6); expect(bad / n, `${id}, wrong match-ups`).toBeLessThan(0.34);
+    }
+    console.log(`slow defences: ${said.join(", ")}`);
   });
   it("whoever marches on late comes onto dry land, in reach", async () => {
     for (const d of [...FIELDS.map((f) => f.def), ...["gl-pass", "gl-headland", "gl-spire"].map((id) => ARMY_BATTLES[id])]) {
