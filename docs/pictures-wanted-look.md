@@ -13,6 +13,5 @@ Never touch Tashi's picture. It was mended by hand to one bow.
 | `battle/rc-tam.webp`, `people/rc-tam.webp` | His legs were cut short in the first painting and have been joined on | One whole figure, standing, boots showing |
 | `people/greysailor.webp` | A bite out of one trouser leg has been filled in with the cloth beside it | One whole figure |
 | `kith` pictures of `gl-gloamer`, `gl-bellower`, `gl-treeloper` | Rough edges where the background met the fur | The critter session owns these. The same critters on a plain background would cut out cleanly |
-| `painted/arena` | A torn flag on the left of the ring | The arena again with rows of seats, two banners, and nobody in it |
 
 Always: a plain mid-grey background, no shadow on the floor, the whole figure in the frame with room to spare, and light from the top left.

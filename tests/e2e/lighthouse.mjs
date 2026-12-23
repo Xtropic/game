@@ -77,6 +77,7 @@ try {
   f = await flags();
   if (f["base.lv.kennel"] !== 1 || days > 2) fail(`the kennel took ${days} days with Big Ada building (work ${f["base.work"]})`); else ok(`kennel built in ${days} day(s)`);
   if (!f["hq.kennel1"]) fail("the story flag hq.kennel1 did not follow the ledger"); else ok("story flags follow the ledger");
+  { const at = await page.evaluate(() => window.__lull.explore().map); if (at !== "gl-lighthouse") fail(`the finished kennel moved Lee to ${at}`); else ok("Lee is still at home when a building is finished"); } // it used to drop him in Thornwick, the other game's town
   await shot("6-built");
 
   // a building that needs more recruits than have joined says so

@@ -15,18 +15,17 @@ from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from scipy import ndimage as ndi
 
-PROPS = os.environ.get("GODLEE_PROPS") or next((p for p in ("/mnt/project-files/god-lee/props/", os.path.expanduser("~/code/god-lee-private/god-lee/props/"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "props", "")) if os.path.isdir(p)), "")  # the last is in the repo (Mathew 2026-12-22), so anyone can paint
+PROPS = os.environ.get("GODLEE_PROPS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "props", "")  # in the repo (Mathew 2026-12-22), so anyone can paint; the copies elsewhere are older and still have white paper on them
 # floors that can be repeated to make a building taller (from, to: shares of its height)
 STOREY = {"cloudspire/cut_house3": (.505, .68), "clanghammer/millhouse": (.56, .74), "frostmoor/storehouse": (.545, .70)}
 
 
-PATCHES = {"puddlebrook/fishmarket": [(.80, 0, .96, .24), (0, .10, .30, .50), (.04, .78, .30, 1), (.84, .74, 1, .9)], "puddlebrook/watermill": [(0, .42, .07, .56), (0, .78, .30, .97), (.66, 0, .8, .06)], "tidewhistle/belltower": [(.08, .365, .21, .44)],
+PATCHES = {"puddlebrook/fishmarket": [(.80, 0, .96, .24), (0, .10, .30, .50), (.04, .78, .30, 1), (.84, .74, 1, .9)], "puddlebrook/watermill": [(0, .42, .1, .6), (0, .78, .30, .97), (.5, .8, .95, 1)], "tidewhistle/belltower": [(.08, .365, .21, .44)],
            "tidewhistle/house_a": [(.955, .5, 1, .62), (.09, .1, .16, .16)], "tidewhistle/house_b": [(.905, .66, 1, .83), (.925, .28, 1, .5)], "tidewhistle/house_c": [(.80, .395, .90, .60), (.90, .30, 1, .42)], "lighthouse/keeper_cottage": [(.895, .29, .96, .50)]}
 SLABS = {"lighthouse/keeper_cottage": [(0, .84, .25, 1)]}  # a corner of blue ground left on
 # where the roof is, as shares of the picture, for the ones whose eaves slope
 ROOFS = {"tidewhistle/reefhut": [(.02, .29), (.59, .10), (.64, .08), (.985, .24), (.985, .29), (.74, .335), (.5, .335), (.345, .39), (.15, .345), (.02, .31)],
          "tidewhistle/house_c": [(.0, .31), (.27, .25), (.29, .185), (.66, .15), (.70, .15), (.88, .25), (.98, .29), (.98, .315), (.5, .365), (.31, .4), (.0, .33)]}
-SIGNS = {"puddlebrook/fishmarket": [(.445, .737, .487, .785), (.632, .733, .712, .80), (.868, .685, .892, .76)]}
 
 
 def _hex(h): return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], np.float32)
@@ -48,11 +47,10 @@ def cut(spec):
         a[..., 3] = ndi.gaussian_filter(ndi.binary_erosion(a[..., 3] > 0, iterations=2).astype(np.float32) * 255, .8)
     for x0, y0, x1, y1 in PATCHES.get(name, ()):  # scraps of white paper the cutting-out missed
         H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; m = (b[..., :3].min(-1) > 196) & (np.ptp(b[..., :3], axis=-1) < 26); b[..., 3][ndi.binary_dilation(m, iterations=2)] = 0
-    for x0, y0, x1, y1 in SIGNS.get(name, ()):  # a plain painted board, not made-up writing
-        H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; b[..., :3] = (226, 200, 152); b[::9, :, :3] = (206, 176, 126)
     for x0, y0, x1, y1 in SLABS.get(name, ()):
         H, W = a.shape[:2]; b = a[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]; m = b[..., 2] > b[..., 0] + 8; b[..., 3][ndi.binary_dilation(m, iterations=2)] = 0
-    if name == "tidewhistle/belltower": a[: int(a.shape[0] * .065)] = 0  # just the dome
+    if name in ("tidewhistle/belltower", "puddlebrook/watermill"): a[: int(a.shape[0] * .065)] = 0  # just the dome; the mill without scraps of its flag
+    if name == "puddlebrook/salthut": H, W = a.shape[:2]; a[: int(H * .229), int(W * .75): int(W * .815)] = 0  # a rope going up from its chimney into empty air
     if name == "tidewhistle/belltower":  # planks behind the bell, where a scrap was cut away
         H, W = a.shape[:2]; y0, y1, x0, x1 = int(.355 * H), int(.45 * H), int(.09 * W), int(.215 * W); b = a[y0:y1, x0:x1]; g = b[..., :3]; odd = (b[..., 3] < 250) | (g[..., 1] > g[..., 0] - 22) & (g.max(-1) > 60)
         m = ndi.binary_dilation(odd, iterations=4); wood = np.array([np.median(r[~k], 0) if (~k).sum() > 4 else (0, 0, 0) for r, k in zip(g, m)]); wood[wood.sum(-1) < 30] = (116, 72, 44); b[m, :3] = np.broadcast_to(wood[:, None], g.shape)[m]; b[m, 3] = 255
@@ -591,6 +589,7 @@ def stallcover(im, d, k, col="6a7488"):  # a market stall under a cloth, tied do
 def ontop(im, k, x, y, what):  # one small thing standing on a table, its foot at x, y
     q = ImageDraw.Draw(im); b = lambda x0, y0, x1, y1, c, r=.03: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.rounded_rectangle(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), int(r * k), fill=255), .6, 1.3, 2)
     o = lambda x0, y0, x1, y1, c: shade(im, ((x + x0) * k - 4, (y + y0) * k - 4, (x + x1) * k + 4, (y + y1) * k + 4), c, lambda m: m.ellipse(((x + x0) * k, (y + y0) * k, (x + x1) * k, (y + y1) * k), fill=255), .6, 1.3, 2)
+    if what == "mugs": return [ontop(im, k, x + i, y, "mug") for i in (-.3, .02, .34)] and None  # three in a row
     if what == "mug": q.arc(((x + .04) * k, (y - .2) * k, (x + .2) * k, (y - .05) * k), 270, 90, fill=INK[:3], width=8); b(-.12, -.24, .1, 0, (206, 92, 62)); o(-.12, -.28, .1, -.18, (92, 58, 40))
     elif what == "pie": o(-.26, -.14, .26, .04, (236, 232, 222)); o(-.2, -.24, .2, -.02, (222, 164, 86)); q.line(((x - .08) * k, (y - .17) * k, (x + .08) * k, (y - .1) * k), fill=(150, 92, 44), width=5)
     elif what == "cog":
@@ -777,7 +776,7 @@ def under(im, raw, city, A, PX, rock, cloud=None):
         m = np.asarray(Image.fromarray(np.pad(big, A, mode="edge").astype(np.uint8) * 255).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
         rk = blur(m, PX * .12) + wob * .05 > .5; up = np.zeros((H, W), np.float32); run = np.full(W, 1e6, np.float32)
         for y in range(H - 1, -1, -1): run = np.where(rk[y], run + 1, 0); up[y] = run
-        tall = city["rise"] * PX * (1 + wob * .16); face = (up > 0) & (up < tall); t = np.clip(up / tall, 0, 1)[..., None]
+        tall = city["rise"] * PX * (1 + wob * city.get("crag", .16)); face = (up > 0) & (up < tall); t = np.clip(up / tall, 0, 1)[..., None]
         streak = np.asarray(Image.fromarray(ndi.gaussian_filter(r.standard_normal((H // 8, W // 2)), (PX / 16, 1.3)).astype(np.float32)).resize((W, H), Image.BILINEAR)); streak = streak / streak.std() * 11
         wall = np.array(city.get("wallcolour", [118, 104, 94])) * (.55 + .55 * t) + (streak + np.sin(up / PX * 7 + wob * 2) * 6)[..., None]; lip = np.exp(-np.abs(tall - up) / (PX * .05))[..., None] * (rk[..., None])
         a = np.where(face[..., None], a * .25 + wall * .75, a) + lip * 38; near = ndi.distance_transform_edt(~rk) / PX; a *= np.where(rk, 1, 1 - .42 * np.exp(-near * 3.2))[..., None]

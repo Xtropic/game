@@ -780,6 +780,7 @@
   "g29": "Rest at the tea shop.",
   "g30": "Light the old lighthouse lamp (the tower, top left).",
   "g31": "Kade's sky-boat is at the jetty. Time for a visit home.",
+  "g32?glNeedle": "The needle is broken. There's a little girl by the swing, south of the well.",
   "g32": "Greyford has gone grey. Find out why.",
   "g33": "Look through the map room shelves, top of the tower.",
   "g34": "Fly to Clanghammer and get the great engine going.",
@@ -1964,6 +1965,10 @@
    ]
   },
   "g32": {
+   "gl-greyvillage?glNeedle": [
+    14,
+    12
+   ],
    "gl-greyvillage": [
     11,
     8
@@ -2977,7 +2982,7 @@
     11
    ],
    "gl-lighthouse?!glDadTour": [
-    17,
+    18,
     12
    ],
    "gl-lighthouse": [
@@ -3285,7 +3290,7 @@
   },
   "g95": {
    "gl-gloam": [
-    30,
+    29,
     11
    ],
    "gl-clanghammer": [
@@ -3379,8 +3384,8 @@
     17
    ],
    "gl-puddlebrook": [
-    16,
-    10
+    18,
+    13
    ],
    "gl-clanghammer": [
     0,
@@ -4233,17 +4238,16 @@
     "stage": [
      "g24",
      "g25",
-     "g26",
-     "g27"
+     "g26"
     ]
    }
   },
   {
    "id": "kade-clash",
    "map": "gl-arena",
-   "x": 12,
+   "x": 15,
    "y": 13,
-   "look": "kade",
+   "look": "glint",
    "talk": [
     {
      "say": "kade",
@@ -4252,7 +4256,84 @@
    ],
    "when": {
     "stage": "g27",
-    "not": "glClashDone"
+    "not": "glPipGone"
+   },
+   "name": "Kade and Pip"
+  },
+  {
+   "id": "kade-alone",
+   "map": "gl-arena",
+   "x": 12,
+   "y": 13,
+   "look": "kade",
+   "talk": [
+    {
+     "say": "",
+     "text": "Kade keeps looking round the empty stands."
+    }
+   ],
+   "when": {
+    "stage": "g27",
+    "flag": "glKadeAlone",
+    "not": "glClashNight"
+   }
+  },
+  {
+   "id": "kade-fire",
+   "map": "gl-arena",
+   "x": 7,
+   "y": 9,
+   "look": "kade",
+   "talk": [
+    {
+     "say": "",
+     "text": "Kade keeps looking round the empty stands."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g27",
+     "g29"
+    ],
+    "flag": "glClashNight"
+   }
+  },
+  {
+   "id": "nan-dome",
+   "map": "gl-arena",
+   "x": 10,
+   "y": 9,
+   "look": "nan",
+   "talk": [
+    {
+     "say": "",
+     "text": "Nan is looking at her hands."
+    }
+   ],
+   "when": {
+    "stage": "g27",
+    "flag": "glNanDome",
+    "not": "glClashNight"
+   }
+  },
+  {
+   "id": "nan-fire",
+   "map": "gl-arena",
+   "x": 9,
+   "y": 12,
+   "look": "nan",
+   "talk": [
+    {
+     "say": "",
+     "text": "Nan is looking at her hands."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g27",
+     "g29"
+    ],
+    "flag": "glClashNight"
    }
   },
   {
@@ -5113,7 +5194,7 @@
   {
    "id": "hetty",
    "map": "gl-greyvillage",
-   "x": 15,
+   "x": 14,
    "y": 12,
    "look": "hetty",
    "talk": [
@@ -7023,7 +7104,7 @@
   {
    "id": "dad-lh",
    "map": "gl-lighthouse",
-   "x": 17,
+   "x": 18,
    "y": 12,
    "look": "dad",
    "talk": [
@@ -7143,7 +7224,7 @@
   {
    "id": "gloam-grey2",
    "map": "gl-gloam",
-   "x": 15,
+   "x": 13,
    "y": 12,
    "look": "kid",
    "talk": [
@@ -7262,8 +7343,8 @@
   {
    "id": "bertram-ln2",
    "map": "gl-puddlebrook",
-   "x": 16,
-   "y": 10,
+   "x": 18,
+   "y": 13,
    "look": "bertram",
    "talk": [
     {
@@ -12168,7 +12249,7 @@
   {
    "id": "hb-pottle",
    "map": "gl-harbour",
-   "x": 7,
+   "x": 6,
    "y": 15,
    "look": "pottle",
    "talk": [
@@ -12651,7 +12732,7 @@
   {
    "id": "haldis",
    "map": "gl-skyreef",
-   "x": 15,
+   "x": 17,
    "y": 8,
    "look": "rc-haldis",
    "talk": [
@@ -13556,7 +13637,7 @@
    "map": "gl-in-mill",
    "x": 3,
    "y": 4,
-   "look": "riveter",
+   "look": "th-painter",
    "talk": [
     {
      "run": "inMill"
@@ -14000,7 +14081,7 @@
   {
    "id": "in-windman",
    "map": "gl-in-windtower",
-   "x": 4,
+   "x": 5,
    "y": 2,
    "look": "rc-kaveh",
    "talk": [
@@ -96654,7 +96735,7 @@
   {
    "id": "q-moss-find",
    "map": "gl-skyreef",
-   "x": 19,
+   "x": 20,
    "y": 8,
    "look": "glint",
    "talk": [
@@ -97476,8 +97557,8 @@
   {
    "id": "q-gale-6",
    "map": "gl-lighthouse",
-   "x": 26,
-   "y": 11,
+   "x": 15,
+   "y": 15,
    "look": "rc-gale",
    "talk": [
     {
@@ -97530,7 +97611,7 @@
   {
    "id": "q-gale-7",
    "map": "gl-lighthouse",
-   "x": 16,
+   "x": 24,
    "y": 9,
    "look": "rc-gale",
    "talk": [
@@ -97805,8 +97886,8 @@
   {
    "id": "q-fenwick-13",
    "map": "gl-lighthouse",
-   "x": 15,
-   "y": 13,
+   "x": 26,
+   "y": 11,
    "look": "rc-fenwick",
    "talk": [
     {
@@ -97838,8 +97919,8 @@
   {
    "id": "q-tam-14",
    "map": "gl-lighthouse",
-   "x": 5,
-   "y": 9,
+   "x": 13,
+   "y": 6,
    "look": "rc-tam",
    "talk": [
     {
@@ -97871,8 +97952,8 @@
   {
    "id": "q-bertram-15",
    "map": "gl-puddlebrook",
-   "x": 12,
-   "y": 6,
+   "x": 18,
+   "y": 13,
    "look": "rc-bertram",
    "talk": [
     {
@@ -98176,7 +98257,7 @@
   {
    "id": "hq-b-kennel",
    "map": "gl-lighthouse",
-   "x": 6,
+   "x": 5,
    "y": 13,
    "look": "glint",
    "talk": [
@@ -98282,7 +98363,7 @@
   {
    "id": "hq-b-hall",
    "map": "gl-lighthouse",
-   "x": 13,
+   "x": 14,
    "y": 14,
    "look": "glint",
    "talk": [
@@ -100780,6 +100861,19 @@
   {
    "map": "gl-puddlebrook",
    "at": [
+    5,
+    17
+   ],
+   "do": [
+    {
+     "say": "",
+     "text": "Locked. Through the letterbox: a cat, asleep on the mat, not getting up for anybody."
+    }
+   ]
+  },
+  {
+   "map": "gl-puddlebrook",
+   "at": [
     31,
     12
    ],
@@ -101077,7 +101171,7 @@
   {
    "map": "gl-lighthouse",
    "at": [
-    12,
+    13,
     5
    ],
    "do": [
@@ -101848,7 +101942,7 @@
   {
    "map": "gl-gloam",
    "at": [
-    30,
+    29,
     10
    ],
    "do": [
@@ -102560,7 +102654,7 @@
   {
    "map": "gl-puddlebrook",
    "at": [
-    5,
+    7,
     5
    ],
    "do": [
@@ -102584,7 +102678,7 @@
     {
      "goto": {
       "map": "gl-puddlebrook",
-      "x": 5,
+      "x": 7,
       "y": 6,
       "facing": "down"
      }
@@ -102798,7 +102892,7 @@
   {
    "map": "gl-harbour",
    "at": [
-    23,
+    25,
     4
    ],
    "do": [
@@ -102822,7 +102916,7 @@
     {
      "goto": {
       "map": "gl-harbour",
-      "x": 23,
+      "x": 25,
       "y": 5,
       "facing": "down"
      }
@@ -102832,7 +102926,7 @@
   {
    "map": "gl-brookside",
    "at": [
-    18,
+    20,
     5
    ],
    "do": [
@@ -102856,7 +102950,7 @@
     {
      "goto": {
       "map": "gl-brookside",
-      "x": 18,
+      "x": 20,
       "y": 6,
       "facing": "down"
      }
@@ -102866,7 +102960,7 @@
   {
    "map": "gl-brookside",
    "at": [
-    7,
+    8,
     6
    ],
    "do": [
@@ -102890,7 +102984,7 @@
     {
      "goto": {
       "map": "gl-brookside",
-      "x": 7,
+      "x": 8,
       "y": 7,
       "facing": "down"
      }
@@ -103070,7 +103164,7 @@
   {
    "map": "gl-greyvillage",
    "at": [
-    5,
+    6,
     4
    ],
    "do": [
@@ -103094,7 +103188,7 @@
     {
      "goto": {
       "map": "gl-greyvillage",
-      "x": 5,
+      "x": 6,
       "y": 5,
       "facing": "down"
      }
@@ -103104,7 +103198,7 @@
   {
    "map": "gl-greyvillage",
    "at": [
-    17,
+    18,
     4
    ],
    "do": [
@@ -103128,7 +103222,7 @@
     {
      "goto": {
       "map": "gl-greyvillage",
-      "x": 17,
+      "x": 18,
       "y": 5,
       "facing": "down"
      }
@@ -103138,7 +103232,7 @@
   {
    "map": "gl-greyvillage",
    "at": [
-    5,
+    6,
     12
    ],
    "do": [
@@ -103162,7 +103256,7 @@
     {
      "goto": {
       "map": "gl-greyvillage",
-      "x": 5,
+      "x": 6,
       "y": 13,
       "facing": "down"
      }
@@ -103172,7 +103266,7 @@
   {
    "map": "gl-greyvillage",
    "at": [
-    17,
+    18,
     12
    ],
    "do": [
@@ -103196,7 +103290,7 @@
     {
      "goto": {
       "map": "gl-greyvillage",
-      "x": 17,
+      "x": 18,
       "y": 13,
       "facing": "down"
      }
@@ -103274,7 +103368,7 @@
   {
    "map": "gl-mangroves",
    "at": [
-    27,
+    28,
     9
    ],
    "do": [
@@ -103298,7 +103392,7 @@
     {
      "goto": {
       "map": "gl-mangroves",
-      "x": 27,
+      "x": 28,
       "y": 10,
       "facing": "down"
      }
@@ -125613,16 +125707,6 @@
    ]
   },
   {
-   "map": "gl-tidewhistle",
-   "tile": "stonewall",
-   "do": [
-    {
-     "say": "",
-     "text": "The grey ship's hull, cold and smooth, humming faintly."
-    }
-   ]
-  },
-  {
    "map": "gl-emberglen",
    "tile": "boiler",
    "do": [
@@ -125867,6 +125951,16 @@
     {
      "say": "",
      "text": "An empty cage."
+    }
+   ]
+  },
+  {
+   "map": "gl-frozenlake",
+   "tile": "tent",
+   "do": [
+    {
+     "say": "",
+     "text": "A round felt tent, warm as toast inside. Everybody who lives here is out on the ice."
     }
    ]
   },
@@ -129716,6 +129810,11 @@
      {
       "say": "",
       "text": "Daddy vaults the barrier, scoops Jude up under one arm like a rugby ball, and runs."
+     },
+     {
+      "set": {
+       "glJudeSafe": true
+      }
      }
     ]
    },
@@ -129799,6 +129898,11 @@
     "text": "And a very small old lady with a flask of tea walks out into the middle of the arena, and puts it down carefully on the sand."
    },
    {
+    "set": {
+     "glNanDome": true
+    }
+   },
+   {
     "say": "nan",
     "text": "\"Not today, thank you.\""
    },
@@ -129820,7 +129924,8 @@
    },
    {
     "set": {
-     "light": "dusk"
+     "light": "dusk",
+     "glPipGone": true
     }
    },
    {
@@ -129844,6 +129949,11 @@
     "text": "And when Kade comes running back across the empty arena, he's alone."
    },
    {
+    "set": {
+     "glKadeAlone": true
+    }
+   },
+   {
     "say": "kade",
     "text": "\"Pip. I can't find Pip. She was right behind me. She was RIGHT behind me.\""
    },
@@ -129863,7 +129973,8 @@
    },
    {
     "set": {
-     "light": "night"
+     "light": "night",
+     "glClashNight": true
     }
    },
    {
@@ -129965,7 +130076,8 @@
    },
    {
     "set": {
-     "light": "day"
+     "light": "day",
+     "glClashNight": false
     }
    },
    {
@@ -130948,6 +131060,11 @@
         "sfx": "crack"
        },
        {
+        "set": {
+         "glNeedle": true
+        }
+       },
+       {
         "say": "",
         "text": "The needle cracks right down the middle."
        },
@@ -130989,7 +131106,6 @@
        },
        {
         "set": {
-         "glNeedle": true,
          "glJournalPage": true
         }
        },
@@ -134090,8 +134206,8 @@
    {
     "goto": {
      "map": "gl-tidewhistle",
-     "x": 16,
-     "y": 8,
+     "x": 27,
+     "y": 12,
      "facing": "down"
     }
    },

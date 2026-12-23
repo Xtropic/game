@@ -176,7 +176,7 @@ def add(G):
     S["springTide"] = [
         fade("Midnight. The spring tide."),
         sett(light="night"),
-        goto(TW, 16, 8, "down"),
+        goto(TW, 27, 12, "down"),
         mood("tension"),
         n("The full moon is huge over the sea. The water climbs the stilts, and climbs, and climbs."),
         n("Then, with a groan like a whale waking up, the whole shell shifts. It lifts off the reef. Tidewhistle is floating."),
@@ -276,7 +276,6 @@ def add(G):
         {"map": TW, "tile": "flag", "do": [run("tideClock")]},
         {"map": TW, "tile": "stall", "do": [iff({"stage": "g41", "not": "chair.clatter"}, [run("clatterHunt")], [n("Bells of every size, all tinkling in the breeze.")])]},
         {"map": TW, "tile": "crate", "do": [n("Ballast stones, heavy as anything.")]},
-        {"map": TW, "tile": "stonewall", "do": [n("The grey ship's hull, cold and smooth, humming faintly.")]},
     ])
     zones.extend([
         {"map": BH, "area": [4, 5, 8, 6], "when": {"stage": "g43"}, "do": [run("bell")]},
@@ -292,7 +291,7 @@ def add(G):
             "intro": ["Lieutenant Grisle and his troopers guard the drained bell."],
             "won": "The bell is free", "lost": "Thrown out of the tower",
             "units": [LEE_U2, CHARLEE_U,
-                      unit("grisle", "Lieutenant Grisle", "scout", "foe", "front", [182, 104], ["baton", "gl.drain"], cast="warden", hp=70, level=7, shield=True),
+                      unit("grisle", "Lieutenant Grisle", "grisle", "foe", "front", [182, 104], ["baton", "gl.drain"], cast="warden", hp=70, level=7, shield=True),
                       unit("bt1", "Armada trooper", "scout", "foe", "front", [160, 124], ["baton"], cast="warden", hp=32, level=6),
                       unit("bt2", "Armada trooper", "scout", "foe", "back", [222, 100], ["baton"], cast="warden", hp=30, level=6, shield=True)],
         },

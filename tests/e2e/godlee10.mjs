@@ -12,7 +12,7 @@ await play("godlee10", async ({ fail, shot, state, flags, tap, read, choose, go,
   await go(7, 7, "up"); await fight("gl-umbrax-k"); await choose(0);
   await expect("the second Lantern Night", (s) => s.map === "gl-puddlebrook" && s.stage === "g108");
   await shot("lanterns");
-  await talk(15, 10, "right"); // Bertram, beside the rebuilt well
+  await talk(17, 13, "right"); // Bertram, out in front of the rebuilt well
   await talk(13, 16, "down");
   const f = await flags();
   if (!f.glFinale || !f.glEndSpark || !f.glKadeWith) fail("finale flags missing: " + JSON.stringify({ finale: f.glFinale, spark: f.glEndSpark, kade: f.glKadeWith }));
