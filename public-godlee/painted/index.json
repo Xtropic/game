@@ -4590,8 +4590,8 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     1627,
-     0,
+     1782,
+     424,
      96,
      49
     ]
@@ -4601,7 +4601,7 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     436,
+     755,
      0,
      387,
      420
@@ -4612,7 +4612,7 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     825,
+     1144,
      0,
      392,
      420
@@ -4642,8 +4642,8 @@
     "file": "hq-folk.webp",
     "h": 1.9,
     "r": [
-     1219,
-     0,
+     1178,
+     424,
      102,
      320
     ]
@@ -4652,8 +4652,8 @@
     "file": "hq-folk.webp",
     "h": 1.85,
     "r": [
-     1323,
-     0,
+     1282,
+     424,
      153,
      320
     ]
@@ -4663,8 +4663,8 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     1478,
-     0,
+     1633,
+     424,
      59,
      76
     ]
@@ -4674,10 +4674,96 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     1539,
-     0,
+     1694,
+     424,
      86,
      52
+    ]
+   },
+   "inc-marnie": {
+    "file": "hq-folk.webp",
+    "h": 1.8,
+    "r": [
+     436,
+     0,
+     157,
+     422
+    ]
+   },
+   "inc-minnow": {
+    "file": "hq-folk.webp",
+    "h": 1.2,
+    "r": [
+     595,
+     0,
+     158,
+     422
+    ]
+   },
+   "inc-out1": {
+    "h": 1.0,
+    "still": true,
+    "file": "hq-folk.webp",
+    "r": [
+     1437,
+     424,
+     96,
+     120
+    ]
+   },
+   "inc-out2": {
+    "h": 1.0,
+    "still": true,
+    "file": "hq-folk.webp",
+    "r": [
+     1538,
+     0,
+     417,
+     420
+    ]
+   },
+   "inc-out3": {
+    "h": 0.95,
+    "still": true,
+    "file": "hq-folk.webp",
+    "r": [
+     0,
+     424,
+     364,
+     420
+    ]
+   },
+   "inc-out4": {
+    "h": 1.0,
+    "still": true,
+    "file": "hq-folk.webp",
+    "r": [
+     366,
+     424,
+     410,
+     420
+    ]
+   },
+   "inc-out5": {
+    "h": 1.25,
+    "still": true,
+    "file": "hq-folk.webp",
+    "r": [
+     778,
+     424,
+     398,
+     420
+    ]
+   },
+   "inc-sign": {
+    "h": 1.0,
+    "still": true,
+    "file": "hq-folk.webp",
+    "r": [
+     1535,
+     424,
+     96,
+     105
     ]
    }
   }

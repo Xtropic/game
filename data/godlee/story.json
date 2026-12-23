@@ -746,6 +746,8 @@
   "perrin": "Perrin",
   "hobday": "Hobday",
   "reddaway": "Mrs Reddaway",
+  "marnie": "Marnie Fudge",
+  "minnow": "Minnow",
   "bodge": "Foreman Bodge",
   "pasang": "Elder Pasang",
   "farrokh": "Farrokh the merchant",
@@ -102520,6 +102522,1291 @@
    "name": "Writing on the rock"
   },
   {
+   "id": "inc-out1",
+   "map": "gl-lighthouse",
+   "x": 11,
+   "y": 13,
+   "look": "inc-out1",
+   "talk": [
+    {
+     "say": "",
+     "text": "Got it! Under the flower pot there's a mossy newt. It looks at Lee, looks at the pot, and pulls the pot back down."
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "set": {
+      "inc.escape.out1": true
+     }
+    },
+    {
+     "add": {
+      "inc.escape.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.escape.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.escape.n": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "inc.escape.n": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "inc.escape.n": 5
+            }
+           },
+           "then": [
+            {
+             "set": {
+              "quest.inc-escape.2": true
+             }
+            },
+            {
+             "toast": "All 5 are home. Go and see Marnie, by the kennel."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Critters home: 4 of 5"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Critters home: 3 of 5"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Critters home: 2 of 5"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Critters home: 1 of 5"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end",
+     "inc.escape.out1"
+    ]
+   },
+   "name": "A flower pot, running",
+   "flee": [
+    7,
+    11,
+    15,
+    15
+   ]
+  },
+  {
+   "id": "inc-out2",
+   "map": "gl-in-hq-cottage",
+   "x": 6,
+   "y": 5,
+   "look": "inc-out2",
+   "talk": [
+    {
+     "say": "",
+     "text": "A sootwing is asleep on Nan's rug, on its back, with its feet to the fire. It's a chimney bird. It must think that this is a hotel."
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "set": {
+      "inc.escape.out2": true
+     }
+    },
+    {
+     "add": {
+      "inc.escape.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.escape.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.escape.n": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "inc.escape.n": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "inc.escape.n": 5
+            }
+           },
+           "then": [
+            {
+             "set": {
+              "quest.inc-escape.2": true
+             }
+            },
+            {
+             "toast": "All 5 are home. Go and see Marnie, by the kennel."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Critters home: 4 of 5"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Critters home: 3 of 5"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Critters home: 2 of 5"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Critters home: 1 of 5"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end",
+     "inc.escape.out2"
+    ]
+   },
+   "name": "Somebody on Nan's rug"
+  },
+  {
+   "id": "inc-out3",
+   "map": "gl-in-hq-cellar",
+   "x": 4,
+   "y": 2,
+   "look": "inc-out3",
+   "talk": [
+    {
+     "say": "",
+     "text": "Two round eyes in the dark. It's a coal beetle, covered in cobwebs, and extremely proud of every one."
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "set": {
+      "inc.escape.out3": true
+     }
+    },
+    {
+     "add": {
+      "inc.escape.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.escape.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.escape.n": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "inc.escape.n": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "inc.escape.n": 5
+            }
+           },
+           "then": [
+            {
+             "set": {
+              "quest.inc-escape.2": true
+             }
+            },
+            {
+             "toast": "All 5 are home. Go and see Marnie, by the kennel."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Critters home: 4 of 5"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Critters home: 3 of 5"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Critters home: 2 of 5"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Critters home: 1 of 5"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end",
+     "inc.escape.out3"
+    ]
+   },
+   "name": "Something in the dark"
+  },
+  {
+   "id": "inc-out4",
+   "map": "gl-hq-cove",
+   "x": 9,
+   "y": 10,
+   "look": "inc-out4",
+   "talk": [
+    {
+     "say": "",
+     "text": "A tide newt is sitting by the rowing boat, waiting for somebody to row it. By the look of it, it has been waiting for some time."
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "set": {
+      "inc.escape.out4": true
+     }
+    },
+    {
+     "add": {
+      "inc.escape.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.escape.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.escape.n": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "inc.escape.n": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "inc.escape.n": 5
+            }
+           },
+           "then": [
+            {
+             "set": {
+              "quest.inc-escape.2": true
+             }
+            },
+            {
+             "toast": "All 5 are home. Go and see Marnie, by the kennel."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Critters home: 4 of 5"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Critters home: 3 of 5"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Critters home: 2 of 5"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Critters home: 1 of 5"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end",
+     "inc.escape.out4"
+    ]
+   },
+   "name": "Somebody by the boat"
+  },
+  {
+   "id": "inc-out5",
+   "map": "gl-lighthouse",
+   "x": 17,
+   "y": 5,
+   "look": "inc-out5",
+   "talk": [
+    {
+     "say": "",
+     "text": "The loftbuck has eaten half the flower bed. It's starting on the little sign that says DO NOT EAT."
+    },
+    {
+     "sfx": "hop"
+    },
+    {
+     "set": {
+      "inc.escape.out5": true
+     }
+    },
+    {
+     "add": {
+      "inc.escape.n": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.escape.n": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "inc.escape.n": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "inc.escape.n": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "inc.escape.n": 5
+            }
+           },
+           "then": [
+            {
+             "set": {
+              "quest.inc-escape.2": true
+             }
+            },
+            {
+             "toast": "All 5 are home. Go and see Marnie, by the kennel."
+            }
+           ],
+           "else": [
+            {
+             "toast": "Critters home: 4 of 5"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Critters home: 3 of 5"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Critters home: 2 of 5"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Critters home: 1 of 5"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end",
+     "inc.escape.out5"
+    ]
+   },
+   "name": "Something in the flowers"
+  },
+  {
+   "id": "inc-marnie",
+   "map": "gl-lighthouse",
+   "x": 7,
+   "y": 14,
+   "look": "inc-marnie",
+   "talk": [
+    {
+     "run": "inc.escape.marnie"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end"
+    ]
+   },
+   "name": "Marnie Fudge"
+  },
+  {
+   "id": "inc-minnow",
+   "map": "gl-lighthouse",
+   "x": 9,
+   "y": 14,
+   "look": "inc-minnow",
+   "talk": [
+    {
+     "if": {
+      "flag": "quest.inc-escape.2"
+     },
+     "then": [
+      {
+       "say": "minnow",
+       "text": "\"Um. I think Marnie wants to ask us something.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "minnow",
+       "text": "\"I don't know who left it open. It could have been anybody. Anybody who likes sandwiches.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1"
+    ],
+    "not": [
+     "quest.inc-escape.end"
+    ]
+   },
+   "name": "Minnow"
+  },
+  {
+   "id": "inc-sign",
+   "map": "gl-lighthouse",
+   "x": 7,
+   "y": 13,
+   "look": "inc-sign",
+   "talk": [
+    {
+     "if": {
+      "flag": "inc.escape.owned"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "SHUT THIS DOOR. I MEAN ME. SIGNED, MINNOW, ASSISTANT KEEPER."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.escape.told"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "SHUT THIS DOOR. THIS MEANS LEE. The last word has been crossed out, and MINNOW is written in, very neatly."
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "SHUT THIS DOOR. THIS MEANS LEE."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.end"
+    ]
+   },
+   "name": "A sign by the kennel"
+  },
+  {
+   "id": "inc-marnie-in",
+   "map": "gl-in-hq-kennel",
+   "x": 8,
+   "y": 3,
+   "look": "inc-marnie",
+   "talk": [
+    {
+     "if": {
+      "flag": "inc.escape.covered",
+      "not": "inc.escape.told"
+     },
+     "then": [
+      {
+       "say": "marnie",
+       "text": "\"I've known who it was since the sandwich. I'm just waiting to be told.\""
+      }
+     ],
+     "else": [
+      {
+       "say": "marnie",
+       "text": "\"I've got a helper who checks the door nine times. I timed her. We'd have been quicker to brick it up.\""
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.end"
+    ]
+   },
+   "name": "Marnie Fudge"
+  },
+  {
+   "id": "inc-minnow-in",
+   "map": "gl-in-hq-kennel",
+   "x": 7,
+   "y": 6,
+   "look": "inc-minnow",
+   "talk": [
+    {
+     "if": {
+      "stage": [
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "inc.escape.before"
+     },
+     "then": [
+      {
+       "set": {
+        "inc.escape.told": true
+       }
+      },
+      {
+       "say": "minnow",
+       "text": "\"When the lamp went out, not one of them ran. I'd shut the door. I sat with my back against it all night, just in case.\""
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "inc.escape.covered"
+       },
+       "then": [
+        {
+         "if": {
+          "flag": "inc.escape.later"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "inc.escape.told"
+           },
+           "then": [
+            {
+             "say": "minnow",
+             "text": "\"I've still got five Saturdays to go. It's fine. I like Saturdays.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "minnow",
+             "text": "\"I told her. It was me, not you. I couldn't eat my sandwiches. So I've got your Saturdays now, and this is to say thank you.\""
+            },
+            {
+             "set": {
+              "inc.escape.told": true
+             }
+            },
+            {
+             "add": {
+              "have.gingerbrew": 1
+             }
+            },
+            {
+             "toast": "Found: Hot ginger brew"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "minnow",
+           "text": "\"I keep thinking about it. I'm all right. I'm just thinking about it.\""
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "flag": "inc.escape.later"
+         },
+         "then": [
+          {
+           "say": "minnow",
+           "text": "\"I'm Assistant Keeper now! There's a badge. I made the badge.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "minnow",
+           "text": "\"My legs were like jelly. But then it was over. It's much worse before than after, isn't it?\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.end"
+    ]
+   },
+   "name": "Minnow"
+  },
+  {
    "id": "rift-bodge",
    "map": "gl-lighthouse",
    "x": 5,
@@ -129110,7 +130397,50 @@
                    "toast": "Go down the trapdoor in the lamp room, to the cove."
                   }
                  ],
-                 "else": []
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "hq.kennel1"
+                    ],
+                    "not": [
+                     "quest.inc-escape.1"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-escape.1": true,
+                      "inc.on": true
+                     }
+                    },
+                    {
+                     "mark": "inc.last"
+                    },
+                    {
+                     "sfx": "hop"
+                    },
+                    {
+                     "look": {
+                      "x": 6,
+                      "y": 13
+                     }
+                    },
+                    {
+                     "say": "",
+                     "text": "The kennel door is wide open. The kennel door is never open."
+                    },
+                    {
+                     "say": "",
+                     "text": "Something small and round goes past at great speed, wearing a flower pot."
+                    },
+                    {
+                     "toast": "The critters are out! Marnie is outside the kennel."
+                    }
+                   ],
+                   "else": []
+                  }
+                 ]
                 }
                ]
               }
@@ -129232,7 +130562,50 @@
                    "toast": "Go down the trapdoor in the lamp room, to the cove."
                   }
                  ],
-                 "else": []
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "hq.kennel1"
+                    ],
+                    "not": [
+                     "quest.inc-escape.1"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-escape.1": true,
+                      "inc.on": true
+                     }
+                    },
+                    {
+                     "mark": "inc.last"
+                    },
+                    {
+                     "sfx": "hop"
+                    },
+                    {
+                     "look": {
+                      "x": 6,
+                      "y": 13
+                     }
+                    },
+                    {
+                     "say": "",
+                     "text": "The kennel door is wide open. The kennel door is never open."
+                    },
+                    {
+                     "say": "",
+                     "text": "Something small and round goes past at great speed, wearing a flower pot."
+                    },
+                    {
+                     "toast": "The critters are out! Marnie is outside the kennel."
+                    }
+                   ],
+                   "else": []
+                  }
+                 ]
                 }
                ]
               }
@@ -129384,7 +130757,50 @@
                    "toast": "Go down the trapdoor in the lamp room, to the cove."
                   }
                  ],
-                 "else": []
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "hq.kennel1"
+                    ],
+                    "not": [
+                     "quest.inc-escape.1"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-escape.1": true,
+                      "inc.on": true
+                     }
+                    },
+                    {
+                     "mark": "inc.last"
+                    },
+                    {
+                     "sfx": "hop"
+                    },
+                    {
+                     "look": {
+                      "x": 6,
+                      "y": 13
+                     }
+                    },
+                    {
+                     "say": "",
+                     "text": "The kennel door is wide open. The kennel door is never open."
+                    },
+                    {
+                     "say": "",
+                     "text": "Something small and round goes past at great speed, wearing a flower pot."
+                    },
+                    {
+                     "toast": "The critters are out! Marnie is outside the kennel."
+                    }
+                   ],
+                   "else": []
+                  }
+                 ]
                 }
                ]
               }
@@ -129455,7 +130871,50 @@
               "not": "riftScene.cloudspire"
              },
              "then": [],
-             "else": []
+             "else": [
+              {
+               "if": {
+                "flag": [
+                 "hq.kennel1"
+                ],
+                "not": [
+                 "quest.inc-escape.1"
+                ]
+               },
+               "then": [
+                {
+                 "set": {
+                  "quest.inc-escape.1": true,
+                  "inc.on": true
+                 }
+                },
+                {
+                 "mark": "inc.last"
+                },
+                {
+                 "sfx": "hop"
+                },
+                {
+                 "look": {
+                  "x": 6,
+                  "y": 13
+                 }
+                },
+                {
+                 "say": "",
+                 "text": "The kennel door is wide open. The kennel door is never open."
+                },
+                {
+                 "say": "",
+                 "text": "Something small and round goes past at great speed, wearing a flower pot."
+                },
+                {
+                 "toast": "The critters are out! Marnie is outside the kennel."
+                }
+               ],
+               "else": []
+              }
+             ]
             }
            ]
           }
@@ -129557,6 +131016,102 @@
       {
        "set": {
         "inc.perrin.later": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "quest.inc-escape.end",
+    "not": "inc.escape.later"
+   },
+   "do": [
+    {
+     "if": {
+      "sameStage": "inc.escape.at"
+     },
+     "then": [
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "inc.escape.later": true
+         }
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "inc.escape.later": true
        }
       }
      ]
@@ -158899,6 +160454,243 @@
         "toast": "Two people are talking about it, up on the headland."
        }
       ]
+     }
+    ]
+   }
+  ],
+  "inc.escape.ask": [
+   {
+    "choose": "What does Lee say?",
+    "options": [
+     {
+      "label": "\"It was me. Sorry, Marnie.\"",
+      "do": [
+       {
+        "say": "marnie",
+        "text": "\"YOU? With your own hands? Well, well. Then you'll muck out the kennel, like anybody else would.\""
+       },
+       {
+        "fade": "An hour later, Lee knows a great deal more about straw."
+       },
+       {
+        "say": "minnow",
+        "text": "\"You didn't have to do that. Nobody's ever done that.\""
+       },
+       {
+        "set": {
+         "inc.escape": "covered",
+         "inc.escape.covered": true,
+         "quest.inc-escape.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.escape.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.escape.before": true
+          }
+         }
+        ]
+       },
+       {
+        "say": "",
+        "text": "She gives Lee the other half of the sandwich. It's cheese. It's a very good sandwich."
+       },
+       {
+        "add": {
+         "have.pasty": 1
+        }
+       },
+       {
+        "toast": "Found: Yard pasty"
+       }
+      ]
+     },
+     {
+      "label": "Say nothing, and look at Minnow",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "",
+        "text": "Nobody says anything. The sandwich gets smaller. Then it stops."
+       },
+       {
+        "say": "minnow",
+        "text": "\"It was me. I went to make a sandwich. I forgot the door, and then I was too frightened to say.\""
+       },
+       {
+        "say": "marnie",
+        "text": "\"Thank you. That's a harder thing to catch than a newt. You're still mucking out.\""
+       },
+       {
+        "say": "minnow",
+        "text": "\"I know.\""
+       },
+       {
+        "set": {
+         "inc.escape": "owned",
+         "inc.escape.owned": true,
+         "quest.inc-escape.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.escape.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.escape.before": true
+          }
+         }
+        ]
+       },
+       {
+        "say": "marnie",
+        "text": "\"And you, Lee. That was well herded. These are for you.\""
+       },
+       {
+        "add": {
+         "have.pasty": 1
+        }
+       },
+       {
+        "add": {
+         "have.salve": 1
+        }
+       },
+       {
+        "toast": "Found: Yard pasty and Honey salve"
+       }
+      ]
+     },
+     {
+      "label": "Blame the newt in the flower pot",
+      "do": [
+       {
+        "say": "marnie",
+        "text": "\"That newt can't reach the latch. I've seen it try. Have another go.\""
+       },
+       {
+        "run": "inc.escape.ask"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "inc.escape.marnie": [
+   {
+    "if": {
+     "flag": "quest.inc-escape.2"
+    },
+    "then": [
+     {
+      "say": "marnie",
+      "text": "\"All five, and the flower pot! Right. Now then. Which of you left my door open?\""
+     },
+     {
+      "say": "",
+      "text": "Minnow goes very pink. She's holding half a sandwich. She looks at Lee."
+     },
+     {
+      "run": "inc.escape.ask"
+     }
+    ],
+    "else": [
+     {
+      "say": "marnie",
+      "text": "\"They're OUT! All five of my lodgers! They're not lost, they're only being silly. There's nowhere for them to go but here.\""
+     },
+     {
+      "say": "marnie",
+      "text": "\"Two on the headland. The rest like it warm, or dark, or wet, so try Nan's fire, the cellar and the cove.\""
+     },
+     {
+      "toast": "Find the five critters. They're in no danger at all."
      }
     ]
    }

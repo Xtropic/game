@@ -91,7 +91,43 @@ def washed(I):
     I.person("chalk", COVE, 5, 7, "Writing on the rock", [n("Chalked on the rock, above the tide line: A FISHING BOAT IS TAKING ME HOME. THANK YOU FOR LEAVING THE LAMP ON.")], I.when("inc.perrin.gone"), "glint")
 
 
-ALL = [washed]
+FOLK.update({"inc-marnie": dict(of="hg-tuppence", hue=150), "inc-minnow": dict(of="ch-girl", hue=-110), "inc-out1": dict(made="pottednewt", h=1.0), "inc-out2": dict(src=BATTLE + "sootwing.webp", h=1.0, still=True), "inc-out3": dict(src=BATTLE + "coal-beetle.webp", h=.95, still=True),
+                 "inc-out4": dict(src=BATTLE + "tide-newt.webp", h=1.0, still=True), "inc-out5": dict(src=BATTLE + "loftbuck.webp", h=1.25, still=True), "inc-sign": dict(made="doorsign", h=1.0)})
+def escape(I):
+    """The kennel door has been left open."""
+    G, C = I.G, I.C; n, say, iff, opt, choose, sett, toast, sfx, mood, fade, S = (G[k] for k in ("n", "say", "iff", "opt", "choose", "sett", "toast", "sfx", "mood", "fade", "S")); ID = "escape"; Q = f"quest.inc-{ID}"
+    G["cast"].update(marnie="Marnie Fudge", minnow="Minnow"); m, k = (lambda t: say("marnie", t)), (lambda t: say("minnow", t))
+    N = 5; here = lambda *f, no=(): I.when(f"{Q}.1", *f, no=[f"{Q}.end", *no])
+    I.begin(ID, "The great kennel escape", ["Five of the kennel's lodgers are out: two on the headland, one in Nan's cottage, one in the cellar and one in the cove.", "All five are home. Go and see Marnie, outside the kennel."], [
+        sfx("hop"), {"look": {"x": 6, "y": 13}}, n("The kennel door is wide open. The kennel door is never open."), n("Something small and round goes past at great speed, wearing a flower pot."), toast("The critters are out! Marnie is outside the kennel.")], needs=("hq.kennel1",))
+    count = [sett(**{f"{Q}.2": True}), toast(f"All {N} are home. Go and see Marnie, by the kennel.")]
+    for i in range(N - 1, 0, -1): count = [iff({"atLeast": {"inc.escape.n": i + 1}}, count, [toast(f"Critters home: {i} of {N}")])]
+    for i, (mp, x, y, name, text) in enumerate(((LH, 11, 13, "A flower pot, running", "Got it! Under the flower pot there's a mossy newt. It looks at Lee, looks at the pot, and pulls the pot back down."),
+            ("in:cottage", 5, 4, "Somebody on Nan's rug", "A sootwing is asleep on Nan's rug, on its back, with its feet to the fire. It's a chimney bird. It must think that this is a hotel."),
+            ("in:cellar", 3, 1, "Something in the dark", "Two round eyes in the dark. It's a coal beetle, covered in cobwebs, and extremely proud of every one."),
+            (COVE, 9, 10, "Somebody by the boat", "A tide newt is sitting by the rowing boat, waiting for somebody to row it. By the look of it, it has been waiting for some time."),
+            (LH, 17, 5, "Something in the flowers", "The loftbuck has eaten half the flower bed. It's starting on the little sign that says DO NOT EAT.")), 1):
+        a = I.person(f"out{i}", mp, x, y, name, [n(text), sfx("hop"), sett(**{f"inc.escape.out{i}": True}), {"add": {"inc.escape.n": 1}}, *count], here(no=[f"inc.escape.out{i}"]))
+        if i == 1: a["flee"] = [7, 11, 15, 15]
+    own = [mood("tender"), n("Nobody says anything. The sandwich gets smaller. Then it stops."), k("It was me. I went to make a sandwich. I forgot the door, and then I was too frightened to say."),
+           m("Thank you. That's a harder thing to catch than a newt. You're still mucking out."), k("I know."), *I.end(ID, "owned"), m("And you, Lee. That was well herded. These are for you."), *C.gives(["pasty", "salve"])]
+    cover = [m("YOU? With your own hands? Well, well. Then you'll muck out the kennel, like anybody else would."), fade("An hour later, Lee knows a great deal more about straw."),
+             k("You didn't have to do that. Nobody's ever done that."), *I.end(ID, "covered"), n("She gives Lee the other half of the sandwich. It's cheese. It's a very good sandwich."), *C.gives(["pasty"])]
+    ask = [choose("What does Lee say?", opt('"It was me. Sorry, Marnie."', cover), opt("Say nothing, and look at Minnow", own), opt("Blame the newt in the flower pot", [m("That newt can't reach the latch. I've seen it try. Have another go."), {"run": "inc.escape.ask"}]))]
+    S["inc.escape.ask"] = ask
+    S["inc.escape.marnie"] = [iff({"flag": f"{Q}.2"}, [m("All five, and the flower pot! Right. Now then. Which of you left my door open?"), n("Minnow goes very pink. She's holding half a sandwich. She looks at Lee."), {"run": "inc.escape.ask"}],
+        [m("They're OUT! All five of my lodgers! They're not lost, they're only being silly. There's nowhere for them to go but here."), m("Two on the headland. The rest like it warm, or dark, or wet, so try Nan's fire, the cellar and the cove."), toast("Find the five critters. They're in no danger at all.")])]
+    I.person("marnie", LH, 7, 14, "Marnie Fudge", [{"run": "inc.escape.marnie"}], here())
+    I.person("minnow", LH, 9, 14, "Minnow", [iff({"flag": f"{Q}.2"}, [k("Um. I think Marnie wants to ask us something.")], [k("I don't know who left it open. It could have been anybody. Anybody who likes sandwiches.")])], here())
+    owned, covered, later = "inc.escape.owned", "inc.escape.covered", "inc.escape.later"
+    I.person("sign", LH, 7, 13, "A sign by the kennel", [iff({"flag": owned}, [n("SHUT THIS DOOR. I MEAN ME. SIGNED, MINNOW, ASSISTANT KEEPER.")], [iff({"flag": "inc.escape.told"}, [n("SHUT THIS DOOR. THIS MEANS LEE. The last word has been crossed out, and MINNOW is written in, very neatly.")], [n("SHUT THIS DOOR. THIS MEANS LEE.")])])], I.when(f"{Q}.end"))
+    I.person("marnie-in", "in:kennel", 7, 2, "Marnie Fudge", [iff({"flag": covered, "not": "inc.escape.told"}, [m("I've known who it was since the sandwich. I'm just waiting to be told.")], [m("I've got a helper who checks the door nine times. I timed her. We'd have been quicker to brick it up.")])], I.when(f"{Q}.end"), "inc-marnie")
+    I.person("minnow-in", "in:kennel", 6, 5, "Minnow", [iff({**LATE, "flag": f"inc.{ID}.before"}, [sett(**{"inc.escape.told": True}), k("When the lamp went out, not one of them ran. I'd shut the door. I sat with my back against it all night, just in case.")],
+        [iff({"flag": covered}, [iff({"flag": later}, [iff({"flag": "inc.escape.told"}, [k("I've still got five Saturdays to go. It's fine. I like Saturdays.")], [k("I told her. It was me, not you. I couldn't eat my sandwiches. So I've got your Saturdays now, and this is to say thank you."), sett(**{"inc.escape.told": True}), *C.gives(["gingerbrew"])])],
+            [k("I keep thinking about it. I'm all right. I'm just thinking about it.")])], [iff({"flag": later}, [k("I'm Assistant Keeper now! There's a badge. I made the badge.")], [k("My legs were like jelly. But then it was over. It's much worse before than after, isn't it?")])])])], I.when(f"{Q}.end"), "inc-minnow")
+
+
+ALL = [washed, escape]
 
 
 def add(G, C):

@@ -92,3 +92,19 @@ def yellowdoor(im, d, k, _="1"):  # Perrin's painting: a yellow front door
 def bottle(im, d, k, _="1"):  # a green bottle on the sand, with a letter rolled up in it
     shade(im, (.04 * k, .14 * k, .86 * k, .48 * k), (110, 184, 150), lambda m: (m.rounded_rectangle((.05 * k, .15 * k, .62 * k, .46 * k), 30, fill=255), m.polygon([(.56 * k, .20 * k), (.80 * k, .26 * k), (.80 * k, .36 * k), (.56 * k, .42 * k)], fill=255)), .7, 1.4, 4)
     d.rounded_rectangle((.14 * k, .23 * k, .52 * k, .38 * k), 10, fill=(250, 240, 208), outline=(170, 146, 96), width=3); d.line((.33 * k, .23 * k, .33 * k, .38 * k), fill=(206, 62, 54), width=7); d.rectangle((.79 * k, .26 * k, .88 * k, .36 * k), fill=(176, 124, 76), outline=INK, width=3)
+
+
+@thing(1.0, 1.1)
+def doorsign(im, d, k, _="1"):  # a board on a post, with a great deal of writing on it
+    shade(im, (.44 * k, .5 * k, .56 * k, 1.08 * k), (128, 88, 54), lambda m: m.rectangle((.45 * k, .5 * k, .55 * k, 1.07 * k), fill=255), .7, 1.2, 4)
+    shade(im, (.03 * k, .06 * k, .97 * k, .66 * k), (236, 214, 164), lambda m: m.rounded_rectangle((.04 * k, .07 * k, .96 * k, .65 * k), 12, fill=255), .85, 1.1, 5)
+    for y, a, b in ((.17, .14, .86), (.31, .2, .8), (.45, .14, .7)): d.line((a * k, y * k, b * k, y * k), fill=(170, 48, 40), width=13)
+    d.line((.74 * k, .45 * k, .86 * k, .41 * k), fill=(60, 90, 160), width=9)
+
+
+@thing(1.0, 1.25)
+def pottednewt(im, d, k, _="1"):  # the mossy newt, wearing a flower pot
+    from PIL import Image
+    p = Image.open("public-godlee/battle/gl-newt.webp").convert("RGBA"); p = p.crop(p.getbbox()); w = int(.96 * k); p = p.resize((w, round(p.height * w / p.width))); im.alpha_composite(p, (int(.02 * k), int(1.24 * k) - p.height))
+    shade(im, (.2 * k, .02 * k, .8 * k, .56 * k), (204, 108, 70), lambda m: m.polygon([(.32 * k, .04 * k), (.68 * k, .04 * k), (.76 * k, .44 * k), (.24 * k, .44 * k)], fill=255), .65, 1.25, 5)
+    shade(im, (.18 * k, .38 * k, .82 * k, .56 * k), (214, 120, 78), lambda m: m.rounded_rectangle((.19 * k, .39 * k, .81 * k, .54 * k), 10, fill=255), .7, 1.25, 5)

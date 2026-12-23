@@ -1159,5 +1159,14 @@
    "After the storm, Charlee heard something down below. Take the trapdoor in the lamp room, and go through the cellar to the cove."
   ],
   "city": true
+ },
+ "inc-escape": {
+  "name": "The great kennel escape",
+  "where": "The old lighthouse",
+  "steps": [
+   "Five of the kennel's lodgers are out: two on the headland, one in Nan's cottage, one in the cellar and one in the cove.",
+   "All five are home. Go and see Marnie, outside the kennel."
+  ],
+  "city": true
  }
 }
