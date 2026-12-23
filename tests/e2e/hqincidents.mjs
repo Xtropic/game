@@ -12,10 +12,13 @@ const LH = "gl-lighthouse", A = 0, UP = 12, DOWN = 13, LEFT = 14, RIGHT = 15;
 const LESSONS = {"tut.ledger": true, "thanked.humdrum.lhamo": true, "pinned.humdrum.lhamo": true, "thanked.humdrum.wren": true, "pinned.humdrum.wren": true, "thanked.muddlewood.nan": true, "pinned.muddlewood.nan": true, "thanked.morning.azar": true, "pinned.morning.azar": true};
 const b = await chromium.launch();
 try {
-  const page = await b.newPage({ viewport: { width: 640, height: 360 } }); page.setDefaultTimeout(60000);
-  await page.addInitScript(() => { const pad = { id: "Xbox Wireless Controller (STANDARD GAMEPAD)", index: 0, connected: true, mapping: "standard", timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })) }; window.__pad = pad; navigator.getGamepads = () => [pad, null, null, null]; });
-  const errs = []; page.on("pageerror", (e) => errs.push(e.stack.slice(0, 400)));
-  const fresh = async () => { await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.waitForFunction(() => window.__lull?.explore); }; await fresh();
+  const errs = []; let page;
+  const fresh = async () => { // a new game, with nothing saved before it
+    await page?.context().close(); page = await (await b.newContext({ viewport: { width: 640, height: 360 } })).newPage(); page.setDefaultTimeout(60000);
+    await page.addInitScript(() => { const pad = { id: "Xbox Wireless Controller (STANDARD GAMEPAD)", index: 0, connected: true, mapping: "standard", timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })) }; window.__pad = pad; navigator.getGamepads = () => [pad, null, null, null]; });
+    page.on("pageerror", (e) => errs.push(e.stack.slice(0, 400))); await page.goto(`http://127.0.0.1:${server.address().port}/?tv`); await page.waitForFunction(() => window.__lull?.explore);
+  };
+  await fresh();
   const hold = (i, on) => page.evaluate(([i, on]) => { const x = window.__pad.buttons[i]; x.pressed = on; x.value = on ? 1 : 0; }, [i, on]);
   const btn = async (i, ms = 90) => { await hold(i, true); await page.waitForTimeout(ms); await hold(i, false); await page.waitForTimeout(130); };
   const ex = () => page.evaluate(() => { const s = window.__lull.scene(), d = window.__lull.explore(); return { ...d, feet: s.feetTile(), options: (s.dialog.options ?? []).map((o) => o.label) }; });
@@ -49,12 +52,29 @@ try {
   const DOOR = { "gl-emberglen": [16, 19], "gl-sunmarch": [14, 18], "gl-frostmoor": [13, 18], [LH]: [16, 13], "gl-hq-cove": [12, 6], "gl-in-hq-cottage": [5, 6], "gl-in-hq-kennel": [5, 6], "gl-in-hq-cellar": [5, 4], "gl-in-hq-hall": [6, 7], "gl-lamproom": [6, 8] };
 
 
+  /** Past the grey patrol (hqchallenges.py), from the rocks to the log to the tunnel; the first time, getting everything wrong first. */
+  const past = async (badly) => {
+    const M = "gl-hq-cove", feet = async () => (await ex()).feet, opts = async () => (await ex()).options; let d;
+    const go = async (dirs, until) => { for (const dir of dirs) { d = await step(dir, (e) => e.dialog || e.choosing || until?.(e), 1500); if (d.said.length || d.choosing) return d; } return d; };
+    check((await opts()).length === 5 && (await f("light")) === "dusk", "the patrol: lanterns in the dusk, and Lee may think first");
+    if (badly) {
+      await pick("Throw a stone at the cliff"); d = await read(); check(said(d, /It's a cliff/) && d.options.length === 5, "the wrong sound: a joke, and another go"); await pick("Get Charlee to howl"); d = await read(); check(said(d, /Wolf/), "and another"); await pick("Wait, and think"); await read();
+      d = await step(RIGHT, (e) => e.dialog, 2500); check(said(d, /boy and a dog/) && (await feet()).join() === "6,8", "seen in the light: they send him back to the rocks"); d = await step(RIGHT, (e) => e.dialog, 2500); check(said(d, /You again/), "and again");
+      d = await talk("inc-perrin", "g51", M); check(said(d, /seals/), "what they say is said again"); await pick("Leave Perrin well hidden, and come back later"); d = await read(); check(d.map === "gl-in-hq-cellar" && (await f("light")) === "day" && (await f("inc.patrol")) === 1, "Lee may slip away");
+      await page.evaluate(() => { const s = window.__lull.scene(); s.save("auto"); }); await set("g51", {}, "gl-in-hq-cellar", 5, 4); await hold(DOWN, true); for (let t = 0; t < 4000; t += 60) { await page.waitForTimeout(60); if ((await ex()).map === M) break; } await hold(DOWN, false); await page.waitForTimeout(400); d = await read(); if (!d.said.length) d = await step(DOWN, (e) => e.dialog, 1000); check((await feet()).join() === "6,8" && (await f("light")) === "dusk", "and creep back in"); d = await talk("inc-perrin", "g51", M);
+    }
+    await pick("Throw a stone in the sea"); d = await read(); check(said(d, /A SEAL/) && (await f("inc.patrol.sea")), "a seal!");
+    await set("g51", {}, M, 6, 8); d = await go([DOWN, RIGHT], (e) => e.feet[1] >= 9 && e.feet[0] >= 9); check((await f("inc.patrol.2")) && d.options.length === 5, `to the log, along the dark sand: ${await feet()}`);
+    if (badly) { await pick("Rattle the fishing net"); d = await read(); check(said(d, /that net again/) && d.options.length === 5, "the net is no use"); await pick("Wait, and think"); await read(); await set("g51", {}, M, 10, 7); d = await step(UP, (e) => e.dialog || e.feet[1] <= 6, 900); d = await step(RIGHT, (e) => e.dialog, 2000); check(said(d, /You again/) && (await feet()).join() === "10,9", `seen by the tunnel: back to the log, not to the rocks: ${d.said} ${await feet()}`); d = await talk("inc-perrin-log", "g51", M); }
+    await pick("Throw a stone on to the jetty"); d = await read(); check(said(d, /after a boat/) && (await f("inc.patrol.jetty")), "off they run to the jetty");
+    await set("g51", {}, M, 10, 7); await step(UP, (e) => e.feet[1] <= 6, 900); d = await step(RIGHT, (e) => e.dialog, 2500); check(said(d, /crab, Corporal/) && !(await f("inc.patrol")) && (await f("light")) === "day", "through the tunnel, and daylight again"); return { ...(await ex()), said: d.said };
+  };
   for (const way of ["stay", "sent"]) await part(`perrin-${way}`, async () => {
       let d = await homecoming("g51", { "kd.own.yak-pass": null, "kd.broken.emberglen": null }); check(said(d, /wind gets up/) && (await f("quest.inc-perrin.1")), "the storm");
       d = await homecoming("g52"); check(!said(d, /./) && !(await f("quest.inc-escape.1")), "nothing else starts while Perrin is in the cove");
       await talk("inc-hobday", "g51", LH); d = await talk("inc-perrin", "g51", "gl-hq-cove"); check(said(d, /let go of it/) && d.options.length === 3, "Perrin tells Lee, and there are three things to do");
       await pick("Ask what people up on the headland think first"); await read(); d = await talk("inc-hobday", "g51", LH); check(said(d, /he's cold/), "Hobday would keep him"); d = await talk("inc-reddaway", "g51", LH); check(said(d, /red gate/), "Mrs Reddaway would not");
-      d = await talk("inc-perrin", "g51", "gl-hq-cove"); check(said(d, /still here/), "he's still there"); await pick(way === "stay" ? "Bring him up to the lighthouse" : "Send him home on Ami's boat, with food and a coat"); d = await read();
+      d = await talk("inc-perrin", "g51", "gl-hq-cove"); check(said(d, /still here/), "he's still there"); await pick(way === "stay" ? "Bring him up to the lighthouse" : "Send him home on Ami's boat, with food and a coat"); d = await read(); if (await f("inc.patrol")) d = await past(way === "stay"); // its challenge, if it's in the game
       check(d.map === (way === "stay" ? "gl-in-hq-cottage" : "gl-hq-cove") && (await f(`inc.perrin.${way}`)) && !(await f("inc.on")), `${way}: done, and nothing else is going on`);
       d = await talk(way === "stay" ? "inc-reddaway" : "inc-hobday", "g51", LH); check(said(d, way === "stay" ? /not ready/ : /I'd have kept him/), `${way}: somebody disagrees`);
       await homecoming("g51"); check(!(await f("inc.on")) && !(await f("inc.perrin.later")), "nothing more that stage");
