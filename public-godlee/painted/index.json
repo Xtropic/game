@@ -4922,7 +4922,10 @@
     "base": 0,
     "flat": true,
     "when": {
-     "stage": "g27",
+     "stage": [
+      "g27",
+      "g29"
+     ],
      "flag": "glClashNight"
     }
    }
@@ -13283,7 +13286,8 @@
      "stage": [
       "g41",
       "g42",
-      "g43"
+      "g43",
+      "g44"
      ]
     }
    },

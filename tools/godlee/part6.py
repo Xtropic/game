@@ -408,7 +408,7 @@ def add(G):
             "intro": ["Corporal Grit guards the needle. He puts his cards down, face up. Oops."],
             "won": "The water flows", "lost": "Chased up the shaft",
             "units": [LEE_U2, CHARLEE_U,
-                      unit("grit", "Corporal Grit", "scout", "foe", "front", [182, 104], ["baton", "gl.drain"], cast="warden", hp=80, level=9, shield=True),
+                      unit("grit", "Corporal Grit", "grit", "foe", "front", [182, 104], ["baton", "gl.drain"], cast="warden", hp=80, level=9, shield=True),
                       trooper("qt1", "front", [160, 124], 38, 8), trooper("qt2", "back", [222, 100], 36, 8, shield=True)],
         },
         "gl-raiders": {

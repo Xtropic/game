@@ -4274,14 +4274,35 @@
    ],
    "when": {
     "stage": "g27",
-    "flag": "glKadeAlone"
+    "flag": "glKadeAlone",
+    "not": "glClashNight"
+   }
+  },
+  {
+   "id": "kade-fire",
+   "map": "gl-arena",
+   "x": 7,
+   "y": 9,
+   "look": "kade",
+   "talk": [
+    {
+     "say": "",
+     "text": "Kade keeps looking round the empty stands."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g27",
+     "g29"
+    ],
+    "flag": "glClashNight"
    }
   },
   {
    "id": "nan-dome",
    "map": "gl-arena",
    "x": 10,
-   "y": 7,
+   "y": 9,
    "look": "nan",
    "talk": [
     {
@@ -4298,8 +4319,8 @@
   {
    "id": "nan-fire",
    "map": "gl-arena",
-   "x": 7,
-   "y": 11,
+   "x": 9,
+   "y": 12,
    "look": "nan",
    "talk": [
     {
@@ -4308,7 +4329,10 @@
     }
    ],
    "when": {
-    "stage": "g27",
+    "stage": [
+     "g27",
+     "g29"
+    ],
     "flag": "glClashNight"
    }
   },
@@ -130048,7 +130072,8 @@
    },
    {
     "set": {
-     "light": "day"
+     "light": "day",
+     "glClashNight": false
     }
    },
    {
@@ -134177,8 +134202,8 @@
    {
     "goto": {
      "map": "gl-tidewhistle",
-     "x": 16,
-     "y": 8,
+     "x": 27,
+     "y": 12,
      "facing": "down"
     }
    },

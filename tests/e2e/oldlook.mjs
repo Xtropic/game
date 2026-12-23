@@ -14,5 +14,7 @@ process.env.SHOTS = JSON.stringify([
   ["gloam-north", "gl-gloam", 16, 2, { stage: "g95", light: "day" }], ["gloam-south", "gl-gloam", 18, 15, {}], ["gloam-gorge", "gl-gloam", 20, 15, {}], ["camp-edge", "gl-spirecamp", 23, 7, { stage: "g100", light: "night" }],
   ["clash-night", "gl-arena", 10, 11, { stage: "g27", light: "night", glPipGone: true, glNanDome: true, glKadeAlone: true, glClashNight: true }], ["shell-square", "gl-tidewhistle", 17, 12, { stage: "g41", light: "day" }], ["shell-ship", "gl-tidewhistle", 30, 12, {}], ["shell-after", "gl-tidewhistle", 27, 14, { stage: "g49", glSavedCrew: true }],
   ["spiretop", "gl-spiretop", 7, 7, { stage: "g103", light: "night" }],
+  ["fight-troopers", "gl-arena", 10, 8, { stage: "g27", light: "ash", glClashDone: true }, "gl-armada"], ["fight-skarra", "gl-arena", 10, 8, { opened: true, stage: "g27", light: "ash", glClashDone: true }, "gl-skarra-chase"],
+  ["fight-grisle", "gl-bellhall", 6, 8, { opened: true, stage: "g42", light: "day" }, "gl-bell"], ["fight-kade", "gl-doors", 8, 7, { opened: true, stage: "g95", light: "day" }, "gl-cages-k"],
 ]);
 process.env.OUT = "test-results/oldlook"; await import("./shots.mjs");

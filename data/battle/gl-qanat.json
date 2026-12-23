@@ -52,7 +52,7 @@
   {
    "id": "grit",
    "name": "Corporal Grit",
-   "look": "scout",
+   "look": "grit",
    "side": "foe",
    "row": "front",
    "skills": [

@@ -8,7 +8,10 @@
    "y": 10,
    "r": 4,
    "when": {
-    "stage": "g27",
+    "stage": [
+     "g27",
+     "g29"
+    ],
     "flag": "glClashNight"
    }
   }
