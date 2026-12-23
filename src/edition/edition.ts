@@ -20,7 +20,7 @@ const SWAPS: [RegExp, string][] = GODLEE ? [
   [/\bkind of kith\b/g, "kind of critter"], [/\bthe kith are\b/g, "the critters are"], [/\bThe kith are\b/g, "The critters are"], [/\bwhich kith\b/g, "which critter"], [/\byearlings\b/g, "youngsters"], [/\byearling\b/g, "youngster"], [/\bYearling\b/g, "Youngster"],
   [/\bthe foal song\b/g, "Lee's whistle"], [/\bfoal song\b/g, "whistle"], [/\bFoal song\b/g, "Whistle"],
   [/\bRhea's\b/g, "Lee's"], [/\bRhea\b/g, "Lee"],
-  [/\bAsh's\b/g, "Charlee's"], [/\bAsh\b/g, "Charlee"],
+  [/\bAsh's\b/g, "Charlee's"], [/\bAsh\b(?! Fields)/g, "Charlee"],
   [/\bthe Thornwick\b/g, "the lighthouse"], [/\bThornwick's\b/g, "the Lighthouse's"], [/\bThornwick\b/g, "the Lighthouse"],
   [/\bBrannoc's\b/g, "Brakk's"], [/\bBrannoc\b/g, "Brakk"], [/\bthe kith\b/g, "the critter"], [/\bThe kith\b/g, "The critter"],
   [/\bOstrel\b/g, "Haloria"],

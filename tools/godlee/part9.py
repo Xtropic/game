@@ -174,6 +174,16 @@ def add(G):
         mood("tension"),
         goto(GL, 26, 8, "right"),
         say("nan", "The keep. He's in there. I can feel him."),
+        iff({"not": "glGreyBridge"}, [
+            n("Doors bang open all along the keep. Its own guards pour out, grey from helmet to boot, all in step, and turn towards the bridges."),
+            iff({"flag": "glSkyeHome"}, [say("skye", "Those ones answer to him, not to me. But mine are with you. All of them.")], []),
+            say("snooze", "Then we hold them here. I've not slept for forty years, Lee. I can manage one more night."),
+            mood("heroic"),
+            n("An army battle: the council and all their friends hold the bridges, so that Lee can get to the keep."),
+            {"army": "gl-greybridge", "win": [n("The guards break, and scatter away into the grey. The way to the keep is clear.")],
+             "lose": [n("The council gives ground, one step at a time, and draws every last guard after it, right back over the bridge. Nobody at all is left by the keep door.")]},
+            sett(glGreyBridge=True), mood("tension"),
+        ]),
         iff({"flag": "glTurnedKade"}, [
             n("By the keep door, someone is slumped against the wall. Kade. He tried to go in alone. He's hurt, and grey is creeping up his arms."),
             choose("Kade tried to face Umbrax alone. Does Lee go back for him?",

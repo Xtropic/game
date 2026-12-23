@@ -19,7 +19,7 @@ try {
   const shot = (n) => page.screenshot({ path: `test-results/kingdom-${n}.png` });
   const ex = () => page.evaluate(() => window.__lull.explore());
   const F = () => page.evaluate(() => ({ ...window.__lull.game.flags, coin: window.__lull.game.coin }));
-  const settle = async () => { for (let i = 0; i < 40; i++) { const d = await ex(); if (!d.dialog && !d.busy && !d.joining && !d.fading) break; await key("Enter", 300); } };
+  const settle = async () => { for (let i = 0, quiet = 0; i < 80 && quiet < 3; i++) { const d = await ex(); if (!d.dialog && !d.busy && !d.joining && !d.fading) { quiet++; await page.waitForTimeout(300); } else { quiet = 0; await key("Enter", 300); } } }; // quiet three looks running: a slow machine can still be bringing the next line up
   const ledger = async (tab) => { await key("KeyL", 600); for (let i = 0; i < 8 && (await page.evaluate(() => window.__lull.game.scenes.top.base.tab)) !== tab; i++) await key("ArrowRight", 350); };
   await page.evaluate(() => { const l = window.__lull, g = l.game; Object.assign(g.flags, { stage: "g42", glLight: 2, "chair.nan": true, "chair.brakk": true, "chair.snooze": true, "chair.marisol": true, glNeedle: true, "recruited.founder": true }); g.coin = 600; g.giveXp("rhea", 3000); l.goto("gl-lighthouse", 14, 12); g.scenes.top.changed(); });
   await page.waitForTimeout(700); await settle();
@@ -73,13 +73,28 @@ try {
   const acts2 = await page.evaluate(() => window.__lull.game.scenes.top.base.realmActs().map((a) => a.label));
   console.log("  fort actions:", acts2.join(" | "));
   if (!acts2.some((a) => /Lee leading/.test(a))) fail("no march option on the Grey Watch");
-  await key("Enter", 1500);
-  for (let i = 0; i < 40 && !(await page.evaluate(() => !!window.__lull.armyState())); i++) await page.waitForTimeout(300);
+  const waitArmy = async () => { for (let i = 0; i < 40 && !(await page.evaluate(() => !!window.__lull.armyState())); i++) await page.waitForTimeout(300); };
+  const council = async () => { for (let i = 0; i < 10 && (await page.evaluate(() => window.__lull.armyState()?.phase)) === "intro"; i++) await key("Enter", 500); };
+  const purse = (await F()).coin; await key("ArrowRight", 400); if ((await F()).coin !== purse || (await page.evaluate(() => !!window.__lull.armyState()))) fail("a sideways nudge started a march"); else ok("a sideways nudge does nothing");
+  await key("Enter", 1500); await waitArmy(); await council(); await shot("5b-council"); await key("Escape", 900);
+  if (await page.evaluate(() => !!window.__lull.armyState())) fail("no way out of the war council"); else if ((await F()).coin !== purse) fail(`Not now kept the coin (${purse} -> ${(await F()).coin})`); else ok("Not now leaves the council and gives the coin back");
+  await settle(); await ledger(2); await go("grey-watch"); await key("Enter", 400); await key("Enter", 1500); await waitArmy();
   if (!(await page.evaluate(() => !!window.__lull.armyState()))) fail("the march did not start an army battle");
   else { await shot("6-assault"); await page.evaluate(() => { const top = window.__lull.game.scenes.top; top.s.over = "won"; top.finish(); }); }
   await page.waitForTimeout(800); await settle();
   f = await F(); if (f["kd.own.grey-watch"] !== "lee") fail(`the Grey Watch was not taken (${f["kd.own.grey-watch"]})`); else ok(`Grey Watch taken; coin ${f.coin}`);
   await ledger(2); await shot("7-after");
+  // a rift with Emberglen: the warning, asked twice, called off, then gone through with and lost
+  await key("Escape", 600);
+  await page.evaluate(() => { const g = window.__lull.game; Object.assign(g.flags, { stage: "g60", "kd.rift.emberglen": true, "riftScene.emberglen": "rift", "recruited.grimma": true, "kd.march": "" }); g.scenes.top.changed(); }); await page.waitForTimeout(700); await settle();
+  await ledger(2); await go("emberglen"); await shot("8-rift"); await key("Enter", 400);
+  const at = await page.evaluate(() => window.__lull.game.scenes.top.base.realmActs().findIndex((a) => /^Break with/.test(a.label))); if (at < 0) fail("no way to march on Emberglen in a rift");
+  for (let i = 0; i < at; i++) await key("ArrowDown", 250); await key("Enter", 400); await shot("9-really"); await key("ArrowDown", 250); await key("ArrowUp", 250); await key("Enter", 1200);
+  if (await page.evaluate(() => !!window.__lull.armyState())) fail("the second ask was skipped after moving away"); await key("Enter", 1500); await waitArmy(); await council(); await shot("10-break-council");
+  if ((await page.evaluate(() => window.__lull.armyState()?.cos.some((c) => /Grimma/.test(c.name))))) fail("Grimma marches on her own home"); else ok("Grimma stays out of a march on her own home");
+  await key("Escape", 900); if ((await F())["kd.broken.emberglen"]) fail("calling it off broke the alliance"); else ok("called off, and still friends");
+  // the ledger's other pages at television size
+  await settle(); await ledger(0); for (let i = 0; i < 8; i++) { await shot(`tab-${i}`); await key("ArrowRight", 400); }
   if (errs.length) fail(errs.join("\n"));
 } finally { await b.close(); server.close(); }
 console.log(failed ? "kingdom: FAILED" : "kingdom: passed");

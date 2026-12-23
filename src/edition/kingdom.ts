@@ -39,8 +39,8 @@ const LIST: R[] = [
   { id: "cloudspire", name: "Cloudspire", land: "cloudspire", from: 29, income: 10, blurb: "Terraces and tea above the clouds." },
   { id: "kite-meadow", name: "The Kite Meadow", land: "cloudspire", from: 29, income: 6, blurb: "Windy grass where Cloudspire flies its kites." },
   { id: "yak-pass", name: "Yak Pass", land: "wild", wild: 7, foe: "snow bandits", income: 5, blurb: "A high pass where snow bandits rob the tea carts. Cloudspire's yaks graze here in summer." },
-  { id: "clanghammer", name: "Clanghammer", land: "clanghammer", from: 37, income: 12, blurb: "The cliff mill town and its great engine." },
-  { id: "lower-works", name: "The Lower Works", land: "clanghammer", from: 37, income: 8, blurb: "Foundries and coal sheds under the cliff." },
+  { id: "clanghammer", name: "Clanghammer", land: "clanghammer", from: 35, income: 12, blurb: "The cliff mill town and its great engine." },
+  { id: "lower-works", name: "The Lower Works", land: "clanghammer", from: 35, income: 8, blurb: "Foundries and coal sheds under the cliff." },
   { id: "slag-hills", name: "The Slag Hills", land: "wild", wild: 8, foe: "scrap raiders", income: 6, blurb: "Heaps of old slag where scrap raiders strip anything metal." },
   { id: "tidewhistle", name: "Tidewhistle", land: "tidewhistle", from: 49, income: 12, blurb: "Stilt houses and the tide bell." },
   { id: "mangroves", name: "The Mangroves", land: "tidewhistle", from: 49, income: 7, blurb: "Tangled roots and quiet channels full of crabs." },
@@ -73,6 +73,10 @@ export const MAP_AT: Record<string, [number, number]> = {
   "grey-watch": [0.39, 0.39], "grey-harbour": [0.233, 0.855], "cinder-fort": [0.8, 0.643], "dune-fort": [0.667, 0.87], "ice-fort": [0.61, 0.196],
 };
 export const REALM: Record<string, Realm> = Object.fromEntries(REALMS.map((r) => [r.id, r]));
+/** A region's name in the middle of a sentence. */
+export const the = (id: string): string => REALM[id].name.replace(/^The /, "the ");
+/** Who won't march on their own home, by land: a friend from there, and the company they lead. */
+export const HOME_OF: Record<string, string[]> = { clanghammer: ["snooze", "founder", "nell", "tock"], emberglen: ["grimma", "bolli", "sigga"], sunmarch: ["azar", "shirin", "kaveh", "roya", "bahram", "nasrin"], cloudspire: ["tashi", "kiteboy", "herder", "lungten", "sonam", "tenzin", "yangchen", "lhamo"] };
 /** Walls: their cost in coin, by level. */
 export const WALL_COST = [0, 60, 150];
 /** What a march on a fort costs (food and boots for the company). */
@@ -82,7 +86,7 @@ const stageNum = (f: Flags): number => Number(String(f.stage ?? "").slice(1)) ||
 const num = (f: Flags, k: string): number => (typeof f[k] === "number" ? (f[k] as number) : 0);
 
 /** The kingdom runs while Lee is at home in the story: from Nan's chair to Part 6, and after the Spire. */
-export function kingdomOpen(f: Flags): boolean { const st = stageNum(f); return !!f["chair.nan"] && ((st >= 30 && st <= 69) || st >= 100); }
+export function kingdomOpen(f: Flags): boolean { const st = stageNum(f); return !!f["chair.nan"] && ((st >= 30 && st <= 70) || st >= 100); }
 
 export type Owner = "lee" | "grey" | "wild" | "rival" | "far";
 /** A land's regions are on Lee's banner from its stage on, unless Lee broke with it (kd.broken.<land>). */
@@ -109,8 +113,10 @@ export const heldBy = (f: Flags, id: string): string => { const o = owner(f, id)
 export const wallOf = (f: Flags, id: string): number => num(f, `kd.wall.${id}`);
 export const garrisonOf = (f: Flags, id: string): string | undefined => (typeof f[`kd.garrison.${id}`] === "string" && f[`kd.garrison.${id}`] ? (f[`kd.garrison.${id}`] as string) : undefined);
 
-/** The Armada marches no more from the camp on the night before the Spire. What it took before can still be won back. */
-export const warOver = (f: Flags): boolean => stageNum(f) >= 100;
+/** The Armada marches no more from the camp on the night before the Spire. What it took before can still be won back.
+ *  Nor from Kade's fall to Nan's "the sky's been empty for days" (g67 to g69): sad scenes, and she has to be right.
+ *  Nor on visiting day (g70): the Kingdom page is open then, but nothing may spoil the family's day. */
+export const warOver = (f: Flags): boolean => stageNum(f) >= 100 || (stageNum(f) >= 67 && stageNum(f) <= 70);
 
 export interface March { from: string; to: string; left: number; }
 export function marchOf(f: Flags): March | undefined {
@@ -128,7 +134,7 @@ export function strength(f: Flags, id: string): number { const r = REALM[id]; re
 
 /** How much holding a region Lee took needs (walls and a guard): bandit country settles fast; a region another land held for years may revolt. It eases as the days go by. */
 export function need(f: Flags, id: string): number {
-  const was = f[`kd.was.${id}`]; if (typeof was !== "string") return 0;
+  const was = f[`kd.was.${id}`]; if (typeof was !== "string" || !was /* given back when Lee made amends */ || (was === "grey" && !REALM[id]?.fort && !REALM[id]?.wild)) return 0; // a friend's own town won back from the Armada is glad to be free: it never rises up
   const base = was === "wild" ? 3 : was === "grey" ? 5 : 9, held = num(f, "kd.day") - num(f, `kd.taken.${id}`);
   return Math.max(0, base - Math.floor(held / 8));
 }
@@ -140,6 +146,8 @@ export function odds(a: number, b: number): number {
   return win / 36;
 }
 
+/** News he must not miss stays on the Kingdom page as well. */
+const news = (f: Flags, line: string): string => { f["kd.lastNews"] = line; return line; };
 export interface DayOut { coin: number; lines: string[]; /** A siege has landed and Lee may lead it (the realm under attack). */ siege?: string; }
 /**
  * A day in the kingdom: Lee's realms pay their coin, a march on the road comes nearer (and lands when it arrives), or
@@ -150,7 +158,7 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
   f["kd.day"] = num(f, "kd.day") + 1;
   const mine = REALMS.filter((r) => owner(f, r.id) === "lee");
   const income = Math.round(mine.reduce((n, r) => n + r.income, 0) * (f["have.tr-lamp"] ? 1.25 : 1));
-  if (income) { coin += income; lines.push(`The realms send ${income} coin.`); }
+  if (income) { coin += income; lines.push(`Lee's regions send ${income} coin.`); }
   // regions Lee took must be held: too few walls and no strong guard, and their people grumble, then rise up
   for (const r of mine) {
     const nd = need(f, r.id); if (!nd || (warOver(f) && stageNum(f) < 110)) continue; // nobody rises up in the middle of the party
@@ -160,23 +168,27 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
     const was = f[`kd.was.${r.id}`];
     if (was === "rival") delete f[`kd.own.${r.id}`]; else f[`kd.own.${r.id}`] = was === "grey" ? "grey" : "wild";
     for (const k of ["wall", "garrison", "was", "taken", "unrest"]) delete f[`kd.${k}.${r.id}`];
-    lines.push(`${r.name} has risen up and thrown out Lee's guard! It belongs to ${heldBy(f, r.id)} again.`);
+    lines.push(news(f, `${r.name} has risen up and thrown out Lee's guard! It belongs to ${heldBy(f, r.id)} again.`));
   }
   if (warOver(f)) { f["kd.march"] = ""; return { coin, lines }; }
   const m = marchOf(f);
   if (m) {
     if (owner(f, m.to) !== "lee" || owner(f, m.from) !== "grey") { f["kd.march"] = ""; return { coin, lines }; }
-    if (m.left > 1) { f["kd.march"] = `${m.from}>${m.to}:${m.left - 1}`; lines.push(`The Armada from ${REALM[m.from].name} is ${m.left - 1} day${m.left - 1 === 1 ? "" : "s"} from ${REALM[m.to].name}.`); return { coin, lines }; }
-    const purse = { coin }; lines.push(siegeResult(f, m, officer, rng, purse));
+    if (m.left > 1) { f["kd.march"] = `${m.from}>${m.to}:${m.left - 1}`; lines.push(`The Armada from ${the(m.from)} is ${m.left - 1} day${m.left - 1 === 1 ? "" : "s"} from ${the(m.to)}.`); return { coin, lines }; }
+    const purse = { coin }; lines.push(news(f, siegeResult(f, m, officer, rng, purse)));
     return { coin: purse.coin, lines };
   }
   // the Armada sets out from a fort next to one of Lee's realms, against the weakest realm it can reach
-  const targets = REALMS.filter((r) => owner(f, r.id) === "grey").flatMap((g) => g.next.filter((n) => owner(f, n) === "lee").map((to) => ({ from: g.id, to })));
+  // (never Puddlebrook, where Lee's from, and never while it already holds two of his friends' regions: a player who leaves the ledger alone doesn't lose the lot)
+  const lost = REALMS.filter((r) => !r.fort && !r.wild && owner(f, r.id) === "grey").length;
+  const ready = !!f["tut.drill"] || stageNum(f) >= 37; // no marches till Snooze has shown him how an army battle works
+  const targets = lost >= 2 || !ready ? [] : REALMS.filter((r) => owner(f, r.id) === "grey").flatMap((g) => g.next.filter((n) => owner(f, n) === "lee" && n !== "puddlebrook").map((to) => ({ from: g.id, to })));
   if (targets.length && rng() < 0.3) {
-    targets.sort((a, b) => defence(f, a.to, officer(a.to)) - defence(f, b.to, officer(b.to)));
-    const t = targets[0], warn = 2 + Math.min(4, tower); // watchtower levels, plus one for the compass
+    // the weakest place it can reach, or any one of them where several are as weak
+    const weak = (t: { to: string }): number => defence(f, t.to, officer(t.to)), least = Math.min(...targets.map(weak)), open = targets.filter((t) => weak(t) < least + 1);
+    const t = open[Math.min(open.length - 1, Math.floor(rng() * open.length))], warn = 2 + Math.min(4, tower); // watchtower levels, plus one for the compass
     f["kd.march"] = `${t.from}>${t.to}:${warn}`;
-    lines.push(`Scouts: the Armada is marching from ${REALM[t.from].name} on ${REALM[t.to].name}. It arrives in ${warn} days. (Ledger: Kingdom)`);
+    lines.push(`Scouts: the Armada is marching from ${the(t.from)} on ${the(t.to)}. It arrives in ${warn} days. (Ledger: Kingdom)`);
   }
   return { coin, lines };
 }
@@ -207,34 +219,34 @@ export function townsBack(f: Flags): void {
 export function siegeResult(f: Flags, m: March, officer: (id: string) => Attrs | undefined, rng: () => number, purse: { coin: number }): string {
   f["kd.march"] = "";
   const d = defence(f, m.to, officer(m.to)) + rng() * 6, a = strength(f, m.from) + rng() * 6; // the sunken atlas helps only attacks
-  if (d >= a) return `${REALM[m.to].name} held! The Armada from ${REALM[m.from].name} gave up and went home.`;
+  if (d >= a) return `${REALM[m.to].name} held! The Armada from ${the(m.from)} gave up and went home.`;
   if (holdsFast(f, m.to)) return raided(f, m.to, purse);
   f[`kd.own.${m.to}`] = "grey"; f[`kd.wall.${m.to}`] = 0; delete f[`kd.garrison.${m.to}`]; delete f[`kd.was.${m.to}`];
-  return `${REALM[m.to].name} has fallen to the Armada. March on it from a realm next to it to win it back.`;
+  return `${REALM[m.to].name} has fallen to the Armada. March on it to win it back.`;
 }
 
 /** Lee leads the battle himself: the result of the army battle decides it. */
 export function siegeFought(f: Flags, m: March, won: boolean, purse: { coin: number }): string {
   f["kd.march"] = "";
-  if (won) return `${REALM[m.to].name} held, with Lee leading the defence! The Armada from ${REALM[m.from].name} runs for home.`;
+  if (won) return `${REALM[m.to].name} held, with Lee leading the defence! The Armada from ${the(m.from)} runs for home.`;
   if (holdsFast(f, m.to)) return raided(f, m.to, purse);
   f[`kd.own.${m.to}`] = "grey"; f[`kd.wall.${m.to}`] = 0; delete f[`kd.garrison.${m.to}`]; delete f[`kd.was.${m.to}`];
   return `${REALM[m.to].name} has fallen to the Armada. March on it to win it back.`;
 }
 
 /** Lee marches on a region: an Armada fort, bandit country, a land he broke with, or (in a rift) an ally. `won` from an army battle Lee led, or a roll when a friend leads. */
-export function attackResult(f: Flags, id: string, won: boolean): { coin: number; line: string } {
+export function attackResult(f: Flags, id: string, won: boolean, sent = false): { coin: number; line: string } {
   const r = REALM[id], o = owner(f, id), betray = canBetray(f, id);
   if (betray) { f[`kd.broken.${r.land}`] = true; delete f[`kd.rift.${r.land}`]; } // marching on a friend breaks the alliance, win or lose
   const broke = betray ? ` ${LANDS[r.land]} will not stand with Lee now.` : "";
-  if (!won) return { coin: 0, line: `The attack on ${r.name} failed. Everyone gets home safely.${broke}${betray ? "" : " Try again with walls behind you and a stronger officer."}` };
+  if (!won) return { coin: 0, line: `The attack on ${the(id)} failed. Everyone gets home safely.${broke}${betray ? "" : " Try again: lead it yourself, or send a stronger friend."}` };
   f[`kd.own.${id}`] = "lee"; f[`kd.was.${id}`] = betray ? "rival" : o; f[`kd.taken.${id}`] = num(f, "kd.day"); delete f[`kd.unrest.${id}`];
   const first = !f[`kd.won.${id}`]; f[`kd.won.${id}`] = true;
-  const coin = first ? 40 + 10 * (r.fort ?? r.wild ?? 4) : 20;
-  const keep = ` Now hold it: walls and a friend on guard, or it may rise up against Lee.`;
+  const coin = Math.round((first ? 40 + 10 * (r.fort ?? r.wild ?? 4) : 20) * (sent ? 0.5 : 1)); // a friend sent alone brings back half of what Lee would have found
+  const keep = !need(f, id) ? "" : ` Now hold it: walls and a friend on guard, or it may rise up against Lee.`;
   if (o === "wild") return { coin, line: `${r.name} is cleared of ${r.foe ?? "bandits"}! ${coin} coin from their hideout.${keep}` };
   if (o === "grey") return { coin, line: `${r.name} is free! ${first ? `The Armada left its war chest behind: ${coin} coin.` : `${coin} coin from the stores they left.`} It sends coin each day now.${keep}` };
-  return { coin, line: `${r.name} is Lee's now, but its people have been ${LANDS[r.land]}'s for a very long time. It will take strong walls and a good guard to keep it.${broke}` };
+  return { coin, line: `${r.name} is Lee's now, but its people have run things their own way for a very long time. It will take strong walls and a good guard to keep it.${broke}` };
 }
 /** The chance a friend leading the march takes a place (without Lee). */
 export const attackOdds = (f: Flags, id: string, officer?: Attrs): number => odds(2 + officerPower(officer) + (f["have.tr-atlas"] ? 1 : 0), strength(f, id));
@@ -246,8 +258,9 @@ const SPIRE_CO: Record<string, string> = { clang: "clanghammer", ember: "embergl
  * ending becomes more difficult the more nations you lose"): that land's company stays home, and the Gloam's army
  * fights a level harder for each one.
  */
-export function spireArmy<D extends { ours: { id: string }[]; theirs: { level?: number }[] }>(def: D, f: Flags): D {
+export function spireArmy<D extends { hard?: number; ours: { id: string }[]; theirs: { level?: number }[] }>(def: D, f: Flags): D {
   const lost = Object.values(SPIRE_CO).filter((l) => f[`kd.broken.${l}`]).length;
   if (!lost) return def;
-  return { ...def, ours: def.ours.filter((c) => !(SPIRE_CO[c.id] && f[`kd.broken.${SPIRE_CO[c.id]}`])), theirs: def.theirs.map((c) => ({ ...c, level: (c.level ?? 6) + lost })) };
+  const ours = def.ours.filter((c) => !(SPIRE_CO[c.id] && f[`kd.broken.${SPIRE_CO[c.id]}`])), few = Math.min(1, ours.length / 8) ** 0.76; // a small side is hard enough to win with: never hopeless
+  return { ...def, hard: (def.hard ?? 1) * (1 + 0.16 * lost) * few /* the foe is already cut to match a smaller side (evenUp), so this has to more than make up for it */, ours, theirs: def.theirs.map((c) => ({ ...c, level: (c.level ?? 6) + lost })) };
 }

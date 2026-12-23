@@ -35,7 +35,7 @@ REGIONS = {"clanghammer": ["clanghammer", "lower-works"], "emberglen": ["embergl
            "sunmarch": ["sunmarch", "qanat-wells"], "cloudspire": ["cloudspire", "kite-meadow"]}
 # who speaks for each land, their look, and where they stand at the lighthouse and at the camp
 LEADER = {"clanghammer": ("bodge", "bodge", "Foreman Bodge", (5, 9), (4, 6)),
-          "emberglen": ("grimma", "grimma", "Chief Grimma", (8, 11), (8, 6)),
+          "emberglen": ("grimma", "grimma", "Chief Grimma", (13, 11), (8, 6)),
           "sunmarch": ("farrokh", "farrokh", "Farrokh the merchant", (11, 11), (22, 8)),
           "cloudspire": ("pasang", "pasang", "Elder Pasang", (18, 8), (16, 11))}
 AMENDS_COST = 150
@@ -188,7 +188,7 @@ def add(G):
     def mend(key, gave):
         regions = {f"kd.{f}.{r}": "" for r in REGIONS[key] for f in ("own", "was", "taken", "unrest")}
         extra = {"kd.grazing.cloudspire": True} if key == "cloudspire" else {}  # the yaks get their summer grass too
-        return [sett(**{f"kd.broken.{key}": False, f"kd.rift.{key}": False, f"kd.mended.{key}": True}, **regions, **extra),
+        return [sett(**{f"kd.broken.{key}": False, f"kd.rift.{key}": False, f"kd.mended.{key}": True, "kd.lastNews": f"{NAME[key]} and Lee are friends again."}, **regions, **extra),
                 toast(f"Friends with {NAME[key]} again." + (f" Every region of {NAME[key]} Lee held has been given back." if gave else ""))]
     def chance(key, i, gave):
         """One chance, worded for whether Lee took any of the land's regions (gave) or only sent soldiers."""
@@ -359,6 +359,6 @@ def add(G):
 
     # After THE END: Nan tells Lee which lands are still lost, and that the ledger can march on them now.
     nan = next(a for a in actors if a["id"] == "nan-after")
-    nan["talk"] = [iff({"flag": f"kd.broken.{k}"}, [
-        say("nan", f"{NAME[k]} never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on {NAME[k]} now. But talking is always worth one more try."),
+    nan["talk"] = [iff({"flag": f"kd.broken.{k}", "not": f"kd.won.{k}"}, [
+        say("nan", f"{NAME[k]} never came back to us, love. It's a sad thing, but there it is. My ledger's Kingdom page will let you march on {NAME[k]} now, if you must. Or leave them be. That's allowed too."),
     ]) for k in LANDS] + nan["talk"]

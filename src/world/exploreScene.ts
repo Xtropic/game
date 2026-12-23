@@ -19,7 +19,7 @@ import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
 import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, compatWith, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
 import { paintedHeight, paintedImage, paintedLeft } from "../battle/painted";
 import { hqBattle, hqLevel, syncHq, towerScouting, yardBonus } from "../edition/hq";
-import { LANDS, REALM, REALMS, canBetray, garrisonOf, kingdomDay, kingdomOpen, owner, spireArmy, strength } from "../edition/kingdom";
+import { LANDS, REALM, REALMS, HOME_OF, canBetray, garrisonOf, kingdomDay, kingdomOpen, owner, spireArmy, strength, the, wallOf } from "../edition/kingdom";
 import { regionBattle } from "../army/fields";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
@@ -79,6 +79,7 @@ import type { Kith } from "../kith/kith";
 import { DuelScene } from "../battle/duelScene";
 import { DUELS } from "../battle/duel";
 import { ArmyScene } from "../army/armyScene";
+import { LeeArmyScene } from "../army/leeScene";
 import { ARMY_BATTLES, terrainAt, withoutAbsent, type ArmyDef } from "../army/army";
 import { rankOf, rankTick } from "../command/ranks";
 import { allies, marched, nation, tribute } from "../command/diplomacy";
@@ -802,16 +803,16 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE && back.some((l) => /followed it all the way home/.test(l))) setTimeout(() => this.checkJoins(), 0); // a wild friend from a trip gets its welcome card
     const out = baseDay({ flags: f, coin: this.game.coin, workers: this.baseStaying().map((id) => ({ id, name: this.story.cast[id] ?? id, attrs: attrsAt(id, this.game.progress(id).level, this.game.modsOf(id)) })), kith: this.baseKith().map((id) => this.game.kith[id]), rng: this.rng });
     this.game.coin = out.coin;
-    if (GODLEE && kingdomOpen(f) && !f["kd.told"]) { f["kd.told"] = true; this.toast("The realms Lee has helped now stand with the lighthouse. Ledger (RB): Kingdom page."); }
-    if (GODLEE && kingdomOpen(f)) { const k = kingdomDay(f, this.game.coin, (id) => { const g = garrisonOf(f, id); return g ? recruitAttrs(g, this.game.progress(g).level) : undefined; }, hqLevel(f, "tower") + (f["have.tr-compass"] ? 1 : 0), () => this.rng()); this.game.coin = k.coin; out.lines.unshift(...k.lines.reverse().filter((l) => !/realms send/.test(l)), ...k.lines.filter((l) => /realms send/.test(l))); }
+    if (GODLEE && kingdomOpen(f) && !f["kd.told"]) { f["kd.told"] = true; this.toast("The lands Lee has helped now stand with the lighthouse. Ledger (RB): Kingdom page."); }
+    if (GODLEE && kingdomOpen(f)) { const k = kingdomDay(f, this.game.coin, (id) => { const g = garrisonOf(f, id); return g ? recruitAttrs(g, this.game.progress(g).level) : undefined; }, hqLevel(f, "tower") + (f["have.tr-compass"] ? 1 : 0), () => this.rng()); this.game.coin = k.coin; out.lines.unshift(...k.lines.reverse().filter((l) => !/regions send/.test(l)), ...k.lines.filter((l) => /regions send/.test(l))); }
     for (const [id, xp] of Object.entries(out.drill)) this.game.giveXp(id, xp, this.story.cast[id] ?? id);
     const raid = raidCheck(f, String(f.stage ?? ""), this.rng);
     if (raid && this.map.file.id === "thornwick") setTimeout(() => this.raidNow(), 1200);
     if (GODLEE) syncHq(f);
     this.save("auto"); setTimeout(() => this.rebuildWorks(), 0);
     if (raid) return [...back, raid].join(" ");
-    if (GODLEE && back.length) return [...back, out.lines.slice(0, 3).join(" ")].filter(Boolean).join("\n"); // each traveller's postcard or news on its own line, first
-    const said = [...back, out.lines.length ? out.lines.slice(0, 3).join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
+    if (GODLEE && back.length) return [...back, out.lines.slice(0, GODLEE ? 2 : 3).join(" ")].filter(Boolean).join("\n"); // each traveller's postcard or news on its own line, first
+    const said = [...back, out.lines.length ? out.lines.slice(0, GODLEE ? 2 : 3).join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
     return said;
   }
   /** "Let a day pass": only at Thornwick, a few days per turn of the story, and every idle day eats the stores. */
@@ -845,11 +846,11 @@ export class ExploreScene implements Scene, StoryHost {
       company: () => this.joinedIds(), inParty: () => partyOf(this.flags), setTravelling: (id) => this.setTravelling(id), partyRoom: () => Math.min(MAX_TRAVEL, rankOf(this.flags).party),
       attend: (k, d, done) => { if (GODLEE && this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } this.game.scenes.push(new TrainingScene(d, k, (score) => { const o = train(this.flags, k, d, score, true, this.rng); this.save("auto"); setTimeout(() => done(o), 0); return o; }, this.rng)); },
       officer: (id) => recruitAttrs(id, this.game.progress(id).level),
-      lead: (realm, attack, done) => setTimeout(() => { // a kingdom battle Lee leads himself, renamed for the realm and as strong as the Armada there
+      lead: (realm, attack, done, back) => setTimeout(() => { // a kingdom battle Lee leads himself, renamed for the realm and as strong as the Armada there
         const r = REALM[realm], str = attack ? strength(this.flags, realm) : strength(this.flags, String(this.flags["kd.march"] ?? "").split(">")[0] || realm), lv = Math.max(6, Math.round(str * 1.1) + 2);
         const id = attack ? "gl-assault" : "gl-defend", held = owner(this.flags, realm), holder = held === "wild" ? "bandits" : held === "rival" || canBetray(this.flags, realm) ? "land" : "armada";
         this.army(id, (won) => { done(won); const news = String(this.flags["kd.lastNews"] ?? ""); if (news) this.runner.run([{ say: "", text: news }]); this.save("auto"); },
-          regionBattle(r, attack, attack ? holder : "armada", lv, ARMY_BATTLES[id], LANDS[r.land] ?? r.name));
+          { ...regionBattle(r, attack, attack ? holder : "armada", lv, ARMY_BATTLES[id], LANDS[r.land] ?? r.name), back, ...(attack ? { ...(holder === "land" ? { away: HOME_OF[r.land], stake: canBetray(this.flags, realm) ? `Win or lose, ${LANDS[r.land]} isn't Lee's friend any more.` : undefined } : {}) } : { hard: 0.97 - 0.06 * wallOf(this.flags, realm) /* walls help the ones behind them */, stake: realm === "lighthouse" ? "If you go home now, they pull down one of the lighthouse's walls." : `If you go home now, ${the(realm)} falls to the Armada.` }) });
       }, 200) }, this.screen.w, this.screen.h, tab);
   }
 
@@ -1091,16 +1092,16 @@ export class ExploreScene implements Scene, StoryHost {
   army(id: string, done: (won: boolean) => void, over?: Partial<ArmyDef>): void {
     const base0 = ARMY_BATTLES[id]; if (!base0) throw new Error(`no army battle ${id}`);
     const base = over ? { ...base0, ...over } : base0;
-    let def = this.withAllies(base);
+    let def = this.withAllies(base); if (def.away) def = { ...def, ours: def.ours.filter((c) => !c.officer || !def.away!.includes(c.officer)) };
     if (GODLEE && id === "gl-spire") def = spireArmy(def, this.flags); // broken alliances: fewer friends, a harder last battle
-    if (GODLEE && towerScouting(this.flags)) { const d = towerScouting(this.flags); def = { ...def, theirs: def.theirs.map((c) => ({ ...c, level: Math.max(1, (c.level ?? 6) - d) })) }; } // the watchtower scouted them
+    if (GODLEE && towerScouting(this.flags)) { const d = towerScouting(this.flags); def = { ...def, hard: (def.hard ?? 1) * (1 - 0.03 * d), theirs: def.theirs.map((c) => ({ ...c, level: Math.max(1, (c.level ?? 6) - d) })) }; } // the watchtower scouted them
     const off = (pid: string) => ({ id: pid, name: this.story.cast[pid] ?? pid, attrs: PEOPLE[pid] ? attrsAt(pid, this.game.progress(pid).level, this.game.modsOf(pid)) : recruitAttrs(pid, this.game.progress("rhea").level) });
-    const hero = this.hero(), pool = this.joinedIds().filter((p) => p !== hero && !this.game.kith[p] && (PEOPLE[p] || (GODLEE && RECRUIT[p]))).map(off); // God Lee: every recruit can lead a company
-    this.game.scenes.push(new ArmyScene(def, pool, off(hero), (won, s) => {
+    const hero = this.hero(), pool = this.joinedIds().filter((p) => p !== hero && !def.away?.includes(p) && !this.game.kith[p] && (PEOPLE[p] || (GODLEE && RECRUIT[p]))).map(off); // God Lee: every recruit can lead a company
+    this.game.scenes.push(new (def.simple ? LeeArmyScene : ArmyScene)(def, pool, off(hero), (won, s) => {
       const lines: string[] = [];
       if (won) {
         const broken = s.cos.filter((c) => c.side === "theirs" && c.state !== "ok");
-        const xp = broken.reduce((n, c) => n + xpForFoe(def.theirs.find((d) => d.id === c.id)?.level) * 3, 0) + 20;
+        const xp = broken.reduce((n, c) => n + xpForFoe(def.theirs.find((d) => d.id === c.id)?.level) * (def.simple && over ? 1 : 3), 0) + 20; // the kingdom's battles can be fought as often as he likes, so they teach a third as much as the story's
         const led = new Set([hero, ...s.cos.filter((c) => c.side === "ours").map((c) => c.officer).filter(Boolean) as string[]]);
         for (const p of led) if (PEOPLE[p]) lines.push(...this.game.giveXp(p, xp, this.story.cast[p] ?? p)); // only people with attributes level up (a stray id must never stop the story)
         this.game.flags[`won.army.${id}`] = true;
@@ -1446,7 +1447,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (GODLEE) {
       if (!baseOpen(this.flags)) return "The lighthouse has no ledger yet.";
       const n = Number(String(this.flags.stage ?? "").slice(1));
-      if (this.hero() !== "rhea" || (n >= 70 && n <= 99)) return "Lee is too far from home to run the lighthouse just now. Everyone there keeps working.";
+      if (this.hero() !== "rhea" || (n > 70 && n <= 99)) return "Lee is too far from home to run the lighthouse just now. Everyone there keeps working.";
     }
     else if (!baseOpen(this.flags)) return "Thornwick isn't yours yet.";
     else if (this.hero() !== "rhea") return "Only Rhea keeps Thornwick's ledger.";

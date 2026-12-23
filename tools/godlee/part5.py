@@ -281,6 +281,18 @@ def add(G):
             say("slag", "Sergeant Slag. Heat collection. Don't mind us, we'll be done by morning. Then your little valley can freeze."),
             say(LEE, "You turned two clans against each other so they'd blame each other instead of you."),
             say("slag", "Clever, isn't it? Wasn't my idea. Skarra's. She's clever."),
+            iff({"not": "glLavaField"}, [
+                n("Slag whistles. All along the far side of the field, grey diggers put down their shovels and pick up their batons. There are a great many of them."),
+                mood("heroic"),
+                n("Then Lee hears boots. Two crowds are coming up the slope behind him, one from the left and one from the right. Ashfell and Steamrift. They have never marched anywhere together before. They keep bumping into each other."),
+                say("grimma", "We've had a whole month of practice at shouting."),
+                say("bolli", "So we thought we'd come and shout at them. I brought buns. The hard ones."),
+                say(LEE, "There are two ways over the lava. One for each clan!"),
+                n("An army battle, and this time Lee is the one attacking. Get over the crossings and break the diggers."),
+                {"army": "gl-lavafield", "win": [n("The diggers drop everything and run. Only Slag and three troopers are left, backed up against the drill.")],
+                 "lose": [n("The diggers hold both crossings. But they are all so busy at the ends that nobody is watching the middle. Lee picks his way over the cooled black crust, all the way to the drill.")]},
+                sett(glLavaField=True),
+            ]),
             mood("heroic"), n("Heavy footsteps crunch up the slope behind Lee. Brakk has followed him all the way from the valley."),
             iff({"flag": "glBrakkSoft"}, [
                 say("brakk", "I fight for Emberglen. Not for you, lightbulb. Just so we're clear."),

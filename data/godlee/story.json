@@ -7676,45 +7676,49 @@
      "else": [
       {
        "if": {
-        "flag": "kd.broken.clanghammer"
+        "flag": "kd.broken.clanghammer",
+        "not": "kd.won.clanghammer"
        },
        "then": [
         {
          "say": "nan",
-         "text": "\"Clanghammer never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Clanghammer now. But talking is always worth one more try.\""
+         "text": "\"Clanghammer never came back to us, love. It's a sad thing, but there it is. My ledger's Kingdom page will let you march on Clanghammer now, if you must. Or leave them be. That's allowed too.\""
         }
        ]
       },
       {
        "if": {
-        "flag": "kd.broken.emberglen"
+        "flag": "kd.broken.emberglen",
+        "not": "kd.won.emberglen"
        },
        "then": [
         {
          "say": "nan",
-         "text": "\"Emberglen never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Emberglen now. But talking is always worth one more try.\""
+         "text": "\"Emberglen never came back to us, love. It's a sad thing, but there it is. My ledger's Kingdom page will let you march on Emberglen now, if you must. Or leave them be. That's allowed too.\""
         }
        ]
       },
       {
        "if": {
-        "flag": "kd.broken.sunmarch"
+        "flag": "kd.broken.sunmarch",
+        "not": "kd.won.sunmarch"
        },
        "then": [
         {
          "say": "nan",
-         "text": "\"Sunmarch never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Sunmarch now. But talking is always worth one more try.\""
+         "text": "\"Sunmarch never came back to us, love. It's a sad thing, but there it is. My ledger's Kingdom page will let you march on Sunmarch now, if you must. Or leave them be. That's allowed too.\""
         }
        ]
       },
       {
        "if": {
-        "flag": "kd.broken.cloudspire"
+        "flag": "kd.broken.cloudspire",
+        "not": "kd.won.cloudspire"
        },
        "then": [
         {
          "say": "nan",
-         "text": "\"Cloudspire never came back to us, love. If talking can't mend it, my ledger's Kingdom page will let you march on Cloudspire now. But talking is always worth one more try.\""
+         "text": "\"Cloudspire never came back to us, love. It's a sad thing, but there it is. My ledger's Kingdom page will let you march on Cloudspire now, if you must. Or leave them be. That's allowed too.\""
         }
        ]
       },
@@ -99058,7 +99062,7 @@
   {
    "id": "rift-grimma",
    "map": "gl-lighthouse",
-   "x": 8,
+   "x": 13,
    "y": 11,
    "look": "grimma",
    "talk": [
@@ -99355,7 +99359,7 @@
   {
    "id": "amends-emberglen-1",
    "map": "gl-lighthouse",
-   "x": 8,
+   "x": 13,
    "y": 11,
    "look": "grimma",
    "talk": [
@@ -99419,7 +99423,7 @@
   {
    "id": "amends-emberglen-2",
    "map": "gl-lighthouse",
-   "x": 8,
+   "x": 13,
    "y": 11,
    "look": "grimma",
    "talk": [
@@ -135448,6 +135452,60 @@
       "text": "\"Clever, isn't it? Wasn't my idea. Skarra's. She's clever.\""
      },
      {
+      "if": {
+       "not": "glLavaField"
+      },
+      "then": [
+       {
+        "say": "",
+        "text": "Slag whistles. All along the far side of the field, grey diggers put down their shovels and pick up their batons. There are a great many of them."
+       },
+       {
+        "mood": "heroic"
+       },
+       {
+        "say": "",
+        "text": "Then Lee hears boots. Two crowds are coming up the slope behind him, one from the left and one from the right. Ashfell and Steamrift. They have never marched anywhere together before. They keep bumping into each other."
+       },
+       {
+        "say": "grimma",
+        "text": "\"We've had a whole month of practice at shouting.\""
+       },
+       {
+        "say": "bolli",
+        "text": "\"So we thought we'd come and shout at them. I brought buns. The hard ones.\""
+       },
+       {
+        "say": "rhea",
+        "text": "\"There are two ways over the lava. One for each clan!\""
+       },
+       {
+        "say": "",
+        "text": "An army battle, and this time Lee is the one attacking. Get over the crossings and break the diggers."
+       },
+       {
+        "army": "gl-lavafield",
+        "win": [
+         {
+          "say": "",
+          "text": "The diggers drop everything and run. Only Slag and three troopers are left, backed up against the drill."
+         }
+        ],
+        "lose": [
+         {
+          "say": "",
+          "text": "The diggers hold both crossings. But they are all so busy at the ends that nobody is watching the middle. Lee picks his way over the cooled black crust, all the way to the drill."
+         }
+        ]
+       },
+       {
+        "set": {
+         "glLavaField": true
+        }
+       }
+      ]
+     },
+     {
       "mood": "heroic"
      },
      {
@@ -139425,6 +139483,63 @@
    {
     "say": "nan",
     "text": "\"The keep. He's in there. I can feel him.\""
+   },
+   {
+    "if": {
+     "not": "glGreyBridge"
+    },
+    "then": [
+     {
+      "say": "",
+      "text": "Doors bang open all along the keep. Its own guards pour out, grey from helmet to boot, all in step, and turn towards the bridges."
+     },
+     {
+      "if": {
+       "flag": "glSkyeHome"
+      },
+      "then": [
+       {
+        "say": "skye",
+        "text": "\"Those ones answer to him, not to me. But mine are with you. All of them.\""
+       }
+      ],
+      "else": []
+     },
+     {
+      "say": "snooze",
+      "text": "\"Then we hold them here. I've not slept for forty years, Lee. I can manage one more night.\""
+     },
+     {
+      "mood": "heroic"
+     },
+     {
+      "say": "",
+      "text": "An army battle: the council and all their friends hold the bridges, so that Lee can get to the keep."
+     },
+     {
+      "army": "gl-greybridge",
+      "win": [
+       {
+        "say": "",
+        "text": "The guards break, and scatter away into the grey. The way to the keep is clear."
+       }
+      ],
+      "lose": [
+       {
+        "say": "",
+        "text": "The council gives ground, one step at a time, and draws every last guard after it, right back over the bridge. Nobody at all is left by the keep door."
+       }
+      ]
+     },
+     {
+      "set": {
+       "glGreyBridge": true
+      }
+     },
+     {
+      "mood": "tension"
+     }
+    ]
    },
    {
     "if": {
@@ -154396,6 +154511,7 @@
            "kd.broken.clanghammer": false,
            "kd.rift.clanghammer": false,
            "kd.mended.clanghammer": true,
+           "kd.lastNews": "Clanghammer and Lee are friends again.",
            "kd.own.clanghammer": "",
            "kd.was.clanghammer": "",
            "kd.taken.clanghammer": "",
@@ -154494,6 +154610,7 @@
              "kd.broken.clanghammer": false,
              "kd.rift.clanghammer": false,
              "kd.mended.clanghammer": true,
+             "kd.lastNews": "Clanghammer and Lee are friends again.",
              "kd.own.clanghammer": "",
              "kd.was.clanghammer": "",
              "kd.taken.clanghammer": "",
@@ -154585,6 +154702,7 @@
              "kd.broken.clanghammer": false,
              "kd.rift.clanghammer": false,
              "kd.mended.clanghammer": true,
+             "kd.lastNews": "Clanghammer and Lee are friends again.",
              "kd.own.clanghammer": "",
              "kd.was.clanghammer": "",
              "kd.taken.clanghammer": "",
@@ -154686,6 +154804,7 @@
              "kd.broken.clanghammer": false,
              "kd.rift.clanghammer": false,
              "kd.mended.clanghammer": true,
+             "kd.lastNews": "Clanghammer and Lee are friends again.",
              "kd.own.clanghammer": "",
              "kd.was.clanghammer": "",
              "kd.taken.clanghammer": "",
@@ -154779,6 +154898,7 @@
                "kd.broken.clanghammer": false,
                "kd.rift.clanghammer": false,
                "kd.mended.clanghammer": true,
+               "kd.lastNews": "Clanghammer and Lee are friends again.",
                "kd.own.clanghammer": "",
                "kd.was.clanghammer": "",
                "kd.taken.clanghammer": "",
@@ -154865,6 +154985,7 @@
                "kd.broken.clanghammer": false,
                "kd.rift.clanghammer": false,
                "kd.mended.clanghammer": true,
+               "kd.lastNews": "Clanghammer and Lee are friends again.",
                "kd.own.clanghammer": "",
                "kd.was.clanghammer": "",
                "kd.taken.clanghammer": "",
@@ -154963,6 +155084,7 @@
            "kd.broken.clanghammer": false,
            "kd.rift.clanghammer": false,
            "kd.mended.clanghammer": true,
+           "kd.lastNews": "Clanghammer and Lee are friends again.",
            "kd.own.clanghammer": "",
            "kd.was.clanghammer": "",
            "kd.taken.clanghammer": "",
@@ -155049,6 +155171,7 @@
              "kd.broken.clanghammer": false,
              "kd.rift.clanghammer": false,
              "kd.mended.clanghammer": true,
+             "kd.lastNews": "Clanghammer and Lee are friends again.",
              "kd.own.clanghammer": "",
              "kd.was.clanghammer": "",
              "kd.taken.clanghammer": "",
@@ -155128,6 +155251,7 @@
              "kd.broken.clanghammer": false,
              "kd.rift.clanghammer": false,
              "kd.mended.clanghammer": true,
+             "kd.lastNews": "Clanghammer and Lee are friends again.",
              "kd.own.clanghammer": "",
              "kd.was.clanghammer": "",
              "kd.taken.clanghammer": "",
@@ -155218,6 +155342,7 @@
            "kd.broken.emberglen": false,
            "kd.rift.emberglen": false,
            "kd.mended.emberglen": true,
+           "kd.lastNews": "Emberglen and Lee are friends again.",
            "kd.own.emberglen": "",
            "kd.was.emberglen": "",
            "kd.taken.emberglen": "",
@@ -155316,6 +155441,7 @@
              "kd.broken.emberglen": false,
              "kd.rift.emberglen": false,
              "kd.mended.emberglen": true,
+             "kd.lastNews": "Emberglen and Lee are friends again.",
              "kd.own.emberglen": "",
              "kd.was.emberglen": "",
              "kd.taken.emberglen": "",
@@ -155407,6 +155533,7 @@
              "kd.broken.emberglen": false,
              "kd.rift.emberglen": false,
              "kd.mended.emberglen": true,
+             "kd.lastNews": "Emberglen and Lee are friends again.",
              "kd.own.emberglen": "",
              "kd.was.emberglen": "",
              "kd.taken.emberglen": "",
@@ -155508,6 +155635,7 @@
              "kd.broken.emberglen": false,
              "kd.rift.emberglen": false,
              "kd.mended.emberglen": true,
+             "kd.lastNews": "Emberglen and Lee are friends again.",
              "kd.own.emberglen": "",
              "kd.was.emberglen": "",
              "kd.taken.emberglen": "",
@@ -155601,6 +155729,7 @@
                "kd.broken.emberglen": false,
                "kd.rift.emberglen": false,
                "kd.mended.emberglen": true,
+               "kd.lastNews": "Emberglen and Lee are friends again.",
                "kd.own.emberglen": "",
                "kd.was.emberglen": "",
                "kd.taken.emberglen": "",
@@ -155687,6 +155816,7 @@
                "kd.broken.emberglen": false,
                "kd.rift.emberglen": false,
                "kd.mended.emberglen": true,
+               "kd.lastNews": "Emberglen and Lee are friends again.",
                "kd.own.emberglen": "",
                "kd.was.emberglen": "",
                "kd.taken.emberglen": "",
@@ -155785,6 +155915,7 @@
            "kd.broken.emberglen": false,
            "kd.rift.emberglen": false,
            "kd.mended.emberglen": true,
+           "kd.lastNews": "Emberglen and Lee are friends again.",
            "kd.own.emberglen": "",
            "kd.was.emberglen": "",
            "kd.taken.emberglen": "",
@@ -155871,6 +156002,7 @@
              "kd.broken.emberglen": false,
              "kd.rift.emberglen": false,
              "kd.mended.emberglen": true,
+             "kd.lastNews": "Emberglen and Lee are friends again.",
              "kd.own.emberglen": "",
              "kd.was.emberglen": "",
              "kd.taken.emberglen": "",
@@ -155950,6 +156082,7 @@
              "kd.broken.emberglen": false,
              "kd.rift.emberglen": false,
              "kd.mended.emberglen": true,
+             "kd.lastNews": "Emberglen and Lee are friends again.",
              "kd.own.emberglen": "",
              "kd.was.emberglen": "",
              "kd.taken.emberglen": "",
@@ -156040,6 +156173,7 @@
            "kd.broken.sunmarch": false,
            "kd.rift.sunmarch": false,
            "kd.mended.sunmarch": true,
+           "kd.lastNews": "Sunmarch and Lee are friends again.",
            "kd.own.sunmarch": "",
            "kd.was.sunmarch": "",
            "kd.taken.sunmarch": "",
@@ -156138,6 +156272,7 @@
              "kd.broken.sunmarch": false,
              "kd.rift.sunmarch": false,
              "kd.mended.sunmarch": true,
+             "kd.lastNews": "Sunmarch and Lee are friends again.",
              "kd.own.sunmarch": "",
              "kd.was.sunmarch": "",
              "kd.taken.sunmarch": "",
@@ -156229,6 +156364,7 @@
              "kd.broken.sunmarch": false,
              "kd.rift.sunmarch": false,
              "kd.mended.sunmarch": true,
+             "kd.lastNews": "Sunmarch and Lee are friends again.",
              "kd.own.sunmarch": "",
              "kd.was.sunmarch": "",
              "kd.taken.sunmarch": "",
@@ -156330,6 +156466,7 @@
              "kd.broken.sunmarch": false,
              "kd.rift.sunmarch": false,
              "kd.mended.sunmarch": true,
+             "kd.lastNews": "Sunmarch and Lee are friends again.",
              "kd.own.sunmarch": "",
              "kd.was.sunmarch": "",
              "kd.taken.sunmarch": "",
@@ -156423,6 +156560,7 @@
                "kd.broken.sunmarch": false,
                "kd.rift.sunmarch": false,
                "kd.mended.sunmarch": true,
+               "kd.lastNews": "Sunmarch and Lee are friends again.",
                "kd.own.sunmarch": "",
                "kd.was.sunmarch": "",
                "kd.taken.sunmarch": "",
@@ -156509,6 +156647,7 @@
                "kd.broken.sunmarch": false,
                "kd.rift.sunmarch": false,
                "kd.mended.sunmarch": true,
+               "kd.lastNews": "Sunmarch and Lee are friends again.",
                "kd.own.sunmarch": "",
                "kd.was.sunmarch": "",
                "kd.taken.sunmarch": "",
@@ -156607,6 +156746,7 @@
            "kd.broken.sunmarch": false,
            "kd.rift.sunmarch": false,
            "kd.mended.sunmarch": true,
+           "kd.lastNews": "Sunmarch and Lee are friends again.",
            "kd.own.sunmarch": "",
            "kd.was.sunmarch": "",
            "kd.taken.sunmarch": "",
@@ -156693,6 +156833,7 @@
              "kd.broken.sunmarch": false,
              "kd.rift.sunmarch": false,
              "kd.mended.sunmarch": true,
+             "kd.lastNews": "Sunmarch and Lee are friends again.",
              "kd.own.sunmarch": "",
              "kd.was.sunmarch": "",
              "kd.taken.sunmarch": "",
@@ -156772,6 +156913,7 @@
              "kd.broken.sunmarch": false,
              "kd.rift.sunmarch": false,
              "kd.mended.sunmarch": true,
+             "kd.lastNews": "Sunmarch and Lee are friends again.",
              "kd.own.sunmarch": "",
              "kd.was.sunmarch": "",
              "kd.taken.sunmarch": "",
@@ -156862,6 +157004,7 @@
            "kd.broken.cloudspire": false,
            "kd.rift.cloudspire": false,
            "kd.mended.cloudspire": true,
+           "kd.lastNews": "Cloudspire and Lee are friends again.",
            "kd.own.cloudspire": "",
            "kd.was.cloudspire": "",
            "kd.taken.cloudspire": "",
@@ -156961,6 +157104,7 @@
              "kd.broken.cloudspire": false,
              "kd.rift.cloudspire": false,
              "kd.mended.cloudspire": true,
+             "kd.lastNews": "Cloudspire and Lee are friends again.",
              "kd.own.cloudspire": "",
              "kd.was.cloudspire": "",
              "kd.taken.cloudspire": "",
@@ -157053,6 +157197,7 @@
              "kd.broken.cloudspire": false,
              "kd.rift.cloudspire": false,
              "kd.mended.cloudspire": true,
+             "kd.lastNews": "Cloudspire and Lee are friends again.",
              "kd.own.cloudspire": "",
              "kd.was.cloudspire": "",
              "kd.taken.cloudspire": "",
@@ -157155,6 +157300,7 @@
              "kd.broken.cloudspire": false,
              "kd.rift.cloudspire": false,
              "kd.mended.cloudspire": true,
+             "kd.lastNews": "Cloudspire and Lee are friends again.",
              "kd.own.cloudspire": "",
              "kd.was.cloudspire": "",
              "kd.taken.cloudspire": "",
@@ -157249,6 +157395,7 @@
                "kd.broken.cloudspire": false,
                "kd.rift.cloudspire": false,
                "kd.mended.cloudspire": true,
+               "kd.lastNews": "Cloudspire and Lee are friends again.",
                "kd.own.cloudspire": "",
                "kd.was.cloudspire": "",
                "kd.taken.cloudspire": "",
@@ -157336,6 +157483,7 @@
                "kd.broken.cloudspire": false,
                "kd.rift.cloudspire": false,
                "kd.mended.cloudspire": true,
+               "kd.lastNews": "Cloudspire and Lee are friends again.",
                "kd.own.cloudspire": "",
                "kd.was.cloudspire": "",
                "kd.taken.cloudspire": "",
@@ -157435,6 +157583,7 @@
            "kd.broken.cloudspire": false,
            "kd.rift.cloudspire": false,
            "kd.mended.cloudspire": true,
+           "kd.lastNews": "Cloudspire and Lee are friends again.",
            "kd.own.cloudspire": "",
            "kd.was.cloudspire": "",
            "kd.taken.cloudspire": "",
@@ -157522,6 +157671,7 @@
              "kd.broken.cloudspire": false,
              "kd.rift.cloudspire": false,
              "kd.mended.cloudspire": true,
+             "kd.lastNews": "Cloudspire and Lee are friends again.",
              "kd.own.cloudspire": "",
              "kd.was.cloudspire": "",
              "kd.taken.cloudspire": "",
@@ -157602,6 +157752,7 @@
              "kd.broken.cloudspire": false,
              "kd.rift.cloudspire": false,
              "kd.mended.cloudspire": true,
+             "kd.lastNews": "Cloudspire and Lee are friends again.",
              "kd.own.cloudspire": "",
              "kd.was.cloudspire": "",
              "kd.taken.cloudspire": "",
