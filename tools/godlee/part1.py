@@ -463,12 +463,14 @@ S["dayCheck"] = [
 
 # ---------------- the grey ship ----------------
 S["greyShip"] = [
+    goto(PB, 16, 12, "right"),  # clear of where the scouts and Skarra land
     mood("armada"),
     n("A shadow slides over the square. Everyone looks up."),
     n("A ship is hanging in the sky over Puddlebrook. Not a sailing ship. A long grey hull with no sails at all, humming, held up by nothing."),
     say("fisher", "Now that's not a lantern."),
     n("On the ship's nose a huge grey needle swings round and round, like a compass looking for north. Then it stops, and points straight down at the square."),
     say(LEE, "That's a compass needle. But it isn't pointing north. It's pointing at us."),
+    sett(glScoutsDown=True),
     n("Three figures drop from it on ropes and land in the square. Grey armour, grey cloaks. Where their boots touch the cobbles, the colour runs out of the stones like water out of a sponge."),
     sett(light="ash"),
     say("scout", "By order of the Grey Armada! A star fell on this town last night. Hand it over, and nobody needs to go grey."),
@@ -491,6 +493,7 @@ S["greyShip"] = [
 ]
 S["skarra"] = [
     mood("skarra"),
+    sett(glSkarraDown=True),
     n("A fourth figure drops from the ship and lands without a sound. Taller. A long grey coat, a silver mask pushed up on her forehead, and eyes that look bored by everything."),
     say("skarra", "Three scouts. Beaten by a boy and a mop with ears."),
     say(LEE, "He's not a mop!"),
@@ -506,6 +509,7 @@ S["afterBurst"] = [
     n("Lee doesn't remember the next part. Not properly."),
     n("He remembers Charlee yelping. He remembers something huge and hot and gold coming up out of his chest like a sunrise. He remembers Skarra's face, for one second, looking scared."),
     n("For a few seconds, Lee was something else: blazing gold, lifted right off his feet, his tweed cap shining like a halo."),
+    sett(glScoutsDown=False, glSkarraDown=False),
     n("Then light. Everywhere. The grey ship lurching away into the clouds, smoking. The scouts running."),
     n("And the old stone well in the middle of the square, a hundred years old, cracking straight down the middle, its little roof sliding slowly into the street."),
     sett(glWellBroken=True),
@@ -622,6 +626,7 @@ def actor(id, map, x, y, look, talk, when=None, name=None):
     return a
 
 DAY = {"stage": ["g1", "g2", "g3", "g8", "g9"]}
+SQUARE = {"stage": [*DAY["stage"], "g10"]}  # still there when the grey ship comes
 actors = [
     actor("mum", "gl-puddlebrook", 6, 6, "mum", [run("mum")], {"stage": ["g1", "g2", "g3", "g4"]}),
     actor("pram", "gl-puddlebrook", 7, 7, "loughlan", [n("Baby Loughlan, fast asleep, wearing somebody else's hat.")], {"stage": ["g1", "g2", "g3"]}, "Loughlan"),
@@ -631,12 +636,14 @@ actors = [
     actor("dad", "gl-puddlebrook", 8, 9, "dad", [run("dad")], DAY),
     actor("jude", "gl-puddlebrook", 14, 8, "jude", [run("jude")], {"stage": ["g2", "g3"]}),
     actor("mayor", "gl-puddlebrook", 17, 10, "mayor", [run("mayor")], {"stage": ["g2", "g3"]}),
-    actor("baker", "gl-puddlebrook", 20, 7, "baker", [run("baker")], {"stage": ["g1", "g2", "g3", "g9"]}),
-    actor("fisher", "gl-puddlebrook", 15, 16, "fisher", [run("fisher")], DAY),
+    actor("baker", "gl-puddlebrook", 20, 7, "baker", [run("baker")], {"stage": ["g1", "g2", "g3", "g9", "g10"]}),
+    actor("fisher", "gl-puddlebrook", 15, 16, "fisher", [run("fisher")], SQUARE),
     actor("mo", "gl-puddlebrook", 22, 12, "mo", [run("mo")], {"stage": ["g1", "g2", "g3"]}),
-    actor("mo2", "gl-puddlebrook", 22, 12, "mo", [run("moJob")], {"stage": ["g8", "g9"]}),
+    actor("mo2", "gl-puddlebrook", 22, 12, "mo", [run("moJob")], {"stage": ["g8", "g9", "g10"]}),
     actor("baker2", "gl-puddlebrook", 20, 7, "baker", [run("crumbJob")], {"stage": ["g8"]}),
-    actor("kid", "gl-puddlebrook", 14, 12, "kid", [run("kid")], DAY),
+    actor("kid", "gl-puddlebrook", 14, 12, "kid", [run("kid")], SQUARE),
+    *[actor(f"scout{i}", "gl-puddlebrook", x, y, "scout", [], {"stage": "g10", "flag": "glScoutsDown"}, "Grey scout") for i, (x, y) in enumerate(((18, 10), (19, 11), (14, 10)))],
+    actor("skarra-square", "gl-puddlebrook", 18, 12, "skarra", [], {"stage": "g10", "flag": "glSkarraDown"}, "Commander Skarra"),
     actor("pottle", "gl-puddlebrook", 21, 8, "pottle", [run("pottle")], DAY),
     # finds: a glint until picked up
     actor("f-salt", "gl-puddlebrook", 18, 17, "glint", [run("findSalt")], {"not": "hat.salt"}, "Something woolly"),

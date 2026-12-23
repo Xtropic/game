@@ -83,17 +83,22 @@ def add(G):
         goto(HD, 16, 4, "right"),
         mood("tender"),
         iff(AS_DOG, [
+            sett(glCageBoy=True),
             n("Behind the door are cages. In the biggest one, curled up asleep with his flat cap over his face, is Lee."),
             n("Charlee barks once. Lee sits bolt upright. They look at each other through the bars."),
             say(LEE, "Charlee? CHARLEE?"),
+            sett(glCageBoy=False),
             {"hero": LEE},
         ], [
+            sett(glCageDog=True),
             n("Behind the door are cages. In the biggest one, a golden dog lifts his head. He sees Lee. He stands up so fast he bangs his head on the bars, and doesn't care."),
             say(LEE, "Charlee!"),
         ]),
+        sett(glCageKade=True),
         n("Footsteps. Someone is coming down the hall behind them. Kade, limping, out of breath. He pulls off his boot, and tips out a key."),
         say("kade", "I've had it for days. I was waiting for the right moment. This is the right moment."),
         n("He unlocks the big cage. Lee and Charlee crash into each other in a heap on the floor. Lee holds on to him for a very long time. Charlee licks every bit of his face he can reach."),
+        sett(glCageDog=False, glCagePip=True),
         {"follow": [CHARLEE]},
         n("Then Kade unlocks the smallest cage. A little grey girl in a yellow coat runs out, straight into his arms."),
         say("pip", "Kade! You came! I knew you'd come!"),
@@ -106,7 +111,7 @@ def add(G):
                    say(LEE, "You're still my friend, Kade. You're an idiot. But you're my friend."),
                    n("Kade laughs, and it comes out as a sob. Pip hugs both of them."),
                    say("kade", "Then I'm with you. All the way to the end."),
-                   sett(glForgaveKade=True),
+                   sett(glForgaveKade=True, glCageKade=False),
                    {"follow": [CHARLEE, "kade"]},
                ]),
                opt("Turn him away", [
@@ -114,7 +119,7 @@ def add(G):
                    n("Kade nods slowly, like he expected it. He gives Pip to Charlee to look after."),
                    say("kade", "Then I'll go after Umbrax myself. It's the least I owe you."),
                    n("He limps away down the hall, alone."),
-                   sett(glTurnedKade=True),
+                   sett(glTurnedKade=True, glCageKade=False),
                ])),
         mood("scouts"),
         n("A grey alarm starts to hum. Boots in the corridor."),
@@ -261,6 +266,8 @@ def add(G):
 
     # ---------------- who stands where ----------------
     actors.extend([
+        actor("cage-boy", HD, 18, 4, "lee", [], {"stage": "g92", "flag": "glCageBoy"}, "Lee"), actor("cage-dog", HD, 18, 4, "charlee", [], {"stage": "g92", "flag": "glCageDog"}, "Charlee"),
+        actor("cage-kade", HD, 15, 5, "kade", [], {"stage": "g92", "flag": "glCageKade"}, "Kade"), actor("cage-pip", HD, 17, 5, "pip", [], {"stage": "g92", "flag": "glCagePip"}, "Pip"),
         actor("gloam-grey1", GL, 6, 10, "fisher", [run("greyPerson")], {"stage": ["g90", "g91", "g93", "g95"]}, "A grey person"),
         actor("gloam-grey2", GL, 13, 12, "kid", [n("A grey girl, holding a grey teddy bear. She doesn't blink.")], {"stage": ["g90", "g91", "g93", "g95"]}, "A grey person"),
     ])

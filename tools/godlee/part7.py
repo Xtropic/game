@@ -226,6 +226,7 @@ def add(G):
         actor("dad-lh", LH, 18, 12, "dad", [run("dadVisit")], {"stage": "g70"}),
         actor("mum-lh", LH, 9, 8, "mum", [run("orlaVisit")], {"stage": "g70"}),
         actor("pram-lh", LH, 10, 8, "loughlan", [say("loughlan", "Ba!")], {"stage": "g70"}, "Loughlan"),
+        actor("raid1", LH, 11, 8, "scout", [run("pram")], {"stage": "g72"}, "A grey trooper"), actor("raid2", LH, 12, 7, "scout", [run("pram")], {"stage": "g72"}, "A grey trooper"),
         actor("pram-raid", LH, 10, 8, "loughlan", [run("pram")], {"stage": "g72"}, "Loughlan"),
     ])
     zones.extend([

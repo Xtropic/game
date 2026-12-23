@@ -3609,7 +3609,8 @@
      "g1",
      "g2",
      "g3",
-     "g9"
+     "g9",
+     "g10"
     ]
    }
   },
@@ -3630,7 +3631,8 @@
      "g2",
      "g3",
      "g8",
-     "g9"
+     "g9",
+     "g10"
     ]
    }
   },
@@ -3667,7 +3669,8 @@
    "when": {
     "stage": [
      "g8",
-     "g9"
+     "g9",
+     "g10"
     ]
    }
   },
@@ -3705,9 +3708,62 @@
      "g2",
      "g3",
      "g8",
-     "g9"
+     "g9",
+     "g10"
     ]
    }
+  },
+  {
+   "id": "scout0",
+   "map": "gl-puddlebrook",
+   "x": 18,
+   "y": 10,
+   "look": "scout",
+   "talk": [],
+   "when": {
+    "stage": "g10",
+    "flag": "glScoutsDown"
+   },
+   "name": "Grey scout"
+  },
+  {
+   "id": "scout1",
+   "map": "gl-puddlebrook",
+   "x": 19,
+   "y": 11,
+   "look": "scout",
+   "talk": [],
+   "when": {
+    "stage": "g10",
+    "flag": "glScoutsDown"
+   },
+   "name": "Grey scout"
+  },
+  {
+   "id": "scout2",
+   "map": "gl-puddlebrook",
+   "x": 14,
+   "y": 10,
+   "look": "scout",
+   "talk": [],
+   "when": {
+    "stage": "g10",
+    "flag": "glScoutsDown"
+   },
+   "name": "Grey scout"
+  },
+  {
+   "id": "skarra-square",
+   "map": "gl-puddlebrook",
+   "x": 18,
+   "y": 12,
+   "look": "skarra",
+   "talk": [],
+   "when": {
+    "stage": "g10",
+    "flag": "glSkarraDown"
+   },
+   "name": "Commander Skarra"
   },
   {
    "id": "pottle",
@@ -7149,6 +7205,38 @@
    "name": "Loughlan"
   },
   {
+   "id": "raid1",
+   "map": "gl-lighthouse",
+   "x": 11,
+   "y": 8,
+   "look": "scout",
+   "talk": [
+    {
+     "run": "pram"
+    }
+   ],
+   "when": {
+    "stage": "g72"
+   },
+   "name": "A grey trooper"
+  },
+  {
+   "id": "raid2",
+   "map": "gl-lighthouse",
+   "x": 12,
+   "y": 7,
+   "look": "scout",
+   "talk": [
+    {
+     "run": "pram"
+    }
+   ],
+   "when": {
+    "stage": "g72"
+   },
+   "name": "A grey trooper"
+  },
+  {
    "id": "pram-raid",
    "map": "gl-lighthouse",
    "x": 10,
@@ -7199,6 +7287,58 @@
     "not": "glWallGuard"
    },
    "name": "A slab guardian"
+  },
+  {
+   "id": "cage-boy",
+   "map": "gl-doors",
+   "x": 18,
+   "y": 4,
+   "look": "lee",
+   "talk": [],
+   "when": {
+    "stage": "g92",
+    "flag": "glCageBoy"
+   },
+   "name": "Lee"
+  },
+  {
+   "id": "cage-dog",
+   "map": "gl-doors",
+   "x": 18,
+   "y": 4,
+   "look": "charlee",
+   "talk": [],
+   "when": {
+    "stage": "g92",
+    "flag": "glCageDog"
+   },
+   "name": "Charlee"
+  },
+  {
+   "id": "cage-kade",
+   "map": "gl-doors",
+   "x": 15,
+   "y": 5,
+   "look": "kade",
+   "talk": [],
+   "when": {
+    "stage": "g92",
+    "flag": "glCageKade"
+   },
+   "name": "Kade"
+  },
+  {
+   "id": "cage-pip",
+   "map": "gl-doors",
+   "x": 17,
+   "y": 5,
+   "look": "pip",
+   "talk": [],
+   "when": {
+    "stage": "g92",
+    "flag": "glCagePip"
+   },
+   "name": "Pip"
   },
   {
    "id": "gloam-grey1",
@@ -94314,7 +94454,7 @@
   {
    "id": "treasure-tr-atlas",
    "map": "gl-doors",
-   "x": 5,
+   "x": 4,
    "y": 3,
    "look": "glint",
    "talk": [
@@ -97887,8 +98027,8 @@
   {
    "id": "q-fenwick-13",
    "map": "gl-lighthouse",
-   "x": 26,
-   "y": 11,
+   "x": 18,
+   "y": 9,
    "look": "rc-fenwick",
    "talk": [
     {
@@ -97920,8 +98060,8 @@
   {
    "id": "q-tam-14",
    "map": "gl-lighthouse",
-   "x": 13,
-   "y": 6,
+   "x": 27,
+   "y": 10,
    "look": "rc-tam",
    "talk": [
     {
@@ -127654,6 +127794,14 @@
   ],
   "greyShip": [
    {
+    "goto": {
+     "map": "gl-puddlebrook",
+     "x": 16,
+     "y": 12,
+     "facing": "right"
+    }
+   },
+   {
     "mood": "armada"
    },
    {
@@ -127675,6 +127823,11 @@
    {
     "say": "rhea",
     "text": "\"That's a compass needle. But it isn't pointing north. It's pointing at us.\""
+   },
+   {
+    "set": {
+     "glScoutsDown": true
+    }
    },
    {
     "say": "",
@@ -127766,6 +127919,11 @@
     "mood": "skarra"
    },
    {
+    "set": {
+     "glSkarraDown": true
+    }
+   },
+   {
     "say": "",
     "text": "A fourth figure drops from the ship and lands without a sound. Taller. A long grey coat, a silver mask pushed up on her forehead, and eyes that look bored by everything."
    },
@@ -127824,6 +127982,12 @@
    {
     "say": "",
     "text": "For a few seconds, Lee was something else: blazing gold, lifted right off his feet, his tweed cap shining like a halo."
+   },
+   {
+    "set": {
+     "glScoutsDown": false,
+     "glSkarraDown": false
+    }
    },
    {
     "say": "",
@@ -139241,6 +139405,11 @@
     },
     "then": [
      {
+      "set": {
+       "glCageBoy": true
+      }
+     },
+     {
       "say": "",
       "text": "Behind the door are cages. In the biggest one, curled up asleep with his flat cap over his face, is Lee."
      },
@@ -139253,10 +139422,20 @@
       "text": "\"Charlee? CHARLEE?\""
      },
      {
+      "set": {
+       "glCageBoy": false
+      }
+     },
+     {
       "hero": "rhea"
      }
     ],
     "else": [
+     {
+      "set": {
+       "glCageDog": true
+      }
+     },
      {
       "say": "",
       "text": "Behind the door are cages. In the biggest one, a golden dog lifts his head. He sees Lee. He stands up so fast he bangs his head on the bars, and doesn't care."
@@ -139266,6 +139445,11 @@
       "text": "\"Charlee!\""
      }
     ]
+   },
+   {
+    "set": {
+     "glCageKade": true
+    }
    },
    {
     "say": "",
@@ -139278,6 +139462,12 @@
    {
     "say": "",
     "text": "He unlocks the big cage. Lee and Charlee crash into each other in a heap on the floor. Lee holds on to him for a very long time. Charlee licks every bit of his face he can reach."
+   },
+   {
+    "set": {
+     "glCageDog": false,
+     "glCagePip": true
+    }
    },
    {
     "follow": [
@@ -139333,7 +139523,8 @@
        },
        {
         "set": {
-         "glForgaveKade": true
+         "glForgaveKade": true,
+         "glCageKade": false
         }
        },
        {
@@ -139365,7 +139556,8 @@
        },
        {
         "set": {
-         "glTurnedKade": true
+         "glTurnedKade": true,
+         "glCageKade": false
         }
        }
       ]
