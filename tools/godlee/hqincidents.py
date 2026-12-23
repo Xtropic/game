@@ -99,13 +99,14 @@ def washed(I):
     keep = [fade("Up through the tunnel, slowly, to Nan's fire."), *I.end(ID, "stay"), goto("gl-in-hq-cottage", 2, 4, "right"), p("It's warm. I'd forgotten that it could be."), toast("Perrin is staying at the cottage.")]
     coat = [mood("tender"), n("Lee fetches bread, cheese and his own spare coat. It's too small. Perrin puts it on anyway, and does up every button."), q("Home? You'd let me go home? Nobody ever asked me what I wanted, before."), p("My name's Perrin. In case anybody comes looking.")]
     send = [fade("Captain Ami's boat slips out on the evening tide, close to the shore, with no lamp lit."), *I.end(ID, "sent"), goto(COVE, 6, 8, "left"), n("The beach is empty again. There's one grey glove on the sand."), toast("Perrin is on his way home.")]
+    calm = [sett(**{f"inc.patrol{k}": False for k in ("", ".2", ".sea", ".jetty", ".away")}), iff({"flag": "inc.patrol.day"}, [sett(**{"light": "day", "inc.patrol.day": False})])]  # the beach as it was
     past = I.test(ID, I.when(f"{Q}.1", stages=WINDOW), f"{Q}.end", keep, send); way = lambda plan, steps: past(plan) if past else steps
     pick = [choose("What does Lee do?", opt("Bring him up to the lighthouse", [*hand, *way("stay", keep)]), opt("Send him home on Ami's boat, with food and a coat", [*coat, *way("sent", send)]), opt("Ask what people up on the headland think first", [q("I'll wait. I'm good at waiting."), toast("Two people are talking about it, up on the headland.")]))]
     S["inc.perrin.meet"] = [iff({"flag": "inc.perrin.met"}, [q("I'm still here. I didn't know where else to be.")], [mood("tension"), sett(**{"inc.perrin.met": True}),
         n("There's a boy by the rocks, wet through, in an Armada jersey, holding on to his bag with both arms. The colour has gone out of him, right to the ends of his fingers."),
         q("Please don't shout. I'm not with them. I was, this morning."), q("They were taking the fishing boats from a village. All of them, and it was all they had. I was meant to hold the rope. I let go of it."),
         q("Then the storm came. I don't know if I fell in or jumped."), q("I've been trying to think what colour our front door is, at home. I can't. I've been trying all day.")]), *pick]
-    I.person("perrin", COVE, 5, 8, "A boy in a grey jersey", [iff({"flag": "inc.patrol"}, [{"run": "inc.patrol.rocks"}], [{"run": "inc.perrin.meet"}])] if past else [{"run": "inc.perrin.meet"}], {**here, "not": [f"{Q}.end", "inc.patrol.2"]}, "inc-perrin-grey")
+    I.person("perrin", COVE, 5, 8, "A boy in a grey jersey", [iff({"flag": "inc.patrol"}, [{"run": "inc.patrol.rocks"}], [{"run": "inc.perrin.meet"}])] if past else [{"run": "inc.perrin.meet"}], {**here, "not": [f"{Q}.end", *(["inc.patrol.2"] if past else [])]}, "inc-perrin-grey")
     # two people who don't agree, and who don't agree with Lee either
     stay, sent, later = "inc.perrin.stay", "inc.perrin.sent", "inc.perrin.later"
     I.person("hobday", LH, 18, 13, "Hobday", [iff({**LATE, "flag": f"inc.{ID}.before"}, [iff({"flag": stay}, [h("That lad was up all night when the lamp went out, carrying blankets. Nobody asked him to.")], [iff({"flag": sent}, [h("You did right by him, I think. I still look down at that beach whenever it's stormy.")], [iff({"flag": "inc.perrin.met"}, [h("That lad went home on a fishing boat. I'd have liked to say goodbye.")], [h("Somebody was down in that cove, after the storm. I saw the writing. I wish I'd gone and looked.")]), h("I go down there after every storm now, with a lamp. Just in case.")])])],
@@ -126,7 +127,8 @@ def washed(I):
     art = C.roomart[C.rooms["cottage"][0]]["items"]
     for w in ({"flag": [stay, later]}, {"flag": "inc.perrin.bottle"}): art.append(dict(pic="made/yellowdoor", x=1 + 1.95, y=0, w=.55, dy=0, flat=True, when=w))
     # nobody came in time: he has gone by himself, and he's all right
-    G["zones"].append({"map": LH, "area": [0, 0, 200, 200], "when": {"stage": hq.stages(70, 110), "flag": f"{Q}.1", "not": f"{Q}.end"}, "do": [*I.end(ID, "gone"), sett(**{"inc.perrin.before": True})]})
+    G["zones"].append({"map": LH, "area": [0, 0, 200, 200], "when": {"stage": hq.stages(70, 110), "flag": f"{Q}.1", "not": f"{Q}.end"}, "do": [*I.end(ID, "gone"), sett(**{"inc.perrin.before": True}), *calm]})
+    if not past: G["zones"].append({"map": COVE, "area": [0, 0, 200, 200], "when": {"flag": "inc.patrol"}, "do": calm})  # saved with the patrol on the beach, by a game that had one
     I.person("chalk", COVE, 5, 7, "Writing on the rock", [n("Chalked on the rock, above the tide line: A FISHING BOAT IS TAKING ME HOME. THANK YOU FOR LEAVING THE LAMP ON.")], I.when("inc.perrin.gone"), "glint")
 
 
@@ -148,7 +150,9 @@ def escape(I):
             (LH, 17, 5, "Something in the flowers", "The loftbuck has eaten half the flower bed. It looks Lee in the eye, and eats one more.")), 1):
         home = [sfx("hop"), sett(**{f"inc.escape.out{i}": True}), {"add": {"inc.escape.n": 1}}, *count]
         a = I.person(f"out{i}", mp, x, y, name, [n(text), *(I.test(ID, i, home) or home)], here(no=[f"inc.escape.out{i}"]))
-        if i == 1: a["flee"] = [8, 11, 15, 15]
+        if i == 1:
+            a["flee"] = [8, 11, 15, 15]
+            if I.test(ID, 0): a["when"]["not"].append("inc.escape.sat"); I.person("sat1", LH, 8, 12, name, [n(text), *I.test(ID, i, None)], here("inc.escape.sat", no=["inc.escape.out1"]), "inc-out1")  # caught already: it doesn't run off again
     own = [mood("tender"), n("Nobody says anything. The sandwich gets smaller. Then it stops."), k("It was me. I went to make a sandwich. I forgot the door, and then I was too frightened to say."),
            m("Thank you. That's a harder thing to catch than a newt. You're still mucking out."), k("I know."), *I.end(ID, "owned"), m("And you, Lee. That was well herded. These are for you."), *C.gives(["pasty", "salve"])]
     cover = [m("YOU? With your own hands? Well, well. Then you'll muck out the kennel today, and every Saturday, like anybody else would."), fade("An hour later, Lee knows a great deal more about straw."),

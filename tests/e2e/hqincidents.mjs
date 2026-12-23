@@ -84,6 +84,17 @@ try {
       for (const id of ["inc-hobday", "inc-reddaway"]) { const x = await talk(id, "g53", LH), y = await talk(id, "g104", LH); check(x.said.length && y.said.length && x.said[0] !== y.said[0], `${id} has something new to say later, and later still`); }
       for (const st of ["g70", "g72", "g79", "g80"]) { await set(st, {}, LH, 16, 13); check(!(await here()).some((i) => i.startsWith("inc-")), `${st}: none of them in the way`); }
   });
+  await part("perrin-left", async () => { // the patrol left unfinished: on visiting day it's all put away, and the beach is itself again
+    if (!(await page.evaluate(() => !!window.__lull.scene().story.scripts["inc.patrol.rocks"]))) return;
+    const M = "gl-hq-cove", lights = () => page.evaluate(async () => { const p = window.__lull.scene().painted; return p.some.filter((s) => s.view.visible).length; }), look = async (stage) => { await set(stage, {}, M, 12, 9); await page.waitForFunction(() => window.__lull.scene().painted?.ready); await page.waitForTimeout(300); return lights(); };
+    await homecoming("g51", { "recruited.saran": true, "met.saran": true, party: "fizz", "recruited.fizz": true, "met.fizz": true }); const none = await look("g51"); check(await seen("hq-in-saran"), "Saran is on the beach");
+    for (const sea of [false, true]) {
+      await talk("inc-perrin", "g51", M); await pick("Bring him up to the lighthouse"); await read(); const who = await page.evaluate(() => window.__lull.explore().followers.join()); check(who === "ash", `only Charlee comes along: ${who}`); check(!(await seen("hq-in-saran")), "nobody else is on the beach");
+      if (sea) { await pick("Throw a stone in the sea"); await read(); } else { await pick("Leave Perrin well hidden, and come back later"); await read(); check((await page.evaluate(() => window.__lull.explore().followers.join())).includes("fizz"), "friends are back"); }
+      check((await look("g51")) > none, "lanterns"); await set("g70", {}, LH, 18, 9); await step(LEFT, (e) => e.feet[0] < 17, 900); check((await f("inc.perrin")) === "gone" && !(await f("inc.patrol")) && (await f("light")) === "day", "visiting day: he has gone home by himself, and it's daylight");
+      check((await look("g110")) === none && (await seen("hq-in-saran")) && !(await here()).some((i) => /tired|corporal|gruff/.test(i)), "much later: no lanterns, no troopers, and Saran is back"); if (!sea) { await wipe(); await set("g51", { "quest.inc-perrin.1": true, "inc.on": true, "inc.perrin.met": true }, M, 12, 6); }
+    }
+  });
   await part("perrin-gone", async () => {
     await homecoming("g66"); check(await f("quest.inc-perrin.1"), "it can start as late as g66"); await set("g70", {}, LH, 18, 9); await step(LEFT, (e) => e.feet[0] < 17, 900); check((await f("inc.perrin")) === "gone" && !(await f("inc.on")), "nobody came: he went home by himself");
     let d = await talk("inc-chalk", "g104", "gl-hq-cove"); check(said(d, /LEAVING THE LAMP ON/), "and left a note"); check(!(await seen("inc-perrin")), "he isn't there as well");
@@ -92,6 +103,11 @@ try {
     await wipe(); await homecoming("g110"); check(!(await f("quest.inc-perrin.1")), "never after the war");
   });
 
+  /** After the flower pot, one tile at a time, round whatever stands in between. */
+  const chase = async (st) => {
+      await set(st, {}, LH, 13, 14); let held = -1; for (let t = 0; t < 500; t++) { const v = await page.evaluate(() => { const s = window.__lull.scene(), a = s.shown.find((x) => x.a.id === "inc-out1")?.a; if (!a || window.__lull.explore().dialog) return null; const f = s.feetTile(), to = [Math.round(a.x), Math.round(a.y)], from = { [f.join()]: null }, todo = [f]; for (const [x, y] of todo) { if (x === to[0] && y === to[1]) break; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = [x + dx, y + dy], k = n.join(); if (k in from || s.map.solidAt(...n) || s.shown.some((o) => o.a !== a && Math.round(o.a.x) === n[0] && Math.round(o.a.y) === n[1])) continue; from[k] = [x, y]; todo.push(n); } } let at = to; while (from[at.join()] && from[at.join()].join() !== f.join()) at = from[at.join()]; return { f, at }; });
+        if (!v) break; const [dx, dy] = [v.at[0] - v.f[0], v.at[1] - v.f[1]], k = dx > 0 ? RIGHT : dx < 0 ? LEFT : dy > 0 ? DOWN : UP; if (k !== held) { if (held >= 0) await hold(held, false); await hold(k, true); held = k; } await page.waitForTimeout(50); } if (held >= 0) await hold(held, false);
+  };
   /** Marnie's bag (hqchallenges.py), if it's in the game: what each of the five wants, wrong first if asked. */
   const coax = async (i, d, wrong) => {
     if (!d.choosing) return d; const BAG = ["The warm brick, wrapped in a sock", "The dark box, with a lid", "The bucket of sea water", "The bunch of flowers", "The spare flower pot, a size bigger"], want = [4, 0, 1, 2, 3][i - 1];
@@ -103,13 +119,13 @@ try {
     const kith = () => page.evaluate(() => JSON.stringify(window.__lull.game.kith ?? null)), before = await kith();
     await homecoming("g51", { ...DONE, "hq.kennel1": null, "base.lv.kennel": 0 }); check(!(await f("quest.inc-escape.1")), "no kennel, no escape");
       await wipe(); let d = await homecoming(way === "owned" ? "g60" : "g52", DONE); const st = way === "owned" ? "g60" : "g52"; check(said(d, /flower pot/), `it starts at ${st}`);
+      if (way === "covered" && (await page.evaluate(() => !!window.__lull.scene().story.scripts["inc.escape.coax1"]))) { await chase(st); d = await read(); check((await f("inc.escape.sat")) && !(await f("inc.escape.out1")) && (await seen("inc-sat1")) && !(await seen("inc-out1")), "caught before he has met Marnie: it sits down, and doesn't run off again"); }
       d = await talk("inc-marnie", st, LH); check(said(d, /not lost/), "Marnie says that they're safe"); const marnie = (await flags())["quest.inc-escape.2"]; check(!marnie, "not done yet");
       for (const [i, m] of [[2, "gl-in-hq-cottage"], [3, "gl-in-hq-cellar"], [4, "gl-hq-cove"], [5, LH]]) { d = await talk(`inc-out${i}`, st, m); d = await coax(i, d, way === "owned" && i > 3); check(d.said.length > 0 && (await f(`inc.escape.out${i}`)) && !(await seen(`inc-out${i}`)), `critter ${i} goes home: ${d.said}`); }
       // the flower pot runs: chase it
       // the way there, one tile at a time, round whatever stands in between
-      await set(st, {}, LH, 13, 14); let held = -1; for (let t = 0; t < 500; t++) { const v = await page.evaluate(() => { const s = window.__lull.scene(), a = s.shown.find((x) => x.a.id === "inc-out1")?.a; if (!a || window.__lull.explore().dialog) return null; const f = s.feetTile(), to = [Math.round(a.x), Math.round(a.y)], from = { [f.join()]: null }, todo = [f]; for (const [x, y] of todo) { if (x === to[0] && y === to[1]) break; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = [x + dx, y + dy], k = n.join(); if (k in from || s.map.solidAt(...n) || s.shown.some((o) => o.a !== a && Math.round(o.a.x) === n[0] && Math.round(o.a.y) === n[1])) continue; from[k] = [x, y]; todo.push(n); } } let at = to; while (from[at.join()] && from[at.join()].join() !== f.join()) at = from[at.join()]; return { f, at }; });
-        if (!v) break; const [dx, dy] = [v.at[0] - v.f[0], v.at[1] - v.f[1]], k = dx > 0 ? RIGHT : dx < 0 ? LEFT : dy > 0 ? DOWN : UP; if (k !== held) { if (held >= 0) await hold(held, false); await hold(k, true); held = k; } await page.waitForTimeout(50); } if (held >= 0) await hold(held, false);
-      d = await read(); d = await coax(1, d, way === "owned"); check(await f("inc.escape.out1"), "the flower pot is caught"); check((await f("inc.escape.n")) === 5 && (await f("quest.inc-escape.2")), "all five are home");
+      if (await f("inc.escape.sat")) d = await talk("inc-sat1", st, LH); else { await chase(st); d = await read(); }
+      d = await coax(1, d, way === "owned"); check(await f("inc.escape.out1"), "the flower pot is caught"); check((await f("inc.escape.n")) === 5 && (await f("quest.inc-escape.2")), "all five are home");
       d = await talk("inc-marnie", st, LH); check(said(d, /half a sandwich/) && d.options.length === 3, "whose fault was it?"); if (await there("escape") && (await f("inc.escape.bag"))) check(said(d, /Five out of five/) === (way === "covered"), "she notices when every one was right first time"); await pick("Blame the newt in the flower pot"); d = await read(); check(said(d, /can't reach the latch/) && d.options.length === 3, "not the newt's");
       const c0 = await f("have.pasty") ?? 0; await pick(way === "owned" ? "Say nothing, and look at Minnow" : '"It was me. Sorry, Marnie."'); d = await read(); check((await f(`inc.escape.${way}`)) && !(await f("inc.on")) && (await f("have.pasty")) === c0 + 1, `${way}: done`);
       await set(st, {}, LH, 16, 13); check(!(await seen("inc-marnie")) && (await seen("inc-sign")), "they've gone in, and there's a sign");

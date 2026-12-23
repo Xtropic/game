@@ -5060,6 +5060,59 @@
          "else": [
           {
            "if": {
+            "stage": [
+             "g30",
+             "g31",
+             "g32",
+             "g33",
+             "g34",
+             "g35",
+             "g36",
+             "g37",
+             "g38",
+             "g39",
+             "g40",
+             "g41",
+             "g42",
+             "g43",
+             "g44",
+             "g45",
+             "g46",
+             "g47",
+             "g48",
+             "g49",
+             "g50",
+             "g51",
+             "g52",
+             "g53",
+             "g54",
+             "g55",
+             "g56",
+             "g57",
+             "g58",
+             "g59",
+             "g60",
+             "g61",
+             "g62",
+             "g63",
+             "g64",
+             "g65",
+             "g66",
+             "g67",
+             "g68",
+             "g69",
+             "g100",
+             "g101",
+             "g102",
+             "g103",
+             "g104",
+             "g105",
+             "g106",
+             "g107",
+             "g108",
+             "g109",
+             "g110"
+            ],
             "flag": "inc.larder.blamed"
            },
            "then": [
@@ -5993,6 +6046,59 @@
    "talk": [
     {
      "if": {
+      "stage": [
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69",
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
       "flag": "inc.larder.blamed"
      },
      "then": [
@@ -103682,7 +103788,12 @@
      ],
      "else": [
       {
-       "toast": "It won't budge. Marnie has a bag that might help, by the kennel."
+       "set": {
+        "inc.escape.sat": true
+       }
+      },
+      {
+       "toast": "It sits down next to Marnie. She has a bag that might help."
       }
      ]
     }
@@ -103746,7 +103857,8 @@
     ],
     "not": [
      "quest.inc-escape.end",
-     "inc.escape.out1"
+     "inc.escape.out1",
+     "inc.escape.sat"
     ]
    },
    "name": "The running flower pot",
@@ -103756,6 +103868,98 @@
     15,
     15
    ]
+  },
+  {
+   "id": "inc-sat1",
+   "map": "gl-lighthouse",
+   "x": 8,
+   "y": 12,
+   "look": "inc-out1",
+   "talk": [
+    {
+     "say": "",
+     "text": "Got it! Under the flower pot there's a mossy newt. It looks at Lee, looks at the pot, and pulls the pot back down."
+    },
+    {
+     "if": {
+      "flag": "inc.escape.bag"
+     },
+     "then": [
+      {
+       "run": "inc.escape.coax1"
+      }
+     ],
+     "else": [
+      {
+       "toast": "Marnie has a bag that might help."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-escape.1",
+     "inc.escape.sat"
+    ],
+    "not": [
+     "quest.inc-escape.end",
+     "inc.escape.out1"
+    ]
+   },
+   "name": "The running flower pot"
   },
   {
    "id": "inc-out2",
@@ -105896,7 +106100,7 @@
    "map": "gl-lighthouse",
    "x": 20,
    "y": 8,
-   "look": "inc-notice",
+   "look": "inc-pillow",
    "talk": [
     {
      "say": "",
@@ -105975,7 +106179,7 @@
    "map": "gl-lighthouse",
    "x": 14,
    "y": 6,
-   "look": "inc-notice",
+   "look": "inc-bang",
    "talk": [
     {
      "say": "",
@@ -128268,6 +128472,11 @@
        ]
       },
       {
+       "follow": [
+        "ash"
+       ]
+      },
+      {
        "if": {
         "atLeast": {
          "inc.patrol": 2
@@ -133354,6 +133563,31 @@
    },
    "do": [
     {
+     "ride": {
+      "who": "inc-perrin",
+      "path": [
+       [
+        5,
+        8
+       ],
+       [
+        6,
+        9
+       ],
+       [
+        9,
+        9
+       ],
+       [
+        11,
+        9
+       ]
+      ],
+      "solo": true,
+      "soft": true
+     }
+    },
+    {
      "set": {
       "inc.patrol.2": true,
       "inc.patrol": 2
@@ -133426,6 +133660,31 @@
    },
    "do": [
     {
+     "ride": {
+      "who": "inc-perrin-log",
+      "path": [
+       [
+        11,
+        9
+       ],
+       [
+        9,
+        9
+       ],
+       [
+        9,
+        7
+       ],
+       [
+        12,
+        6
+       ]
+      ],
+      "solo": true,
+      "soft": true
+     }
+    },
+    {
      "set": {
       "inc.patrol": false,
       "inc.patrol.over": true
@@ -133455,6 +133714,9 @@
     {
      "say": "perrin",
      "text": "\"We're through. I've never liked a crab so much.\""
+    },
+    {
+     "regroup": true
     },
     {
      "if": {
@@ -133882,6 +134144,28 @@
      "set": {
       "inc.perrin.before": true
      }
+    },
+    {
+     "set": {
+      "inc.patrol": false,
+      "inc.patrol.2": false,
+      "inc.patrol.sea": false,
+      "inc.patrol.jetty": false,
+      "inc.patrol.away": false
+     }
+    },
+    {
+     "if": {
+      "flag": "inc.patrol.day"
+     },
+     "then": [
+      {
+       "set": {
+        "light": "day",
+        "inc.patrol.day": false
+       }
+      }
+     ]
     }
    ]
   },
@@ -167454,6 +167738,9 @@
         ]
        },
        {
+        "regroup": true
+       },
+       {
         "say": "perrin",
         "text": "\"I won't move. I'm good at not moving.\""
        },
@@ -167628,6 +167915,9 @@
         ]
        },
        {
+        "regroup": true
+       },
+       {
         "say": "perrin",
         "text": "\"I won't move. I'm good at not moving.\""
        },
@@ -167734,6 +168024,11 @@
         ]
        },
        {
+        "follow": [
+         "ash"
+        ]
+       },
+       {
         "sfx": "knock"
        },
        {
@@ -167812,6 +168107,11 @@
            "inc.patrol.day": true
           }
          }
+        ]
+       },
+       {
+        "follow": [
+         "ash"
         ]
        },
        {
@@ -169078,7 +169378,7 @@
       "do": [
        {
         "say": "pettifer",
-        "text": "\"Forewoman Snooze, jumping in puddles? ...Oh dear. She's right behind you.\""
+        "text": "\"Forewoman Snooze, jumping in puddles? ...Oh dear. She's got ears like a bat.\""
        },
        {
         "say": "snooze",
