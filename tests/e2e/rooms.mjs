@@ -25,6 +25,8 @@ const story = JSON.parse(await readFile(new URL("../../data/godlee/story.json", 
 const ex = () => page.evaluate(() => window.__lull.explore());
 const settle = async () => { for (let i = 0; i < 60; i++) { const s = await ex(); if (s.dialog) { await page.keyboard.press("Enter"); await page.waitForTimeout(80); continue; } if (!s.fading && !s.busy) return s; await page.waitForTimeout(120); } return ex(); };
 await page.evaluate(() => Object.assign(window.__lull.game.flags, { stage: "g40", "guide.items": 1, "guide.basics": 1, "guide.wounds": 1, "guide.levels": 1 }));
+// holds a direction until Lee is through (GitHub's machines draw so slowly that half a second is not a whole step)
+const hold = async (key, from) => { await page.keyboard.down(key); for (let i = 0; i < 50; i++) { await page.waitForTimeout(100); const s = await ex(); if (s.map !== from || s.fading || s.busy || s.dialog) break; } await page.keyboard.up(key); };
 const ins = story.steps.filter((s) => s.do?.[0]?.goto?.map?.startsWith("gl-in-"));
 const only = process.argv[2];
 for (const s of ins) {
@@ -32,7 +34,7 @@ for (const s of ins) {
   const [dx, dy] = s.at;
   await page.evaluate(([m, x, y]) => window.__lull.scene().load(m, x * 16 + 2, y * 16 - 2, "up"), [s.map, dx, dy + 1]);
   await settle();
-  await page.keyboard.down("ArrowUp"); await page.waitForTimeout(500); await page.keyboard.up("ArrowUp");
+  await hold("ArrowUp", s.map);
   let st = await settle();
   if (st.map !== room) { fail(`${s.map} door ${dx},${dy} didn't lead into ${room} (at ${st.map})`); continue; }
   let ok = false;
@@ -50,7 +52,7 @@ for (const s of ins) {
   // out again
   const exit = await page.evaluate(() => { const sc = window.__lull.scene(), m = sc.map; for (let y = 0; y < m.height; y++) for (let x = 0; x < m.width; x++) if (m.kindAt(x, y) === "exit") return [x, y]; });
   await page.evaluate(([x, y]) => { const p = window.__lull.scene().player; p.x = x * 16 + 2; p.y = (y - 1) * 16 - 2; p.facing = "down"; }, exit);
-  await page.keyboard.down("ArrowDown"); await page.waitForTimeout(500); await page.keyboard.up("ArrowDown");
+  await hold("ArrowDown", room);
   st = await settle();
   if (st.map !== s.map) fail(`${room}: exit didn't lead back to ${s.map} (at ${st.map})`); else console.log("ok:", room);
 }
