@@ -67286,7 +67286,7 @@
        "do": [
         {
          "say": "",
-         "text": "\"The tiny crab climbs onto Lee's boot, and holds on tight.\""
+         "text": "The tiny crab climbs onto Lee's boot, and holds on tight."
         },
         {
          "if": {
@@ -67376,7 +67376,7 @@
          "do": [
           {
            "say": "",
-           "text": "\"The tiny crab climbs onto Lee's boot, and holds on tight.\""
+           "text": "The tiny crab climbs onto Lee's boot, and holds on tight."
           },
           {
            "if": {
@@ -81623,7 +81623,7 @@
          "do": [
           {
            "say": "",
-           "text": "\"The little moth lands on the end of Lee's nose, and folds its wings as if it has always lived there.\""
+           "text": "The little moth lands on the end of Lee's nose, and folds its wings as if it has always lived there."
           },
           {
            "kith": {
@@ -85247,7 +85247,7 @@
        "do": [
         {
          "say": "",
-         "text": "\"The pup turns round three times on Lee's boots, and sits on them. It is like wearing two pies.\""
+         "text": "The pup turns round three times on Lee's boots, and sits on them. It is like wearing two pies."
         },
         {
          "kith": {
@@ -100020,7 +100020,7 @@
   {
    "id": "amends-emberglen-1",
    "map": "gl-lighthouse",
-   "x": 11,
+   "x": 6,
    "y": 11,
    "look": "grimma",
    "talk": [
@@ -100084,7 +100084,7 @@
   {
    "id": "amends-emberglen-2",
    "map": "gl-lighthouse",
-   "x": 11,
+   "x": 6,
    "y": 11,
    "look": "grimma",
    "talk": [
