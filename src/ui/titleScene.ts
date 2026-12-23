@@ -24,7 +24,9 @@ export class TitleScene implements Scene {
   private lee = new Sprite();
   private dog = new Sprite();
   private title = new Text({ text: "GOD LEE", style: { fontFamily: "Georgia, serif", fontWeight: "bold", fontSize: 120, fill: "#ffd451", stroke: { color: "#5a2a00", width: 10 }, dropShadow: { color: "#000000", distance: 6, blur: 10, alpha: 0.7 }, letterSpacing: 8 } });
-  private sub = new Text({ text: "A light that nobody can take away", style: { fontFamily: "Georgia, serif", fontStyle: "italic", fontSize: 28, fill: "#fff4dc", dropShadow: { color: "#000000", distance: 2, blur: 4, alpha: 0.9 } } });
+  /** The drawn title (tools/godlee/title.mjs); the plain words above stand in only if it can't be loaded. */
+  private logo = new Sprite();
+  private sub = new Text({ text: "The darker it gets, the brighter he shines.", style: { fontFamily: "Georgia, serif", fontStyle: "italic", fontSize: 28, fill: "#fff4dc", dropShadow: { color: "#000000", distance: 2, blur: 4, alpha: 0.9 } } });
   private items: Text[] = [];
   private hint = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 22, fill: "#fff4dc", dropShadow: { color: "#000000", distance: 1, blur: 3, alpha: 0.9 } } });
   private game!: Game;
@@ -45,9 +47,11 @@ export class TitleScene implements Scene {
 
   enter(game: Game): void {
     this.game = game;
-    this.view.addChild(this.back, this.bg, this.shade, this.grad, this.dog, this.lee, this.title, this.sub, this.hint);
+    this.view.addChild(this.back, this.bg, this.shade, this.grad, this.dog, this.lee, this.title, this.logo, this.sub, this.hint);
     for (let k = 0; k < 3; k++) { const t = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontWeight: "bold", fontSize: 40, fill: "#fff4dc", stroke: { color: "#2a1400", width: 6 } } }); this.items.push(t); this.view.addChild(t); }
     const load = (url: string, s: Sprite) => Assets.load<Texture>(url).then((tx) => { s.texture = tx; this.layout(); }).catch(() => { /* art is optional */ });
+    this.title.visible = false;
+    void load("painted/title.webp", this.logo).then(() => { this.title.visible = this.logo.texture.width <= 1; });
     void load("painted/puddlebrook/ground.webp", this.bg);
     void load("battle/godlee.webp", this.lee);
     void load("battle/ash.webp", this.dog);
@@ -88,8 +92,11 @@ export class TitleScene implements Scene {
     const fit = (sp: Sprite, h: number, x: number) => { const tx = sp.texture; if (!tx || tx.width <= 1) return; const s = h / tx.height; sp.scale.set(s); sp.x = x - (tx.width * s) / 2; sp.y = H - tx.height * s - H * 0.02; };
     fit(this.lee, H * 0.8, W * 0.76);
     fit(this.dog, H * 0.36, W * 0.56);
-    const ts = Math.min(1, W / 1100); this.title.scale.set(ts); this.title.x = W * 0.06; this.title.y = H * 0.1;
-    this.sub.scale.set(ts); this.sub.x = W * 0.06 + 8; this.sub.y = this.title.y + this.title.height + 4;
+    // the drawn title is 1370 x 530: across the left of a wide screen, clear of Lee's hair; nearly the full width of a phone held upright
+    const lw = W > H ? Math.min(W * 0.6, H * 1.07) : W * 0.94, x0 = W > H ? W * 0.02 : W * 0.03;
+    this.logo.width = lw; this.logo.height = (lw * 530) / 1370; this.logo.x = x0; this.logo.y = 0;
+    this.title.scale.set(1); this.title.scale.set((lw * 0.85) / this.title.width); this.title.x = x0 + lw * 0.07; this.title.y = H * 0.1;
+    this.sub.scale.set(1); this.sub.scale.set((lw * 0.72) / this.sub.width); this.sub.x = x0 + lw * 0.14; this.sub.y = this.logo.height + 2;
     this.draw();
   }
 
@@ -104,7 +111,8 @@ export class TitleScene implements Scene {
     this.shade.clear().rect(0, 0, W, H).fill({ color: 0x0a0614, alpha: 0.22 });
     this.grad.x = 0; this.grad.y = 0; this.grad.width = W * 0.65; this.grad.height = H;
     if (device.tv && !padState.used) markPad(); // an Xbox is played with a controller: say A and B from the first screen
-    const s = this.picking ? Math.min(1, W / 1100, H / 700) : Math.min(1, W / 1100), top = this.picking ? H * 0.4 : H * 0.48; // three levels need the room
+    const s = this.picking ? Math.min(1, W / 1100, H / 700) : Math.min(1, W / 1100), top = this.picking ? H * 0.4 : H * 0.52; // three levels need the room
+    this.sub.visible = !this.picking;
     const LV = [["STORY", "Gentle fights. Never get stuck."], ["NORMAL", "A real challenge!"], ["HARD", "Tougher foes, with shields!"]];
     for (let k = 0; k < this.items.length; k++) {
       const it = this.items[k], o = this.options[k];
@@ -121,7 +129,7 @@ export class TitleScene implements Scene {
       it.text = (on ? "▶ " : "   ") + o.label;
       it.style.fill = on ? "#ffd451" : "#fff4dc";
       it.scale.set(s * (on ? 1 + Math.sin(this.t * 4) * 0.02 : 1));
-      it.x = W * 0.07; it.y = H * 0.48 + k * 64 * s;
+      it.x = W * 0.07; it.y = H * 0.52 + k * 64 * s;
     }
     const ok = device.taps ? "Tap" : keyFor("confirm"), back = keyFor("cancel");
     this.hint.text = this.picking
@@ -130,6 +138,6 @@ export class TitleScene implements Scene {
       ? `Start a brand new game?\n${this.losing()}\n\n${ok}: yes, start again     ${back}: no, go back`
       : `${ok} to choose${this.game.saves.kept ? "" : "\n\nWarning: this browser won't keep saved games. Progress will be lost when it closes."}`;
     this.hint.scale.set(s);
-    this.hint.x = W * 0.07; this.hint.y = this.confirming || this.picking ? top : H * 0.48 + this.options.length * 64 * s + 16;
+    this.hint.x = W * 0.07; this.hint.y = this.confirming || this.picking ? top : H * 0.52 + this.options.length * 64 * s + 16;
   }
 }
