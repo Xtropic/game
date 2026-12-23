@@ -102913,6 +102913,66 @@
      "inc.patrol.2"
     ],
     "not": [
+     "quest.inc-perrin.end",
+     "inc.patrol.over"
+    ]
+   },
+   "name": "Perrin"
+  },
+  {
+   "id": "inc-perrin-door",
+   "map": "gl-hq-cove",
+   "x": 13,
+   "y": 5,
+   "look": "inc-perrin-grey",
+   "talk": [
+    {
+     "say": "perrin",
+     "text": "\"We're through. I've never liked a crab so much.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol.over"
+    ],
+    "not": [
      "quest.inc-perrin.end"
     ]
    },
@@ -133638,8 +133698,16 @@
         9
        ],
        [
-        9,
+        8,
         9
+       ],
+       [
+        9,
+        11
+       ],
+       [
+        11,
+        11
        ],
        [
         11,
@@ -133740,7 +133808,15 @@
        ],
        [
         12,
+        7
+       ],
+       [
+        13,
         6
+       ],
+       [
+        13,
+        5
        ]
       ],
       "solo": true,
@@ -133749,8 +133825,24 @@
     },
     {
      "set": {
-      "inc.patrol": false,
       "inc.patrol.over": true
+     }
+    },
+    {
+     "say": "tired",
+     "text": "\"It was a crab, Corporal.\""
+    },
+    {
+     "say": "corporal",
+     "text": "\"Back to the ship. Nobody mentions the crab.\""
+    },
+    {
+     "say": "perrin",
+     "text": "\"We're through. I've never liked a crab so much.\""
+    },
+    {
+     "set": {
+      "inc.patrol": false
      }
     },
     {
@@ -133765,18 +133857,6 @@
        }
       }
      ]
-    },
-    {
-     "say": "tired",
-     "text": "\"It was a crab, Corporal.\""
-    },
-    {
-     "say": "corporal",
-     "text": "\"Back to the ship. Nobody mentions the crab.\""
-    },
-    {
-     "say": "perrin",
-     "text": "\"We're through. I've never liked a crab so much.\""
     },
     {
      "regroup": true
@@ -134229,6 +134309,9 @@
        }
       }
      ]
+    },
+    {
+     "regroup": true
     }
    ]
   },
