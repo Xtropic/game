@@ -163,15 +163,20 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
   const income = Math.round(mine.reduce((n, r) => n + r.income, 0) * (f["have.tr-lamp"] ? 1.25 : 1));
   if (income) { coin += income; if (stageNum(f) < 100 || stageNum(f) >= 110) lines.push(`Lee's regions send ${income} coin.`); } // paid without a word during the last big scenes
   // regions Lee took must be held: too few walls and no strong guard, and their people grumble, then rise up
+  const cross: string[] = []; let louder = false; // one line for all of them, so none is left out of the day's news
   for (const r of mine) {
     const nd = need(f, r.id); if (!nd || (warOver(f) && stageNum(f) < 110)) continue; // nobody rises up in the middle of the party
     if (hold(f, r.id, officer(r.id)) >= nd) { delete f[`kd.unrest.${r.id}`]; continue; }
     const u = num(f, `kd.unrest.${r.id}`) + 1;
-    if (u < 3) { f[`kd.unrest.${r.id}`] = u; lines.push(`${r.name} ${verb(r.name, "grumbles", "grumble")}${u === 2 ? " louder" : ""}: ${verb(r.name, "it needs", "they need")} stronger walls or a better friend on guard, or ${verb(r.name, "it", "they")} will rise up. (Ledger: Kingdom)`); continue; }
+    if (u < 3) { f[`kd.unrest.${r.id}`] = u; cross.push(r.name); louder ||= u === 2; continue; }
     const was = f[`kd.was.${r.id}`];
     if (was === "rival") delete f[`kd.own.${r.id}`]; else f[`kd.own.${r.id}`] = was === "grey" ? "grey" : "wild";
     for (const k of ["wall", "garrison", "was", "taken", "unrest"]) delete f[`kd.${k}.${r.id}`];
     lines.push(news(f, `${r.name} ${verb(r.name, "has", "have")} risen up and thrown out Lee's guard! ${verb(r.name, "It belongs", "They belong")} to ${heldBy(f, r.id)} again.`));
+  }
+  if (cross.length) {
+    const one = cross.length === 1, v = (a: string, b: string): string => (one ? verb(cross[0], a, b) : b);
+    lines.push(`${one ? cross[0] : `${cross.slice(0, -1).join(", ")} and ${cross[cross.length - 1]}`} ${v("grumbles", "grumble")}${louder ? " louder" : ""}: ${v("it needs", "they need")} stronger walls or a better friend on guard, or ${v("it", "they")} will rise up. (Ledger: Kingdom)`);
   }
   if (warOver(f)) { f["kd.march"] = ""; return { coin, lines }; }
   const m = marchOf(f);

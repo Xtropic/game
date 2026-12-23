@@ -817,9 +817,11 @@ export class ExploreScene implements Scene, StoryHost {
     if (raid && this.map.file.id === "thornwick") setTimeout(() => this.raidNow(), 1200);
     if (GODLEE) syncHq(f);
     this.save("auto"); setTimeout(() => this.rebuildWorks(), 0);
+    const must = (l: string): boolean => /grumble|risen up|Armada| is finished\./.test(l) || l === f["kd.lastNews"]; // never left out, however busy the day
+    const told = GODLEE ? out.lines.filter((l, i) => i < 2 || must(l)) : out.lines.slice(0, 3);
     if (raid) return [...back, raid].join(" ");
-    if (GODLEE && back.length) return [...back, out.lines.slice(0, GODLEE ? 2 : 3).join(" ")].filter(Boolean).join("\n"); // each traveller's postcard or news on its own line, first
-    const said = [...back, out.lines.length ? out.lines.slice(0, GODLEE ? 2 : 3).join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
+    if (GODLEE && back.length) return [...back, told.join(" ")].filter(Boolean).join("\n"); // each traveller's postcard or news on its own line, first
+    const said = [...back, out.lines.length ? told.join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
     return said;
   }
   /** "Let a day pass": only at Thornwick, a few days per turn of the story, and every idle day eats the stores. */

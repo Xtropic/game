@@ -72,8 +72,9 @@ export class ShopPanel {
 
   /** Why an upgrade can't be bought yet, or "" if it can. */
   private upBlock(id: string): string {
-    const up = upgrade(id); if (!up) return "";
-    const t = (this.game.gear.rhea ?? { tier: 0 }).tier;
+    const up = upgrade(id); if (!up) return GODLEE && FITTINGS[id] && owned(this.game.flags, id) > 0 ? "Lee has one of these already. Fit it in Menu > Gear." : "";
+    const t = (this.game.gear.rhea ?? { tier: 0 }).tier, kind = this.game.gear.rhea?.branch;
+    if (GODLEE && t >= up.tier && up.branch && kind && kind !== up.branch) return "Lee picked the other kind for his wrench.";
     if (t >= up.tier) return "Done: the wrench is already this good or better.";
     if (t < up.tier - 1) return `Needs the ${TIERS[up.tier - 1].name} upgrade first${this.shop.wares.some(([w]) => w.startsWith(`up:${up.tier - 1}`)) ? " (it's on this list too)" : " (from an earlier town)"}.`;
     return "";
@@ -103,6 +104,7 @@ export class ShopPanel {
     let y = y0 + 16 + fs + 14;
     y += this.text(s.note, x0 + 16, y, fs - 1, "#bfae8e", false, W - 32).height + 10;
     const stack = W < 480 && h > w, listW = Math.round(stack ? W - 28 : small ? W * 0.5 : W * 0.46), rowH = Math.max(fs + 20, device.touch ? 44 : 0), x = x0 + 14;
+    const block0 = (id: string): boolean => this.upBlock(id).startsWith("Lee picked");
     s.wares.forEach(([id, list], k) => {
       const price = priceAt(g.flags, this.id, list);
       const on = k === this.i, ry = y + k * rowH, have = upgrade(id) ? 0 : owned(g.flags, id), done = !!upgrade(id) && this.upBlock(id).startsWith("Done");
@@ -111,7 +113,7 @@ export class ShopPanel {
       box.eventMode = "static"; box.cursor = "pointer"; box.on("pointertap", () => { if (this.i === k) this.buyNow(); else this.i = k; this.draw(); });
       this.view.addChild(box);
       this.text(wareInfo(id).name, x + 10, ry + 7, fs, on ? "#fff4dc" : "#e8dcc0", on);
-      const p = this.text(done ? "done" : `${price}${have ? `  (have ${have})` : ""}`, 0, ry + 8, fs - 2, price > g.coin ? "#a07060" : "#e0c070"); p.x = x + listW - p.width - 10;
+      const p = this.text(done ? "done" : block0(id) ? "not picked" : `${price}${have ? `  (have ${have})` : ""}`, 0, ry + 8, fs - 2, price > g.coin ? "#a07060" : "#e0c070"); p.x = x + listW - p.width - 10;
     });
     const [id, list] = s.wares[this.i], price = priceAt(g.flags, this.id, list), info = wareInfo(id), dx = stack ? x0 + 18 : x + listW + 18, dw = stack ? W - 36 : W - listW - 46;
     let dy = stack ? y + s.wares.length * rowH + 10 : y;

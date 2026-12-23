@@ -932,7 +932,7 @@ function addState(t: Unit, st: SciState, ev: BattleEvent[]): void {
 
 /** After a move lands: sets off a reaction if it meets a state already on the foe, else leaves its own state. */
 function science(s: BattleState, book: SkillBook, by: Unit, t: Unit, k: string, ev: BattleEvent[], rng: Rng): void {
-  if (!s.spark || !alive(t) || t.side === by.side) return;
+  if ((!s.spark && !GODLEE) || !alive(t) || t.side === by.side) return; // God Lee: the gadgets' science works from the first fight, before he has his Light
   const sk = book[k], adds: (SciState | "light" | "knock")[] = [];
   if (sk.apply) adds.push(sk.apply);
   if (sk.knock) adds.push("knock");
@@ -999,7 +999,7 @@ export const PARTNER_MOVES = ["ch.sniff", "ch.glide", "ch.fetch"];
 
 /** What a move would set off on this foe, if anything: the reaction preview over a target (God Lee). */
 export function previewReaction(s: BattleState, book: SkillBook, k: string, t: Unit): Reaction | null {
-  if (!s.spark || !t.states) return null;
+  if ((!s.spark && !GODLEE) || !t.states) return null;
   const sk = book[k]; if (!sk) return null;
   const adds: (SciState | "light" | "knock")[] = [];
   if (sk.apply) adds.push(sk.apply);

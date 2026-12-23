@@ -728,7 +728,7 @@ export class BasePanel {
     const f = this.f, g = this.host.game;
     this.list([...BUILDING_IDS.map((id) => ({ label: BUILDINGS[id].name, sub: BUILDINGS[id].levels[levelOf(f, id)].name })), { label: "Let a day pass", sub: "Wait here while they work" }], b, listW, fs, "");
     const id = BUILDING_IDS[this.i];
-    if (!id) { this.text(GODLEE ? "Wait a day at the lighthouse: everyone with a job does a day's work. Away from home, a day passes each time the story moves on." : "Stay a day at Thornwick: everyone at work does a day's work, and kith in the pens are raised. The story waits for you.", b.x + listW + 18, b.y, fs, "#d8ccb4", false, b.w - listW - 18); return; }
+    if (!id) { this.text(GODLEE ? "Wait a day at the lighthouse: everyone with a job does a day's work." + (this.f.stage === "g110" ? "" : " Away from home, a day passes each time the story moves on.") : "Stay a day at Thornwick: everyone at work does a day's work, and kith in the pens are raised. The story waits for you.", b.x + listW + 18, b.y, fs, "#d8ccb4", false, b.w - listW - 18); return; }
     const B = BUILDINGS[id], lv = levelOf(f, id), next = B.levels[lv + 1], x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;
     y += this.text(`${B.name}: ${B.levels[lv].name}`, x, y, fs + 5, "#fff4dc", true, w).height + 6;
@@ -756,7 +756,7 @@ export class BasePanel {
     const top = Math.max(...jobs.map((j) => jobSkill(a, j)));
     for (const j of jobs) {
       if (y + fs + 8 > b.y + b.h) break;
-      const where = buildingFor(j), open = j === "build" || (where && (levelOf(f, where) > 0 || BUILDINGS[where].levels[0].coin === 0 && !["forge", "workshop", "infirmary", "school"].includes(where)));
+      const where = buildingFor(j), open = j === "build" || (where && GODLEE ? ["cook", "kith"].includes(j) || levelOf(f, where) > 0 : where && (levelOf(f, where) > 0 || BUILDINGS[where].levels[0].coin === 0 && !["forge", "workshop", "infirmary", "school"].includes(where)));
       this.text(JOB_NAMES[j], x, y, fs - 1, j === now ? "#fff4dc" : "#e8dcc0", j === now);
       this.bar(x + fs * 9, y + fs / 2 - 2, Math.max(40, Math.min(160, w - fs * 9 - 120)), jobSkill(a, j) / top, j === best ? 0xe0c070 : 0x8ab0d0);
       this.text(`x${jobSkill(a, j).toFixed(2)}${open ? "" : "  (needs its building)"}`, x + fs * 9 + Math.min(170, w - fs * 9 - 110), y, fs - 2, "#a89a80");

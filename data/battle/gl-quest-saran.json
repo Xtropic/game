@@ -64,9 +64,9 @@
     168,
     96
    ],
-   "hp": 74,
+   "hp": 62,
    "kith": true,
-   "level": 15,
+   "level": 12,
    "species": "plateau-ironback",
    "temperament": "stubborn"
   },
@@ -84,9 +84,9 @@
     196,
     120
    ],
-   "hp": 74,
+   "hp": 62,
    "kith": true,
-   "level": 15,
+   "level": 12,
    "species": "cliff-bellower",
    "temperament": "stubborn"
   },
@@ -104,9 +104,9 @@
     224,
     102
    ],
-   "hp": 74,
+   "hp": 62,
    "kith": true,
-   "level": 15,
+   "level": 12,
    "species": "plateau-ironback",
    "temperament": "stubborn"
   }
