@@ -56,5 +56,37 @@ def patrol(I, base, end, keep, send):
     return start
 
 
+def larder(I):
+    """After three clues Lee says who he thinks it was, and where they are now. Every clue points the same way; a wrong guess says which to look at again. Blame
+    Forewoman Snooze and she shuts the stores (inc.larder.blamed) until he has said sorry. Returns the flag that means he has worked it out."""
+    G = I.G; say, iff, opt, choose, sett, toast, S = (G[k] for k in ("say", "iff", "opt", "choose", "sett", "toast", "S")); Q = "quest.inc-larder"; found = f"{Q}.3"
+    p, s = (lambda t: say("pettifer", t)), (lambda t: say("snooze", t)); again = {"run": "inc.larder.who"}; where = {"run": "inc.larder.where"}; look = opt("Go and look at the clues again", [])
+    st = I.favours["inc-larder"]["steps"]; st.insert(1, "Miss Pettifer wants to know what you think happened. You can look at all three clues again first: by the stores, in Nan's cottage, and in the cellar.")
+    S["inc.larder.guess"] = [iff({"flag": "inc.larder.blamed"}, [p("You might go and say sorry to Forewoman Snooze first. I would. She's sharpening a pencil.")],
+        [iff({"flag": "inc.larder.who"}, [p("One grown-up, and one little one. So where have they got to?"), where], [p("Well? You've seen the crumbs, the biscuit tin and the blanket. So who's been at my cheese?"), again])])]
+    S["inc.larder.who"] = [choose("Who does Lee think it was?",
+        opt("The gulls", [p("A gull has never said sorry to anybody. Have another look in that biscuit tin."), toast("Look again: Nan's biscuit tin.")]),
+        opt("Forewoman Snooze: she's up all night", [p("Forewoman Snooze, jumping in puddles? ...Oh dear. She's right behind you."), s("I heard that."), sett(**{"inc.larder.blamed": True}), toast("Forewoman Snooze has shut the stores. Go and say sorry.")]),
+        opt("Somebody grown up, with a small child", [p("One big, one small, and one blanket between them. And whoever cut that loaf left the big half for somebody else."), p("That isn't a robber, is it? That's somebody's mum. Or somebody's dad."), sett(**{"inc.larder.who": True}), p("So where are they now? They're not in the cellar. I've been down there with a broom."), where]),
+        opt("One very hungry sailor", [p("He'd have to be two sailors, and one of them would have to be about six. Look at those footprints again."), toast("Look again: the footprints by the stores.")]), look)]
+    S["inc.larder.where"] = [choose("Where does Lee think they are?",
+        opt("Up at the top of the tower", [p("Not one drip on my stairs, and I mopped them twice. What was in that blanket, Lee?"), toast("Look again: the blanket in the cellar.")]),
+        opt("Down in the cove", [p("Wet sand! Of course. That tunnel comes out right on the beach. Go gently, Lee. You don't know how long they've been frightened."), sett(**{found: True}), toast("They're in the cove. Go and see.")]),
+        opt("On a ship, far away by now", [p("And who's had this morning's cheese, then? It was still warm. The space where it was, I mean. What was in that blanket?"), toast("Look again: the blanket in the cellar.")]), look)]
+    S["inc.larder.sorry"] = [s("I hear that I eat cheese in the middle of the night."), choose("What does Lee say?",
+        opt("I'm sorry. I should have looked harder", [s("Forty years I've counted other people's dinners, and I've never touched a crumb. All right. That was a proper sorry."), s("Don't ask who's awake, Lee. Ask who's hungry."), sett(**{"inc.larder.blamed": False}), toast("The stores are open again.")]),
+        opt("Well, DO you?", [s("I'm allergic to cheese. It gives me hiccups. You'd have heard me in Clanghammer.")]))]
+    return found
+
+
+def last(G):
+    """At the end of part1.py: while Snooze is cross, she says so before anything else, and the stores are shut."""
+    if "larder" not in ALL: return
+    iff, n = G["iff"], G["n"]; cross = lambda do, was: [iff({"flag": "inc.larder.blamed"}, do, was)]
+    for a in G["actors"]:
+        if a["id"] == "snooze-lh": a["talk"] = cross([{"run": "inc.larder.sorry"}], a["talk"])
+        if a["id"] == "hq-stores": a["talk"] = cross([n("SHUT, says a notice on the stores. THE QUARTERMASTER IS BUSY EATING CHEESE, APPARENTLY.")], a["talk"])
+
+
 FOLK = {"inc-trooper": dict(of="scout")}
-ALL = {"perrin": patrol}
+ALL = {"perrin": patrol, "larder": larder}

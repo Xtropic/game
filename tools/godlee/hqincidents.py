@@ -168,23 +168,24 @@ def larder(I):
     G["cast"].update(joss="Joss Tarrow", elsie="Elsie", pettifer="Miss Pettifer"); j, e, p = (lambda t: say("joss", t)), (lambda t: say("elsie", t)), (lambda t: say("pettifer", t)); here = lambda *f, no=(): I.when(f"{Q}.1", *f, no=[f"{Q}.end", *no])
     I.begin(ID, "The larder thief", ["Food keeps going from the stores. Look for clues by the stores, in Nan's cottage, and in the cellar under the lamp room.", "Two people are living down in the cove. Go and see."], [
         n("Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."), {"look": {"x": 10, "y": 13}}, toast("Miss Pettifer, by the stores, would like a word.")], needs=("chair.snooze",))
-    S["inc.larder.pettifer"] = [iff({"flag": f"{Q}.2"}, [p("Two of them? In the cove? Then be careful, Lee. Or be kind. I can never tell which one comes first.")],
-        [p("Eleven cheeses on Monday. Nine today. I'm only the assistant, but I can count to eleven."), p("It isn't the critters, they'd have left the rind. Look for clues, Lee. Out here, in Nan's kitchen, and down in that cellar.")])]
     I.person("pettifer", LH, 10, 13, "Miss Pettifer", [{"run": "inc.larder.pettifer"}], here())
-    N = 3; count = [sett(**{f"{Q}.2": True}), toast("The trail goes down to the cove.")]
+    hard = I.test(ID); found = hard or f"{Q}.2"  # what tells Lee where they are
+    S["inc.larder.pettifer"] = [iff({"flag": f"{Q}.2", "not": found}, [{"run": "inc.larder.guess"}], [iff({"flag": found}, [p("Two of them? In the cove? Then be careful, Lee. Or be kind. I can never tell which one comes first.")],
+        [p("Eleven cheeses on Monday. Nine today. I'm only the assistant, but I can count to eleven."), p("It isn't the critters, they'd have left the rind. Look for clues, Lee. Out here, in Nan's kitchen, and down in that cellar.")])])]
+    N = 3; count = [sett(**{f"{Q}.2": True}), toast("That's all three clues. Tell Miss Pettifer what you think." if hard else "The trail goes down to the cove.")]
     for i in range(N - 1, 0, -1): count = [iff({"atLeast": {"inc.larder.n": i + 1}}, count, [toast(f"Clues: {i} of {N}")])]
     for i, (m, x, y, name, text) in enumerate(((LH, 9, 15, "Crumbs", "A trail of crumbs, and two sets of footprints. One is big. The other is very small, and has jumped in every puddle."),
             ("in:cottage", 6, 4, "Nan's biscuit tin", "Nan's biscuit tin. Four biscuits have gone. In their place there's a button, and a scrap of paper that says SORRY."),
-            ("in:cellar", 4, 2, "A blanket", "Somebody has slept down here. One blanket, for two. One loaf, cut in half, and only the small half has been eaten.")), 1):
-        I.person(f"clue{i}", m, x, y, name, [n(text), sett(**{f"inc.larder.clue{i}": True}), {"add": {"inc.larder.n": 1}}, *count], here(no=[f"inc.larder.clue{i}"]), ("glint", "inc-tin", "inc-blanket")[i - 1])
+            ("in:cellar", 4, 2, "A blanket", "Somebody has slept down here. One blanket, for two, and full of wet sand. One loaf, cut in half, and only the small half has been eaten.")), 1):
+        I.person(f"clue{i}", m, x, y, name, [n(text), iff({"not": f"inc.larder.clue{i}"}, [sett(**{f"inc.larder.clue{i}": True}), {"add": {"inc.larder.n": 1}}, *count])], here(no=[found]), ("glint", "inc-tin", "inc-blanket")[i - 1])
     job = [mood("tender"), j("A job? A real one? With a hat?"), e("Is the holiday over?"), j("No, love. It's just got a lot better."), *I.end(ID, "job"), toast("Joss works in the stores now. He and Elsie have a room on the headland.")]
     firm = [j("That's fair. It's more than fair. You could have shouted."), n("Joss writes it all down, even the crusts. Lee makes sure that they both get a hot supper, and Mrs Crumb's bakery in Puddlebrook could use a carter."), e("Bye, cave! Bye, cheese!"), *I.end(ID, "firm"), toast("Joss and Elsie have gone to find work in Puddlebrook.")]
     S["inc.larder.meet"] = [iff({"flag": "inc.larder.met"}, [j("We're still here. I said that we would be.")], [sett(**{"inc.larder.met": True}),
         n("A man gets up fast, and stands in front of a little girl. She has jam all round her mouth."), j("It was me. All of it. She doesn't know. She thinks that we're on holiday."), e("We ARE on holiday. We live in a cave, and there's cheese."),
         j("I'm Joss. I had a cart, and a milk round, all the way to Greyford. Then the grey ships shut the road. By the time that it opened again, I'd had to sell the cart."), j("I was going to pay it all back. I know that's what everybody says.")]),
         choose("What does Lee say?", opt("Offer him a job in the stores, and a fair share", job), opt("It has to stop. Pay it all back, and find work in town", firm), opt("Go away and think about it", [j("Take as long as you like. We're not going anywhere. That's rather the trouble.")]))]
-    I.person("joss", COVE, 9, 6, "A man by the cliff", [{"run": "inc.larder.meet"}], here(f"{Q}.2"), "inc-joss")
-    I.person("elsie", COVE, 8, 6, "A little girl", [e("I've got a bucket. It's my cheese bucket.")], here(f"{Q}.2"), "inc-elsie")
+    I.person("joss", COVE, 9, 6, "A man by the cliff", [{"run": "inc.larder.meet"}], here(found), "inc-joss")
+    I.person("elsie", COVE, 8, 6, "A little girl", [e("I've got a bucket. It's my cheese bucket.")], here(found), "inc-elsie")
     job, firm, later = "inc.larder.job", "inc.larder.firm", "inc.larder.later"
     I.person("pettifer-after", LH, 10, 13, "Miss Pettifer", [iff({**LATE, "flag": f"inc.{ID}.before"}, [iff({"flag": job}, [p("He's asked me to be godmother to a horse. I said yes. I don't know what it involves.")], [p("A milk cart came this morning. There was no bill. The driver said to tell the boy with the dog that it's for the cave.")])],
         [iff({"flag": later}, [iff({"flag": job}, [p("He's put the cheeses in order of smell. It's the cleverest thing I've ever seen. I'm still cross.")], [p("I've been leaving a cheese out at night, just in case. Nobody comes for it. I don't like that as much as I thought I would.")])],
@@ -239,6 +240,7 @@ def last(G):
     """At the very end of part1.py: Snooze and the Mayor say it where they always stand, before anything else they've got to say."""
     if spoon not in ALL: return
     iff, sett = G["iff"], G["sett"]; run = lambda k: {"run": f"inc.spoon.{k}"}
+    hqchallenges.last(G)
     for a in G["actors"]:
         if a["id"] in ("snooze-lh", "mayor-lh"):
             k = a["id"][:-3]; was = a["talk"]; a["talk"] = [iff({"stage": hq.HQ_STAGES, "flag": f"quest.inc-spoon.1", "not": f"quest.inc-spoon.end"}, [run(k)], [iff({**LATE, "flag": "inc.spoon.before", "not": f"inc.spoon.told-{k}"}, [run(k + "2"), sett(**{f"inc.spoon.told-{k}": True})], [iff({"stage": WINDOW, "flag": f"quest.inc-spoon.end", "not": [f"inc.spoon.said-{k}", "inc.spoon.dropped"]}, [run(k + "1"), sett(**{f"inc.spoon.said-{k}": True})], was)])])]

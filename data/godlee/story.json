@@ -5051,138 +5051,168 @@
          "else": [
           {
            "if": {
-            "stage": [
-             "g7",
-             "g8",
-             "g9",
-             "g10",
-             "g11",
-             "g12",
-             "g13",
-             "g14",
-             "g15",
-             "g16",
-             "g17",
-             "g18",
-             "g19",
-             "g20",
-             "g21",
-             "g22",
-             "g23",
-             "g24",
-             "g25",
-             "g26",
-             "g27",
-             "g28",
-             "g29",
-             "g30",
-             "g31",
-             "g32",
-             "g33",
-             "g34",
-             "g35",
-             "g36",
-             "g37",
-             "g38",
-             "g39",
-             "g40",
-             "g41",
-             "g42",
-             "g43",
-             "g44",
-             "g45",
-             "g46",
-             "g47",
-             "g48",
-             "g49",
-             "g50",
-             "g51",
-             "g52",
-             "g53",
-             "g54",
-             "g55",
-             "g56",
-             "g57",
-             "g58",
-             "g59",
-             "g60",
-             "g61",
-             "g62",
-             "g63",
-             "g64",
-             "g65",
-             "g66",
-             "g67",
-             "g68",
-             "g69",
-             "g110"
-            ],
-            "flag": "hurtle.done",
-            "not": [
-             "thanked.hurtle.snooze",
-             "kd.broken.clanghammer"
-            ]
+            "flag": "inc.larder.blamed"
            },
            "then": [
             {
-             "run": "thanks.hurtle.snooze"
+             "run": "inc.larder.sorry"
             }
            ],
            "else": [
             {
              "if": {
-              "flag": "ch.settled"
+              "stage": [
+               "g7",
+               "g8",
+               "g9",
+               "g10",
+               "g11",
+               "g12",
+               "g13",
+               "g14",
+               "g15",
+               "g16",
+               "g17",
+               "g18",
+               "g19",
+               "g20",
+               "g21",
+               "g22",
+               "g23",
+               "g24",
+               "g25",
+               "g26",
+               "g27",
+               "g28",
+               "g29",
+               "g30",
+               "g31",
+               "g32",
+               "g33",
+               "g34",
+               "g35",
+               "g36",
+               "g37",
+               "g38",
+               "g39",
+               "g40",
+               "g41",
+               "g42",
+               "g43",
+               "g44",
+               "g45",
+               "g46",
+               "g47",
+               "g48",
+               "g49",
+               "g50",
+               "g51",
+               "g52",
+               "g53",
+               "g54",
+               "g55",
+               "g56",
+               "g57",
+               "g58",
+               "g59",
+               "g60",
+               "g61",
+               "g62",
+               "g63",
+               "g64",
+               "g65",
+               "g66",
+               "g67",
+               "g68",
+               "g69",
+               "g110"
+              ],
+              "flag": "hurtle.done",
+              "not": [
+               "thanked.hurtle.snooze",
+               "kd.broken.clanghammer"
+              ]
              },
              "then": [
               {
+               "run": "thanks.hurtle.snooze"
+              }
+             ],
+             "else": [
+              {
                "if": {
-                "stage": [
-                 "g35",
-                 "g36",
-                 "g37",
-                 "g38",
-                 "g39",
-                 "g40",
-                 "g41",
-                 "g42",
-                 "g43",
-                 "g44",
-                 "g45",
-                 "g46",
-                 "g47",
-                 "g48",
-                 "g49",
-                 "g50",
-                 "g51",
-                 "g52",
-                 "g53",
-                 "g54",
-                 "g55",
-                 "g56",
-                 "g57",
-                 "g58",
-                 "g59",
-                 "g60",
-                 "g61",
-                 "g62",
-                 "g63",
-                 "g64",
-                 "g65",
-                 "g66",
-                 "g67",
-                 "g68",
-                 "g69"
-                ],
-                "not": [
-                 "hurtle.done",
-                 "quest.hurtle.1",
-                 "sent.hurtle",
-                 "kd.broken.clanghammer"
-                ]
+                "flag": "ch.settled"
                },
                "then": [
                 {
-                 "run": "send.hurtle.snooze-lh"
+                 "if": {
+                  "stage": [
+                   "g35",
+                   "g36",
+                   "g37",
+                   "g38",
+                   "g39",
+                   "g40",
+                   "g41",
+                   "g42",
+                   "g43",
+                   "g44",
+                   "g45",
+                   "g46",
+                   "g47",
+                   "g48",
+                   "g49",
+                   "g50",
+                   "g51",
+                   "g52",
+                   "g53",
+                   "g54",
+                   "g55",
+                   "g56",
+                   "g57",
+                   "g58",
+                   "g59",
+                   "g60",
+                   "g61",
+                   "g62",
+                   "g63",
+                   "g64",
+                   "g65",
+                   "g66",
+                   "g67",
+                   "g68",
+                   "g69"
+                  ],
+                  "not": [
+                   "hurtle.done",
+                   "quest.hurtle.1",
+                   "sent.hurtle",
+                   "kd.broken.clanghammer"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "run": "send.hurtle.snooze-lh"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": "kd.broken.clanghammer"
+                   },
+                   "then": [
+                    {
+                     "say": "snooze",
+                     "text": "\"I'm still your quartermaster, Lee. But you marched on my home. Give me a while. Hearts take longer to mend than pipes.\""
+                    }
+                   ],
+                   "else": [
+                    {
+                     "run": "snoozeTalk"
+                    }
+                   ]
+                  }
+                 ]
                 }
                ],
                "else": [
@@ -5201,24 +5231,6 @@
                    "run": "snoozeTalk"
                   }
                  ]
-                }
-               ]
-              }
-             ],
-             "else": [
-              {
-               "if": {
-                "flag": "kd.broken.clanghammer"
-               },
-               "then": [
-                {
-                 "say": "snooze",
-                 "text": "\"I'm still your quartermaster, Lee. But you marched on my home. Give me a while. Hearts take longer to mend than pipes.\""
-                }
-               ],
-               "else": [
-                {
-                 "run": "snoozeTalk"
                 }
                ]
               }
@@ -5905,7 +5917,20 @@
    "look": "glint",
    "talk": [
     {
-     "run": "hqStores"
+     "if": {
+      "flag": "inc.larder.blamed"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "SHUT, says a notice on the stores. THE QUARTERMASTER IS BUSY EATING CHEESE, APPARENTLY."
+      }
+     ],
+     "else": [
+      {
+       "run": "hqStores"
+      }
+     ]
     }
    ],
    "when": {
@@ -104866,48 +104891,55 @@
      "text": "A trail of crumbs, and two sets of footprints. One is big. The other is very small, and has jumped in every puddle."
     },
     {
-     "set": {
-      "inc.larder.clue1": true
-     }
-    },
-    {
-     "add": {
-      "inc.larder.n": 1
-     }
-    },
-    {
      "if": {
-      "atLeast": {
-       "inc.larder.n": 2
-      }
+      "not": "inc.larder.clue1"
      },
      "then": [
       {
+       "set": {
+        "inc.larder.clue1": true
+       }
+      },
+      {
+       "add": {
+        "inc.larder.n": 1
+       }
+      },
+      {
        "if": {
         "atLeast": {
-         "inc.larder.n": 3
+         "inc.larder.n": 2
         }
        },
        "then": [
         {
-         "set": {
-          "quest.inc-larder.2": true
-         }
-        },
-        {
-         "toast": "The trail goes down to the cove."
+         "if": {
+          "atLeast": {
+           "inc.larder.n": 3
+          }
+         },
+         "then": [
+          {
+           "set": {
+            "quest.inc-larder.2": true
+           }
+          },
+          {
+           "toast": "That's all three clues. Tell Miss Pettifer what you think."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Clues: 2 of 3"
+          }
+         ]
         }
        ],
        "else": [
         {
-         "toast": "Clues: 2 of 3"
+         "toast": "Clues: 1 of 3"
         }
        ]
-      }
-     ],
-     "else": [
-      {
-       "toast": "Clues: 1 of 3"
       }
      ]
     }
@@ -104971,7 +105003,7 @@
     ],
     "not": [
      "quest.inc-larder.end",
-     "inc.larder.clue1"
+     "quest.inc-larder.3"
     ]
    },
    "name": "Crumbs"
@@ -104988,48 +105020,55 @@
      "text": "Nan's biscuit tin. Four biscuits have gone. In their place there's a button, and a scrap of paper that says SORRY."
     },
     {
-     "set": {
-      "inc.larder.clue2": true
-     }
-    },
-    {
-     "add": {
-      "inc.larder.n": 1
-     }
-    },
-    {
      "if": {
-      "atLeast": {
-       "inc.larder.n": 2
-      }
+      "not": "inc.larder.clue2"
      },
      "then": [
       {
+       "set": {
+        "inc.larder.clue2": true
+       }
+      },
+      {
+       "add": {
+        "inc.larder.n": 1
+       }
+      },
+      {
        "if": {
         "atLeast": {
-         "inc.larder.n": 3
+         "inc.larder.n": 2
         }
        },
        "then": [
         {
-         "set": {
-          "quest.inc-larder.2": true
-         }
-        },
-        {
-         "toast": "The trail goes down to the cove."
+         "if": {
+          "atLeast": {
+           "inc.larder.n": 3
+          }
+         },
+         "then": [
+          {
+           "set": {
+            "quest.inc-larder.2": true
+           }
+          },
+          {
+           "toast": "That's all three clues. Tell Miss Pettifer what you think."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Clues: 2 of 3"
+          }
+         ]
         }
        ],
        "else": [
         {
-         "toast": "Clues: 2 of 3"
+         "toast": "Clues: 1 of 3"
         }
        ]
-      }
-     ],
-     "else": [
-      {
-       "toast": "Clues: 1 of 3"
       }
      ]
     }
@@ -105093,7 +105132,7 @@
     ],
     "not": [
      "quest.inc-larder.end",
-     "inc.larder.clue2"
+     "quest.inc-larder.3"
     ]
    },
    "name": "Nan's biscuit tin"
@@ -105107,51 +105146,58 @@
    "talk": [
     {
      "say": "",
-     "text": "Somebody has slept down here. One blanket, for two. One loaf, cut in half, and only the small half has been eaten."
-    },
-    {
-     "set": {
-      "inc.larder.clue3": true
-     }
-    },
-    {
-     "add": {
-      "inc.larder.n": 1
-     }
+     "text": "Somebody has slept down here. One blanket, for two, and full of wet sand. One loaf, cut in half, and only the small half has been eaten."
     },
     {
      "if": {
-      "atLeast": {
-       "inc.larder.n": 2
-      }
+      "not": "inc.larder.clue3"
      },
      "then": [
       {
+       "set": {
+        "inc.larder.clue3": true
+       }
+      },
+      {
+       "add": {
+        "inc.larder.n": 1
+       }
+      },
+      {
        "if": {
         "atLeast": {
-         "inc.larder.n": 3
+         "inc.larder.n": 2
         }
        },
        "then": [
         {
-         "set": {
-          "quest.inc-larder.2": true
-         }
-        },
-        {
-         "toast": "The trail goes down to the cove."
+         "if": {
+          "atLeast": {
+           "inc.larder.n": 3
+          }
+         },
+         "then": [
+          {
+           "set": {
+            "quest.inc-larder.2": true
+           }
+          },
+          {
+           "toast": "That's all three clues. Tell Miss Pettifer what you think."
+          }
+         ],
+         "else": [
+          {
+           "toast": "Clues: 2 of 3"
+          }
+         ]
         }
        ],
        "else": [
         {
-         "toast": "Clues: 2 of 3"
+         "toast": "Clues: 1 of 3"
         }
        ]
-      }
-     ],
-     "else": [
-      {
-       "toast": "Clues: 1 of 3"
       }
      ]
     }
@@ -105215,7 +105261,7 @@
     ],
     "not": [
      "quest.inc-larder.end",
-     "inc.larder.clue3"
+     "quest.inc-larder.3"
     ]
    },
    "name": "A blanket"
@@ -105287,7 +105333,7 @@
     ],
     "flag": [
      "quest.inc-larder.1",
-     "quest.inc-larder.2"
+     "quest.inc-larder.3"
     ],
     "not": [
      "quest.inc-larder.end"
@@ -105363,7 +105409,7 @@
     ],
     "flag": [
      "quest.inc-larder.1",
-     "quest.inc-larder.2"
+     "quest.inc-larder.3"
     ],
     "not": [
      "quest.inc-larder.end"
@@ -167741,25 +167787,250 @@
     ]
    }
   ],
-  "inc.larder.pettifer": [
+  "inc.larder.guess": [
    {
     "if": {
-     "flag": "quest.inc-larder.2"
+     "flag": "inc.larder.blamed"
     },
     "then": [
      {
       "say": "pettifer",
-      "text": "\"Two of them? In the cove? Then be careful, Lee. Or be kind. I can never tell which one comes first.\""
+      "text": "\"You might go and say sorry to Forewoman Snooze first. I would. She's sharpening a pencil.\""
      }
     ],
     "else": [
      {
-      "say": "pettifer",
-      "text": "\"Eleven cheeses on Monday. Nine today. I'm only the assistant, but I can count to eleven.\""
+      "if": {
+       "flag": "inc.larder.who"
+      },
+      "then": [
+       {
+        "say": "pettifer",
+        "text": "\"One grown-up, and one little one. So where have they got to?\""
+       },
+       {
+        "run": "inc.larder.where"
+       }
+      ],
+      "else": [
+       {
+        "say": "pettifer",
+        "text": "\"Well? You've seen the crumbs, the biscuit tin and the blanket. So who's been at my cheese?\""
+       },
+       {
+        "run": "inc.larder.who"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "inc.larder.who": [
+   {
+    "choose": "Who does Lee think it was?",
+    "options": [
+     {
+      "label": "The gulls",
+      "do": [
+       {
+        "say": "pettifer",
+        "text": "\"A gull has never said sorry to anybody. Have another look in that biscuit tin.\""
+       },
+       {
+        "toast": "Look again: Nan's biscuit tin."
+       }
+      ]
      },
      {
-      "say": "pettifer",
-      "text": "\"It isn't the critters, they'd have left the rind. Look for clues, Lee. Out here, in Nan's kitchen, and down in that cellar.\""
+      "label": "Forewoman Snooze: she's up all night",
+      "do": [
+       {
+        "say": "pettifer",
+        "text": "\"Forewoman Snooze, jumping in puddles? ...Oh dear. She's right behind you.\""
+       },
+       {
+        "say": "snooze",
+        "text": "\"I heard that.\""
+       },
+       {
+        "set": {
+         "inc.larder.blamed": true
+        }
+       },
+       {
+        "toast": "Forewoman Snooze has shut the stores. Go and say sorry."
+       }
+      ]
+     },
+     {
+      "label": "Somebody grown up, with a small child",
+      "do": [
+       {
+        "say": "pettifer",
+        "text": "\"One big, one small, and one blanket between them. And whoever cut that loaf left the big half for somebody else.\""
+       },
+       {
+        "say": "pettifer",
+        "text": "\"That isn't a robber, is it? That's somebody's mum. Or somebody's dad.\""
+       },
+       {
+        "set": {
+         "inc.larder.who": true
+        }
+       },
+       {
+        "say": "pettifer",
+        "text": "\"So where are they now? They're not in the cellar. I've been down there with a broom.\""
+       },
+       {
+        "run": "inc.larder.where"
+       }
+      ]
+     },
+     {
+      "label": "One very hungry sailor",
+      "do": [
+       {
+        "say": "pettifer",
+        "text": "\"He'd have to be two sailors, and one of them would have to be about six. Look at those footprints again.\""
+       },
+       {
+        "toast": "Look again: the footprints by the stores."
+       }
+      ]
+     },
+     {
+      "label": "Go and look at the clues again",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "inc.larder.where": [
+   {
+    "choose": "Where does Lee think they are?",
+    "options": [
+     {
+      "label": "Up at the top of the tower",
+      "do": [
+       {
+        "say": "pettifer",
+        "text": "\"Not one drip on my stairs, and I mopped them twice. What was in that blanket, Lee?\""
+       },
+       {
+        "toast": "Look again: the blanket in the cellar."
+       }
+      ]
+     },
+     {
+      "label": "Down in the cove",
+      "do": [
+       {
+        "say": "pettifer",
+        "text": "\"Wet sand! Of course. That tunnel comes out right on the beach. Go gently, Lee. You don't know how long they've been frightened.\""
+       },
+       {
+        "set": {
+         "quest.inc-larder.3": true
+        }
+       },
+       {
+        "toast": "They're in the cove. Go and see."
+       }
+      ]
+     },
+     {
+      "label": "On a ship, far away by now",
+      "do": [
+       {
+        "say": "pettifer",
+        "text": "\"And who's had this morning's cheese, then? It was still warm. The space where it was, I mean. What was in that blanket?\""
+       },
+       {
+        "toast": "Look again: the blanket in the cellar."
+       }
+      ]
+     },
+     {
+      "label": "Go and look at the clues again",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "inc.larder.sorry": [
+   {
+    "say": "snooze",
+    "text": "\"I hear that I eat cheese in the middle of the night.\""
+   },
+   {
+    "choose": "What does Lee say?",
+    "options": [
+     {
+      "label": "I'm sorry. I should have looked harder",
+      "do": [
+       {
+        "say": "snooze",
+        "text": "\"Forty years I've counted other people's dinners, and I've never touched a crumb. All right. That was a proper sorry.\""
+       },
+       {
+        "say": "snooze",
+        "text": "\"Don't ask who's awake, Lee. Ask who's hungry.\""
+       },
+       {
+        "set": {
+         "inc.larder.blamed": false
+        }
+       },
+       {
+        "toast": "The stores are open again."
+       }
+      ]
+     },
+     {
+      "label": "Well, DO you?",
+      "do": [
+       {
+        "say": "snooze",
+        "text": "\"I'm allergic to cheese. It gives me hiccups. You'd have heard me in Clanghammer.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "inc.larder.pettifer": [
+   {
+    "if": {
+     "flag": "quest.inc-larder.2",
+     "not": "quest.inc-larder.3"
+    },
+    "then": [
+     {
+      "run": "inc.larder.guess"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "quest.inc-larder.3"
+      },
+      "then": [
+       {
+        "say": "pettifer",
+        "text": "\"Two of them? In the cove? Then be careful, Lee. Or be kind. I can never tell which one comes first.\""
+       }
+      ],
+      "else": [
+       {
+        "say": "pettifer",
+        "text": "\"Eleven cheeses on Monday. Nine today. I'm only the assistant, but I can count to eleven.\""
+       },
+       {
+        "say": "pettifer",
+        "text": "\"It isn't the critters, they'd have left the rind. Look for clues, Lee. Out here, in Nan's kitchen, and down in that cellar.\""
+       }
+      ]
      }
     ]
    }
