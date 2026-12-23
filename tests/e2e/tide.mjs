@@ -3,7 +3,7 @@
 // card covers the midnight scene, or if the grey ship goes from the water before the words say it slides under.
 import { createRequire } from "node:module"; const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { mkdirSync } from "node:fs"; import { extname, join } from "node:path"; import { fileURLToPath } from "node:url";
-const root = fileURLToPath(new URL("../../dist-godlee/", import.meta.url)), out = "test-results/tide"; mkdirSync(out, { recursive: true });
+const root = process.env.DIST ? process.env.DIST + "/" : fileURLToPath(new URL("../../dist-godlee/", import.meta.url)), out = "test-results/tide"; mkdirSync(out, { recursive: true });
 const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".mp3": "audio/mpeg" };
 const server = createServer(async (q, r) => { try { const p = join(root, decodeURIComponent(new URL(q.url, "http://x").pathname).replace(/\/$/, "/index.html")); const b = await readFile(p); r.writeHead(200, { "content-type": types[extname(p)] ?? "application/octet-stream" }); r.end(b); } catch { r.writeHead(404); r.end(); } }).listen(0);
 const b = await chromium.launch(); let n = 0; const fail = (m) => { console.error("FAIL:", m); process.exitCode = 1; };

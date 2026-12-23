@@ -527,7 +527,7 @@ def roothall(im, d, k, _="1"):  # great roots coming down through the roof
 
 @thing(1.3, 1.2)
 def mushrooms(im, d, k, col="6fd8c0"):  # they glow
-    c = rgbof(col); glowing(im, k, .65, .6, .5, c, 110); b, o, p = pen(im, k)
+    c = rgbof(col); glowing(im, k, .65, .6, .30, c, 120); b, o, p = pen(im, k)
     for x, y, q in ((.36, .78, .2), (.92, .84, .17), (.64, .56, .27)): b(x - q * .28, y, x + q * .28, min(1.16, y + q * 1.7), (226, 222, 200), .03, .7, 1.1, 3); p([(x + math.cos(a) * q, y + .04 - math.sin(a) * q * .85) for a in np.linspace(0, 3.14, 12)], c, .7, 1.25, 3); [o(x + dx * q - .025, y - .1 * q * 4 + abs(dx) * .06, x + dx * q + .025, y - .1 * q * 4 + abs(dx) * .06 + .04, (240, 255, 248), .9, 1.0, 1) for dx in (-.45, .05, .5)]
 
 

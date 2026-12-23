@@ -31,7 +31,7 @@ def add(G):
     goals.update({
         "g60": {LH + "?!glStill": [9, 12], LH: [16, 17]},
         "g61": {SM: [15, 17], QN: [12, 3]},
-        "g62": {SM: [15, 6]},
+        "g62": {SM: [15, 7]},
         "g64": {FM + "?glOyun": [19, 5], FM: [16, 8]},
         "g65": {FM: [30, 12], IG: [11, 6]},
         "g67": {FM: [9, 13]},
@@ -297,6 +297,11 @@ def add(G):
             run("frostEnd"),
         ]),
     ]
+    def friends_say():  # nobody Lee has marched on, and not made up with, is promised to him
+        said = [say("oyun", "Word travels fast across the snow. Sunmarch says the same. And Emberglen. And Tidewhistle, and Clanghammer, and Cloudspire. All of them. If the grey comes for the lighthouse, they'll come for you.")]
+        few = [say("oyun", "Word travels fast across the snow. If the grey comes for the lighthouse, Frostmoor will come for you.")]
+        for land in ("cloudspire", "emberglen", "clanghammer"): said = [iff({"flag": f"kd.broken.{land}"}, few, said)]
+        return said
     S["frostEnd"] = [
         mood("triumph"),
         fade("The next morning."),
@@ -304,7 +309,7 @@ def add(G):
         n("Every sled-hound is home. They pile on Charlee in a big furry heap, and he lets them, limp and all."),
         say("aslak", "You brought them home. Frostmoor owes you. Take this."),
         n("Aslak gives Lee a cap of thick yak wool, cream and brown, softer than anything."),
-        say("oyun", "Word travels fast across the snow. Sunmarch says the same. And Emberglen. And Tidewhistle, and Clanghammer, and Cloudspire. All of them. If the grey comes for the lighthouse, they'll come for you."),
+        *friends_say(),
         mood("sad"), n("Lee should feel like a hero. He doesn't. He looks at Charlee, limping, and at Kade, limping, and he doesn't feel like one at all."),
         sett(glCapYak=True, glHounds=True),
         fade("The long way home to the lighthouse."),
@@ -349,7 +354,7 @@ def add(G):
         actor("sm-jugs2", SM, 18, 10, "sm-jars", [iff({"flag": "glQanat"}, [n("Somebody has filled every jug, and then the bucket, and then a hat.")], [n("Seven empty jugs. The last one has a note on it: BACK IN A MINUTE. It's very faded.")])], {"stage": SUN}, "Water jugs"),
         actor("sm-road1", SM, 5, 8, "sm-camel4", [n("The camel looks at Lee as if he's late.")], None, "A camel having a sit"),
         actor("sm-road2", SM, 8, 17, "sm-camel2", [n("This camel has eaten somebody's shopping list. It looks as if it's still reading it.")], None, "A thoughtful camel"),
-        actor("sm-road3", SM, 6, 12, "sm-woman3", [iff({"flag": "glQanat"}, [say("sunfolk", "You've come on a good day. You've come on the BEST day.")], [say("sunfolk", "Mind the sand. It gets in your shoes. Then it gets in your bed. Then it IS your bed.")])], None, "A Sunmarcher"),
+        actor("sm-road3", SM, 6, 11, "sm-woman3", [iff({"flag": "glQanat"}, [say("sunfolk", "You've come on a good day. You've come on the BEST day.")], [say("sunfolk", "Mind the sand. It gets in your shoes. Then it gets in your bed. Then it IS your bed.")])], None, "A Sunmarcher"),
         actor("qn1", QN, 12, 2, "scout", [n("He's got three aces. There are only four in the pack, and his friend has got two of them.")], {"stage": "g61"}, "A grey trooper"),
         actor("qn3", QN, 14, 4, "scout", [n("He's got two aces as well. Something funny is going on in this game.")], {"stage": "g61"}, "A grey trooper"),
         actor("qn2", QN, 14, 2, "grit", [], {"stage": "g61"}, "Corporal Grit"),
@@ -379,7 +384,7 @@ def add(G):
         {"map": FM, "at": [5, 5], "do": [run("gerDoors")]},
         {"map": FM, "at": [11, 4], "do": [run("gerDoors")]},
         {"map": FM, "at": [19, 5], "do": [run("gerDoors")]},
-        {"map": FM, "at": [6, 12], "do": [run("gerDoors")]},
+        {"map": FM, "at": [6, 12], "when": {"stage": "g64", "flag": "glOyun", "not": "glNorth"}, "do": [run("gerDoors")]},
         {"map": FM, "at": [23, 11], "do": [run("gerDoors")]},
     ])
     G["looks"].extend([

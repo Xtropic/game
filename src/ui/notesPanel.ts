@@ -114,7 +114,7 @@ function favourEntries(f: Record<string, unknown>): Entry[] {
   for (const [id, v] of Object.entries(FAVOURS as Record<string, { name: string; where: string; steps?: string[]; flag?: string; stages?: string[]; story?: boolean; city?: boolean }>)) {
     if (f[`recruited.${id}`] || (v.city ? f[`quest.${id}.end`] : !f["chair.nan"])) continue; // a city's quests need no council
     if (v.steps) {
-      if (!f[`quest.${id}.1`]) continue;
+      if (!f[`quest.${id}.1`] || (v.stages && !v.stages.includes(String(f.stage)))) continue;
       let k = 0; while (k + 1 < v.steps.length && f[`quest.${id}.${k + 2}`]) k++;
       const done = !!f[`quest.${id}.${v.steps.length + 1}`];
       out.push({ title: `${v.name} (${v.where})`, text: done ? `Done! Go back to ${v.name}.` : v.steps[k] });

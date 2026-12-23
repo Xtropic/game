@@ -662,20 +662,21 @@ actors = [
 ]
 
 looks_cart = {"map": "gl-puddlebrook", "tile": "crate", "do": [run("flourCart")]}
+FREE = [f"g{i}" for i in (*range(30, 70), *range(100, 108), 110) if i != 31]  # Lee can sail about: the cliff path and the quarry stay open (g31 has its own way out)
 steps = [
     {"map": "gl-shed", "at": [4, 6], "do": [run("shedDoor")]},
     {"map": "gl-puddlebrook", "at": [11, 5], "do": [goto("gl-shed", 4, 5, "up")]},
     {"map": "gl-puddlebrook", "at": [5, 17], "do": [n("Locked. Through the letterbox: a cat, asleep on the mat, not getting up for anybody.")]},
-    {"map": "gl-puddlebrook", "at": [31, 12], "when": {"stage": ["g4", "g5", "g6"]}, "do": [run("leaveTown")]},
+    {"map": "gl-puddlebrook", "at": [31, 12], "when": {"stage": ["g4", "g5", "g6", *FREE]}, "do": [run("leaveTown")]},
     {"map": "gl-cliffpath", "at": [0, 5], "do": [run("backToTown")]},
-    {"map": "gl-cliffpath", "at": [33, 4], "when": {"stage": ["g5", "g6"]}, "do": [run("toQuarry")]},
-    {"map": "gl-cliffpath", "at": [33, 5], "when": {"stage": ["g5", "g6"]}, "do": [run("toQuarry")]},
-    {"map": "gl-cliffpath", "at": [33, 6], "when": {"stage": ["g5", "g6"]}, "do": [run("toQuarry")]},
+    {"map": "gl-cliffpath", "at": [33, 4], "when": {"stage": ["g5", "g6", *FREE]}, "do": [run("toQuarry")]},
+    {"map": "gl-cliffpath", "at": [33, 5], "when": {"stage": ["g5", "g6", *FREE]}, "do": [run("toQuarry")]},
+    {"map": "gl-cliffpath", "at": [33, 6], "when": {"stage": ["g5", "g6", *FREE]}, "do": [run("toQuarry")]},
     {"map": "gl-quarry", "at": [0, 7], "do": [run("fromQuarry")]},
 ]
 zones = [
     {"map": "gl-puddlebrook", "area": [14, 10, 18, 13], "when": {"stage": "g9"}, "do": [stage("g10"), run("greyShip")]},
-    {"map": "gl-cliffpath", "area": [12, 4, 14, 8], "when": {"stage": "g4", "not": "glPups"}, "do": [run("pathFight")]},
+    {"map": "gl-cliffpath", "area": [12, 2, 14, 8], "when": {"stage": "g4", "not": "glPups"}, "do": [run("pathFight")]},  # the whole width: walked round, over the grass at the top, the way out to the quarry never opened
     {"map": "gl-quarry", "area": [2, 5, 4, 9], "when": {"stage": "g5"}, "do": [run("quarryEnter")]},
     {"map": "gl-quarry", "area": [8, 6, 13, 11], "when": {"stage": "g6"}, "do": [run("star")]},
     {"map": "gl-shed", "area": [1, 5, 2, 5], "when": {"stage": ["g7", "g12"]}, "do": [run("bed")]},
@@ -815,9 +816,14 @@ import quests; quests.add(globals())  # favours asked by district recruits, and 
 cities.finish(globals())
 company.add(globals())  # recruits: join cards, party, army and lighthouse jobs
 hq.add(globals())  # the lighthouse works: buildings paid for with coin and recruits
+import hqrooms; hqrooms.add(globals())  # the rooms inside them
 import rifts; rifts.add(globals())  # rifts with allies: envoys at the lighthouse, cold words if Lee marches on a friend, ending changes
+# nobody is up in the square and down in the harbour at the same time (the first days)
+for _id, _up in (("hb-salt", ("g1", "g2", "g3")), ("hb-mo", ("g1", "g2", "g3", "g8", "g9", "g10")), ("hb-pottle", ("g1", "g2", "g3", "g8", "g9"))):
+    _a = next(a for a in actors if a["id"] == _id); assert "stage" not in (_a.get("when") or {}); _a["when"] = {**(_a.get("when") or {}), "stage": [f"g{i}" for i in range(1, 111) if f"g{i}" not in _up]}
 import tutorials; tutorials.add(globals())  # hands-on tutorials: a practice go at each new system, then its card
 import gathering; gathering.add(globals())  # the story thread: who sends Lee to the places off the road, and where each is remembered
+import hqincidents; hqincidents.last(globals())  # Snooze and the Mayor, about a spoon
 
 story = {
     "id": "godlee",

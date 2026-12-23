@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import { readFile, mkdir } from "node:fs/promises";
 import { extname, join } from "node:path";
 
-const root = new URL("../../dist-godlee/", import.meta.url).pathname;
+const root = process.env.DIST ? process.env.DIST + "/" : new URL("../../dist-godlee/", import.meta.url).pathname; // DIST=<folder> plays another build
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".map": "application/json" };
 const server = createServer(async (req, res) => {
   try { const p = join(root, decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/\/$/, "/index.html")); const body = await readFile(p); res.writeHead(200, { "content-type": types[extname(p)] ?? "application/octet-stream" }); res.end(body); }

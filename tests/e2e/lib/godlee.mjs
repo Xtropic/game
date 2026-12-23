@@ -27,7 +27,8 @@ export const LESSONS = { "tut.spar": true, "tut.gear": true, "tut.ledger": true,
 const PRIVATE = ["/sfx/nothing-left.mp3"];
 
 /** For godlee-whole.mjs: while on, play() only collects the parts, to be played one after another in one game. */
-export const whole = { on: false, parts: [] };
+/** hard: Lee breaks with three lands, never makes amends, refuses Kade and leaves Umbrax in the grey (godlee-whole-hard.mjs). */
+export const whole = { on: false, parts: [], hard: false };
 
 /** Runs one playthrough: story(p) plays, p is the player. Any thrown error or failed check fails the run, with a picture of where it stopped. */
 export async function play(name, story) {
@@ -238,8 +239,22 @@ function player(page, name) {
     return read();
   }
 
+  /** Marches on a friend's region from Nan's ledger, with keys: the Kingdom page, the region, "Break with ..." asked twice, then the army battle. */
+  async function march(id, land) {
+    await read(); await tap("KeyL"); await page.waitForFunction(() => window.__lull.scene().base.open, null, { timeout: 30000 });
+    const base = (what, x) => page.evaluate(([what, x]) => { const b = window.__lull.scene().base; return what === "tab" ? b.tab : what === "i" ? b.i : what === "row" ? b.realms().findIndex((r) => r.id === x) : what === "part" ? b.part : b.realmActs().findIndex((a) => a.label.startsWith("Break with") && a.label.includes("Lee leading")); }, [what, x]);
+    for (let i = 0; i < 12 && (await base("tab")) !== 2; i++) await tap("ArrowRight");
+    const row = await base("row", id); if (row < 0) throw new Error(`${id} isn't on the Kingdom page`);
+    await moveTo(row, () => base("i"), "the Kingdom page"); await tap("Enter");
+    const act = await base("act"); if (act < 0) throw new Error(`no way to march on ${id} in a rift`);
+    for (let i = 0; i < 8 && (await base("part")) !== act; i++) await tap("ArrowDown");
+    await shot(`march-${id}`); await tap("Enter"); await tap("Enter"); await army("gl-assault");
+    const f = await flags(); if (!f[`kd.broken.${land}`]) fail(`marching on ${id} didn't break with ${land}`); else console.log(`ok: broke with ${land}`);
+    return read();
+  }
+
   return { page, fail, wait, shot, state, flags, frame, tap, read, choose, put, walk, go, talk, expect, fight, army,
-    whole: whole.parts.length > 0,
+    whole: whole.parts.length > 0, hard: whole.hard, march,
     /** Leaves the game and comes back: reloads the page, which carries on from the autosave, as Continue does. */
     leaveAndReturn: async () => {
       const a = await state(); await frame(5); // the autosave is written once the scene is over

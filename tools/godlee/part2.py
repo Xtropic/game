@@ -540,7 +540,7 @@ def add(G):
         {"map": CS, "at": [8, 11], "do": [goto(TS, 5, 6, "up")]},
         {"map": TS, "at": [5, 7], "do": [goto(CS, 8, 12, "down")]},
         {"map": CS, "at": [16, 23], "do": [n("The lift only goes down. Lee's not going down. Not yet.")]},
-        {"map": CS, "at": [3, 21], "when": {"stage": ["g22", "g23", "g24", "g25", "g26", "g27", "g29"]}, "do": [goto(TR, 1, 6, "right")]},
+        {"map": CS, "at": [3, 21], "when": {"stage": ["g22", "g23", "g24", "g25", "g26", "g27", "g29", *(f"g{i}" for i in (*range(30, 70), *range(100, 108), 110))]}, "do": [goto(TR, 1, 6, "right")]},
         {"map": CS, "at": [3, 21], "when": {"stage": "g21"}, "do": [n("A trail drops away down the mountain. Tea shop first.")]},
         {"map": TR, "at": [0, 6], "do": [goto(CS, 3, 20, "up")]},
         {"map": AR, "at": [10, 15], "do": [goto(CS, 16, 8, "down")]},

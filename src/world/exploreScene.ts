@@ -488,6 +488,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (a1.map !== this.map.file.id || !holds(a1.when, this.where())) continue;
       const a = a1.flee ? { ...a1, ...this.runaway(a1).at } : a1;
       if (this.followers.some((f) => f.id === a.id)) continue;
+      if (a.home && !this.baseStaying().includes(a.home)) continue; // away with Lee, or guarding a realm
       staged.add(a.id.split("-")[0]);
       const frames = this.sheet(a.look === "glint" ? "elder" : a.look);
       const sprite = new Sprite(a.look === "note" ? this.noteTex : a.look === "glint" ? this.glintTex : frames.down[0]);
@@ -794,7 +795,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!f["base.open"] || st === this.baseStage) return;
     if (!this.baseStage) { this.baseStage = st; return; } // a game just loaded: no day passes
     this.baseStage = st;
-    const lines = this.baseWork(), n = Number(st.slice(1)); if (lines && !(GODLEE && n >= 70 && n <= 99)) this.toast(GODLEE ? `The lighthouse: ${lines}` : `Thornwick: ${lines}`);
+    const lines = this.baseWork(), n = Number(st.slice(1)); if (lines && !(GODLEE && n >= 70 && n < 110)) this.toast(GODLEE ? `The lighthouse: ${lines}` : `Thornwick: ${lines}`);
   }
   private works = "";
   /** Redraws Thornwick, or the lighthouse, in place when a building has gone up while the hero is standing in it. */
@@ -828,7 +829,7 @@ export class ExploreScene implements Scene, StoryHost {
   private waitDay(): string {
     const f = this.flags, here = this.map.file.id;
     if (GODLEE) {
-      if (here !== "gl-lighthouse") return "Days only pass while you wait at the lighthouse. Away from home, a day passes each time the story moves on.";
+      if (here !== "gl-lighthouse" && !here.startsWith("gl-in-hq-") && here !== "gl-hq-cove") return "Days only pass while you wait at the lighthouse. Away from home, a day passes each time the story moves on.";
       const [gs, gn] = String(f["base.waited"] ?? "").split(":"), done = gs === String(f.stage ?? "") ? Number(gn) || 0 : 0;
       if (done >= WAIT_DAYS && f.stage !== "g110") return "That's enough waiting for now. The lighthouse keeps working while Lee is away: a day passes each time the story moves on.";
       f["base.waited"] = `${String(f.stage ?? "")}:${done + 1}`;
@@ -1400,7 +1401,7 @@ export class ExploreScene implements Scene, StoryHost {
   private rest(where: string): void {
     const h = this.health(), hurt = Object.keys(h).length; if (!hurt) return;
     const id = this.map?.file.id ?? "";
-    if (GODLEE || FREE_REST.has(id) || id.startsWith("thornwick")) { this.setHealth({}); this.toast(GODLEE ? `A good rest in ${where}. Charlee curls up on Lee's feet. Everyone feels better.` : `The party rests in ${where}. Wounds are cleaned and bound.`); sfx.heal(); return; }
+    if (GODLEE || FREE_REST.has(id) || id.startsWith("thornwick")) { this.setHealth({}); if (GODLEE && this.flags.stage === "g72") return; /* carried into the lamp room in the middle of the raid: better, but nobody has a cosy rest */ this.toast(GODLEE ? `A good rest in ${where}. Charlee curls up on Lee's feet. Everyone feels better.` : `The party rests in ${where}. Wounds are cleaned and bound.`); sfx.heal(); return; }
     const cost = INN_COST * hurt;
     if (this.game.coin >= cost) { this.game.coin -= cost; this.setHealth({}); this.toast(`Beds and a surgeon in ${where}: ${cost} coin. Wounds are cleaned and bound.`); sfx.heal(); return; }
     this.setHealth(Object.fromEntries(Object.entries(h).filter(([, v]) => v < BARN_REST).map(([k]) => [k, BARN_REST])));
@@ -1733,7 +1734,7 @@ export class ExploreScene implements Scene, StoryHost {
             const from = new Map<string, [number, number] | null>([[`${tx},${ty}`, null]]), all: [number, number][] = [[tx, ty]]; // every tile it could get to: off to the far end, straight past him
             for (const [x, y] of all) for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { const k = `${x + dx},${y + dy}`; if (!from.has(k) && open(x + dx, y + dy)) { from.set(k, [x, y]); all.push([x + dx, y + dy]); } }
             for (let at: [number, number] | null = all[Math.floor(all.length * 0.8)]; at; at = from.get(`${at[0]},${at[1]}`)!) r.path.unshift(at);
-            r.dodges++; this.sound("squeal"); this.toast("TOOT! Straight between Lee's legs!"); continue;
+            r.dodges++; this.sound("squeal"); this.toast(`${s.a.look === "ch-trolley" ? "TOOT! " : ""}Straight between Lee's legs!`); continue;
           }
           const steps = new Map<string, number>([[`${fx},${fy}`, 0]]), todo: [number, number][] = [[fx, fy]];
           for (const [x, y] of todo) for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { const k = `${x + dx},${y + dy}`; if (!steps.has(k) && open(x + dx, y + dy)) { steps.set(k, steps.get(`${x},${y}`)! + 1); todo.push([x + dx, y + dy]); } }

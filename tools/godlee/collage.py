@@ -499,7 +499,7 @@ def build(mid, pats):
                 if any(k not in ("cloud", "water") for k in near): near = [k for k in near if k not in ("cloud", "water")]
                 touch = [kinds[y + dy][x + dx] for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)) if 0 <= y + dy < th and 0 <= x + dx < tw and raw[y + dy][x + dx] not in SOLID and raw[y + dy][x + dx] not in TREE and kinds[y + dy][x + dx] not in ("cloud", "water")]
                 if touch: near = touch
-                kinds[y][x] = max(set(near), key=near.count) if near else DEFAULT
+                kinds[y][x] = max(set(near), key=near.count) if near else floor if inside else DEFAULT  # (a corner full of furniture is floor, not grass)
     kinds = [[k if k in ORDER else "grass" for k in r] for r in kinds]
     # apron: repeat the edge ground outwards
     K = np.array(kinds, object); K = np.pad(K, A, mode="edge")
@@ -774,10 +774,10 @@ def build(mid, pats):
     dname = mid.replace("gl-", "")
     os.makedirs(f"{OUT}/{dname}", exist_ok=True)
     for f in glob.glob(f"{OUT}/{dname}/front*.webp"): os.remove(f)
-    calm = {"clouds": False} if city and (city.get("edge") == "dunes" or city.get("indoors")) else {}  # no clouds over the desert
+    calm = {"clouds": False} if city and (city.get("edge") == "dunes" or city.get("indoors") or city.get("clouds") is False) else {}  # no clouds over the desert
     entry = {**calm, "dir": dname + "/", "space": [tw, th], "S": 1, "ground": "ground.webp", "apron": A, "interim": True, **({"sky": False} if city and city.get("sky") is False else {}), **({"fight": list(city["fight"])} if city and city.get("fight") else {})}  # sky: False under the ground (no cloud shadows)
-    if city and inside: fronts = []  # a room's things are part of its picture
-    elif city:  # one sheet of fronts (each picture on it once, trimmed), listed in the index: a city has dozens, and the game's page may hold only 512 files
+    if city and inside: fronts = [f for f in fronts if len(f) > 5 and f[5].get("when")]  # a room's things are part of its picture, but for those that come and go
+    if city and (fronts or not inside):  # one sheet of fronts (each picture on it once, trimmed), listed in the index: a city has dozens, and the game's page may hold only 512 files
         SH = 96; seen = {}; SW = max([2048] + [round(q.width * SH / PX) + 2 for _, q, *_ in fronts])  # a picture wider than the sheet (a whole ship) makes a wider sheet
         for pic, q, *_ in fronts: seen.setdefault((pic, q.size), cityart.picture(pic).resize((round(q.width * SH / PX), round(q.height * SH / PX)), Image.LANCZOS))
         x = y = row = 0; at = {}

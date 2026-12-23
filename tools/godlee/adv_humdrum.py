@@ -235,15 +235,15 @@ def build(A):
         x, y = min((t for t in edge if t not in used), key=lambda t: abs(t[0] - x) + abs(t[1] - y)); used.add((x, y)); e.items.append(dict(pic=f"made/crystals:{c}", x=x + .5 - w * .4, y=y, w=w * .8, dy=-.1, flat=True)); e.light(x, y, 3.2, c)
     # ---- three who live up here, and what they have seen: it changes as the story goes on
     three = lambda who, now, clash, grey, after: [iff(peace, A.lines(who, after), [iff(since(32), A.lines(who, grey), [iff(since(27), A.lines(who, clash), A.lines(who, now))])])]; H = lambda k: f"humdrum-{k}"
-    A.person("mender", LD, 21, 13, "cs-man2", "Norgay the kite-mender", [iff({"flag": F("done")}, A.lines(H("mender"), ["Listen to that hum! Every string on every kite is singing along.", "I tried to tie a knot in time to it. Now I'm part of this kite."]), three(H("mender"),
+    A.person("mender", LD, 21, 13, "cs-rinchen", "Norgay the kite-mender", [iff({"flag": F("done")}, A.lines(H("mender"), ["Listen to that hum! Every string on every kite is singing along.", "I tried to tie a knot in time to it. Now I'm part of this kite."]), three(H("mender"),
              ["I can see for miles from up here. There was a ship last week, a grey one, no flag. It went round and round, as if it had lost something.", "Kites are better company. Kites never look at you like that."],
              ["The day of the Clash I counted the grey ships from this very rock. I stopped at eleven. My fingers were cold, and so was the rest of me.", "I've been mending kites ever since. It's something to do with your hands."],
              ["The grey ships fly low now, in a line, always east. And they come back lower. Heavier. What do they carry that you can't see?", "I've painted this kite three shades brighter than usual. On purpose."], ["Nothing up there today but birds and kites. I looked for an hour, just to enjoy it."]))], warm=True)
-    A.person("geese", LD, 11, 13, "cs-girl2", "Pelzom, who counts geese", three(H("geese"),
+    A.person("geese", LD, 11, 13, "cs-yudon", "Pelzom, who counts geese", three(H("geese"),
              ["Forty-one, forty-two... Bar-headed geese! They cross the highest mountains in the world.", "L:How do they breathe up there?", "Big lungs, and special blood that grabs hold of the air. But yesterday they went the long way round. Something grey was in their road."],
              ["Thirty-nine. There were forty-two before the grey ships came to the Clash. I hope they're only late.", "L:Geese look after each other. If one's too tired, others often drop down and wait with it."],
              ["The geese won't land in the west valley any more. They look down, and they keep going.", "They know something's wrong with it before we do. I write it all down, in case somebody needs it."], ["Forty-two! All forty-two! They came back in a V, honking their heads off, and landed right in the west valley."]), warm=True)
-    A.person("painter", MO, 28, 20, "cs-man1", "A man painting a rainbow", three(H("painter"),
+    A.person("painter", MO, 28, 20, "cs-gembo", "A man painting a rainbow", three(H("painter"),
              ["Don't talk to me, it'll go! Red, orange, yellow... bother. It's gone. No! It's back!", "I've been up here nine days. So far I've finished the red."],
              ["I used to paint portraits, down in the city. After the ships came, everybody looked so worried that I ran out of blue.", "So I came up here to paint something cheerful."],
              ["They say there are places now with no colour in them at all. Not even a bit.", "So I'm painting this one as carefully as I can. Somebody might need to copy it, one day."], ["Finished! All seven colours! It took a year. It rained the whole time, which is the point, I suppose."]), warm=True)

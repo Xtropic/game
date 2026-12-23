@@ -37,7 +37,7 @@ export function questBook(f: Flags, here: string, favours = FAVOURS as Record<st
     if (f[`recruited.${id}`] || f[`quest.${id}.end`]) { if (asked) done.push({ name: v.name, where: v.where, text: v.city ? "Done!" : "Done! They joined the lighthouse." }); continue; }
     let text = "";
     if (v.steps) {
-      if (!asked) continue;
+      if (!asked || (v.stages && !v.stages.includes(String(f.stage)))) continue; // (or the people it is about are away for now)
       let k = 0; while (k + 1 < v.steps.length && f[`quest.${id}.${k + 2}`]) k++;
       text = f[`quest.${id}.${v.steps.length + 1}`] ? `Done! Go back to ${v.name}.` : v.steps[k];
     } else if (v.flag && f["chair.nan"] && f[v.flag] && !f[`met.${id}`] && (!v.stages || v.stages.includes(String(f.stage)))) text = `${v.name} would like a word with Lee.`; // only while they're standing where it says

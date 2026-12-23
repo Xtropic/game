@@ -1,0 +1,36 @@
+{
+ "id": "gl-in-hq-cellar",
+ "name": "The keeper's cellar",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "###########",
+  "#_______ss#",
+  "#_________#",
+  "#s_____ss_#",
+  "####___####",
+  "####___####",
+  "#####e#####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 5
+  }
+ ]
+}

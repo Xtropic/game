@@ -38,13 +38,13 @@ jobs:
           fi
           node -e '
             const fs = require("fs"), have = fs.readdirSync("tests/e2e").filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4));
-            const usual = ["kingdom", "army", "travel", "tutorials", "lighthouse", "league", "critters", "battlefields", "adventure", "adv-hurtle", "adv-countess", "adventure-glitterway", "adventure-humdrum", "adventure-kettle", "adventure-muddlewood", "adventure-morning", "godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10", "godlee-whole", "clanghammer", "clanghammer2", "city-cloudspire", "city-sunmarch", "towns", "town", "league-loss", "xbox", "long", "city-cloudspire2", "grey", "sound", "sound-game", "difficulty", "rooms", "rooms2", "minis", "strike", "tide", "moments", "moments-story", "moments-choices", "moments-enda", "moments-endb", "moments-endc", "moments-endings", "moments-games", "moments-games2"];
+            const usual = ["kingdom", "army", "travel", "tutorials", "lighthouse", "league", "critters", "battlefields", "adventure", "adv-hurtle", "adv-countess", "adventure-glitterway", "adventure-humdrum", "adventure-kettle", "adventure-muddlewood", "adventure-morning", "godlee", "godlee2", "godlee3", "godlee4", "godlee5", "godlee6", "godlee7", "godlee8", "godlee9", "godlee10", "godlee-whole", "godlee-whole-hard", "clanghammer", "clanghammer2", "city-cloudspire", "city-sunmarch", "towns", "town", "league-loss", "xbox", "long", "city-cloudspire2", "grey", "sound", "sound-game", "difficulty", "rooms", "rooms2", "minis", "strike", "tide", "moments", "moments-story", "moments-choices", "moments-enda", "moments-endb", "moments-endc", "moments-endings", "moments-games", "moments-games2"];
             const want = [...new Set((process.env.ASKED || "").split(",").map((s) => s.trim()).filter(Boolean))];
             fs.appendFileSync(process.env.GITHUB_OUTPUT, "tests=" + JSON.stringify((want.length ? want : usual).filter((t) => have.includes(t) && t !== "shots")) + "\n"); // shots.mjs is a camera, not a test'
   play:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ matrix.test == 'godlee-whole' && 240 || 45 }} # the whole story in one go takes about two hours here
+    timeout-minutes: ${{ startsWith(matrix.test, 'godlee-whole') && 240 || startsWith(matrix.test, 'moments-') && 90 || 45 }} # the whole story in one go takes about two hours here
     strategy: { fail-fast: false, matrix: { test: "${{ fromJson(needs.build.outputs.tests) }}" } }
     steps:
       - uses: actions/checkout@v4

@@ -34,10 +34,11 @@ NAME = {"clanghammer": "Clanghammer", "emberglen": "Emberglen", "sunmarch": "Sun
 REGIONS = {"clanghammer": ["clanghammer", "lower-works"], "emberglen": ["emberglen", "fire-terraces"],
            "sunmarch": ["sunmarch", "qanat-wells"], "cloudspire": ["cloudspire", "kite-meadow"]}
 # who speaks for each land, their look, and where they stand at the lighthouse and at the camp
-# Grimma (g60) and Farrokh (g70) take turns at (11, 11): clear of the workshop crate, and not behind the great hall's roof once it is built
+# Grimma and Farrokh stand apart: if Lee has broken with Emberglen she is back to make amends on visiting day (g70), when Farrokh comes. Both
+# are clear of the workshop crate, and not behind the great hall's roof once it is built
 LEADER = {"clanghammer": ("bodge", "bodge", "Foreman Bodge", (5, 9), (4, 6)),
           "emberglen": ("grimma", "grimma", "Chief Grimma", (11, 11), (8, 6)),
-          "sunmarch": ("farrokh", "farrokh", "Farrokh the merchant", (11, 11), (22, 8)),
+          "sunmarch": ("farrokh", "farrokh", "Farrokh the merchant", (9, 11), (22, 8)),
           "cloudspire": ("pasang", "pasang", "Elder Pasang", (18, 8), (16, 11))}
 AMENDS_COST = 150
 def after(a): return [s for s in HQ if int(s[1:]) >= a]
@@ -175,7 +176,7 @@ def add(G):
         return actor(f"norbu-{beside}", m, x, y, "norbu", [n("Norbu chews thoughtfully.")], when, "Norbu")
     for key in LANDS:
         who, look, name, at, _ = LEADER[key]
-        when = {"stage": win[key], "not": f"riftScene.{key}"}
+        when = {"stage": win[key], "not": [f"riftScene.{key}", f"kd.broken.{key}"]}  # once they have fallen out, he comes to make amends instead
         if key == "cloudspire": when["eq"] = {"kd.own.yak-pass": "lee"}
         actors.append(actor(f"rift-{who}", LH, at[0], at[1], look, [run(scene[key])], when, name))
         if key == "cloudspire": actors.append(norbu(f"rift-{who}", LH, at[0] + 1, at[1], when))
@@ -239,7 +240,7 @@ def add(G):
     for key in LANDS:
         who, look, name, lh, camp = LEADER[key]
         for i, (m, _, st, extra) in enumerate(WINDOWS, 1):
-            at = lh if m == LH else camp
+            at = {"sunmarch": (8, 11), "emberglen": (6, 11)}.get(key, lh) if m == LH else camp  # clear of one another, and of Farrokh on visiting day
             S[f"amends.{key}.{i}"] = took(key, chance(key, i, True), chance(key, i, False))
             when = {"stage": st, "flag": [f"kd.broken.{key}"], "not": [f"amends.{key}.{i}"]}
             if "flag" in extra: when["flag"].append(extra["flag"].format(k=key))
