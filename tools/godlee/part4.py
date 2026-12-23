@@ -17,13 +17,14 @@ def add(G):
                  "shellfolk": "A Tidewhistler", "shellfolk2": "A Tidewhistler"})
 
     objectives.update({
+        "g40?glVoyage": "Tidewhistle! Walk off the ship (the right-hand end of the deck).",
         "g40": "Talk to Captain Ami on deck.",
         "g41": "Tidewhistle is sinking. Lighten the shell (the float house, south), read the tide clock (the square) and find whoever knows the bell tower's secrets (the bell market).",
         "g43": "Clatter's back way: into the bell tower (north).",
         "g49": "",
     })
     goals.update({
-        "g40": {SH: [9, 5]},
+        "g40": {SH + "?glVoyage": [17, 4], SH: [9, 5]},
         "g41": {TW + "?!glBallast": [12, 19], TW + "?!glTideClock": [16, 11], TW: [12, 12]},
         "g43": {TW: [16, 7], BH: [6, 5]},
     })

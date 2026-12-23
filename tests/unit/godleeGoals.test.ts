@@ -14,6 +14,18 @@ describe("God Lee goal needle", () => {
       }
     }
   });
+  it("moves on to the gangway once Captain Ami has been spoken to on the ship", () => { // it said to talk to her for ever (final story audit)
+    const st = story as unknown as { objectives: Record<string, string>; goals: Record<string, Record<string, number[]>>; steps: { map: string; at?: number[] }[] };
+    expect(st.objectives["g40?glVoyage"]).toMatch(/off the ship/);
+    expect(st.steps.some((q) => q.map === "gl-ship" && String(q.at) === String(st.goals.g40["gl-ship?glVoyage"]))).toBe(true);
+  });
+  it("the thornpups can't be walked round: the way to the quarry only opens after them", () => {
+    const z = (story as unknown as { zones: { map: string; area: number[]; do: { run?: string }[] }[] }).zones.find((q) => q.do[0]?.run === "pathFight")!, [x0, y0, x1, y1] = z.area;
+    const open = (x: number, y: number): boolean => !/[TPRc~]/.test(rows("gl-cliffpath")[y]?.[x] ?? "T") && !(x >= x0 && x <= x1 && y >= y0 && y <= y1);
+    const seen = new Set(["1,5"]), todo = [[1, 5]];
+    for (const [x, y] of todo) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = `${x + dx},${y + dy}`; if (!seen.has(k) && open(x + dx, y + dy)) { seen.add(k); todo.push([x + dx, y + dy]); } }
+    expect([4, 5, 6].filter((y) => seen.has(`33,${y}`))).toEqual([]);
+  });
 });
 
 import { SaveStore, MemoryKV } from "../../src/core/save";

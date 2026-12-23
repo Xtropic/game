@@ -3,7 +3,7 @@
 // envoy, the fog, and the first council.
 import { play } from "./lib/godlee.mjs";
 
-await play("godlee3", async ({ fail, shot, flags, choose, go, talk, expect, fight, army, setUp }) => {
+await play("godlee3", async ({ fail, shot, flags, choose, go, talk, expect, fight, army, setUp, hard, march }) => {
   // Part 2 is over: Lee has Spark, beat Brakk fair, grabbed Skarra's map scrap
   await setUp({ flags: { glLight: 2, glSpark: true, glBrakkFair: true, glClue: true, glFamilyCome: true, glClashDone: true, "tut.spar": true }, start: "part2End" });
   await expect("at the lighthouse", (s) => s.map === "gl-lighthouse" && s.stage === "g30");
@@ -43,8 +43,9 @@ await play("godlee3", async ({ fail, shot, flags, choose, go, talk, expect, figh
   await expect("pass held: Snooze joins", (s) => s.stage === "g35");
   await go(1, 11, "left");
   await expect("back at the lighthouse again", (s) => s.map === "gl-lighthouse");
-  await talk(5, 10, "up"); await choose("Talk him out of it"); // the first rift envoy, Foreman Bodge
-  if ((await flags())["riftScene.clanghammer"] !== "talked") fail("Foreman Bodge wasn't talked round");
+  await talk(5, 10, "up"); await choose(hard ? "not friends" : "Talk him out of it"); // the first rift envoy, Foreman Bodge
+  if ((await flags())["riftScene.clanghammer"] !== (hard ? "rift" : "talked")) fail("Foreman Bodge wasn't talked round");
+  if (hard) await march("clanghammer", "clanghammer");
   await talk(21, 10, "up"); await choose(0); await choose(0);
   if (!(await flags())["chair.brakk"]) fail("Brakk didn't take the guard captain's chair");
   await go(16, 15, "down"); await choose(0);

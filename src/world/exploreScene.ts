@@ -311,7 +311,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.world.addChild(this.ground, this.floods.under, this.steamLayer, this.paws, this.people, this.floods.over, this.beams.view, this.winds.view, this.atmos.air, this.fog, this.atmos.dark, this.atmos.glow, this.overlay);
     this.view.addChild(this.world, this.aurora.view, this.hud);
     this.dialog = new DialogueBox(game.voices, (id) => game.buildFor(id));
-    this.hud.addChild(this.atmos.vignette, this.wounds, this.objBack, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view, this.namer.view);
+    this.hud.addChild(this.atmos.vignette, this.objBack, this.wounds, this.needle, this.objective, this.chapter, this.meter, this.toastLabel, this.placeLabel, this.ledgerMark, this.ledgerSign, this.ledgerButton, this.banner, this.dialog.view, this.joins.view, this.cover, this.caption, this.company.view, this.notes.view, this.menuButton, this.guideButton, this.menu.view, this.base.view, this.shop.view, this.ring.view, this.namer.view);
     this.hud.addChild(this.joins.view); // a new friend's card shows over the ledger too (a baby born in the pens)
     this.menuButton.eventMode = "static"; this.menuButton.cursor = "pointer"; this.menuButton.alpha = 0.8;
     this.menuButton.on("pointertap", () => { if (this.free()) this.openMenu(); });
@@ -792,7 +792,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!f["base.open"] || st === this.baseStage) return;
     if (!this.baseStage) { this.baseStage = st; return; } // a game just loaded: no day passes
     this.baseStage = st;
-    const lines = this.baseWork(), n = Number(st.slice(1)); if (lines && !(GODLEE && n >= 70 && n <= 99)) this.toast(GODLEE ? `The lighthouse: ${lines}` : `Thornwick: ${lines}`);
+    const lines = this.baseWork(), n = Number(st.slice(1)); if (lines && !(GODLEE && n >= 70 && n < 110)) this.toast(GODLEE ? `The lighthouse: ${lines}` : `Thornwick: ${lines}`);
   }
   private works = "";
   /** Redraws Thornwick, or the lighthouse, in place when a building has gone up while the hero is standing in it. */
@@ -1392,7 +1392,7 @@ export class ExploreScene implements Scene, StoryHost {
   private rest(where: string): void {
     const h = this.health(), hurt = Object.keys(h).length; if (!hurt) return;
     const id = this.map?.file.id ?? "";
-    if (GODLEE || FREE_REST.has(id) || id.startsWith("thornwick")) { this.setHealth({}); this.toast(GODLEE ? `A good rest in ${where}. Charlee curls up on Lee's feet. Everyone feels better.` : `The party rests in ${where}. Wounds are cleaned and bound.`); sfx.heal(); return; }
+    if (GODLEE || FREE_REST.has(id) || id.startsWith("thornwick")) { this.setHealth({}); if (GODLEE && this.flags.stage === "g72") return; /* carried into the lamp room in the middle of the raid: better, but nobody has a cosy rest */ this.toast(GODLEE ? `A good rest in ${where}. Charlee curls up on Lee's feet. Everyone feels better.` : `The party rests in ${where}. Wounds are cleaned and bound.`); sfx.heal(); return; }
     const cost = INN_COST * hurt;
     if (this.game.coin >= cost) { this.game.coin -= cost; this.setHealth({}); this.toast(`Beds and a surgeon in ${where}: ${cost} coin. Wounds are cleaned and bound.`); sfx.heal(); return; }
     this.setHealth(Object.fromEntries(Object.entries(h).filter(([, v]) => v < BARN_REST).map(([k]) => [k, BARN_REST])));
