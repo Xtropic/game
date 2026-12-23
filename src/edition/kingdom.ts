@@ -248,7 +248,7 @@ export function attackResult(f: Flags, id: string, won: boolean, sent = false): 
   const keep = !need(f, id) ? "" : ` Now hold it: walls and a friend on guard, or it may rise up against Lee.`;
   if (o === "wild") return { coin, line: `${r.name} ${verb(r.name, "is", "are")} cleared of ${r.foe ?? "bandits"}! ${coin} coin from their hideout.${keep}` };
   if (o === "grey") return { coin, line: `${r.name} ${verb(r.name, "is", "are")} free! ${first ? `The Armada left its war chest behind: ${coin} coin.` : `${coin} coin from the stores they left.`} ${verb(r.name, "It sends", "They send")} coin each day now.${keep}` };
-  return { coin, line: `${r.name} is Lee's now, but its people have run things their own way for a very long time. It will take strong walls and a good guard to keep it.${broke}` };
+  return { coin, line: `${r.name} ${verb(r.name, "is", "are")} Lee's now, but ${verb(r.name, "its", "their")} people have run things their own way for a very long time. It will take strong walls and a good guard to keep ${verb(r.name, "it", "them")}.${broke}` };
 }
 /** The chance a friend leading the march takes a place (without Lee). */
 export const attackOdds = (f: Flags, id: string, officer?: Attrs): number => odds(2 + officerPower(officer) + (f["have.tr-atlas"] ? 1 : 0), strength(f, id));

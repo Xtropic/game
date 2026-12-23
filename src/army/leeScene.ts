@@ -12,7 +12,6 @@ import { sfx } from "../audio/music";
 import { teach } from "../guide/guideScene";
 import { RECRUIT } from "../edition/company";
 import { ArmyScene } from "./armyScene";
-import { PEOPLE } from "../cast/attributes";
 import { BEATS, TRICK_WAIT, brings, give, heart, led, live, matchUp, playTrick, standing, terrainAt, tick, timeLeft, worth, type Company, type Kind, type PowerKind } from "./army";
 import { LOOKS, PLAIN } from "./looks";
 import { paintGround } from "./ground";
@@ -169,7 +168,7 @@ export class LeeArmyScene extends ArmyScene {
   protected override toField(): void {
     this.clear(); this.s = this.build(); this.unplayed = true; this.phase = "field"; this.sel = this.def.ours[0].id; this.paused = false; this.speed = 1; this.key = ""; this.stepNo = 0;
     const c = this.s.cos.find((q) => q.id === this.sel); this.cur = { x: c?.x ?? 0, y: c?.y ?? 0, on: !device.taps };
-    sfx.count(true); if (!this.def.coach) this.shout(this.def.attack ? "Break them all!" : "Hold them off!", GOLD);
+    sfx.count(true); if (!this.def.coach) this.shout(this.sad ? "Forward." : this.def.attack ? "Break them all!" : "Hold them off!", GOLD);
   }
   private tried = false; private unplayed = true;
   /** Every defeat makes the next try a little easier. */
@@ -311,7 +310,7 @@ export class LeeArmyScene extends ArmyScene {
   /** A company gives up and runs: say so, and let the others cheer. */
   private ran(co: Company): void {
     for (const c of live(this.s, co.side === "ours" ? "theirs" : "ours")) { const v = this.seen.get(c.id); if (v && !this.sad) v.cheer = 1.6; }
-    if (co.side === "theirs") sfx.good(this.s.cos.filter((c) => c.side === "theirs" && c.state !== "ok").length); else sfx.miss();
+    if (co.side === "theirs") { if (!this.sad) sfx.good(this.s.cos.filter((c) => c.side === "theirs" && c.state !== "ok").length); } else sfx.miss();
     const said = this.def.coach ? ["Flump!"] : this.sad ? ["Fall back!"] : ["Run away!", "Leg it!", "I want my tea!", "We're going home!", "Not the hat!"];
     this.word(co.x, co.y - 1, co.side === "theirs" ? said[Math.floor(Math.random() * said.length)] : "Back to camp!", 0xffffff);
     for (let i = 0; i < 6; i++) this.bits.push({ kind: "puff", t: 0, life: 0.7, x: co.x + (Math.random() - 0.5) * 2, y: co.y, dx: Math.random() - 0.5, dy: -0.7, col: 0xffffff });
@@ -441,7 +440,7 @@ export class LeeArmyScene extends ArmyScene {
       this.face({ ...co, officer: this.officerOf[cd.id] }, x + 20, y + 4, rowH - 13); const g = new Graphics(); badge(g, cd.kind, x + rowH + 24, my2, 12, BLUE);
       const stars = Math.max(1, Math.min(5, Math.round((worth(co) / avg) * 3))); for (let k = 0; k < 5; k++) g.star(x + 16 + col - 92 + k * 18, my2, 5, 8, 3.6).fill({ color: k < stars ? GOLD : 0x4a3e28 });
       this.panel.addChild(g);
-      const who = i ? this.officerOf[cd.id] ? RECRUIT[this.officerOf[cd.id]]?.short ?? this.nameOf(this.officerOf[cd.id]) : cd.officer && !PEOPLE[cd.officer] ? "" /* the Mayor leads his own */ : "needs a leader" : "", room = col - rowH - 150, nm = this.fit(this.txt(cd.name, x + rowH + 42, my2 - 12, 18, 0xfff4dc), who && !cd.name.includes(who) ? room * 0.6 : room);
+      const who = i ? this.officerOf[cd.id] ? RECRUIT[this.officerOf[cd.id]]?.short ?? this.nameOf(this.officerOf[cd.id]) : cd.officer === "mayor" ? "" /* the Mayor leads his own */ : "needs a leader" : "", room = col - rowH - 150, nm = this.fit(this.txt(cd.name, x + rowH + 42, my2 - 12, 18, 0xfff4dc), who && !cd.name.includes(who) ? room * 0.6 : room);
       if (who && !cd.name.includes(who)) this.fit(this.txt(who === "needs a leader" ? who : `led by ${who}`, x + rowH + 50 + nm.width, my2 - 10, 16, 0xbfae8e, false), room - nm.width - 8);
       y += rowH;
     });

@@ -105,7 +105,7 @@ describe("God Lee's army battles", () => {
     for (const id of ["sunmarch", "emberglen", "greyford", "lower-works", "cloudspire", "clanghammer", "tidewhistle", "frostmoor"]) {
       const r = REALMS.find((q) => q.id === id)!, L = Math.round(6 + Math.max(0, Math.max(30, r.from ?? 0) - 28) * 0.3), forts = REALMS.filter((q) => q.fort && q.next.includes(id)).map((q) => q.fort!); let won = 0, bad = 0, n = 0;
       for (const fort of forts.length ? forts : [8]) for (const flags of [FEW, MANY]) for (const trick of [0, 1]) for (const every of [50, 70, 90]) for (const lv of [L, L + 4]) { await breathe();
-        const d0 = regionBattle(r, false, "armada", Math.max(6, Math.round(fort * 1.1) + 2), ARMY_BATTLES["gl-defend"], LANDS[r.land] ?? r.name), d = { ...d0, stratagems: [d0.stratagems[trick]] };
+        const d0 = regionBattle(r, false, "armada", Math.max(6, Math.round((fort + Math.floor((Math.max(30, r.from ?? 0) - 30) / 6)) * 1.1) + 2) /* the forts grow as days pass */, ARMY_BATTLES["gl-defend"], LANDS[r.land] ?? r.name), d = { ...d0, stratagems: [d0.stratagems[trick]] };
         n++; if (real(d, flags, lv, pick(7, every), 1)) won++; if (real(d, flags, lv, pick(-7, every), 1)) bad++; }
       said.push(`${id} ${Math.round((100 * won) / n)}% (wrong ${Math.round((100 * bad) / n)}%)`); expect(won / n, `${id}, slowly`).toBeGreaterThan(0.6); expect(bad / n, `${id}, wrong match-ups`).toBeLessThan(0.34);
     }
