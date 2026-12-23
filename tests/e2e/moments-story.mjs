@@ -1,6 +1,6 @@
 // The story's biggest scenes played where the story puts them, line by line, by pad, with a picture of each: the tour (Parts 1 to 10), then the last
 // hour from the top of the Spire to carrying on after the last card, once for each ending. Written by the round 2 auditor.
-// node moments-story.mjs tour | a | b | c
+// node moments-story.mjs tour | choices | a | b | c
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile, mkdir } from "node:fs/promises"; import { extname, join } from "node:path";
@@ -30,11 +30,11 @@ async function start(query,dir){
   return{page,set,btn,wait,shot,st,text,check,flags,run,noFight,clear,stop,errors,sec,url,ctx};
 }
 const PART=process.argv[2]??"tour", fail=m=>{console.error("FAIL:",m);process.exitCode=1;};
-if(PART==="tour"){
+if(PART==="tour"||PART==="choices"){
 // big moments, each from the map where the story starts it. node tour.mjs outdir name...
 const S={greyShip:["g10","gl-puddlebrook",16,12],afterBurst:["g11","gl-puddlebrook",16,12],race:["g25","gl-cloudspire",29,13],nanShield:["g27","gl-arena",10,8],lamp:["g30","gl-lamproom",8,3],pram:["g72","gl-lighthouse",10,10],greyLighthouse:["g73","gl-lighthouse",10,10],cages:["g92","gl-doors",14,5],bridge9:["g93","gl-gloam",20,10],umbrax:["g95","gl-gloam",30,11]};
 const EX={"recruited.brakk":true,"recruited.fen":true,"recruited.hetty":true,"recruited.snooze":true,"recruited.marisol":true,"recruited.oyun":true,glPainted:true};
-for(const [dir,names,PICK] of [["tour",Object.keys(S),0],["talk",["bridge9"],0],["fight",["bridge9"],1],["told",["umbrax"],1]]){
+for(const [dir,names,PICK] of (PART==="tour"?[["tour",Object.keys(S).filter(k=>k!=="bridge9"),0]]:[["talk",["bridge9"],0],["fight",["bridge9"],1],["told",["umbrax"],1]])){
 const g=await start("?tv&cut",dir); const {st,btn,shot,wait,sec,flags,run,noFight,clear}=g; await wait(1500); await clear(); await noFight();
 for(const n of names){const [stg,map,x,y]=S[n]; await flags({stage:stg,opened:true,...EX,glSavedCrew:dir==="talk",glToldNan:dir==="told"}); if(n==="greyShip")await flags({glWellBroken:false}); await run([{goto:{map,x,y,facing:"up"}}]); await wait(1500); await run([{run:n}]); console.log("=====",n,sec());
  let last="",idle=0,post=0,seen=0,t0=Date.now();
@@ -47,7 +47,7 @@ for(const n of names){const [stg,map,x,y]=S[n]; await flags({stage:stg,opened:tr
 await g.stop(); }
 }
 // the last hour as the story plays it: walk up to Umbrax at the top of the Spire, choose, Lantern Night, Bertram, Orla, egg, ending, card, reload, carry on
-for(const v of PART==="tour"?[]:[PART]){ const FULL=Object.fromEntries("brakk snooze marisol tansy mayor rootwarden hetty doldrum grimma bolli azar oyun kade skye tashi kiteboy founder reefkeeper eagler herder beachkid fen wren bertram mo hob".split(" ").map(k=>["recruited."+k,true]));
+for(const v of PART==="tour"||PART==="choices"?[]:[PART]){ const FULL=Object.fromEntries("brakk snooze marisol tansy mayor rootwarden hetty doldrum grimma bolli azar oyun kade skye tashi kiteboy founder reefkeeper eagler herder beachkid fen wren bertram mo hob".split(" ").map(k=>["recruited."+k,true]));
 const V={a:{...FULL,"gurgle.done":true,"humdrum.done":true,"hurtle.done":true,"countess.done":true,"kettle.done":true,"morning.done":true,"glitterway.done":true,"muddlewood.done":true,glSkyeHome:true,glForgaveKade:true,glKadeWith:true,glToldNan:true,glUmbraxSpark:true,"kd.mended.clanghammer":true,"rank.derby":4,"rank.pottle":4,"isl.species":7,"hat.salt":true,"won.tourney.frost-crown":true},
  b:{"gurgle.done":true,"muddlewood.done":true,glSkyeAsleep:true,glTurnedKade:true,glWentBack:true,"kd.broken.clanghammer":true,"kd.broken.emberglen":true,"kd.broken.sunmarch":true,"kd.broken.cloudspire":true,"recruited.brakk":true,"recruited.snooze":true,"recruited.marisol":true},c:{glSkyeHome:true,glTurnedKade:true}}[v], PICK={a:0,b:1,c:2}[v];
 const g=await start("?title&tv&cut","fin"+v); const {st,btn,shot,wait,sec,check,flags,run,noFight,clear,page}=g; await wait(1500);
