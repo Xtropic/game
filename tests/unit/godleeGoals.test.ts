@@ -19,6 +19,15 @@ describe("God Lee goal needle", () => {
     expect(st.objectives["g40?glVoyage"]).toMatch(/off the ship/);
     expect(st.steps.some((q) => q.map === "gl-ship" && String(q.at) === String(st.goals.g40["gl-ship?glVoyage"]))).toBe(true);
   });
+  it("points at Speedy Azar himself, not the tile behind him", () => { // a child who went round him found only the caravanserai door (story audit 6)
+    const st = story as unknown as { goals: Record<string, Record<string, number[]>>; actors: { id: string; map: string; x: number; y: number }[] };
+    expect(st.actors.some((a) => a.id === "azar" && a.map === "gl-sunmarch" && String([a.x, a.y]) === String(st.goals.g62["gl-sunmarch"]))).toBe(true);
+  });
+  it("pressing A again at the old horn starts the debate", () => { // the needle said "you are here" and A did nothing (story audit 6)
+    const st = story as unknown as { scripts: Record<string, unknown>; actors: { map: string; x: number; y: number; when?: unknown; talk?: unknown }[] };
+    expect(JSON.stringify(st.scripts.callDebate)).toContain('"run":"debate"'); // the post
+    expect(st.actors.some((a) => a.map === "gl-emberglen" && a.x === 17 && a.y === 4 && JSON.stringify(a.when).includes('"g53"') && JSON.stringify(a.talk).includes('"run":"debate"'))).toBe(true); // the horn
+  });
   it("the thornpups can't be walked round: the way to the quarry only opens after them", () => {
     const z = (story as unknown as { zones: { map: string; area: number[]; do: { run?: string }[] }[] }).zones.find((q) => q.do[0]?.run === "pathFight")!, [x0, y0, x1, y1] = z.area;
     const open = (x: number, y: number): boolean => !/[TPRc~]/.test(rows("gl-cliffpath")[y]?.[x] ?? "T") && !(x >= x0 && x <= x1 && y >= y0 && y <= y1);

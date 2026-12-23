@@ -2709,7 +2709,7 @@
   "g62": {
    "gl-sunmarch": [
     15,
-    6
+    7
    ],
    "gl-clanghammer": [
     0,
@@ -6691,6 +6691,22 @@
      "g52"
     ],
     "not": "glDebateCalled"
+   },
+   "name": "The old horn"
+  },
+  {
+   "id": "horn-debate",
+   "map": "gl-emberglen",
+   "x": 17,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "run": "debate"
+    }
+   ],
+   "when": {
+    "stage": "g53"
    },
    "name": "The old horn"
   },
@@ -97015,8 +97031,8 @@
   {
    "id": "q-beachkid-find",
    "map": "gl-emberglen",
-   "x": 27,
-   "y": 12,
+   "x": 7,
+   "y": 8,
    "look": "glint",
    "talk": [
     {
@@ -98129,8 +98145,8 @@
   {
    "id": "q-bjarki-8",
    "map": "gl-emberglen",
-   "x": 17,
-   "y": 7,
+   "x": 28,
+   "y": 12,
    "look": "rc-bjarki",
    "talk": [
     {
@@ -98181,8 +98197,8 @@
   {
    "id": "q-sigga-9",
    "map": "gl-emberglen",
-   "x": 23,
-   "y": 12,
+   "x": 15,
+   "y": 8,
    "look": "rc-sigga",
    "talk": [
     {
@@ -135520,8 +135536,20 @@
     ],
     "else": [
      {
-      "say": "",
-      "text": "The old horn of the Speaking Rock."
+      "if": {
+       "stage": "g53"
+      },
+      "then": [
+       {
+        "run": "debate"
+       }
+      ],
+      "else": [
+       {
+        "say": "",
+        "text": "The old horn of the Speaking Rock."
+       }
+      ]
      }
     ]
    }
