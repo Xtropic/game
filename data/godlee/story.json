@@ -132144,7 +132144,8 @@
                 {
                  "if": {
                   "flag": [
-                   "chair.marisol"
+                   "chair.marisol",
+                   "quest.inc-perrin-note.1"
                   ],
                   "not": [
                    "quest.inc-perrin.1"
@@ -132154,8 +132155,22 @@
                   {
                    "set": {
                     "quest.inc-perrin.1": true,
-                    "inc.on": true
+                    "inc.on": true,
+                    "inc.note": false,
+                    "inc.note2": false,
+                    "quest.inc-perrin-note.1": false,
+                    "quest.inc-perrin-note.2": false
                    }
+                  },
+                  {
+                   "if": {
+                    "sameStage": "inc.last"
+                   },
+                   "then": [
+                    {
+                     "mark": "inc.last2"
+                    }
+                   ]
                   },
                   {
                    "mark": "inc.last"
@@ -132188,7 +132203,8 @@
                   {
                    "if": {
                     "flag": [
-                     "hq.kennel1"
+                     "hq.kennel1",
+                     "quest.inc-escape-note.1"
                     ],
                     "not": [
                      "quest.inc-escape.1"
@@ -132198,8 +132214,22 @@
                     {
                      "set": {
                       "quest.inc-escape.1": true,
-                      "inc.on": true
+                      "inc.on": true,
+                      "inc.note": false,
+                      "inc.note2": false,
+                      "quest.inc-escape-note.1": false,
+                      "quest.inc-escape-note.2": false
                      }
+                    },
+                    {
+                     "if": {
+                      "sameStage": "inc.last"
+                     },
+                     "then": [
+                      {
+                       "mark": "inc.last2"
+                      }
+                     ]
                     },
                     {
                      "mark": "inc.last"
@@ -132229,7 +132259,8 @@
                     {
                      "if": {
                       "flag": [
-                       "chair.snooze"
+                       "chair.snooze",
+                       "quest.inc-larder-note.1"
                       ],
                       "not": [
                        "quest.inc-larder.1"
@@ -132239,8 +132270,22 @@
                       {
                        "set": {
                         "quest.inc-larder.1": true,
-                        "inc.on": true
+                        "inc.on": true,
+                        "inc.note": false,
+                        "inc.note2": false,
+                        "quest.inc-larder-note.1": false,
+                        "quest.inc-larder-note.2": false
                        }
+                      },
+                      {
+                       "if": {
+                        "sameStage": "inc.last"
+                       },
+                       "then": [
+                        {
+                         "mark": "inc.last2"
+                        }
+                       ]
                       },
                       {
                        "mark": "inc.last"
@@ -132264,7 +132309,8 @@
                        "if": {
                         "flag": [
                          "chair.snooze",
-                         "chair.mayor"
+                         "chair.mayor",
+                         "quest.inc-spoon-note.1"
                         ],
                         "not": [
                          "quest.inc-spoon.1",
@@ -132276,8 +132322,22 @@
                         {
                          "set": {
                           "quest.inc-spoon.1": true,
-                          "inc.on": true
+                          "inc.on": true,
+                          "inc.note": false,
+                          "inc.note2": false,
+                          "quest.inc-spoon-note.1": false,
+                          "quest.inc-spoon-note.2": false
                          }
+                        },
+                        {
+                         "if": {
+                          "sameStage": "inc.last"
+                         },
+                         "then": [
+                          {
+                           "mark": "inc.last2"
+                          }
+                         ]
                         },
                         {
                          "mark": "inc.last"
@@ -132299,7 +132359,230 @@
                          "toast": "Snooze and the Mayor have fallen out. Hear them both."
                         }
                        ],
-                       "else": []
+                       "else": [
+                        {
+                         "if": {
+                          "flag": [
+                           "chair.marisol"
+                          ],
+                          "not": [
+                           "quest.inc-perrin.1"
+                          ]
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "quest.inc-perrin.1": true,
+                            "inc.on": true,
+                            "inc.note": false,
+                            "inc.note2": false,
+                            "quest.inc-perrin-note.1": false,
+                            "quest.inc-perrin-note.2": false
+                           }
+                          },
+                          {
+                           "if": {
+                            "sameStage": "inc.last"
+                           },
+                           "then": [
+                            {
+                             "mark": "inc.last2"
+                            }
+                           ]
+                          },
+                          {
+                           "mark": "inc.last"
+                          },
+                          {
+                           "mood": "tension"
+                          },
+                          {
+                           "sfx": "wind"
+                          },
+                          {
+                           "say": "",
+                           "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
+                          },
+                          {
+                           "look": {
+                            "x": 6,
+                            "y": 7
+                           }
+                          },
+                          {
+                           "say": "",
+                           "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
+                          },
+                          {
+                           "toast": "Go down the trapdoor in the lamp room, to the cove."
+                          }
+                         ],
+                         "else": [
+                          {
+                           "if": {
+                            "flag": [
+                             "hq.kennel1"
+                            ],
+                            "not": [
+                             "quest.inc-escape.1"
+                            ]
+                           },
+                           "then": [
+                            {
+                             "set": {
+                              "quest.inc-escape.1": true,
+                              "inc.on": true,
+                              "inc.note": false,
+                              "inc.note2": false,
+                              "quest.inc-escape-note.1": false,
+                              "quest.inc-escape-note.2": false
+                             }
+                            },
+                            {
+                             "if": {
+                              "sameStage": "inc.last"
+                             },
+                             "then": [
+                              {
+                               "mark": "inc.last2"
+                              }
+                             ]
+                            },
+                            {
+                             "mark": "inc.last"
+                            },
+                            {
+                             "sfx": "hop"
+                            },
+                            {
+                             "look": {
+                              "x": 6,
+                              "y": 13
+                             }
+                            },
+                            {
+                             "say": "",
+                             "text": "The kennel door is wide open. The kennel door is never open."
+                            },
+                            {
+                             "say": "",
+                             "text": "Something small and round goes past at great speed, wearing a flower pot."
+                            },
+                            {
+                             "toast": "The critters are out! Marnie is outside the kennel."
+                            }
+                           ],
+                           "else": [
+                            {
+                             "if": {
+                              "flag": [
+                               "chair.snooze"
+                              ],
+                              "not": [
+                               "quest.inc-larder.1"
+                              ]
+                             },
+                             "then": [
+                              {
+                               "set": {
+                                "quest.inc-larder.1": true,
+                                "inc.on": true,
+                                "inc.note": false,
+                                "inc.note2": false,
+                                "quest.inc-larder-note.1": false,
+                                "quest.inc-larder-note.2": false
+                               }
+                              },
+                              {
+                               "if": {
+                                "sameStage": "inc.last"
+                               },
+                               "then": [
+                                {
+                                 "mark": "inc.last2"
+                                }
+                               ]
+                              },
+                              {
+                               "mark": "inc.last"
+                              },
+                              {
+                               "say": "",
+                               "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+                              },
+                              {
+                               "look": {
+                                "x": 10,
+                                "y": 13
+                               }
+                              },
+                              {
+                               "toast": "Miss Pettifer, by the stores, would like a word."
+                              }
+                             ],
+                             "else": [
+                              {
+                               "if": {
+                                "flag": [
+                                 "chair.snooze",
+                                 "chair.mayor"
+                                ],
+                                "not": [
+                                 "quest.inc-spoon.1",
+                                 "kd.broken.clanghammer",
+                                 "kd.broken.puddlebrook"
+                                ]
+                               },
+                               "then": [
+                                {
+                                 "set": {
+                                  "quest.inc-spoon.1": true,
+                                  "inc.on": true,
+                                  "inc.note": false,
+                                  "inc.note2": false,
+                                  "quest.inc-spoon-note.1": false,
+                                  "quest.inc-spoon-note.2": false
+                                 }
+                                },
+                                {
+                                 "if": {
+                                  "sameStage": "inc.last"
+                                 },
+                                 "then": [
+                                  {
+                                   "mark": "inc.last2"
+                                  }
+                                 ]
+                                },
+                                {
+                                 "mark": "inc.last"
+                                },
+                                {
+                                 "sfx": "clank"
+                                },
+                                {
+                                 "look": {
+                                  "x": 16,
+                                  "y": 8
+                                 }
+                                },
+                                {
+                                 "say": "",
+                                 "text": "There's a row going on up on the headland. It seems to be about a spoon."
+                                },
+                                {
+                                 "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                                }
+                               ],
+                               "else": []
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
                       }
                      ]
                     }
@@ -132380,14 +132663,15 @@
              "else": [
               {
                "if": {
-                "sameStage": "inc.last"
+                "sameStage": "inc.last2"
                },
                "then": [],
                "else": [
                 {
                  "if": {
                   "flag": [
-                   "chair.marisol"
+                   "chair.marisol",
+                   "quest.inc-perrin-note.1"
                   ],
                   "not": [
                    "quest.inc-perrin.1"
@@ -132397,8 +132681,22 @@
                   {
                    "set": {
                     "quest.inc-perrin.1": true,
-                    "inc.on": true
+                    "inc.on": true,
+                    "inc.note": false,
+                    "inc.note2": false,
+                    "quest.inc-perrin-note.1": false,
+                    "quest.inc-perrin-note.2": false
                    }
+                  },
+                  {
+                   "if": {
+                    "sameStage": "inc.last"
+                   },
+                   "then": [
+                    {
+                     "mark": "inc.last2"
+                    }
+                   ]
                   },
                   {
                    "mark": "inc.last"
@@ -132431,7 +132729,8 @@
                   {
                    "if": {
                     "flag": [
-                     "hq.kennel1"
+                     "hq.kennel1",
+                     "quest.inc-escape-note.1"
                     ],
                     "not": [
                      "quest.inc-escape.1"
@@ -132441,8 +132740,22 @@
                     {
                      "set": {
                       "quest.inc-escape.1": true,
-                      "inc.on": true
+                      "inc.on": true,
+                      "inc.note": false,
+                      "inc.note2": false,
+                      "quest.inc-escape-note.1": false,
+                      "quest.inc-escape-note.2": false
                      }
+                    },
+                    {
+                     "if": {
+                      "sameStage": "inc.last"
+                     },
+                     "then": [
+                      {
+                       "mark": "inc.last2"
+                      }
+                     ]
                     },
                     {
                      "mark": "inc.last"
@@ -132472,7 +132785,8 @@
                     {
                      "if": {
                       "flag": [
-                       "chair.snooze"
+                       "chair.snooze",
+                       "quest.inc-larder-note.1"
                       ],
                       "not": [
                        "quest.inc-larder.1"
@@ -132482,8 +132796,22 @@
                       {
                        "set": {
                         "quest.inc-larder.1": true,
-                        "inc.on": true
+                        "inc.on": true,
+                        "inc.note": false,
+                        "inc.note2": false,
+                        "quest.inc-larder-note.1": false,
+                        "quest.inc-larder-note.2": false
                        }
+                      },
+                      {
+                       "if": {
+                        "sameStage": "inc.last"
+                       },
+                       "then": [
+                        {
+                         "mark": "inc.last2"
+                        }
+                       ]
                       },
                       {
                        "mark": "inc.last"
@@ -132507,7 +132835,8 @@
                        "if": {
                         "flag": [
                          "chair.snooze",
-                         "chair.mayor"
+                         "chair.mayor",
+                         "quest.inc-spoon-note.1"
                         ],
                         "not": [
                          "quest.inc-spoon.1",
@@ -132519,8 +132848,22 @@
                         {
                          "set": {
                           "quest.inc-spoon.1": true,
-                          "inc.on": true
+                          "inc.on": true,
+                          "inc.note": false,
+                          "inc.note2": false,
+                          "quest.inc-spoon-note.1": false,
+                          "quest.inc-spoon-note.2": false
                          }
+                        },
+                        {
+                         "if": {
+                          "sameStage": "inc.last"
+                         },
+                         "then": [
+                          {
+                           "mark": "inc.last2"
+                          }
+                         ]
                         },
                         {
                          "mark": "inc.last"
@@ -132542,7 +132885,230 @@
                          "toast": "Snooze and the Mayor have fallen out. Hear them both."
                         }
                        ],
-                       "else": []
+                       "else": [
+                        {
+                         "if": {
+                          "flag": [
+                           "chair.marisol"
+                          ],
+                          "not": [
+                           "quest.inc-perrin.1"
+                          ]
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "quest.inc-perrin.1": true,
+                            "inc.on": true,
+                            "inc.note": false,
+                            "inc.note2": false,
+                            "quest.inc-perrin-note.1": false,
+                            "quest.inc-perrin-note.2": false
+                           }
+                          },
+                          {
+                           "if": {
+                            "sameStage": "inc.last"
+                           },
+                           "then": [
+                            {
+                             "mark": "inc.last2"
+                            }
+                           ]
+                          },
+                          {
+                           "mark": "inc.last"
+                          },
+                          {
+                           "mood": "tension"
+                          },
+                          {
+                           "sfx": "wind"
+                          },
+                          {
+                           "say": "",
+                           "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
+                          },
+                          {
+                           "look": {
+                            "x": 6,
+                            "y": 7
+                           }
+                          },
+                          {
+                           "say": "",
+                           "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
+                          },
+                          {
+                           "toast": "Go down the trapdoor in the lamp room, to the cove."
+                          }
+                         ],
+                         "else": [
+                          {
+                           "if": {
+                            "flag": [
+                             "hq.kennel1"
+                            ],
+                            "not": [
+                             "quest.inc-escape.1"
+                            ]
+                           },
+                           "then": [
+                            {
+                             "set": {
+                              "quest.inc-escape.1": true,
+                              "inc.on": true,
+                              "inc.note": false,
+                              "inc.note2": false,
+                              "quest.inc-escape-note.1": false,
+                              "quest.inc-escape-note.2": false
+                             }
+                            },
+                            {
+                             "if": {
+                              "sameStage": "inc.last"
+                             },
+                             "then": [
+                              {
+                               "mark": "inc.last2"
+                              }
+                             ]
+                            },
+                            {
+                             "mark": "inc.last"
+                            },
+                            {
+                             "sfx": "hop"
+                            },
+                            {
+                             "look": {
+                              "x": 6,
+                              "y": 13
+                             }
+                            },
+                            {
+                             "say": "",
+                             "text": "The kennel door is wide open. The kennel door is never open."
+                            },
+                            {
+                             "say": "",
+                             "text": "Something small and round goes past at great speed, wearing a flower pot."
+                            },
+                            {
+                             "toast": "The critters are out! Marnie is outside the kennel."
+                            }
+                           ],
+                           "else": [
+                            {
+                             "if": {
+                              "flag": [
+                               "chair.snooze"
+                              ],
+                              "not": [
+                               "quest.inc-larder.1"
+                              ]
+                             },
+                             "then": [
+                              {
+                               "set": {
+                                "quest.inc-larder.1": true,
+                                "inc.on": true,
+                                "inc.note": false,
+                                "inc.note2": false,
+                                "quest.inc-larder-note.1": false,
+                                "quest.inc-larder-note.2": false
+                               }
+                              },
+                              {
+                               "if": {
+                                "sameStage": "inc.last"
+                               },
+                               "then": [
+                                {
+                                 "mark": "inc.last2"
+                                }
+                               ]
+                              },
+                              {
+                               "mark": "inc.last"
+                              },
+                              {
+                               "say": "",
+                               "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+                              },
+                              {
+                               "look": {
+                                "x": 10,
+                                "y": 13
+                               }
+                              },
+                              {
+                               "toast": "Miss Pettifer, by the stores, would like a word."
+                              }
+                             ],
+                             "else": [
+                              {
+                               "if": {
+                                "flag": [
+                                 "chair.snooze",
+                                 "chair.mayor"
+                                ],
+                                "not": [
+                                 "quest.inc-spoon.1",
+                                 "kd.broken.clanghammer",
+                                 "kd.broken.puddlebrook"
+                                ]
+                               },
+                               "then": [
+                                {
+                                 "set": {
+                                  "quest.inc-spoon.1": true,
+                                  "inc.on": true,
+                                  "inc.note": false,
+                                  "inc.note2": false,
+                                  "quest.inc-spoon-note.1": false,
+                                  "quest.inc-spoon-note.2": false
+                                 }
+                                },
+                                {
+                                 "if": {
+                                  "sameStage": "inc.last"
+                                 },
+                                 "then": [
+                                  {
+                                   "mark": "inc.last2"
+                                  }
+                                 ]
+                                },
+                                {
+                                 "mark": "inc.last"
+                                },
+                                {
+                                 "sfx": "clank"
+                                },
+                                {
+                                 "look": {
+                                  "x": 16,
+                                  "y": 8
+                                 }
+                                },
+                                {
+                                 "say": "",
+                                 "text": "There's a row going on up on the headland. It seems to be about a spoon."
+                                },
+                                {
+                                 "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                                }
+                               ],
+                               "else": []
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
                       }
                      ]
                     }
@@ -132660,7 +133226,8 @@
                 {
                  "if": {
                   "flag": [
-                   "chair.marisol"
+                   "chair.marisol",
+                   "quest.inc-perrin-note.1"
                   ],
                   "not": [
                    "quest.inc-perrin.1"
@@ -132670,8 +133237,22 @@
                   {
                    "set": {
                     "quest.inc-perrin.1": true,
-                    "inc.on": true
+                    "inc.on": true,
+                    "inc.note": false,
+                    "inc.note2": false,
+                    "quest.inc-perrin-note.1": false,
+                    "quest.inc-perrin-note.2": false
                    }
+                  },
+                  {
+                   "if": {
+                    "sameStage": "inc.last"
+                   },
+                   "then": [
+                    {
+                     "mark": "inc.last2"
+                    }
+                   ]
                   },
                   {
                    "mark": "inc.last"
@@ -132704,7 +133285,8 @@
                   {
                    "if": {
                     "flag": [
-                     "hq.kennel1"
+                     "hq.kennel1",
+                     "quest.inc-escape-note.1"
                     ],
                     "not": [
                      "quest.inc-escape.1"
@@ -132714,8 +133296,22 @@
                     {
                      "set": {
                       "quest.inc-escape.1": true,
-                      "inc.on": true
+                      "inc.on": true,
+                      "inc.note": false,
+                      "inc.note2": false,
+                      "quest.inc-escape-note.1": false,
+                      "quest.inc-escape-note.2": false
                      }
+                    },
+                    {
+                     "if": {
+                      "sameStage": "inc.last"
+                     },
+                     "then": [
+                      {
+                       "mark": "inc.last2"
+                      }
+                     ]
                     },
                     {
                      "mark": "inc.last"
@@ -132745,7 +133341,8 @@
                     {
                      "if": {
                       "flag": [
-                       "chair.snooze"
+                       "chair.snooze",
+                       "quest.inc-larder-note.1"
                       ],
                       "not": [
                        "quest.inc-larder.1"
@@ -132755,8 +133352,22 @@
                       {
                        "set": {
                         "quest.inc-larder.1": true,
-                        "inc.on": true
+                        "inc.on": true,
+                        "inc.note": false,
+                        "inc.note2": false,
+                        "quest.inc-larder-note.1": false,
+                        "quest.inc-larder-note.2": false
                        }
+                      },
+                      {
+                       "if": {
+                        "sameStage": "inc.last"
+                       },
+                       "then": [
+                        {
+                         "mark": "inc.last2"
+                        }
+                       ]
                       },
                       {
                        "mark": "inc.last"
@@ -132780,7 +133391,8 @@
                        "if": {
                         "flag": [
                          "chair.snooze",
-                         "chair.mayor"
+                         "chair.mayor",
+                         "quest.inc-spoon-note.1"
                         ],
                         "not": [
                          "quest.inc-spoon.1",
@@ -132792,8 +133404,22 @@
                         {
                          "set": {
                           "quest.inc-spoon.1": true,
-                          "inc.on": true
+                          "inc.on": true,
+                          "inc.note": false,
+                          "inc.note2": false,
+                          "quest.inc-spoon-note.1": false,
+                          "quest.inc-spoon-note.2": false
                          }
+                        },
+                        {
+                         "if": {
+                          "sameStage": "inc.last"
+                         },
+                         "then": [
+                          {
+                           "mark": "inc.last2"
+                          }
+                         ]
                         },
                         {
                          "mark": "inc.last"
@@ -132815,7 +133441,230 @@
                          "toast": "Snooze and the Mayor have fallen out. Hear them both."
                         }
                        ],
-                       "else": []
+                       "else": [
+                        {
+                         "if": {
+                          "flag": [
+                           "chair.marisol"
+                          ],
+                          "not": [
+                           "quest.inc-perrin.1"
+                          ]
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "quest.inc-perrin.1": true,
+                            "inc.on": true,
+                            "inc.note": false,
+                            "inc.note2": false,
+                            "quest.inc-perrin-note.1": false,
+                            "quest.inc-perrin-note.2": false
+                           }
+                          },
+                          {
+                           "if": {
+                            "sameStage": "inc.last"
+                           },
+                           "then": [
+                            {
+                             "mark": "inc.last2"
+                            }
+                           ]
+                          },
+                          {
+                           "mark": "inc.last"
+                          },
+                          {
+                           "mood": "tension"
+                          },
+                          {
+                           "sfx": "wind"
+                          },
+                          {
+                           "say": "",
+                           "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
+                          },
+                          {
+                           "look": {
+                            "x": 6,
+                            "y": 7
+                           }
+                          },
+                          {
+                           "say": "",
+                           "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
+                          },
+                          {
+                           "toast": "Go down the trapdoor in the lamp room, to the cove."
+                          }
+                         ],
+                         "else": [
+                          {
+                           "if": {
+                            "flag": [
+                             "hq.kennel1"
+                            ],
+                            "not": [
+                             "quest.inc-escape.1"
+                            ]
+                           },
+                           "then": [
+                            {
+                             "set": {
+                              "quest.inc-escape.1": true,
+                              "inc.on": true,
+                              "inc.note": false,
+                              "inc.note2": false,
+                              "quest.inc-escape-note.1": false,
+                              "quest.inc-escape-note.2": false
+                             }
+                            },
+                            {
+                             "if": {
+                              "sameStage": "inc.last"
+                             },
+                             "then": [
+                              {
+                               "mark": "inc.last2"
+                              }
+                             ]
+                            },
+                            {
+                             "mark": "inc.last"
+                            },
+                            {
+                             "sfx": "hop"
+                            },
+                            {
+                             "look": {
+                              "x": 6,
+                              "y": 13
+                             }
+                            },
+                            {
+                             "say": "",
+                             "text": "The kennel door is wide open. The kennel door is never open."
+                            },
+                            {
+                             "say": "",
+                             "text": "Something small and round goes past at great speed, wearing a flower pot."
+                            },
+                            {
+                             "toast": "The critters are out! Marnie is outside the kennel."
+                            }
+                           ],
+                           "else": [
+                            {
+                             "if": {
+                              "flag": [
+                               "chair.snooze"
+                              ],
+                              "not": [
+                               "quest.inc-larder.1"
+                              ]
+                             },
+                             "then": [
+                              {
+                               "set": {
+                                "quest.inc-larder.1": true,
+                                "inc.on": true,
+                                "inc.note": false,
+                                "inc.note2": false,
+                                "quest.inc-larder-note.1": false,
+                                "quest.inc-larder-note.2": false
+                               }
+                              },
+                              {
+                               "if": {
+                                "sameStage": "inc.last"
+                               },
+                               "then": [
+                                {
+                                 "mark": "inc.last2"
+                                }
+                               ]
+                              },
+                              {
+                               "mark": "inc.last"
+                              },
+                              {
+                               "say": "",
+                               "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+                              },
+                              {
+                               "look": {
+                                "x": 10,
+                                "y": 13
+                               }
+                              },
+                              {
+                               "toast": "Miss Pettifer, by the stores, would like a word."
+                              }
+                             ],
+                             "else": [
+                              {
+                               "if": {
+                                "flag": [
+                                 "chair.snooze",
+                                 "chair.mayor"
+                                ],
+                                "not": [
+                                 "quest.inc-spoon.1",
+                                 "kd.broken.clanghammer",
+                                 "kd.broken.puddlebrook"
+                                ]
+                               },
+                               "then": [
+                                {
+                                 "set": {
+                                  "quest.inc-spoon.1": true,
+                                  "inc.on": true,
+                                  "inc.note": false,
+                                  "inc.note2": false,
+                                  "quest.inc-spoon-note.1": false,
+                                  "quest.inc-spoon-note.2": false
+                                 }
+                                },
+                                {
+                                 "if": {
+                                  "sameStage": "inc.last"
+                                 },
+                                 "then": [
+                                  {
+                                   "mark": "inc.last2"
+                                  }
+                                 ]
+                                },
+                                {
+                                 "mark": "inc.last"
+                                },
+                                {
+                                 "sfx": "clank"
+                                },
+                                {
+                                 "look": {
+                                  "x": 16,
+                                  "y": 8
+                                 }
+                                },
+                                {
+                                 "say": "",
+                                 "text": "There's a row going on up on the headland. It seems to be about a spoon."
+                                },
+                                {
+                                 "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                                }
+                               ],
+                               "else": []
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
                       }
                      ]
                     }
@@ -132896,7 +133745,8 @@
               {
                "if": {
                 "flag": [
-                 "hq.kennel1"
+                 "hq.kennel1",
+                 "quest.inc-escape-note.1"
                 ],
                 "not": [
                  "quest.inc-escape.1"
@@ -132906,8 +133756,22 @@
                 {
                  "set": {
                   "quest.inc-escape.1": true,
-                  "inc.on": true
+                  "inc.on": true,
+                  "inc.note": false,
+                  "inc.note2": false,
+                  "quest.inc-escape-note.1": false,
+                  "quest.inc-escape-note.2": false
                  }
+                },
+                {
+                 "if": {
+                  "sameStage": "inc.last"
+                 },
+                 "then": [
+                  {
+                   "mark": "inc.last2"
+                  }
+                 ]
                 },
                 {
                  "mark": "inc.last"
@@ -132937,7 +133801,8 @@
                 {
                  "if": {
                   "flag": [
-                   "chair.snooze"
+                   "chair.snooze",
+                   "quest.inc-larder-note.1"
                   ],
                   "not": [
                    "quest.inc-larder.1"
@@ -132947,8 +133812,22 @@
                   {
                    "set": {
                     "quest.inc-larder.1": true,
-                    "inc.on": true
+                    "inc.on": true,
+                    "inc.note": false,
+                    "inc.note2": false,
+                    "quest.inc-larder-note.1": false,
+                    "quest.inc-larder-note.2": false
                    }
+                  },
+                  {
+                   "if": {
+                    "sameStage": "inc.last"
+                   },
+                   "then": [
+                    {
+                     "mark": "inc.last2"
+                    }
+                   ]
                   },
                   {
                    "mark": "inc.last"
@@ -132972,7 +133851,8 @@
                    "if": {
                     "flag": [
                      "chair.snooze",
-                     "chair.mayor"
+                     "chair.mayor",
+                     "quest.inc-spoon-note.1"
                     ],
                     "not": [
                      "quest.inc-spoon.1",
@@ -132984,8 +133864,22 @@
                     {
                      "set": {
                       "quest.inc-spoon.1": true,
-                      "inc.on": true
+                      "inc.on": true,
+                      "inc.note": false,
+                      "inc.note2": false,
+                      "quest.inc-spoon-note.1": false,
+                      "quest.inc-spoon-note.2": false
                      }
+                    },
+                    {
+                     "if": {
+                      "sameStage": "inc.last"
+                     },
+                     "then": [
+                      {
+                       "mark": "inc.last2"
+                      }
+                     ]
                     },
                     {
                      "mark": "inc.last"
@@ -133007,7 +133901,170 @@
                      "toast": "Snooze and the Mayor have fallen out. Hear them both."
                     }
                    ],
-                   "else": []
+                   "else": [
+                    {
+                     "if": {
+                      "flag": [
+                       "hq.kennel1"
+                      ],
+                      "not": [
+                       "quest.inc-escape.1"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "quest.inc-escape.1": true,
+                        "inc.on": true,
+                        "inc.note": false,
+                        "inc.note2": false,
+                        "quest.inc-escape-note.1": false,
+                        "quest.inc-escape-note.2": false
+                       }
+                      },
+                      {
+                       "if": {
+                        "sameStage": "inc.last"
+                       },
+                       "then": [
+                        {
+                         "mark": "inc.last2"
+                        }
+                       ]
+                      },
+                      {
+                       "mark": "inc.last"
+                      },
+                      {
+                       "sfx": "hop"
+                      },
+                      {
+                       "look": {
+                        "x": 6,
+                        "y": 13
+                       }
+                      },
+                      {
+                       "say": "",
+                       "text": "The kennel door is wide open. The kennel door is never open."
+                      },
+                      {
+                       "say": "",
+                       "text": "Something small and round goes past at great speed, wearing a flower pot."
+                      },
+                      {
+                       "toast": "The critters are out! Marnie is outside the kennel."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": [
+                         "chair.snooze"
+                        ],
+                        "not": [
+                         "quest.inc-larder.1"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "quest.inc-larder.1": true,
+                          "inc.on": true,
+                          "inc.note": false,
+                          "inc.note2": false,
+                          "quest.inc-larder-note.1": false,
+                          "quest.inc-larder-note.2": false
+                         }
+                        },
+                        {
+                         "if": {
+                          "sameStage": "inc.last"
+                         },
+                         "then": [
+                          {
+                           "mark": "inc.last2"
+                          }
+                         ]
+                        },
+                        {
+                         "mark": "inc.last"
+                        },
+                        {
+                         "say": "",
+                         "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+                        },
+                        {
+                         "look": {
+                          "x": 10,
+                          "y": 13
+                         }
+                        },
+                        {
+                         "toast": "Miss Pettifer, by the stores, would like a word."
+                        }
+                       ],
+                       "else": [
+                        {
+                         "if": {
+                          "flag": [
+                           "chair.snooze",
+                           "chair.mayor"
+                          ],
+                          "not": [
+                           "quest.inc-spoon.1",
+                           "kd.broken.clanghammer",
+                           "kd.broken.puddlebrook"
+                          ]
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "quest.inc-spoon.1": true,
+                            "inc.on": true,
+                            "inc.note": false,
+                            "inc.note2": false,
+                            "quest.inc-spoon-note.1": false,
+                            "quest.inc-spoon-note.2": false
+                           }
+                          },
+                          {
+                           "if": {
+                            "sameStage": "inc.last"
+                           },
+                           "then": [
+                            {
+                             "mark": "inc.last2"
+                            }
+                           ]
+                          },
+                          {
+                           "mark": "inc.last"
+                          },
+                          {
+                           "sfx": "clank"
+                          },
+                          {
+                           "look": {
+                            "x": 16,
+                            "y": 8
+                           }
+                          },
+                          {
+                           "say": "",
+                           "text": "There's a row going on up on the headland. It seems to be about a spoon."
+                          },
+                          {
+                           "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                          }
+                         ],
+                         "else": []
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
                   }
                  ]
                 }
@@ -133022,6 +134079,1610 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "area": [
+    5,
+    5,
+    9,
+    10
+   ],
+   "when": {
+    "stage": [
+     "g51",
+     "g52",
+     "g62",
+     "g64"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger"
+    ],
+    "not": [
+     "inc.on",
+     "inc.note"
+    ]
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": [
+              {
+               "if": {
+                "sameStage": "inc.last"
+               },
+               "then": [],
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.marisol"
+                  ],
+                  "not": [
+                   "quest.inc-perrin.1",
+                   "inc.perrin.told"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "inc.perrin.told": true,
+                    "inc.note": true,
+                    "quest.inc-perrin-note.1": true
+                   }
+                  },
+                  {
+                   "if": {
+                    "flag": "hq.dock1"
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-perrin-note.2": true
+                     }
+                    }
+                   ]
+                  },
+                  {
+                   "say": "",
+                   "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                  },
+                  {
+                   "say": "",
+                   "text": "BIG STORM COMING. I HAVE THE WASHING IN. COME AND SEE THAT WE'RE ALL RIGHT, WHEN YOU CAN. NAN."
+                  },
+                  {
+                   "toast": "How to get home is on the Quests page. There's no hurry."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "hq.kennel1"
+                    ],
+                    "not": [
+                     "quest.inc-escape.1",
+                     "inc.escape.told"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "inc.escape.told": true,
+                      "inc.note": true,
+                      "quest.inc-escape-note.1": true
+                     }
+                    },
+                    {
+                     "if": {
+                      "flag": "hq.dock1"
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "quest.inc-escape-note.2": true
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "say": "",
+                     "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                    },
+                    {
+                     "say": "",
+                     "text": "THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN."
+                    },
+                    {
+                     "toast": "How to get home is on the Quests page. There's no hurry."
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": [
+                       "chair.snooze"
+                      ],
+                      "not": [
+                       "quest.inc-larder.1",
+                       "inc.larder.told"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "inc.larder.told": true,
+                        "inc.note": true,
+                        "quest.inc-larder-note.1": true
+                       }
+                      },
+                      {
+                       "if": {
+                        "flag": "hq.dock1"
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "quest.inc-larder-note.2": true
+                         }
+                        }
+                       ]
+                      },
+                      {
+                       "say": "",
+                       "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                      },
+                      {
+                       "say": "",
+                       "text": "SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN."
+                      },
+                      {
+                       "toast": "How to get home is on the Quests page. There's no hurry."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": [
+                         "chair.snooze",
+                         "chair.mayor"
+                        ],
+                        "not": [
+                         "quest.inc-spoon.1",
+                         "inc.spoon.told",
+                         "kd.broken.clanghammer",
+                         "kd.broken.puddlebrook"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "inc.spoon.told": true,
+                          "inc.note": true,
+                          "quest.inc-spoon-note.1": true
+                         }
+                        },
+                        {
+                         "if": {
+                          "flag": "hq.dock1"
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "quest.inc-spoon-note.2": true
+                           }
+                          }
+                         ]
+                        },
+                        {
+                         "say": "",
+                         "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                        },
+                        {
+                         "say": "",
+                         "text": "TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN."
+                        },
+                        {
+                         "toast": "How to get home is on the Quests page. There's no hurry."
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "area": [
+    14,
+    13,
+    18,
+    17
+   ],
+   "when": {
+    "stage": [
+     "g51",
+     "g52",
+     "g62",
+     "g64"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger"
+    ],
+    "not": [
+     "inc.on",
+     "inc.note"
+    ]
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": [
+              {
+               "if": {
+                "sameStage": "inc.last"
+               },
+               "then": [],
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.marisol"
+                  ],
+                  "not": [
+                   "quest.inc-perrin.1",
+                   "inc.perrin.told"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "inc.perrin.told": true,
+                    "inc.note": true,
+                    "quest.inc-perrin-note.1": true
+                   }
+                  },
+                  {
+                   "if": {
+                    "flag": "hq.dock1"
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-perrin-note.2": true
+                     }
+                    }
+                   ]
+                  },
+                  {
+                   "say": "",
+                   "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                  },
+                  {
+                   "say": "",
+                   "text": "BIG STORM COMING. I HAVE THE WASHING IN. COME AND SEE THAT WE'RE ALL RIGHT, WHEN YOU CAN. NAN."
+                  },
+                  {
+                   "toast": "How to get home is on the Quests page. There's no hurry."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "hq.kennel1"
+                    ],
+                    "not": [
+                     "quest.inc-escape.1",
+                     "inc.escape.told"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "inc.escape.told": true,
+                      "inc.note": true,
+                      "quest.inc-escape-note.1": true
+                     }
+                    },
+                    {
+                     "if": {
+                      "flag": "hq.dock1"
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "quest.inc-escape-note.2": true
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "say": "",
+                     "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                    },
+                    {
+                     "say": "",
+                     "text": "THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN."
+                    },
+                    {
+                     "toast": "How to get home is on the Quests page. There's no hurry."
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": [
+                       "chair.snooze"
+                      ],
+                      "not": [
+                       "quest.inc-larder.1",
+                       "inc.larder.told"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "inc.larder.told": true,
+                        "inc.note": true,
+                        "quest.inc-larder-note.1": true
+                       }
+                      },
+                      {
+                       "if": {
+                        "flag": "hq.dock1"
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "quest.inc-larder-note.2": true
+                         }
+                        }
+                       ]
+                      },
+                      {
+                       "say": "",
+                       "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                      },
+                      {
+                       "say": "",
+                       "text": "SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN."
+                      },
+                      {
+                       "toast": "How to get home is on the Quests page. There's no hurry."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": [
+                         "chair.snooze",
+                         "chair.mayor"
+                        ],
+                        "not": [
+                         "quest.inc-spoon.1",
+                         "inc.spoon.told",
+                         "kd.broken.clanghammer",
+                         "kd.broken.puddlebrook"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "inc.spoon.told": true,
+                          "inc.note": true,
+                          "quest.inc-spoon-note.1": true
+                         }
+                        },
+                        {
+                         "if": {
+                          "flag": "hq.dock1"
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "quest.inc-spoon-note.2": true
+                           }
+                          }
+                         ]
+                        },
+                        {
+                         "say": "",
+                         "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                        },
+                        {
+                         "say": "",
+                         "text": "TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN."
+                        },
+                        {
+                         "toast": "How to get home is on the Quests page. There's no hurry."
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-emberglen",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "flag": [
+     "inc.note",
+     "hq.dock1"
+    ],
+    "not": "inc.note2"
+   },
+   "do": [
+    {
+     "set": {
+      "inc.note2": true
+     }
+    },
+    {
+     "if": {
+      "flag": "quest.inc-perrin-note.1"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.inc-perrin-note.2": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "quest.inc-escape-note.1"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.inc-escape-note.2": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "quest.inc-larder-note.1"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.inc-larder-note.2": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "quest.inc-spoon-note.1"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.inc-spoon-note.2": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "area": [
+    9,
+    6,
+    20,
+    8
+   ],
+   "when": {
+    "stage": [
+     "g51",
+     "g52",
+     "g62",
+     "g64"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger"
+    ],
+    "not": [
+     "inc.on",
+     "inc.note"
+    ]
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": [
+              {
+               "if": {
+                "sameStage": "inc.last"
+               },
+               "then": [],
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.marisol"
+                  ],
+                  "not": [
+                   "quest.inc-perrin.1",
+                   "inc.perrin.told"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "inc.perrin.told": true,
+                    "inc.note": true,
+                    "quest.inc-perrin-note.1": true
+                   }
+                  },
+                  {
+                   "if": {
+                    "flag": "hq.dock1"
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-perrin-note.2": true
+                     }
+                    }
+                   ]
+                  },
+                  {
+                   "say": "",
+                   "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                  },
+                  {
+                   "say": "",
+                   "text": "BIG STORM COMING. I HAVE THE WASHING IN. COME AND SEE THAT WE'RE ALL RIGHT, WHEN YOU CAN. NAN."
+                  },
+                  {
+                   "toast": "How to get home is on the Quests page. There's no hurry."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "hq.kennel1"
+                    ],
+                    "not": [
+                     "quest.inc-escape.1",
+                     "inc.escape.told"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "inc.escape.told": true,
+                      "inc.note": true,
+                      "quest.inc-escape-note.1": true
+                     }
+                    },
+                    {
+                     "if": {
+                      "flag": "hq.dock1"
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "quest.inc-escape-note.2": true
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "say": "",
+                     "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                    },
+                    {
+                     "say": "",
+                     "text": "THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN."
+                    },
+                    {
+                     "toast": "How to get home is on the Quests page. There's no hurry."
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": [
+                       "chair.snooze"
+                      ],
+                      "not": [
+                       "quest.inc-larder.1",
+                       "inc.larder.told"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "inc.larder.told": true,
+                        "inc.note": true,
+                        "quest.inc-larder-note.1": true
+                       }
+                      },
+                      {
+                       "if": {
+                        "flag": "hq.dock1"
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "quest.inc-larder-note.2": true
+                         }
+                        }
+                       ]
+                      },
+                      {
+                       "say": "",
+                       "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                      },
+                      {
+                       "say": "",
+                       "text": "SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN."
+                      },
+                      {
+                       "toast": "How to get home is on the Quests page. There's no hurry."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": [
+                         "chair.snooze",
+                         "chair.mayor"
+                        ],
+                        "not": [
+                         "quest.inc-spoon.1",
+                         "inc.spoon.told",
+                         "kd.broken.clanghammer",
+                         "kd.broken.puddlebrook"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "inc.spoon.told": true,
+                          "inc.note": true,
+                          "quest.inc-spoon-note.1": true
+                         }
+                        },
+                        {
+                         "if": {
+                          "flag": "hq.dock1"
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "quest.inc-spoon-note.2": true
+                           }
+                          }
+                         ]
+                        },
+                        {
+                         "say": "",
+                         "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                        },
+                        {
+                         "say": "",
+                         "text": "TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN."
+                        },
+                        {
+                         "toast": "How to get home is on the Quests page. There's no hurry."
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "area": [
+    11,
+    14,
+    18,
+    17
+   ],
+   "when": {
+    "stage": [
+     "g51",
+     "g52",
+     "g62",
+     "g64"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger"
+    ],
+    "not": [
+     "inc.on",
+     "inc.note"
+    ]
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": [
+              {
+               "if": {
+                "sameStage": "inc.last"
+               },
+               "then": [],
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.marisol"
+                  ],
+                  "not": [
+                   "quest.inc-perrin.1",
+                   "inc.perrin.told"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "inc.perrin.told": true,
+                    "inc.note": true,
+                    "quest.inc-perrin-note.1": true
+                   }
+                  },
+                  {
+                   "if": {
+                    "flag": "hq.dock1"
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-perrin-note.2": true
+                     }
+                    }
+                   ]
+                  },
+                  {
+                   "say": "",
+                   "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                  },
+                  {
+                   "say": "",
+                   "text": "BIG STORM COMING. I HAVE THE WASHING IN. COME AND SEE THAT WE'RE ALL RIGHT, WHEN YOU CAN. NAN."
+                  },
+                  {
+                   "toast": "How to get home is on the Quests page. There's no hurry."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "hq.kennel1"
+                    ],
+                    "not": [
+                     "quest.inc-escape.1",
+                     "inc.escape.told"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "inc.escape.told": true,
+                      "inc.note": true,
+                      "quest.inc-escape-note.1": true
+                     }
+                    },
+                    {
+                     "if": {
+                      "flag": "hq.dock1"
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "quest.inc-escape-note.2": true
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "say": "",
+                     "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                    },
+                    {
+                     "say": "",
+                     "text": "THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN."
+                    },
+                    {
+                     "toast": "How to get home is on the Quests page. There's no hurry."
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": [
+                       "chair.snooze"
+                      ],
+                      "not": [
+                       "quest.inc-larder.1",
+                       "inc.larder.told"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "inc.larder.told": true,
+                        "inc.note": true,
+                        "quest.inc-larder-note.1": true
+                       }
+                      },
+                      {
+                       "if": {
+                        "flag": "hq.dock1"
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "quest.inc-larder-note.2": true
+                         }
+                        }
+                       ]
+                      },
+                      {
+                       "say": "",
+                       "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                      },
+                      {
+                       "say": "",
+                       "text": "SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN."
+                      },
+                      {
+                       "toast": "How to get home is on the Quests page. There's no hurry."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": [
+                         "chair.snooze",
+                         "chair.mayor"
+                        ],
+                        "not": [
+                         "quest.inc-spoon.1",
+                         "inc.spoon.told",
+                         "kd.broken.clanghammer",
+                         "kd.broken.puddlebrook"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "inc.spoon.told": true,
+                          "inc.note": true,
+                          "quest.inc-spoon-note.1": true
+                         }
+                        },
+                        {
+                         "if": {
+                          "flag": "hq.dock1"
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "quest.inc-spoon-note.2": true
+                           }
+                          }
+                         ]
+                        },
+                        {
+                         "say": "",
+                         "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                        },
+                        {
+                         "say": "",
+                         "text": "TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN."
+                        },
+                        {
+                         "toast": "How to get home is on the Quests page. There's no hurry."
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-sunmarch",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "flag": [
+     "inc.note",
+     "hq.dock1"
+    ],
+    "not": "inc.note2"
+   },
+   "do": [
+    {
+     "set": {
+      "inc.note2": true
+     }
+    },
+    {
+     "if": {
+      "flag": "quest.inc-perrin-note.1"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.inc-perrin-note.2": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "quest.inc-escape-note.1"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.inc-escape-note.2": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "quest.inc-larder-note.1"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.inc-larder-note.2": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "quest.inc-spoon-note.1"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.inc-spoon-note.2": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "area": [
+    13,
+    8,
+    16,
+    14
+   ],
+   "when": {
+    "stage": [
+     "g51",
+     "g52",
+     "g62",
+     "g64"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger"
+    ],
+    "not": [
+     "inc.on",
+     "inc.note"
+    ]
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": [
+              {
+               "if": {
+                "sameStage": "inc.last"
+               },
+               "then": [],
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.marisol"
+                  ],
+                  "not": [
+                   "quest.inc-perrin.1",
+                   "inc.perrin.told"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "inc.perrin.told": true,
+                    "inc.note": true,
+                    "quest.inc-perrin-note.1": true
+                   }
+                  },
+                  {
+                   "if": {
+                    "flag": "hq.dock1"
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-perrin-note.2": true
+                     }
+                    }
+                   ]
+                  },
+                  {
+                   "say": "",
+                   "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                  },
+                  {
+                   "say": "",
+                   "text": "BIG STORM COMING. I HAVE THE WASHING IN. COME AND SEE THAT WE'RE ALL RIGHT, WHEN YOU CAN. NAN."
+                  },
+                  {
+                   "toast": "How to get home is on the Quests page. There's no hurry."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "hq.kennel1"
+                    ],
+                    "not": [
+                     "quest.inc-escape.1",
+                     "inc.escape.told"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "inc.escape.told": true,
+                      "inc.note": true,
+                      "quest.inc-escape-note.1": true
+                     }
+                    },
+                    {
+                     "if": {
+                      "flag": "hq.dock1"
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "quest.inc-escape-note.2": true
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "say": "",
+                     "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                    },
+                    {
+                     "say": "",
+                     "text": "THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN."
+                    },
+                    {
+                     "toast": "How to get home is on the Quests page. There's no hurry."
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": [
+                       "chair.snooze"
+                      ],
+                      "not": [
+                       "quest.inc-larder.1",
+                       "inc.larder.told"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "inc.larder.told": true,
+                        "inc.note": true,
+                        "quest.inc-larder-note.1": true
+                       }
+                      },
+                      {
+                       "if": {
+                        "flag": "hq.dock1"
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "quest.inc-larder-note.2": true
+                         }
+                        }
+                       ]
+                      },
+                      {
+                       "say": "",
+                       "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                      },
+                      {
+                       "say": "",
+                       "text": "SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN."
+                      },
+                      {
+                       "toast": "How to get home is on the Quests page. There's no hurry."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": [
+                         "chair.snooze",
+                         "chair.mayor"
+                        ],
+                        "not": [
+                         "quest.inc-spoon.1",
+                         "inc.spoon.told",
+                         "kd.broken.clanghammer",
+                         "kd.broken.puddlebrook"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "inc.spoon.told": true,
+                          "inc.note": true,
+                          "quest.inc-spoon-note.1": true
+                         }
+                        },
+                        {
+                         "if": {
+                          "flag": "hq.dock1"
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "quest.inc-spoon-note.2": true
+                           }
+                          }
+                         ]
+                        },
+                        {
+                         "say": "",
+                         "text": "A gull lands on Lee's hat, coughs politely, and holds out a note."
+                        },
+                        {
+                         "say": "",
+                         "text": "TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN."
+                        },
+                        {
+                         "toast": "How to get home is on the Quests page. There's no hurry."
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-frostmoor",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "flag": [
+     "inc.note",
+     "hq.dock1"
+    ],
+    "not": "inc.note2"
+   },
+   "do": [
+    {
+     "set": {
+      "inc.note2": true
+     }
+    },
+    {
+     "if": {
+      "flag": "quest.inc-perrin-note.1"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.inc-perrin-note.2": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "quest.inc-escape-note.1"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.inc-escape-note.2": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "quest.inc-larder-note.1"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.inc-larder-note.2": true
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "quest.inc-spoon-note.1"
+     },
+     "then": [
+      {
+       "set": {
+        "quest.inc-spoon-note.2": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g70",
+     "g71",
+     "g72",
+     "g73",
+     "g74",
+     "g75",
+     "g76",
+     "g77",
+     "g78",
+     "g79",
+     "g80",
+     "g81",
+     "g82",
+     "g83",
+     "g84",
+     "g85",
+     "g86",
+     "g87",
+     "g88",
+     "g89",
+     "g90",
+     "g91",
+     "g92",
+     "g93",
+     "g94",
+     "g95",
+     "g96",
+     "g97",
+     "g98",
+     "g99",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "inc.note"
+   },
+   "do": [
+    {
+     "set": {
+      "inc.note": false,
+      "inc.note2": false,
+      "quest.inc-perrin-note.1": false,
+      "quest.inc-perrin-note.2": false,
+      "quest.inc-escape-note.1": false,
+      "quest.inc-escape-note.2": false,
+      "quest.inc-larder-note.1": false,
+      "quest.inc-larder-note.2": false,
+      "quest.inc-spoon-note.1": false,
+      "quest.inc-spoon-note.2": false
+     }
     }
    ]
   },

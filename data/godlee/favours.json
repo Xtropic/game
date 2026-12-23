@@ -1186,5 +1186,41 @@
    "Snooze and the Mayor want Lee to settle it. Talk to either of them again. You can ask them more first."
   ],
   "city": true
+ },
+ "inc-spoon-note": {
+  "name": "A note from Nan",
+  "where": "The old lighthouse",
+  "city": true,
+  "steps": [
+   "Something's up at the lighthouse. The story will bring you home by and by. To go sooner, build Ami's dock in Nan's ledger, and her boat will fetch you.",
+   "Something's up at the lighthouse. Captain Ami's boat will take you home. It's waiting where you first came into each big town. There's no hurry."
+  ]
+ },
+ "inc-larder-note": {
+  "name": "A note from Nan",
+  "where": "The old lighthouse",
+  "city": true,
+  "steps": [
+   "Something's up at the lighthouse. The story will bring you home by and by. To go sooner, build Ami's dock in Nan's ledger, and her boat will fetch you.",
+   "Something's up at the lighthouse. Captain Ami's boat will take you home. It's waiting where you first came into each big town. There's no hurry."
+  ]
+ },
+ "inc-escape-note": {
+  "name": "A note from Nan",
+  "where": "The old lighthouse",
+  "city": true,
+  "steps": [
+   "Something's up at the lighthouse. The story will bring you home by and by. To go sooner, build Ami's dock in Nan's ledger, and her boat will fetch you.",
+   "Something's up at the lighthouse. Captain Ami's boat will take you home. It's waiting where you first came into each big town. There's no hurry."
+  ]
+ },
+ "inc-perrin-note": {
+  "name": "A note from Nan",
+  "where": "The old lighthouse",
+  "city": true,
+  "steps": [
+   "Something's up at the lighthouse. The story will bring you home by and by. To go sooner, build Ami's dock in Nan's ledger, and her boat will fetch you.",
+   "Something's up at the lighthouse. Captain Ami's boat will take you home. It's waiting where you first came into each big town. There's no hurry."
+  ]
  }
 }

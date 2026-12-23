@@ -15,6 +15,12 @@ LH, LAMP, COVE = "gl-lighthouse", "gl-lamproom", "gl-hq-cove"
 OPEN, LATE = {"stage": hq.HQ_STAGES}, {"stage": hq.stages(100, 110)}
 WINDOW = hq.stages(36, 69)          # when they may start
 AFTER = ["g110"]                    # and, once everything is over, the ones nobody has met yet
+# Away from home, a gull brings a note from Nan that something is up (nudge(), below): only in the quiet stretches of the story, and in the
+# middle of a town, away from where its scenes happen.
+QUIET = ["g51", "g52", "g62", "g64"]
+NOTES = dict(perrin="BIG STORM COMING. I HAVE THE WASHING IN. COME AND SEE THAT WE'RE ALL RIGHT, WHEN YOU CAN. NAN.", escape="THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN.",
+             larder="SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN.", spoon="TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN.")
+TOWNS = {"gl-emberglen": [[5, 5, 9, 10], [14, 13, 18, 17]], "gl-sunmarch": [[9, 6, 20, 8], [11, 14, 18, 17]], "gl-frostmoor": [[13, 8, 16, 14]]}
 BATTLE = "public-godlee/battle/gl-"
 FOLK = {}
 
@@ -27,26 +33,41 @@ class Incidents:
     def begin(I, id, name, steps, scene, needs=(), late=True, where="The old lighthouse", block=()):
         """scene: what happens as it starts. steps: what the notebook says to do. needs: flags that must be on."""
         sett = I.G["sett"]; I.favours[f"inc-{id}"] = dict(name=name, where=where, steps=steps, city=True)
-        I.all.append((id, needs, late, block, [sett(**{f"quest.inc-{id}.1": True, "inc.on": True}), {"mark": "inc.last"}, *scene]))
+        I.all.append((id, needs, late, block, [sett(**{f"quest.inc-{id}.1": True, "inc.on": True, "inc.note": False, "inc.note2": False, f"quest.inc-{id}-note.1": False, f"quest.inc-{id}-note.2": False}), I.G["iff"]({"sameStage": "inc.last"}, [{"mark": "inc.last2"}]), {"mark": "inc.last"}, *scene]))
     def end(I, id, chose): return [I.G["sett"](**{f"inc.{id}": chose, f"inc.{id}.{chose}": True, f"quest.inc-{id}.end": True, "inc.on": False}), {"mark": f"inc.{id}.at"}, I.G["iff"]({"stage": WINDOW}, [I.G["sett"](**{f"inc.{id}.before": True})])]
     def finish(I):
         for a in I.C.actors: assert not a["id"].startswith("inc-") or a["look"] == "glint" or a["look"] in FOLK, (a["id"], a["look"])
         iff, sett = I.G["iff"], I.G["sett"]; ids = lambda late: [x for x in I.all if x[2] or not late]
         def first(late):
             out = []
-            for id, needs, _l, block, do in reversed(ids(late)): out = [iff({**({"flag": list(needs)} if needs else {}), "not": [f"quest.inc-{id}.1", *block]}, do, out)]
+            for told in (False, True):  # what Nan has written to him about comes first
+                for id, needs, _l, block, do in reversed(ids(late)): needs = (*needs, *([f"quest.inc-{id}-note.1"] if told else [])); out = [iff({**({"flag": list(needs)} if needs else {}), "not": [f"quest.inc-{id}.1", *block]}, do, out)]
             return out
         free = lambda do: [iff({"eq": {"kd.own.yak-pass": "lee"}, "not": "riftScene.cloudspire"}, [], do)]
         for r in ("clanghammer", "emberglen", "sunmarch", "cloudspire"): free = (lambda f, r: lambda do: [iff({"flag": f"kd.broken.{r}", "not": f"amends.{r}.1"}, [], f(do))])(free, r)
         zone = lambda stages, do, *flags: I.G["zones"].append({"map": LH, "area": [15, 10, 17, 15], "when": {"stage": stages, "flag": ["chair.nan", "tut.ledger", *flags], "not": "inc.on"}, "do": do})
         spaced = lambda: free([iff({"sameStage": "inc.last"}, [], first(False))])
-        zone(["g36"], spaced(), "riftScene.clanghammer"); zone(["g60"], spaced(), "riftScene.emberglen")
+        zone(["g36"], spaced(), "riftScene.clanghammer"); zone(["g60"], free([iff({"sameStage": "inc.last2"}, [], first(False))]), "riftScene.emberglen")  # the story brings him home only this once: two may happen, one after the other
         zone([s for s in WINDOW if s not in ("g36", "g60")], spaced()); zone(AFTER, free(first(True)))
+        I.nudge(free)
         for id, *_ in I.all:  # "later" is the first stage after it ended (or, once everything is over, the next time Lee is home)
             on = [sett(**{f"inc.{id}.later": True})]
             I.G["zones"].append({"map": LH, "area": [0, 0, 200, 200], "when": {"stage": hq.HQ_STAGES, "flag": f"quest.inc-{id}.end", "not": f"inc.{id}.later"}, "do": [iff({"sameStage": f"inc.{id}.at"}, [iff({"stage": AFTER}, on)], on)]})
         p = os.path.join(cities.DATA, "godlee", "favours.json"); d = json.load(open(p)); d.update(I.favours)
         with open(p, "w") as f: json.dump(d, f, indent=1); f.write("\n")
+    def nudge(I, free):
+        """A gull with a note from Nan, once for each incident, one at a time, and how to get home on the Quests page: by Ami's boat, or until there's a dock, how to get one."""
+        iff, sett, n, toast = (I.G[k] for k in ("iff", "sett", "n", "toast")); out = []; zones = I.G["zones"]
+        for id, needs, _l, block, _do in reversed(I.all):
+            q = f"quest.inc-{id}-note"; out = [iff({**({"flag": list(needs)} if needs else {}), "not": [f"quest.inc-{id}.1", f"inc.{id}.told", *block]}, [sett(**{f"inc.{id}.told": True, "inc.note": True, f"{q}.1": True}), iff({"flag": "hq.dock1"}, [sett(**{f"{q}.2": True})]),
+                n("A gull lands on Lee's hat, coughs politely, and holds out a note."), n(NOTES[id]), toast("How to get home is on the Quests page. There's no hurry.")], out)]
+            I.favours[f"inc-{id}-note"] = dict(name="A note from Nan", where=I.favours[f"inc-{id}"]["where"], city=True, steps=["Something's up at the lighthouse. The story will bring you home by and by. To go sooner, build Ami's dock in Nan's ledger, and her boat will fetch you.",
+                "Something's up at the lighthouse. Captain Ami's boat will take you home. It's waiting where you first came into each big town. There's no hurry."])
+        for m, areas in TOWNS.items():  # where the story takes him
+            for area in areas: zones.append({"map": m, "area": area, "when": {"stage": QUIET, "flag": ["chair.nan", "tut.ledger"], "not": ["inc.on", "inc.note"]}, "do": free([iff({"sameStage": "inc.last"}, [], out)])})
+            zones.append({"map": m, "area": [0, 0, 200, 200], "when": {"flag": ["inc.note", "hq.dock1"], "not": "inc.note2"}, "do": [sett(**{"inc.note2": True}), *[iff({"flag": f"quest.inc-{id}-note.1"}, [sett(**{f"quest.inc-{id}-note.2": True})]) for id, *_ in I.all]]})
+        # from visiting day on, an old note is put away
+        zones.append({"map": LH, "area": [0, 0, 200, 200], "when": {"stage": hq.stages(70, 110), "flag": "inc.note"}, "do": [sett(**{"inc.note": False, "inc.note2": False, **{f"quest.inc-{id}-note.{k}": False for id, *_ in I.all for k in (1, 2)}})]})
 
 
 FOLK.update({"inc-perrin-grey": dict(of="ch-boy", faded=.92), "inc-perrin": dict(of="ch-boy", hue=-130, light=1.08), "inc-hobday": dict(of="mw-twig", hue=175), "inc-reddaway": dict(of="mw-nutter", hue=-60), "inc-yellowdoor": dict(made="yellowdoor", h=.8), "inc-bottle": dict(made="bottle", h=.55)})
