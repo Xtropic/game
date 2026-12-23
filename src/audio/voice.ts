@@ -44,12 +44,15 @@ export class Voices {
     }).catch(() => { if (this.packData.get(p) === got) this.packData.delete(p); });
   }
 
-  has(who: string, text: string): boolean { return lineHash(who, text) in this.index; }
+  /** The name a line was recorded under. The story data calls the narrator "" and so do the recordings; the game calls them "narrator". */
+  private key(who: string, text: string): string { const h = lineHash(who, text); return who === "narrator" && !(h in this.index) ? lineHash("", text) : h; }
+
+  has(who: string, text: string): boolean { return this.key(who, text) in this.index; }
 
   /** Starts a line. Returns true if a recording exists for it. */
   play(who: string, text: string): boolean {
     this.stop();
-    const h = lineHash(who, text), env = this.index[h];
+    const h = this.key(who, text), env = this.index[h];
     if (env === undefined || this.muted || this.volume <= 0) return false;
     if (this.packs?.[h]) {
       const audio = this.speaker(new Audio());

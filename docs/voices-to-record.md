@@ -1,7 +1,7 @@
 # Voices still to record
 
 Made by `tools/godlee/vochanges.py 25bef7d2`: lines added or changed since the voices were recorded from `25bef7d2`.
-10 to record, 0 no longer used, 1907 in all.
+36 to record, 0 no longer used, 1907 in all.
 
 ## To record
 
@@ -15,6 +15,32 @@ Made by `tools/godlee/vochanges.py 25bef7d2`: lines added or changed since the v
 - **narrator**: An army battle: the council and all their friends hold the bridges, so that Lee can get to the keep.
 - **narrator**: The guards break, and scatter away into the grey. The way to the keep is clear.
 - **narrator**: The council gives ground, one step at a time, and draws every last guard after it, right back over the bridge. Nobody at all is left by the keep door.
+- **mum**: Rest, Lee.
+- **dad**: Back to sleep, champ.
+- **marisol**: The sea's that way, mate. Probably.
+- **mum**: Eat something green. I'll know if you don't.
+- **dad**: Any giant eggs up there? Asking for a friend. The friend is me.
+- **jude**: I say, Lee! The sparkly light! On my head, pronto!
+- **grandad**: Lee! That's my cap you've got. Suits you better than it ever suited me.
+- **grandad**: Did I tell you about the fourteenth hole?
+- **granny**: Has he told you about the hole in one? Course he has.
+- **jude**: I say, Lee! BAP BANAP! Tally-ho!
+- **dad**: Is it ready? Is it ready yet?
+- **mum**: Stand back, everyone. Give it room.
+- **jude**: Good heavens! Why is it cracking, old chap?
+- **granny**: Oh, look at it glow.
+- **grandad**: Reminds me of a golf ball. A very big golf ball.
+- **mum**: There's my hero. Wipe your feet. Small print: heroes still wipe their feet.
+- **dad**: Best. Year. EVER.
+- **dad**: ...That was the well. New wells make noises.
+- **jude**: Lee, old chap! The sparkles! On CHARLEE, pronto!
+- **grandad**: Lee! Did I ever tell you about my hole in one?
+- **granny**: Yes, love. Every Sunday.
+- **granny**: Come round for dinner. Bring the dog. Bring the whole council, I've done enough potatoes for an army.
+- **marisol**: Ship's ready whenever you are, mate. Wherever you're headed, I'll find the way. Probably.
+- **marisol**: Righto. No worries. I'll be here. Probably.
+- **marisol**: Take your time, mate. The sea's not going anywhere.
+- **jude**: Encore, old chap! ENCORE!
 
 ## No longer used
 

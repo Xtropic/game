@@ -70,3 +70,18 @@ describe("packed voices don't pile up in memory", () => {
     } finally { globalThis.fetch = real.fetch; globalThis.Audio = real.Audio; URL.createObjectURL = real.make; URL.revokeObjectURL = real.drop; }
   });
 });
+
+describe("the narrator is heard", () => {
+  it("finds a narrator line under the empty name the story and its recordings use", async () => {
+    const real = { fetch: globalThis.fetch, Audio: globalThis.Audio }, index = { [lineHash("", "The lamp turns.")]: "1", [lineHash("mum", "Rest, Lee.")]: "1" };
+    globalThis.fetch = (async (u: string) => ({ ok: u.endsWith("index.json"), json: async () => index })) as never;
+    globalThis.Audio = class { src = ""; volume = 1; play() { return Promise.resolve(); } pause() { /* silent */ } } as never;
+    try {
+      const v = new Voices(); await v.load();
+      expect(v.has("narrator", "The lamp turns.")).toBe(true); expect(v.play("narrator", "The lamp turns.")).toBe(true);
+      expect(v.play("mum", "Rest, Lee.")).toBe(true);
+      expect(v.play("narrator", "Rest, Lee.")).toBe(false); expect(v.play("wren", "The lamp turns.")).toBe(false);
+      v.stop();
+    } finally { globalThis.fetch = real.fetch; globalThis.Audio = real.Audio; }
+  });
+});
