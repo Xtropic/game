@@ -354,7 +354,7 @@ def add(G):
         actor("sm-jugs2", SM, 18, 10, "sm-jars", [iff({"flag": "glQanat"}, [n("Somebody has filled every jug, and then the bucket, and then a hat.")], [n("Seven empty jugs. The last one has a note on it: BACK IN A MINUTE. It's very faded.")])], {"stage": SUN}, "Water jugs"),
         actor("sm-road1", SM, 5, 8, "sm-camel4", [n("The camel looks at Lee as if he's late.")], None, "A camel having a sit"),
         actor("sm-road2", SM, 8, 17, "sm-camel2", [n("This camel has eaten somebody's shopping list. It looks as if it's still reading it.")], None, "A thoughtful camel"),
-        actor("sm-road3", SM, 6, 12, "sm-woman3", [iff({"flag": "glQanat"}, [say("sunfolk", "You've come on a good day. You've come on the BEST day.")], [say("sunfolk", "Mind the sand. It gets in your shoes. Then it gets in your bed. Then it IS your bed.")])], None, "A Sunmarcher"),
+        actor("sm-road3", SM, 6, 11, "sm-woman3", [iff({"flag": "glQanat"}, [say("sunfolk", "You've come on a good day. You've come on the BEST day.")], [say("sunfolk", "Mind the sand. It gets in your shoes. Then it gets in your bed. Then it IS your bed.")])], None, "A Sunmarcher"),
         actor("qn1", QN, 12, 2, "scout", [n("He's got three aces. There are only four in the pack, and his friend has got two of them.")], {"stage": "g61"}, "A grey trooper"),
         actor("qn3", QN, 14, 4, "scout", [n("He's got two aces as well. Something funny is going on in this game.")], {"stage": "g61"}, "A grey trooper"),
         actor("qn2", QN, 14, 2, "grit", [], {"stage": "g61"}, "Corporal Grit"),
@@ -384,7 +384,7 @@ def add(G):
         {"map": FM, "at": [5, 5], "do": [run("gerDoors")]},
         {"map": FM, "at": [11, 4], "do": [run("gerDoors")]},
         {"map": FM, "at": [19, 5], "do": [run("gerDoors")]},
-        {"map": FM, "at": [6, 12], "do": [run("gerDoors")]},
+        {"map": FM, "at": [6, 12], "when": {"stage": "g64", "flag": "glOyun", "not": "glNorth"}, "do": [run("gerDoors")]},
         {"map": FM, "at": [23, 11], "do": [run("gerDoors")]},
     ])
     G["looks"].extend([

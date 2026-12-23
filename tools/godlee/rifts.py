@@ -176,7 +176,7 @@ def add(G):
         return actor(f"norbu-{beside}", m, x, y, "norbu", [n("Norbu chews thoughtfully.")], when, "Norbu")
     for key in LANDS:
         who, look, name, at, _ = LEADER[key]
-        when = {"stage": win[key], "not": f"riftScene.{key}"}
+        when = {"stage": win[key], "not": [f"riftScene.{key}", f"kd.broken.{key}"]}  # once they have fallen out, he comes to make amends instead
         if key == "cloudspire": when["eq"] = {"kd.own.yak-pass": "lee"}
         actors.append(actor(f"rift-{who}", LH, at[0], at[1], look, [run(scene[key])], when, name))
         if key == "cloudspire": actors.append(norbu(f"rift-{who}", LH, at[0] + 1, at[1], when))
@@ -240,7 +240,7 @@ def add(G):
     for key in LANDS:
         who, look, name, lh, camp = LEADER[key]
         for i, (m, _, st, extra) in enumerate(WINDOWS, 1):
-            at = lh if m == LH else camp
+            at = {"sunmarch": (8, 11), "emberglen": (6, 11)}.get(key, lh) if m == LH else camp  # clear of one another, and of Farrokh on visiting day
             S[f"amends.{key}.{i}"] = took(key, chance(key, i, True), chance(key, i, False))
             when = {"stage": st, "flag": [f"kd.broken.{key}"], "not": [f"amends.{key}.{i}"]}
             if "flag" in extra: when["flag"].append(extra["flag"].format(k=key))

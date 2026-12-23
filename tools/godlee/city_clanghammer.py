@@ -16,7 +16,7 @@ FOLK = {k.replace("_", "-"): v for k, v in dict(
     ch_tea=dict(of="hettymum", hue=150), ch_baker=dict(of="rc-bramble", hue=20), ch_clock=dict(of="rc-lhamo", hue=190), ch_clockgirl=dict(of="hetty", hue=170, skin=250), ch_bath=dict(of="bolli", hue=170), ch_organ=dict(of="bertram", hue=170, light=1.05),
     ch_shopper=dict(of="rc-peg", hue=140), ch_nut=dict(of="fisher", hue=170), ch_twin1=dict(of="kid", hue=290, head=.42), ch_twin2=dict(of="kid", hue=200, head=.42, h=1.05), ch_plumber=dict(of="rc-moss", hue=170, head=.27, skin=228), ch_gran=dict(of="rc-hesketh", hue=-60),
     ch_wash=dict(of="rc-sigga", hue=180), ch_teacher=dict(of="doldrum", hue=200), ch_boy=dict(of="rc-bjarki", hue=150, h=1.35), ch_girl=dict(of="rc-beachkid", hue=110, h=1.2), ch_inn=dict(of="rc-crumb", hue=110), ch_pigeon=dict(of="rc-kaveh", hue=-60, light=1.1), ch_gran2=dict(of="oyun", hue=130), ch_liftman=dict(of="rc-clem", hue=80, light=.9),
-    ch_wick=dict(of="rc-fenwick", tint="4c78a8", hue=150, head=.30, skin=215, battle=True), ch_hob=dict(of="rc-gale", hue=100, light=1.05, battle=True), ch_curator=dict(of="tansy", hue=60, tint="b89a6a"), ch_miner=dict(of="rc-yangchen", hue=100), ch_mush=dict(of="rc-saran", hue=0, tint="8a9a62", head=.36), ch_dot=dict(of="rc-flick", hue=230, h=1.35), ch_digger=dict(of="rc-pike", hue=170, light=.8),
+    ch_wick=dict(of="rc-fenwick", tint="4c78a8", hue=150, head=.30, skin=215, battle=True), ch_hob=dict(of="rc-gale", hue=100, light=1.05, battle=True), ch_curator=dict(of="tansy", hue=60, tint="b89a6a"), ch_miner=dict(of="rc-yangchen", hue=100), ch_mush=dict(of="rc-saran", hue=0, tint="8a9a62", head=.36), ch_dot=dict(of="rc-flick", hue=230, h=1.35), ch_digger=dict(of="rc-pike", hue=170, light=.8, head=.26),
     ch_hen=dict(made="hen", h=.72), ch_nest=dict(made="nest", h=1.15), ch_chick=dict(made="chick", h=.42), ch_trolley=dict(made="trolley", h=1.25), ch_chest=dict(made="chest", h=.95)).items()}
 
 
@@ -101,7 +101,7 @@ def ways(C):
     """The gates from the old town. Top town: tunnels in its east and west walls, below the road, a stair in its south wall. Lower Works: both ends of the canal,
     and a stone walk over the lock gate, so both banks can be walked."""
     C.patch(CH, {**{(x, y): "cobble" for x in (1, 30) for y in (14, 15)}, **{(x, y): "exit" for x in (0, 31) for y in (14, 15)},
-                 (9, 20): "steps", (10, 20): "steps", (9, 21): "exit", (10, 21): "exit"})
+                 (9, 20): "steps", (10, 20): "steps", (9, 21): "exit", (10, 21): "exit", **{(x, y): "rock" for x in (0, 1, 2, 3, 28, 29, 30, 31) for y in (5, 6) if (x, y) != (28, 6)}})  # two old ways out that led nowhere, over painted rock
     for y in (14, 15): C.way(CH, 31, y, YD, 1, y - 6, "right"); C.way(CH, 0, y, TR, 46, y - 2, "left")
     C.way(CH, 9, 21, MK, 23, 2); C.way(CH, 10, 21, MK, 24, 2)
     C.patch(LW, {(0, 9): "exit", (31, 17): "exit", (15, 13): "water", **{(12, y): "steps" for y in range(12, 16)}}); C.way(LW, 0, 9, MK, 46, 19, "left"); C.way(LW, 31, 17, OD, 1, 25, "right")

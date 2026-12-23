@@ -498,8 +498,8 @@ def add(G):
         say(LEE, "And both the boys and the girls grow antlers. They're the only deer where that happens."),
     ]
     S["flSing"] = [
-        n("By the fire, an old herder is singing. Two notes come out of him at once: a low drone, and a high whistle above it, like a flute."),
-        say(LEE, "Throat singing! He's shaping his throat and mouth so one of the hidden high notes inside his voice gets loud enough to hear on its own."),
+        n("By the fire, a herder is singing. Two notes come out of her at once: a low drone, and a high whistle above it, like a flute."),
+        say(LEE, "Throat singing! She's shaping her throat and mouth so one of the hidden high notes inside her voice gets loud enough to hear on its own."),
         n("Charlee tilts his head, and tries. One note comes out. It's a howl."),
     ]
     S["findLakeHat"] = [
@@ -559,7 +559,7 @@ def add(G):
         actor("hb-salt", HB, 4, 6, "fisher", [run("hbSalt")], None, "Old Salt"),
         actor("hb-pools", HB, 28, 10, "glint", [run("hbPools")], None, "A rock pool"),
         actor("hb-arch", HB, 32, 7, "glint", [run("hbArch")], None, "The sea arch"),
-        actor("hb-mo", HB, 15, 16, "mo", [run("hbMo")], None, "Mo"),
+        actor("hb-mo", HB, 14, 16, "mo", [run("hbMo")], None, "Mo"),
         actor("hb-pottle", HB, 6, 15, "pottle", [run("hbPottle")], None, "Mr Pottle"),
         actor("hb-hat", HB, 10, 5, "glint", [run("findLifeboat")], {"not": "hat.lifeboat"}, "A peg in the net loft"),
         actor("hb-market", HB, 23, 5, "haddock", [run("hbMarket")], None, "The fish market"),

@@ -662,15 +662,16 @@ actors = [
 ]
 
 looks_cart = {"map": "gl-puddlebrook", "tile": "crate", "do": [run("flourCart")]}
+FREE = [f"g{i}" for i in (*range(30, 70), 110) if i != 31]  # Lee can sail about: the cliff path and the quarry stay open (g31 has its own way out)
 steps = [
     {"map": "gl-shed", "at": [4, 6], "do": [run("shedDoor")]},
     {"map": "gl-puddlebrook", "at": [11, 5], "do": [goto("gl-shed", 4, 5, "up")]},
     {"map": "gl-puddlebrook", "at": [5, 17], "do": [n("Locked. Through the letterbox: a cat, asleep on the mat, not getting up for anybody.")]},
-    {"map": "gl-puddlebrook", "at": [31, 12], "when": {"stage": ["g4", "g5", "g6"]}, "do": [run("leaveTown")]},
+    {"map": "gl-puddlebrook", "at": [31, 12], "when": {"stage": ["g4", "g5", "g6", *FREE]}, "do": [run("leaveTown")]},
     {"map": "gl-cliffpath", "at": [0, 5], "do": [run("backToTown")]},
-    {"map": "gl-cliffpath", "at": [33, 4], "when": {"stage": ["g5", "g6"]}, "do": [run("toQuarry")]},
-    {"map": "gl-cliffpath", "at": [33, 5], "when": {"stage": ["g5", "g6"]}, "do": [run("toQuarry")]},
-    {"map": "gl-cliffpath", "at": [33, 6], "when": {"stage": ["g5", "g6"]}, "do": [run("toQuarry")]},
+    {"map": "gl-cliffpath", "at": [33, 4], "when": {"stage": ["g5", "g6", *FREE]}, "do": [run("toQuarry")]},
+    {"map": "gl-cliffpath", "at": [33, 5], "when": {"stage": ["g5", "g6", *FREE]}, "do": [run("toQuarry")]},
+    {"map": "gl-cliffpath", "at": [33, 6], "when": {"stage": ["g5", "g6", *FREE]}, "do": [run("toQuarry")]},
     {"map": "gl-quarry", "at": [0, 7], "do": [run("fromQuarry")]},
 ]
 zones = [
@@ -816,6 +817,9 @@ cities.finish(globals())
 company.add(globals())  # recruits: join cards, party, army and lighthouse jobs
 hq.add(globals())  # the lighthouse works: buildings paid for with coin and recruits
 import rifts; rifts.add(globals())  # rifts with allies: envoys at the lighthouse, cold words if Lee marches on a friend, ending changes
+# nobody is up in the square and down in the harbour at the same time (the first days)
+for _id, _up in (("hb-salt", ("g1", "g2", "g3")), ("hb-mo", ("g1", "g2", "g3", "g8", "g9", "g10")), ("hb-pottle", ("g1", "g2", "g3", "g8", "g9"))):
+    _a = next(a for a in actors if a["id"] == _id); assert "stage" not in (_a.get("when") or {}); _a["when"] = {**(_a.get("when") or {}), "stage": [f"g{i}" for i in range(1, 111) if f"g{i}" not in _up]}
 import tutorials; tutorials.add(globals())  # hands-on tutorials: a practice go at each new system, then its card
 import gathering; gathering.add(globals())  # the story thread: who sends Lee to the places off the road, and where each is remembered
 

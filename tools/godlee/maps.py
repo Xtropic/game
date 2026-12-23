@@ -156,10 +156,10 @@ cs.rect(27, 11, 33, 13, "_"); cs.rect(28, 9, 30, 10, "_"); cs.put(33, 12, "x"); 
 cs.rect(15, 22, 17, 22, "s"); cs.put(16, 23, "e")                                 # the lift
 for (x, y) in [(4, 6), (25, 6), (27, 17), (6, 19), (24, 20), (9, 5)]: cs.put(x, y, "T")
 for (x, y) in [(8, 20), (25, 9), (3, 8)]: cs.put(x, y, "R")
-cs.rect(3, 18, 8, 18, "."); cs.rect(3, 18, 3, 20, "."); cs.put(3, 21, "e")       # the sky trail, down the south-west
+cs.rect(3, 18, 8, 18, "."); cs.rect(3, 18, 3, 20, "."); cs.put(5, 19, "~"); cs.put(3, 21, "e")       # the sky trail, down the south-west
 cs.rect(8, 12, 8, 18, ".")
 cs.rect(26, 6, 29, 6, "."); cs.put(30, 6, "e")                                    # the rope bridge east to the Terraces
-cs.rect(6, 4, 9, 4, "."); cs.put(6, 3, "."); cs.put(6, 2, "e"); cs.put(7, 3, ",")  # the cliff stair north-west to the Kite Meadow
+cs.rect(6, 4, 9, 4, "."); cs.put(6, 3, "."); cs.put(6, 2, "e"); cs.rect(7, 3, 9, 3, "~")  # the cliff stair north-west to the Kite Meadow
 for _y in (7, 8, 9, 10): cs.put(10, _y, ",")  # a clear way from the square to the Kite Meadow path, past the wall end and the house (audits 15, round 2)
 save("gl-cloudspire", "Cloudspire", "town", LEGEND_SPIRE, cs, (16, 21))
 

@@ -325,7 +325,8 @@ def add(G):
             fade("Back to the lighthouse."),
             goto(LH, 16, 15, "up"),
             say("nan", "A page from my journal? Show me. Then go and look in the map room. If they're following my old notes, I want to know where they're going."),
-        ], [n("Not yet. Something's wrong with this village.")]),
+        ], [iff({"stage": [f"g{i}" for i in (*range(34, 70), *range(100, 111))], "flag": ["glNeedle", "hq.dock1"]}, [run("hqDockBack")],  # long since put right: he came by boat, so sail home
+                [n("Not yet. Something's wrong with this village.")])]),
     ]
 
     # ---------------- Clanghammer ----------------
@@ -614,7 +615,7 @@ def add(G):
         actor("hettymum", GV, 12, 11, "hettymum", [run("hettyMum")], {"stage": ["g32", "g33"]}),
         actor("grey1", GV, 7, 8, "baker", [iff({"flag": "glNeedle"}, [say("greyfolk", "Was I asleep? I feel like I've been asleep for a week.")], [n("A villager sits grey and still, staring at nothing.")])], {"stage": ["g32", "g33"]}, "A villager"),
         actor("grey2", GV, 18, 6, "fisher", [iff({"flag": "glNeedle"}, [say("greyfolk", "My washing's blue again! I'd forgotten it was blue!")], [n("A villager stands grey and still by her washing line.")])], {"stage": ["g32", "g33"]}, "A villager"),
-        actor("kade-gv", GV, 2, 8, "kade", [say("kade", "I'll mind the boat.")], {"stage": ["g32", "g33"]}),
+        actor("kade-gv", GV, 2, 9, "kade", [say("kade", "I'll mind the boat.")], {"stage": ["g32", "g33"]}),
         # Clanghammer
         actor("snooze", CH, 14, 9, "snooze", [run("snoozeTalk")], {"stage": ["g34", "g35", "g36"], "not": "chair.snooze"}),
         actor("riveter1", CH, 6, 12, "riveter", [say("riveter", "Engine's the heart of the town. No engine, no nothing.")], {"stage": ["g34", "g35", "g36"]}),
