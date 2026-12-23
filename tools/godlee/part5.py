@@ -178,7 +178,7 @@ def add(G):
     S["debate"] = [
         iff({"stage": "g53", "not": "glDebateDone"}, [
             fade("Evening. The Speaking Rock."),
-            sett(light="dusk"),
+            sett(light="dusk", glDebateOn=True),  # the horn's sparkle goes out
             goto(EM, 16, 5, "up"),
             n("Both clans crowd round the Speaking Rock, Ashfell on the left, Steamrift on the right. Torches crackle."),
             iff({"flag": "glBrakkTrick"}, [run("brakkRival")], [run("brakkFriend")]),
@@ -416,7 +416,7 @@ def add(G):
         actor("kade-em", EM, 18, 20, "kade", [say("kade", "Shouting, sneezing and eggs. Best trip yet.")], {"stage": ["g50", "g51", "g52", "g53"]}),
         actor("brakk-em", EM, 14, 20, "brakk", [say("brakk", "Gran says Bolli's buns can stop an argument. Never seen one try.")], {"flag": "chair.brakk", "stage": ["g50", "g51", "g52"]}),
         actor("horn", EM, 17, 4, "glint", [run("callDebate")], {"stage": TASKS, "not": "glDebateCalled"}, "The old horn"),
-        actor("horn-debate", EM, 17, 4, "glint", [run("debate")], {"stage": "g53"}, "The old horn"),  # A at the horn starts the debate too: Lee is already standing there (story audit 6)
+        actor("horn-debate", EM, 17, 4, "glint", [run("debate")], {"stage": "g53", "not": "glDebateOn"}, "The old horn"),  # A at the horn starts the debate too: Lee is already standing there (story audit 6)
         actor("emkid", EM, 20, 15, "kid", [say("emberfolk", "My dad's Ashfell and my mum's Steamrift. Dinner's been really quiet.")], {"stage": ["g50", "g51", "g52"]}, "An Emberglen kid"),
         actor("lump", EM, 24, 5, "glint", [run("page")], {"stage": "g55"}, "A cooling lump of lava"),
         actor("tansy-lh", LH, 13, 9, "tansy", [say("tansy", "One cup of glowing water a day. Don't panic.")], {"flag": "chair.panic", "stage": "g59"}),

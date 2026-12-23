@@ -6706,7 +6706,8 @@
     }
    ],
    "when": {
-    "stage": "g53"
+    "stage": "g53",
+    "not": "glDebateOn"
    },
    "name": "The old horn"
   },
@@ -135628,7 +135629,8 @@
      },
      {
       "set": {
-       "light": "dusk"
+       "light": "dusk",
+       "glDebateOn": true
       }
      },
      {
