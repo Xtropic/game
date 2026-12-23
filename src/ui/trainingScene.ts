@@ -10,7 +10,9 @@
 //   show    Presence  cues slide to the line on the drum: press the matching arrow as each crosses
 // Keys: arrows / WASD, Enter or Space to press (held for the carry). Every control has an on-screen button.
 import { Image } from "../core/files";
-import { device } from "../core/device";
+import { device, kb } from "../core/device";
+import { keyFor, padState } from "../core/input";
+import { readable, safe } from "./safe";
 import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
@@ -23,6 +25,9 @@ import { battleBg } from "../world/painted";
 import { paintedLook } from "../battle/painted";
 import { familiesOf, type Kith } from "../kith/kith";
 import { aptitude, type Drill, type Outcome } from "../kith/training";
+
+/** The instructions in the words of what he is holding: a pad's buttons, or the keys. */
+const words = (how: string): string => (padState.used ? kb(how).replace(/\b(Press|press)\b(?! (?:the|A))/g, "$1 A").replace(/\bHold to\b/, "Hold A to").replace(/\bPress the matching arrow\b/, "Press the matching way on the D-pad") : how);
 
 type Btn = "up" | "down" | "left" | "right" | "press";
 interface Ctl { pressed: Set<Btn>; held: Set<Btn>; }
@@ -508,7 +513,7 @@ export class TrainingScene implements Scene {
   update(dt: number): void {
     this.T += dt; this.t += dt;
     const c = this.ctl();
-    if (this.phase === "intro") { if (c.pressed.has("press")) this.confirm(); return; }
+    if (this.phase === "intro") { if (this.game.input.wasPressed("cancel")) { this.game.scenes.pop(); return; } /* changed his mind: nothing used up */ if (c.pressed.has("press")) this.confirm(); return; }
     if (this.phase === "count") {
       const before = Math.floor((this.t - dt) / 0.6), now = Math.floor(this.t / 0.6);
       if (now !== before && now <= 3) sfx.count(now === 3);
@@ -561,7 +566,7 @@ export class TrainingScene implements Scene {
 
   private drawHud(): void {
     this.hud.removeChildren().forEach((c) => c.destroy({ children: true }));
-    const top = this.sy + this.sh + 6, w = this.W, small = w < 640, fs = small ? 14 : 16, pad = 16;
+    const top = this.sy + this.sh + 6, w = this.W, small = w < 640, fs = readable(small ? 14 : 16), edge = safe(w, this.H), pad = Math.max(16, edge.x), foot = this.H - Math.max(8, edge.y); // clear of the edges some TVs cut off
     const txt = (s: string, x: number, y: number, size: number, fill: string, bold = false, wrap = 0) => { const t = new Text({ text: s, style: { fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? "bold" : "normal", ...(wrap ? { wordWrap: true, wordWrapWidth: wrap, lineHeight: Math.round(size * 1.35) } : {}) } }); t.x = x; t.y = y; this.hud.addChild(t); return t; };
     const btn = (label: string, x: number, y: number, bw: number, bh: number, down: () => void, up?: () => void) => {
       const b = new Graphics().roundRect(x, y, bw, bh, 8).fill({ color: 0x1c1610, alpha: 0.95 }).roundRect(x, y, bw, bh, 8).stroke({ color: 0xe0c070, width: 1 });
@@ -571,19 +576,20 @@ export class TrainingScene implements Scene {
     };
     if (this.phase === "intro") {
       let y = top; y += txt(this.d.text, pad, y, fs, "#d8cdb6", false, w - pad * 2).height + 6;
-      y += txt(this.d.how, pad, y, fs - 1, "#e0c070", false, w - pad * 2).height + 8;
-      btn("Begin", pad, y, 150, Math.max(34, Math.min(44, this.H - y - 8)), () => this.confirm());
+      y += txt(words(this.d.how), pad, y, fs, "#e0c070", false, w - pad * 2).height + 8;
+      const bh = Math.max(32, Math.min(44, foot - y)); btn(device.taps ? "Begin" : `Begin [${keyFor("confirm")}]`, pad, Math.min(y, foot - bh), 170, bh, () => this.confirm());
+      if (!device.taps) txt(`${keyFor("cancel")}: not now`, pad + 186, Math.min(y, foot - bh) + bh / 2 - fs * 0.7, fs, "#a89a80");
       return;
     }
     if (this.phase === "over" && this.outcome) {
-      let y = top; for (const l of this.outcome.lines) y += txt(l, pad, y, fs - 1, "#d8cdb6", false, w - pad * 2).height + 2;
-      btn("Done", pad, y + 6, 150, 40, () => this.confirm());
+      let y = top; for (const l of this.outcome.lines) y += txt(l, pad, y, fs, "#d8cdb6", false, w - pad * 2).height + 2;
+      btn(device.taps ? "Done" : `Done [${keyFor("confirm")}]`, pad, Math.min(y + 6, foot - 40), 170, 40, () => this.confirm());
       return;
     }
-    const y = top; txt(this.d.how, pad, y, fs - 2, "#a89a80", false, w - pad * 2 - (device.touch ? 90 : 0));
+    const y = top; txt(words(this.d.how), pad, y, readable(fs - 2), "#d8cdb6", false, w - pad * 2 - (device.touch ? 90 : 0));
     if (device.touch) btn("Stop", w - pad - 80, y, 80, 36, () => { if (this.phase === "play") this.end(); }); // Esc on a keyboard: what was done so far counts
     // touch row: the buttons this drill uses
-    const bs = this.mini.buttons, bh = Math.max(40, Math.min(64, this.H - y - 40)), by = this.H - bh - 8, bw = Math.min(130, Math.floor((w - pad * 2 - (bs.length - 1) * 8) / bs.length));
+    const bs = this.mini.buttons, bh = Math.max(40, Math.min(64, foot - y - 46)), by = foot - bh, bw = Math.min(130, Math.floor((w - pad * 2 - (bs.length - 1) * 8) / bs.length));
     const x0 = Math.round((w - (bs.length * bw + (bs.length - 1) * 8)) / 2);
     bs.forEach((b, i) => btn(b === "press" ? (this.d.game === "carry" ? "Hold: push" : this.d.game === "ledges" ? "Leap" : this.d.game === "heave" ? "Heave" : "Lift") : ARROW[b], x0 + i * (bw + 8), by, bw, bh,
       () => { this.vPressed.add(b); this.vHeld.add(b); }, () => this.vHeld.delete(b)));
