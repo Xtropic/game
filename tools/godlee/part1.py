@@ -311,7 +311,7 @@ S["contest"] = [
                {"set": {"glCalm": True}},
            ])),
     mood("heroic"),
-    n("Charlee doesn't wait. His nose goes down, his ears go up, and he's off across the square toward the east road."),
+    n("Charlee doesn't wait. His nose goes down, his ears go up, and he's off across the square towards the east road."),
     say(LEE, "It went east. The sun sets in the west, so east is... away from the sunset. Charlee! Wait for me!"),
     stage("g4"),
 ]
@@ -478,7 +478,7 @@ S["greyShip"] = [
     say(LEE, "Charlee. Don't. Move."),
     n("Charlee, the grey stone still in his mouth, slowly backs behind Lee's legs."),
     say("scout", "You. Boy. What's the dog got?"),
-    choose("The scout is walking toward Charlee.",
+    choose("The scout is walking towards Charlee.",
            opt("\"Just a stone. He likes stones.\"", [say("scout", "Then he won't mind giving it to me.")]),
            opt("\"Leave my dog alone!\"", [say("scout", "Brave. Stupid, but brave.")])),
     say(LEE, "Mo! My gadgets! Top shelf, red box. Throw me the box!"),
