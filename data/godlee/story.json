@@ -99399,7 +99399,7 @@
   {
    "id": "rift-farrokh",
    "map": "gl-lighthouse",
-   "x": 11,
+   "x": 9,
    "y": 11,
    "look": "farrokh",
    "talk": [
@@ -99791,7 +99791,7 @@
   {
    "id": "amends-sunmarch-1",
    "map": "gl-lighthouse",
-   "x": 11,
+   "x": 9,
    "y": 11,
    "look": "farrokh",
    "talk": [
@@ -99855,7 +99855,7 @@
   {
    "id": "amends-sunmarch-2",
    "map": "gl-lighthouse",
-   "x": 11,
+   "x": 9,
    "y": 11,
    "look": "farrokh",
    "talk": [

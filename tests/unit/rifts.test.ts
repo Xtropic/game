@@ -53,4 +53,10 @@ describe("rift envoys and amends chances can be met", () => {
     const bad = mine.filter((a) => !stands.some((h) => list(a.when?.stage).includes(h.stage) && (h.map === undefined || h.map === a.map)));
     expect(bad.map((a) => `${a.id} ${a.map} ${JSON.stringify(a.when?.stage)}`)).toEqual([]);
   });
+  it("nobody else can be standing on their tile", () => { // Chief Grimma, back to make amends on visiting day, once stood inside Farrokh
+    const who = (a: (typeof mine)[number]) => a.id.replace(/^(norbu-)?(rift|amends)-/, "").replace(/-\d$/, "").replace("bodge", "clanghammer").replace("grimma", "emberglen").replace("farrokh", "sunmarch").replace("pasang", "cloudspire");
+    const both = (a: (typeof mine)[number], b: (typeof mine)[number]) => !a.when?.stage || !b.when?.stage || list(a.when.stage).some((s) => list(b.when?.stage).includes(s) && stands.some((h) => h.stage === s));
+    const bad = mine.flatMap((a) => story.actors.filter((b) => b !== a && b.map === a.map && b.x === a.x && b.y === a.y && who(a) !== who(b) && both(a, b)).map((b) => `${a.id} and ${b.id} at ${a.map} ${a.x},${a.y}`));
+    expect(bad).toEqual([]);
+  });
 });

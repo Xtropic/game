@@ -1392,7 +1392,7 @@ export class ExploreScene implements Scene, StoryHost {
   private rest(where: string): void {
     const h = this.health(), hurt = Object.keys(h).length; if (!hurt) return;
     const id = this.map?.file.id ?? "";
-    if (GODLEE || FREE_REST.has(id) || id.startsWith("thornwick")) { this.setHealth({}); this.toast(GODLEE ? `A good rest in ${where}. Charlee curls up on Lee's feet. Everyone feels better.` : `The party rests in ${where}. Wounds are cleaned and bound.`); sfx.heal(); return; }
+    if (GODLEE || FREE_REST.has(id) || id.startsWith("thornwick")) { this.setHealth({}); if (GODLEE && this.flags.stage === "g72") return; /* carried into the lamp room in the middle of the raid: better, but nobody has a cosy rest */ this.toast(GODLEE ? `A good rest in ${where}. Charlee curls up on Lee's feet. Everyone feels better.` : `The party rests in ${where}. Wounds are cleaned and bound.`); sfx.heal(); return; }
     const cost = INN_COST * hurt;
     if (this.game.coin >= cost) { this.game.coin -= cost; this.setHealth({}); this.toast(`Beds and a surgeon in ${where}: ${cost} coin. Wounds are cleaned and bound.`); sfx.heal(); return; }
     this.setHealth(Object.fromEntries(Object.entries(h).filter(([, v]) => v < BARN_REST).map(([k]) => [k, BARN_REST])));
