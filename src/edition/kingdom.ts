@@ -117,8 +117,9 @@ export const garrisonOf = (f: Flags, id: string): string | undefined => (typeof 
 
 /** The Armada marches no more from the camp on the night before the Spire. What it took before can still be won back.
  *  Nor from Kade's fall to Nan's "the sky's been empty for days" (g67 to g69): sad scenes, and she has to be right.
+ *  Nor while Nan learns about her son (g57): "Cloudspire was raided!" covered the scene.
  *  Nor on visiting day (g70): the Kingdom page is open then, but nothing may spoil the family's day. */
-export const warOver = (f: Flags): boolean => stageNum(f) >= 100 || (stageNum(f) >= 67 && stageNum(f) <= 70);
+export const warOver = (f: Flags): boolean => stageNum(f) >= 100 || (stageNum(f) >= 67 && stageNum(f) <= 70) || stageNum(f) === 57;
 
 export interface March { from: string; to: string; left: number; }
 export function marchOf(f: Flags): March | undefined {
@@ -160,7 +161,7 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
   f["kd.day"] = num(f, "kd.day") + 1;
   const mine = REALMS.filter((r) => owner(f, r.id) === "lee");
   const income = Math.round(mine.reduce((n, r) => n + r.income, 0) * (f["have.tr-lamp"] ? 1.25 : 1));
-  if (income) { coin += income; lines.push(`Lee's regions send ${income} coin.`); }
+  if (income) { coin += income; if (stageNum(f) < 100 || stageNum(f) >= 110) lines.push(`Lee's regions send ${income} coin.`); } // paid without a word during the last big scenes
   // regions Lee took must be held: too few walls and no strong guard, and their people grumble, then rise up
   for (const r of mine) {
     const nd = need(f, r.id); if (!nd || (warOver(f) && stageNum(f) < 110)) continue; // nobody rises up in the middle of the party

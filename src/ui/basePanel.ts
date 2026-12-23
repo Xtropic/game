@@ -788,6 +788,7 @@ export class BasePanel {
   private drawPens(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const g = this.host.game, f = this.f, ids = this.host.kithHere(), lv = levelOf(f, PENS_AT);
     this.list(ids.map((id) => ({ label: g.kith[id].name, sub: `${spName(g.kith[id].species) ?? ""} · level ${g.kith[id].level}` })), b, listW, fs, "No kith are staying at Thornwick. Kith that don't travel with you stay here.");
+    if (!ids.length) return; // the empty list's words use the whole page
     const x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;
     y += this.text(`${BUILDINGS[PENS_AT].levels[lv].name}: room for ${penSlots(f)}. ${ids.length > penSlots(f) ? "Too many: the extra ones are only fed." : ""}`, x, y, fs - 1, "#bfae8e", false, w).height + 8;

@@ -26,7 +26,7 @@ const TOWN: Record<string, Partial<typeof LEE> & { style?: "short" | "braid" | "
   nan: { hair: "#f2f2f0", hairLight: "#ffffff", coat: "#6a3a7a", coatShade: "#4e2a5a", accent: "#f2c640", legs: "#3a2a4a", style: "bun" },
   kade: { hair: "#2a1a12", hairLight: "#5a3a2a", coat: "#2a6ab0", coatShade: "#1e4e86", accent: "#f08a2a", legs: "#3a3a44", style: "short" },
   pip: { hair: "#2a1a12", hairLight: "#5a3a2a", coat: "#f2d040", coatShade: "#c8a828", accent: "#e84a6a", legs: "#3a5aa0", style: "braid" },
-  brakk: { hair: "#d0a050", hairLight: "#f0c878", coat: "#b03a2a", coatShade: "#8a2a1e", accent: "#f2f2ec", legs: "#3a3028", style: "braid" },
+  brakk: { hair: "#d0a050", hairLight: "#f0c878", coat: "#3c7a62", coatShade: "#285443", accent: "#f2f2ec", legs: "#3a3028", style: "braid" },
   wren: { hair: "#7a4a2a", hairLight: "#a0683e", coat: "#4a7a3a", coatShade: "#3a5e2c", accent: "#d8c070", legs: "#4a3a2a", style: "braid" },
   fen: { hair: "#1a3a2a", hairLight: "#2e5a42", coat: "#8a8a2a", coatShade: "#6a6a1e", accent: "#2a2a2a", legs: "#3a3a2a", style: "short" },
   // Grandad and Granny (stylised from Mathew's photos): silver-white hair under the brown tweed flat cap Lee's is passed down from; wavy strawberry-blonde, pink top
@@ -91,7 +91,7 @@ export function applyEditionLooks(): void {
   CAST.skarra = { skin: "#ecd2c0", skinS: "#c8ac98", hair: "#d8dce4", hairL: "#f4f6fa", coat: "#545862", coatS: "#3c4048", pants: "#2c2e36", boot: "#16161c", eye: "#8a5ac8", style: "braid", scarf: "#7a3ab0", weapon: "staff", long: true };
   BODIES.skarra = "tall";
   // Grand Clash fighters (battle figures until their paintings come)
-  CAST.brakk = { skin: "#e6c0a0", skinS: "#c29878", hair: "#d0a050", hairL: "#f0c878", coat: "#b03a2a", coatS: "#8a2a1e", pants: "#3a3028", boot: "#221a14", eye: "#4a6a3a", style: "braid", weapon: "none", long: false } as (typeof CAST)[string];
+  CAST.brakk = { skin: "#e6c0a0", skinS: "#c29878", hair: "#d0a050", hairL: "#f0c878", coat: "#3c7a62", coatS: "#285443", pants: "#3a3028", boot: "#221a14", eye: "#4a6a3a", style: "braid", weapon: "none", long: false } as (typeof CAST)[string];
   CAST.fen = { skin: "#f0d0b8", skinS: "#cca890", hair: "#1a3a2a", hairL: "#2e5a42", coat: "#8a8a2a", coatS: "#6a6a1e", pants: "#3a3a2a", boot: "#222", eye: "#3a5a3a", style: "short", weapon: "dart" } as (typeof CAST)[string];
   CAST.kade = { skin: "#e8c4a4", skinS: "#c49c7c", hair: "#2a1a12", hairL: "#5a3a2a", coat: "#2a6ab0", coatS: "#1e4e86", pants: "#3a3a44", boot: "#222", eye: "#5a4a3a", style: "short", weapon: "dart" } as (typeof CAST)[string];
   BODIES.brakk = "huge"; BODIES.fen = "slim";
