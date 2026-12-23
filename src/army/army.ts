@@ -58,7 +58,7 @@ export interface ArmyDef {
   /** How the ground looks (src/army/looks.ts); plain green fields if left out. */ look?: string;
   /** God Lee's rules (see the top of the file). */ simple?: boolean;
   /** simple: how many companies a side has on the field at once (the rest wait their turn). */ most?: number;
-  /** simple: how much harder (above 1) or easier than usual the foe is. */ hard?: number; /** simple: seconds before the enemy sets off, when Lee defends (6). */ grace?: number;
+  /** simple: how much harder (above 1) or easier than usual the foe is. */ hard?: number; /** simple: seconds before the enemy sets off, when Lee defends and nobody comes near them (6, whatever he does). */ grace?: number;
   /** simple: how many of their companies the story has already sent home (nobody takes their place). */ fewer?: number;
   /** simple: who won't come: the land being fought is their home. */ away?: string[];
   /** simple: leaves the war council without a fight. */ back?: () => void;
@@ -93,7 +93,7 @@ export const brings = (def: ArmyDef): number => (def.most ?? 5) + 3;
 /** simple: as many of theirs as of ours, so a big company of friends makes a bigger battle, not a walkover. */
 function matchNumbers(def: ArmyDef): ArmyDef {
   const ours = def.ours.slice(0, brings(def)), n = def.theirs.length;
-  const theirs = [...def.theirs]; for (let i = 0; !def.coach && theirs.length < ours.length - (def.fewer ?? 0); i++) { const c = def.theirs[i % n]; theirs.push({ ...c, id: `${c.id}-more${Math.floor(i / n) || ""}`, name: /^(more|the other) /i.test(c.name) ? c.name : `More ${c.name.replace(/^The /, "").replace(/^[A-Z](?=[a-z])(?!rmada|loam|loudspire|langhammer|mberglen|unmarch|uddlebrook|idewhistle|rostmoor|ramble)/, (x) => x.toLowerCase())}` }); }
+  const theirs = [...def.theirs]; for (let i = 0; !def.coach && theirs.length < ours.length - (def.fewer ?? 0); i++) { const c = def.theirs[i % n]; theirs.push({ ...c, id: `${c.id}-more${Math.floor(i / n) || ""}`, name: /^(more|the other) /i.test(c.name) ? c.name : /^The /.test(c.name) ? c.name.replace(/^The /, "The rest of the ") : `More ${c.name.replace(/^The /, "").replace(/^[A-Z](?=[a-z])(?!rmada|loam|loudspire|langhammer|mberglen|unmarch|uddlebrook|idewhistle|rostmoor|ramble)/, (x) => x.toLowerCase())}` }); }
   return { ...def, ours, theirs };
 }
 
@@ -242,7 +242,7 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
       const y = c.y + (c.side === "ours" ? -1 : 1) * dt * 0.8; if (y > 0.5 && y < s.def.terrain.length - 0.5 && TER[terrainAt(s, c.x, y)].pass) c.y = y;
       c.facing = c.side === "ours" ? Math.PI / 2 : -Math.PI / 2; continue;
     }
-    if (s.def.simple && !s.def.attack && c.side === "theirs" && s.t < (s.def.grace ?? 6)) continue; // a moment to look round and give the first orders
+    if (s.def.simple && !s.def.attack && c.side === "theirs" && s.t < (s.def.grace ?? 6) && !(s.def.grace && s.cos.some((o) => o.side === "ours" && dist(o, c) < 10))) continue; // a moment to look round and give the first orders (they won't stand there while somebody runs at them)
     let tx: number | undefined, ty: number | undefined;
     const tgt = c.order.target ? s.cos.find((q) => q.id === c.order.target && q.state === "ok") : undefined;
     if (c.order.kind === "attack" && !tgt) { if (c.order.lee) c.told = s.t; c.order = { kind: "hold" }; }
@@ -326,7 +326,7 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
     if (c.side === "ours" && hq && hq !== c && hq.state === "ok" && dist(hq, c) < 5) c.morale = Math.min(c.maxMorale, c.morale + dt * 0.6);
     if (c.men < c.max * 0.12 || c.morale <= 0) {
       c.state = "routing";
-      s.log.push(s.def.simple ? `${c.name} run for it!` : `${c.name} break and run.`);
+      s.log.push(s.def.simple ? s.def.foe === "land" ? `${c.name} fall back.` : `${c.name} run for it!` : `${c.name} break and run.`);
       for (const o of live(s, c.side)) if (dist(o, c) < 6) o.morale -= s.def.simple ? 5 : 12;
       if (s.def.simple) for (const o of live(s, c.side === "ours" ? "theirs" : "ours")) if (dist(o, c) < 2.5) { o.broke++; o.morale = Math.min(o.maxMorale, o.morale + 12); }
     }
@@ -381,7 +381,7 @@ function sensible(s: ArmyState, dt: number): void {
     let x = side === "ours" ? s.def.ours[0].at[0] : s.def.terrain[0].length / 2;
     let y = side === "ours" ? 0.8 : H - 0.8; for (let up = 0; up < H / 2 && !s.def.terrain[0].split("").some((_, i) => TER[terrainAt(s, i + 0.5, y)].pass); up++) y += side === "ours" ? 1 : -1; // the first row from their edge that isn't all sea or wall
     for (let k = 0; k < 40; k++) { const q = x + (k % 2 ? 1 : -1) * Math.ceil(k / 2); if (TER[terrainAt(s, q, y)].pass && !live(s).some((o) => Math.hypot(o.x - q, o.y - y) < 1.6)) { x = q; break; } }
-    next.x = x; next.y = y; s.log.push(side === "ours" ? `${next.name} march on to help!` : `Here come more: ${next.name.replace(/^More /, "")}!`);
+    next.x = x; next.y = y; s.log.push(side === "ours" ? `${next.name} march on to help!` : /^The /.test(next.name) ? `Here come ${next.name.replace(/^The /, "the ")}!` : `Here come more: ${next.name.replace(/^More /, "")}!`);
   }
 }
 /** simple: seconds till the day is over, when whoever is doing better wins. */
