@@ -24,7 +24,7 @@ await play("godlee3", async ({ fail, shot, flags, choose, go, talk, expect, figh
   await go(30, 12, "right");
   await expect("Greyford", (s) => s.map === "gl-greyvillage" && s.stage === "g32");
   await talk(11, 8, "up"); await fight("gl-greyford");
-  await talk(14, 12, "right"); await choose(0);
+  await talk(13, 12, "right"); await choose(0);
   await expect("Hetty: back to the lighthouse", (s) => s.stage === "g33");
   await go(22, 8, "right");
   await expect("back at the lighthouse", (s) => s.map === "gl-lighthouse");
