@@ -3,6 +3,7 @@
 // src/audio/voice.ts slices the line back out of its pack. Dev builds (no packs.json) still load one file per line.
 import { readdirSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
+import { createHash } from "node:crypto";
 
 const dir = process.env.VO_DIR ? new URL("../../" + process.env.VO_DIR.replace(/\/?$/, "/"), import.meta.url).pathname : new URL("../../dist/vo/", import.meta.url).pathname;
 const PACK = 4 * 1024 * 1024;
@@ -14,7 +15,8 @@ for (const f of ["godlee/story.json", ...readdirSync(new URL("story/", root)).fi
 const at = (f) => said.get(f.slice(0, 8)) ?? Infinity;
 const files = readdirSync(dir).filter((f) => /^[0-9a-f]{8}\.mp3$/.test(f)).sort((a, b) => (at(a) === at(b) ? (a < b ? -1 : 1) : at(a) - at(b)));
 const map = {}; let pack = 0, parts = [], size = 0;
-const flush = () => { if (!parts.length) return; writeFileSync(join(dir, `pack-${pack}.mp3`), Buffer.concat(parts)); pack++; parts = []; size = 0; };
+// the name carries a hash of the contents: a browser that kept an older version's pack must not play it against this list
+const flush = () => { if (!parts.length) return; const b = Buffer.concat(parts), name = `${pack}-${createHash("sha256").update(b).digest("hex").slice(0, 8)}`; writeFileSync(join(dir, `pack-${name}.mp3`), b); for (const m of Object.values(map)) if (m[0] === pack) m[0] = name; pack++; parts = []; size = 0; };
 for (const f of files) {
   const b = readFileSync(join(dir, f));
   if (size + b.length > PACK) flush();

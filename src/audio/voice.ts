@@ -23,14 +23,14 @@ export class Voices {
   volume = 1;
 
   async load(base = "vo/"): Promise<void> {
-    try { const r = await fetch(base + "index.json"); if (r.ok) this.index = await r.json(); } catch { /* voices are optional */ }
-    if (Object.keys(this.index).length) try { const r = await fetch(base + "packs.json"); if (r.ok) this.packs = await r.json(); } catch { /* a dev build: one file per line */ } // no voices recorded: no packs to ask for
+    try { const r = await fetch(base + "index.json", { cache: "no-cache" }); if (r.ok) this.index = await r.json(); } catch { /* voices are optional */ }
+    if (Object.keys(this.index).length) try { const r = await fetch(base + "packs.json", { cache: "no-cache" }); if (r.ok) this.packs = await r.json(); } catch { /* a dev build: one file per line */ } // no voices recorded: no packs to ask for
     this.base = base;
   }
   private base = "vo/";
-  /** In a published build the lines are packed into a few big files: hash -> [pack, offset, length]. */
-  private packs: Record<string, [number, number, number]> | null = null;
-  private packData = new Map<number, Promise<ArrayBuffer>>();
+  /** In a published build the lines are packed into a few big files: hash -> [pack, offset, length]. A pack's name changes with what is in it, so a copy the browser kept from an older version is never cut up by a newer list. */
+  private packs: Record<string, [string, number, number]> | null = null;
+  private packData = new Map<string, Promise<ArrayBuffer>>();
   private packed(h: string, audio: HTMLAudioElement): void {
     const [p, at, len] = this.packs![h];
     const got = this.packData.get(p) ?? fetch(`${this.base}pack-${p}.mp3`).then((r) => { if (!r.ok) throw new Error(`voice pack ${p}: ${r.status}`); return r.arrayBuffer(); });
