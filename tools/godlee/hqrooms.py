@@ -134,7 +134,7 @@ def gulls(G, C):
             4: ("in:workshop", 7, 5, "The builders dug up a little brass gull, and used it to stop a barrel rolling. GULL FOUR. TAUGHT A REAL GULL TO SIT."),
             5: ("in:kennel", 1, 5, "Something in the straw. A little brass gull, slightly chewed. GULL FIVE. THE REAL GULL HAS TAUGHT ME TO SIT."),
             6: ("in:hall", 9, 6, "Somebody's been using a little brass gull as a doorstop. GULL SIX. HAVE EATEN ALL THE BISCUITS. RAINING."),
-            7: ("in:garden", 7, 5, "A little brass gull, up to its neck in a flower pot. GULL SEVEN. TRIED TO GROW A TOMATO. IT DROWNED."),
+            7: ("in:garden", 7, 5, "A little brass gull, up to its neck in a watering can. GULL SEVEN. TRIED TO GROW A TOMATO. IT DROWNED."),
             8: ("in:cellar", 8, 2, "A little brass gull on the cellar floor. It must have fallen off its peg. GULL EIGHT. HID THE REST, FOR SOMETHING TO DO."),
             9: (COVE, 20, 9, "A little brass gull, wedged behind the rock. GULL NINE. IS THAT THE SUN? NO. IT WAS A MAN IN A YELLOW HAT."),
             10: (COVE, 17, 14, "Right at the end of the jetty, a little brass gull looks out to sea. GULL TEN. IT CAN'T RAIN FOR EVER.")}

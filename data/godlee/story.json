@@ -744,6 +744,7 @@
   "yangchen": "Yangchen",
   "bramble": "Bramble",
   "perrin": "Perrin",
+  "jersey": "A boy in a grey jersey",
   "hobday": "Hobday",
   "reddaway": "Mrs Reddaway",
   "marnie": "Marnie Fudge",
@@ -4821,8 +4822,65 @@
        ],
        "else": [
         {
-         "say": "mayor",
-         "text": "\"ANNOUNCING... the weather! It's nice!\""
+         "if": {
+          "stage": [
+           "g36",
+           "g37",
+           "g38",
+           "g39",
+           "g40",
+           "g41",
+           "g42",
+           "g43",
+           "g44",
+           "g45",
+           "g46",
+           "g47",
+           "g48",
+           "g49",
+           "g50",
+           "g51",
+           "g52",
+           "g53",
+           "g54",
+           "g55",
+           "g56",
+           "g57",
+           "g58",
+           "g59",
+           "g60",
+           "g61",
+           "g62",
+           "g63",
+           "g64",
+           "g65",
+           "g66",
+           "g67",
+           "g68",
+           "g69"
+          ],
+          "flag": "quest.inc-spoon.end",
+          "not": [
+           "inc.spoon.said-mayor",
+           "inc.spoon.dropped"
+          ]
+         },
+         "then": [
+          {
+           "run": "inc.spoon.mayor1"
+          },
+          {
+           "set": {
+            "inc.spoon.said-mayor": true
+           }
+          }
+         ],
+         "else": [
+          {
+           "say": "mayor",
+           "text": "\"ANNOUNCING... the weather! It's nice!\""
+          }
+         ]
         }
        ]
       }
@@ -5082,7 +5140,64 @@
                ],
                "else": [
                 {
-                 "run": "snoozeTalk"
+                 "if": {
+                  "stage": [
+                   "g36",
+                   "g37",
+                   "g38",
+                   "g39",
+                   "g40",
+                   "g41",
+                   "g42",
+                   "g43",
+                   "g44",
+                   "g45",
+                   "g46",
+                   "g47",
+                   "g48",
+                   "g49",
+                   "g50",
+                   "g51",
+                   "g52",
+                   "g53",
+                   "g54",
+                   "g55",
+                   "g56",
+                   "g57",
+                   "g58",
+                   "g59",
+                   "g60",
+                   "g61",
+                   "g62",
+                   "g63",
+                   "g64",
+                   "g65",
+                   "g66",
+                   "g67",
+                   "g68",
+                   "g69"
+                  ],
+                  "flag": "quest.inc-spoon.end",
+                  "not": [
+                   "inc.spoon.said-snooze",
+                   "inc.spoon.dropped"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "run": "inc.spoon.snooze1"
+                  },
+                  {
+                   "set": {
+                    "inc.spoon.said-snooze": true
+                   }
+                  }
+                 ],
+                 "else": [
+                  {
+                   "run": "snoozeTalk"
+                  }
+                 ]
                 }
                ]
               }
@@ -5199,7 +5314,64 @@
              ],
              "else": [
               {
-               "run": "snoozeTalk"
+               "if": {
+                "stage": [
+                 "g36",
+                 "g37",
+                 "g38",
+                 "g39",
+                 "g40",
+                 "g41",
+                 "g42",
+                 "g43",
+                 "g44",
+                 "g45",
+                 "g46",
+                 "g47",
+                 "g48",
+                 "g49",
+                 "g50",
+                 "g51",
+                 "g52",
+                 "g53",
+                 "g54",
+                 "g55",
+                 "g56",
+                 "g57",
+                 "g58",
+                 "g59",
+                 "g60",
+                 "g61",
+                 "g62",
+                 "g63",
+                 "g64",
+                 "g65",
+                 "g66",
+                 "g67",
+                 "g68",
+                 "g69"
+                ],
+                "flag": "quest.inc-spoon.end",
+                "not": [
+                 "inc.spoon.said-snooze",
+                 "inc.spoon.dropped"
+                ]
+               },
+               "then": [
+                {
+                 "run": "inc.spoon.snooze1"
+                },
+                {
+                 "set": {
+                  "inc.spoon.said-snooze": true
+                 }
+                }
+               ],
+               "else": [
+                {
+                 "run": "snoozeTalk"
+                }
+               ]
               }
              ]
             }
@@ -101260,7 +101432,7 @@
    "talk": [
     {
      "say": "",
-     "text": "A little brass gull, up to its neck in a flower pot. GULL SEVEN. TRIED TO GROW A TOMATO. IT DROWNED."
+     "text": "A little brass gull, up to its neck in a watering can. GULL SEVEN. TRIED TO GROW A TOMATO. IT DROWNED."
     },
     {
      "set": {
@@ -102156,13 +102328,26 @@
        "then": [
         {
          "say": "hobday",
-         "text": "\"That lad was up all night when the lamp went out, filling buckets. Nobody asked him to.\""
+         "text": "\"That lad was up all night when the lamp went out, carrying blankets. Nobody asked him to.\""
         }
        ],
        "else": [
         {
-         "say": "hobday",
-         "text": "\"You did right by him, I think. I still look down at that beach whenever it's stormy.\""
+         "if": {
+          "flag": "inc.perrin.sent"
+         },
+         "then": [
+          {
+           "say": "hobday",
+           "text": "\"You did right by him, I think. I still look down at that beach whenever it's stormy.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "hobday",
+           "text": "\"I go down to that cove after every storm now, with a lamp. Just in case.\""
+          }
+         ]
         }
        ]
       }
@@ -102185,8 +102370,21 @@
          ],
          "else": [
           {
-           "say": "hobday",
-           "text": "\"Your spare coat came back in the post, washed and mended. That's a good home he's got.\""
+           "if": {
+            "flag": "inc.perrin.sent"
+           },
+           "then": [
+            {
+             "say": "hobday",
+             "text": "\"Captain Ami brought your spare coat back, washed and mended. That's a good home he's got.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "hobday",
+             "text": "\"Somebody was down in that cove, after the storm. I saw the writing. I wish I'd gone and looked.\""
+            }
+           ]
           }
          ]
         }
@@ -102199,7 +102397,7 @@
          "then": [
           {
            "say": "hobday",
-           "text": "\"I'd have done the same. Mind you, I don't sleep next door to him, and Mrs Reddaway does.\""
+           "text": "\"I'd have done the same. Mind you, I don't have to sleep under the same roof as him, and Mrs Reddaway does.\""
           }
          ],
          "else": [
@@ -102341,8 +102539,21 @@
        ],
        "else": [
         {
-         "say": "reddaway",
-         "text": "\"I've been thinking about that boy. If he ever comes back, tell him that I've got wool.\""
+         "if": {
+          "flag": "inc.perrin.sent"
+         },
+         "then": [
+          {
+           "say": "reddaway",
+           "text": "\"I've been thinking about that boy. If he ever comes back, tell him that I've got wool.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "reddaway",
+           "text": "\"I've knitted some blankets for that cove. Somebody might need them, one night. Anybody might.\""
+          }
+         ]
         }
        ]
       }
@@ -102365,8 +102576,21 @@
          ],
          "else": [
           {
-           "say": "reddaway",
-           "text": "\"He had a bundle of letters to his sister inside that jersey, Hobday says. They never let him post one. I didn't know that.\""
+           "if": {
+            "flag": "inc.perrin.sent"
+           },
+           "then": [
+            {
+             "say": "reddaway",
+             "text": "\"He had a bundle of letters to his sister inside that jersey. Captain Ami saw them. They never let him post one. I didn't know that.\""
+            }
+           ],
+           "else": [
+            {
+             "say": "reddaway",
+             "text": "\"I thought I heard somebody crying, the night of that storm. I told myself it was the wind.\""
+            }
+           ]
           }
          ]
         }
@@ -102379,7 +102603,7 @@
          "then": [
           {
            "say": "reddaway",
-           "text": "\"You didn't ask us, did you? I'm sleeping at the other end of the row tonight. I'm not cross with you, Lee. I'm just not ready.\""
+           "text": "\"You didn't ask us, did you? I'm sleeping up in the lamp room tonight. I'm not cross with you, Lee. I'm just not ready.\""
           }
          ],
          "else": [
@@ -102401,7 +102625,7 @@
              "then": [
               {
                "say": "reddaway",
-               "text": "\"I had a red gate, and a street full of flowers. Then a grey ship came. I still can't see what colour anything is on that street.\""
+               "text": "\"I had a red gate, and a street full of flowers. Then a grey ship came. They say that the colour's come back now. I can't see it yet. I only see it grey.\""
               },
               {
                "say": "reddaway",
@@ -102511,7 +102735,7 @@
      "then": [
       {
        "say": "perrin",
-       "text": "\"When the war's over I'm going home to visit. I'm going to knock on our front door, and stand back, and look at it.\""
+       "text": "\"The war's over, so I'm going home to visit. I'm going to knock on our front door, and stand back, and look at it.\""
       }
      ],
      "else": [
@@ -102742,6 +102966,39 @@
     ]
    },
    "name": "A bottle on the sand"
+  },
+  {
+   "id": "inc-bottle2",
+   "map": "gl-hq-cove",
+   "x": 15,
+   "y": 10,
+   "look": "inc-bottle",
+   "talk": [
+    {
+     "say": "",
+     "text": "I'M COMING TO VISIT, NOW THAT IT'S ALL OVER. MY SISTER IS COMING TOO. SHE SAYS THAT SHE WANTS TO SEE THE LAMP. PERRIN."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.perrin.bottle",
+     "inc.perrin.before"
+    ]
+   },
+   "name": "Another bottle"
   },
   {
    "id": "inc-chalk",
@@ -105072,7 +105329,7 @@
    "talk": [
     {
      "say": "",
-     "text": "ONE CHEESE, PAID. ONE LOAF, PAID. FOUR BISCUITS, PAID. ONE JAR OF JAM. NO, TWO, I'VE ASKED HER. PAID. THANK YOU FOR THE SUPPER. J. TARROW."
+     "text": "TWO CHEESES, PAID. ONE LOAF, PAID. FOUR BISCUITS, PAID. ONE JAR OF JAM. NO, TWO, I'VE ASKED HER. PAID. THANK YOU FOR THE SUPPER. J. TARROW."
     }
    ],
    "when": {
@@ -105304,7 +105561,8 @@
      "quest.inc-spoon.end"
     ],
     "not": [
-     "inc.spoon.board"
+     "inc.spoon.board",
+     "inc.spoon.dropped"
     ]
    },
    "name": "A notice"
@@ -131791,6 +132049,32 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "flag": [
+     "quest.inc-spoon.1",
+     "kd.broken.clanghammer"
+    ],
+    "not": "quest.inc-spoon.end"
+   },
+   "do": [
+    {
+     "set": {
+      "quest.inc-spoon.end": true,
+      "inc.spoon": "dropped",
+      "inc.spoon.dropped": true,
+      "inc.on": false
+     }
     }
    ]
   },
@@ -162228,7 +162512,7 @@
     },
     "then": [
      {
-      "say": "perrin",
+      "say": "jersey",
       "text": "\"I'm still here. I didn't know where else to be.\""
      }
     ],
@@ -162246,19 +162530,19 @@
       "text": "A boy is sitting behind the rocks, wet through, in an Armada jersey. The colour has gone out of him, right to the ends of his fingers."
      },
      {
-      "say": "perrin",
+      "say": "jersey",
       "text": "\"Please don't shout. I'm not with them. I was, this morning.\""
      },
      {
-      "say": "perrin",
+      "say": "jersey",
       "text": "\"They were taking the fishing boats from a village. All of them, and it was all they had. I was meant to hold the rope. I let go of it.\""
      },
      {
-      "say": "perrin",
+      "say": "jersey",
       "text": "\"Then the storm came. I don't know if I fell in or jumped.\""
      },
      {
-      "say": "perrin",
+      "say": "jersey",
       "text": "\"I've been trying to think what colour our front door is, at home. I can't. I've been trying all day.\""
      }
     ]
@@ -162277,8 +162561,12 @@
         "text": "Lee holds out a hand. It takes a long time. Then a cold grey one takes hold of it."
        },
        {
+        "say": "jersey",
+        "text": "\"They'll be angry that I'm gone. I don't think they'll know my name, though. Nobody ever asked it.\""
+       },
+       {
         "say": "perrin",
-        "text": "\"They'll be angry that I'm gone. I don't think they'll know my name, though. Nobody ever asked it. It's Perrin.\""
+        "text": "\"It's Perrin.\""
        },
        {
         "fade": "Up through the tunnel, slowly, to Nan's fire."
@@ -162369,8 +162657,12 @@
         "text": "Lee fetches bread, cheese and his own spare coat. It's too small. Perrin puts it on anyway, and does up every button."
        },
        {
+        "say": "jersey",
+        "text": "\"Nobody asked me what I wanted before. I want to go home.\""
+       },
+       {
         "say": "perrin",
-        "text": "\"Nobody asked me what I wanted before. I want to go home. My name's Perrin. In case anybody comes looking.\""
+        "text": "\"My name's Perrin. In case anybody comes looking.\""
        },
        {
         "fade": "Captain Ami's boat slips out on the evening tide, close to the shore, with no lamp lit."
@@ -162454,7 +162746,7 @@
       "label": "Ask what people up on the headland think first",
       "do": [
        {
-        "say": "perrin",
+        "say": "jersey",
         "text": "\"I'll wait. I'm good at waiting.\""
        },
        {
@@ -162756,7 +163048,7 @@
      },
      {
       "say": "joss",
-      "text": "\"I'm Joss. I had a cart, and a milk round, all the way to Greyford. Then the grey ships shut the road, and nobody wanted a man with no road.\""
+      "text": "\"I'm Joss. I had a cart, and a milk round, all the way to Greyford. Then the grey ships shut the road. By the time that it opened again, I'd had to sell the cart.\""
      },
      {
       "say": "joss",
@@ -162849,7 +163141,7 @@
       ]
      },
      {
-      "label": "It has to stop, and he has to pay it back",
+      "label": "It has to stop. Pay it all back, and find work in town",
       "do": [
        {
         "say": "joss",
@@ -162857,7 +163149,7 @@
        },
        {
         "say": "",
-        "text": "Joss writes it all down, even the crusts. Lee makes sure that they both get a hot supper, and Hobb's bakery in Puddlebrook could use a carter."
+        "text": "Joss writes it all down, even the crusts. Lee makes sure that they both get a hot supper, and Mrs Crumb's bakery in Puddlebrook could use a carter."
        },
        {
         "say": "elsie",
@@ -163386,6 +163678,70 @@
     ]
    }
   ],
+  "inc.spoon.snooze1": [
+   {
+    "if": {
+     "flag": "inc.spoon.board"
+    },
+    "then": [
+     {
+      "say": "snooze",
+      "text": "\"Everybody's home. I heard them all say so. I'm still short of a spoon, and do you know, I don't mind.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "inc.spoon.meeting"
+      },
+      "then": [
+       {
+        "say": "snooze",
+        "text": "\"Thirty-nine. I counted twice. Don't look at me like that, I'm only saying.\""
+       }
+      ],
+      "else": [
+       {
+        "say": "snooze",
+        "text": "\"Forty, Lee. Every night this week.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "inc.spoon.mayor1": [
+   {
+    "if": {
+     "flag": "inc.spoon.board"
+    },
+    "then": [
+     {
+      "say": "mayor",
+      "text": "\"I've been practising the names. CHARLEE is my favourite. It has such a good echo!\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "inc.spoon.meeting"
+      },
+      "then": [
+       {
+        "say": "mayor",
+        "text": "\"Two people came to my meeting! One of them was me!\""
+       }
+      ],
+      "else": [
+       {
+        "say": "mayor",
+        "text": "\"I tried banging on the table with a carrot. It isn't the same. It's also now soup.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
   "inc.spoon.snooze2": [
    {
     "if": {
@@ -163394,7 +163750,7 @@
     "then": [
      {
       "say": "snooze",
-      "text": "\"The night the lamp went out, he read that list in the pitch dark. Every single name shouted back. I very nearly nodded off.\""
+      "text": "\"The night the lamp went out, he read that list in the pitch dark. One of ours didn't answer. He left the hook empty, and read it out every night till it was full.\""
      }
     ],
     "else": [
@@ -163426,7 +163782,7 @@
     "then": [
      {
       "say": "mayor",
-      "text": "\"I read that list in the dark, you know, the night the lamp went out. It's the best speech I ever made. It was only names.\""
+      "text": "\"I've written a great many speeches. That list is the best one, you know. It's only names.\""
      }
     ],
     "else": [

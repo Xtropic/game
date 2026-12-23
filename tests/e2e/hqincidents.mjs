@@ -45,13 +45,8 @@ try {
     }
     fail(`nobody could talk to ${id}`); return { said: [], options: [] };
   };
-  const DOOR = { [LH]: [16, 13], "gl-hq-cove": [12, 6], "gl-in-hq-cottage": [5, 6], "gl-in-hq-kennel": [5, 6], "gl-in-hq-cellar": [5, 4], "gl-in-hq-hall": [6, 7], "gl-lamproom": [6, 8] };
+  const DOOR = { "gl-emberglen": [16, 19], [LH]: [16, 13], "gl-hq-cove": [12, 6], "gl-in-hq-cottage": [5, 6], "gl-in-hq-kennel": [5, 6], "gl-in-hq-cellar": [5, 4], "gl-in-hq-hall": [6, 7], "gl-lamproom": [6, 8] };
 
-  await part("quiet", async () => {
-    // not while anything else is going on
-    for (const [why, stage, more] of [["Bodge is waiting", "g36", { "riftScene.clanghammer": null }], ["Grimma is waiting", "g60", { "riftScene.emberglen": null }], ["Pasang is waiting", "g51", { "kd.own.yak-pass": "lee" }], ["a broken realm's envoy is waiting", "g51", { "kd.own.yak-pass": null, "kd.broken.emberglen": true }], ["visiting day", "g70", { "kd.broken.emberglen": null }], ["the lamp is out", "g79", {}], ["the ledger isn't explained", "g51", { "tut.ledger": null }], ["before the council", "g35", {}]]) {
-      await homecoming(stage, more); check(!(await flags())["inc.on"], `nothing starts: ${why}`); await wipe(); }
-  });
 
   for (const way of ["stay", "sent"]) await part(`perrin-${way}`, async () => {
       let d = await homecoming("g51", { "kd.own.yak-pass": null, "kd.broken.emberglen": null }); check(said(d, /wind gets up/) && (await f("quest.inc-perrin.1")), "the storm");
@@ -71,6 +66,7 @@ try {
   await part("perrin-gone", async () => {
     await homecoming("g66"); check(await f("quest.inc-perrin.1"), "it can start as late as g66"); await set("g70", {}, LH, 18, 9); await step(LEFT, (e) => e.feet[0] < 17, 900); check((await f("inc.perrin")) === "gone" && !(await f("inc.on")), "nobody came: he went home by himself");
     let d = await talk("inc-chalk", "g104", "gl-hq-cove"); check(said(d, /LEAVING THE LAMP ON/), "and left a note"); check(!(await seen("inc-perrin")), "he isn't there as well");
+    for (const id of ["inc-hobday", "inc-reddaway"]) { const x = await talk(id, "g110", LH); check(x.said.length && !said(x, /coat|that boy|letters/), `${id} never met him: ${x.said}`); }
     await wipe(); await homecoming("g110"); check(!(await f("quest.inc-perrin.1")), "never after the war");
   });
 
@@ -101,7 +97,7 @@ try {
     let d = await homecoming("g54", DONE); check(said(d, /ABOUT a cheese/), "it starts"); d = await talk("inc-pettifer", "g54", LH); check(said(d, /count to eleven/), "Miss Pettifer tells Lee"); check(!(await seen("inc-joss")), "nobody on the headland yet");
     for (const [i, m] of [[1, LH], [2, "gl-in-hq-cottage"], [3, "gl-in-hq-cellar"]]) { await set("g54", {}, "gl-hq-cove", 12, 6); check(!(await seen("inc-joss")), "nobody in the cove until the clues are found"); d = await talk(`inc-clue${i}`, "g54", m); check(await f(`inc.larder.clue${i}`), `clue ${i}: ${d.said}`); }
     d = await talk("inc-joss", "g54", "gl-hq-cove"); check(said(d, /on holiday/) && d.options.length === 3, "Joss and Elsie"); await pick("Go away and think about it"); await read(); d = await talk("inc-joss", "g54", "gl-hq-cove"); check(said(d, /still here/), "they wait");
-    await pick(way === "job" ? "Offer him a job in the stores, and a fair share" : "It has to stop, and he has to pay it back"); await read(); check((await f(`inc.larder.${way}`)) && !(await f("inc.on")), `${way}: done`);
+    await pick(way === "job" ? "Offer him a job in the stores, and a fair share" : "It has to stop. Pay it all back, and find work in town"); await read(); check((await f(`inc.larder.${way}`)) && !(await f("inc.on")), `${way}: done`);
     const first = await talk("inc-pettifer-after", "g54", LH); await after("g55"); check(await f("inc.larder.later"), "later"); const second = await talk("inc-pettifer-after", "g55", LH), third = await talk("inc-pettifer-after", "g104", LH); check(new Set([first, second, third].map((x) => x.said.join())).size === 3 && third.said.length === 1, "Miss Pettifer has three different things to say");
     if (way === "job") { for (const id of ["inc-joss-after", "inc-elsie-after"]) { const a = await talk(id, "g55", LH), b = await talk(id, "g104", LH); check(a.said.length && b.said.length && a.said[0] !== b.said[0], `${id} lives here now`); } } else { d = await talk("inc-list", "g55", LH); check(said(d, /FOUR BISCUITS, PAID/), "the list, paid"); }
   });
@@ -113,12 +109,17 @@ try {
     d = await talk("mayor-lh", "g55", LH); check(said(d, /perfectly good spoon/) && d.options.includes("I'm ready to settle this"), "the Mayor's side, and then Lee may settle it"); await pick("I'm ready to settle this"); d = await read(); check(d.options.length === 3 && !d.options.some((o) => /counts/.test(o)), "only two sides to take, so far"); await pick("Not yet"); await read();
     if (way === "board") { d = await talk("mayor-lh", "g55", LH); await pick("Who came to the meeting?"); d = await read(); check(said(d, /some use to somebody/), "why the Mayor wants a meeting"); d = await talk("mayor-lh", "g55", LH); await pick("I'm ready to settle this"); d = await read(); check(d.options.length === 3, "one half isn't enough"); await pick("Not yet"); await read(); d = await talk("snooze-lh", "g55", LH); await pick("What happens when you've counted them?"); d = await read(); check(said(d, /walked in/), "why Snooze counts"); }
     d = await talk("snooze-lh", "g55", LH); await pick("I'm ready to settle this"); await read(); await pick({ drawer: "Snooze is right. The spoon goes back", meeting: "The Mayor is right. He can keep the spoon", board: "One of you counts. One of you calls. Do it together" }[way]); d = await read(); check((await f(`inc.spoon.${way}`)) && !(await f("inc.on")), `${way}: settled`);
-    d = await talk(way === "board" ? "inc-homeboard" : "inc-notice", "g55", LH); check(d.said.length === 1, `there's something to see: ${d.said}`); d = await talk("mayor-lh", "g55", LH); check(!said(d, /spoon/), "the Mayor is himself again"); await after("g56"); check(await f("inc.spoon.later"), "later");
+    d = await talk(way === "board" ? "inc-homeboard" : "inc-notice", "g55", LH); check(d.said.length === 1, `there's something to see: ${d.said}`); d = await talk("mayor-lh", "g55", LH); check(d.said.length === 1, `the Mayor has something to say about it: ${d.said}`); d = await talk("mayor-lh", "g55", LH); check(said(d, /ANNOUNCING/), "and then he is himself again"); await after("g56"); check(await f("inc.spoon.later"), "later");
     for (const id of ["mayor-lh", "snooze-lh"]) { const a = await talk(id, "g104", LH), b = await talk(id, "g104", LH); if (!a.said.length) console.log(JSON.stringify(a), await page.evaluate(() => JSON.stringify(window.__lull.game.flags))); check(a.said.length === 1 && a.said[0] !== b.said[0], `${id}, much later, once: ${a.said}`); }
   });
   await part("late", async () => { // everything else can still be met once the war is over, one after another
     for (const id of ["escape", "larder", "spoon"]) { if (!(await there(id))) continue; await homecoming("g110"); check(await f(`quest.inc-${id}.1`), `${id} starts at g110`); await homecoming("g110"); await set("g110", { [`quest.inc-${id}.end`]: true, "inc.on": false }, LH, 16, 13); await read(); check((await f(`inc.${id}.before`)) === undefined, "and nobody says that they were here before"); }
     await homecoming("g110"); check(!(await f("inc.on")), "then all is quiet");
+  });
+  await part("quiet", async () => {
+    // not while anything else is going on
+    for (const [why, stage, more] of [["Bodge is waiting", "g36", { "riftScene.clanghammer": null }], ["Grimma is waiting", "g60", { "riftScene.emberglen": null }], ["Pasang is waiting", "g51", { "kd.own.yak-pass": "lee" }], ["a broken realm's envoy is waiting", "g51", { "kd.own.yak-pass": null, "kd.broken.emberglen": true }], ["visiting day", "g70", { "kd.broken.emberglen": null }], ["the lamp is out", "g79", {}], ["the ledger isn't explained", "g51", { "tut.ledger": null }], ["before the council", "g35", {}]]) {
+      await homecoming(stage, more); check(!(await flags())["inc.on"], `nothing starts: ${why}`); await wipe(); }
   });
   if (errs.length) fail(errs.join("\n")); else ok("no page errors");
 } finally { await b.close(); server.close(); }
