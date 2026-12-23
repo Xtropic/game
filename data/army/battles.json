@@ -2986,12 +2986,18 @@
     "g": "gate",
     "y": "yard"
    },
+   "simple": true,
+   "foe": "armada",
+   "hard": 1.2,
+   "grow": 0.13,
+   "quit": "Carry on",
+   "tip": "One gap in the wall. Hold it, and watch the rocks on the right.",
    "name": "The lighthouse headland",
    "hold": 140,
    "look": "coast",
    "intro": [
     "Armada troopers are climbing the cliff path to the lighthouse. Lee's family is still out on the grass.",
-    "Pick a company, then send it somewhere or at an enemy. Hold the wall gap till they give up, or break them."
+    "Pick a company, then send it somewhere or at an enemy. Hold the wall gap till dark, and be the side that's doing better!"
    ],
    "terrain": [
     "~~yyyyyyyyyyyyyyyyyyyyyyyyyyyy~~",
@@ -3288,7 +3294,11 @@
       "hero": "\"The lens throws the light miles out to sea. Up close it's like staring at the sun.\""
      },
      "effect": {
-      "enemyMorale": 12
+      "power": {
+       "kind": "blind",
+       "secs": 12,
+       "does": "They can't see: no arrows, and they fight badly for a bit."
+      }
      }
     },
     {
@@ -3299,7 +3309,11 @@
       "hero": "\"Nan with a frying pan. I'd run.\""
      },
      "effect": {
-      "enemyMorale": 8
+      "power": {
+       "kind": "scare",
+       "secs": 5,
+       "does": "Every one of them jumps back in fright."
+      }
      }
     }
    ],
@@ -3321,12 +3335,17 @@
     "g": "gate",
     "y": "yard"
    },
+   "simple": true,
+   "foe": "armada",
+   "hard": 1.36,
+   "quit": "Have a rest",
+   "tip": "One bridge over the stream. Hit them while they're crossing.",
    "name": "The Clanghammer pass",
    "hold": 150,
    "look": "rock",
    "intro": [
     "Grey Armada troopers are marching up the pass to take Clanghammer's engine.",
-    "Pick a company, then send it somewhere or at an enemy. Hold the gate till they give up, or break them."
+    "Pick a company, then send it somewhere or at an enemy. Hold on till dark, and be the side that's doing better!"
    ],
    "terrain": [
     ".yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.",
@@ -3412,16 +3431,6 @@
       2.2
      ],
      "if": "recruited.hetty"
-    },
-    {
-     "id": "stokers",
-     "name": "The boiler stokers",
-     "kind": "bow",
-     "at": [
-      19,
-      2.2
-     ],
-     "unless": "recruited.hetty"
     }
    ],
    "theirs": [
@@ -3573,12 +3582,11 @@
       "hero": "\"Water turns into about seventeen hundred times as much steam. That's a LOT of fog.\""
      },
      "effect": {
-      "stakes": [
-       12,
-       5,
-       19,
-       8
-      ]
+      "power": {
+       "kind": "slow",
+       "secs": 14,
+       "does": "They slow right down and fight badly for a bit."
+      }
      }
     },
     {
@@ -3589,7 +3597,11 @@
       "hero": "\"Loud noises make people jumpy. Even grey ones.\""
      },
      "effect": {
-      "enemyMorale": 12
+      "power": {
+       "kind": "scare",
+       "secs": 5,
+       "does": "Every one of them jumps back in fright."
+      }
      }
     }
    ],
@@ -3611,11 +3623,12 @@
     "g": "gate",
     "y": "yard"
    },
-   "name": "Defend the realm",
+   "simple": true,
+   "name": "Defend the region",
    "hold": 130,
    "intro": [
-    "The Grey Armada has marched on the realm. Its home guard is on the wall.",
-    "Pick a company, then send it somewhere or at an enemy. Hold the gate till they give up, or break them."
+    "The Grey Armada has marched on the region. Its home guard is on the wall.",
+    "Pick a company, then send it somewhere or at an enemy. Hold on till dark, and be the side that's doing better!"
    ],
    "terrain": [
     ".yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.",
@@ -3878,18 +3891,22 @@
     {
      "id": "bells",
      "name": "Ring every bell",
-     "text": "Every bell in the realm rings at once. The troopers come on rattled.",
+     "text": "Every bell for miles rings at once, and everyone on the wall stands up a bit straighter.",
      "opinions": {
       "hero": "\"Sound is just air wobbling. Loud air wobbling.\""
      },
      "effect": {
-      "enemyMorale": 10
+      "power": {
+       "kind": "cheer",
+       "secs": 3,
+       "does": "Your side gets its courage back."
+      }
      }
     }
    ],
    "won": "The Armada falls back",
    "lost": "The Armada is through the gate",
-   "wonNote": "The realm holds.",
+   "wonNote": "The region holds.",
    "lostNote": "The home guard falls back from the gate."
   },
   "gl-assault": {
@@ -3905,11 +3922,13 @@
     "g": "gate",
     "y": "yard"
    },
+   "simple": true,
+   "limit": 300,
    "name": "March on the fort",
    "attack": true,
    "intro": [
     "Lee's companies are camped before the Armada's fort.",
-    "This time you're attacking. Break every company they have. Go through the gate, or round."
+    "This time you're attacking. Break every company they have."
    ],
    "terrain": [
     ".yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.",
@@ -4148,14 +4167,18 @@
    ],
    "stratagems": [
     {
-     "id": "dawn",
-     "name": "Come at dawn",
-     "text": "March by night and be at the ditch before the sun is up. The first blow lands before they're ready.",
+     "id": "howl",
+     "name": "Charlee's big howl",
+     "text": "Charlee sits down behind the army and howls. Then everybody howls. It helps more than you'd think.",
      "opinions": {
-      "hero": "\"Sleepy guards. Very sleepy guards.\""
+      "hero": "\"Dogs howl to say 'I'm here, where are you?' And we're all here.\""
      },
      "effect": {
-      "enemyMorale": 10
+      "power": {
+       "kind": "cheer",
+       "secs": 3,
+       "does": "Your side gets its courage back."
+      }
      }
     }
    ],
@@ -4177,12 +4200,19 @@
     "g": "gate",
     "y": "yard"
    },
+   "simple": true,
+   "foe": "gloam",
+   "hard": 0.76,
+   "grow": 0.07,
+   "quit": "Have a rest",
+   "most": 6,
+   "tip": "The ridge is high ground. Let them climb up to you.",
    "name": "The Grey Spire",
    "hold": 170,
    "look": "gloam",
    "intro": [
-    "Every realm has come. Before the Grey Spire, the Gloam's last army is waiting.",
-    "Break their army, or hold the ridge until they give up."
+    "Lee's friends have come. Before the Grey Spire, the Gloam's last army is waiting.",
+    "Break their army, or be the side that's doing better when night falls."
    ],
    "terrain": [
     ".yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.",
@@ -4587,30 +4617,33 @@
       "hero": "\"Light travels about three hundred thousand kilometres a second. They'll see it before they hear us.\""
      },
      "effect": {
-      "enemyMorale": 15
+      "power": {
+       "kind": "cheer",
+       "secs": 3,
+       "does": "Your side gets its courage back."
+      }
      }
     },
     {
      "id": "steam",
      "name": "Snooze's steam carts",
-     "text": "Clanghammer's steam carts roll out and fog the crossing. Anyone fighting at the channel fights slower.",
+     "text": "The steam carts roll out and fog the crossing. Anyone fighting at the channel fights slower.",
      "opinions": {
       "hero": "\"Fog at the crossing. They'll have to come through it to reach us.\""
      },
      "effect": {
-      "stakes": [
-       13,
-       12,
-       21,
-       16
-      ]
+      "power": {
+       "kind": "slow",
+       "secs": 14,
+       "does": "They slow right down and fight badly for a bit."
+      }
      }
     }
    ],
    "won": "The Gloam's army breaks",
    "lost": "Pushed back off the ridge",
    "wonNote": "The way to the Spire is open.",
-   "lostNote": "The realms regroup on the ridge. Try again."
+   "lostNote": "Everyone gathers again on the ridge. Try again."
   },
   "gl-drill": {
    "id": "gl-drill",
@@ -4626,11 +4659,14 @@
     "y": "yard"
    },
    "name": "Drill: the scarecrow army",
+   "simple": true,
    "attack": true,
    "look": "rock",
    "limit": 240,
+   "hard": 0.5,
+   "quit": "Carry on",
    "intro": [
-    "Snooze's drill. The enemy is a row of scarecrows in old Armada helmets."
+    "Snooze's drill. The enemy is a field of scarecrows in old Armada helmets."
    ],
    "terrain": [
     ".yyyyyyyyyyyyyyyyyy.",
@@ -4684,22 +4720,22 @@
    "theirs": [
     {
      "id": "s-straw1",
-     "name": "Scarecrows",
-     "kind": "foot",
+     "name": "Broomstick scarecrows",
+     "kind": "pike",
      "at": [
-      8,
-      9.5
+      7,
+      8
      ],
      "officer": "warden",
      "level": 1
     },
     {
      "id": "s-straw2",
-     "name": "More scarecrows",
-     "kind": "foot",
+     "name": "Hobby-horse scarecrows",
+     "kind": "horse",
      "at": [
-      13,
-      9.5
+      14,
+      8
      ],
      "officer": "warden",
      "level": 1
@@ -4721,20 +4757,43 @@
       "hero": "\"Sound is just the air wobbling. Lots of wobbling!\""
      },
      "effect": {
-      "enemyMorale": 10
+      "power": {
+       "kind": "cheer",
+       "secs": 3,
+       "does": "Your side gets its courage back."
+      }
      }
     }
    ],
    "won": "The scarecrows are routed",
    "lost": "The scarecrows hold. Somehow.",
-   "wonNote": "Not one scarecrow ran away. They can't.",
+   "wonNote": "For scarecrows, they put up quite a fight.",
    "lostNote": "Snooze laughs. You know how it works now.",
    "coach": {
     "by": "Snooze",
-    "council": "The war council. Pick a plan, then press To the field.",
-    "order": "Move the cursor onto the red scarecrows, then {pick} to charge!",
-    "pause": "Good! Now {pause}. The clock stops while you think.",
-    "done": "Stopped! Give more orders, or {pause} again to carry on."
+    "council": "The war council. This is who's coming, and what beats what. Now press To battle!",
+    "steps": [
+     {
+      "say": "Swords beat spears. Move the cursor onto the scarecrows with broomsticks, then {pick}!",
+      "until": "foot>pike"
+     },
+     {
+      "say": "{next} till you've got the friend with spears. Spears beat riders: send them at the hobby horses!",
+      "until": "pike>horse"
+     },
+     {
+      "say": "Now your trick: {trick}. You get it back after a while.",
+      "until": "trick"
+     },
+     {
+      "say": "Last thing: {pause}. The clock stops while you think.",
+      "until": "pause"
+     },
+     {
+      "say": "Stopped! Give all the orders you like, then {pause} again to carry on.",
+      "until": "go"
+     }
+    ]
    }
   }
  }

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { REALMS, REALM, MAP_AT, attackResult, canAttack, canBetray, defence, spireArmy, kingdomDay, marchOf, need, odds, owner, siegeFought, siegeResult, townsBack } from "../../src/edition/kingdom";
+import { REALMS, REALM, MAP_AT, attackResult, canAttack, canBetray, defence, spireArmy, kingdomDay, kingdomOpen, marchOf, need, odds, owner, siegeFought, siegeResult, townsBack } from "../../src/edition/kingdom";
+import story from "../../data/godlee/story.json";
+import type { Story } from "../../src/story/story";
 import { mapSeen } from "../../src/ui/mapFog";
+import { seeded } from "../../src/battle/rules";
 import { NEUTRAL } from "../../src/cast/attributes";
 
 describe("God Lee kingdom", () => {
@@ -55,10 +58,10 @@ describe("God Lee kingdom", () => {
     const camp: Record<string, string | number | boolean> = { stage: "g100", "chair.nan": true, "kd.march": "grey-watch>cloudspire:1" };
     expect(kingdomDay(camp, 0, () => undefined, 0, () => 0).lines.join(" ")).not.toMatch(/Armada/);
   });
-  it("no march lands or sets out in the sad days at Frostmoor (g67 to g69), and they start again after", () => {
+  it("no march lands or sets out in the sad days at Frostmoor (g67 to g69) or on visiting day (g70), and they start again after", () => {
     const day = (stage: string, march = "") => { const f: Record<string, string | number | boolean> = { stage, "chair.nan": true, "kd.march": march }; return { f, said: kingdomDay(f, 100, () => undefined, 0, () => 0).lines.join(" ") }; };
-    for (const stage of ["g67", "g68", "g69"]) for (const march of ["", "grey-watch>cloudspire:1", "grey-watch>cloudspire:3"]) { const { f, said } = day(stage, march); expect(said, stage).not.toMatch(/Armada|raided/); expect(f["kd.march"], stage).toBe(""); }
-    for (const stage of ["g66", "g70"]) { const { f, said } = day(stage); expect(said, stage).toMatch(/the Armada is marching/); expect(f["kd.march"], stage).not.toBe(""); }
+    for (const stage of ["g67", "g68", "g69", "g70"]) for (const march of ["", "grey-watch>cloudspire:1", "grey-watch>cloudspire:3"]) { const { f, said } = day(stage, march); expect(said, stage).not.toMatch(/Armada|raided/); expect(f["kd.march"], stage).toBe(""); }
+    for (const stage of ["g66", "g64"]) { const { f, said } = day(stage); expect(said, stage).toMatch(/the Armada is marching/); expect(f["kd.march"], stage).not.toBe(""); }
     expect(day("g66", "grey-watch>cloudspire:1").said).toMatch(/Cloudspire was raided/);
   });
   it("towns lost in an older save go back to Lee once; forts, wild land and later losses stay as they are", () => {
@@ -76,6 +79,30 @@ describe("God Lee kingdom", () => {
     attackResult(f, "bramble-downs", true); f["kd.wall.bramble-downs"] = 1;
     for (let d = 0; d < 3; d++) kingdomDay(f, 0, () => undefined, 0, () => 0.9);
     expect(owner(f, "bramble-downs")).toBe("lee");
+  });
+  it("a friend's town won back from the Armada is glad to be free, and never throws Lee out", () => {
+    const f: Record<string, string | number | boolean> = { stage: "g40", "chair.nan": true, "kd.own.clanghammer": "grey" };
+    const a = attackResult(f, "clanghammer", true); expect(a.line).toMatch(/free/); expect(a.line).not.toMatch(/rise up/);
+    for (let d = 0; d < 10; d++) kingdomDay(f, 0, () => undefined, 0, () => 0.9);
+    expect(owner(f, "clanghammer")).toBe("lee");
+  });
+  it("a land Lee has made amends with stays his friend", () => {
+    const S = (story as unknown as Story).scripts, sets = (steps: unknown): Record<string, unknown>[] => Array.isArray(steps) ? steps.flatMap(sets) : steps && typeof steps === "object" ? ["set" in steps ? (steps as { set: Record<string, unknown> }).set : {}, ...Object.values(steps).flatMap(sets)] : [];
+    for (const land of ["clanghammer", "emberglen", "sunmarch", "cloudspire"]) {
+      const mended = sets(S[`amends.${land}.1`]).find((x) => x[`kd.mended.${land}`]); expect(mended, land).toBeTruthy();
+      const f = { stage: "g69", "chair.nan": true, [`kd.broken.${land}`]: true, [`kd.own.${land}`]: "lee", [`kd.was.${land}`]: "rival", "kd.lastNews": "They won't stand with Lee now.", ...mended } as Record<string, string | number | boolean>;
+      for (let d = 0; d < 10; d++) { kingdomDay(f, 0, () => undefined, 0, () => 0.9); expect(owner(f, land), `${land} after ${d + 1} days`).toBe("lee"); expect(need(f, land)).toBe(0); }
+    }
+  });
+  it("a rift's land is in the ledger the day the rift opens", () => {
+    for (const [land, st] of [["clanghammer", 35], ["emberglen", 60], ["sunmarch", 70], ["cloudspire", 35]] as const) { const f = { stage: `g${st}`, "chair.nan": true, [`kd.rift.${land}`]: true }; expect(kingdomOpen(f), land).toBe(true); expect(canBetray(f, land), land).toBe(true); expect(mapSeen(f, ...MAP_AT[land]), land).toBe(true); }
+  });
+  it("a player who leaves the ledger alone never loses Puddlebrook, nor more than two of his friends' regions", () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const f: Record<string, string | number | boolean> = { stage: "g30", "chair.nan": true }, rng = seeded(seed);
+      for (let st = 30; st <= 70; st++) { f.stage = `g${st}`; kingdomDay(f, 0, () => undefined, 0, rng); }
+      const lost = REALMS.filter((r) => !r.fort && !r.wild && owner(f, r.id) === "grey").map((r) => r.id); expect(lost.length).toBeLessThanOrEqual(2); expect(lost).not.toContain("puddlebrook");
+    }
   });
   it("an ally can be marched on only in a story rift, and it breaks the alliance", () => {
     const f: Record<string, string | number | boolean> = { stage: "g40", "chair.nan": true };

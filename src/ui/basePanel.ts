@@ -58,7 +58,7 @@ export interface BaseHost {
   /** God Lee: a friend's attributes as a garrison officer. */
   officer?(id: string): Attrs;
   /** God Lee: Lee leads a kingdom battle himself (closes the ledger); `done` gets the result. */
-  lead?(realm: string, attack: boolean, done: (won: boolean) => void): void;
+  lead?(realm: string, attack: boolean, done: (won: boolean) => void, back?: () => void): void;
 }
 
 import { GODLEE } from "../edition/edition";
@@ -66,7 +66,7 @@ import { RECRUIT, compatWith, critterLook, critterSkills } from "../edition/comp
 import { PAL_COVER, compatHearts, compatPower, compatWord, lovesOf } from "../kith/compat";
 import SKILL_BOOK from "../../data/battle/skills.json";
 import { fogTexture, mapSeen } from "./mapFog";
-import { MAP_AT, MARCH_COST, LANDS, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, canBetray, defence, garrisonOf, heldBy, hold, kingdomOpen, marchOf, need, owner, siegeFought, strength, wallOf, type Realm } from "../edition/kingdom";
+import { MAP_AT, MARCH_COST, LANDS, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, canBetray, defence, garrisonOf, heldBy, hold, kingdomOpen, marchOf, need, owner, siegeFought, strength, the, wallOf, type Realm } from "../edition/kingdom";
 import { CRITTERS, critterName } from "../edition/critters";
 import { LORE, PET_NAMES, familyLore, kindLore } from "../kith/lore";
 import { FOOD } from "../kith/befriend";
@@ -175,7 +175,8 @@ export class BasePanel {
     } else if (this.sub === "realm") {
       const acts = this.realmActs(); const m = Math.max(1, acts.length);
       if (up) this.part = (this.part + m - 1) % m; else if (down) this.part = (this.part + 1) % m;
-      else if (ok || left || right) acts[this.part]?.do(left ? -1 : 1); else if (back) this.sub = "list";
+      else if (ok || ((left || right) && acts[this.part]?.label.startsWith("On guard"))) acts[this.part]?.do(left ? -1 : 1); else if (back) this.sub = "list"; // only choosing a guard goes sideways: nothing else is bought, sent or broken by a nudge
+      if (!ok) this.breaking = "";
     } else if (this.sub === "branch") {
       const k = KEEPSAKES[this.host.armed()[this.i]]; const m = k?.branches.length ?? 0;
       if (up) this.part = (this.part + m - 1) % Math.max(1, m); else if (down) this.part = (this.part + 1) % Math.max(1, m);
@@ -247,7 +248,7 @@ export class BasePanel {
       case "Train": if (this.host.kithHere()[this.i]) { this.sub = "train"; this.part = 0; } return;
       case "Buddies": this.cycleBuddy(); return;
       case "Book": return;
-      case "Kingdom": if (this.realms()[this.i]) { if (this.realmActs().length) { this.sub = "realm"; this.part = 0; } else { this.msg = "Nothing to do here yet."; sfx.bump(); } } return;
+      case "Kingdom": if (this.realms()[this.i]) { if (this.realmActs().length) { this.sub = "realm"; this.part = 0; this.breaking = ""; } else { this.msg = "Nothing to do here yet."; sfx.bump(); } } return;
       case "Roads": {
         if (!this.host.kithHere().length) { this.msg = "No kith are staying at Thornwick to send."; sfx.bump(); return; }
         this.sub = "road"; this.part = 0; return;
@@ -412,7 +413,7 @@ export class BasePanel {
   }
 
   // ---- God Lee's kingdom (src/edition/kingdom.ts) ----------------------------------------------------------
-  private realms(): Realm[] { return REALMS.filter((r) => r.fort ? r.next.some((n) => owner(this.f, n) === "lee" || REALM[n].fort === undefined && owner(this.f, n) === "grey") : owner(this.f, r.id) !== "far"); } // forts show once they border Lee's banner
+  private realms(): Realm[] { return REALMS.filter((r) => r.fort ? r.next.some((n) => owner(this.f, n) === "lee" || REALM[n].fort === undefined && owner(this.f, n) === "grey") : owner(this.f, r.id) !== "far").filter((r) => mapSeen(this.f, ...MAP_AT[r.id])); } // only what the map shows; forts show once they border Lee's banner
   /** Friends who could guard a realm: at the lighthouse, not travelling, not guarding somewhere else. */
   private guards(realm: string): string[] {
     const elsewhere = new Set(REALMS.filter((r) => r.id !== realm).map((r) => garrisonOf(this.f, r.id)).filter(Boolean));
@@ -433,7 +434,7 @@ export class BasePanel {
         if (next) f[`kd.garrison.${r.id}`] = next; else delete f[`kd.garrison.${r.id}`];
         this.msg = next ? `${this.name(next)} guards ${r.name}.` : `Nobody guards ${r.name} now.`; sfx.bump(); } });
       if (m && m.to === r.id && this.host.lead) out.push({ label: "Lead the defence yourself", note: "Fight the battle now, with every company you have.", do: () => {
-        const lead = this.host.lead!; this.close(); lead(r.id, false, (won) => { this.host.game.flags["kd.lastNews"] = siegeFought(this.host.game.flags, m, won, this.host.game); }); } });
+        const lead = this.host.lead!; this.close(); lead(r.id, false, (won) => { this.host.game.flags["kd.lastNews"] = siegeFought(this.host.game.flags, m, won, this.host.game); }, () => {}); } });
     }
     if (own === "lee" && LANDS[r.land] && f[`kd.rift.${r.land}`] && !f[`kd.broken.${r.land}`]) out.push({ label: `Make peace with ${LANDS[r.land]}`, note: "Talk it through and stay friends. The rift closes, and Lee can't march on them.", do: () => {
       delete f[`kd.rift.${r.land}`]; sfx.pickup(); this.msg = `Lee and ${LANDS[r.land]} shake hands. Friends again.`; } });
@@ -441,45 +442,56 @@ export class BasePanel {
       const betray = canBetray(f, r.id), warn = betray ? ` This breaks Lee's alliance with ${LANDS[r.land]}, win or lose, and changes how the story ends.` : "";
       const best = this.guards(r.id).map((id) => ({ id, p: attackOdds(f, r.id, this.host.officer?.(id)) })).sort((a, b) => b.p - a.p)[0];
       if (this.host.lead) out.push({ label: `${betray ? `Break with ${LANDS[r.land]}: march on it` : "March on it"}, Lee leading: ${MARCH_COST} coin`, note: `An army battle against ${heldBy(f, r.id)}: you command every company.${warn}`, do: () => {
+        if (betray && !this.reallyBreak(r)) return;
         if (g.coin < MARCH_COST) { this.msg = `A march costs ${MARCH_COST} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
         g.coin -= MARCH_COST; const lead = this.host.lead!; this.close();
-        lead(r.id, true, (won) => { const res = attackResult(this.host.game.flags, r.id, won); this.host.game.coin += res.coin; this.host.game.flags["kd.lastNews"] = res.line; }); } });
-      if (best && best.p >= 0.05) out.push({ label: `Send ${this.name(best.id)} to take it: ${MARCH_COST} coin (${Math.round(best.p * 100)}% chance)`, note: `Settled at once, without Lee.${warn}`, do: () => {
+        lead(r.id, true, (won) => { const res = attackResult(this.host.game.flags, r.id, won); this.host.game.coin += res.coin; this.host.game.flags["kd.lastNews"] = res.line; }, () => { this.host.game.coin += MARCH_COST; }); } });
+      if (best && best.p >= 0.05) out.push({ label: `Send ${this.name(best.id)} to take it: ${MARCH_COST} coin (${Math.round(best.p * 100)}% chance)`, note: `Settled at once, without Lee, for half the coin he'd find.${warn}`, do: () => {
+        if (betray && !this.reallyBreak(r)) return;
         if (g.coin < MARCH_COST) { this.msg = `A march costs ${MARCH_COST} coin; Lee has ${g.coin}.`; sfx.bump(); return; }
-        g.coin -= MARCH_COST; const res = attackResult(f, r.id, this.host.rng() < best.p); g.coin += res.coin; this.msg = res.line; sfx.bump(); } });
+        g.coin -= MARCH_COST; const res = attackResult(f, r.id, this.host.rng() < best.p, true); g.coin += res.coin; this.msg = res.line; sfx.bump(); } });
     }
     return out;
+  }
+  private breaking = "";
+  /** Marching on a friend is asked twice, so one stray press never breaks an alliance. */
+  private reallyBreak(r: Realm): boolean {
+    const id = `${r.id}${this.part}`; if (this.breaking === id) { this.breaking = ""; return true; }
+    this.breaking = id; this.msg = `Really march on ${LANDS[r.land]}? They're Lee's friends. Press again if you mean it.`; sfx.bump(); return false;
   }
   private drawKingdom(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const f = this.f, rs = this.realms(), m = marchOf(f);
     const word = (id: string) => { const o = owner(f, id), who = o === "grey" ? "Armada" : o === "wild" ? "Bandits" : o === "rival" ? LANDS[REALM[id].land] : "";
       if (o !== "lee") return `${who}${canAttack(f, id) ? " · can march on it" : ""}`;
       const ally = LANDS[REALM[id].land] && !f[`kd.own.${id}`] ? `${LANDS[REALM[id].land]} (ally)` : "Ours";
-      return `${ally}${f[`kd.rift.${REALM[id].land}`] && !f[`kd.own.${id}`] ? " · rift!" : ""}${f[`kd.unrest.${id}`] ? " · unrest!" : ""}${wallOf(f, id) ? ` · walls ${wallOf(f, id)}` : ""}${garrisonOf(f, id) ? ` · ${this.name(garrisonOf(f, id)!)}` : ""}`; };
-    this.list(rs.map((r) => ({ label: `${m && m.to === r.id ? "\u26a0 " : ""}${r.name}`, sub: word(r.id) })), b, listW, fs, "No realms stand with the lighthouse yet.");
-    const r = rs[this.i], x = b.x + listW + 18, w = b.w - listW - 18; if (!r) return;
+      return `${ally}${f[`kd.rift.${REALM[id].land}`] && !f[`kd.own.${id}`] ? " · rift!" : ""}${f[`kd.unrest.${id}`] ? " · unrest!" : ""}${wallOf(f, id) ? ` · walls ${wallOf(f, id)}` : ""}${garrisonOf(f, id) ? ` · ${RECRUIT[garrisonOf(f, id)!]?.short ?? this.name(garrisonOf(f, id)!)}` : ""}`; };
+    this.list(rs.map((r) => ({ label: `${m && m.to === r.id ? "\u26a0 " : ""}${r.name}`, sub: word(r.id) })), b, listW, fs, "No regions stand with the lighthouse yet.");
+    const r = rs[this.i]; let x = b.x + listW + 18, w = b.w - listW - 18; if (!r) return;
     let y = b.y;
     // Lee's map of Haloria: gold for the lighthouse's realms, red for the Armada's, a ring round the one picked, an arrow for a march
     const choosing = this.sub === "realm"; // choosing what to do: the map steps aside so every action and its warning fit on screen
-    const mw = choosing ? 0 : Math.round(Math.min(w, 560, (b.h * 0.42) / 0.708)), mh = choosing ? -8 : Math.round(mw * 0.708); // leave room below for the realm and what to do there
+    const wide = !choosing && w > 640, mw = choosing ? 0 : Math.round(wide ? Math.min(w * 0.54, (b.h - (fs + 8) * 5) / 0.708) : Math.min(w, 560, (b.h * 0.42) / 0.708)), mh = choosing ? -8 : Math.round(mw * 0.708); // leave room below for the realm and what to do there
     if (choosing) { /* no map while choosing */ } else if (KINGDOM_MAP) {
       const sp = new Sprite(KINGDOM_MAP); sp.x = x; sp.y = y; sp.width = mw; sp.height = mh; this.view.addChild(sp); const fog = fogTexture(f); if (fog) { const fg = new Sprite(fog); fg.x = x; fg.y = y; fg.width = mw; fg.height = mh; this.view.addChild(fg); }
       const g = new Graphics(), at = (id: string): [number, number] => [x + (MAP_AT[id]?.[0] ?? 0.5) * mw, y + (MAP_AT[id]?.[1] ?? 0.5) * mh];
       if (m) { const [ax, ay] = at(m.from), [bx, by] = at(m.to); g.moveTo(ax, ay).lineTo(bx, by).stroke({ color: 0xd04020, width: 4, alpha: 0.9 }); }
       for (const q of rs) { if (!mapSeen(f, MAP_AT[q.id]?.[0] ?? 0.5, MAP_AT[q.id]?.[1] ?? 0.5)) continue; const [px, py] = at(q.id), o = owner(f, q.id); g.circle(px, py, q.fort || q.wild ? 5 : 7).fill({ color: o === "lee" ? 0xf0c040 : o === "wild" ? 0x8a7a5a : o === "rival" ? 0x8a50c0 : 0xc03020 }).stroke({ color: 0x1a1208, width: 2 }); if (q.id === r.id) g.circle(px, py, 12).stroke({ color: 0xffffff, width: 3 }); }
       this.view.addChild(g);
+      // the key to the map, under it, where there is room
+      if (wide) [["Lee's side", 0xf0c040], ["The Armada", 0xc03020], ["Bandits", 0x8a7a5a], ...(rs.some((q) => owner(f, q.id) === "rival") ? [["Fell out with Lee", 0x8a50c0]] : [])].reduce((kx, [t, col]) => { const ky = y + mh + 16; g.circle(kx, ky, 7).fill({ color: col as number }).stroke({ color: 0x1a1208, width: 2 }); return kx + 14 + this.text(t as string, kx + 12, ky - fs * 0.62, fs - 3, "#d8ccb4").width + 14; }, x + 8);
     } else if (!KINGDOM_LOADING) { KINGDOM_LOADING = true; Assets.load<Texture>(`${import.meta.env.BASE_URL}map/haloria.webp`).then((t) => { KINGDOM_MAP = t; if (this.open) this.draw(); }).catch(() => {}); }
-    y += mh + 8;
+    const under = { x, y: y + mh + 32, w: mw }; // the last news goes under the map, or at the foot where there is no room
+    if (wide) { x += mw + 22; w -= mw + 22; } else y += mh + 8;
     y += this.text(r.name, x, y, fs + 5, "#fff4dc", true, w).height + 4;
     y += this.text(r.blurb, x, y, fs - 1, "#d8ccb4", false, w).height + 8;
-    if (!kingdomOpen(f)) { this.text("Lee is far from home just now. The realms look after themselves until he's back.", x, y, fs - 1, "#e8b8a0", false, w); return; }
+    if (!kingdomOpen(f)) { this.text("Lee is far from home just now. His regions look after themselves until he's back.", x, y, fs - 1, "#e8b8a0", false, w); return; }
     if (owner(f, r.id) === "lee") {
       y += this.text(`Sends ${r.income} coin a day. Defence ${Math.round(defence(f, r.id, garrisonOf(f, r.id) ? this.host.officer?.(garrisonOf(f, r.id)!) : undefined))}.`, x, y, fs - 1, "#b8d0a0", false, w).height + 4;
       const nd = need(f, r.id), gd = garrisonOf(f, r.id), hd = hold(f, r.id, gd ? this.host.officer?.(gd) : undefined);
       if (nd) y += this.text(hd >= nd ? `Held firmly (needs ${nd}, has ${Math.round(hd)}).` : `Not held firmly enough: needs ${nd}, has ${Math.round(hd)}. Build walls or put a stronger friend on guard, or it may rise up.`, x, y, fs - 1, hd >= nd ? "#b8d0a0" : "#e8b8a0", hd < nd, w).height + 4;
       if (f[`kd.rift.${r.land}`] && !f[`kd.broken.${r.land}`] && !f[`kd.own.${r.id}`]) y += this.text(`A rift with ${LANDS[r.land]}: make peace, or march on them (it breaks the alliance).`, x, y, fs - 1, "#e8c890", true, w).height + 4;
-      if (m && m.to === r.id) y += this.text(`The Armada from ${REALM[m.from].name} arrives in ${m.left} day${m.left === 1 ? "" : "s"} (strength ${strength(f, m.from)}).`, x, y, fs - 1, "#e8b8a0", true, w).height + 4;
-    } else y += this.text(`Held by ${heldBy(f, r.id)}: strength ${strength(f, r.id)}. ${canAttack(f, r.id) ? `Take it and it sends ${r.income} coin a day, but it must be held.` : owner(f, r.id) === "rival" ? `Lee can only march on ${LANDS[r.land]} after the Gloam is beaten. Talking to them first is better.` : "Lee needs a region next to it before he can march on it."}`, x, y, fs - 1, "#e8b8a0", false, w).height + 4;
+      if (m && m.to === r.id) y += this.text(`The Armada from ${the(m.from)} arrives in ${m.left} day${m.left === 1 ? "" : "s"} (strength ${strength(f, m.from)}).`, x, y, fs - 1, "#e8b8a0", true, w).height + 4;
+    } else y += this.text(`Held by ${heldBy(f, r.id)}: strength ${strength(f, r.id)}. ${canAttack(f, r.id) ? `Take it and it sends ${r.income} coin a day${need({ ...this.f, [`kd.was.${r.id}`]: owner(this.f, r.id), [`kd.own.${r.id}`]: "lee" }, r.id) ? ", but it must be held" : ""}.` : owner(f, r.id) === "rival" ? `Lee can only march on ${LANDS[r.land]} once the Gloam is beaten. Say sorry before then, if they give him the chance, and they may be friends again.` : "Lee needs a region next to it before he can march on it."}`, x, y, fs - 1, "#e8b8a0", false, w).height + 4;
     y += 6;
     const acts = this.realmActs();
     acts.forEach((a, k) => {
@@ -490,7 +502,7 @@ export class BasePanel {
       y += 8;
     });
     if (acts.length && this.sub !== "realm") this.text(say("Enter to choose what to do here.", "Tap again to choose what to do here."), x, y, fs - 2, "#9a8e78", false, w);
-    if (f["kd.lastNews"]) this.text(String(f["kd.lastNews"]), x, b.y + b.h - fs * 3, fs - 2, "#cfe8b0", false, w);
+    if (f["kd.lastNews"] && !choosing) this.text(String(f["kd.lastNews"]), wide ? under.x : x, wide ? under.y : b.y + b.h - fs * 3, fs - 2, "#cfe8b0", false, wide ? under.w : w);
   }
 
   private sendOff(): void {
@@ -614,19 +626,19 @@ export class BasePanel {
     const teachTab: Partial<Record<(typeof ALL_TABS)[number], string>> = { Forge: "gear", Pens: "pens", Train: "training", Roads: "roads" };
     const lesson = teachTab[TABS[this.tab]]; if (lesson) teach(this.host.game, lesson);
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
-    const w = this.w, h = this.h, tall = h > w, far = GODLEE && sofa() && !tall, m = safe(w, h), W = far ? Math.min(1000, w - 2 * m.x) : Math.min(780, w - 16), H = far ? Math.min(760, h - 2 * m.y) : Math.min(tall ? 1100 : GODLEE ? 600 : 480, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
+    const w = this.w, h = this.h, tall = h > w, far = GODLEE && sofa() && !tall, m = safe(w, h), W = far ? Math.min(1140, w - 2 * m.x) : Math.min(780, w - 16), H = far ? Math.min(760, h - 2 * m.y) : Math.min(tall ? 1100 : GODLEE ? 600 : 480, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
     const small = W < 620, touch = device.touch, fs = small ? (touch ? 14 : 13) : far ? 18 : 15, g = this.host.game;
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0, alpha: 0.6 }); dim.eventMode = "static"; this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
     // title: what this is
     this.text(GODLEE ? "\u{1F4D6}  The lighthouse ledger" : "\u{1F4D6}  Thornwick ledger", x0 + 16, y0 + 10, small ? 18 : 22, "#f0c060", true);
-    const sub = this.text(small || GODLEE ? "Your home base" : "Your home base: party, buildings, jobs, weapons and kith", 0, y0 + (small ? 14 : 16), small ? 11 : 13, "#a89a80"); sub.x = x0 + W - sub.width - 16;
+    const sub = this.text(small || GODLEE ? "Your home base" : "Your home base: party, buildings, jobs, weapons and kith", 0, y0 + (small ? 14 : 16), small ? 11 : device.tv ? 16 : 13, "#a89a80"); sub.x = x0 + W - sub.width - 16;
     const perRow = small ? 4 : TABS.length, tw = (W - 24) / perRow, rowsH = Math.ceil(TABS.length / perRow) * 40 - 6;
     TABS.forEach((t, i) => {
       const tx = x0 + 12 + (i % perRow) * tw, ty = y0 + 44 + Math.floor(i / perRow) * 40, on = i === this.tab;
       this.view.addChild(new Graphics().roundRect(tx, ty, tw - 6, 34, 5).fill({ color: on ? 0x5a4018 : 0x221a12, alpha: 0.95 }).roundRect(tx, ty, tw - 6, 34, 5).stroke({ color: on ? GOLD : 0x4a3c28, width: on ? 2 : 1 }));
       this.hit(tx, ty, tw - 6, 34, () => { this.tab = i; this.i = 0; this.sub = "list"; });
-      const label = new Text({ text: TAB_NAMES[t], style: serif(small ? 13 : far ? 16 : 14, on ? "#fff4dc" : "#c8b898", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + 17; this.view.addChild(label);
+      const label = new Text({ text: TAB_NAMES[t], style: serif(small ? 13 : far ? 17 : 14, on ? "#fff4dc" : "#c8b898", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + 17; this.view.addChild(label);
     });
     const short = h < 520;
     const help = this.text(`${TAB_HELP[TABS[this.tab]]}  (${device.taps ? "The Guide explains" : `${keyFor("guide")}:`} how it all works)`, x0 + 16, y0 + 44 + rowsH + 8, fs, "#fff4dc", false, W - 32);
@@ -675,7 +687,7 @@ export class BasePanel {
     const coachH = this.drawCoach(x0, fy, W, fs); // the Try it box sits in the footer's own room, never over the page
     if (coachOn && this.f[`coach.${TABS[this.tab]}`]) { this.draw(); return; } // the lesson has just ended: give its room back to the page
     if (this.msg) this.text(this.msg, x0 + 16, fy + coachH, fs, "#cfe8b0", false, W - 32);
-    const keys = this.text(padState.used ? "LB/RB or D-pad Left/Right: page · Up/Down: move · A: choose · B: close" : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tap a page, tap a row" : "Left/Right: change page · Up/Down: move · Enter: choose · Esc: close", 0, fy + coachH + (touch ? 32 : 22) + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) : 0), device.small(12), "#8a7e68"); keys.x = x0 + W - keys.width - 16; // below the message, never across it
+    const keys = this.text(padState.used ? "LB/RB or D-pad Left/Right: page · Up/Down: move · A: choose · B: close" : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tap a page, tap a row" : "Left/Right: change page · Up/Down: move · Enter: choose · Esc: close", 0, fy + coachH + (touch ? 32 : 22) + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) : 0), device.tv ? 16 : device.small(12), device.tv ? "#b8ac92" : "#8a7e68"); keys.x = x0 + W - keys.width - 16; // below the message, never across it
     if (touch && (keys.x < x0 + 16 || short)) keys.visible = false;
     const close = new Container(); close.x = x0 + W - (small ? 70 : 96); close.y = y0 + 8;
     if (!small) { sub.y = y0 + 16; sub.x = close.x - sub.width - 14; } else sub.visible = false;

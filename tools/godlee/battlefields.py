@@ -106,21 +106,45 @@ def icefield(g, r):  # a frozen lake with cracks of black water between the floe
     river(g, 8, 1.3, r); river(g, 12, 1.0, r); fill(g, 15, 8, 15, 12, "~"); blob(g, 26, 10, 1.8, 1, "~", r)
     blob(g, 5, 6, 2.6, 1.1, "^", r); blob(g, 23, 14, 2.8, 1.1, "^", r); road(g, [(8, 5), (9, 15)]); road(g, [(21, 5), (20, 15)]); fill(g, 15, 10, 15, 10, "="); return [(9, 12), (20, 12)]
 
-# id -> (type, look, trick: name, what it does, what Lee says, effect). True facts only.
+# what a trick does when its button is pressed in the battle (src/army/army.ts Power): how long, and in a few words
+POWERS = {
+    "blind": (12, "They can't see: no arrows, and they fight badly for a bit."), "scare": (5, "Every one of them jumps back in fright."),
+    "slow": (14, "They slow right down and fight badly for a bit."), "charge": (10, "Your side runs faster and hits harder for a bit."),
+    "cheer": (3, "Your side gets its courage back."),
+}
+power = lambda kind: dict(power=dict(kind=kind, secs=POWERS[kind][0], does=POWERS[kind][1]))
+
+# id -> (draws it, trick: id, name, what happens, what Lee says, which power; what this ground does). True facts only.
 TYPES = {
-    "coast": (coast, ("tide", "Come in with the tide", "The boats bring everyone up the beach behind a sea mist. They only see Lee at the last moment.", "The Moon pulls the sea up the beach twice a day. We just need to be on time.", 10)),
-    "downs": (downs, ("hedges", "Creep along the hedges", "Everyone crawls behind the hedges and pops up shouting. It's very hard to be brave when a hedge shouts at you.", "Some hedges are older than castles. Good hedges. Prickly, though.", 10)),
-    "terraces": (terraces, ("echo", "Shout off the mountain", "Everyone shouts at the cliff together. The echo comes back sounding like a thousand people.", "Sound bounces off rock like a ball. We'll sound like loads.", 12)),
-    "snowpass": (snowpass, ("snow", "White sheets", "Everyone wears a white sheet and walks out of the snow. Several people on the other side scream.", "Snow hares go white in winter so nobody spots them. Same trick.", 12)),
-    "works": (works, ("steam", "Let off the steam", "Snooze opens a valve and hot fog rolls down the yards.", "Water makes about seventeen hundred times as much steam. That's loads of fog.", 10)),
-    "slag": (slag, ("clatter", "Bang every bit of scrap", "Pots, pipes and an old bath are bashed all at once. The noise is horrible.", "Metal rings because it's stiff and springy. Hit it all.", 11)),
-    "tidal": (tidal, ("mud", "Boards for the mud", "Everyone straps on a board and slides over the mud. The others are up to their knees in it.", "A board spreads your weight out, so you don't sink.", 10)),
-    "reef": (reef, ("lamp", "Ghost ship", "Lanterns are hung in the oldest wreck at night. The other side has a very bad evening.", "It's only lamps. But they don't know that.", 13)),
-    "lava": (lava, ("shimmer", "Walk out of the shimmer", "Hot air makes everything wobble. Lee's side walks out of the wobble looking twice as many.", "Hot air bends light. That's why the ground looks wet when it isn't.", 11)),
-    "dunes": (dunes, ("sun", "Put the sun behind us", "Lee waits until the sun is low behind his side. The others can't see a thing.", "The low sun's right in their eyes. Hats won't help.", 11)),
-    "gardens": (gardens, ("sluice", "Open the sluice gate", "Water floods the bottom path and everyone on it gets wet socks. Nobody fights well in wet socks.", "Water always finds the lowest place. That's them.", 10)),
-    "steppe": (steppe, ("fires", "Light a hundred campfires", "Lee's side lights ten fires each. From far away it looks like an enormous army.", "They'll count the fires and times it by ten. Wrong, but scary.", 13)),
-    "icefield": (icefield, ("sing", "Let the ice sing", "At dusk the frozen lake booms and howls as it cools. Lee knows why. They don't.", "Ice shrinks when it gets colder, and it cracks. It sounds like a whale.", 12)),
+    "coast": (coast, ("tide", "Come in with the tide", "A sea mist rolls in with the tide, and Lee's side walks out of it. They only see him at the last moment.", "The Moon pulls the sea up the beach twice a day. We just need to be on time.", "blind"), "The wall has one gap. Whoever holds the gap is hard to shift."),
+    "downs": (downs, ("hedges", "Creep along the hedges", "Everyone crawls behind the hedges and pops up shouting. It's very hard to be brave when a hedge shouts at you.", "Some hedges are older than castles. Good hedges. Prickly, though.", "charge"), "Hedges stop most arrows. Stay behind one until you're close."),
+    "terraces": (terraces, ("echo", "Shout off the mountain", "Everyone shouts at the cliff together. The echo comes back sounding like a thousand people.", "Sound bounces off rock like a ball. We'll sound like loads.", "scare"), "Walls everywhere, with a few steps. Wait at the steps and catch them there."),
+    "snowpass": (snowpass, ("snow", "White sheets", "Everyone wears a white sheet and walks out of the snow. Several people on the other side scream.", "Snow hares go white in winter so nobody spots them. Same trick.", "scare"), "Fallen rocks split the pass in two. Watch both sides."),
+    "works": (works, ("steam", "Let off the steam", "Snooze opens a valve and hot fog rolls down the yards.", "Water makes about seventeen hundred times as much steam. That's loads of fog.", "slow"), "Two bridges over the canal. Hit them while they're crossing."),
+    "slag": (slag, ("clatter", "Bang every bit of scrap", "Pots, pipes and an old bath are bashed all at once. The noise is horrible.", "Metal rings because it's stiff and springy. Hit it all.", "scare"), "Stand on the heaps. It's much harder to be knocked off high ground."),
+    "tidal": (tidal, ("mud", "Boards for the mud", "Everyone straps on a board and slides over the mud. The others are up to their knees in it.", "A board spreads your weight out, so you don't sink.", "charge"), "Wading is slow and wobbly. Hit them while they're in the water."),
+    "reef": (reef, ("lamp", "Ghost ship", "Lanterns are hung in the oldest wreck at night. The other side has a very bad evening.", "It's only lamps. But they don't know that.", "scare"), "Hit them in the shallows, and don't get caught there yourself."),
+    "lava": (lava, ("shimmer", "Walk out of the shimmer", "Hot air makes everything wobble. Lee's side walks out of the wobble looking twice as many.", "Hot air bends light. That's why the ground looks wet when it isn't.", "blind"), "Only two ways over the lava. Choose which one to guard."),
+    "dunes": (dunes, ("sun", "Put the sun behind us", "Lee waits until the sun is low behind his side. The others can't see a thing.", "The low sun's right in their eyes. Hats won't help.", "blind"), "Get to the top of the dunes first. High ground keeps you safe."),
+    "gardens": (gardens, ("sluice", "Open the sluice gate", "Water floods the bottom path and everyone on it gets wet socks. Nobody fights well in wet socks.", "Water always finds the lowest place. That's them.", "slow"), "Water in between, and little bridges. Hit them on the bridges."),
+    "steppe": (steppe, ("fires", "Light a hundred campfires", "Lee's side lights ten fires each. From far away it looks like an enormous army.", "They'll count the fires and times it by ten. Wrong, but scary.", "scare"), "Wide open: riders go where they like. Keep spears near your bows."),
+    "icefield": (icefield, ("sing", "Let the ice boom", "At dusk the frozen lake booms and howls as it cools. Lee knows why. They don't.", "Ice shrinks when it gets colder, and it cracks. It sounds like a whale.", "slow"), "Black water between the ice. Whoever is crossing gets hurt more."),
+}
+# the same ground when Lee is the one attacking
+GO = {
+    "coast": "One gap in the wall. Send swords through it, or go right round the end.",
+    "downs": "Hedges stop most arrows. Creep up behind one until you're close.",
+    "terraces": "Walls everywhere, with a few steps. Go up more than one at once.",
+    "snowpass": "Fallen rocks split the pass in two. Go round both sides.",
+    "works": "Two bridges over the canal. Use both, and don't stop on them.",
+    "slag": "Take the heaps first. It's much harder to be knocked off high ground.",
+    "tidal": "Wading is slow and wobbly. Cross by the tracks, not in the middle of a fight.",
+    "reef": "Get across the shallows quickly. Whoever stands in them gets hurt more.",
+    "lava": "Only two ways over the lava. Line everyone up first, then cross together.",
+    "dunes": "Get to the top of the dunes first. High ground keeps you safe.",
+    "gardens": "Water in between, and little bridges. Get over them before they reach you.",
+    "steppe": "Wide open: riders go where they like. Keep spears near your bows.",
+    "icefield": "Black water between the ice. Get across before the fighting starts.",
 }
 # region -> (type, look, mirrored?, a wall or fort at its edge?). No two regions share a type, a look and a direction.
 REGIONS = {
@@ -186,8 +210,8 @@ def build(rid, ours):
         ok = reach(g, (15, 1)); assert all((int(x), int(y)) in ok for x, y in [c["at"] for c in ours] + FOE_AT[mode]), (rid, mode, "someone is cut off", "\n" + "\n".join("".join(q) for q in g))
         cross = [min(ok, key=lambda p: (abs(p[0] - x) + abs(p[1] - y) - (.5 if g[p[1]][p[0]] in "=g" else 0), p)) for x, y in cross]  # the open tile (best a ford or a gap) nearest to it
         out[mode] = dict(terrain=["".join(q) for q in g], cross=[[x + .5, y + .5] for x, y in cross], at=FOE_AT[mode])
-    i, name, text, says, scare = TYPES[typ][1]
-    return dict(type=typ, look=look, trick=dict(id=i, name=name, text=text, opinions={"hero": f'"{says}"'}, effect=dict(enemyMorale=scare)), bandits=[dict(name=n, kind=k) for n, k in BANDITS.get(rid, [])], **out)
+    i, name, text, says, kind = TYPES[typ][1]
+    return dict(type=typ, look=look, tip=TYPES[typ][2], go=GO[typ], trick=dict(id=i, name=name, text=text, opinions={"hero": f'"{says}"'}, effect=power(kind)), bandits=[dict(name=n, kind=k) for n, k in BANDITS.get(rid, [])], **out)
 
 
 def write(ours):
