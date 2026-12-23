@@ -167045,6 +167045,9 @@
   ],
   "inc.patrol.seen": [
    {
+    "mood": "tension"
+   },
+   {
     "if": {
      "flag": "inc.patrol.told"
     },
@@ -167104,6 +167107,9 @@
   ],
   "inc.patrol.rocks": [
    {
+    "mood": "tension"
+   },
+   {
     "if": {
      "flag": "inc.patrol.sea"
     },
@@ -167129,6 +167135,9 @@
    }
   ],
   "inc.patrol.rocks2": [
+   {
+    "mood": "tension"
+   },
    {
     "choose": "What does Lee do?",
     "options": [
@@ -167268,6 +167277,9 @@
   ],
   "inc.patrol.log": [
    {
+    "mood": "tension"
+   },
+   {
     "if": {
      "flag": "inc.patrol.jetty"
     },
@@ -167301,6 +167313,9 @@
    }
   ],
   "inc.patrol.log2": [
+   {
+    "mood": "tension"
+   },
    {
     "choose": "What does Lee do?",
     "options": [
@@ -167632,6 +167647,9 @@
   ],
   "inc.escape.coax1": [
    {
+    "mood": "funny"
+   },
+   {
     "choose": "What does Lee get out of the bag?",
     "options": [
      {
@@ -167796,6 +167814,9 @@
    }
   ],
   "inc.escape.coax2": [
+   {
+    "mood": "funny"
+   },
    {
     "choose": "What does Lee get out of the bag?",
     "options": [
@@ -167962,6 +167983,9 @@
   ],
   "inc.escape.coax3": [
    {
+    "mood": "funny"
+   },
+   {
     "choose": "What does Lee get out of the bag?",
     "options": [
      {
@@ -168127,6 +168151,9 @@
   ],
   "inc.escape.coax4": [
    {
+    "mood": "funny"
+   },
+   {
     "choose": "What does Lee get out of the bag?",
     "options": [
      {
@@ -168291,6 +168318,9 @@
    }
   ],
   "inc.escape.coax5": [
+   {
+    "mood": "funny"
+   },
    {
     "choose": "What does Lee get out of the bag?",
     "options": [
@@ -168661,6 +168691,9 @@
   ],
   "inc.escape.marnie": [
    {
+    "mood": "funny"
+   },
+   {
     "if": {
      "flag": "quest.inc-escape.2"
     },
@@ -168772,6 +168805,9 @@
   ],
   "inc.larder.who": [
    {
+    "mood": "mystery"
+   },
+   {
     "choose": "Who does Lee think it was?",
     "options": [
      {
@@ -168852,6 +168888,9 @@
    }
   ],
   "inc.larder.where": [
+   {
+    "mood": "mystery"
+   },
    {
     "choose": "Where does Lee think they are?",
     "options": [
@@ -170007,6 +170046,9 @@
   ],
   "inc.spoon.gilda": [
    {
+    "mood": "funny"
+   },
+   {
     "if": {
      "atLeast": {
       "inc.spoon.t": 1
@@ -170148,6 +170190,9 @@
    }
   ],
   "inc.spoon.peck": [
+   {
+    "mood": "funny"
+   },
    {
     "if": {
      "atLeast": {

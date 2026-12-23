@@ -150,7 +150,7 @@ def escape(I):
              k("You didn't have to do that. Nobody's ever done that."), *I.end(ID, "covered"), n("She gives Lee the other half of the sandwich. It's cheese. It's a very good sandwich."), *C.gives(["pasty"])]
     ask = [choose("What does Lee say?", opt('"It was me. Sorry, Marnie."', cover), opt("Say nothing, and look at Minnow", own), opt("Blame the newt in the flower pot", [m("That newt can't reach the latch. I've seen it try. Have another go."), {"run": "inc.escape.ask"}]))]
     S["inc.escape.ask"] = ask
-    S["inc.escape.marnie"] = [iff({"flag": f"{Q}.2"}, [*(I.test(ID, 9) or []), m("All five, and the flower pot! Right. Now then. Which of you left my door open?"), n("Minnow goes very pink. She's holding half a sandwich. She looks at Lee."), {"run": "inc.escape.ask"}],
+    S["inc.escape.marnie"] = [mood("funny"), iff({"flag": f"{Q}.2"}, [*(I.test(ID, 9) or []), m("All five, and the flower pot! Right. Now then. Which of you left my door open?"), n("Minnow goes very pink. She's holding half a sandwich. She looks at Lee."), {"run": "inc.escape.ask"}],
         [m("They're OUT! Five of my lodgers! They're not lost, they're only being silly. There's nowhere for them to go but here."), m("Two on the headland. The rest like it warm, or dark, or wet, so try Nan's fire, the cellar and the cove."), *(I.test(ID, 0) or []), toast("Find the five critters. They're in no danger at all.")])]
     I.person("marnie", LH, 6, 14, "Marnie Fudge", [{"run": "inc.escape.marnie"}], here())
     I.person("minnow", LH, 9, 14, "Minnow", [iff({"flag": f"{Q}.2"}, [k("Um. I think Marnie wants to ask us something.")], [k("I don't know who left it open. It could have been anybody. Anybody who likes sandwiches.")])], here())
