@@ -86,7 +86,7 @@ class Incidents:
         zones.append({"map": LH, "area": [0, 0, 200, 200], "when": {"stage": hq.stages(70, 110), "flag": "inc.note"}, "do": [sett(**{"inc.note": False, "inc.lift": False, "quest.inc-lift2.1": False, **{f"quest.inc-{id}-note.1": False for id, *_ in I.all}})]})
 
 
-FOLK.update({"inc-perrin-grey": dict(of="ch-boy", faded=.92), "inc-perrin": dict(of="ch-boy", hue=-130, light=1.08), "inc-hobday": dict(of="tidewhistler1", hue=12, tint="5a7a9a"), "inc-reddaway": dict(of="doldrum", hue=-75), "inc-yellowdoor": dict(made="yellowdoor", h=.8), "inc-bottle": dict(made="bottle", h=.55)})
+FOLK.update({"inc-perrin-grey": dict(of="ch-boy", faded=.92), "inc-perrin": dict(of="ch-boy", hue=-130, light=1.08), "inc-hobday": dict(of="riveter", new=True, hair="c8c4bc", wear=[("beard", "dcd8d0")]), "inc-reddaway": dict(of="mw-nutter", new=True, hue=-60, hair="6a4030", wear=[("straw", "c8a050")]), "inc-yellowdoor": dict(made="yellowdoor", h=.8), "inc-bottle": dict(made="bottle", h=.55)})
 def washed(I):
     """A frightened boy off a grey ship, washed up in the cove. Take him in, or see him safely home."""
     G, C = I.G, I.C; n, say, iff, opt, choose, sett, toast, sfx, mood, fade, goto, S = (G[k] for k in ("n", "say", "iff", "opt", "choose", "sett", "toast", "sfx", "mood", "fade", "goto", "S")); ID = "perrin"
@@ -133,7 +133,7 @@ def washed(I):
     I.person("chalk", COVE, 5, 7, "Writing on the rock", [n("Chalked on the rock, above the tide line: A FISHING BOAT IS TAKING ME HOME. THANK YOU FOR LEAVING THE LAMP ON.")], I.when("inc.perrin.gone"), "glint")
 
 
-FOLK.update({"inc-marnie": dict(of="tansy", hue=0, tint="7a9a70"), "inc-minnow": dict(of="mw-girl", hue=110), "inc-out1": dict(made="pottednewt", h=1.0), "inc-out2": dict(src=BATTLE + "sootwing.webp", h=1.0, still=True), "inc-out3": dict(src=BATTLE + "coal-beetle.webp", h=.95, still=True),
+FOLK.update({"inc-marnie": dict(of="ch-wick", new=True, hair="c06a30", wear=[("straw", "d8b060")]), "inc-minnow": dict(of="mw-girl", hue=110), "inc-out1": dict(made="pottednewt", h=1.0), "inc-out2": dict(src=BATTLE + "sootwing.webp", h=1.0, still=True), "inc-out3": dict(src=BATTLE + "coal-beetle.webp", h=.95, still=True),
                  "inc-out4": dict(src=BATTLE + "tide-newt.webp", h=1.0, still=True), "inc-out5": dict(src=BATTLE + "loftbuck.webp", h=1.25, still=True), "inc-sign": dict(made="doorsign", h=1.0)})
 def escape(I):
     """The kennel door has been left open."""
@@ -161,7 +161,7 @@ def escape(I):
     ask = [choose("What does Lee say?", opt('"It was me. Sorry, Marnie."', cover), opt("Say nothing, and look at Minnow", own), opt("Blame the newt in the flower pot", [m("That newt can't reach the latch. I've seen it try. Have another go."), {"run": "inc.escape.ask"}]))]
     S["inc.escape.ask"] = ask
     S["inc.escape.marnie"] = [mood("funny"), iff({"flag": f"{Q}.2"}, [*(I.test(ID, 9) or []), m("All five, and the flower pot! Right. Now then. Which of you left my door open?"), n("Minnow goes very pink. She's holding half a sandwich. She looks at Lee."), {"run": "inc.escape.ask"}],
-        [iff({"flag": "inc.escape.sat", "not": "inc.escape.bag"}, [m("You've caught one already? Good lad. Then that's only four to go.")]), m("They're OUT! Five of my lodgers! They're not lost, they're only being silly. There's nowhere for them to go but here."), m("Two on the headland. The rest like it warm, or dark, or wet, so try Nan's fire, the cellar and the cove."), *(I.test(ID, 0) or []), toast("Find the five critters. They're in no danger at all.")])]
+        [iff({"flag": "inc.escape.sat", "not": "inc.escape.bag"}, [m("You've caught one already? Good lad! It won't go indoors, though. See if you can work out why.")]) if I.test(ID, 0) else iff({"flag": "inc.escape.out1"}, [m("You've caught one already? Good lad. Then that's only four to go.")]), m("They're OUT! Five of my lodgers! They're not lost, they're only being silly. There's nowhere for them to go but here."), m("Two on the headland. The rest like it warm, or dark, or wet, so try Nan's fire, the cellar and the cove."), *(I.test(ID, 0) or []), toast("Find the five critters. They're in no danger at all.")])]
     I.person("marnie", LH, 6, 14, "Marnie Fudge", [{"run": "inc.escape.marnie"}], here())
     I.person("minnow", LH, 9, 14, "Minnow", [iff({"flag": f"{Q}.2"}, [k("Um. I think Marnie wants to ask us something.")], [k("I don't know who left it open. It could have been anybody. Anybody who likes sandwiches.")])], here())
     owned, covered, later = "inc.escape.owned", "inc.escape.covered", "inc.escape.later"

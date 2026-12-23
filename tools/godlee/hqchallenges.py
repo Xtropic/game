@@ -18,7 +18,7 @@ def patrol(I, base, end, keep, send):
     m = C.maps[COVE]
     def trooper(id, name, talk, spots):
         for i, ((x, y), flags, no) in enumerate(spots): I.person(id + ("", "-off", "-jetty")[i], COVE, x, y, name, talk if talk and i == 1 else [run("seen")], on(*flags, no=no), "inc-trooper")
-    trooper("tired", "A tired trooper", [b("Shh! You'll frighten them.")], [((8, 7), (), ["inc.patrol.sea"]), ((16, 10), ("inc.patrol.sea",), ["inc.patrol.jetty"]), ((21, 10), ("inc.patrol.jetty",), [])])
+    trooper("tired", "A tired trooper", None, [((8, 7), (), ["inc.patrol.sea"]), ((16, 10), ("inc.patrol.sea",), ["inc.patrol.jetty"]), ((21, 10), ("inc.patrol.jetty",), [])])
     trooper("corporal", "A corporal", None, [((13, 6), (), ["inc.patrol.jetty"]), ((19, 10), ("inc.patrol.jetty",), [])])
     trooper("gruff", "A tall trooper", None, [((15, 9), (), ["inc.patrol.jetty"]), ((20, 11), ("inc.patrol.jetty",), [])])
     # their lanterns show up best in the dusk; back to daylight whenever Lee isn't there
@@ -139,5 +139,5 @@ def sides(I):
     I.person("side2", LH, 14, 6, "Another sign", [G["n"]("BANG TWICE FOR THE MAYOR. Underneath, somebody has been banging.")], here(atLeast={T: 2}), "inc-bang"); I.person("side3", LH, 17, 8, "A chalk line", [G["n"]("A chalk line. One end says SPOONS and the other says SPEECHES. Something has been pecking at the middle.")], here(atLeast={T: 3}), "inc-chalk")
 
 
-FOLK = {"inc-trooper": dict(of="scout"), "inc-gilda": dict(of="tidewhistler2", hue=-18), "inc-peck": dict(of="riveter", hue=170), "inc-chalk": dict(made="chalkline", h=1.8), "inc-pillow": dict(made="pillowsign", h=1.5), "inc-bang": dict(made="bangsign", h=1.4)}
+FOLK = {"inc-trooper": dict(of="scout"), "inc-gilda": dict(of="tidewhistler2", hue=-18), "inc-peck": dict(of="rc-tock", new=True, light=.8, hair="6a5040", wear=[("felt", "4a5a6a"), ("moustache", "5a4436")]), "inc-chalk": dict(made="chalkline", h=1.8), "inc-pillow": dict(made="pillowsign", h=1.5), "inc-bang": dict(made="bangsign", h=1.4)}
 ALL = {"perrin": patrol, "larder": larder, "escape": coax, "spoon": sides}

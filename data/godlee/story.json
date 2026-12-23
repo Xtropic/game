@@ -102512,8 +102512,7 @@
    "look": "inc-trooper",
    "talk": [
     {
-     "say": "tired",
-     "text": "\"Shh! You'll frighten them.\""
+     "run": "inc.patrol.seen"
     }
    ],
    "when": {
@@ -169302,7 +169301,7 @@
       "then": [
        {
         "say": "marnie",
-        "text": "\"You've caught one already? Good lad. Then that's only four to go.\""
+        "text": "\"You've caught one already? Good lad! It won't go indoors, though. See if you can work out why.\""
        }
       ]
      },
