@@ -430,7 +430,7 @@ const nanlight: CutDef = { id: "gl-nanlight", hold: 4, shots: [
     L(0.1, (g) => sky(g, [[0, "#5a4a78"], [0.55, "#e0987a"], [1, "#ffe0a8"]])),
     L(0.4, (g, f) => cloudSea(g, 126, f.T, "#ffe8c4", "#c890a0", 4, 3)),
     L(1, (g, f) => { g.fillStyle = "#4a4450"; g.fillRect(-60, 146, VW + 120, 100); const k = smooth(0.4, 1.8, f.t); fig(g, "b/glgod", 104, 152, 98, { shadow: false }); halo(g, 102, 49, 1.1, f.T); fig(g, "nan", 196, 152, 80, { flip: true });
-      glow(g, 183, 108, 12 + k * 30, `rgba(255,170,80,${0.5 + k * 0.4})`); orb(g, 183, 108, 1.5 + k * 0.9, "#fff0c8", "rgba(255,150,60,0.95)", 11); }), // the spark is in her palm, the colour of tea and toast
+      glow(g, 190, 101, 12 + k * 30, `rgba(255,170,80,${0.5 + k * 0.4})`); orb(g, 190, 101, 1.5 + k * 0.9, "#fff0c8", "rgba(255,150,60,0.95)", 11); }), // the spark is in her palm, the colour of tea and toast
   ] },
 ] };
 
