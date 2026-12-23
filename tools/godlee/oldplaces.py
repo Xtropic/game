@@ -341,6 +341,10 @@ def plan(name):
     return p
 
 
+def ash(n):  # out in the Gloam: drifts of ash round the place, not brick
+    import shutil, tempfile, surround; surround.SRC = tempfile.mkdtemp(); shutil.copy(f"public-godlee/painted/{n}/ground.webp", f"{surround.SRC}/{n}.webp"); surround.paint(n)
+
+
 def hall(n):  # rooms too big for one screen: more of the same dark masonry round them, not black
     from PIL import Image; P = f"public-godlee/painted/{n}/ground.webp"; im = Image.open(P).convert("RGB"); a = np.asarray(im).astype(np.float32); void = a.max(-1) < 27; ys, xs = np.nonzero(~void); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); T = 96
     void[y0:y1 + 1, x0:x1 + 1] = False; c = (15, 19) if n == "doors" else (2.65, 3.8); s = a[y0 + 8:y0 + 2 * T - 12, x0 + int(c[0] * T):x0 + int(c[1] * T)]; s = np.concatenate([s, s[:, ::-1]], 1); h, w = a.shape[:2]; t = np.tile(s, (h // s.shape[0] + 1, w // s.shape[1] + 1, 1))[:h, :w]
@@ -394,4 +398,4 @@ if __name__ == "__main__":
     t0 = time.time()
     for n in plans:
         if time.time() - t0 > 24 * 60: break  # the Mac is shared: 24 minutes a turn
-        K.build("gl-" + n, pats); n in ("keep", "spiretop", "doors", "sunken") and hall(n); print("painted", n, int(time.time() - t0), flush=True)
+        K.build("gl-" + n, pats); n in ("keep", "spiretop", "doors", "sunken") and hall(n); n in ("spirecamp", "gloam") and ash(n); print("painted", n, int(time.time() - t0), flush=True)

@@ -94,7 +94,8 @@ def paint(name):
         edge &= k == "stonewall" if name == "spirecamp" else np.isin(k, ["stonewall"])
         d = np.where(up(edge, h, w), ndi.distance_transform_edt(up(edge, h, w)), -ndi.distance_transform_edt(~up(edge, h, w))) / px
         m = (d + 0.7 * (noise(h, w, px * 1.1, 6) - 0.35) > 0) & ~ndi.binary_dilation(keep, iterations=int(px * 0.1))
-        new, mask = dunes(h, w, (122, 123, 130), (104, 105, 112), (84, 85, 93), 33, px), soft(m, 9)
+        m |= up(edge, h, w) & ~keep; m &= ~ndi.binary_dilation(ndi.binary_opening((a[..., 0] - a[..., 2] > 22) & (a[..., 0] > a[..., 1]), iterations=4), iterations=9)  # right up to the path's edge, but never over a tent's roof
+        new, mask = dunes(h, w, (122, 123, 130), (104, 105, 112), (84, 85, 93), 33, px), soft(m, 5)
     elif name in ("spiretop", "sunken"):
         out = np.ones(k.shape, bool); out[ap:-ap, ap:-ap] = False; out &= k != "exit"; m = up(out, h, w)
         if name == "spiretop":

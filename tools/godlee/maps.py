@@ -439,7 +439,7 @@ for (x, y) in [(2, 2), (6, 2), (17, 2), (21, 2), (2, 9), (21, 9)]: cp10.rect(x, 
 cp10.put(12, 6, "o"); cp10.rect(7, 10, 9, 11, "w")                                                   # the camp fire; the giant omelette pan
 for x in (5, 8, 11, 14, 17, 20, 23): cp10.put(x, 5, "p")                                              # seven lanterns
 cp10.rect(1, 7, 24, 7, "."); cp10.put(25, 7, "e")
-save("gl-spirecamp", "The realms' camp", "camp", LEGEND_SC10, cp10, (2, 7), lights=[dict(x=x, y=y, r=3.2) for x, y in ((9, 8), (18, 6), (15, 8), (20, 8), (4, 6), (8, 6), (22, 8), (16, 11))])  # a lantern by everybody Lee can talk to: the camp is seen at night
+save("gl-spirecamp", "The realms' camp", "camp", LEGEND_SC10, cp10, (2, 7), lights=[dict(x=x, y=y, r=2.4 if y == 11 else 3.2) for x, y in ((9, 8), (18, 6), (15, 8), (20, 8), (4, 6), (8, 6), (22, 8), (16, 11))])  # a lantern by everybody Lee can talk to: the camp is seen at night
 
 LEGEND_ST = {"#": "iwall", "_": "plank", "w": "well", "e": "exit", "S": "stonewall", "p": "flag"}
 st = G(15, 12, "_")
