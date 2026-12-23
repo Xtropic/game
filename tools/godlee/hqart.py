@@ -1,0 +1,68 @@
+"""Pictures only the lighthouse's own rooms use (hqrooms.py): the trapdoor, the cellar ladder and a lit tunnel."""
+from cityart import ImageDraw, INK, np, shade, thing
+
+
+@thing(1.3, .95)
+def trapdoor(im, d, k, _="1"):  # a trapdoor in a wooden floor, a little open, with daylight under it
+    shade(im, (.03 * k, .10 * k, 1.27 * k, .93 * k), (92, 62, 40), lambda m: m.rounded_rectangle((.05 * k, .12 * k, 1.25 * k, .91 * k), 9, fill=255), .7, 1.1, 5)
+    d.rectangle((.13 * k, .74 * k, 1.17 * k, .86 * k), fill=(255, 226, 150))
+    for i in range(5): c = (176, 124, 76) if i % 2 else (188, 136, 86); shade(im, ((.12 + i * .212) * k, .16 * k, (.33 + i * .212) * k, .76 * k), c, lambda m, i=i: m.rectangle(((.13 + i * .212) * k, .17 * k, (.325 + i * .212) * k, .75 * k), fill=255), .8, 1.15, 2)
+    for y in (.27, .60): d.rectangle((.13 * k, y * k, 1.17 * k, (y + .05) * k), fill=(74, 66, 64)); [d.ellipse((x * k, (y + .01) * k, (x + .03) * k, (y + .04) * k), fill=(160, 152, 146)) for x in (.2, .63, 1.07)]
+    d.ellipse((.55 * k, .37 * k, .75 * k, .57 * k), outline=(86, 60, 20), width=15); d.ellipse((.565 * k, .38 * k, .735 * k, .55 * k), outline=(236, 192, 92), width=8)
+
+
+@thing(1.0, 2.6)
+def ladder(im, d, k, _="1"):  # a wooden ladder up through the ceiling, with light coming down it
+    for i in range(12): d.polygon([(.18 * k, 0), (.82 * k, 0), ((.98 - i * .02) * k, 2.6 * k), ((.02 + i * .02) * k, 2.6 * k)], fill=(255, 236, 170, 10 + i))
+    for y in np.arange(.22, 2.5, .3): shade(im, (.18 * k, y * k, .82 * k, (y + .12) * k), (186, 134, 82), lambda m, y=y: m.rounded_rectangle((.2 * k, y * k, .8 * k, (y + .09) * k), 6, fill=255), .75, 1.2, 3)
+    for x in (.14, .74): shade(im, (x * k, 0, (x + .13) * k, 2.58 * k), (152, 104, 62), lambda m, x=x: m.rectangle(((x + .01) * k, 0, (x + .11) * k, 2.56 * k), fill=255), .7, 1.2, 4)
+
+
+@thing(3.4, 2.6)
+def tunnel(im, d, k, _="1"):  # a tunnel in a cliff with a lamp burning in it: a way in, not a dark hole
+    arch = lambda m, a: (m.pieslice(((.2 + a) * k, (.15 + a) * k, (3.2 - a) * k, (3.3 - a) * k), 180, 360, fill=255), m.rectangle(((.2 + a) * k, 1.72 * k, (3.2 - a) * k, 2.58 * k), fill=255))
+    shade(im, (.2 * k, .15 * k, 3.2 * k, 2.6 * k), (150, 142, 132), lambda m: arch(m, 0), .7, 1.2, 5); shade(im, (.5 * k, .45 * k, 2.9 * k, 2.6 * k), (112, 84, 58), lambda m: arch(m, .32), .75, 1.25, 4)
+    for i in range(14): r = 1.05 - i * .07; d.ellipse(((1.7 - r) * k, (1.45 - r) * k, (1.7 + r) * k, (1.45 + r) * k), fill=(min(255, 128 + i * 9), min(236, 96 + i * 10), min(170, 62 + i * 7)))
+    im2 = im.copy(); d.rectangle((0, 2.5 * k, 3.4 * k, 2.6 * k), fill=(0, 0, 0, 0)); d.polygon([(.95 * k, 2.58 * k), (2.45 * k, 2.58 * k), (2.0 * k, 1.75 * k), (1.4 * k, 1.75 * k)], fill=(214, 180, 128)); del im2
+    a = np.linspace(np.pi, 2 * np.pi, 11)
+    for i, t in enumerate(a): x, y = 1.7 + np.cos(t) * 1.36, 1.70 + np.sin(t) * 1.40; c = 158 + (i * 37) % 26; shade(im, ((x - .2) * k, (y - .17) * k, (x + .2) * k, (y + .17) * k), (c, c - 6, c - 16), lambda m, x=x, y=y: m.rounded_rectangle(((x - .18) * k, (y - .15) * k, (x + .18) * k, (y + .15) * k), 22, fill=255), .7, 1.2, 4)
+    for s in (.34, 3.06): shade(im, ((s - .2) * k, 1.85 * k, (s + .2) * k, 2.58 * k), (150, 144, 134), lambda m, s=s: (m.rounded_rectangle(((s - .18) * k, 1.88 * k, (s + .18) * k, 2.2 * k), 16, fill=255), m.rounded_rectangle(((s - .19) * k, 2.23 * k, (s + .19) * k, 2.56 * k), 16, fill=255)), .7, 1.2, 4)
+    d.line((1.7 * k, .62 * k, 1.7 * k, .92 * k), fill=(70, 60, 56), width=9); d.rounded_rectangle((1.58 * k, .92 * k, 1.82 * k, 1.24 * k), 10, fill=(255, 240, 176), outline=INK, width=7); d.polygon([(1.54 * k, .94 * k), (1.86 * k, .94 * k), (1.7 * k, .80 * k)], fill=(96, 84, 78), outline=INK)
+
+
+@thing(1.0, 1.15)
+def kettle(im, d, k, _="1"):  # Nan's kettle on its little stove, steaming
+    shade(im, (.12 * k, .62 * k, .88 * k, 1.12 * k), (78, 74, 78), lambda m: (m.rounded_rectangle((.14 * k, .64 * k, .86 * k, 1.02 * k), 16, fill=255), m.rectangle((.2 * k, 1.0 * k, .28 * k, 1.1 * k), fill=255), m.rectangle((.72 * k, 1.0 * k, .8 * k, 1.1 * k), fill=255)), .6, 1.4, 4)
+    d.rounded_rectangle((.34 * k, .74 * k, .66 * k, .94 * k), 12, fill=(255, 160, 60), outline=INK, width=5); d.ellipse((.42 * k, .78 * k, .58 * k, .95 * k), fill=(255, 224, 120))
+    shade(im, (.2 * k, .26 * k, .82 * k, .66 * k), (196, 96, 66), lambda m: (m.ellipse((.24 * k, .30 * k, .76 * k, .66 * k), fill=255), m.polygon([(.7 * k, .44 * k), (.92 * k, .30 * k), (.9 * k, .38 * k), (.72 * k, .56 * k)], fill=255)), .55, 1.45, 4)
+    d.arc((.30 * k, .10 * k, .70 * k, .50 * k), 190, 350, fill=(60, 50, 48), width=16); d.ellipse((.46 * k, .24 * k, .54 * k, .32 * k), fill=(60, 50, 48))
+    for i, (x, y, r) in enumerate(((.93, .22, .05), (.90, .12, .065), (.95, .04, .04))): d.ellipse(((x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k), fill=(255, 255, 255, 150))
+
+
+@thing(9, 2)
+def glasswall(im, d, k, _="1"):  # the glasshouse's back wall: white frames, with the sky and the sea behind them
+    for i in range(40): t = i / 40; d.rectangle((0, t * 2 * k, 9 * k, (t + .03) * 2 * k), fill=tuple(int(a + (b - a) * min(1, t * 1.5)) for a, b in zip((116, 184, 230), (214, 236, 246))))
+    for x, y, w in ((.6, .35, 1.3), (3.4, .22, 1.6), (6.4, .42, 1.4)): [d.ellipse(((x + a * w) * k, (y + b) * k, (x + (a + .5) * w) * k, (y + b + .24) * k), fill=(252, 254, 255)) for a, b in ((0, .08), (.25, 0), (.5, .07))]
+    d.rectangle((0, 1.32 * k, 9 * k, 2 * k), fill=(58, 150, 190)); [d.arc((x * k, (1.42 + (i % 3) * .17) * k, (x + .3) * k, (1.5 + (i % 3) * .17) * k), 200, 340, fill=(196, 232, 242), width=6) for i, x in enumerate(np.arange(.1, 8.8, .37))]
+    for x in range(10): shade(im, ((x - .06) * k, 0, (x + .06) * k, 2 * k), (244, 244, 238), lambda m, x=x: m.rectangle(((x - .05) * k, 0, (x + .05) * k, 2 * k), fill=255), .8, 1.05, 3)
+    for y in (.02, .98, 1.88): shade(im, (0, y * k, 9 * k, (y + .1) * k), (244, 244, 238), lambda m, y=y: m.rectangle((0, y * k, 9 * k, (y + .1) * k), fill=255), .8, 1.05, 3)
+    for x in range(9): d.line(((x + .2) * k, .8 * k, (x + .55) * k, .22 * k), fill=(255, 255, 255, 120), width=16)
+
+
+@thing(2.6, 1.5)
+def herbrow(im, d, k, seed="1"):  # a shelf of pots with herbs growing in them
+    r = np.random.default_rng(int(seed) + 3); shade(im, (.02 * k, 1.28 * k, 2.58 * k, 1.48 * k), (138, 94, 58), lambda m: m.rounded_rectangle((.04 * k, 1.3 * k, 2.56 * k, 1.46 * k), 8, fill=255), .7, 1.2, 4)
+    for i in range(4):
+        x = .38 + i * .61; g = ((84, 150, 70), (120, 168, 84), (70, 134, 90), (140, 160, 96))[i]
+        for _ in range(46): a, q = r.uniform(3.3, 6.1), r.uniform(.1, .5); X, Y = x + np.cos(a) * q * .62, .86 + np.sin(a) * q; s = r.uniform(.035, .06); v = int(r.integers(-22, 26)); d.line((x * k, .92 * k, X * k, Y * k), fill=(70, 110, 56), width=4); d.ellipse(((X - s) * k, (Y - s) * k, (X + s) * k, (Y + s) * k), fill=tuple(int(np.clip(c + v, 0, 255)) for c in g))
+        if i % 2: [d.ellipse(((x + e - .03) * k, (.46 + abs(e)) * k, (x + e + .03) * k, (.52 + abs(e)) * k), fill=((196, 130, 206) if i == 1 else (250, 244, 226))) for e in (-.18, -.06, .08, .2)]
+        shade(im, ((x - .24) * k, .86 * k, (x + .24) * k, 1.32 * k), (190, 100, 66), lambda m, x=x: (m.polygon([((x - .2) * k, .98 * k), ((x + .2) * k, .98 * k), ((x + .15) * k, 1.31 * k), ((x - .15) * k, 1.31 * k)], fill=255), m.rounded_rectangle(((x - .23) * k, .88 * k, (x + .23) * k, 1.0 * k), 8, fill=255)), .65, 1.25, 4)
+
+
+@thing(3, 1.2)
+def carrotbed(im, d, k, _="1"):  # a raised bed of carrots, one of them with big ideas
+    shade(im, (.02 * k, .5 * k, 2.98 * k, 1.18 * k), (150, 106, 66), lambda m: m.rounded_rectangle((.04 * k, .52 * k, 2.96 * k, 1.16 * k), 16, fill=255), .7, 1.2, 5); d.rounded_rectangle((.14 * k, .58 * k, 2.86 * k, .94 * k), 14, fill=(92, 62, 42))
+    for i in range(7):
+        x = .36 + i * .38; big = 1.55 if i == 4 else 1
+        d.polygon([((x - .06 * big) * k, .70 * k), ((x + .06 * big) * k, .70 * k), ((x + .03) * k, .84 * k), ((x - .03) * k, .84 * k)], fill=(238, 130, 44)); d.ellipse(((x - .065 * big) * k, (.70 - .05 * big) * k, (x + .065 * big) * k, .75 * k), fill=(246, 144, 54))
+        for a in (-.5, -.25, 0, .25, .5): X, Y = x + a * .3 * big, .68 - (.36 - abs(a) * .18) * big; d.line((x * k, .68 * k, X * k, Y * k), fill=(74, 146, 62), width=11); [d.line(((x + (X - x) * t) * k, (.68 + (Y - .68) * t) * k, (x + (X - x) * t + s * .05) * k, (.68 + (Y - .68) * t - .05) * k), fill=(98, 172, 76), width=7) for t in (.45, .65, .85) for s in (-1, 1)]

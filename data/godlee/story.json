@@ -99446,9 +99446,28 @@
    "name": "Ami's boat"
   },
   {
+   "id": "hq-chair",
+   "map": "gl-in-hq-cottage",
+   "x": 4,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-chair": true
+     }
+    },
+    {
+     "say": "",
+     "text": "A note on the armchair, in Nan's writing: GONE TO SEE ABOUT SOMETHING. KETTLE'S ON. I HAVE COUNTED THE BISCUITS."
+    }
+   ],
+   "name": "Nan's armchair"
+  },
+  {
    "id": "hq-kettle",
    "map": "gl-in-hq-cottage",
-   "x": 1,
+   "x": 3,
    "y": 2,
    "look": "glint",
    "talk": [
@@ -99586,6 +99605,44 @@
    "home": "tock"
   },
   {
+   "id": "hq-sleeper0",
+   "map": "gl-in-hq-kennel",
+   "x": 1,
+   "y": 6,
+   "look": "hq-pup",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-sleeper0": true
+     }
+    },
+    {
+     "say": "",
+     "text": "It opens one eye, sees that it's only Lee, and goes back to its dream. Its feet are running."
+    }
+   ],
+   "name": "A sleepy critter"
+  },
+  {
+   "id": "hq-sleeper1",
+   "map": "gl-in-hq-kennel",
+   "x": 9,
+   "y": 6,
+   "look": "hq-doe",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-sleeper1": true
+     }
+    },
+    {
+     "say": "",
+     "text": "It opens one eye, sees that it's only Lee, and goes back to its dream. Its feet are running."
+    }
+   ],
+   "name": "A sleepy critter"
+  },
+  {
    "id": "hq-in-mo",
    "map": "gl-in-hq-kennel",
    "x": 4,
@@ -99648,8 +99705,8 @@
   {
    "id": "hq-in-roya",
    "map": "gl-in-hq-garden",
-   "x": 5,
-   "y": 4,
+   "x": 4,
+   "y": 5,
    "look": "rc-roya",
    "talk": [
     {
@@ -99674,6 +99731,184 @@
    ],
    "name": "Old Mother Hesketh",
    "home": "hesketh"
+  },
+  {
+   "id": "hq-trapdoor",
+   "map": "gl-lamproom",
+   "x": 10,
+   "y": 8,
+   "look": "hq-trapdoor",
+   "talk": [
+    {
+     "say": "",
+     "text": "There's a trapdoor in the floor, with a brass ring worn smooth. A warm breeze is coming up round the edges. It smells of the sea."
+    },
+    {
+     "choose": "Climb down?",
+     "options": [
+      {
+       "label": "Down we go",
+       "do": [
+        {
+         "goto": {
+          "map": "gl-in-hq-cellar",
+          "x": 2,
+          "y": 2,
+          "facing": "down"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
+   "name": "A trapdoor"
+  },
+  {
+   "id": "hq-cellar",
+   "map": "gl-in-hq-cellar",
+   "x": 8,
+   "y": 1,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-cellar": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Barrels, ropes and a hundred years of dust. But there's daylight at the far end, and somebody has left a lamp burning."
+    }
+   ],
+   "name": "Old barrels"
+  },
+  {
+   "id": "hq-pool",
+   "map": "gl-hq-cove",
+   "x": 13,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-pool": true
+     }
+    },
+    {
+     "say": "",
+     "text": "A rock pool. The tide comes in and fills it twice a day, like a bath that runs itself."
+    }
+   ],
+   "name": "A rock pool"
+  },
+  {
+   "id": "hq-boat",
+   "map": "gl-hq-cove",
+   "x": 7,
+   "y": 10,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-boat": true
+     }
+    },
+    {
+     "say": "",
+     "text": "A little blue rowing boat. In faded white paint, along the side: PROPERTY OF THE KEEPER. HANDS OFF. THIS MEANS YOU, GULLS."
+    }
+   ],
+   "name": "An old rowing boat"
+  },
+  {
+   "id": "hq-in-saran",
+   "map": "gl-hq-cove",
+   "x": 18,
+   "y": 13,
+   "look": "rc-saran",
+   "talk": [
+    {
+     "say": "saran",
+     "text": "\"No ice to cut through, and the fish come right up to say hello. It's almost cheating.\""
+    }
+   ],
+   "name": "Old Saran",
+   "home": "saran"
+  },
+  {
+   "id": "hq-in-beachkid",
+   "map": "gl-hq-cove",
+   "x": 16,
+   "y": 9,
+   "look": "rc-beachkid",
+   "talk": [
+    {
+     "say": "beachkid",
+     "text": "\"I've found four shells, a boot, and another boot. They're both left ones. I'm looking for somebody very unusual.\""
+    }
+   ],
+   "name": "Hekla",
+   "home": "beachkid"
   },
   {
    "id": "rift-bodge",
@@ -121032,10 +121267,108 @@
     {
      "goto": {
       "map": "gl-lighthouse",
-      "x": 13,
+      "x": 12,
       "y": 6,
       "facing": "down"
      }
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "at": [
+    12,
+    5
+   ],
+   "do": [
+    {
+     "if": {
+      "stage": [
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69",
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "if": {
+        "not": "hq.cottage.in"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "Nan's cottage. It smells of toast and old books. Her kettle is already on."
+        },
+        {
+         "set": {
+          "hq.cottage.in": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-in-hq-cottage",
+        "x": 5,
+        "y": 6,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Nan's cottage. It smells of toast and old books. Her kettle is already on."
+      }
+     ]
     }
    ]
   },
@@ -121103,6 +121436,74 @@
       "x": 22,
       "y": 5,
       "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hq-cellar",
+   "at": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lamproom",
+      "x": 9,
+      "y": 8,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hq-cellar",
+   "at": [
+    5,
+    6
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-hq-cove",
+      "x": 12,
+      "y": 5,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hq-cove",
+   "at": [
+    12,
+    4
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-hq-cellar",
+      "x": 5,
+      "y": 5,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-hq-cove",
+   "at": [
+    13,
+    4
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-in-hq-cellar",
+      "x": 5,
+      "y": 5,
+      "facing": "up"
      }
     }
    ]

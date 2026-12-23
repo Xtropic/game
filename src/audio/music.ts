@@ -611,7 +611,7 @@ for (const [name, tr] of Object.entries(MORE)) GL[name] ??= tr; // a place that 
 const PLACES: Record<string, string[]> = {
   "gl-puddlebrook": ["gl-puddlebrook", "gl-harbour", "gl-brookside"], "gl-puddlebrook-soft": ["gl-in-bakery", "gl-in-mayor", "gl-in-gully", "gl-in-pottle", "gl-in-salt", "gl-in-netloft", "gl-in-fishmarket", "gl-in-mill"],
   "gl-cloudspire": ["gl-cloudspire", "gl-terraces", "gl-kitemeadow", "gl-arena"], "gl-cloudspire-soft": ["gl-in-weaver", "gl-in-monk", "gl-in-teafactory", "gl-in-herder", "gl-teashop"],
-  "gl-lighthouse": ["gl-lighthouse"], "gl-lighthouse-soft": ["gl-lamproom", "gl-in-hq-cottage", "gl-in-hq-workshop", "gl-in-hq-kennel", "gl-in-hq-hall", "gl-in-hq-garden"],
+  "gl-lighthouse": ["gl-lighthouse", "gl-hq-cove"], "gl-lighthouse-soft": ["gl-lamproom", "gl-in-hq-cottage", "gl-in-hq-workshop", "gl-in-hq-kennel", "gl-in-hq-hall", "gl-in-hq-garden", "gl-in-hq-cellar"],
   "gl-greyford": ["gl-greyvillage", "gl-orchard"], "gl-greyford-soft": ["gl-in-grey1", "gl-in-grey2", "gl-in-grey3", "gl-in-grey4", "gl-in-ciderbarn"],
   "gl-clanghammer": ["gl-clanghammer", "gl-lowerworks"], "gl-clanghammer-soft": ["gl-in-foundry", "gl-in-workshop"],
   "gl-tidewhistle": ["gl-tidewhistle", "gl-mangroves"], "gl-tidewhistle-soft": ["gl-bellhall", "gl-in-stilt1", "gl-in-stilt2", "gl-in-netmaker", "gl-in-reefhut"],

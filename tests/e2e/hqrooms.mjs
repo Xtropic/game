@@ -32,7 +32,7 @@ try {
   // the cottage: the first time its door says what it always said, and then it opens
   await set("g30", { "chair.nan": null }, LH, 13, 7);
   let d = await step(UP, (e) => e.dialog || e.map !== LH); check(d.map === "gl-in-hq-cottage" && d.said.some((t) => /toast and old books/.test(t)), "Nan's cottage opens at once, with its old line first");
-  d = await step(DOWN, (e) => e.map === LH); check(d.map === LH && d.feet[0] === 13 && d.feet[1] === 6, "out again under the cottage door");
+  d = await step(DOWN, (e) => e.map === LH); check(d.map === LH && d.feet[0] === 12 && d.feet[1] === 6, "out again under the cottage door");
   d = await step(UP, (e) => e.map !== LH); check(d.map === "gl-in-hq-cottage" && !d.said.length, "the second time it just opens");
   check(!(await here()).some((i) => i.startsWith("hq-in-")), "nobody has moved in yet");
   // nothing built: no markers
@@ -53,8 +53,13 @@ try {
   const things = () => page.evaluate(() => window.__lull.scene().painted.some.filter((s) => s.view.visible).length);
   await page.waitForFunction(() => window.__lull.scene().painted?.ready); await page.waitForTimeout(200);
   const at = () => page.evaluate(() => window.__lull.scene().painted.some.map((s) => (s.view.visible ? 1 : 0)).join("")); const one = await at(); await set("g51", built(3), "gl-in-hq-workshop", 5, 6); await page.waitForFunction(() => window.__lull.scene().painted?.ready); await page.waitForTimeout(300); const three = await at(); check(one !== three && (await things()) > 0, "the workshop changes with its level");
+  // under the tower: the trapdoor, the cellar, the cove, and all the way back up
+  await set("g51", {}, "gl-lamproom", 9, 8); await face(RIGHT); await btn(A); d = await read(); check(d.options.join() === "Down we go,Not now", "the trapdoor asks first"); await pick("Down we go"); d = await read(); check(d.map === "gl-in-hq-cellar", "down into the cellar");
+  await set("g51", {}, "gl-in-hq-cellar", 5, 4); d = await step(DOWN, (e) => e.map === "gl-hq-cove"); check(d.map === "gl-hq-cove", "through the tunnel to the cove"); check((await here()).filter((i) => i.startsWith("hq-in-")).length === 2, "Saran and Hekla are on the beach");
+  await set("g51", {}, "gl-hq-cove", 17, 12); d = await step(DOWN, (e) => e.feet[1] >= 14); check(d.map === "gl-hq-cove" && d.feet[1] === 14, "out along the jetty, and no further than its end");
+  await set("g51", {}, "gl-hq-cove", 12, 6); d = await step(UP, (e) => e.map !== "gl-hq-cove"); check(d.map === "gl-in-hq-cellar", "back up the tunnel"); await set("g51", {}, "gl-in-hq-cellar", 2, 2); d = await step(UP, (e) => e.map === "gl-lamproom"); check(d.map === "gl-lamproom", "up the ladder to the lamp room");
   // shut on visiting day and in the raid
-  for (const st of ["g70", "g72", "g79"]) { await set(st, { "hq.cottage.in": true }, LH, 13, 7); check(!(await here()).some((i) => /^hq-b-/.test(i)), `${st}: no markers`); d = await step(UP, (e) => e.dialog || e.map !== LH); check(d.map === LH && d.said.some((t) => /toast and old books/.test(t)), `${st}: the cottage door only says its line`); }
+  for (const st of ["g70", "g72", "g79", "g80"]) { await set(st, { "hq.cottage.in": true }, LH, 13, 7); check(!(await here()).some((i) => /^hq-b-/.test(i)), `${st}: no markers`); await set(st, { glRaidOver: true }, "gl-lamproom", 9, 8); check(!(await here()).includes("hq-trapdoor"), `${st}: no trapdoor`); await set(st, { glRaidOver: null }, LH, 13, 7); d = await step(UP, (e) => e.dialog || e.map !== LH); check(d.map === LH && d.said.some((t) => /toast and old books/.test(t)), `${st}: the cottage door only says its line`); }
   // a saved game: go in, save, load
   await set("g51", {}, "gl-in-hq-hall", 6, 7); await page.evaluate(() => window.__lull.scene().save("auto")); const saved = await page.evaluate(() => JSON.stringify(window.__lull.saves())); check(/gl-in-hq-hall/.test(saved) || (await page.evaluate(() => Object.values(localStorage).join())).includes("gl-in-hq-hall"), "a game saved in the hall remembers it");
   if (errs.length) fail(errs.join("\n")); else ok("no page errors");

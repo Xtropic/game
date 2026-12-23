@@ -1,0 +1,40 @@
+{
+ "id": "gl-hq-cove",
+ "name": "The keeper's cove",
+ "music": "town",
+ "legend": {
+  "%": "sand",
+  ",": "grass",
+  "-": "water",
+  "L": "stall",
+  "_": "plank",
+  "c": "cliff",
+  "e": "exit"
+ },
+ "rows": [
+  "---cccccccccccccccccccc---",
+  "--cccccccccccccccccccccc--",
+  "--cccccccccccccccccccccc--",
+  "--cccccccccccccccccccccc--",
+  "--cccccccccceeccccccccc---",
+  "----,,,,,%%L%%%L%%,,,,----",
+  "----%%%%%%%%%%LL%%%%%%----",
+  "-----L%%%%%%%%%%%%%LL%----",
+  "----%%%%%%LL%%%%%%%%%L----",
+  "----%%%%%L%%%%%%%%%%%%----",
+  "----%%LLL%%%%%%%%%%%%%----",
+  "------%%%%%%%%---__%%%----",
+  "-----------------__-------",
+  "-----------------__-------",
+  "-----------------__-------",
+  "--------------------------"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 12,
+   "y": 6
+  }
+ ]
+}
