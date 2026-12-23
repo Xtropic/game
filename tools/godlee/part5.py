@@ -422,7 +422,7 @@ def add(G):
         actor("tansy-lh", LH, 13, 9, "tansy", [say("tansy", "One cup of glowing water a day. Don't panic.")], {"flag": "chair.panic", "stage": "g59"}),
     ])
     steps.extend([
-        {"map": EM, "at": [16, 23], "do": [iff({"stage": "g59"}, [], [n("The tide road home. Not yet: Emberglen still needs you.")])]},
+        {"map": EM, "at": [16, 23], "do": [iff({"stage": "g59"}, [], [iff({"stage": [f"g{i}" for i in range(50, 59)]}, [n("The tide road home. Not yet: Emberglen still needs you.")], [n("The tide road, and the sea is over it. Ami's boat is quicker.")])])]},
         {"map": EM, "at": [6, 3], "do": [run("caveIn")]},
         {"map": SC, "at": [7, 9], "do": [goto(EM, 6, 4, "down")]},
         {"map": EM, "at": [4, 9], "do": [n("A turf house. Inside, a grandmother is knitting a jumper with a pattern of mountains round the neck.")]},

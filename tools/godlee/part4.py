@@ -147,7 +147,7 @@ def add(G):
             n("Clatter leads them down into a cellar, behind a barrel, and up an old rope shaft worn smooth by a hundred years of bell ropes."),
             goto(BH, 6, 8, "up"),
         ], [
-            iff({"stage": ["g44", "g45", "g49"]}, [goto(BH, 6, 8, "up")],
+            iff({"flag": "glBellRung"}, [goto(BH, 6, 8, "up")],  # he rang it: the tower is open for good
                 [n("Two grey troopers guard the bell tower door, very still. They don't look like they're going anywhere.")]),
         ]),
     ]
