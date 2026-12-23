@@ -836,8 +836,9 @@ export class ExploreScene implements Scene, StoryHost {
       lead: (realm, attack, done, back) => setTimeout(() => { // a kingdom battle Lee leads himself, renamed for the realm and as strong as the Armada there
         const r = REALM[realm], str = attack ? strength(this.flags, realm) : strength(this.flags, String(this.flags["kd.march"] ?? "").split(">")[0] || realm), lv = Math.max(6, Math.round(str * 1.1) + 2);
         const id = attack ? "gl-assault" : "gl-defend", held = owner(this.flags, realm), holder = held === "wild" ? "bandits" : held === "rival" || canBetray(this.flags, realm) ? "land" : "armada";
+        const battle = regionBattle(r, attack, attack ? holder : "armada", lv, ARMY_BATTLES[id], LANDS[r.land] ?? r.name);
         this.army(id, (won) => { done(won); const news = String(this.flags["kd.lastNews"] ?? ""); if (news) this.runner.run([{ say: "", text: news }]); this.save("auto"); },
-          { ...regionBattle(r, attack, attack ? holder : "armada", lv, ARMY_BATTLES[id], LANDS[r.land] ?? r.name), back, ...(attack ? { ...(holder === "land" ? { away: HOME_OF[r.land], stake: canBetray(this.flags, realm) ? `Win or lose, ${LANDS[r.land]} isn't Lee's friend any more.` : undefined } : {}) } : { hard: 0.97 - 0.06 * wallOf(this.flags, realm) /* walls help the ones behind them */, stake: realm === "lighthouse" ? "If you go home now, they pull down one of the lighthouse's walls." : `If you go home now, ${the(realm)} falls to the Armada.` }) });
+          { ...battle, back, ...(attack ? { ...(holder === "land" ? { away: HOME_OF[r.land], stake: canBetray(this.flags, realm) ? `Win or lose, ${LANDS[r.land]} isn't Lee's friend any more.` : undefined } : {}) } : { hard: battle.hard! - 0.06 * wallOf(this.flags, realm) /* walls help the ones behind them */, stake: realm === "lighthouse" ? "If you go home now, they pull down one of the lighthouse's walls." : `If you go home now, ${the(realm)} falls to the Armada.` }) });
       }, 200) }, this.screen.w, this.screen.h, tab);
   }
 

@@ -58,7 +58,7 @@ export interface ArmyDef {
   /** How the ground looks (src/army/looks.ts); plain green fields if left out. */ look?: string;
   /** God Lee's rules (see the top of the file). */ simple?: boolean;
   /** simple: how many companies a side has on the field at once (the rest wait their turn). */ most?: number;
-  /** simple: how much harder (above 1) or easier than usual the foe is. */ hard?: number;
+  /** simple: how much harder (above 1) or easier than usual the foe is. */ hard?: number; /** simple: seconds before the enemy sets off, when Lee defends (6). */ grace?: number;
   /** simple: how many of their companies the story has already sent home (nobody takes their place). */ fewer?: number;
   /** simple: who won't come: the land being fought is their home. */ away?: string[];
   /** simple: leaves the war council without a fight. */ back?: () => void;
@@ -242,7 +242,7 @@ export function tick(s: ArmyState, dt: number, rng: () => number): void {
       const y = c.y + (c.side === "ours" ? -1 : 1) * dt * 0.8; if (y > 0.5 && y < s.def.terrain.length - 0.5 && TER[terrainAt(s, c.x, y)].pass) c.y = y;
       c.facing = c.side === "ours" ? Math.PI / 2 : -Math.PI / 2; continue;
     }
-    if (s.def.simple && !s.def.attack && c.side === "theirs" && s.t < 6) continue; // a moment to look round and give the first orders
+    if (s.def.simple && !s.def.attack && c.side === "theirs" && s.t < (s.def.grace ?? 6)) continue; // a moment to look round and give the first orders
     let tx: number | undefined, ty: number | undefined;
     const tgt = c.order.target ? s.cos.find((q) => q.id === c.order.target && q.state === "ok") : undefined;
     if (c.order.kind === "attack" && !tgt) { if (c.order.lee) c.told = s.t; c.order = { kind: "hold" }; }
