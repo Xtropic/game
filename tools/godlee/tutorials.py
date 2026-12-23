@@ -50,8 +50,8 @@ ARMY = {
             dict(id="pipes", name="The pipe gang", kind="pike", at=[14, 2.5]),
         ],
         theirs=[
-            dict(id="s-straw1", name="Broomstick scarecrows", kind="pike", at=[7, 9.5], officer="warden", level=1),
-            dict(id="s-straw2", name="Hobby-horse scarecrows", kind="horse", at=[14, 9.5], officer="warden", level=1),
+            dict(id="s-straw1", name="Broomstick scarecrows", kind="pike", at=[7, 8], officer="warden", level=1),
+            dict(id="s-straw2", name="Hobby-horse scarecrows", kind="horse", at=[14, 8], officer="warden", level=1),
         ],
         plan=[dict(at=999, note="The scarecrows just stand there. They're scarecrows.", orders=[])],
         stratagems=[dict(id="shout", name="Everyone shouts BOO", text="Every riveter shouts BOO at once. The scarecrows don't flinch, but it feels great.",
