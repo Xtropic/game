@@ -774,7 +774,7 @@ def build(mid, pats):
     dname = mid.replace("gl-", "")
     os.makedirs(f"{OUT}/{dname}", exist_ok=True)
     for f in glob.glob(f"{OUT}/{dname}/front*.webp"): os.remove(f)
-    calm = {"clouds": False} if city and (city.get("edge") == "dunes" or city.get("indoors")) else {}  # no clouds over the desert
+    calm = {"clouds": False} if city and (city.get("edge") == "dunes" or city.get("indoors") or city.get("clouds") is False) else {}  # no clouds over the desert
     entry = {**calm, "dir": dname + "/", "space": [tw, th], "S": 1, "ground": "ground.webp", "apron": A, "interim": True, **({"sky": False} if city and city.get("sky") is False else {}), **({"fight": list(city["fight"])} if city and city.get("fight") else {})}  # sky: False under the ground (no cloud shadows)
     if city and inside: fronts = [f for f in fronts if len(f) > 5 and f[5].get("when")]  # a room's things are part of its picture, but for those that come and go
     if city and (fronts or not inside):  # one sheet of fronts (each picture on it once, trimmed), listed in the index: a city has dozens, and the game's page may hold only 512 files
