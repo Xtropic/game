@@ -110,6 +110,14 @@ def pottednewt(im, d, k, _="1"):  # the mossy newt, wearing a flower pot
     shade(im, (.18 * k, .38 * k, .82 * k, .56 * k), (214, 120, 78), lambda m: m.rounded_rectangle((.19 * k, .39 * k, .81 * k, .54 * k), 10, fill=255), .7, 1.25, 5)
 
 
+@thing(2.0, 1.5)
+def homeboard(im, d, k, _="1"):  # WHO'S HOME: rows of hooks, with a wooden name on each
+    for x in (.2, 1.68): shade(im, (x * k, .1 * k, (x + .12) * k, 1.48 * k), (112, 78, 50), lambda m, x=x: m.rectangle((x * k, .1 * k, (x + .12) * k, 1.47 * k), fill=255), .7, 1.2, 4)
+    shade(im, (.04 * k, .12 * k, 1.96 * k, 1.16 * k), (150, 104, 66), lambda m: m.rounded_rectangle((.05 * k, .13 * k, 1.95 * k, 1.15 * k), 14, fill=255), .8, 1.15, 5); d.rounded_rectangle((.5 * k, .18 * k, 1.5 * k, .34 * k), 8, fill=(250, 240, 210), outline=INK, width=3); d.line((.62 * k, .26 * k, 1.38 * k, .26 * k), fill=(170, 48, 40), width=11)
+    for r in range(3):
+        for c in range(6): x, y = .16 + c * .29, .42 + r * .24; d.line(((x + .11) * k, y * k, (x + .11) * k, (y + .05) * k), fill=(230, 190, 90), width=6); d.rounded_rectangle((x * k, (y + .04) * k, (x + .23) * k, (y + .17) * k), 6, fill=((236, 206, 150), (206, 226, 200), (244, 196, 170))[(r + c) % 3], outline=INK, width=3); d.line(((x + .05) * k, (y + .105) * k, (x + .18) * k, (y + .105) * k), fill=(96, 70, 60), width=5)
+
+
 @thing(1.0, .7)
 def biscuittin(im, d, k, _="1"):  # Nan's biscuit tin, with its lid off
     shade(im, (.12 * k, .2 * k, .72 * k, .68 * k), (196, 66, 58), lambda m: m.rounded_rectangle((.13 * k, .24 * k, .71 * k, .67 * k), 12, fill=255), .7, 1.25, 5); d.ellipse((.13 * k, .14 * k, .71 * k, .34 * k), fill=(92, 60, 44), outline=INK, width=4)

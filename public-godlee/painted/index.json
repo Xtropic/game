@@ -4590,7 +4590,7 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     510,
+     804,
      846,
      96,
      49
@@ -4663,7 +4663,7 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     98,
+     392,
      846,
      59,
      76
@@ -4674,7 +4674,7 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     422,
+     716,
      846,
      86,
      52
@@ -4705,8 +4705,8 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     1831,
-     424,
+     0,
+     846,
      96,
      120
     ]
@@ -4760,8 +4760,8 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     1929,
-     424,
+     98,
+     846,
      96,
      105
     ]
@@ -4801,7 +4801,7 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     0,
+     196,
      846,
      96,
      105
@@ -4812,7 +4812,7 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     324,
+     618,
      846,
      96,
      67
@@ -4823,10 +4823,32 @@
     "still": true,
     "file": "hq-folk.webp",
     "r": [
-     159,
+     453,
      846,
      163,
      76
+    ]
+   },
+   "inc-homeboard": {
+    "h": 1.5,
+    "still": true,
+    "file": "hq-folk.webp",
+    "r": [
+     1831,
+     424,
+     192,
+     144
+    ]
+   },
+   "inc-notice": {
+    "h": 1.0,
+    "still": true,
+    "file": "hq-folk.webp",
+    "r": [
+     294,
+     846,
+     96,
+     105
     ]
    }
   }

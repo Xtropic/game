@@ -160,7 +160,38 @@ def larder(I):
     I.person("list", LH, 11, 14, "A list, pinned up", [n("ONE CHEESE, PAID. ONE LOAF, PAID. FOUR BISCUITS, PAID. ONE JAR OF JAM. NO, TWO, I'VE ASKED HER. PAID. THANK YOU FOR THE SUPPER. J. TARROW.")], I.when(firm, later))
 
 
-ALL = [washed, escape, larder]
+FOLK.update({"inc-homeboard": dict(made="homeboard", h=1.5), "inc-notice": dict(made="doorsign", h=1.0)})
+def spoon(I):
+    """The quartermaster and the Mayor have fallen out over a spoon. It isn't about the spoon."""
+    G, C = I.G, I.C; n, say, iff, opt, choose, sett, toast, sfx, mood, fade, S = (G[k] for k in ("n", "say", "iff", "opt", "choose", "sett", "toast", "sfx", "mood", "fade", "S")); ID = "spoon"; Q = f"quest.inc-{ID}"
+    s, m = (lambda t: say("snooze", t)), (lambda t: say("mayor", t)); run = lambda k: {"run": f"inc.spoon.{k}"}
+    I.begin(ID, "A spoon", ["Forewoman Snooze and Mayor Pennyworth have fallen out over a spoon. Hear what each of them has to say.", "Snooze and the Mayor want Lee to settle it. Talk to either of them again. You can ask them more first."], [
+        sfx("clank"), {"look": {"x": 16, "y": 8}}, n("There's a row going on up on the headland. It seems to be about a spoon."), toast("Snooze and the Mayor have fallen out. Hear them both.")], needs=("chair.snooze", "chair.mayor"), block=("kd.broken.clanghammer", "kd.broken.puddlebrook"))
+    both = lambda me, other: [sett(**{f"inc.spoon.{me}": True}), iff({"flag": f"inc.spoon.{other}", "not": f"{Q}.2"}, [sett(**{f"{Q}.2": True}), toast("Both of them want Lee to settle it.")])]
+    settle = {**opt("I'm ready to settle this", [run("settle")]), "when": {"flag": f"{Q}.2"}}
+    S["inc.spoon.snooze"] = [iff({"flag": "inc.spoon.s"}, [s("Thirty-nine, Lee. I've counted again.")], [s("Forty spoons. I count them every night. Last night there were thirty-nine, and I know exactly who's got the other one.")]), *both("s", "m"),
+        choose("What does Lee say?", opt("It's only a spoon", [s("That's what HE said.")]), opt("I'll get you another spoon", [s("I don't want another spoon. Then I'd have forty, and it would be a lie.")]),
+               opt("What happens when you've counted them?", [mood("tender"), s("One spoon each, Lee. If they're all back in the drawer at night, then everybody came home and had their supper."), s("The night that the ships came to Clanghammer, I had eleven left over. I sat there with the drawer open till they'd all walked in. I've counted ever since."), sett(**{"inc.spoon.why1": True})]), settle)]
+    S["inc.spoon.mayor"] = [iff({"flag": "inc.spoon.m"}, [m("I stand by my spoon!")], [m("It was a perfectly good spoon, and I needed something to bang on the table! I was calling a MEETING!")]), *both("m", "s"),
+        choose("What does Lee say?", opt("Couldn't you just shout?", [m("I DID shout. I ALWAYS shout.")]), opt("Give it back, please", [m("I shall give it back when she stops calling me a cutlery burglar!")]),
+               opt("Who came to the meeting?", [mood("tender"), m("Ah. Well. Nobody, as it happens."), m("In Puddlebrook I'd bang a spoon and the whole square would come. Everybody here is so busy, and so brave. I only wanted to be some use to somebody."), sett(**{"inc.spoon.why2": True})]), settle)]
+    one = [s("Forty. Thank you. That's all I wanted."), m("Quite right. A rule is a rule. I'll hold my meetings... quietly."), *I.end(ID, "drawer"), toast("The spoon is back in its drawer.")]
+    two = [m("SPLENDID! Meeting at six! Bring a chair!"), s("Thirty-nine, then. I'll just lie there and wonder. I do that anyway."), *I.end(ID, "meeting"), toast("The Mayor keeps the spoon.")]
+    three = [mood("tender"), m("You want to know who's home. And I... could READ IT OUT! Every night! LOUDLY!"), s("Every name?"), m("EVERY name!"), n("By teatime there's a board outside, with a hook for everybody. At sundown the Mayor reads it out, and each time somebody shouts \"Here!\", Snooze hangs up a name."),
+             s("All home."), m("ALL HOME!"), *I.end(ID, "board"), toast("Nobody can remember what happened to the spoon.")]
+    S["inc.spoon.settle"] = [choose("How does Lee settle it?", opt("Snooze is right. The spoon goes back", one), opt("The Mayor is right. He can keep the spoon", two), {**opt("One of you counts. One of you calls. Do it together", three), "when": {"flag": ["inc.spoon.why1", "inc.spoon.why2"]}}, opt("Not yet", []))]
+    now = lambda k, t: iff({"flag": f"inc.spoon.{k}"}, [t]); drawer, meeting, board, later = (f"inc.spoon.{k}" for k in ("drawer", "meeting", "board", "later"))
+    S["inc.spoon.snooze2"] = [iff({"flag": board}, [s("The night the lamp went out, he read that list in the pitch dark. Every single name shouted back. I very nearly nodded off.")], [iff({"flag": meeting}, [s("I carved a new fortieth spoon out of a chair leg. It isn't the same. But it's been a comfort.")], [s("He never touched the spoons again. I left one out for him once. He didn't notice. I was a bit sorry.")])])]
+    S["inc.spoon.mayor2"] = [iff({"flag": board}, [m("I read that list in the dark, you know, the night the lamp went out. It's the best speech I ever made. It was only names.")], [iff({"flag": meeting}, [m("Somebody came to my last meeting! Mr Pottle! He was lost, but he stayed!")], [m("When the lamp went out I banged two saucepan lids together. They ALL came to that one.")])])]
+    # they say it where they always stand: first this, then whatever they'd say anyway
+    for a in G["actors"]:
+        if a["id"] in ("snooze-lh", "mayor-lh"):
+            k = a["id"][:-3]; was = a["talk"]; a["talk"] = [iff({"stage": hq.HQ_STAGES, "flag": f"{Q}.1", "not": f"{Q}.end"}, [run(k)], [iff({**LATE, "flag": f"inc.{ID}.before", "not": f"inc.spoon.told-{k}"}, [run(k + "2"), sett(**{f"inc.spoon.told-{k}": True})], was)])]
+    I.person("homeboard", LH, 17, 8, "Who's home", [iff({"flag": later}, [n("WHO'S HOME: every hook is full. Somebody has added CHARLEE, twice, in case he goes out and comes back.")], [n("WHO'S HOME. There's a hook for everybody at the lighthouse. Lee's is at the top.")])], I.when(board))
+    I.person("notice", LH, 17, 8, "A notice", [iff({"flag": meeting}, [n("MEETING TONIGHT. SUBJECT: MORE MEETINGS. PLEASE BRING YOUR OWN SPOON.")], [n("THE MAYOR'S MEETING WILL NOW BE HELD IN A WHISPER. PLEASE LEAN IN.")])], I.when(f"{Q}.end", no=[board]))
+
+
+ALL = [washed, escape, larder, spoon]
 
 
 def add(G, C):

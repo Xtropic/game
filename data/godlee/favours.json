@@ -1177,5 +1177,14 @@
    "Two people are living down in the cove. Go and see."
   ],
   "city": true
+ },
+ "inc-spoon": {
+  "name": "A spoon",
+  "where": "The old lighthouse",
+  "steps": [
+   "Forewoman Snooze and Mayor Pennyworth have fallen out over a spoon. Hear what each of them has to say.",
+   "Snooze and the Mayor want Lee to settle it. Talk to either of them again. You can ask them more first."
+  ],
+  "city": true
  }
 }

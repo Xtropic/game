@@ -4728,8 +4728,105 @@
    "look": "mayor",
    "talk": [
     {
-     "say": "mayor",
-     "text": "\"ANNOUNCING... the weather! It's nice!\""
+     "if": {
+      "stage": [
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69",
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ],
+      "flag": "quest.inc-spoon.1",
+      "not": "quest.inc-spoon.end"
+     },
+     "then": [
+      {
+       "run": "inc.spoon.mayor"
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": [
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107",
+         "g108",
+         "g109",
+         "g110"
+        ],
+        "flag": "inc.spoon.before",
+        "not": "inc.spoon.told-mayor"
+       },
+       "then": [
+        {
+         "run": "inc.spoon.mayor2"
+        },
+        {
+         "set": {
+          "inc.spoon.told-mayor": true
+         }
+        }
+       ],
+       "else": [
+        {
+         "say": "mayor",
+         "text": "\"ANNOUNCING... the weather! It's nice!\""
+        }
+       ]
+      }
+     ]
     }
    ],
    "when": {
@@ -4892,7 +4989,104 @@
            ],
            "else": [
             {
-             "run": "snoozeTalk"
+             "if": {
+              "stage": [
+               "g30",
+               "g31",
+               "g32",
+               "g33",
+               "g34",
+               "g35",
+               "g36",
+               "g37",
+               "g38",
+               "g39",
+               "g40",
+               "g41",
+               "g42",
+               "g43",
+               "g44",
+               "g45",
+               "g46",
+               "g47",
+               "g48",
+               "g49",
+               "g50",
+               "g51",
+               "g52",
+               "g53",
+               "g54",
+               "g55",
+               "g56",
+               "g57",
+               "g58",
+               "g59",
+               "g60",
+               "g61",
+               "g62",
+               "g63",
+               "g64",
+               "g65",
+               "g66",
+               "g67",
+               "g68",
+               "g69",
+               "g100",
+               "g101",
+               "g102",
+               "g103",
+               "g104",
+               "g105",
+               "g106",
+               "g107",
+               "g108",
+               "g109",
+               "g110"
+              ],
+              "flag": "quest.inc-spoon.1",
+              "not": "quest.inc-spoon.end"
+             },
+             "then": [
+              {
+               "run": "inc.spoon.snooze"
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "stage": [
+                 "g100",
+                 "g101",
+                 "g102",
+                 "g103",
+                 "g104",
+                 "g105",
+                 "g106",
+                 "g107",
+                 "g108",
+                 "g109",
+                 "g110"
+                ],
+                "flag": "inc.spoon.before",
+                "not": "inc.spoon.told-snooze"
+               },
+               "then": [
+                {
+                 "run": "inc.spoon.snooze2"
+                },
+                {
+                 "set": {
+                  "inc.spoon.told-snooze": true
+                 }
+                }
+               ],
+               "else": [
+                {
+                 "run": "snoozeTalk"
+                }
+               ]
+              }
+             ]
             }
            ]
           }
@@ -4912,7 +5106,104 @@
          ],
          "else": [
           {
-           "run": "snoozeTalk"
+           "if": {
+            "stage": [
+             "g30",
+             "g31",
+             "g32",
+             "g33",
+             "g34",
+             "g35",
+             "g36",
+             "g37",
+             "g38",
+             "g39",
+             "g40",
+             "g41",
+             "g42",
+             "g43",
+             "g44",
+             "g45",
+             "g46",
+             "g47",
+             "g48",
+             "g49",
+             "g50",
+             "g51",
+             "g52",
+             "g53",
+             "g54",
+             "g55",
+             "g56",
+             "g57",
+             "g58",
+             "g59",
+             "g60",
+             "g61",
+             "g62",
+             "g63",
+             "g64",
+             "g65",
+             "g66",
+             "g67",
+             "g68",
+             "g69",
+             "g100",
+             "g101",
+             "g102",
+             "g103",
+             "g104",
+             "g105",
+             "g106",
+             "g107",
+             "g108",
+             "g109",
+             "g110"
+            ],
+            "flag": "quest.inc-spoon.1",
+            "not": "quest.inc-spoon.end"
+           },
+           "then": [
+            {
+             "run": "inc.spoon.snooze"
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "stage": [
+               "g100",
+               "g101",
+               "g102",
+               "g103",
+               "g104",
+               "g105",
+               "g106",
+               "g107",
+               "g108",
+               "g109",
+               "g110"
+              ],
+              "flag": "inc.spoon.before",
+              "not": "inc.spoon.told-snooze"
+             },
+             "then": [
+              {
+               "run": "inc.spoon.snooze2"
+              },
+              {
+               "set": {
+                "inc.spoon.told-snooze": true
+               }
+              }
+             ],
+             "else": [
+              {
+               "run": "snoozeTalk"
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -104846,6 +105137,179 @@
    "name": "A list, pinned up"
   },
   {
+   "id": "inc-homeboard",
+   "map": "gl-lighthouse",
+   "x": 17,
+   "y": 8,
+   "look": "inc-homeboard",
+   "talk": [
+    {
+     "if": {
+      "flag": "inc.spoon.later"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "WHO'S HOME: every hook is full. Somebody has added CHARLEE, twice, in case he goes out and comes back."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "WHO'S HOME. There's a hook for everybody at the lighthouse. Lee's is at the top."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "inc.spoon.board"
+    ]
+   },
+   "name": "Who's home"
+  },
+  {
+   "id": "inc-notice",
+   "map": "gl-lighthouse",
+   "x": 17,
+   "y": 8,
+   "look": "inc-notice",
+   "talk": [
+    {
+     "if": {
+      "flag": "inc.spoon.meeting"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "MEETING TONIGHT. SUBJECT: MORE MEETINGS. PLEASE BRING YOUR OWN SPOON."
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "THE MAYOR'S MEETING WILL NOW BE HELD IN A WHISPER. PLEASE LEAN IN."
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-spoon.end"
+    ],
+    "not": [
+     "inc.spoon.board"
+    ]
+   },
+   "name": "A notice"
+  },
+  {
    "id": "rift-bodge",
    "map": "gl-lighthouse",
    "x": 5,
@@ -131511,7 +131975,49 @@
                        "toast": "Miss Pettifer, by the stores, would like a word."
                       }
                      ],
-                     "else": []
+                     "else": [
+                      {
+                       "if": {
+                        "flag": [
+                         "chair.snooze",
+                         "chair.mayor"
+                        ],
+                        "not": [
+                         "quest.inc-spoon.1",
+                         "kd.broken.clanghammer",
+                         "kd.broken.puddlebrook"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "quest.inc-spoon.1": true,
+                          "inc.on": true
+                         }
+                        },
+                        {
+                         "mark": "inc.last"
+                        },
+                        {
+                         "sfx": "clank"
+                        },
+                        {
+                         "look": {
+                          "x": 16,
+                          "y": 8
+                         }
+                        },
+                        {
+                         "say": "",
+                         "text": "There's a row going on up on the headland. It seems to be about a spoon."
+                        },
+                        {
+                         "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
                     }
                    ]
                   }
@@ -131712,7 +132218,49 @@
                        "toast": "Miss Pettifer, by the stores, would like a word."
                       }
                      ],
-                     "else": []
+                     "else": [
+                      {
+                       "if": {
+                        "flag": [
+                         "chair.snooze",
+                         "chair.mayor"
+                        ],
+                        "not": [
+                         "quest.inc-spoon.1",
+                         "kd.broken.clanghammer",
+                         "kd.broken.puddlebrook"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "quest.inc-spoon.1": true,
+                          "inc.on": true
+                         }
+                        },
+                        {
+                         "mark": "inc.last"
+                        },
+                        {
+                         "sfx": "clank"
+                        },
+                        {
+                         "look": {
+                          "x": 16,
+                          "y": 8
+                         }
+                        },
+                        {
+                         "say": "",
+                         "text": "There's a row going on up on the headland. It seems to be about a spoon."
+                        },
+                        {
+                         "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
                     }
                    ]
                   }
@@ -131943,7 +132491,49 @@
                        "toast": "Miss Pettifer, by the stores, would like a word."
                       }
                      ],
-                     "else": []
+                     "else": [
+                      {
+                       "if": {
+                        "flag": [
+                         "chair.snooze",
+                         "chair.mayor"
+                        ],
+                        "not": [
+                         "quest.inc-spoon.1",
+                         "kd.broken.clanghammer",
+                         "kd.broken.puddlebrook"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "quest.inc-spoon.1": true,
+                          "inc.on": true
+                         }
+                        },
+                        {
+                         "mark": "inc.last"
+                        },
+                        {
+                         "sfx": "clank"
+                        },
+                        {
+                         "look": {
+                          "x": 16,
+                          "y": 8
+                         }
+                        },
+                        {
+                         "say": "",
+                         "text": "There's a row going on up on the headland. It seems to be about a spoon."
+                        },
+                        {
+                         "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
                     }
                    ]
                   }
@@ -132093,7 +132683,49 @@
                    "toast": "Miss Pettifer, by the stores, would like a word."
                   }
                  ],
-                 "else": []
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "chair.snooze",
+                     "chair.mayor"
+                    ],
+                    "not": [
+                     "quest.inc-spoon.1",
+                     "kd.broken.clanghammer",
+                     "kd.broken.puddlebrook"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-spoon.1": true,
+                      "inc.on": true
+                     }
+                    },
+                    {
+                     "mark": "inc.last"
+                    },
+                    {
+                     "sfx": "clank"
+                    },
+                    {
+                     "look": {
+                      "x": 16,
+                      "y": 8
+                     }
+                    },
+                    {
+                     "say": "",
+                     "text": "There's a row going on up on the headland. It seems to be about a spoon."
+                    },
+                    {
+                     "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                    }
+                   ],
+                   "else": []
+                  }
+                 ]
                 }
                ]
               }
@@ -132391,6 +133023,102 @@
       {
        "set": {
         "inc.larder.later": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    0,
+    0,
+    200,
+    200
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": "quest.inc-spoon.end",
+    "not": "inc.spoon.later"
+   },
+   "do": [
+    {
+     "if": {
+      "sameStage": "inc.spoon.at"
+     },
+     "then": [
+      {
+       "if": {
+        "stage": [
+         "g110"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "inc.spoon.later": true
+         }
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "set": {
+        "inc.spoon.later": true
        }
       }
      ]
@@ -162204,6 +162932,518 @@
        {
         "say": "joss",
         "text": "\"Take as long as you like. We're not going anywhere. That's rather the trouble.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "inc.spoon.snooze": [
+   {
+    "if": {
+     "flag": "inc.spoon.s"
+    },
+    "then": [
+     {
+      "say": "snooze",
+      "text": "\"Thirty-nine, Lee. I've counted again.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "snooze",
+      "text": "\"Forty spoons. I count them every night. Last night there were thirty-nine, and I know exactly who's got the other one.\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "inc.spoon.s": true
+    }
+   },
+   {
+    "if": {
+     "flag": "inc.spoon.m",
+     "not": "quest.inc-spoon.2"
+    },
+    "then": [
+     {
+      "set": {
+       "quest.inc-spoon.2": true
+      }
+     },
+     {
+      "toast": "Both of them want Lee to settle it."
+     }
+    ]
+   },
+   {
+    "choose": "What does Lee say?",
+    "options": [
+     {
+      "label": "It's only a spoon",
+      "do": [
+       {
+        "say": "snooze",
+        "text": "\"That's what HE said.\""
+       }
+      ]
+     },
+     {
+      "label": "I'll get you another spoon",
+      "do": [
+       {
+        "say": "snooze",
+        "text": "\"I don't want another spoon. Then I'd have forty, and it would be a lie.\""
+       }
+      ]
+     },
+     {
+      "label": "What happens when you've counted them?",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "snooze",
+        "text": "\"One spoon each, Lee. If they're all back in the drawer at night, then everybody came home and had their supper.\""
+       },
+       {
+        "say": "snooze",
+        "text": "\"The night that the ships came to Clanghammer, I had eleven left over. I sat there with the drawer open till they'd all walked in. I've counted ever since.\""
+       },
+       {
+        "set": {
+         "inc.spoon.why1": true
+        }
+       }
+      ]
+     },
+     {
+      "label": "I'm ready to settle this",
+      "do": [
+       {
+        "run": "inc.spoon.settle"
+       }
+      ],
+      "when": {
+       "flag": "quest.inc-spoon.2"
+      }
+     }
+    ]
+   }
+  ],
+  "inc.spoon.mayor": [
+   {
+    "if": {
+     "flag": "inc.spoon.m"
+    },
+    "then": [
+     {
+      "say": "mayor",
+      "text": "\"I stand by my spoon!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "mayor",
+      "text": "\"It was a perfectly good spoon, and I needed something to bang on the table! I was calling a MEETING!\""
+     }
+    ]
+   },
+   {
+    "set": {
+     "inc.spoon.m": true
+    }
+   },
+   {
+    "if": {
+     "flag": "inc.spoon.s",
+     "not": "quest.inc-spoon.2"
+    },
+    "then": [
+     {
+      "set": {
+       "quest.inc-spoon.2": true
+      }
+     },
+     {
+      "toast": "Both of them want Lee to settle it."
+     }
+    ]
+   },
+   {
+    "choose": "What does Lee say?",
+    "options": [
+     {
+      "label": "Couldn't you just shout?",
+      "do": [
+       {
+        "say": "mayor",
+        "text": "\"I DID shout. I ALWAYS shout.\""
+       }
+      ]
+     },
+     {
+      "label": "Give it back, please",
+      "do": [
+       {
+        "say": "mayor",
+        "text": "\"I shall give it back when she stops calling me a cutlery burglar!\""
+       }
+      ]
+     },
+     {
+      "label": "Who came to the meeting?",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "mayor",
+        "text": "\"Ah. Well. Nobody, as it happens.\""
+       },
+       {
+        "say": "mayor",
+        "text": "\"In Puddlebrook I'd bang a spoon and the whole square would come. Everybody here is so busy, and so brave. I only wanted to be some use to somebody.\""
+       },
+       {
+        "set": {
+         "inc.spoon.why2": true
+        }
+       }
+      ]
+     },
+     {
+      "label": "I'm ready to settle this",
+      "do": [
+       {
+        "run": "inc.spoon.settle"
+       }
+      ],
+      "when": {
+       "flag": "quest.inc-spoon.2"
+      }
+     }
+    ]
+   }
+  ],
+  "inc.spoon.settle": [
+   {
+    "choose": "How does Lee settle it?",
+    "options": [
+     {
+      "label": "Snooze is right. The spoon goes back",
+      "do": [
+       {
+        "say": "snooze",
+        "text": "\"Forty. Thank you. That's all I wanted.\""
+       },
+       {
+        "say": "mayor",
+        "text": "\"Quite right. A rule is a rule. I'll hold my meetings... quietly.\""
+       },
+       {
+        "set": {
+         "inc.spoon": "drawer",
+         "inc.spoon.drawer": true,
+         "quest.inc-spoon.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.spoon.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.spoon.before": true
+          }
+         }
+        ]
+       },
+       {
+        "toast": "The spoon is back in its drawer."
+       }
+      ]
+     },
+     {
+      "label": "The Mayor is right. He can keep the spoon",
+      "do": [
+       {
+        "say": "mayor",
+        "text": "\"SPLENDID! Meeting at six! Bring a chair!\""
+       },
+       {
+        "say": "snooze",
+        "text": "\"Thirty-nine, then. I'll just lie there and wonder. I do that anyway.\""
+       },
+       {
+        "set": {
+         "inc.spoon": "meeting",
+         "inc.spoon.meeting": true,
+         "quest.inc-spoon.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.spoon.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.spoon.before": true
+          }
+         }
+        ]
+       },
+       {
+        "toast": "The Mayor keeps the spoon."
+       }
+      ]
+     },
+     {
+      "label": "One of you counts. One of you calls. Do it together",
+      "do": [
+       {
+        "mood": "tender"
+       },
+       {
+        "say": "mayor",
+        "text": "\"You want to know who's home. And I... could READ IT OUT! Every night! LOUDLY!\""
+       },
+       {
+        "say": "snooze",
+        "text": "\"Every name?\""
+       },
+       {
+        "say": "mayor",
+        "text": "\"EVERY name!\""
+       },
+       {
+        "say": "",
+        "text": "By teatime there's a board outside, with a hook for everybody. At sundown the Mayor reads it out, and each time somebody shouts \"Here!\", Snooze hangs up a name."
+       },
+       {
+        "say": "snooze",
+        "text": "\"All home.\""
+       },
+       {
+        "say": "mayor",
+        "text": "\"ALL HOME!\""
+       },
+       {
+        "set": {
+         "inc.spoon": "board",
+         "inc.spoon.board": true,
+         "quest.inc-spoon.end": true,
+         "inc.on": false
+        }
+       },
+       {
+        "mark": "inc.spoon.at"
+       },
+       {
+        "if": {
+         "stage": [
+          "g36",
+          "g37",
+          "g38",
+          "g39",
+          "g40",
+          "g41",
+          "g42",
+          "g43",
+          "g44",
+          "g45",
+          "g46",
+          "g47",
+          "g48",
+          "g49",
+          "g50",
+          "g51",
+          "g52",
+          "g53",
+          "g54",
+          "g55",
+          "g56",
+          "g57",
+          "g58",
+          "g59",
+          "g60",
+          "g61",
+          "g62",
+          "g63",
+          "g64",
+          "g65",
+          "g66",
+          "g67",
+          "g68",
+          "g69"
+         ]
+        },
+        "then": [
+         {
+          "set": {
+           "inc.spoon.before": true
+          }
+         }
+        ]
+       },
+       {
+        "toast": "Nobody can remember what happened to the spoon."
+       }
+      ],
+      "when": {
+       "flag": [
+        "inc.spoon.why1",
+        "inc.spoon.why2"
+       ]
+      }
+     },
+     {
+      "label": "Not yet",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "inc.spoon.snooze2": [
+   {
+    "if": {
+     "flag": "inc.spoon.board"
+    },
+    "then": [
+     {
+      "say": "snooze",
+      "text": "\"The night the lamp went out, he read that list in the pitch dark. Every single name shouted back. I very nearly nodded off.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "inc.spoon.meeting"
+      },
+      "then": [
+       {
+        "say": "snooze",
+        "text": "\"I carved a new fortieth spoon out of a chair leg. It isn't the same. But it's been a comfort.\""
+       }
+      ],
+      "else": [
+       {
+        "say": "snooze",
+        "text": "\"He never touched the spoons again. I left one out for him once. He didn't notice. I was a bit sorry.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "inc.spoon.mayor2": [
+   {
+    "if": {
+     "flag": "inc.spoon.board"
+    },
+    "then": [
+     {
+      "say": "mayor",
+      "text": "\"I read that list in the dark, you know, the night the lamp went out. It's the best speech I ever made. It was only names.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "inc.spoon.meeting"
+      },
+      "then": [
+       {
+        "say": "mayor",
+        "text": "\"Somebody came to my last meeting! Mr Pottle! He was lost, but he stayed!\""
+       }
+      ],
+      "else": [
+       {
+        "say": "mayor",
+        "text": "\"When the lamp went out I banged two saucepan lids together. They ALL came to that one.\""
        }
       ]
      }
