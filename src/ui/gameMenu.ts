@@ -411,7 +411,7 @@ export class GameMenu {
     const p0 = t.pages[0], tp = device.taps;
     line(tp && p0.touchHead ? p0.touchHead : p0.head, fs, "#ffe39a", true, 4);
     line(keys(tp && p0.touch ? p0.touch : p0.text), fs - 1, "#d8ccb4", false, 10);
-    if (t.pages.length > 1) line(`${t.pages.length - 1} more: ${t.pages.slice(1).map((p) => p.head).join(", ")}.`, fs - 2, "#9a8e78");
+    if (t.pages.length > 1) line(`${t.pages.length - 1} more: ${t.pages.slice(1).map((p) => (padState.used && p.padHead) || p.head).join(", ")}.`, fs - 2, "#9a8e78");
     if (!this.msg) this.msg = say(`${keyFor("confirm")} reads the whole page.`, "Tap it again to read the whole page.");
   }
 

@@ -718,7 +718,7 @@ battles = {
     },
     "gl-scouts": {
         "id": "gl-scouts", "name": "Grey scouts in the square", "backdrop": "yard",
-        "intro": ["Grey scouts with humming batons.", "New: the Pop-bang. Shake, throw, and it bursts all over them. Left and right switch move groups."],
+        "intro": ["Grey scouts with humming batons.", "New: the Pop-bang. Shake, throw, and it bursts all over them."],
         "won": "The scouts are beaten", "lost": "Knocked down in the square",
         "units": [LEE_P1, CHARLEE_U,
                   unit("sc1", "Grey scout", "scout", "foe", "front", [168, 96], ["baton"], cast="warden", hp=24, level=1),

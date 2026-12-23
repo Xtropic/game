@@ -606,6 +606,10 @@ export class BasePanel {
         if (r.sub) this.text(r.sub, b.x + 10, y + 8 + fs + 2, fs - 2, "#a89a80");
       }
     });
+    if (items.length > max && !paged) { // a pad or keys: say there is more above or below
+      if (from > 0) this.text("\u25b2", b.x + listW - 26, b.y + 4, fs, "#f0c060");
+      if (from + max < items.length) this.text("\u25bc", b.x + listW - 26, b.y + max * rowH - fs - 14, fs, "#f0c060");
+    }
     if (paged) { // a long list pages with arrows on a touch screen
       const ax = b.x + listW - arrowW + 2, ah = Math.min(max, items.length) * rowH / 2 - 4;
       const arrow = (label: string, y: number, can: boolean, go: () => void) => {
