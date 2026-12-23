@@ -498,8 +498,8 @@ def add(G):
         say(LEE, "And both the boys and the girls grow antlers. They're the only deer where that happens."),
     ]
     S["flSing"] = [
-        n("By the fire, an old herder is singing. Two notes come out of him at once: a low drone, and a high whistle above it, like a flute."),
-        say(LEE, "Throat singing! He's shaping his throat and mouth so one of the hidden high notes inside his voice gets loud enough to hear on its own."),
+        n("By the fire, a herder is singing. Two notes come out of her at once: a low drone, and a high whistle above it, like a flute."),
+        say(LEE, "Throat singing! She's shaping her throat and mouth so one of the hidden high notes inside her voice gets loud enough to hear on its own."),
         n("Charlee tilts his head, and tries. One note comes out. It's a howl."),
     ]
     S["findLakeHat"] = [

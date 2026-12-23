@@ -24,7 +24,7 @@ TREASURES = [
     ("tr-lamp", "Qanat clay lamp", "gl-qanat",
      "A little clay oil lamp. The people who dug qanats worked by lamplight; if the flame shrank, there was too little air and it was time to climb out.",
      "Kingdom: the realms send a quarter more coin."),
-    ("tr-meteorite", "Meteorite chip", "gl-icegorge",
+    ("tr-meteorite", "Meteorite chip", "gl-frozenlake",
      "A heavy black stone with a crust like burnt toffee. Most meteorites are rock; some are mostly iron and nickel from deep inside a broken asteroid.",
      "Critters: the critter travelling with Lee fights two levels stronger."),
     ("tr-honeycomb", "Wild honeycomb", "gl-eastroad",

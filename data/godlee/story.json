@@ -6946,7 +6946,7 @@
    "id": "sm-road3",
    "map": "gl-sunmarch",
    "x": 6,
-   "y": 12,
+   "y": 11,
    "look": "sm-woman3",
    "talk": [
     {
@@ -34125,7 +34125,7 @@
   {
    "id": "frostmoor-sukh",
    "map": "gl-in-frostmoor-sukh",
-   "x": 4,
+   "x": 5,
    "y": 2,
    "look": "fm-sukh",
    "talk": [
@@ -34904,7 +34904,7 @@
   {
    "id": "frostmoor-bones",
    "map": "gl-in-frostmoor-games",
-   "x": 4,
+   "x": 5,
    "y": 2,
    "look": "fm-granny2",
    "talk": [
@@ -36101,7 +36101,7 @@
   {
    "id": "frostmoor-eagler2",
    "map": "gl-in-frostmoor-eagle",
-   "x": 4,
+   "x": 5,
    "y": 2,
    "look": "fm-eagler1",
    "talk": [
@@ -36460,7 +36460,7 @@
   {
    "id": "frostmoor-dulmaa",
    "map": "gl-in-frostmoor-doctor",
-   "x": 4,
+   "x": 5,
    "y": 2,
    "look": "fm-granny1",
    "talk": [
@@ -36518,7 +36518,7 @@
   {
    "id": "frostmoor-teacher",
    "map": "gl-in-frostmoor-school",
-   "x": 4,
+   "x": 5,
    "y": 2,
    "look": "fm-woman2",
    "talk": [
@@ -42199,8 +42199,8 @@
   {
    "id": "sunmarch-teaguest2",
    "map": "gl-in-sunmarch-teahouse",
-   "x": 2,
-   "y": 4,
+   "x": 1,
+   "y": 6,
    "look": "sm-elder2",
    "talk": [
     {
@@ -42231,7 +42231,7 @@
    "id": "sunmarch-teaguest3",
    "map": "gl-in-sunmarch-teahouse",
    "x": 7,
-   "y": 4,
+   "y": 6,
    "look": "sm-man2",
    "talk": [
     {
@@ -42560,7 +42560,7 @@
   {
    "id": "sunmarch-weigher",
    "map": "gl-in-sunmarch-scales",
-   "x": 4,
+   "x": 5,
    "y": 2,
    "look": "sm-gran3",
    "talk": [
@@ -42701,7 +42701,7 @@
   {
    "id": "sunmarch-copper",
    "map": "gl-in-sunmarch-coppers",
-   "x": 4,
+   "x": 5,
    "y": 2,
    "look": "sm-elder3",
    "talk": [
@@ -43608,7 +43608,7 @@
   {
    "id": "sunmarch-rosemaker",
    "map": "gl-in-sunmarch-rose",
-   "x": 3,
+   "x": 4,
    "y": 2,
    "look": "sm-woman4",
    "talk": [
@@ -43760,7 +43760,7 @@
   {
    "id": "sunmarch-bibigol",
    "map": "gl-in-sunmarch-granny",
-   "x": 3,
+   "x": 4,
    "y": 2,
    "look": "sm-gran2",
    "talk": [
@@ -94581,9 +94581,9 @@
   },
   {
    "id": "treasure-tr-meteorite",
-   "map": "gl-icegorge",
-   "x": 16,
-   "y": 5,
+   "map": "gl-frozenlake",
+   "x": 9,
+   "y": 9,
    "look": "glint",
    "talk": [
     {
@@ -94959,8 +94959,8 @@
   {
    "id": "wild-frozenlake",
    "map": "gl-frozenlake",
-   "x": 27,
-   "y": 17,
+   "x": 10,
+   "y": 18,
    "look": "glint",
    "talk": [
     {
@@ -96834,8 +96834,8 @@
   {
    "id": "q-saran-fight",
    "map": "gl-frozenlake",
-   "x": 26,
-   "y": 15,
+   "x": 25,
+   "y": 8,
    "look": "glint",
    "talk": [
     {
@@ -102025,6 +102025,11 @@
     6,
     12
    ],
+   "when": {
+    "stage": "g64",
+    "flag": "glOyun",
+    "not": "glNorth"
+   },
    "do": [
     {
      "run": "gerDoors"
@@ -144193,11 +144198,11 @@
   "flSing": [
    {
     "say": "",
-    "text": "By the fire, an old herder is singing. Two notes come out of him at once: a low drone, and a high whistle above it, like a flute."
+    "text": "By the fire, a herder is singing. Two notes come out of her at once: a low drone, and a high whistle above it, like a flute."
    },
    {
     "say": "rhea",
-    "text": "\"Throat singing! He's shaping his throat and mouth so one of the hidden high notes inside his voice gets loud enough to hear on its own.\""
+    "text": "\"Throat singing! She's shaping her throat and mouth so one of the hidden high notes inside her voice gets loud enough to hear on its own.\""
    },
    {
     "say": "",
