@@ -3,7 +3,7 @@
 //                     PART=rooms   in and out of every house with a room, talking to everybody inside
 //                     PART=<quest> plays that quest from the first word to the reward, walking all the way
 // Each part takes about a minute, so they can run side by side. No PART runs the lot. SHOTS=1 also photographs each stop at TV size.
-import { centre, setOff, stride, stuckOn } from "./lib/steps.mjs";
+import { centre, setOff, slipOut, stride, stuckOn } from "./lib/steps.mjs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
@@ -57,7 +57,7 @@ try {
   const walk = async (x, y, beside = false) => {
     const map = (await ex()).map;
     for (let tries = 0; tries < 24; tries++) {
-      const p = await route(x, y, beside); if (!p) { fail(`${map}: no way to ${x},${y}`); return false; }
+      const p = await route(x, y, beside) ?? await slipOut(page, map, () => route(x, y, beside)); if (!p) { fail(`${map}: no way to ${x},${y}`); return false; }
       if (p.length === 1) return true;
       // Lee can stop a few pixels off a tile's middle and catch on somebody standing beside the way: tap back to the middle first, and walk after a run has failed
       if (!(await centre(page, map))) return true;
