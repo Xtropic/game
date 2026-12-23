@@ -16,7 +16,7 @@ def add(G):
     cast.update({"hask": "Captain Hask"})
     objectives.update({
         "g70": "Visiting day! Show everyone round: Jude, Daddy and Orla.",
-        "g72": "The Armada! Get to Loughlan's pram.", "g72@gl-lamproom": "Stay with the family.",
+        "g72": "The Armada! Get to Loughlan's pram.", "g72?glRaidOver": "",
         "g79": "",
     })
     goals.update({"g70": {LH + "?!glWhyChain": [20, 11], LH + "?!glDadTour": [18, 12], LH: [9, 8]}, "g72": {LH: [10, 9]}})
@@ -232,7 +232,7 @@ def add(G):
         actor("pram-lh", LH, 10, 8, "loughlan", [say("loughlan", "Ba!")], {"stage": "g70"}, "Loughlan"),
         actor("raid1", LH, 11, 8, "scout", [run("pram")], {"stage": "g72", "not": "glRaidOver"}, "A grey trooper"), actor("raid2", LH, 12, 7, "scout", [run("pram")], {"stage": "g72", "not": "glRaidOver"}, "A grey trooper"),
         actor("pram-raid", LH, 10, 8, "loughlan", [run("pram")], {"stage": "g72", "not": "glRaidOver"}, "Loughlan"),
-        *[actor(f"lamp-{who}", LAMP, x, y, look, [], {"stage": "g72"}, name) for who, x, y, look, name in (("nan", 3, 6, "nan", "Nan Tilly"), ("mum", 11, 4, "mum", "Orla"), ("dad", 9, 6, "dad", "Daddy"), ("jude", 9, 4, "jude", "Jude"), ("pram", 11, 5, "loughlan", "Loughlan"))],
+        *[actor(f"lamp-{who}", LAMP, x, y, look, [], {"stage": "g72", "flag": "glRaidOver"}, name) for who, x, y, look, name in (("nan", 3, 6, "nan", "Nan Tilly"), ("mum", 11, 4, "mum", "Orla"), ("dad", 9, 6, "dad", "Daddy"), ("jude", 9, 4, "jude", "Jude"), ("pram", 11, 5, "loughlan", "Loughlan"))],
         actor("lamp-kade", LAMP, 3, 3, "kade", [], {"stage": "g72", "flag": "glStairKade"}, "Kade"), actor("lamp-skarra", LAMP, 2, 2, "skarra", [], {"stage": "g72", "flag": "glStairSkarra"}, "Commander Skarra"),
     ])
     zones.extend([

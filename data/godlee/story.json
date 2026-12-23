@@ -815,7 +815,7 @@
   "g69": "",
   "g70": "Visiting day! Show everyone round: Jude, Daddy and Orla.",
   "g72": "The Armada! Get to Loughlan's pram.",
-  "g72@gl-lamproom": "Stay with the family.",
+  "g72?glRaidOver": "",
   "g79": "",
   "g80": "Set off east (the cliff path, east edge).",
   "g81": "Follow the trail east.",
@@ -7265,7 +7265,8 @@
    "look": "nan",
    "talk": [],
    "when": {
-    "stage": "g72"
+    "stage": "g72",
+    "flag": "glRaidOver"
    },
    "name": "Nan Tilly"
   },
@@ -7277,7 +7278,8 @@
    "look": "mum",
    "talk": [],
    "when": {
-    "stage": "g72"
+    "stage": "g72",
+    "flag": "glRaidOver"
    },
    "name": "Orla"
   },
@@ -7289,7 +7291,8 @@
    "look": "dad",
    "talk": [],
    "when": {
-    "stage": "g72"
+    "stage": "g72",
+    "flag": "glRaidOver"
    },
    "name": "Daddy"
   },
@@ -7301,7 +7304,8 @@
    "look": "jude",
    "talk": [],
    "when": {
-    "stage": "g72"
+    "stage": "g72",
+    "flag": "glRaidOver"
    },
    "name": "Jude"
   },
@@ -7313,7 +7317,8 @@
    "look": "loughlan",
    "talk": [],
    "when": {
-    "stage": "g72"
+    "stage": "g72",
+    "flag": "glRaidOver"
    },
    "name": "Loughlan"
   },
