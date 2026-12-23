@@ -825,7 +825,7 @@ export class ExploreScene implements Scene, StoryHost {
   private waitDay(): string {
     const f = this.flags, here = this.map.file.id;
     if (GODLEE) {
-      if (here !== "gl-lighthouse") return "Days only pass while you wait at the lighthouse. Away from home, a day passes each time the story moves on.";
+      if (here !== "gl-lighthouse" && !here.startsWith("gl-in-hq-") && here !== "gl-hq-cove") return "Days only pass while you wait at the lighthouse. Away from home, a day passes each time the story moves on.";
       const [gs, gn] = String(f["base.waited"] ?? "").split(":"), done = gs === String(f.stage ?? "") ? Number(gn) || 0 : 0;
       if (done >= WAIT_DAYS && f.stage !== "g110") return "That's enough waiting for now. The lighthouse keeps working while Lee is away: a day passes each time the story moves on.";
       f["base.waited"] = `${String(f.stage ?? "")}:${done + 1}`;
