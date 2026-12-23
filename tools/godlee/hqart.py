@@ -132,9 +132,24 @@ def blanketbed(im, d, k, _="1"):  # one blanket, for two, and half a loaf
     shade(im, (1.26 * k, .38 * k, 1.68 * k, .7 * k), (206, 150, 86), lambda m: m.pieslice((1.1 * k, .38 * k, 1.66 * k, .7 * k), 270, 90, fill=255), .7, 1.25, 4); d.ellipse((1.31 * k, .4 * k, 1.44 * k, .68 * k), fill=(250, 232, 192), outline=INK, width=3)
 
 
-@thing(7, 6.5)
+@thing(7, 8)
 def lamplight(im, d, k, size="3.3"):  # what a lantern lights up on the sand: size is how many tiles across and down
     from PIL import Image, ImageFilter
-    w, h = (int(v) for v in size.split(".")); g = Image.new("RGBA", im.size, (255, 206, 40, 0)); q = ImageDraw.Draw(g); box = lambda o: ((3.5 - w / 2 - o) * k, (3.25 - h / 2 - o) * k, (3.5 + w / 2 + o) * k, (3.25 + h / 2 + o) * k)
+    w, h = (int(v) for v in size.split(".")); g = Image.new("RGBA", im.size, (255, 206, 40, 0)); q = ImageDraw.Draw(g); box = lambda o: ((3.5 - w / 2 - o) * k, (4 - h / 2 - o) * k, (3.5 + w / 2 + o) * k, (4 + h / 2 + o) * k)
     q.rounded_rectangle(box(.1), int(.9 * k), fill=(255, 210, 50, 150)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(.05 * k)))
     d.rounded_rectangle(box(.04), int(.85 * k), outline=(255, 246, 170, 230), width=int(.05 * k))
+
+
+@thing(1.5, 1.6)
+def pillowsign(im, d, k, _="1"):  # a pillowcase on a broom, with a spoon painted on it
+    shade(im, (.7 * k, .1 * k, .8 * k, 1.58 * k), (170, 122, 74), lambda m: m.rectangle((.71 * k, .1 * k, .79 * k, 1.57 * k), fill=255), .7, 1.2, 4)
+    shade(im, (.08 * k, .14 * k, 1.42 * k, 1.0 * k), (244, 244, 250), lambda m: m.polygon([(.1 * k, .18 * k), (.75 * k, .14 * k), (1.4 * k, .2 * k), (1.36 * k, .96 * k), (.8 * k, .9 * k), (.14 * k, .99 * k)], fill=255), .85, 1.05, 5)
+    d.ellipse((.28 * k, .36 * k, .58 * k, .76 * k), fill=(196, 48, 60)); d.rounded_rectangle((.52 * k, .51 * k, 1.2 * k, .61 * k), 10, fill=(196, 48, 60)); d.ellipse((.35 * k, .43 * k, .48 * k, .62 * k), fill=(232, 120, 124))
+
+
+@thing(1.4, 1.4)
+def bangsign(im, d, k, _="1"):  # the Mayor's side: a gold star with a trumpet's worth of noise in it
+    shade(im, (.64 * k, .7 * k, .76 * k, 1.38 * k), (128, 88, 54), lambda m: m.rectangle((.65 * k, .7 * k, .75 * k, 1.37 * k), fill=255), .7, 1.2, 4)
+    star = lambda a, b: [((.7 + np.cos(i * np.pi / 12) * (a if i % 2 else b)) * k, (.56 + np.sin(i * np.pi / 12) * (a if i % 2 else b) * .82) * k) for i in range(24)]
+    shade(im, (.02 * k, .0, 1.38 * k, 1.12 * k), (250, 196, 50), lambda m: m.polygon(star(.46, .66), fill=255), .8, 1.15, 5); d.polygon(star(.33, .47), fill=(206, 50, 44))
+    for x in (.52, .82): d.rounded_rectangle(((x - .05) * k, .36 * k, (x + .05) * k, .62 * k), 8, fill=(255, 250, 236)); d.ellipse(((x - .055) * k, .67 * k, (x + .055) * k, .77 * k), fill=(255, 250, 236))
