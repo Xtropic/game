@@ -45,8 +45,9 @@ try {
     // GitHub draws only a frame or two a second, so there the battle is moved on by hand between orders, a little at a time
     const on = () => process.env.CI ? page.evaluate(() => { const t = window.__lull.game.scenes.top; for (let i = 0; i < 25 && t.phase === "field"; i++) t.update(0.1); }) : page.waitForTimeout(400);
     console.log(`  ${n}: ${await page.evaluate(async () => { const t = window.__lull.game.scenes.top; const f = async () => { let n = 0; const a = performance.now(); while (performance.now() - a < 3000) { await new Promise(requestAnimationFrame); n++; } return (n / 3).toFixed(1); }; const all = await f(), a = performance.now(); for (let i = 0; i < 50; i++) t.render(); return `${all} frames a second here; drawing the scene takes ${((performance.now() - a) / 50).toFixed(2)} ms of script`; })}`);
-    let orders = 0, shots = 0; const t0 = Date.now();
-    while ((await phase()) === "field" && Date.now() - t0 < 720000) {
+    // 12 minutes is plenty here. GitHub's slowest machines draw one frame a second, and one ran out at 133 s of a 150 s battle it was winning, so there it gets 25 (the job stops at 45)
+    let orders = 0, shots = 0; const t0 = Date.now(), long = (process.env.CI ? 25 : 12) * 60000;
+    while ((await phase()) === "field" && Date.now() - t0 < long) {
       const p = await plan(); if (p.target) { await send(p); await on(); orders++; if (orders === 1) await shot(`${n}-3-first-order`); } else if (p.trick) { await key("KeyR"); await shot(`${n}-4-trick`); } else await on();
       const t = await page.evaluate(() => window.__lull.armyState()?.t ?? 0); if (t > 20 + shots * 30 && shots < 5) await shot(`${n}-5-at${Math.round(t)}`), shots++;
     }
