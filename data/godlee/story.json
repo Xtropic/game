@@ -102399,8 +102399,8 @@
   {
    "id": "inc-tired-off",
    "map": "gl-hq-cove",
-   "x": 13,
-   "y": 11,
+   "x": 15,
+   "y": 10,
    "look": "inc-trooper",
    "talk": [
     {
@@ -103302,6 +103302,17 @@
       {
        "say": "perrin",
        "text": "\"The war's over, so I'm going home to visit. I'm going to knock on our front door, and stand back, and look at it.\""
+      },
+      {
+       "if": {
+        "flag": "inc.patrol.over"
+       },
+       "then": [
+        {
+         "say": "perrin",
+         "text": "\"One of those three liked seals. I hope he got to see one.\""
+        }
+       ]
       }
      ],
      "else": [
@@ -103380,6 +103391,17 @@
    "y": 4,
    "look": "inc-perrin-grey",
    "talk": [
+    {
+     "if": {
+      "flag": "inc.patrol.over"
+     },
+     "then": [
+      {
+       "say": "perrin",
+       "text": "\"My knees are still wobbling. But we did it, didn't we? Right under their noses.\""
+      }
+     ]
+    },
     {
      "say": "perrin",
      "text": "\"I've dried all the plates. Is there anything else? I'd like there to be something else.\""
@@ -103536,7 +103558,7 @@
   {
    "id": "inc-bottle2",
    "map": "gl-hq-cove",
-   "x": 15,
+   "x": 12,
    "y": 10,
    "look": "inc-bottle",
    "talk": [
@@ -103727,7 +103749,7 @@
      "inc.escape.out1"
     ]
    },
-   "name": "A flower pot, running",
+   "name": "The running flower pot",
    "flee": [
     8,
     11,
@@ -104379,8 +104401,21 @@
      ],
      "else": [
       {
-       "say": "marnie",
-       "text": "\"I've got a helper who checks the door nine times. I timed her. We'd have been quicker to brick it up.\""
+       "if": {
+        "flag": "inc.escape.later"
+       },
+       "then": [
+        {
+         "say": "marnie",
+         "text": "\"I've got a helper who checks the door nine times. I timed her. We'd have been quicker to brick it up.\""
+        }
+       ],
+       "else": [
+        {
+         "say": "marnie",
+         "text": "\"That door's been shut four times since you left. I'm counting.\""
+        }
+       ]
       }
      ]
     }
@@ -105163,7 +105198,7 @@
     ],
     "flag": [
      "quest.inc-larder.1",
-     "quest.inc-larder.3"
+     "inc.larder.clue3"
     ],
     "not": [
      "quest.inc-larder.end"
@@ -105239,7 +105274,7 @@
     ],
     "flag": [
      "quest.inc-larder.1",
-     "quest.inc-larder.3"
+     "inc.larder.clue3"
     ],
     "not": [
      "quest.inc-larder.end"
@@ -105254,6 +105289,22 @@
    "y": 13,
    "look": "inc-pettifer",
    "talk": [
+    {
+     "if": {
+      "flag": "inc.larder.clever"
+     },
+     "then": [
+      {
+       "say": "pettifer",
+       "text": "\"You worked it out without me? I'd made a list, and everything.\""
+      },
+      {
+       "set": {
+        "inc.larder.clever": false
+       }
+      }
+     ]
+    },
     {
      "if": {
       "stage": [
@@ -128189,12 +128240,71 @@
    ],
    "do": [
     {
-     "goto": {
-      "map": "gl-hq-cove",
-      "x": 12,
-      "y": 5,
-      "facing": "down"
-     }
+     "if": {
+      "flag": "inc.patrol.away"
+     },
+     "then": [
+      {
+       "fade": "Lee creeps back round the edge of the cove, keeping low."
+      },
+      {
+       "set": {
+        "inc.patrol.away": false
+       }
+      },
+      {
+       "if": {
+        "eq": {
+         "light": "day"
+        }
+       },
+       "then": [
+        {
+         "set": {
+          "light": "dusk",
+          "inc.patrol.day": true
+         }
+        }
+       ]
+      },
+      {
+       "if": {
+        "atLeast": {
+         "inc.patrol": 2
+        }
+       },
+       "then": [
+        {
+         "goto": {
+          "map": "gl-hq-cove",
+          "x": 10,
+          "y": 9,
+          "facing": "up"
+         }
+        }
+       ],
+       "else": [
+        {
+         "goto": {
+          "map": "gl-hq-cove",
+          "x": 6,
+          "y": 8,
+          "facing": "right"
+         }
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "goto": {
+        "map": "gl-hq-cove",
+        "x": 12,
+        "y": 5,
+        "facing": "down"
+       }
+      }
+     ]
     }
    ]
   },
@@ -133611,10 +133721,6 @@
        }
       }
      ]
-    },
-    {
-     "say": "",
-     "text": "Lee creeps back round the edge of the cove, in the dark."
     },
     {
      "if": {
@@ -167209,7 +167315,7 @@
     "then": [
      {
       "say": "perrin",
-      "text": "\"He's gone down to the water! Now, quick, to the log, before he runs out of seals.\""
+      "text": "\"He's gone down to the water! Now, quick, to the log. Please.\""
      }
     ],
     "else": [
@@ -167284,8 +167390,8 @@
            10
           ],
           [
-           13,
-           11
+           15,
+           10
           ]
          ],
          "solo": true,
@@ -167642,6 +167748,19 @@
         "text": "\"They've come back for me.\""
        },
        {
+        "if": {
+         "eq": {
+          "inc.patrol.plan": "sent"
+         }
+        },
+        "then": [
+         {
+          "say": "perrin",
+          "text": "\"They're between us and the tunnel. And your friend's boat is round by the jetty, on the far side of the headland.\""
+         }
+        ]
+       },
+       {
         "look": {
          "x": 13,
          "y": 7
@@ -167708,6 +167827,19 @@
        {
         "say": "perrin",
         "text": "\"They've come back for me.\""
+       },
+       {
+        "if": {
+         "eq": {
+          "inc.patrol.plan": "sent"
+         }
+        },
+        "then": [
+         {
+          "say": "perrin",
+          "text": "\"They're between us and the tunnel. And your friend's boat is round by the jetty, on the far side of the headland.\""
+         }
+        ]
        },
        {
         "look": {
@@ -168930,11 +169062,11 @@
     "choose": "Who does Lee think it was?",
     "options": [
      {
-      "label": "The gulls",
+      "label": "Two of the kennel critters, a big one and a small one",
       "do": [
        {
         "say": "pettifer",
-        "text": "\"A gull has never said sorry to anybody. Have another look in that biscuit tin.\""
+        "text": "\"And which of them can write SORRY? Have another look in that biscuit tin.\""
        },
        {
         "toast": "Look again: Nan's biscuit tin."
@@ -168992,7 +169124,7 @@
       "do": [
        {
         "say": "pettifer",
-        "text": "\"He'd have to be two sailors, and one of them would have to be about six. Look at those footprints again.\""
+        "text": "\"He'd have to have four feet, and two of them don't match. Look at those footprints again.\""
        },
        {
         "toast": "Look again: the footprints by the stores."
@@ -169139,6 +169271,20 @@
    }
   ],
   "inc.larder.meet": [
+   {
+    "if": {
+     "not": "quest.inc-larder.3"
+    },
+    "then": [
+     {
+      "set": {
+       "quest.inc-larder.2": true,
+       "quest.inc-larder.3": true,
+       "inc.larder.clever": true
+      }
+     }
+    ]
+   },
    {
     "if": {
      "flag": "inc.larder.met"
@@ -170355,7 +170501,7 @@
        },
        {
         "say": "gilda",
-        "text": "\"You could ask her what she's waiting for. I didn't like to.\""
+        "text": "\"She does that every night, once she's counted. I've never liked to ask her why.\""
        },
        {
         "set": {
