@@ -9,7 +9,7 @@ inc.<id>.before if it was all over before the lamp went out (only those people c
 Called from hqrooms.py. Then draw the people: python3 -c "import cityart, hqrooms, hqincidents; cityart.people({**hqrooms.FOLK, **hqincidents.FOLK}, 'hq')"
 """
 import json, os
-import cities, hq
+import cities, hq, hqchallenges
 
 LH, LAMP, COVE = "gl-lighthouse", "gl-lamproom", "gl-hq-cove"
 OPEN, LATE = {"stage": hq.HQ_STAGES}, {"stage": hq.stages(100, 110)}
@@ -22,12 +22,13 @@ NOTES = dict(perrin="BIG STORM COMING. I HAVE THE WASHING IN. COME AND SEE THAT 
              larder="SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN.", spoon="TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN.")
 TOWNS = {"gl-emberglen": [[5, 5, 9, 10], [14, 13, 18, 17]], "gl-sunmarch": [[9, 6, 20, 8], [11, 14, 18, 17]], "gl-frostmoor": [[13, 8, 16, 14]]}
 BATTLE = "public-godlee/battle/gl-"
-FOLK = {}
+FOLK = {**hqchallenges.FOLK}
 
 
 class Incidents:
     def __init__(I, G, C): I.G, I.C, I.all, I.favours = G, C, [], {}
     def when(I, *flags, no=(), stages=None): return {"stage": stages or hq.HQ_STAGES, **({"flag": list(flags)} if flags else {}), **({"not": list(no)} if no else {})}
+    def test(I, id, *how): f = hqchallenges.ALL.get(id); return f and f(I, *how)  # its challenge, or nothing: then it's the gentle version
     def person(I, id, m, x, y, name, talk, when, look=None):
         m, x, y = I.C.at(m, x, y); a = I.G["actor"](f"inc-{id}", m, x, y, look or f"inc-{id}", talk, when, name); I.C.actors.append(a); return a
     def begin(I, id, name, steps, scene, needs=(), late=True, where="The old lighthouse", block=()):
@@ -89,16 +90,17 @@ def washed(I):
         mood("tension"), sfx("wind"), n("The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."), {"look": {"x": 6, "y": 7}},
         n("Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."), toast("Go down the trapdoor in the lamp room, to the cove.")], needs=("chair.marisol",), late=False)
     here = I.when(f"{Q}.1", no=[f"{Q}.end"], stages=WINDOW)
-    keep = [mood("tender"), n("Lee holds out a hand. It takes a long time. Then a cold grey one takes hold of it."), q("They'll be angry that I'm gone. I don't think they'll know my name, though. Nobody ever asked it."), p("It's Perrin."),
-            fade("Up through the tunnel, slowly, to Nan's fire."), *I.end(ID, "stay"), goto("gl-in-hq-cottage", 2, 4, "right"), p("It's warm. I'd forgotten that it could be."), toast("Perrin is staying at the cottage.")]
-    send = [mood("tender"), n("Lee fetches bread, cheese and his own spare coat. It's too small. Perrin puts it on anyway, and does up every button."), q("Nobody asked me what I wanted before. I want to go home."), p("My name's Perrin. In case anybody comes looking."),
-            fade("Captain Ami's boat slips out on the evening tide, close to the shore, with no lamp lit."), *I.end(ID, "sent"), goto(COVE, 6, 8, "left"), n("The beach is empty again. There's one grey glove on the sand."), toast("Perrin is on his way home.")]
-    pick = [choose("What does Lee do?", opt("Bring him up to the lighthouse", keep), opt("Send him home on Ami's boat, with food and a coat", send), opt("Ask what people up on the headland think first", [q("I'll wait. I'm good at waiting."), toast("Two people are talking about it, up on the headland.")]))]
+    hand = [mood("tender"), n("Lee holds out a hand. It takes a long time. Then a cold grey one takes hold of it."), q("They'll be angry that I'm gone. I don't think they'll know my name, though. Nobody ever asked it."), p("It's Perrin.")]
+    keep = [fade("Up through the tunnel, slowly, to Nan's fire."), *I.end(ID, "stay"), goto("gl-in-hq-cottage", 2, 4, "right"), p("It's warm. I'd forgotten that it could be."), toast("Perrin is staying at the cottage.")]
+    coat = [mood("tender"), n("Lee fetches bread, cheese and his own spare coat. It's too small. Perrin puts it on anyway, and does up every button."), q("Nobody asked me what I wanted before. I want to go home."), p("My name's Perrin. In case anybody comes looking.")]
+    send = [fade("Captain Ami's boat slips out on the evening tide, close to the shore, with no lamp lit."), *I.end(ID, "sent"), goto(COVE, 6, 8, "left"), n("The beach is empty again. There's one grey glove on the sand."), toast("Perrin is on his way home.")]
+    past = I.test(ID, I.when(f"{Q}.1", stages=WINDOW), f"{Q}.end", keep, send); way = lambda plan, steps: past(plan) if past else steps
+    pick = [choose("What does Lee do?", opt("Bring him up to the lighthouse", [*hand, *way("stay", keep)]), opt("Send him home on Ami's boat, with food and a coat", [*coat, *way("sent", send)]), opt("Ask what people up on the headland think first", [q("I'll wait. I'm good at waiting."), toast("Two people are talking about it, up on the headland.")]))]
     S["inc.perrin.meet"] = [iff({"flag": "inc.perrin.met"}, [q("I'm still here. I didn't know where else to be.")], [mood("tension"), sett(**{"inc.perrin.met": True}),
         n("There's a boy by the rocks, wet through, in an Armada jersey, holding on to his bag with both arms. The colour has gone out of him, right to the ends of his fingers."),
         q("Please don't shout. I'm not with them. I was, this morning."), q("They were taking the fishing boats from a village. All of them, and it was all they had. I was meant to hold the rope. I let go of it."),
         q("Then the storm came. I don't know if I fell in or jumped."), q("I've been trying to think what colour our front door is, at home. I can't. I've been trying all day.")]), *pick]
-    I.person("perrin", COVE, 5, 8, "A boy in a grey jersey", [{"run": "inc.perrin.meet"}], here, "inc-perrin-grey")
+    I.person("perrin", COVE, 5, 8, "A boy in a grey jersey", [iff({"flag": "inc.patrol"}, [{"run": "inc.patrol.rocks"}], [{"run": "inc.perrin.meet"}])] if past else [{"run": "inc.perrin.meet"}], {**here, "not": [f"{Q}.end", "inc.patrol.2"]}, "inc-perrin-grey")
     # two people who don't agree, and who don't agree with Lee either
     stay, sent, later = "inc.perrin.stay", "inc.perrin.sent", "inc.perrin.later"
     I.person("hobday", LH, 18, 13, "Hobday", [iff({**LATE, "flag": f"inc.{ID}.before"}, [iff({"flag": stay}, [h("That lad was up all night when the lamp went out, carrying blankets. Nobody asked him to.")], [iff({"flag": sent}, [h("You did right by him, I think. I still look down at that beach whenever it's stormy.")], [h("I go down to that cove after every storm now, with a lamp. Just in case.")])])],

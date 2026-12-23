@@ -747,6 +747,9 @@
   "jersey": "A boy in a grey jersey",
   "hobday": "Hobday",
   "reddaway": "Mrs Reddaway",
+  "gruff": "A tall trooper",
+  "tired": "A tired trooper",
+  "corporal": "A corporal",
   "marnie": "Marnie Fudge",
   "minnow": "Minnow",
   "joss": "Joss Tarrow",
@@ -100210,7 +100213,10 @@
     }
    ],
    "name": "Old Saran",
-   "home": "saran"
+   "home": "saran",
+   "when": {
+    "not": "inc.patrol"
+   }
   },
   {
    "id": "hq-in-beachkid",
@@ -100225,7 +100231,10 @@
     }
    ],
    "name": "Hekla",
-   "home": "beachkid"
+   "home": "beachkid",
+   "when": {
+    "not": "inc.patrol"
+   }
   },
   {
    "id": "hq-gull1-find",
@@ -102229,6 +102238,418 @@
    "name": "The gull rail"
   },
   {
+   "id": "inc-tired",
+   "map": "gl-hq-cove",
+   "x": 8,
+   "y": 7,
+   "look": "inc-trooper",
+   "talk": [
+    {
+     "run": "inc.patrol.seen"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol"
+    ],
+    "not": [
+     "quest.inc-perrin.end",
+     "inc.patrol.sea"
+    ]
+   },
+   "name": "A tired trooper"
+  },
+  {
+   "id": "inc-tired-off",
+   "map": "gl-hq-cove",
+   "x": 13,
+   "y": 11,
+   "look": "inc-trooper",
+   "talk": [
+    {
+     "run": "inc.patrol.seen"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol",
+     "inc.patrol.sea"
+    ],
+    "not": [
+     "quest.inc-perrin.end"
+    ]
+   },
+   "name": "A tired trooper"
+  },
+  {
+   "id": "inc-corporal",
+   "map": "gl-hq-cove",
+   "x": 13,
+   "y": 6,
+   "look": "inc-trooper",
+   "talk": [
+    {
+     "run": "inc.patrol.seen"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol"
+    ],
+    "not": [
+     "quest.inc-perrin.end",
+     "inc.patrol.jetty"
+    ]
+   },
+   "name": "A corporal"
+  },
+  {
+   "id": "inc-corporal-off",
+   "map": "gl-hq-cove",
+   "x": 19,
+   "y": 10,
+   "look": "inc-trooper",
+   "talk": [
+    {
+     "run": "inc.patrol.seen"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol",
+     "inc.patrol.jetty"
+    ],
+    "not": [
+     "quest.inc-perrin.end"
+    ]
+   },
+   "name": "A corporal"
+  },
+  {
+   "id": "inc-gruff",
+   "map": "gl-hq-cove",
+   "x": 15,
+   "y": 9,
+   "look": "inc-trooper",
+   "talk": [
+    {
+     "run": "inc.patrol.seen"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol"
+    ],
+    "not": [
+     "quest.inc-perrin.end",
+     "inc.patrol.jetty"
+    ]
+   },
+   "name": "A tall trooper"
+  },
+  {
+   "id": "inc-gruff-off",
+   "map": "gl-hq-cove",
+   "x": 20,
+   "y": 11,
+   "look": "inc-trooper",
+   "talk": [
+    {
+     "run": "inc.patrol.seen"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol",
+     "inc.patrol.jetty"
+    ],
+    "not": [
+     "quest.inc-perrin.end"
+    ]
+   },
+   "name": "A tall trooper"
+  },
+  {
+   "id": "inc-perrin-log",
+   "map": "gl-hq-cove",
+   "x": 11,
+   "y": 9,
+   "look": "inc-perrin-grey",
+   "talk": [
+    {
+     "run": "inc.patrol.log"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol.2"
+    ],
+    "not": [
+     "quest.inc-perrin.end"
+    ]
+   },
+   "name": "Perrin"
+  },
+  {
    "id": "inc-perrin",
    "map": "gl-hq-cove",
    "x": 5,
@@ -102236,7 +102657,19 @@
    "look": "inc-perrin-grey",
    "talk": [
     {
-     "run": "inc.perrin.meet"
+     "if": {
+      "flag": "inc.patrol"
+     },
+     "then": [
+      {
+       "run": "inc.patrol.rocks"
+      }
+     ],
+     "else": [
+      {
+       "run": "inc.perrin.meet"
+      }
+     ]
     }
    ],
    "when": {
@@ -102280,7 +102713,8 @@
      "quest.inc-perrin.1"
     ],
     "not": [
-     "quest.inc-perrin.end"
+     "quest.inc-perrin.end",
+     "inc.patrol.2"
     ]
    },
    "name": "A boy in a grey jersey"
@@ -132517,6 +132951,622 @@
    "do": [
     {
      "run": "mw.finale"
+    }
+   ]
+  },
+  {
+   "map": "gl-hq-cove",
+   "area": [
+    7,
+    5,
+    9,
+    11
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol"
+    ],
+    "not": [
+     "quest.inc-perrin.end",
+     "inc.patrol.away",
+     "inc.patrol.sea"
+    ]
+   },
+   "do": [
+    {
+     "run": "inc.patrol.seen"
+    }
+   ]
+  },
+  {
+   "map": "gl-hq-cove",
+   "area": [
+    11,
+    5,
+    14,
+    7
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol"
+    ],
+    "not": [
+     "quest.inc-perrin.end",
+     "inc.patrol.away",
+     "inc.patrol.jetty"
+    ]
+   },
+   "do": [
+    {
+     "run": "inc.patrol.seen"
+    }
+   ]
+  },
+  {
+   "map": "gl-hq-cove",
+   "area": [
+    13,
+    8,
+    16,
+    10
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol"
+    ],
+    "not": [
+     "quest.inc-perrin.end",
+     "inc.patrol.away",
+     "inc.patrol.jetty"
+    ]
+   },
+   "do": [
+    {
+     "run": "inc.patrol.seen"
+    }
+   ]
+  },
+  {
+   "map": "gl-hq-cove",
+   "area": [
+    9,
+    9,
+    12,
+    10
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol",
+     "inc.patrol.sea"
+    ],
+    "not": [
+     "quest.inc-perrin.end",
+     "inc.patrol.2",
+     "inc.patrol.away"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "inc.patrol.2": true,
+      "inc.patrol": 2
+     }
+    },
+    {
+     "say": "perrin",
+     "text": "\"Made it. Get down! There are two more of them, by the tunnel.\""
+    },
+    {
+     "run": "inc.patrol.log"
+    }
+   ]
+  },
+  {
+   "map": "gl-hq-cove",
+   "area": [
+    12,
+    5,
+    13,
+    6
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol",
+     "inc.patrol.2",
+     "inc.patrol.jetty"
+    ],
+    "not": [
+     "quest.inc-perrin.end",
+     "inc.patrol.away"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "inc.patrol": false,
+      "inc.patrol.over": true
+     }
+    },
+    {
+     "if": {
+      "flag": "inc.patrol.day"
+     },
+     "then": [
+      {
+       "set": {
+        "light": "day",
+        "inc.patrol.day": false
+       }
+      }
+     ]
+    },
+    {
+     "say": "tired",
+     "text": "\"It was a crab, Corporal.\""
+    },
+    {
+     "say": "corporal",
+     "text": "\"Back to the ship. Nobody mentions the crab.\""
+    },
+    {
+     "say": "perrin",
+     "text": "\"We're through. I've never liked a crab so much.\""
+    },
+    {
+     "if": {
+      "eq": {
+       "inc.patrol.plan": "stay"
+      }
+     },
+     "then": [
+      {
+       "fade": "Up through the tunnel, slowly, to Nan's fire."
+      },
+      {
+       "set": {
+        "inc.perrin": "stay",
+        "inc.perrin.stay": true,
+        "quest.inc-perrin.end": true,
+        "inc.on": false
+       }
+      },
+      {
+       "mark": "inc.perrin.at"
+      },
+      {
+       "if": {
+        "stage": [
+         "g36",
+         "g37",
+         "g38",
+         "g39",
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "inc.perrin.before": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-in-hq-cottage",
+        "x": 2,
+        "y": 4,
+        "facing": "right"
+       }
+      },
+      {
+       "say": "perrin",
+       "text": "\"It's warm. I'd forgotten that it could be.\""
+      },
+      {
+       "toast": "Perrin is staying at the cottage."
+      }
+     ],
+     "else": [
+      {
+       "fade": "Captain Ami's boat slips out on the evening tide, close to the shore, with no lamp lit."
+      },
+      {
+       "set": {
+        "inc.perrin": "sent",
+        "inc.perrin.sent": true,
+        "quest.inc-perrin.end": true,
+        "inc.on": false
+       }
+      },
+      {
+       "mark": "inc.perrin.at"
+      },
+      {
+       "if": {
+        "stage": [
+         "g36",
+         "g37",
+         "g38",
+         "g39",
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "inc.perrin.before": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-hq-cove",
+        "x": 6,
+        "y": 8,
+        "facing": "left"
+       }
+      },
+      {
+       "say": "",
+       "text": "The beach is empty again. There's one grey glove on the sand."
+      },
+      {
+       "toast": "Perrin is on his way home."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-hq-cove",
+   "area": [
+    4,
+    4,
+    22,
+    14
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol",
+     "inc.patrol.away"
+    ],
+    "not": [
+     "quest.inc-perrin.end"
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "inc.patrol.away": false
+     }
+    },
+    {
+     "if": {
+      "eq": {
+       "light": "day"
+      }
+     },
+     "then": [
+      {
+       "set": {
+        "light": "dusk",
+        "inc.patrol.day": true
+       }
+      }
+     ]
+    },
+    {
+     "say": "",
+     "text": "Lee creeps back round the edge of the cove, in the dark."
+    },
+    {
+     "if": {
+      "atLeast": {
+       "inc.patrol": 2
+      }
+     },
+     "then": [
+      {
+       "goto": {
+        "map": "gl-hq-cove",
+        "x": 10,
+        "y": 9,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "goto": {
+        "map": "gl-hq-cove",
+        "x": 6,
+        "y": 8,
+        "facing": "right"
+       }
+      }
+     ]
     }
    ]
   },
@@ -165867,6 +166917,397 @@
     ]
    }
   ],
+  "inc.patrol.seen": [
+   {
+    "if": {
+     "flag": "inc.patrol.told"
+    },
+    "then": [
+     {
+      "say": "corporal",
+      "text": "\"You again? Back over there, sonny, where I can't trip over you.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "corporal",
+      "text": "\"Halt! ...Oh. It's a boy and a dog. Have you seen another boy? Grey jersey, looks sorry for himself?\""
+     },
+     {
+      "say": "",
+      "text": "Lee shakes his head. Charlee shakes everything."
+     },
+     {
+      "say": "corporal",
+      "text": "\"Well, keep out of the light. We're searching. It's very official.\""
+     },
+     {
+      "set": {
+       "inc.patrol.told": true
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "atLeast": {
+      "inc.patrol": 2
+     }
+    },
+    "then": [
+     {
+      "goto": {
+       "map": "gl-hq-cove",
+       "x": 10,
+       "y": 9,
+       "facing": "up"
+      }
+     }
+    ],
+    "else": [
+     {
+      "goto": {
+       "map": "gl-hq-cove",
+       "x": 6,
+       "y": 8,
+       "facing": "right"
+      }
+     }
+    ]
+   }
+  ],
+  "inc.patrol.rocks": [
+   {
+    "if": {
+     "flag": "inc.patrol.sea"
+    },
+    "then": [
+     {
+      "say": "perrin",
+      "text": "\"He's gone down to the water! Now, quick, to the log, before he runs out of seals.\""
+     }
+    ],
+    "else": [
+     {
+      "say": "tired",
+      "text": "\"I hate this beach. The only good thing about it is the seals. Did you hear a splash? I'd love it to be a seal.\""
+     },
+     {
+      "say": "corporal",
+      "text": "\"Never mind seals. Eyes on the sand.\""
+     },
+     {
+      "run": "inc.patrol.rocks2"
+     }
+    ]
+   }
+  ],
+  "inc.patrol.rocks2": [
+   {
+    "choose": "What does Lee do?",
+    "options": [
+     {
+      "label": "Throw a stone at the cliff",
+      "do": [
+       {
+        "sfx": "knock"
+       },
+       {
+        "say": "tired",
+        "text": "\"Something knocked.\""
+       },
+       {
+        "say": "corporal",
+        "text": "\"It's a cliff. They do that. Eyes on the sand.\""
+       },
+       {
+        "say": "perrin",
+        "text": "\"He never even turned round. What does he WANT to hear?\""
+       },
+       {
+        "run": "inc.patrol.rocks2"
+       }
+      ]
+     },
+     {
+      "label": "Throw a stone in the sea",
+      "do": [
+       {
+        "sfx": "splash"
+       },
+       {
+        "say": "tired",
+        "text": "\"A SEAL!\""
+       },
+       {
+        "ride": {
+         "who": "inc-tired",
+         "path": [
+          [
+           8,
+           7
+          ],
+          [
+           9,
+           8
+          ],
+          [
+           9,
+           10
+          ],
+          [
+           13,
+           11
+          ]
+         ],
+         "solo": true,
+         "soft": true
+        }
+       },
+       {
+        "set": {
+         "inc.patrol.sea": true
+        }
+       },
+       {
+        "say": "perrin",
+        "text": "\"It worked! He's not looking at the sand any more. We can get to the log.\""
+       }
+      ]
+     },
+     {
+      "label": "Get Charlee to howl",
+      "do": [
+       {
+        "sfx": "groan"
+       },
+       {
+        "say": "corporal",
+        "text": "\"What was THAT?\""
+       },
+       {
+        "say": "tired",
+        "text": "\"Wolf. I'm staying right here, Corporal, in the light, with you.\""
+       },
+       {
+        "say": "perrin",
+        "text": "\"Now he's holding the lantern even tighter.\""
+       },
+       {
+        "run": "inc.patrol.rocks2"
+       }
+      ]
+     },
+     {
+      "label": "Leave Perrin well hidden, and come back later",
+      "do": [
+       {
+        "set": {
+         "inc.patrol.away": true
+        }
+       },
+       {
+        "if": {
+         "flag": "inc.patrol.day"
+        },
+        "then": [
+         {
+          "set": {
+           "light": "day",
+           "inc.patrol.day": false
+          }
+         }
+        ]
+       },
+       {
+        "say": "perrin",
+        "text": "\"I won't move. I'm good at not moving.\""
+       },
+       {
+        "goto": {
+         "map": "gl-in-hq-cellar",
+         "x": 5,
+         "y": 5,
+         "facing": "up"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Wait, and think",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "inc.patrol.log": [
+   {
+    "if": {
+     "flag": "inc.patrol.jetty"
+    },
+    "then": [
+     {
+      "say": "perrin",
+      "text": "\"There's nobody by the tunnel. Now!\""
+     }
+    ],
+    "else": [
+     {
+      "say": "gruff",
+      "text": "\"That fishing net keeps rattling, Corporal. That's four times I've been to look at it.\""
+     },
+     {
+      "say": "corporal",
+      "text": "\"Then stop looking at it. Think! The boy's got no food and no boat. What's he going to want?\""
+     },
+     {
+      "say": "gruff",
+      "text": "\"A sandwich?\""
+     },
+     {
+      "say": "corporal",
+      "text": "\"A BOAT. If you hear one creak of that jetty, we all run.\""
+     },
+     {
+      "run": "inc.patrol.log2"
+     }
+    ]
+   }
+  ],
+  "inc.patrol.log2": [
+   {
+    "choose": "What does Lee do?",
+    "options": [
+     {
+      "label": "Rattle the fishing net",
+      "do": [
+       {
+        "sfx": "clank"
+       },
+       {
+        "say": "gruff",
+        "text": "\"There goes that net again.\""
+       },
+       {
+        "say": "corporal",
+        "text": "\"Leave it.\""
+       },
+       {
+        "say": "perrin",
+        "text": "\"They've stopped listening to the net. What are they waiting for?\""
+       },
+       {
+        "run": "inc.patrol.log2"
+       }
+      ]
+     },
+     {
+      "label": "Throw a stone in the sea",
+      "do": [
+       {
+        "sfx": "splash"
+       },
+       {
+        "say": "corporal",
+        "text": "\"Was that a boat?\""
+       },
+       {
+        "say": "gruff",
+        "text": "\"That was a plop, Corporal. Boats creak.\""
+       },
+       {
+        "say": "perrin",
+        "text": "\"Nearly! They both looked up.\""
+       },
+       {
+        "run": "inc.patrol.log2"
+       }
+      ]
+     },
+     {
+      "label": "Throw a stone on to the jetty",
+      "do": [
+       {
+        "sfx": "knock"
+       },
+       {
+        "say": "corporal",
+        "text": "\"The jetty! He's after a boat! RUN!\""
+       },
+       {
+        "ride": {
+         "who": "inc-corporal",
+         "path": [
+          [
+           13,
+           6
+          ],
+          [
+           14,
+           8
+          ],
+          [
+           19,
+           10
+          ]
+         ],
+         "solo": true,
+         "soft": true
+        }
+       },
+       {
+        "set": {
+         "inc.patrol.jetty": true
+        }
+       },
+       {
+        "say": "perrin",
+        "text": "\"They've all gone. The tunnel's dark. Come on!\""
+       }
+      ]
+     },
+     {
+      "label": "Leave Perrin well hidden, and come back later",
+      "do": [
+       {
+        "set": {
+         "inc.patrol.away": true
+        }
+       },
+       {
+        "if": {
+         "flag": "inc.patrol.day"
+        },
+        "then": [
+         {
+          "set": {
+           "light": "day",
+           "inc.patrol.day": false
+          }
+         }
+        ]
+       },
+       {
+        "say": "perrin",
+        "text": "\"I won't move. I'm good at not moving.\""
+       },
+       {
+        "goto": {
+         "map": "gl-in-hq-cellar",
+         "x": 5,
+         "y": 5,
+         "facing": "up"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Wait, and think",
+      "do": []
+     }
+    ]
+   }
+  ],
   "inc.perrin.meet": [
    {
     "if": {
@@ -165931,80 +167372,52 @@
         "text": "\"It's Perrin.\""
        },
        {
-        "fade": "Up through the tunnel, slowly, to Nan's fire."
-       },
-       {
         "set": {
-         "inc.perrin": "stay",
-         "inc.perrin.stay": true,
-         "quest.inc-perrin.end": true,
-         "inc.on": false
+         "quest.inc-perrin.2": true,
+         "inc.patrol": 1,
+         "inc.patrol.plan": "stay"
         }
        },
        {
-        "mark": "inc.perrin.at"
-       },
-       {
         "if": {
-         "stage": [
-          "g36",
-          "g37",
-          "g38",
-          "g39",
-          "g40",
-          "g41",
-          "g42",
-          "g43",
-          "g44",
-          "g45",
-          "g46",
-          "g47",
-          "g48",
-          "g49",
-          "g50",
-          "g51",
-          "g52",
-          "g53",
-          "g54",
-          "g55",
-          "g56",
-          "g57",
-          "g58",
-          "g59",
-          "g60",
-          "g61",
-          "g62",
-          "g63",
-          "g64",
-          "g65",
-          "g66",
-          "g67",
-          "g68",
-          "g69"
-         ]
+         "eq": {
+          "light": "day"
+         }
         },
         "then": [
          {
           "set": {
-           "inc.perrin.before": true
+           "light": "dusk",
+           "inc.patrol.day": true
           }
          }
         ]
        },
        {
-        "goto": {
-         "map": "gl-in-hq-cottage",
-         "x": 2,
-         "y": 4,
-         "facing": "right"
-        }
+        "sfx": "knock"
+       },
+       {
+        "mood": "tension"
+       },
+       {
+        "say": "",
+        "text": "A boat bumps on the sand. Three lanterns come ashore. Grey coats."
        },
        {
         "say": "perrin",
-        "text": "\"It's warm. I'd forgotten that it could be.\""
+        "text": "\"They've come back for me.\""
        },
        {
-        "toast": "Perrin is staying at the cottage."
+        "look": {
+         "x": 13,
+         "y": 7
+        }
+       },
+       {
+        "toast": "Keep out of the lantern light. Get Perrin to the tunnel."
+       },
+       {
+        "run": "inc.patrol.rocks"
        }
       ]
      },
@@ -166027,80 +167440,52 @@
         "text": "\"My name's Perrin. In case anybody comes looking.\""
        },
        {
-        "fade": "Captain Ami's boat slips out on the evening tide, close to the shore, with no lamp lit."
-       },
-       {
         "set": {
-         "inc.perrin": "sent",
-         "inc.perrin.sent": true,
-         "quest.inc-perrin.end": true,
-         "inc.on": false
+         "quest.inc-perrin.2": true,
+         "inc.patrol": 1,
+         "inc.patrol.plan": "sent"
         }
        },
        {
-        "mark": "inc.perrin.at"
-       },
-       {
         "if": {
-         "stage": [
-          "g36",
-          "g37",
-          "g38",
-          "g39",
-          "g40",
-          "g41",
-          "g42",
-          "g43",
-          "g44",
-          "g45",
-          "g46",
-          "g47",
-          "g48",
-          "g49",
-          "g50",
-          "g51",
-          "g52",
-          "g53",
-          "g54",
-          "g55",
-          "g56",
-          "g57",
-          "g58",
-          "g59",
-          "g60",
-          "g61",
-          "g62",
-          "g63",
-          "g64",
-          "g65",
-          "g66",
-          "g67",
-          "g68",
-          "g69"
-         ]
+         "eq": {
+          "light": "day"
+         }
         },
         "then": [
          {
           "set": {
-           "inc.perrin.before": true
+           "light": "dusk",
+           "inc.patrol.day": true
           }
          }
         ]
        },
        {
-        "goto": {
-         "map": "gl-hq-cove",
-         "x": 6,
-         "y": 8,
-         "facing": "left"
-        }
+        "sfx": "knock"
+       },
+       {
+        "mood": "tension"
        },
        {
         "say": "",
-        "text": "The beach is empty again. There's one grey glove on the sand."
+        "text": "A boat bumps on the sand. Three lanterns come ashore. Grey coats."
        },
        {
-        "toast": "Perrin is on his way home."
+        "say": "perrin",
+        "text": "\"They've come back for me.\""
+       },
+       {
+        "look": {
+         "x": 13,
+         "y": 7
+        }
+       },
+       {
+        "toast": "Keep out of the lantern light. Get Perrin to the tunnel."
+       },
+       {
+        "run": "inc.patrol.rocks"
        }
       ]
      },

@@ -1156,7 +1156,8 @@
   "name": "Somebody in the cove",
   "where": "The old lighthouse",
   "steps": [
-   "After the storm, Charlee heard something down below. Take the trapdoor in the lamp room, and go through the cellar to the cove."
+   "After the storm, Charlee heard something down below. Take the trapdoor in the lamp room, and go through the cellar to the cove.",
+   "Get Perrin from the rocks to the log, and from the log to the tunnel. Keep out of the lantern light, and listen to what the troopers say."
   ],
   "city": true,
   "stages": [
