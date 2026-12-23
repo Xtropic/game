@@ -63,10 +63,10 @@ try {
   for (let i = 0; i < 4 && await page.evaluate(() => window.__lull.scene().base.open); i++) await btn(B);
 
   // Naming: the game is closed while he is choosing, and asks again when it opens
-  await page.evaluate(() => { const g = window.__lull.game, k = JSON.parse(JSON.stringify(g.kith.rook)); k.id = "wild9"; k.name = "Scamp"; g.kith.wild9 = k; g.scenes.top.changed(); });
+  await page.evaluate(() => { const g = window.__lull.game, k = JSON.parse(JSON.stringify(g.kith.rook)); k.id = "wild9"; k.name = "Scamp"; g.kith.wild9 = k; g.scenes.top.changed(); g.scenes.top.save("auto"); /* as a fight won does, before its card is read */ });
   for (let i = 0; i < 40 && !(await has(/Keep "Scamp"/)()); i++) { await frames(20); if (await page.evaluate(() => window.__lull.scene().joining || !!window.__lull.explore().joining)) await btn(A); }
   check(await has(/Keep "Scamp"/)(), "a new critter asks for its name");
-  await page.evaluate(() => window.__lull.scene().save("auto")); await page.reload(); await ready(); await page.waitForTimeout(1500);
+  await page.reload(); await ready(); await page.waitForTimeout(1500);
   for (let i = 0; i < 40 && !(await has(/Keep "Scamp"/)()); i++) { await frames(20); const e = await page.evaluate(() => window.__lull.explore()); if (await has(/Continue/)() && !e.dialog) await btn(A); }
   check(await has(/Keep "Scamp"/)(), "after closing the game while naming, it asks again"); await shot("naming");
   for (let i = 0; i < 12 && !(await flags())["named.wild9"]; i++) await btn(A);
