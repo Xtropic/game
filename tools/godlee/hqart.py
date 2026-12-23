@@ -130,3 +130,11 @@ def blanketbed(im, d, k, _="1"):  # one blanket, for two, and half a loaf
     shade(im, (.04 * k, .16 * k, 1.24 * k, .76 * k), (96, 130, 170), lambda m: m.polygon([(.08 * k, .3 * k), (.5 * k, .18 * k), (1.18 * k, .24 * k), (1.22 * k, .66 * k), (.62 * k, .74 * k), (.06 * k, .66 * k)], fill=255), .7, 1.2, 5)
     for a in (.3, .55, .8, 1.02): d.line((a * k, .24 * k, (a - .06) * k, .7 * k), fill=(214, 196, 150), width=10)
     shade(im, (1.26 * k, .38 * k, 1.68 * k, .7 * k), (206, 150, 86), lambda m: m.pieslice((1.1 * k, .38 * k, 1.66 * k, .7 * k), 270, 90, fill=255), .7, 1.25, 4); d.ellipse((1.31 * k, .4 * k, 1.44 * k, .68 * k), fill=(250, 232, 192), outline=INK, width=3)
+
+
+@thing(7, 6.5)
+def lamplight(im, d, k, size="3.3"):  # what a lantern lights up on the sand: size is how many tiles across and down
+    from PIL import Image, ImageFilter
+    w, h = (int(v) for v in size.split(".")); g = Image.new("RGBA", im.size, (255, 206, 40, 0)); q = ImageDraw.Draw(g); box = lambda o: ((3.5 - w / 2 - o) * k, (3.25 - h / 2 - o) * k, (3.5 + w / 2 + o) * k, (3.25 + h / 2 + o) * k)
+    q.rounded_rectangle(box(.1), int(.9 * k), fill=(255, 210, 50, 150)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(.05 * k)))
+    d.rounded_rectangle(box(.04), int(.85 * k), outline=(255, 246, 170, 230), width=int(.05 * k))

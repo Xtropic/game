@@ -1734,7 +1734,7 @@ export class ExploreScene implements Scene, StoryHost {
             const from = new Map<string, [number, number] | null>([[`${tx},${ty}`, null]]), all: [number, number][] = [[tx, ty]]; // every tile it could get to: off to the far end, straight past him
             for (const [x, y] of all) for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { const k = `${x + dx},${y + dy}`; if (!from.has(k) && open(x + dx, y + dy)) { from.set(k, [x, y]); all.push([x + dx, y + dy]); } }
             for (let at: [number, number] | null = all[Math.floor(all.length * 0.8)]; at; at = from.get(`${at[0]},${at[1]}`)!) r.path.unshift(at);
-            r.dodges++; this.sound("squeal"); this.toast("TOOT! Straight between Lee's legs!"); continue;
+            r.dodges++; this.sound("squeal"); this.toast(`${s.a.look === "ch-trolley" ? "TOOT! " : ""}Straight between Lee's legs!`); continue;
           }
           const steps = new Map<string, number>([[`${fx},${fy}`, 0]]), todo: [number, number][] = [[fx, fy]];
           for (const [x, y] of todo) for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { const k = `${x + dx},${y + dy}`; if (!steps.has(k) && open(x + dx, y + dy)) { steps.set(k, steps.get(`${x},${y}`)! + 1); todo.push([x + dx, y + dy]); } }

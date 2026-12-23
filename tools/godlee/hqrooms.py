@@ -105,7 +105,7 @@ def under(G, C, home):
         choose("Climb down?", opt("Down we go", [goto(cellar, 2, 2, "down")]), opt("Not now", []))], OPEN, "A trapdoor"); C.actors.append(a)
     C.way(cellar, 2, 1, LAMP, 9, 8, "down")  # up the ladder again
 
-    C.region = "tide"; m = C.district("gl-hq-cove", "The keeper's cove", 26, 16, start=(12, 6), fill="water", stone=True, grade={"sand": ((236, 212, 160), .5, 1.1), "cliff": ((186, 176, 158), .72, 1.2, .55)})
+    C.region = "tide"; m = C.district("gl-hq-cove", "The keeper's cove", 26, 16, clouds=False, start=(12, 6), fill="water", stone=True, grade={"sand": ((236, 212, 160), .5, 1.1), "cliff": ((186, 176, 158), .72, 1.2, .55)})
     m.rect(3, 0, 22, 4, "c"); m.rect(2, 1, 2, 4, "c"); m.rect(23, 1, 23, 3, "c"); m.land(3, 5, 22, 12, "%", 1.3, 5); m.rect(4, 5, 21, 6, "%"); m.rect(4, 5, 8, 5, ","); m.rect(18, 5, 21, 5, ",")
     m.put(12, 4, "e"); m.put(13, 4, "e"); m.flat("made/tunnel", 11.3, 4, 3.4)
     m.rect(17, 11, 18, 14, "_")
@@ -134,7 +134,7 @@ def gulls(G, C):
             4: ("in:workshop", 7, 5, "The builders dug up a little brass gull, and used it to stop a barrel rolling. GULL FOUR. TAUGHT A REAL GULL TO SIT."),
             5: ("in:kennel", 1, 5, "Something in the straw. A little brass gull, slightly chewed. GULL FIVE. THE REAL GULL HAS TAUGHT ME TO SIT."),
             6: ("in:hall", 9, 6, "Somebody's been using a little brass gull as a doorstop. GULL SIX. HAVE EATEN ALL THE BISCUITS. RAINING."),
-            7: ("in:garden", 7, 5, "A little brass gull, up to its neck in a flower pot. GULL SEVEN. TRIED TO GROW A TOMATO. IT DROWNED."),
+            7: ("in:garden", 7, 5, "A little brass gull, up to its neck in a watering can. GULL SEVEN. TRIED TO GROW A TOMATO. IT DROWNED."),
             8: ("in:cellar", 8, 2, "A little brass gull on the cellar floor. It must have fallen off its peg. GULL EIGHT. HID THE REST, FOR SOMETHING TO DO."),
             9: (COVE, 20, 9, "A little brass gull, wedged behind the rock. GULL NINE. IS THAT THE SUN? NO. IT WAS A MAN IN A YELLOW HAT."),
             10: (COVE, 17, 14, "Right at the end of the jetty, a little brass gull looks out to sea. GULL TEN. IT CAN'T RAIN FOR EVER.")}
@@ -143,8 +143,11 @@ def gulls(G, C):
     for i, (m, x, y, text) in said.items():
         mid, x, y = C.at(m, x, y); C.actors.append(actor(f"hq-gull{i}-find", mid, x, y, "glint", [n(text), sett(**{f"hq.gull{i}": True}), {"add": {"hq.gulls": 1}}, *count], {**(OPEN if m.startswith("gl-l") else {}), "not": f"hq.gull{i}"}, "Something glinting"))
         C.roomart[cellar]["items"].append(dict(pic="made/brassgull", x=1 + 2.29 + (i - 1) * .626, y=0, w=.6, dy=-.17, flat=True, when={"flag": f"hq.gull{i}"}))
-    left = [toast(f"Brass gulls: none of {N} yet")]
-    for k in range(1, N): left = [iff({"atLeast": {"hq.gulls": k}}, [toast(f"Brass gulls: {k} of {N}")], left)]
+    def left(more):
+        out = [toast(f"Brass gulls: none of {N} yet{more}")]
+        for k in range(1, N): out = [iff({"atLeast": {"hq.gulls": k}}, [toast(f"Brass gulls: {k} of {N}{more}")], out)]
+        return out
+    left = [iff({"flag": [f"hq.{r}1" for r in ("workshop", "kennel", "hall", "garden")]}, left(""), left(". Some are in rooms that aren't built yet."))]
     end = [n("Lee sets the last gull on its peg. Click. Behind the rail, a little door swings open."), n("Inside there's a purse, one more gull, no bigger than a thumb, and one more note. TOLD YOU IT WOULD STOP."), sett(**{"hq.gulls.done": True}), *C.gives([100, "gl-brassgull"])]
     C.actors.append(actor("hq-gullrail", *C.at("in:cellar", 5, 0), "glint", [iff({"flag": "hq.gulls.done"}, [n("Ten brass gulls in a row, all shining. One of them looks a bit smug.")], [iff({"atLeast": {"hq.gulls": N}}, end,
         [n("A brass rail with ten little pegs. Scratched into the stone above it: TEN GULLS. HID THEM ALL MYSELF. IT WAS RAINING AND I WAS BORED."), *left])])], None, "The gull rail"))

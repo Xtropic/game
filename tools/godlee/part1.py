@@ -823,6 +823,7 @@ for _id, _up in (("hb-salt", ("g1", "g2", "g3")), ("hb-mo", ("g1", "g2", "g3", "
     _a = next(a for a in actors if a["id"] == _id); assert "stage" not in (_a.get("when") or {}); _a["when"] = {**(_a.get("when") or {}), "stage": [f"g{i}" for i in range(1, 111) if f"g{i}" not in _up]}
 import tutorials; tutorials.add(globals())  # hands-on tutorials: a practice go at each new system, then its card
 import gathering; gathering.add(globals())  # the story thread: who sends Lee to the places off the road, and where each is remembered
+import hqincidents; hqincidents.last(globals())  # Snooze and the Mayor, about a spoon
 
 story = {
     "id": "godlee",
