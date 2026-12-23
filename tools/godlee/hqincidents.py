@@ -53,7 +53,7 @@ class Incidents:
         for id, *_ in I.all:  # "later" is the first stage after it ended (or, once everything is over, the next time Lee is home)
             on = [sett(**{f"inc.{id}.later": True})]
             I.G["zones"].append({"map": LH, "area": [0, 0, 200, 200], "when": {"stage": hq.HQ_STAGES, "flag": f"quest.inc-{id}.end", "not": f"inc.{id}.later"}, "do": [iff({"sameStage": f"inc.{id}.at"}, [iff({"stage": AFTER}, on)], on)]})
-        p = os.path.join(cities.DATA, "godlee", "favours.json"); d = json.load(open(p)); d.update(I.favours)
+        p = os.path.join(cities.DATA, "godlee", "favours.json"); d = json.load(open(p)); d.update({k: {**v, "stages": hq.HQ_STAGES} for k, v in I.favours.items()})
         with open(p, "w") as f: json.dump(d, f, indent=1); f.write("\n")
     def nudge(I, free):
         """A gull with a note from Nan, once for each incident, one at a time. He can always go: by the boat from Ami's dock or, until that is built, she comes to
@@ -90,12 +90,12 @@ def washed(I):
         n("Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."), toast("Go down the trapdoor in the lamp room, to the cove.")], needs=("chair.marisol",), late=False)
     here = I.when(f"{Q}.1", no=[f"{Q}.end"], stages=WINDOW)
     keep = [mood("tender"), n("Lee holds out a hand. It takes a long time. Then a cold grey one takes hold of it."), q("They'll be angry that I'm gone. I don't think they'll know my name, though. Nobody ever asked it."), p("It's Perrin."),
-            fade("Up through the tunnel, slowly, to Nan's fire."), *I.end(ID, "stay"), goto("gl-in-hq-cottage", 3, 5, "up"), p("It's warm. I'd forgotten that it could be."), toast("Perrin is staying at the cottage.")]
+            fade("Up through the tunnel, slowly, to Nan's fire."), *I.end(ID, "stay"), goto("gl-in-hq-cottage", 2, 4, "right"), p("It's warm. I'd forgotten that it could be."), toast("Perrin is staying at the cottage.")]
     send = [mood("tender"), n("Lee fetches bread, cheese and his own spare coat. It's too small. Perrin puts it on anyway, and does up every button."), q("Nobody asked me what I wanted before. I want to go home."), p("My name's Perrin. In case anybody comes looking."),
             fade("Captain Ami's boat slips out on the evening tide, close to the shore, with no lamp lit."), *I.end(ID, "sent"), goto(COVE, 6, 8, "left"), n("The beach is empty again. There's one grey glove on the sand."), toast("Perrin is on his way home.")]
     pick = [choose("What does Lee do?", opt("Bring him up to the lighthouse", keep), opt("Send him home on Ami's boat, with food and a coat", send), opt("Ask what people up on the headland think first", [q("I'll wait. I'm good at waiting."), toast("Two people are talking about it, up on the headland.")]))]
     S["inc.perrin.meet"] = [iff({"flag": "inc.perrin.met"}, [q("I'm still here. I didn't know where else to be.")], [mood("tension"), sett(**{"inc.perrin.met": True}),
-        n("A boy is sitting behind the rocks, wet through, in an Armada jersey. The colour has gone out of him, right to the ends of his fingers."),
+        n("There's a boy by the rocks, wet through, in an Armada jersey, holding on to his bag with both arms. The colour has gone out of him, right to the ends of his fingers."),
         q("Please don't shout. I'm not with them. I was, this morning."), q("They were taking the fishing boats from a village. All of them, and it was all they had. I was meant to hold the rope. I let go of it."),
         q("Then the storm came. I don't know if I fell in or jumped."), q("I've been trying to think what colour our front door is, at home. I can't. I've been trying all day.")]), *pick]
     I.person("perrin", COVE, 5, 8, "A boy in a grey jersey", [{"run": "inc.perrin.meet"}], here, "inc-perrin-grey")
@@ -104,7 +104,7 @@ def washed(I):
     I.person("hobday", LH, 18, 13, "Hobday", [iff({**LATE, "flag": f"inc.{ID}.before"}, [iff({"flag": stay}, [h("That lad was up all night when the lamp went out, carrying blankets. Nobody asked him to.")], [iff({"flag": sent}, [h("You did right by him, I think. I still look down at that beach whenever it's stormy.")], [h("I go down to that cove after every storm now, with a lamp. Just in case.")])])],
         [iff({"flag": later}, [iff({"flag": stay}, [h("He's teaching me to peel a potato in one go. I'm sixty-eight. I thought I knew how to peel a potato.")], [iff({"flag": sent}, [h("Captain Ami brought your spare coat back, washed and mended. That's a good home he's got.")], [h("Somebody was down in that cove, after the storm. I saw the writing. I wish I'd gone and looked.")])])],
         [iff({"flag": stay}, [h("I'd have done the same. Mind you, I don't have to sleep under the same roof as him, and Mrs Reddaway does.")], [iff({"flag": sent}, [h("You were fair to him, and he's got a coat. But he was shaking, Lee. I'd have kept him.")],
-        [iff({"flag": "inc.perrin.met"}, [h("One of theirs? He's a boy, and he's cold. When I was a boy I did what I was told as well. It took me years to stop."), h("Mind you, I'm not the one they took a street from. Ask Mrs Reddaway.")], [h("Did you see that storm? I've lost my hat. If you see a hat going past, it's mine.")])])])])])], I.when(f"{Q}.1"))
+        [iff({"flag": "inc.perrin.met"}, [h("One of theirs? He's a boy, and he's cold. When I was a boy I did what I was told as well. It took me years to stop."), h("Mind you, I'm not the one they took a street from. Ask Mrs Reddaway.")], [h("Did you see that storm? I've lost my umbrella. If you see an umbrella going past, it's mine.")])])])])])], I.when(f"{Q}.1"))
     I.person("reddaway", LH, 19, 11, "Mrs Reddaway", [iff({**LATE, "flag": f"inc.{ID}.before"}, [iff({"flag": stay}, [r("I knitted that boy a second jumper. Don't look at me like that. The first one had shrunk.")], [iff({"flag": sent}, [r("I've been thinking about that boy. If he ever comes back, tell him that I've got wool.")], [r("I've knitted some blankets for that cove. Somebody might need them, one night. Anybody might.")])])],
         [iff({"flag": later}, [iff({"flag": stay}, [r("I still can't look at that grey jersey. So I've knitted him a new one. That's all it is. It's not a present.")], [iff({"flag": sent}, [r("He had a bundle of letters to his sister inside that jersey. Captain Ami saw them. They never let him post one. I didn't know that.")], [r("I thought I heard somebody crying, the night of that storm. I told myself it was the wind.")])])],
         [iff({"flag": stay}, [r("You didn't ask us, did you? I'm sleeping up in the lamp room tonight. I'm not cross with you, Lee. I'm just not ready.")], [iff({"flag": sent}, [r("Thank you. I'll sleep tonight. I wouldn't have wished him any harm. I just couldn't have passed him the salt.")],
@@ -123,7 +123,7 @@ def washed(I):
     I.person("chalk", COVE, 5, 7, "Writing on the rock", [n("Chalked on the rock, above the tide line: A FISHING BOAT IS TAKING ME HOME. THANK YOU FOR LEAVING THE LAMP ON.")], I.when("inc.perrin.gone"), "glint")
 
 
-FOLK.update({"inc-marnie": dict(of="hg-tuppence", hue=150), "inc-minnow": dict(of="ch-girl", hue=-110), "inc-out1": dict(made="pottednewt", h=1.0), "inc-out2": dict(src=BATTLE + "sootwing.webp", h=1.0, still=True), "inc-out3": dict(src=BATTLE + "coal-beetle.webp", h=.95, still=True),
+FOLK.update({"inc-marnie": dict(of="hg-tuppence", hue=150), "inc-minnow": dict(of="mw-girl", hue=110), "inc-out1": dict(made="pottednewt", h=1.0), "inc-out2": dict(src=BATTLE + "sootwing.webp", h=1.0, still=True), "inc-out3": dict(src=BATTLE + "coal-beetle.webp", h=.95, still=True),
                  "inc-out4": dict(src=BATTLE + "tide-newt.webp", h=1.0, still=True), "inc-out5": dict(src=BATTLE + "loftbuck.webp", h=1.25, still=True), "inc-sign": dict(made="doorsign", h=1.0)})
 def escape(I):
     """The kennel door has been left open."""
@@ -131,16 +131,16 @@ def escape(I):
     G["cast"].update(marnie="Marnie Fudge", minnow="Minnow"); m, k = (lambda t: say("marnie", t)), (lambda t: say("minnow", t))
     N = 5; here = lambda *f, no=(): I.when(f"{Q}.1", *f, no=[f"{Q}.end", *no])
     I.begin(ID, "The great kennel escape", ["Five of the kennel's lodgers are out: two on the headland, one in Nan's cottage, one in the cellar and one in the cove.", "All five are home. Go and see Marnie, outside the kennel."], [
-        sfx("hop"), {"look": {"x": 6, "y": 13}}, n("The kennel door is wide open. The kennel door is never open."), n("Something small and round goes past at great speed, wearing a flower pot."), toast("The critters are out! Marnie is outside the kennel.")], needs=("hq.kennel1",))
+        sfx("hop"), {"look": {"x": 6, "y": 13}}, n("The kennel door is wide open. The kennel door is never open."), n("There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."), toast("The critters are out! Marnie is outside the kennel.")], needs=("hq.kennel1",))
     count = [sett(**{f"{Q}.2": True}), toast(f"All {N} are home. Go and see Marnie, by the kennel.")]
     for i in range(N - 1, 0, -1): count = [iff({"atLeast": {"inc.escape.n": i + 1}}, count, [toast(f"Critters home: {i} of {N}")])]
     for i, (mp, x, y, name, text) in enumerate(((LH, 11, 13, "A flower pot, running", "Got it! Under the flower pot there's a mossy newt. It looks at Lee, looks at the pot, and pulls the pot back down."),
-            ("in:cottage", 5, 4, "Somebody on Nan's rug", "A sootwing is asleep on Nan's rug, on its back, with its feet to the fire. It's a chimney bird. It must think that this is a hotel."),
+            ("in:cottage", 5, 4, "Somebody on Nan's rug", "A sootwing has moved in on Nan's rug, as near to the fire as it can get. It's a chimney bird. It must think that this is a hotel."),
             ("in:cellar", 3, 1, "Something in the dark", "Two round eyes in the dark. It's a coal beetle, covered in cobwebs, and extremely proud of every one."),
             (COVE, 9, 10, "Somebody by the boat", "A tide newt is sitting by the rowing boat, waiting for somebody to row it. By the look of it, it has been waiting for some time."),
-            (LH, 17, 5, "Something in the flowers", "The loftbuck has eaten half the flower bed. It's starting on the little sign that says DO NOT EAT.")), 1):
+            (LH, 17, 5, "Something in the flowers", "The loftbuck has eaten half the flower bed. It looks Lee in the eye, and eats one more.")), 1):
         a = I.person(f"out{i}", mp, x, y, name, [n(text), sfx("hop"), sett(**{f"inc.escape.out{i}": True}), {"add": {"inc.escape.n": 1}}, *count], here(no=[f"inc.escape.out{i}"]))
-        if i == 1: a["flee"] = [7, 11, 15, 15]
+        if i == 1: a["flee"] = [8, 11, 15, 15]
     own = [mood("tender"), n("Nobody says anything. The sandwich gets smaller. Then it stops."), k("It was me. I went to make a sandwich. I forgot the door, and then I was too frightened to say."),
            m("Thank you. That's a harder thing to catch than a newt. You're still mucking out."), k("I know."), *I.end(ID, "owned"), m("And you, Lee. That was well herded. These are for you."), *C.gives(["pasty", "salve"])]
     cover = [m("YOU? With your own hands? Well, well. Then you'll muck out the kennel, like anybody else would."), fade("An hour later, Lee knows a great deal more about straw."),
@@ -148,8 +148,8 @@ def escape(I):
     ask = [choose("What does Lee say?", opt('"It was me. Sorry, Marnie."', cover), opt("Say nothing, and look at Minnow", own), opt("Blame the newt in the flower pot", [m("That newt can't reach the latch. I've seen it try. Have another go."), {"run": "inc.escape.ask"}]))]
     S["inc.escape.ask"] = ask
     S["inc.escape.marnie"] = [iff({"flag": f"{Q}.2"}, [m("All five, and the flower pot! Right. Now then. Which of you left my door open?"), n("Minnow goes very pink. She's holding half a sandwich. She looks at Lee."), {"run": "inc.escape.ask"}],
-        [m("They're OUT! All five of my lodgers! They're not lost, they're only being silly. There's nowhere for them to go but here."), m("Two on the headland. The rest like it warm, or dark, or wet, so try Nan's fire, the cellar and the cove."), toast("Find the five critters. They're in no danger at all.")])]
-    I.person("marnie", LH, 7, 14, "Marnie Fudge", [{"run": "inc.escape.marnie"}], here())
+        [m("They're OUT! Five of my lodgers! They're not lost, they're only being silly. There's nowhere for them to go but here."), m("Two on the headland. The rest like it warm, or dark, or wet, so try Nan's fire, the cellar and the cove."), toast("Find the five critters. They're in no danger at all.")])]
+    I.person("marnie", LH, 6, 14, "Marnie Fudge", [{"run": "inc.escape.marnie"}], here())
     I.person("minnow", LH, 9, 14, "Minnow", [iff({"flag": f"{Q}.2"}, [k("Um. I think Marnie wants to ask us something.")], [k("I don't know who left it open. It could have been anybody. Anybody who likes sandwiches.")])], here())
     owned, covered, later = "inc.escape.owned", "inc.escape.covered", "inc.escape.later"
     I.person("sign", LH, 7, 13, "A sign by the kennel", [iff({"flag": owned}, [n("SHUT THIS DOOR. I MEAN ME. SIGNED, MINNOW, ASSISTANT KEEPER.")], [iff({"flag": "inc.escape.told"}, [n("SHUT THIS DOOR. THIS MEANS LEE. The last word has been crossed out, and MINNOW is written in, very neatly.")], [n("SHUT THIS DOOR. THIS MEANS LEE.")])])], I.when(f"{Q}.end"))
@@ -220,10 +220,6 @@ def spoon(I):
     G["zones"].append({"map": LH, "area": [0, 0, 200, 200], "when": {"flag": [f"{Q}.1", "kd.broken.clanghammer"], "not": f"{Q}.end"}, "do": [sett(**{f"{Q}.end": True, "inc.spoon": "dropped", "inc.spoon.dropped": True, "inc.on": False})]})
     S["inc.spoon.snooze2"] = [iff({"flag": board}, [s("The night the lamp went out, he read that list in the pitch dark. One of ours didn't answer. He left the hook empty, and read it out every night till it was full.")], [iff({"flag": meeting}, [s("I carved a new fortieth spoon out of a chair leg. It isn't the same. But it's been a comfort.")], [s("He never touched the spoons again. I left one out for him once. He didn't notice. I was a bit sorry.")])])]
     S["inc.spoon.mayor2"] = [iff({"flag": board}, [m("I've written a great many speeches. That list is the best one, you know. It's only names.")], [iff({"flag": meeting}, [m("Somebody came to my last meeting! Mr Pottle! He was lost, but he stayed!")], [m("When the lamp went out I banged two saucepan lids together. They ALL came to that one.")])])]
-    # they say it where they always stand: first this, then whatever they'd say anyway
-    for a in G["actors"]:
-        if a["id"] in ("snooze-lh", "mayor-lh"):
-            k = a["id"][:-3]; was = a["talk"]; a["talk"] = [iff({"stage": hq.HQ_STAGES, "flag": f"{Q}.1", "not": f"{Q}.end"}, [run(k)], [iff({**LATE, "flag": f"inc.{ID}.before", "not": f"inc.spoon.told-{k}"}, [run(k + "2"), sett(**{f"inc.spoon.told-{k}": True})], [iff({"stage": WINDOW, "flag": f"{Q}.end", "not": [f"inc.spoon.said-{k}", "inc.spoon.dropped"]}, [run(k + "1"), sett(**{f"inc.spoon.said-{k}": True})], was)])])]
     I.person("homeboard", LH, 17, 8, "Who's home", [iff({"flag": later}, [n("WHO'S HOME: every hook is full. Somebody has added CHARLEE, twice, in case he goes out and comes back.")], [n("WHO'S HOME. There's a hook for everybody at the lighthouse. Lee's is at the top.")])], I.when(board))
     I.person("notice", LH, 17, 8, "A notice", [iff({"flag": meeting}, [n("MEETING TONIGHT. SUBJECT: MORE MEETINGS. PLEASE BRING YOUR OWN SPOON.")], [n("THE MAYOR'S MEETING WILL NOW BE HELD IN A WHISPER. PLEASE LEAN IN.")])], I.when(f"{Q}.end", no=[board, "inc.spoon.dropped"]))
 
@@ -235,3 +231,12 @@ def add(G, C):
     I = Incidents(G, C)
     for f in ALL: f(I)
     I.finish()
+
+
+def last(G):
+    """At the very end of part1.py: Snooze and the Mayor say it where they always stand, before anything else they've got to say."""
+    if spoon not in ALL: return
+    iff, sett = G["iff"], G["sett"]; run = lambda k: {"run": f"inc.spoon.{k}"}
+    for a in G["actors"]:
+        if a["id"] in ("snooze-lh", "mayor-lh"):
+            k = a["id"][:-3]; was = a["talk"]; a["talk"] = [iff({"stage": hq.HQ_STAGES, "flag": f"quest.inc-spoon.1", "not": f"quest.inc-spoon.end"}, [run(k)], [iff({**LATE, "flag": "inc.spoon.before", "not": f"inc.spoon.told-{k}"}, [run(k + "2"), sett(**{f"inc.spoon.told-{k}": True})], [iff({"stage": WINDOW, "flag": f"quest.inc-spoon.end", "not": [f"inc.spoon.said-{k}", "inc.spoon.dropped"]}, [run(k + "1"), sett(**{f"inc.spoon.said-{k}": True})], was)])])]

@@ -4901,29 +4901,6 @@
     {
      "if": {
       "stage": [
-       "g7",
-       "g8",
-       "g9",
-       "g10",
-       "g11",
-       "g12",
-       "g13",
-       "g14",
-       "g15",
-       "g16",
-       "g17",
-       "g18",
-       "g19",
-       "g20",
-       "g21",
-       "g22",
-       "g23",
-       "g24",
-       "g25",
-       "g26",
-       "g27",
-       "g28",
-       "g29",
        "g30",
        "g31",
        "g32",
@@ -4964,29 +4941,59 @@
        "g67",
        "g68",
        "g69",
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
        "g110"
       ],
-      "flag": "hurtle.done",
-      "not": [
-       "thanked.hurtle.snooze",
-       "kd.broken.clanghammer"
-      ]
+      "flag": "quest.inc-spoon.1",
+      "not": "quest.inc-spoon.end"
      },
      "then": [
       {
-       "run": "thanks.hurtle.snooze"
+       "run": "inc.spoon.snooze"
       }
      ],
      "else": [
       {
        "if": {
-        "flag": "ch.settled"
+        "stage": [
+         "g100",
+         "g101",
+         "g102",
+         "g103",
+         "g104",
+         "g105",
+         "g106",
+         "g107",
+         "g108",
+         "g109",
+         "g110"
+        ],
+        "flag": "inc.spoon.before",
+        "not": "inc.spoon.told-snooze"
        },
        "then": [
         {
+         "run": "inc.spoon.snooze2"
+        },
+        {
+         "set": {
+          "inc.spoon.told-snooze": true
+         }
+        }
+       ],
+       "else": [
+        {
          "if": {
           "stage": [
-           "g35",
            "g36",
            "g37",
            "g38",
@@ -5022,207 +5029,49 @@
            "g68",
            "g69"
           ],
+          "flag": "quest.inc-spoon.end",
           "not": [
-           "hurtle.done",
-           "quest.hurtle.1",
-           "sent.hurtle",
-           "kd.broken.clanghammer"
+           "inc.spoon.said-snooze",
+           "inc.spoon.dropped"
           ]
          },
          "then": [
           {
-           "run": "send.hurtle.snooze-lh"
-          }
-         ],
-         "else": [
+           "run": "inc.spoon.snooze1"
+          },
           {
-           "if": {
-            "flag": "kd.broken.clanghammer"
-           },
-           "then": [
-            {
-             "say": "snooze",
-             "text": "\"I'm still your quartermaster, Lee. But you marched on my home. Give me a while. Hearts take longer to mend than pipes.\""
-            }
-           ],
-           "else": [
-            {
-             "if": {
-              "stage": [
-               "g30",
-               "g31",
-               "g32",
-               "g33",
-               "g34",
-               "g35",
-               "g36",
-               "g37",
-               "g38",
-               "g39",
-               "g40",
-               "g41",
-               "g42",
-               "g43",
-               "g44",
-               "g45",
-               "g46",
-               "g47",
-               "g48",
-               "g49",
-               "g50",
-               "g51",
-               "g52",
-               "g53",
-               "g54",
-               "g55",
-               "g56",
-               "g57",
-               "g58",
-               "g59",
-               "g60",
-               "g61",
-               "g62",
-               "g63",
-               "g64",
-               "g65",
-               "g66",
-               "g67",
-               "g68",
-               "g69",
-               "g100",
-               "g101",
-               "g102",
-               "g103",
-               "g104",
-               "g105",
-               "g106",
-               "g107",
-               "g108",
-               "g109",
-               "g110"
-              ],
-              "flag": "quest.inc-spoon.1",
-              "not": "quest.inc-spoon.end"
-             },
-             "then": [
-              {
-               "run": "inc.spoon.snooze"
-              }
-             ],
-             "else": [
-              {
-               "if": {
-                "stage": [
-                 "g100",
-                 "g101",
-                 "g102",
-                 "g103",
-                 "g104",
-                 "g105",
-                 "g106",
-                 "g107",
-                 "g108",
-                 "g109",
-                 "g110"
-                ],
-                "flag": "inc.spoon.before",
-                "not": "inc.spoon.told-snooze"
-               },
-               "then": [
-                {
-                 "run": "inc.spoon.snooze2"
-                },
-                {
-                 "set": {
-                  "inc.spoon.told-snooze": true
-                 }
-                }
-               ],
-               "else": [
-                {
-                 "if": {
-                  "stage": [
-                   "g36",
-                   "g37",
-                   "g38",
-                   "g39",
-                   "g40",
-                   "g41",
-                   "g42",
-                   "g43",
-                   "g44",
-                   "g45",
-                   "g46",
-                   "g47",
-                   "g48",
-                   "g49",
-                   "g50",
-                   "g51",
-                   "g52",
-                   "g53",
-                   "g54",
-                   "g55",
-                   "g56",
-                   "g57",
-                   "g58",
-                   "g59",
-                   "g60",
-                   "g61",
-                   "g62",
-                   "g63",
-                   "g64",
-                   "g65",
-                   "g66",
-                   "g67",
-                   "g68",
-                   "g69"
-                  ],
-                  "flag": "quest.inc-spoon.end",
-                  "not": [
-                   "inc.spoon.said-snooze",
-                   "inc.spoon.dropped"
-                  ]
-                 },
-                 "then": [
-                  {
-                   "run": "inc.spoon.snooze1"
-                  },
-                  {
-                   "set": {
-                    "inc.spoon.said-snooze": true
-                   }
-                  }
-                 ],
-                 "else": [
-                  {
-                   "run": "snoozeTalk"
-                  }
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ],
-       "else": [
-        {
-         "if": {
-          "flag": "kd.broken.clanghammer"
-         },
-         "then": [
-          {
-           "say": "snooze",
-           "text": "\"I'm still your quartermaster, Lee. But you marched on my home. Give me a while. Hearts take longer to mend than pipes.\""
+           "set": {
+            "inc.spoon.said-snooze": true
+           }
           }
          ],
          "else": [
           {
            "if": {
             "stage": [
+             "g7",
+             "g8",
+             "g9",
+             "g10",
+             "g11",
+             "g12",
+             "g13",
+             "g14",
+             "g15",
+             "g16",
+             "g17",
+             "g18",
+             "g19",
+             "g20",
+             "g21",
+             "g22",
+             "g23",
+             "g24",
+             "g25",
+             "g26",
+             "g27",
+             "g28",
+             "g29",
              "g30",
              "g31",
              "g32",
@@ -5263,59 +5112,29 @@
              "g67",
              "g68",
              "g69",
-             "g100",
-             "g101",
-             "g102",
-             "g103",
-             "g104",
-             "g105",
-             "g106",
-             "g107",
-             "g108",
-             "g109",
              "g110"
             ],
-            "flag": "quest.inc-spoon.1",
-            "not": "quest.inc-spoon.end"
+            "flag": "hurtle.done",
+            "not": [
+             "thanked.hurtle.snooze",
+             "kd.broken.clanghammer"
+            ]
            },
            "then": [
             {
-             "run": "inc.spoon.snooze"
+             "run": "thanks.hurtle.snooze"
             }
            ],
            "else": [
             {
              "if": {
-              "stage": [
-               "g100",
-               "g101",
-               "g102",
-               "g103",
-               "g104",
-               "g105",
-               "g106",
-               "g107",
-               "g108",
-               "g109",
-               "g110"
-              ],
-              "flag": "inc.spoon.before",
-              "not": "inc.spoon.told-snooze"
+              "flag": "ch.settled"
              },
              "then": [
               {
-               "run": "inc.spoon.snooze2"
-              },
-              {
-               "set": {
-                "inc.spoon.told-snooze": true
-               }
-              }
-             ],
-             "else": [
-              {
                "if": {
                 "stage": [
+                 "g35",
                  "g36",
                  "g37",
                  "g38",
@@ -5351,20 +5170,47 @@
                  "g68",
                  "g69"
                 ],
-                "flag": "quest.inc-spoon.end",
                 "not": [
-                 "inc.spoon.said-snooze",
-                 "inc.spoon.dropped"
+                 "hurtle.done",
+                 "quest.hurtle.1",
+                 "sent.hurtle",
+                 "kd.broken.clanghammer"
                 ]
                },
                "then": [
                 {
-                 "run": "inc.spoon.snooze1"
-                },
+                 "run": "send.hurtle.snooze-lh"
+                }
+               ],
+               "else": [
                 {
-                 "set": {
-                  "inc.spoon.said-snooze": true
-                 }
+                 "if": {
+                  "flag": "kd.broken.clanghammer"
+                 },
+                 "then": [
+                  {
+                   "say": "snooze",
+                   "text": "\"I'm still your quartermaster, Lee. But you marched on my home. Give me a while. Hearts take longer to mend than pipes.\""
+                  }
+                 ],
+                 "else": [
+                  {
+                   "run": "snoozeTalk"
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "flag": "kd.broken.clanghammer"
+               },
+               "then": [
+                {
+                 "say": "snooze",
+                 "text": "\"I'm still your quartermaster, Lee. But you marched on my home. Give me a while. Hearts take longer to mend than pipes.\""
                 }
                ],
                "else": [
@@ -102105,114 +101951,257 @@
         },
         {
          "if": {
-          "atLeast": {
-           "hq.gulls": 9
-          }
+          "flag": [
+           "hq.workshop1",
+           "hq.kennel1",
+           "hq.hall1",
+           "hq.garden1"
+          ]
          },
          "then": [
           {
-           "toast": "Brass gulls: 9 of 10"
-          }
-         ],
-         "else": [
-          {
            "if": {
             "atLeast": {
-             "hq.gulls": 8
+             "hq.gulls": 9
             }
            },
            "then": [
             {
-             "toast": "Brass gulls: 8 of 10"
+             "toast": "Brass gulls: 9 of 10"
             }
            ],
            "else": [
             {
              "if": {
               "atLeast": {
-               "hq.gulls": 7
+               "hq.gulls": 8
               }
              },
              "then": [
               {
-               "toast": "Brass gulls: 7 of 10"
+               "toast": "Brass gulls: 8 of 10"
               }
              ],
              "else": [
               {
                "if": {
                 "atLeast": {
-                 "hq.gulls": 6
+                 "hq.gulls": 7
                 }
                },
                "then": [
                 {
-                 "toast": "Brass gulls: 6 of 10"
+                 "toast": "Brass gulls: 7 of 10"
                 }
                ],
                "else": [
                 {
                  "if": {
                   "atLeast": {
-                   "hq.gulls": 5
+                   "hq.gulls": 6
                   }
                  },
                  "then": [
                   {
-                   "toast": "Brass gulls: 5 of 10"
+                   "toast": "Brass gulls: 6 of 10"
                   }
                  ],
                  "else": [
                   {
                    "if": {
                     "atLeast": {
-                     "hq.gulls": 4
+                     "hq.gulls": 5
                     }
                    },
                    "then": [
                     {
-                     "toast": "Brass gulls: 4 of 10"
+                     "toast": "Brass gulls: 5 of 10"
                     }
                    ],
                    "else": [
                     {
                      "if": {
                       "atLeast": {
-                       "hq.gulls": 3
+                       "hq.gulls": 4
                       }
                      },
                      "then": [
                       {
-                       "toast": "Brass gulls: 3 of 10"
+                       "toast": "Brass gulls: 4 of 10"
                       }
                      ],
                      "else": [
                       {
                        "if": {
                         "atLeast": {
-                         "hq.gulls": 2
+                         "hq.gulls": 3
                         }
                        },
                        "then": [
                         {
-                         "toast": "Brass gulls: 2 of 10"
+                         "toast": "Brass gulls: 3 of 10"
                         }
                        ],
                        "else": [
                         {
                          "if": {
                           "atLeast": {
-                           "hq.gulls": 1
+                           "hq.gulls": 2
                           }
                          },
                          "then": [
                           {
-                           "toast": "Brass gulls: 1 of 10"
+                           "toast": "Brass gulls: 2 of 10"
                           }
                          ],
                          "else": [
                           {
-                           "toast": "Brass gulls: none of 10 yet"
+                           "if": {
+                            "atLeast": {
+                             "hq.gulls": 1
+                            }
+                           },
+                           "then": [
+                            {
+                             "toast": "Brass gulls: 1 of 10"
+                            }
+                           ],
+                           "else": [
+                            {
+                             "toast": "Brass gulls: none of 10 yet"
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 9
+            }
+           },
+           "then": [
+            {
+             "toast": "Brass gulls: 9 of 10. Some are in rooms that aren't built yet."
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 8
+              }
+             },
+             "then": [
+              {
+               "toast": "Brass gulls: 8 of 10. Some are in rooms that aren't built yet."
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "toast": "Brass gulls: 7 of 10. Some are in rooms that aren't built yet."
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 6
+                  }
+                 },
+                 "then": [
+                  {
+                   "toast": "Brass gulls: 6 of 10. Some are in rooms that aren't built yet."
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 5
+                    }
+                   },
+                   "then": [
+                    {
+                     "toast": "Brass gulls: 5 of 10. Some are in rooms that aren't built yet."
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 4
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 4 of 10. Some are in rooms that aren't built yet."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "atLeast": {
+                         "hq.gulls": 3
+                        }
+                       },
+                       "then": [
+                        {
+                         "toast": "Brass gulls: 3 of 10. Some are in rooms that aren't built yet."
+                        }
+                       ],
+                       "else": [
+                        {
+                         "if": {
+                          "atLeast": {
+                           "hq.gulls": 2
+                          }
+                         },
+                         "then": [
+                          {
+                           "toast": "Brass gulls: 2 of 10. Some are in rooms that aren't built yet."
+                          }
+                         ],
+                         "else": [
+                          {
+                           "if": {
+                            "atLeast": {
+                             "hq.gulls": 1
+                            }
+                           },
+                           "then": [
+                            {
+                             "toast": "Brass gulls: 1 of 10. Some are in rooms that aren't built yet."
+                            }
+                           ],
+                           "else": [
+                            {
+                             "toast": "Brass gulls: none of 10 yet. Some are in rooms that aren't built yet."
+                            }
+                           ]
                           }
                          ]
                         }
@@ -102429,7 +102418,7 @@
              "else": [
               {
                "say": "hobday",
-               "text": "\"Did you see that storm? I've lost my hat. If you see a hat going past, it's mine.\""
+               "text": "\"Did you see that storm? I've lost my umbrella. If you see an umbrella going past, it's mine.\""
               }
              ]
             }
@@ -103225,7 +103214,7 @@
    },
    "name": "A flower pot, running",
    "flee": [
-    7,
+    8,
     11,
     15,
     15
@@ -103240,7 +103229,7 @@
    "talk": [
     {
      "say": "",
-     "text": "A sootwing is asleep on Nan's rug, on its back, with its feet to the fire. It's a chimney bird. It must think that this is a hotel."
+     "text": "A sootwing has moved in on Nan's rug, as near to the fire as it can get. It's a chimney bird. It must think that this is a hotel."
     },
     {
      "sfx": "hop"
@@ -103699,7 +103688,7 @@
    "talk": [
     {
      "say": "",
-     "text": "The loftbuck has eaten half the flower bed. It's starting on the little sign that says DO NOT EAT."
+     "text": "The loftbuck has eaten half the flower bed. It looks Lee in the eye, and eats one more."
     },
     {
      "sfx": "hop"
@@ -103846,7 +103835,7 @@
   {
    "id": "inc-marnie",
    "map": "gl-lighthouse",
-   "x": 7,
+   "x": 6,
    "y": 14,
    "look": "inc-marnie",
    "talk": [
@@ -132864,7 +132853,7 @@
                     },
                     {
                      "say": "",
-                     "text": "Something small and round goes past at great speed, wearing a flower pot."
+                     "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
                     },
                     {
                      "toast": "The critters are out! Marnie is outside the kennel."
@@ -133121,7 +133110,7 @@
                             },
                             {
                              "say": "",
-                             "text": "Something small and round goes past at great speed, wearing a flower pot."
+                             "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
                             },
                             {
                              "toast": "The critters are out! Marnie is outside the kennel."
@@ -133470,7 +133459,7 @@
                     },
                     {
                      "say": "",
-                     "text": "Something small and round goes past at great speed, wearing a flower pot."
+                     "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
                     },
                     {
                      "toast": "The critters are out! Marnie is outside the kennel."
@@ -133727,7 +133716,7 @@
                             },
                             {
                              "say": "",
-                             "text": "Something small and round goes past at great speed, wearing a flower pot."
+                             "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
                             },
                             {
                              "toast": "The critters are out! Marnie is outside the kennel."
@@ -134106,7 +134095,7 @@
                     },
                     {
                      "say": "",
-                     "text": "Something small and round goes past at great speed, wearing a flower pot."
+                     "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
                     },
                     {
                      "toast": "The critters are out! Marnie is outside the kennel."
@@ -134363,7 +134352,7 @@
                             },
                             {
                              "say": "",
-                             "text": "Something small and round goes past at great speed, wearing a flower pot."
+                             "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
                             },
                             {
                              "toast": "The critters are out! Marnie is outside the kennel."
@@ -134636,7 +134625,7 @@
                 },
                 {
                  "say": "",
-                 "text": "Something small and round goes past at great speed, wearing a flower pot."
+                 "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
                 },
                 {
                  "toast": "The critters are out! Marnie is outside the kennel."
@@ -134825,7 +134814,7 @@
                       },
                       {
                        "say": "",
-                       "text": "Something small and round goes past at great speed, wearing a flower pot."
+                       "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
                       },
                       {
                        "toast": "The critters are out! Marnie is outside the kennel."
@@ -165900,7 +165889,7 @@
      },
      {
       "say": "",
-      "text": "A boy is sitting behind the rocks, wet through, in an Armada jersey. The colour has gone out of him, right to the ends of his fingers."
+      "text": "There's a boy by the rocks, wet through, in an Armada jersey, holding on to his bag with both arms. The colour has gone out of him, right to the ends of his fingers."
      },
      {
       "say": "jersey",
@@ -166005,9 +165994,9 @@
        {
         "goto": {
          "map": "gl-in-hq-cottage",
-         "x": 3,
-         "y": 5,
-         "facing": "up"
+         "x": 2,
+         "y": 4,
+         "facing": "right"
         }
        },
        {
@@ -166355,7 +166344,7 @@
     "else": [
      {
       "say": "marnie",
-      "text": "\"They're OUT! All five of my lodgers! They're not lost, they're only being silly. There's nowhere for them to go but here.\""
+      "text": "\"They're OUT! Five of my lodgers! They're not lost, they're only being silly. There's nowhere for them to go but here.\""
      },
      {
       "say": "marnie",

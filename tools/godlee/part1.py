@@ -819,6 +819,7 @@ import hqrooms; hqrooms.add(globals())  # the rooms inside them
 import rifts; rifts.add(globals())  # rifts with allies: envoys at the lighthouse, cold words if Lee marches on a friend, ending changes
 import tutorials; tutorials.add(globals())  # hands-on tutorials: a practice go at each new system, then its card
 import gathering; gathering.add(globals())  # the story thread: who sends Lee to the places off the road, and where each is remembered
+import hqincidents; hqincidents.last(globals())  # Snooze and the Mayor, about a spoon
 
 story = {
     "id": "godlee",
