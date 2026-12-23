@@ -99911,6 +99911,1864 @@
    "home": "beachkid"
   },
   {
+   "id": "hq-gull1-find",
+   "map": "gl-lighthouse",
+   "x": 23,
+   "y": 15,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Behind the rock there's a little brass gull. Scratched under its feet: GULL ONE. IT IS RAINING."
+    },
+    {
+     "set": {
+      "hq.gull1": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "not": "hq.gull1"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull2-find",
+   "map": "gl-in-hq-cottage",
+   "x": 9,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "There's a little brass gull holding up the end of Nan's bookcase. Scratched under it: GULL TWO. STILL RAINING."
+    },
+    {
+     "set": {
+      "hq.gull2": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull2"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull3-find",
+   "map": "gl-lamproom",
+   "x": 1,
+   "y": 8,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A little brass gull, under the end of the bed. Scratched under it: GULL THREE. POLISHED THE LAMP. RAINING."
+    },
+    {
+     "set": {
+      "hq.gull3": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "not": "hq.gull3"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull4-find",
+   "map": "gl-in-hq-workshop",
+   "x": 8,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "The builders dug up a little brass gull, and used it to stop a barrel rolling. GULL FOUR. TAUGHT A REAL GULL TO SIT."
+    },
+    {
+     "set": {
+      "hq.gull4": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull4"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull5-find",
+   "map": "gl-in-hq-kennel",
+   "x": 2,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Something in the straw. A little brass gull, slightly chewed. GULL FIVE. THE REAL GULL HAS TAUGHT ME TO SIT."
+    },
+    {
+     "set": {
+      "hq.gull5": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull5"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull6-find",
+   "map": "gl-in-hq-hall",
+   "x": 10,
+   "y": 7,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Somebody's been using a little brass gull as a doorstop. GULL SIX. HAVE EATEN ALL THE BISCUITS. RAINING."
+    },
+    {
+     "set": {
+      "hq.gull6": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull6"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull7-find",
+   "map": "gl-in-hq-garden",
+   "x": 8,
+   "y": 6,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A little brass gull, up to its neck in a flower pot. GULL SEVEN. TRIED TO GROW A TOMATO. IT DROWNED."
+    },
+    {
+     "set": {
+      "hq.gull7": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull7"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull8-find",
+   "map": "gl-in-hq-cellar",
+   "x": 9,
+   "y": 3,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A little brass gull on the cellar floor. It must have fallen off its peg. GULL EIGHT. HID THE REST, FOR SOMETHING TO DO."
+    },
+    {
+     "set": {
+      "hq.gull8": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull8"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull9-find",
+   "map": "gl-hq-cove",
+   "x": 20,
+   "y": 9,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "A little brass gull, wedged behind the rock. GULL NINE. IS THAT THE SUN? NO. IT WAS A MAN IN A YELLOW HAT."
+    },
+    {
+     "set": {
+      "hq.gull9": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull9"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gull10-find",
+   "map": "gl-hq-cove",
+   "x": 17,
+   "y": 14,
+   "look": "glint",
+   "talk": [
+    {
+     "say": "",
+     "text": "Right at the end of the jetty, a little brass gull looks out to sea. GULL TEN. IT CAN'T RAIN FOR EVER."
+    },
+    {
+     "set": {
+      "hq.gull10": true
+     }
+    },
+    {
+     "add": {
+      "hq.gulls": 1
+     }
+    },
+    {
+     "if": {
+      "atLeast": {
+       "hq.gulls": 2
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 3
+        }
+       },
+       "then": [
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 4
+          }
+         },
+         "then": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 5
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 6
+              }
+             },
+             "then": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 7
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 8
+                  }
+                 },
+                 "then": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 9
+                    }
+                   },
+                   "then": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 10
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 10 of 10. Take them back to the rail, under the tower."
+                      }
+                     ],
+                     "else": [
+                      {
+                       "toast": "Brass gull found: 9 of 10"
+                      }
+                     ]
+                    }
+                   ],
+                   "else": [
+                    {
+                     "toast": "Brass gull found: 8 of 10"
+                    }
+                   ]
+                  }
+                 ],
+                 "else": [
+                  {
+                   "toast": "Brass gull found: 7 of 10"
+                  }
+                 ]
+                }
+               ],
+               "else": [
+                {
+                 "toast": "Brass gull found: 6 of 10"
+                }
+               ]
+              }
+             ],
+             "else": [
+              {
+               "toast": "Brass gull found: 5 of 10"
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "toast": "Brass gull found: 4 of 10"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "toast": "Brass gull found: 3 of 10"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "toast": "Brass gull found: 2 of 10"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "toast": "Brass gull found: 1 of 10"
+      }
+     ]
+    }
+   ],
+   "when": {
+    "not": "hq.gull10"
+   },
+   "name": "Something glinting"
+  },
+  {
+   "id": "hq-gullrail",
+   "map": "gl-in-hq-cellar",
+   "x": 6,
+   "y": 1,
+   "look": "glint",
+   "talk": [
+    {
+     "if": {
+      "flag": "hq.gulls.done"
+     },
+     "then": [
+      {
+       "say": "",
+       "text": "Ten brass gulls in a row, all shining. One of them looks a bit smug."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "atLeast": {
+         "hq.gulls": 10
+        }
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "Lee sets the last gull on its peg. Click. Behind the rail, a little door swings open."
+        },
+        {
+         "say": "",
+         "text": "Inside there's a purse, one more gull, no bigger than a thumb, and one more note. TOLD YOU IT WOULD STOP."
+        },
+        {
+         "set": {
+          "hq.gulls.done": true
+         }
+        },
+        {
+         "pay": -100,
+         "then": []
+        },
+        {
+         "add": {
+          "have.gl-brassgull": 1
+         }
+        },
+        {
+         "toast": "Found: 100 coin and The keeper's brass gull"
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "A brass rail with ten little pegs. Scratched into the stone above it: TEN GULLS. HID THEM ALL MYSELF. IT WAS RAINING AND I WAS BORED."
+        },
+        {
+         "if": {
+          "atLeast": {
+           "hq.gulls": 9
+          }
+         },
+         "then": [
+          {
+           "toast": "Brass gulls: 9 of 10"
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "atLeast": {
+             "hq.gulls": 8
+            }
+           },
+           "then": [
+            {
+             "toast": "Brass gulls: 8 of 10"
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "atLeast": {
+               "hq.gulls": 7
+              }
+             },
+             "then": [
+              {
+               "toast": "Brass gulls: 7 of 10"
+              }
+             ],
+             "else": [
+              {
+               "if": {
+                "atLeast": {
+                 "hq.gulls": 6
+                }
+               },
+               "then": [
+                {
+                 "toast": "Brass gulls: 6 of 10"
+                }
+               ],
+               "else": [
+                {
+                 "if": {
+                  "atLeast": {
+                   "hq.gulls": 5
+                  }
+                 },
+                 "then": [
+                  {
+                   "toast": "Brass gulls: 5 of 10"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "atLeast": {
+                     "hq.gulls": 4
+                    }
+                   },
+                   "then": [
+                    {
+                     "toast": "Brass gulls: 4 of 10"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "atLeast": {
+                       "hq.gulls": 3
+                      }
+                     },
+                     "then": [
+                      {
+                       "toast": "Brass gulls: 3 of 10"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "atLeast": {
+                         "hq.gulls": 2
+                        }
+                       },
+                       "then": [
+                        {
+                         "toast": "Brass gulls: 2 of 10"
+                        }
+                       ],
+                       "else": [
+                        {
+                         "if": {
+                          "atLeast": {
+                           "hq.gulls": 1
+                          }
+                         },
+                         "then": [
+                          {
+                           "toast": "Brass gulls: 1 of 10"
+                          }
+                         ],
+                         "else": [
+                          {
+                           "toast": "Brass gulls: none of 10 yet"
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "The gull rail"
+  },
+  {
    "id": "rift-bodge",
    "map": "gl-lighthouse",
    "x": 5,

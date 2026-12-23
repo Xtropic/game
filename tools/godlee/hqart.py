@@ -1,4 +1,4 @@
-"""Pictures only the lighthouse's own rooms use (hqrooms.py): the trapdoor, the cellar ladder and a lit tunnel."""
+"""Pictures only the lighthouse's own rooms use (hqrooms.py): the trapdoor, the cellar ladder, a lit tunnel, and the old keeper's brass gulls."""
 from cityart import ImageDraw, INK, np, shade, thing
 
 
@@ -28,6 +28,20 @@ def tunnel(im, d, k, _="1"):  # a tunnel in a cliff with a lamp burning in it: a
     for i, t in enumerate(a): x, y = 1.7 + np.cos(t) * 1.36, 1.70 + np.sin(t) * 1.40; c = 158 + (i * 37) % 26; shade(im, ((x - .2) * k, (y - .17) * k, (x + .2) * k, (y + .17) * k), (c, c - 6, c - 16), lambda m, x=x, y=y: m.rounded_rectangle(((x - .18) * k, (y - .15) * k, (x + .18) * k, (y + .15) * k), 22, fill=255), .7, 1.2, 4)
     for s in (.34, 3.06): shade(im, ((s - .2) * k, 1.85 * k, (s + .2) * k, 2.58 * k), (150, 144, 134), lambda m, s=s: (m.rounded_rectangle(((s - .18) * k, 1.88 * k, (s + .18) * k, 2.2 * k), 16, fill=255), m.rounded_rectangle(((s - .19) * k, 2.23 * k, (s + .19) * k, 2.56 * k), 16, fill=255)), .7, 1.2, 4)
     d.line((1.7 * k, .62 * k, 1.7 * k, .92 * k), fill=(70, 60, 56), width=9); d.rounded_rectangle((1.58 * k, .92 * k, 1.82 * k, 1.24 * k), 10, fill=(255, 240, 176), outline=INK, width=7); d.polygon([(1.54 * k, .94 * k), (1.86 * k, .94 * k), (1.7 * k, .80 * k)], fill=(96, 84, 78), outline=INK)
+
+
+@thing(.62, .62)
+def brassgull(im, d, k, _="1"):  # one of the old keeper's gulls, on its peg
+    shade(im, (.04 * k, .12 * k, .6 * k, .5 * k), (226, 178, 78), lambda m: (m.ellipse((.14 * k, .24 * k, .48 * k, .46 * k), fill=255), m.ellipse((.09 * k, .14 * k, .26 * k, .31 * k), fill=255), m.polygon([(.42 * k, .30 * k), (.59 * k, .27 * k), (.46 * k, .42 * k)], fill=255)), .55, 1.5, 4)
+    d.polygon([(.1 * k, .21 * k), (.01 * k, .25 * k), (.1 * k, .26 * k)], fill=(206, 120, 44)); d.ellipse((.14 * k, .19 * k, .175 * k, .225 * k), fill=INK); d.arc((.22 * k, .26 * k, .5 * k, .44 * k), 20, 150, fill=(140, 98, 34), width=7)
+    for x in (.27, .34): d.line((x * k, .45 * k, x * k, .56 * k), fill=(150, 104, 40), width=8)
+
+
+@thing(6.6, .9)
+def gullrail(im, d, k, _="1"):  # a brass rail with ten pegs, on a board
+    shade(im, (.02 * k, .1 * k, 6.58 * k, .86 * k), (126, 84, 52), lambda m: m.rounded_rectangle((.04 * k, .12 * k, 6.56 * k, .84 * k), 18, fill=255), .75, 1.2, 5)
+    d.rounded_rectangle((.14 * k, .66 * k, 6.46 * k, .75 * k), 8, fill=(222, 178, 82), outline=INK, width=4)
+    for i in range(10): x = .4 + i * .645; d.ellipse(((x - .05) * k, .56 * k, (x + .05) * k, .68 * k), fill=(240, 202, 110), outline=INK, width=4)
 
 
 @thing(1.0, 1.15)

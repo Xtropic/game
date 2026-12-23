@@ -58,6 +58,19 @@ try {
   await set("g51", {}, "gl-in-hq-cellar", 5, 4); d = await step(DOWN, (e) => e.map === "gl-hq-cove"); check(d.map === "gl-hq-cove", "through the tunnel to the cove"); check((await here()).filter((i) => i.startsWith("hq-in-")).length === 2, "Saran and Hekla are on the beach");
   await set("g51", {}, "gl-hq-cove", 17, 12); d = await step(DOWN, (e) => e.feet[1] >= 14); check(d.map === "gl-hq-cove" && d.feet[1] === 14, "out along the jetty, and no further than its end");
   await set("g51", {}, "gl-hq-cove", 12, 6); d = await step(UP, (e) => e.map !== "gl-hq-cove"); check(d.map === "gl-in-hq-cellar", "back up the tunnel"); await set("g51", {}, "gl-in-hq-cellar", 2, 2); d = await step(UP, (e) => e.map === "gl-lamproom"); check(d.map === "gl-lamproom", "up the ladder to the lamp room");
+  // the old keeper's ten brass gulls: the count each time, then the rail, once
+  const toast = () => page.evaluate(() => window.__lull.scene().toastLabel.text);
+  await set("g51", { ...built(1) }, "gl-in-hq-cellar", 6, 2); await face(UP); await btn(A); d = await read(); check(d.said.some((t) => /ten little pegs/.test(t)) && /none of 10/.test(await toast()), "the rail tells Lee what to look for, and how many he has");
+  const GULLS = [[LH, 23, 15, 22, 14], ["gl-in-hq-cottage", 9, 3, 8, 3], ["gl-lamproom", 1, 8, 2, 8], ["gl-in-hq-workshop", 8, 6, 7, 6], ["gl-in-hq-kennel", 2, 6, 3, 6], ["gl-in-hq-hall", 10, 7, 9, 7], ["gl-in-hq-garden", 8, 6, 7, 6], ["gl-in-hq-cellar", 9, 3, 8, 3], ["gl-hq-cove", 20, 9, 19, 9], ["gl-hq-cove", 17, 14, 17, 13]];
+  for (const [i, [m, gx, gy, x, y]] of GULLS.entries()) {
+    const at = await (async () => { await set("g51", {}, m, m === LH ? 23 : x, m === LH ? 14 : y); return page.evaluate((i) => { const a = window.__lull.scene().shown.find((s) => s.a.id === `hq-gull${i}-find`)?.a; return a && [a.x, a.y]; }, i + 1); })();
+    if (!at || at[0] !== gx || at[1] !== gy) { fail(`gull ${i + 1} isn't at ${m} ${gx},${gy}: ${at}`); continue; }
+    const fx = m === LH ? 23 : x, fy = m === LH ? 14 : y; await face(gx > fx ? RIGHT : gx < fx ? LEFT : gy > fy ? DOWN : UP); await btn(A); d = await read();
+    check(d.said.some((t) => /brass gull|GULL/.test(t)) && new RegExp(i === 9 ? "10 of 10" : `${i + 1} of 10`).test(await toast()), `gull ${i + 1}: ${await toast()}`);
+    if (i === 3) { await set("g51", {}, "gl-in-hq-cellar", 6, 2); await page.waitForFunction(() => window.__lull.scene().painted?.ready); await page.waitForTimeout(300); check((await things()) === 4, "four gulls on the rail"); await face(UP); await btn(A); await read(); check(/4 of 10/.test(await toast()), "and the rail counts four"); }
+  }
+  await set("g51", {}, "gl-in-hq-cellar", 6, 2); const coin = () => page.evaluate(() => window.__lull.game.coin); const c0 = await coin(); await face(UP); await btn(A); d = await read();
+  check(d.said.some((t) => /TOLD YOU/.test(t)) && (await coin()) === c0 + 100 && (await flags())["have.gl-brassgull"] === 1, "the reward: 100 coin and the keeper's gull"); await face(UP); await btn(A); await read(); check((await coin()) === c0 + 100, "once only");
   // shut on visiting day and in the raid
   for (const st of ["g70", "g72", "g79", "g80"]) { await set(st, { "hq.cottage.in": true }, LH, 13, 7); check(!(await here()).some((i) => /^hq-b-/.test(i)), `${st}: no markers`); await set(st, { glRaidOver: true }, "gl-lamproom", 9, 8); check(!(await here()).includes("hq-trapdoor"), `${st}: no trapdoor`); await set(st, { glRaidOver: null }, LH, 13, 7); d = await step(UP, (e) => e.dialog || e.map !== LH); check(d.map === LH && d.said.some((t) => /toast and old books/.test(t)), `${st}: the cottage door only says its line`); }
   // a saved game: go in, save, load

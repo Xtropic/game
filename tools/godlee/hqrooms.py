@@ -81,6 +81,7 @@ def add(G):
     home("hesketh", "garden", 5, 4, "rc-hesketh", "The bees do the flowers, and I do the toast. We all know our jobs.")
 
     under(G, C, home)
+    gulls(G, C)
 
     # ---------------- written out and checked ----------------
     for m in C.maps.values(): C.tidy(m); m.write()
@@ -97,7 +98,7 @@ def under(G, C, home):
     """Under the tower: a trapdoor in the lamp room, a cellar, a short tunnel, and a cove at the foot of the headland."""
     n, opt, choose, goto = (G[k] for k in ("n", "opt", "choose", "goto")); LAMP = "gl-lamproom"
     C.room("cellar", "The keeper's cellar", ["_________", "_________", "_________", "###___###", "###___###"], region="tide", floor="plank", walls=("stone", "cdbf9f"),
-           things=[("made/ladder", .6, 0, .9), ("made/barrel", 8, 0, 1, 1), ("made/barrel:apples", 7, 0, 1, 1), ("made/crate:books", 0, 2, 1, 1), ("made/rug:3a6a90", 2.7, 2, 3.6), ("made/glow", 3.3, 2, 2.4)])
+           things=[("made/ladder", .6, 0, .9), ("made/gullrail", 2.2, -1, 6.4), ("made/barrel", 8, 0, 1, 1), ("made/barrel:apples", 7, 0, 1, 1), ("made/crate:books", 0, 2, 1, 1), ("made/rug:3a6a90", 2.7, 2, 3.6), ("made/glow", 3.3, 2, 2.4)])
     cellar, ex, h, _ = C.rooms["cellar"]
     a = G["actor"]("hq-trapdoor", LAMP, 10, 8, "hq-trapdoor", [n("There's a trapdoor in the floor, with a brass ring worn smooth. A warm breeze is coming up round the edges. It smells of the sea."),
         choose("Climb down?", opt("Down we go", [goto(cellar, 2, 2, "down")]), opt("Not now", []))], OPEN, "A trapdoor"); C.actors.append(a)
@@ -120,3 +121,29 @@ def under(G, C, home):
     home("saran", m.id, 18, 13, "rc-saran", "No ice to cut through, and the fish come right up to say hello. It's almost cheating.")
     home("beachkid", m.id, 16, 9, "rc-beachkid", "I've found four shells, a boot, and another boot. They're both left ones. I'm looking for somebody very unusual.")
 
+
+def gulls(G, C):
+    """Ten little brass gulls, hidden long ago by a keeper who was bored. Each has a note scratched under it; they go back on a rail in the
+    cellar (flags hq.gull1..10, counted in hq.gulls), and the last one opens a little door."""
+    n, iff, sett, toast, actor = (G[k] for k in ("n", "iff", "sett", "toast", "actor")); N = 10; cellar = C.rooms["cellar"][0]; COVE = "gl-hq-cove"
+    C.charm("gl-brassgull", slot="charm", name="The keeper's brass gull", mods={"grit": 2, "wits": 1}, note="It sat out the wettest winter anybody can remember, and never once complained.")
+    said = {1: ("gl-lighthouse", 23, 15, "Behind the rock there's a little brass gull. Scratched under its feet: GULL ONE. IT IS RAINING."),
+            2: ("in:cottage", 8, 2, "There's a little brass gull holding up the end of Nan's bookcase. Scratched under it: GULL TWO. STILL RAINING."),
+            3: ("gl-lamproom", 1, 8, "A little brass gull, under the end of the bed. Scratched under it: GULL THREE. POLISHED THE LAMP. RAINING."),
+            4: ("in:workshop", 7, 5, "The builders dug up a little brass gull, and used it to stop a barrel rolling. GULL FOUR. TAUGHT A REAL GULL TO SIT."),
+            5: ("in:kennel", 1, 5, "Something in the straw. A little brass gull, slightly chewed. GULL FIVE. THE REAL GULL HAS TAUGHT ME TO SIT."),
+            6: ("in:hall", 9, 6, "Somebody's been using a little brass gull as a doorstop. GULL SIX. HAVE EATEN ALL THE BISCUITS. RAINING."),
+            7: ("in:garden", 7, 5, "A little brass gull, up to its neck in a flower pot. GULL SEVEN. TRIED TO GROW A TOMATO. IT DROWNED."),
+            8: ("in:cellar", 8, 2, "A little brass gull on the cellar floor. It must have fallen off its peg. GULL EIGHT. HID THE REST, FOR SOMETHING TO DO."),
+            9: (COVE, 20, 9, "A little brass gull, wedged behind the rock. GULL NINE. IS THAT THE SUN? NO. IT WAS A MAN IN A YELLOW HAT."),
+            10: (COVE, 17, 14, "Right at the end of the jetty, a little brass gull looks out to sea. GULL TEN. IT CAN'T RAIN FOR EVER.")}
+    count = [toast(f"Brass gulls: {N} of {N}. Take them back to the rail, under the tower.")]
+    for k in range(N - 1, 0, -1): count = [iff({"atLeast": {"hq.gulls": k + 1}}, count, [toast(f"Brass gull found: {k} of {N}")])]
+    for i, (m, x, y, text) in said.items():
+        mid, x, y = C.at(m, x, y); C.actors.append(actor(f"hq-gull{i}-find", mid, x, y, "glint", [n(text), sett(**{f"hq.gull{i}": True}), {"add": {"hq.gulls": 1}}, *count], {**(OPEN if m.startswith("gl-l") else {}), "not": f"hq.gull{i}"}, "Something glinting"))
+        C.roomart[cellar]["items"].append(dict(pic="made/brassgull", x=1 + 2.29 + (i - 1) * .626, y=0, w=.6, dy=-.17, flat=True, when={"flag": f"hq.gull{i}"}))
+    left = [toast(f"Brass gulls: none of {N} yet")]
+    for k in range(1, N): left = [iff({"atLeast": {"hq.gulls": k}}, [toast(f"Brass gulls: {k} of {N}")], left)]
+    end = [n("Lee sets the last gull on its peg. Click. Behind the rail, a little door swings open."), n("Inside there's a purse, one more gull, no bigger than a thumb, and one more note. TOLD YOU IT WOULD STOP."), sett(**{"hq.gulls.done": True}), *C.gives([100, "gl-brassgull"])]
+    C.actors.append(actor("hq-gullrail", *C.at("in:cellar", 5, 0), "glint", [iff({"flag": "hq.gulls.done"}, [n("Ten brass gulls in a row, all shining. One of them looks a bit smug.")], [iff({"atLeast": {"hq.gulls": N}}, end,
+        [n("A brass rail with ten little pegs. Scratched into the stone above it: TEN GULLS. HID THEM ALL MYSELF. IT WAS RAINING AND I WAS BORED."), *left])])], None, "The gull rail"))

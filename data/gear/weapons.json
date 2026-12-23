@@ -1588,6 +1588,15 @@
     "heart": 2
    },
    "note": "A little silver whistle. On a noisy ship, everybody could hear it and know what to do."
+  },
+  "gl-brassgull": {
+   "slot": "charm",
+   "name": "The keeper's brass gull",
+   "mods": {
+    "grit": 2,
+    "wits": 1
+   },
+   "note": "It sat out the wettest winter anybody can remember, and never once complained."
   }
  }
 }
