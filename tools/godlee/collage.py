@@ -499,7 +499,7 @@ def build(mid, pats):
                 if any(k not in ("cloud", "water") for k in near): near = [k for k in near if k not in ("cloud", "water")]
                 touch = [kinds[y + dy][x + dx] for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)) if 0 <= y + dy < th and 0 <= x + dx < tw and raw[y + dy][x + dx] not in SOLID and raw[y + dy][x + dx] not in TREE and kinds[y + dy][x + dx] not in ("cloud", "water")]
                 if touch: near = touch
-                kinds[y][x] = max(set(near), key=near.count) if near else DEFAULT
+                kinds[y][x] = max(set(near), key=near.count) if near else floor if inside else DEFAULT  # (a corner full of furniture is floor, not grass)
     kinds = [[k if k in ORDER else "grass" for k in r] for r in kinds]
     # apron: repeat the edge ground outwards
     K = np.array(kinds, object); K = np.pad(K, A, mode="edge")
