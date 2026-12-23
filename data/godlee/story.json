@@ -3729,7 +3729,7 @@
   {
    "id": "scout1",
    "map": "gl-puddlebrook",
-   "x": 19,
+   "x": 20,
    "y": 11,
    "look": "scout",
    "talk": [],
@@ -7216,7 +7216,8 @@
     }
    ],
    "when": {
-    "stage": "g72"
+    "stage": "g72",
+    "not": "glRaidOver"
    },
    "name": "A grey trooper"
   },
@@ -7232,7 +7233,8 @@
     }
    ],
    "when": {
-    "stage": "g72"
+    "stage": "g72",
+    "not": "glRaidOver"
    },
    "name": "A grey trooper"
   },
@@ -7291,12 +7293,12 @@
   {
    "id": "cage-boy",
    "map": "gl-doors",
-   "x": 18,
+   "x": 19,
    "y": 4,
-   "look": "lee",
+   "look": "rhea",
    "talk": [],
    "when": {
-    "stage": "g92",
+    "stage": "g91",
     "flag": "glCageBoy"
    },
    "name": "Lee"
@@ -7304,12 +7306,12 @@
   {
    "id": "cage-dog",
    "map": "gl-doors",
-   "x": 18,
+   "x": 19,
    "y": 4,
-   "look": "charlee",
+   "look": "ash",
    "talk": [],
    "when": {
-    "stage": "g92",
+    "stage": "g91",
     "flag": "glCageDog"
    },
    "name": "Charlee"
@@ -7317,12 +7319,12 @@
   {
    "id": "cage-kade",
    "map": "gl-doors",
-   "x": 15,
-   "y": 5,
+   "x": 16,
+   "y": 6,
    "look": "kade",
    "talk": [],
    "when": {
-    "stage": "g92",
+    "stage": "g91",
     "flag": "glCageKade"
    },
    "name": "Kade"
@@ -7331,11 +7333,11 @@
    "id": "cage-pip",
    "map": "gl-doors",
    "x": 17,
-   "y": 5,
+   "y": 6,
    "look": "pip",
    "talk": [],
    "when": {
-    "stage": "g92",
+    "stage": "g91",
     "flag": "glCagePip"
    },
    "name": "Pip"
@@ -7545,8 +7547,8 @@
   {
    "id": "kade-ln2",
    "map": "gl-puddlebrook",
-   "x": 18,
-   "y": 14,
+   "x": 20,
+   "y": 15,
    "look": "kade",
    "talk": [
     {
@@ -94454,7 +94456,7 @@
   {
    "id": "treasure-tr-atlas",
    "map": "gl-doors",
-   "x": 4,
+   "x": 5,
    "y": 3,
    "look": "glint",
    "talk": [
@@ -95480,7 +95482,7 @@
   {
    "id": "q-peg",
    "map": "gl-puddlebrook",
-   "x": 27,
+   "x": 15,
    "y": 6,
    "look": "rc-peg",
    "talk": [
@@ -97037,7 +97039,7 @@
   {
    "id": "q-crumb-0",
    "map": "gl-puddlebrook",
-   "x": 11,
+   "x": 10,
    "y": 11,
    "look": "rc-crumb",
    "talk": [
@@ -138064,6 +138066,11 @@
    }
   ],
   "afterRaid": [
+   {
+    "set": {
+     "glRaidOver": true
+    }
+   },
    {
     "mood": "tender"
    },

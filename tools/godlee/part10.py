@@ -216,7 +216,7 @@ def add(G):
         actor("bertram-ln2", PB, 18, 13, "bertram", [run("bertram2")], {"stage": "g108"}, "Big Bertram"),
         actor("mum-wall", PB, 13, 17, "mum", [run("orlaWall")], {"stage": "g108"}),
         actor("hetty-ln2", PB, 13, 12, "hetty", [iff({"flag": "glKeptLight"}, [say("hetty", "You said you'd find a way to get it back. And you DID! I'm not grey! Look! I'm PINK!")], [say("hetty", "You came! Push me? There isn't a swing. I've looked.")])], {"stage": "g108"}, "Hetty"),
-        actor("kade-ln2", PB, 18, 14, "kade", [iff(KADE_WITH, [say("kade", "Pip keeps counting the lanterns. She was in the dark a long time. I'm letting her count.")],
+        actor("kade-ln2", PB, 20, 15, "kade", [iff(KADE_WITH, [say("kade", "Pip keeps counting the lanterns. She was in the dark a long time. I'm letting her count.")],
             [say("kade", "I didn't think anybody would want me here. Then Orla put a plate down in front of me. Thank you, Lee. For Pip. For all of it.")])], {"stage": "g108"}),
         actor("pip-ln2", PB, 19, 14, "pip", [run("pipHug")], {"stage": "g108"}),
         actor("jude-ln2", PB, 19, 12, "jude", [say("jude", "I say, Lee! BAP BANAP! Tally-ho!"), run("bsJude")], {"stage": "g108"}),

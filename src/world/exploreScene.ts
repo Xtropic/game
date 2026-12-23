@@ -420,11 +420,13 @@ export class ExploreScene implements Scene, StoryHost {
       this.refresh();
     }).catch(() => { clearTimeout(giveUp); if (this.painted !== place) return; this.painted = null; if (again < 2) { setTimeout(() => { if (!this.painted && this.map.file.id === id) this.setPainted(id, again + 1); }, 400); return; } this.world.renderable = true; }); // a picture that failed gets another try before the old tiles are shown
   }
+  private figLook = new WeakMap<Sprite, string>();
   private dropFig(sp: Sprite): void { const f = this.figs.get(sp); if (f) { f.view.destroy({ children: true }); this.figs.delete(sp); } }
   private clearFigs(): void { for (const [sp, f] of this.figs) { f.view.destroy({ children: true }); sp.renderable = true; } this.figs.clear(); }
   /** The painted figure for a pixel sprite, made on first use; null if this look has no painting here. */
   private figFor(sprite: Sprite, look: string, grey = false): PaintFig | null {
     if (!this.painted?.ready) return null;
+    if ((this.figLook.get(sprite) ?? look) !== look) this.dropFig(sprite); this.figLook.set(sprite, look); // Lee and Charlee swap places without leaving the map
     let f = this.figs.get(sprite);
     if (!f) { const made = this.painted.figure(look, grey); if (!made) return null; f = made; this.figs.set(sprite, f); this.people.addChild(f.view); }
     sprite.renderable = false; return f;
@@ -758,7 +760,9 @@ export class ExploreScene implements Scene, StoryHost {
   private heldLine(): void { if (this.held) this.held.lines--; }
   private dropHeld(keepPictures = false): void { const h = this.held; if (!h) return; this.held = null; h.sc.exit(keepPictures); h.sc.view.destroy({ children: true }); }
   fade(caption: string, done: () => void): void { this.fading = { t: 0, done }; this.caption.text = caption; }
-  goto(map: string, x: number, y: number, facing: Facing | undefined, done: () => void): void { this.dropHeld(); this.load(map, x * TILE + 2, y * TILE - 2, facing); this.save("auto"); done(); }
+  goto(map: string, x: number, y: number, facing: Facing | undefined, done: () => void): void { this.dropHeld(); this.load(map, x * TILE + 2, y * TILE - 2, facing); this.save("auto");
+    // the next words wait for the place to be drawn, so none is said over a blank screen
+    const place = this.painted; let n = 0; const go = (): void => { if (!place || place.ready || this.painted !== place || ++n > 60) done(); else setTimeout(go, 50); }; go(); }
   sound(name: string): void { const f = (FUNNY as Record<string, (() => void) | undefined>)[name]; f?.(); }
 
   toast(t: string): void {

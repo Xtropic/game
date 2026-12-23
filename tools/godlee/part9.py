@@ -266,8 +266,8 @@ def add(G):
 
     # ---------------- who stands where ----------------
     actors.extend([
-        actor("cage-boy", HD, 18, 4, "lee", [], {"stage": "g92", "flag": "glCageBoy"}, "Lee"), actor("cage-dog", HD, 18, 4, "charlee", [], {"stage": "g92", "flag": "glCageDog"}, "Charlee"),
-        actor("cage-kade", HD, 15, 5, "kade", [], {"stage": "g92", "flag": "glCageKade"}, "Kade"), actor("cage-pip", HD, 17, 5, "pip", [], {"stage": "g92", "flag": "glCagePip"}, "Pip"),
+        actor("cage-boy", HD, 19, 4, "rhea", [], {"stage": "g91", "flag": "glCageBoy"}, "Lee"), actor("cage-dog", HD, 19, 4, "ash", [], {"stage": "g91", "flag": "glCageDog"}, "Charlee"),
+        actor("cage-kade", HD, 16, 6, "kade", [], {"stage": "g91", "flag": "glCageKade"}, "Kade"), actor("cage-pip", HD, 17, 6, "pip", [], {"stage": "g91", "flag": "glCagePip"}, "Pip"),
         actor("gloam-grey1", GL, 6, 10, "fisher", [run("greyPerson")], {"stage": ["g90", "g91", "g93", "g95"]}, "A grey person"),
         actor("gloam-grey2", GL, 13, 12, "kid", [n("A grey girl, holding a grey teddy bear. She doesn't blink.")], {"stage": ["g90", "g91", "g93", "g95"]}, "A grey person"),
     ])

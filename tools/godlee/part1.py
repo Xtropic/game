@@ -642,7 +642,7 @@ actors = [
     actor("mo2", "gl-puddlebrook", 22, 12, "mo", [run("moJob")], {"stage": ["g8", "g9", "g10"]}),
     actor("baker2", "gl-puddlebrook", 20, 7, "baker", [run("crumbJob")], {"stage": ["g8"]}),
     actor("kid", "gl-puddlebrook", 14, 12, "kid", [run("kid")], SQUARE),
-    *[actor(f"scout{i}", "gl-puddlebrook", x, y, "scout", [], {"stage": "g10", "flag": "glScoutsDown"}, "Grey scout") for i, (x, y) in enumerate(((18, 10), (19, 11), (14, 10)))],
+    *[actor(f"scout{i}", "gl-puddlebrook", x, y, "scout", [], {"stage": "g10", "flag": "glScoutsDown"}, "Grey scout") for i, (x, y) in enumerate(((18, 10), (20, 11), (14, 10)))],
     actor("skarra-square", "gl-puddlebrook", 18, 12, "skarra", [], {"stage": "g10", "flag": "glSkarraDown"}, "Commander Skarra"),
     actor("pottle", "gl-puddlebrook", 21, 8, "pottle", [run("pottle")], DAY),
     # finds: a glint until picked up
