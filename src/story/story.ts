@@ -84,7 +84,7 @@ export type Step =
 
 export interface KithGift { species: string; level: number; id: string; name?: string; temperament?: string; }
 
-export interface Actor { /** something he stands on top of while it carries him (an ice floe): how many pixels above its foot */ deck?: number; id: string; map: string; x: number; y: number; look: string; name?: string; when?: Cond; talk?: Step[]; touch?: Step[]; pickup?: boolean; /** Lee can shove it along by walking into it; these steps run after each shove. */ push?: Step[]; /** God Lee: where they come hopping from when they turn up (a chase). */ from?: [number, number];
+export interface Actor { /** something he stands on top of while it carries him (an ice floe): how many pixels above its foot */ deck?: number; id: string; map: string; x: number; y: number; look: string; name?: string; when?: Cond; talk?: Step[]; touch?: Step[]; pickup?: boolean; /** God Lee: a recruit who is here only while they stay at the lighthouse (not travelling, not guarding a realm). */ home?: string; /** Lee can shove it along by walking into it; these steps run after each shove. */ push?: Step[]; /** God Lee: where they come hopping from when they turn up (a chase). */ from?: [number, number];
   /** Runs away from the hero inside this box (x0, y0, x1, y1), and stops for breath now and then. Caught by touching it: then it talks. */
   flee?: [number, number, number, number]; }
 export interface StepTrigger { map: string; at: [number, number]; when?: Cond; do: Step[]; }

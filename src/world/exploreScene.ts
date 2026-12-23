@@ -486,6 +486,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (a1.map !== this.map.file.id || !holds(a1.when, this.where())) continue;
       const a = a1.flee ? { ...a1, ...this.runaway(a1).at } : a1;
       if (this.followers.some((f) => f.id === a.id)) continue;
+      if (a.home && !this.baseStaying().includes(a.home)) continue; // away with Lee, or guarding a realm
       staged.add(a.id.split("-")[0]);
       const frames = this.sheet(a.look === "glint" ? "elder" : a.look);
       const sprite = new Sprite(a.look === "note" ? this.noteTex : a.look === "glint" ? this.glintTex : frames.down[0]);
