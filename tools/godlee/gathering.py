@@ -125,7 +125,7 @@ def add(G):
     if here("higglebridge"):
         by_id["in-baker"]["talk"] = [iff({"flag": "higglebridge.done", "not": "sent.flourCame"}, [say("crumb", "The flour came! By BOAT! Pulled by an ox!"), sett(**{"sent.flourCame": True})], by_id["in-baker"]["talk"])]
     if here("glitterway"):  # once the hounds are home
-        S["frostEnd"].insert(next(i for i, st in enumerate(S["frostEnd"]) if st.get("say") == "oyun") + 1, iff({"not": "glitterway.done"}, [say("oyun", "But they won't stop howling at the glacier. Somebody's up there. When there's time, child, go and see who.")]))
+        S["frostEnd"].insert(next(i for i, st in enumerate(S["frostEnd"]) if "'oyun'" in str(st)) + 1, iff({"not": "glitterway.done"}, [say("oyun", "But they won't stop howling at the glacier. Somebody's up there. When there's time, child, go and see who.")]))
 
     # Keeper Wren's letter: why there's a Critter League, and how to get to its rings (the bridge is down, so by Ami's boat)
     S["wrenLetter"] = [

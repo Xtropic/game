@@ -675,7 +675,7 @@ steps = [
 ]
 zones = [
     {"map": "gl-puddlebrook", "area": [14, 10, 18, 13], "when": {"stage": "g9"}, "do": [stage("g10"), run("greyShip")]},
-    {"map": "gl-cliffpath", "area": [12, 4, 14, 8], "when": {"stage": "g4", "not": "glPups"}, "do": [run("pathFight")]},
+    {"map": "gl-cliffpath", "area": [12, 2, 14, 8], "when": {"stage": "g4", "not": "glPups"}, "do": [run("pathFight")]},  # the whole width: walked round, over the grass at the top, the way out to the quarry never opened
     {"map": "gl-quarry", "area": [2, 5, 4, 9], "when": {"stage": "g5"}, "do": [run("quarryEnter")]},
     {"map": "gl-quarry", "area": [8, 6, 13, 11], "when": {"stage": "g6"}, "do": [run("star")]},
     {"map": "gl-shed", "area": [1, 5, 2, 5], "when": {"stage": ["g7", "g12"]}, "do": [run("bed")]},

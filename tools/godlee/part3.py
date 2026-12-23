@@ -21,14 +21,17 @@ def add(G):
     objectives.update({
         "g30": "Light the old lighthouse lamp (the tower, top left).",
         "g31": "Kade's sky-boat is at the jetty. Time for a visit home.",
+        "g31@gl-puddlebrook": "Home! When you're ready to go, Kade's boat is on the east road (the right-hand edge of town).",
         "g32?glNeedle": "The needle is broken. There's a little girl by the swing, south of the well.",
         "g32": "Greyford has gone grey. Find out why.",
         "g33": "Look through the map room shelves, top of the tower.",
+        "g33@gl-greyvillage": "Back to the lighthouse (either end of the road), then look in the map room.",
         "g34": "Fly to Clanghammer and get the great engine going.",
         "g34?glEngine": "The engine's running! Talk to Forewoman Snooze when you're ready to hold the gate.",
         "g34?glWater": "The boiler is full. Back to the engine hall (north).",
         "g34?glGears": "The boiler needs water. Fill buckets at the pool by the south houses.",
         "g35": "Fog round the headland. Someone's ringing a ship's bell (the jetty).",
+        "g35@gl-clanghammer": "Clanghammer is safe. Fly home in Kade's boat (the left-hand edge of town).",
         "g36": "The council is gathering at the round table, top of the tower.",
     })
     goals.update({
@@ -586,15 +589,16 @@ def add(G):
 
     # ---------------- who stands where ----------------
     LATE = ["g31", "g32", "g33", "g34", "g35", "g36"]
+    CALM = [f"g{i}" for i in [*range(30, 71), *range(100, 111)]]  # not in the raid or on the grey morning after it (Parts 7 and 8): no jokes or errands there, and the lamp is out
     actors.extend([
-        actor("lamp", LAMP, 8, 1, "glint", [run("lamp")], None, "The great lamp"),
+        actor("lamp", LAMP, 8, 1, "glint", [run("lamp")], {"stage": CALM}, "The great lamp"),
         actor("lamp-bench", LAMP, 2, 4, "glint", [run("bench")], None, "Mirrors on the bench"),
         actor("lamp-wall", LAMP, 10, 5, "glint", [run("curvedwall")], None, "The curved wall"),
         actor("nan-lh", LH, 10, 7, "nan", [run("nanLH")], {"stage": ["g30"] + LATE}),
         actor("kade-boat", LH, 17, 19, "kade", [run("boat")], {"stage": ["g30", "g31", "g33", "g34", "g35", "g36"]}),
-        actor("mayor-lh", LH, 14, 8, "mayor", [say("mayor", "ANNOUNCING... the weather! It's nice!")], {"flag": "chair.mayor"}),
-        actor("snooze-lh", LH, 19, 7, "snooze", [run("snoozeTalk")], {"flag": "chair.snooze"}),
-        actor("marisol-lh", LH, 14, 19, "marisol", [say("marisol", "The sea's that way, mate. Probably.")], {"flag": "chair.marisol"}),
+        actor("mayor-lh", LH, 14, 8, "mayor", [say("mayor", "ANNOUNCING... the weather! It's nice!")], {"stage": CALM, "flag": "chair.mayor"}),
+        actor("snooze-lh", LH, 19, 7, "snooze", [run("snoozeTalk")], {"stage": CALM, "flag": "chair.snooze"}),
+        actor("marisol-lh", LH, 14, 19, "marisol", [say("marisol", "The sea's that way, mate. Probably.")], {"stage": CALM, "flag": "chair.marisol"}),
         actor("brakk-lh", LH, 21, 9, "brakk", [run("brakkLH")], {"stage": ["g35", "g36", "g60"]}),
         # home
         actor("mum-v", PB, 13, 12, "mum", [say("mum", "Eat something green. I'll know if you don't.")], {"stage": "g31"}),
@@ -658,7 +662,7 @@ def add(G):
     ]
     news = [say("mayor", "Hear ye, hear ye! I've put up a notice board. It's mostly notices about the notice board.")]
     for part, line in PART_NEWS:
-        news.append(iff({"stage": ["g34"] if part == 3 else [f"g{part}{i}" for i in range(10)]}, [n(line)]))
+        news.append(iff({"stage": ["g34"] if part == 3 else [f"g{part}{i}" for i in range(8 if part == 10 else 10)]}, [n(line)]))
     news.append(iff({"stage": ["g30", "g31", "g32", "g33", "g35", "g36"]}, [n("News from the herald: the lighthouse is lit, and the council still has empty chairs. Find people worth having.")]))  # not a word about Clanghammer before Lee has read the list (g33), nor once its engine runs
     news.append(iff({"stage": ["g108", "g109", "g110"]}, [n("News from the herald: Haloria is safe. Loughlan has been seen wearing a hat that belongs to the Mayor. The Mayor would like it back.")]))
     S["hqNews"] = news

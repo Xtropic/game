@@ -297,6 +297,11 @@ def add(G):
             run("frostEnd"),
         ]),
     ]
+    def friends_say():  # nobody Lee has marched on, and not made up with, is promised to him
+        said = [say("oyun", "Word travels fast across the snow. Sunmarch says the same. And Emberglen. And Tidewhistle, and Clanghammer, and Cloudspire. All of them. If the grey comes for the lighthouse, they'll come for you.")]
+        few = [say("oyun", "Word travels fast across the snow. If the grey comes for the lighthouse, Frostmoor will come for you.")]
+        for land in ("cloudspire", "emberglen", "clanghammer"): said = [iff({"flag": f"kd.broken.{land}"}, few, said)]
+        return said
     S["frostEnd"] = [
         mood("triumph"),
         fade("The next morning."),
@@ -304,7 +309,7 @@ def add(G):
         n("Every sled-hound is home. They pile on Charlee in a big furry heap, and he lets them, limp and all."),
         say("aslak", "You brought them home. Frostmoor owes you. Take this."),
         n("Aslak gives Lee a cap of thick yak wool, cream and brown, softer than anything."),
-        say("oyun", "Word travels fast across the snow. Sunmarch says the same. And Emberglen. And Tidewhistle, and Clanghammer, and Cloudspire. All of them. If the grey comes for the lighthouse, they'll come for you."),
+        *friends_say(),
         mood("sad"), n("Lee should feel like a hero. He doesn't. He looks at Charlee, limping, and at Kade, limping, and he doesn't feel like one at all."),
         sett(glCapYak=True, glHounds=True),
         fade("The long way home to the lighthouse."),

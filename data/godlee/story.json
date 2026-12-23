@@ -780,15 +780,19 @@
   "g29": "Rest at the tea shop.",
   "g30": "Light the old lighthouse lamp (the tower, top left).",
   "g31": "Kade's sky-boat is at the jetty. Time for a visit home.",
+  "g31@gl-puddlebrook": "Home! When you're ready to go, Kade's boat is on the east road (the right-hand edge of town).",
   "g32?glNeedle": "The needle is broken. There's a little girl by the swing, south of the well.",
   "g32": "Greyford has gone grey. Find out why.",
   "g33": "Look through the map room shelves, top of the tower.",
+  "g33@gl-greyvillage": "Back to the lighthouse (either end of the road), then look in the map room.",
   "g34": "Fly to Clanghammer and get the great engine going.",
   "g34?glEngine": "The engine's running! Talk to Forewoman Snooze when you're ready to hold the gate.",
   "g34?glWater": "The boiler is full. Back to the engine hall (north).",
   "g34?glGears": "The boiler needs water. Fill buckets at the pool by the south houses.",
   "g35": "Fog round the headland. Someone's ringing a ship's bell (the jetty).",
+  "g35@gl-clanghammer": "Clanghammer is safe. Fly home in Kade's boat (the left-hand edge of town).",
   "g36": "The council is gathering at the round table, top of the tower.",
+  "g40?glVoyage": "Tidewhistle! Walk off the ship (the right-hand end of the deck).",
   "g40": "Talk to Captain Ami on deck.",
   "g41": "Tidewhistle is sinking. Lighten the shell (the float house, south), read the tide clock (the square) and find whoever knows the bell tower's secrets (the bell market).",
   "g43": "Clatter's back way: into the bell tower (north).",
@@ -833,6 +837,7 @@
   "g108?glBertramLit": "Every lantern is lit! Find Orla on the harbour wall (south).",
   "g108": "The second Lantern Night! Light Big Bertram's lantern (the square), then find Orla (the harbour wall).",
   "g109": "Something is happening in the old quarry.",
+  "g110@gl-puddlebrook": "Haloria is yours. Visit friends, or find Captain Ami (bottom right of town): she'll sail you to the lighthouse.",
   "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames.",
   "g50@gl-eg-ashfell": "The story goes on back in the old valley. Take the east gate.",
   "g51@gl-eg-ashfell": "The story goes on back in the old valley. Take the east gate.",
@@ -2104,6 +2109,10 @@
    ]
   },
   "g40": {
+   "gl-ship?glVoyage": [
+    17,
+    4
+   ],
    "gl-ship": [
     9,
     5
@@ -4503,6 +4512,62 @@
      "run": "lamp"
     }
    ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g70",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ]
+   },
    "name": "The great lamp"
   },
   {
@@ -4725,6 +4790,60 @@
     }
    ],
    "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g70",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
     "flag": "chair.mayor"
    }
   },
@@ -4914,6 +5033,60 @@
     }
    ],
    "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g70",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
     "flag": "chair.snooze"
    }
   },
@@ -5085,6 +5258,60 @@
     }
    ],
    "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g70",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
     "flag": "chair.marisol"
    }
   },
@@ -120645,7 +120872,7 @@
    "map": "gl-cliffpath",
    "area": [
     12,
-    4,
+    2,
     14,
     8
    ],
@@ -132967,9 +133194,7 @@
       "g104",
       "g105",
       "g106",
-      "g107",
-      "g108",
-      "g109"
+      "g107"
      ]
     },
     "then": [
@@ -137446,8 +137671,47 @@
     "text": "Aslak gives Lee a cap of thick yak wool, cream and brown, softer than anything."
    },
    {
-    "say": "oyun",
-    "text": "\"Word travels fast across the snow. Sunmarch says the same. And Emberglen. And Tidewhistle, and Clanghammer, and Cloudspire. All of them. If the grey comes for the lighthouse, they'll come for you.\""
+    "if": {
+     "flag": "kd.broken.clanghammer"
+    },
+    "then": [
+     {
+      "say": "oyun",
+      "text": "\"Word travels fast across the snow. If the grey comes for the lighthouse, Frostmoor will come for you.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "kd.broken.emberglen"
+      },
+      "then": [
+       {
+        "say": "oyun",
+        "text": "\"Word travels fast across the snow. If the grey comes for the lighthouse, Frostmoor will come for you.\""
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "flag": "kd.broken.cloudspire"
+        },
+        "then": [
+         {
+          "say": "oyun",
+          "text": "\"Word travels fast across the snow. If the grey comes for the lighthouse, Frostmoor will come for you.\""
+         }
+        ],
+        "else": [
+         {
+          "say": "oyun",
+          "text": "\"Word travels fast across the snow. Sunmarch says the same. And Emberglen. And Tidewhistle, and Clanghammer, and Cloudspire. All of them. If the grey comes for the lighthouse, they'll come for you.\""
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "if": {
@@ -139255,6 +139519,9 @@
      {
       "say": "",
       "text": "Charlee looks back at Brakk once. Then he puts his nose to the crack, and squeezes through into the grey."
+     },
+     {
+      "alone": true
      }
     ],
     "else": [
