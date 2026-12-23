@@ -760,6 +760,8 @@
   "joss": "Joss Tarrow",
   "elsie": "Elsie",
   "pettifer": "Miss Pettifer",
+  "gilda": "Gilda, who does the drying-up",
+  "peck": "Mr Peck, who does the chairs",
   "bodge": "Foreman Bodge",
   "pasang": "Elder Pasang",
   "farrokh": "Farrokh the merchant",
@@ -105558,6 +105560,389 @@
    "name": "A list, pinned up"
   },
   {
+   "id": "inc-gilda",
+   "map": "gl-lighthouse",
+   "x": 21,
+   "y": 7,
+   "look": "inc-gilda",
+   "talk": [
+    {
+     "run": "inc.spoon.gilda"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-spoon.1"
+    ],
+    "not": [
+     "quest.inc-spoon.end"
+    ]
+   },
+   "name": "Gilda"
+  },
+  {
+   "id": "inc-peck",
+   "map": "gl-lighthouse",
+   "x": 13,
+   "y": 7,
+   "look": "inc-peck",
+   "talk": [
+    {
+     "run": "inc.spoon.peck"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-spoon.1"
+    ],
+    "not": [
+     "quest.inc-spoon.end"
+    ]
+   },
+   "name": "Mr Peck"
+  },
+  {
+   "id": "inc-side1",
+   "map": "gl-lighthouse",
+   "x": 20,
+   "y": 8,
+   "look": "inc-notice",
+   "talk": [
+    {
+     "say": "",
+     "text": "FORTY SPOONS OR NO SUPPER. It's written on a pillowcase."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-spoon.1"
+    ],
+    "not": [
+     "quest.inc-spoon.end",
+     "inc.spoon.down"
+    ],
+    "atLeast": {
+     "inc.spoon.t": 1
+    }
+   },
+   "name": "A sign"
+  },
+  {
+   "id": "inc-side2",
+   "map": "gl-lighthouse",
+   "x": 14,
+   "y": 6,
+   "look": "inc-notice",
+   "talk": [
+    {
+     "say": "",
+     "text": "BANG TWICE FOR THE MAYOR. Underneath, somebody has been banging."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-spoon.1"
+    ],
+    "not": [
+     "quest.inc-spoon.end"
+    ],
+    "atLeast": {
+     "inc.spoon.t": 2
+    }
+   },
+   "name": "Another sign"
+  },
+  {
+   "id": "inc-side3",
+   "map": "gl-lighthouse",
+   "x": 17,
+   "y": 8,
+   "look": "inc-chalk",
+   "talk": [
+    {
+     "say": "",
+     "text": "A chalk line. One end says SPOONS and the other says SPEECHES. A gull is standing exactly in the middle, eating the chalk."
+    }
+   ],
+   "when": {
+    "stage": [
+     "g30",
+     "g31",
+     "g32",
+     "g33",
+     "g34",
+     "g35",
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
+     "g108",
+     "g109",
+     "g110"
+    ],
+    "flag": [
+     "quest.inc-spoon.1"
+    ],
+    "not": [
+     "quest.inc-spoon.end"
+    ],
+    "atLeast": {
+     "inc.spoon.t": 3
+    }
+   },
+   "name": "A chalk line"
+  },
+  {
    "id": "inc-homeboard",
    "map": "gl-lighthouse",
    "x": 17,
@@ -168811,94 +169196,212 @@
   "inc.spoon.snooze": [
    {
     "if": {
-     "flag": "inc.spoon.s"
+     "atLeast": {
+      "inc.spoon.t": 2
+     }
     },
     "then": [
      {
       "say": "snooze",
-      "text": "\"Thirty-nine, Lee. I've counted again.\""
+      "text": "\"I'm not saying one word about it. Not while there are SIGNS.\""
      }
     ],
     "else": [
      {
-      "say": "snooze",
-      "text": "\"Forty spoons. I count them every night. Last night there were thirty-nine, and I know exactly who's got the other one.\""
-     }
-    ]
-   },
-   {
-    "set": {
-     "inc.spoon.s": true
-    }
-   },
-   {
-    "if": {
-     "flag": "inc.spoon.m",
-     "not": "quest.inc-spoon.2"
-    },
-    "then": [
-     {
-      "set": {
-       "quest.inc-spoon.2": true
-      }
-     },
-     {
-      "toast": "Both of them want Lee to settle it."
-     }
-    ]
-   },
-   {
-    "choose": "What does Lee say?",
-    "options": [
-     {
-      "label": "It's only a spoon",
-      "do": [
+      "if": {
+       "flag": "inc.spoon.s"
+      },
+      "then": [
        {
         "say": "snooze",
-        "text": "\"That's what HE said.\""
-       }
-      ]
-     },
-     {
-      "label": "I'll get you another spoon",
-      "do": [
-       {
-        "say": "snooze",
-        "text": "\"I don't want another spoon. Then I'd have forty, and it would be a lie.\""
-       }
-      ]
-     },
-     {
-      "label": "What happens when you've counted them?",
-      "do": [
-       {
-        "mood": "tender"
-       },
-       {
-        "say": "snooze",
-        "text": "\"One spoon each, Lee. If they're all back in the drawer at night, then everybody came home and had their supper.\""
-       },
-       {
-        "say": "snooze",
-        "text": "\"The night that the ships came to Clanghammer, I had eleven left over. I sat there with the drawer open till they'd all walked in. I've counted ever since.\""
-       },
-       {
-        "set": {
-         "inc.spoon.why1": true
-        }
-       }
-      ]
-     },
-     {
-      "label": "I'm ready to settle this",
-      "do": [
-       {
-        "run": "inc.spoon.settle"
+        "text": "\"Thirty-nine, Lee. I've counted again.\""
        }
       ],
-      "when": {
-       "flag": "quest.inc-spoon.2"
+      "else": [
+       {
+        "say": "snooze",
+        "text": "\"Forty spoons. I count them every night. Last night there were thirty-nine, and I know exactly who's got the other one.\""
+       }
+      ]
+     },
+     {
+      "set": {
+       "inc.spoon.s": true
       }
+     },
+     {
+      "if": {
+       "flag": "inc.spoon.m",
+       "not": "quest.inc-spoon.2"
+      },
+      "then": [
+       {
+        "set": {
+         "quest.inc-spoon.2": true
+        }
+       },
+       {
+        "toast": "Both of them want Lee to settle it."
+       }
+      ]
+     },
+     {
+      "choose": "What does Lee say?",
+      "options": [
+       {
+        "label": "It's only a spoon",
+        "do": [
+         {
+          "say": "snooze",
+          "text": "\"That's what HE said.\""
+         },
+         {
+          "if": {
+           "below": {
+            "inc.spoon.t": 3
+           }
+          },
+          "then": [
+           {
+            "add": {
+             "inc.spoon.t": 1
+            }
+           },
+           {
+            "sfx": "bong"
+           },
+           {
+            "if": {
+             "atLeast": {
+              "inc.spoon.t": 3
+             }
+            },
+            "then": [
+             {
+              "toast": "Now there's a chalk line down the middle. The gulls are choosing ends."
+             }
+            ],
+            "else": [
+             {
+              "if": {
+               "atLeast": {
+                "inc.spoon.t": 2
+               }
+              },
+              "then": [
+               {
+                "toast": "Now the Mayor's side has put a sign up, too."
+               }
+              ],
+              "else": [
+               {
+                "toast": "Oh dear. Snooze's side has put a sign up."
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "I'll get you another spoon",
+        "do": [
+         {
+          "say": "snooze",
+          "text": "\"I don't want another spoon. Then I'd have forty, and it would be a lie.\""
+         },
+         {
+          "if": {
+           "below": {
+            "inc.spoon.t": 3
+           }
+          },
+          "then": [
+           {
+            "add": {
+             "inc.spoon.t": 1
+            }
+           },
+           {
+            "sfx": "bong"
+           },
+           {
+            "if": {
+             "atLeast": {
+              "inc.spoon.t": 3
+             }
+            },
+            "then": [
+             {
+              "toast": "Now there's a chalk line down the middle. The gulls are choosing ends."
+             }
+            ],
+            "else": [
+             {
+              "if": {
+               "atLeast": {
+                "inc.spoon.t": 2
+               }
+              },
+              "then": [
+               {
+                "toast": "Now the Mayor's side has put a sign up, too."
+               }
+              ],
+              "else": [
+               {
+                "toast": "Oh dear. Snooze's side has put a sign up."
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "What happens when you've counted them?",
+        "do": [
+         {
+          "mood": "tender"
+         },
+         {
+          "say": "snooze",
+          "text": "\"One spoon each, Lee. If they're all back in the drawer at night, then everybody came home and had their supper.\""
+         },
+         {
+          "say": "snooze",
+          "text": "\"The night that the ships came to Clanghammer, I had eleven left over. I sat there with the drawer open till they'd all walked in. I've counted ever since.\""
+         },
+         {
+          "set": {
+           "inc.spoon.why1": true
+          }
+         }
+        ],
+        "when": {
+         "flag": "inc.spoon.g"
+        }
+       },
+       {
+        "label": "I'm ready to settle this",
+        "do": [
+         {
+          "run": "inc.spoon.settle"
+         }
+        ],
+        "when": {
+         "flag": "quest.inc-spoon.2"
+        }
+       },
+       {
+        "label": "I'll listen a bit more first",
+        "do": []
+       }
+      ]
      }
     ]
    }
@@ -168906,94 +169409,212 @@
   "inc.spoon.mayor": [
    {
     "if": {
-     "flag": "inc.spoon.m"
+     "atLeast": {
+      "inc.spoon.t": 2
+     }
     },
     "then": [
      {
       "say": "mayor",
-      "text": "\"I stand by my spoon!\""
+      "text": "\"I am not discussing it while there are SIGNS! ...I do like mine, though.\""
      }
     ],
     "else": [
      {
-      "say": "mayor",
-      "text": "\"It was a perfectly good spoon, and I needed something to bang on the table! I was calling a MEETING!\""
-     }
-    ]
-   },
-   {
-    "set": {
-     "inc.spoon.m": true
-    }
-   },
-   {
-    "if": {
-     "flag": "inc.spoon.s",
-     "not": "quest.inc-spoon.2"
-    },
-    "then": [
-     {
-      "set": {
-       "quest.inc-spoon.2": true
-      }
-     },
-     {
-      "toast": "Both of them want Lee to settle it."
-     }
-    ]
-   },
-   {
-    "choose": "What does Lee say?",
-    "options": [
-     {
-      "label": "Couldn't you just shout?",
-      "do": [
+      "if": {
+       "flag": "inc.spoon.m"
+      },
+      "then": [
        {
         "say": "mayor",
-        "text": "\"I DID shout. I ALWAYS shout.\""
-       }
-      ]
-     },
-     {
-      "label": "Give it back, please",
-      "do": [
-       {
-        "say": "mayor",
-        "text": "\"I shall give it back when she stops calling me a cutlery burglar!\""
-       }
-      ]
-     },
-     {
-      "label": "Who came to the meeting?",
-      "do": [
-       {
-        "mood": "tender"
-       },
-       {
-        "say": "mayor",
-        "text": "\"Ah. Well. Nobody, as it happens.\""
-       },
-       {
-        "say": "mayor",
-        "text": "\"In Puddlebrook I'd bang a spoon and the whole square would come. Everybody here is so busy, and so brave. I only wanted to be some use to somebody.\""
-       },
-       {
-        "set": {
-         "inc.spoon.why2": true
-        }
-       }
-      ]
-     },
-     {
-      "label": "I'm ready to settle this",
-      "do": [
-       {
-        "run": "inc.spoon.settle"
+        "text": "\"I stand by my spoon!\""
        }
       ],
-      "when": {
-       "flag": "quest.inc-spoon.2"
+      "else": [
+       {
+        "say": "mayor",
+        "text": "\"It was a perfectly good spoon, and I needed something to bang on the table! I was calling a MEETING!\""
+       }
+      ]
+     },
+     {
+      "set": {
+       "inc.spoon.m": true
       }
+     },
+     {
+      "if": {
+       "flag": "inc.spoon.s",
+       "not": "quest.inc-spoon.2"
+      },
+      "then": [
+       {
+        "set": {
+         "quest.inc-spoon.2": true
+        }
+       },
+       {
+        "toast": "Both of them want Lee to settle it."
+       }
+      ]
+     },
+     {
+      "choose": "What does Lee say?",
+      "options": [
+       {
+        "label": "Couldn't you just shout?",
+        "do": [
+         {
+          "say": "mayor",
+          "text": "\"I DID shout. I ALWAYS shout.\""
+         },
+         {
+          "if": {
+           "below": {
+            "inc.spoon.t": 3
+           }
+          },
+          "then": [
+           {
+            "add": {
+             "inc.spoon.t": 1
+            }
+           },
+           {
+            "sfx": "bong"
+           },
+           {
+            "if": {
+             "atLeast": {
+              "inc.spoon.t": 3
+             }
+            },
+            "then": [
+             {
+              "toast": "Now there's a chalk line down the middle. The gulls are choosing ends."
+             }
+            ],
+            "else": [
+             {
+              "if": {
+               "atLeast": {
+                "inc.spoon.t": 2
+               }
+              },
+              "then": [
+               {
+                "toast": "Now the Mayor's side has put a sign up, too."
+               }
+              ],
+              "else": [
+               {
+                "toast": "Oh dear. Snooze's side has put a sign up."
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Give it back, please",
+        "do": [
+         {
+          "say": "mayor",
+          "text": "\"I shall give it back when she stops calling me a cutlery burglar!\""
+         },
+         {
+          "if": {
+           "below": {
+            "inc.spoon.t": 3
+           }
+          },
+          "then": [
+           {
+            "add": {
+             "inc.spoon.t": 1
+            }
+           },
+           {
+            "sfx": "bong"
+           },
+           {
+            "if": {
+             "atLeast": {
+              "inc.spoon.t": 3
+             }
+            },
+            "then": [
+             {
+              "toast": "Now there's a chalk line down the middle. The gulls are choosing ends."
+             }
+            ],
+            "else": [
+             {
+              "if": {
+               "atLeast": {
+                "inc.spoon.t": 2
+               }
+              },
+              "then": [
+               {
+                "toast": "Now the Mayor's side has put a sign up, too."
+               }
+              ],
+              "else": [
+               {
+                "toast": "Oh dear. Snooze's side has put a sign up."
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Who came to the meeting?",
+        "do": [
+         {
+          "mood": "tender"
+         },
+         {
+          "say": "mayor",
+          "text": "\"Ah. Well. Nobody, as it happens.\""
+         },
+         {
+          "say": "mayor",
+          "text": "\"In Puddlebrook I'd bang a spoon and the whole square would come. Everybody here is so busy, and so brave. I only wanted to be some use to somebody.\""
+         },
+         {
+          "set": {
+           "inc.spoon.why2": true
+          }
+         }
+        ],
+        "when": {
+         "flag": "inc.spoon.p"
+        }
+       },
+       {
+        "label": "I'm ready to settle this",
+        "do": [
+         {
+          "run": "inc.spoon.settle"
+         }
+        ],
+        "when": {
+         "flag": "quest.inc-spoon.2"
+        }
+       },
+       {
+        "label": "I'll listen a bit more first",
+        "do": []
+       }
+      ]
      }
     ]
    }
@@ -169378,6 +169999,219 @@
        {
         "say": "mayor",
         "text": "\"When the lamp went out I banged two saucepan lids together. They ALL came to that one.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "inc.spoon.gilda": [
+   {
+    "if": {
+     "atLeast": {
+      "inc.spoon.t": 1
+     },
+     "not": "inc.spoon.down"
+    },
+    "then": [
+     {
+      "say": "gilda",
+      "text": "\"FORTY SPOONS! Oh, hello, Lee. Which side are you on?\""
+     },
+     {
+      "choose": "What does Lee say?",
+      "options": [
+       {
+        "label": "Yours!",
+        "do": [
+         {
+          "say": "gilda",
+          "text": "\"HA! Hear that, Peck?\""
+         },
+         {
+          "if": {
+           "below": {
+            "inc.spoon.t": 3
+           }
+          },
+          "then": [
+           {
+            "add": {
+             "inc.spoon.t": 1
+            }
+           },
+           {
+            "sfx": "bong"
+           },
+           {
+            "if": {
+             "atLeast": {
+              "inc.spoon.t": 3
+             }
+            },
+            "then": [
+             {
+              "toast": "Now there's a chalk line down the middle. The gulls are choosing ends."
+             }
+            ],
+            "else": [
+             {
+              "if": {
+               "atLeast": {
+                "inc.spoon.t": 2
+               }
+              },
+              "then": [
+               {
+                "toast": "Now the Mayor's side has put a sign up, too."
+               }
+              ],
+              "else": [
+               {
+                "toast": "Oh dear. Snooze's side has put a sign up."
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Nobody's. Could the sign come down, please?",
+        "do": [
+         {
+          "say": "gilda",
+          "text": "\"Hm. Well. I did put mine up first. All right. It was only a pillowcase.\""
+         },
+         {
+          "set": {
+           "inc.spoon.down": true
+          }
+         },
+         {
+          "if": {
+           "below": {
+            "inc.spoon.t": 2
+           }
+          },
+          "then": [
+           {
+            "set": {
+             "inc.spoon.t": 0,
+             "inc.spoon.down": false
+            }
+           }
+          ]
+         },
+         {
+          "toast": "Gilda's sign is down."
+         }
+        ]
+       },
+       {
+        "label": "Nothing",
+        "do": []
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "flag": "inc.spoon.s"
+      },
+      "then": [
+       {
+        "say": "gilda",
+        "text": "\"I went back for my apron last night. She was just standing there, with the drawer open. But she wasn't looking at the spoons, Lee. She was looking at the DOOR.\""
+       },
+       {
+        "say": "gilda",
+        "text": "\"You could ask her what she's waiting for. I didn't like to.\""
+       },
+       {
+        "set": {
+         "inc.spoon.g": true
+        }
+       }
+      ],
+      "else": [
+       {
+        "say": "gilda",
+        "text": "\"There's a row on, about a spoon. You'd better hear it from her first. She tells it louder.\""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "inc.spoon.peck": [
+   {
+    "if": {
+     "atLeast": {
+      "inc.spoon.t": 2
+     },
+     "not": "inc.spoon.down"
+    },
+    "then": [
+     {
+      "say": "peck",
+      "text": "\"I'll take my sign down when Gilda takes hers down. Hers went up first. Fair's fair.\""
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "atLeast": {
+        "inc.spoon.t": 2
+       }
+      },
+      "then": [
+       {
+        "say": "peck",
+        "text": "\"Hers is down? Then so is mine. My arms were getting tired, anyway.\""
+       },
+       {
+        "set": {
+         "inc.spoon.t": 0,
+         "inc.spoon.down": false
+        }
+       },
+       {
+        "sfx": "ding"
+       },
+       {
+        "toast": "The signs are down. Everybody has gone a bit quiet."
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "flag": "inc.spoon.m"
+        },
+        "then": [
+         {
+          "say": "peck",
+          "text": "\"I put forty chairs out for that meeting. At seven o'clock I put forty chairs away again. He held the door open for me.\""
+         },
+         {
+          "say": "peck",
+          "text": "\"He never said a word, Lee. And he ALWAYS says a word. I'd ask him about that, if I were you, and not about the spoon.\""
+         },
+         {
+          "set": {
+           "inc.spoon.p": true
+          }
+         }
+        ],
+        "else": [
+         {
+          "say": "peck",
+          "text": "\"I'm for the Mayor! I'm not sure what about. You'd better ask him.\""
+         }
+        ]
        }
       ]
      }

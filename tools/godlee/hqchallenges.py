@@ -108,5 +108,31 @@ def coax(I, i, home=None):
     return [iff({"flag": "inc.escape.bag"}, [again], [G["toast"]("It won't budge. Marnie has a bag that might help, by the kennel.")])]
 
 
-FOLK = {"inc-trooper": dict(of="scout")}
-ALL = {"perrin": patrol, "larder": larder, "escape": coax}
+def sides(I):
+    """The row spreads. Taking sides or making light of it winds everybody up a notch (inc.spoon.t, 0 to 3), and a sign goes up each time; at 2 neither of them will
+    talk about it until the signs are down, and Mr Peck won't take his down before Gilda does, because hers went up first. The two of them have each seen
+    something, too: hear Snooze, then Gilda, and Lee knows what to ask Snooze; the same with the Mayor and Mr Peck. Only that earns the third way."""
+    G = I.G; say, iff, opt, choose, sett, toast, sfx, S = (G[k] for k in ("say", "iff", "opt", "choose", "sett", "toast", "sfx", "S")); LH = "gl-lighthouse"; Q = "quest.inc-spoon"; T = "inc.spoon.t"
+    G["cast"].update(gilda="Gilda, who does the drying-up", peck="Mr Peck, who does the chairs"); s, m, g, p = (lambda who: lambda t: say(who, t))("snooze"), (lambda t: say("mayor", t)), (lambda t: say("gilda", t)), (lambda t: say("peck", t))
+    st = I.favours["inc-spoon"]["steps"]; st[0] += " Other people have started taking sides. They might have seen something, too."; st[1] = "Settle the row about the spoon, with Snooze or with the Mayor. If there are signs up, get them taken down first: who put theirs up first?"
+    up = [iff({"below": {T: 3}}, [{"add": {T: 1}}, sfx("bong"), iff({"atLeast": {T: 3}}, [toast("Now there's a chalk line down the middle. The gulls are choosing ends.")], [iff({"atLeast": {T: 2}}, [toast("Now the Mayor's side has put a sign up, too.")], [toast("Oh dear. Snooze's side has put a sign up.")])])])]
+    heated = lambda who, line, do: [iff({"atLeast": {T: 2}}, [who(line)], do)]
+    for who, key, calm, line in ((s, "snooze", ("What happens when you've counted them?", "inc.spoon.g"), "I'm not saying one word about it. Not while there are SIGNS."), (m, "mayor", ("Who came to the meeting?", "inc.spoon.p"), "I am not discussing it while there are SIGNS! ...I do like mine, though.")):
+        script = list(S[f"inc.spoon.{key}"]); ask = next(x for x in script if "choose" in x)
+        for o in ask["options"]:
+            if o["label"] == calm[0]: o["when"] = {"flag": calm[1]}  # he has to have heard why it matters
+            elif "when" not in o: o["do"] = [*o["do"], *up]
+        ask["options"].append(opt("I'll listen a bit more first", [])); S[f"inc.spoon.{key}"][:] = heated(who, line, script)
+    here = lambda **c: {**I.when(f"{Q}.1", no=[f"{Q}.end"]), **c}
+    S["inc.spoon.gilda"] = [iff({"atLeast": {T: 1}, "not": "inc.spoon.down"}, [g("FORTY SPOONS! Oh, hello, Lee. Which side are you on?"), choose("What does Lee say?",
+            opt("Yours!", [g("HA! Hear that, Peck?"), *up]), opt("Nobody's. Could the sign come down, please?", [g("Hm. Well. I did put mine up first. All right. It was only a pillowcase."), sett(**{"inc.spoon.down": True}), iff({"below": {T: 2}}, [sett(**{T: 0, "inc.spoon.down": False})]), toast("Gilda's sign is down.")]), opt("Nothing", []))],
+        [iff({"flag": "inc.spoon.s"}, [g("I went back for my apron last night. She was just standing there, with the drawer open. But she wasn't looking at the spoons, Lee. She was looking at the DOOR."), g("You could ask her what she's waiting for. I didn't like to."), sett(**{"inc.spoon.g": True})], [g("There's a row on, about a spoon. You'd better hear it from her first. She tells it louder.")])])]
+    S["inc.spoon.peck"] = [iff({"atLeast": {T: 2}, "not": "inc.spoon.down"}, [p("I'll take my sign down when Gilda takes hers down. Hers went up first. Fair's fair.")], [iff({"atLeast": {T: 2}}, [p("Hers is down? Then so is mine. My arms were getting tired, anyway."), sett(**{T: 0, "inc.spoon.down": False}), sfx("ding"), toast("The signs are down. Everybody has gone a bit quiet.")],
+        [iff({"flag": "inc.spoon.m"}, [p("I put forty chairs out for that meeting. At seven o'clock I put forty chairs away again. He held the door open for me."), p("He never said a word, Lee. And he ALWAYS says a word. I'd ask him about that, if I were you, and not about the spoon."), sett(**{"inc.spoon.p": True})], [p("I'm for the Mayor! I'm not sure what about. You'd better ask him.")])])])]
+    I.person("gilda", LH, 21, 7, "Gilda", [{"run": "inc.spoon.gilda"}], here()); I.person("peck", LH, 13, 7, "Mr Peck", [{"run": "inc.spoon.peck"}], here())
+    I.person("side1", LH, 20, 8, "A sign", [G["n"]("FORTY SPOONS OR NO SUPPER. It's written on a pillowcase.")], here(atLeast={T: 1}, **{"not": [f"{Q}.end", "inc.spoon.down"]}), "inc-notice")
+    I.person("side2", LH, 14, 6, "Another sign", [G["n"]("BANG TWICE FOR THE MAYOR. Underneath, somebody has been banging.")], here(atLeast={T: 2}), "inc-notice"); I.person("side3", LH, 17, 8, "A chalk line", [G["n"]("A chalk line. One end says SPOONS and the other says SPEECHES. A gull is standing exactly in the middle, eating the chalk.")], here(atLeast={T: 3}), "inc-chalk")
+
+
+FOLK = {"inc-trooper": dict(of="scout"), "inc-gilda": dict(of="th-granny", hue=150), "inc-peck": dict(of="ch-carter2", hue=150), "inc-chalk": dict(made="chalkline", h=.9)}
+ALL = {"perrin": patrol, "larder": larder, "escape": coax, "spoon": sides}
