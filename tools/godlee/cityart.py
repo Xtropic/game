@@ -103,6 +103,7 @@ def own(name):
     import glob, importlib; here = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [here] * (here not in sys.path)
     for p in sorted(glob.glob(os.path.join(here, "city_*.py"))): getattr(importlib.import_module(os.path.basename(p)[:-3]), "art", lambda A: None)(sys.modules[__name__])
     if name not in MADE: sys.modules.setdefault("cityart", sys.modules[__name__]); import townart  # noqa: F401  the medium towns' own things
+    if name not in MADE: import oldart  # noqa: F401  the older houses' and the lighthouse's
     return MADE[name]
 
 
