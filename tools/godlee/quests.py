@@ -249,7 +249,7 @@ def add(G):
     # people from the story
     for s in STORY: favours.setdefault(s["id"], dict(name=byid[s["id"]]["name"], where=place(s["map"]), flag=s["flag"], stages=s["st"], story=True))
     with open(os.path.join(MAPS, "..", "godlee", "favours.json"), "w") as f: json.dump(favours, f, indent=1); f.write("\n")
-    AT = {"tock": (8, 12)}  # a spot the picker chose that the painted buildings cover (round 5 audit: Tock stood behind the tower at 6,7)
+    AT = {"tock": (8, 12), "bertram": (18, 13)}  # spots the picker chose that the painted buildings cover (round 5 audit: Tock stood behind the tower at 6,7)
     for i, s in enumerate(STORY):
         c, m = byid[s["id"]], s["map"]
         x, y = AT.get(s["id"]) or spot(m)

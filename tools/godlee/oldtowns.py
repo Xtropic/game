@@ -27,6 +27,10 @@ def inkrim(q):  # the pale edge left by the cutting-out, as an inked line instea
 SLAB = {"front0.webp": [(340, 566), (392, 553), (430, 566), (480, 584), (520, 606), (552, 628), (568, 642), (340, 642)], "front3.webp": [(1955, 1602), (2004, 1592), (2040, 1608), (2090, 1630), (2130, 1655), (2142, 1670), (1955, 1670)]}  # the corner of grey ground two of the houses came with, in the painting's pixels
 
 
+def tiled(im, src):  # a whole picture of the sand at src
+    s = np.asarray(im.crop(src).convert("RGB")); t = np.concatenate([s, s[:, ::-1]], 1); t = np.concatenate([t, t[::-1]], 0); return Image.fromarray(np.tile(t, (im.height // t.shape[0] + 1, im.width // t.shape[1] + 1, 1))[: im.height, : im.width]).convert(im.mode)
+
+
 def greyford():
     D, KEEP, K = "public-godlee/painted/greyvillage/", os.path.expanduser("~/code/god-lee-private/art/city-backup/greyvillage/"), 128
     if not os.path.exists(KEEP): shutil.copytree(D, KEEP)
@@ -37,8 +41,17 @@ def greyford():
         if f["f"] in SLAB: ImageDraw.Draw(m).polygon([(px - x, py - y) for px, py in SLAB[f["f"]]], fill=255); im.paste(im.crop((x + 60, y + 90, x + 60 + q.width, y + 90 + q.height)), (x, y), m.filter(ImageFilter.MaxFilter(7)))
     for pts, w in (([(11.95, -1), (12.1, 1.4), (11.9, 3.4), (12.0, 5.6)], 1.7), ([(6.5, 4.9), (6.4, 6), (6.6, 7.2)], .8), ([(18.5, 4.9), (18.6, 6), (18.4, 7.4)], .8), ([(12.1, 12.7), (9.6, 13.35), (7.5, 13.3), (6.4, 12.95)], .85), ([(12.4, 12.7), (14.6, 13.3), (17, 13.3), (18.4, 12.95)], .85)): lane(im, K, pts, w, sand)  # out to the north, and up to each front door
     im = im.convert("RGBA")
-    for f in fronts: q = inkrim(Image.open(KEEP + f["f"]).convert("RGBA")); q.paste((0, 0, 0, 0), (0, 0), slab[f["f"]]); im.alpha_composite(q, at(f)); q.save(D + f["f"], quality=88, method=6)
-    im.convert("RGB").save(D + "ground.webp", quality=84, method=6); print("greyford", os.path.getsize(D + "ground.webp") // 1024, "KB")
+    m = Image.new("L", im.size, 0); ImageDraw.Draw(m).ellipse((1356, 810, 1604, 1062), fill=255); im.paste(tiled(im, sand), (0, 0), m.filter(ImageFilter.GaussianBlur(9)))  # the painted well, with a doll's house on its rim, gives way to greywell
+    import cityart as A, oldart; T = []  # (picture, x, y, when): one sheet, so that the needle can break
+    for f in fronts:
+        if f["f"] == "front4.webp": continue
+        q = inkrim(Image.open(KEEP + f["f"]).convert("RGBA")); q.paste((0, 0, 0, 0), (0, 0), slab[f["f"]]); im.alpha_composite(q, at(f)); T.append((q, *at(f), dict(base=f["base"])))
+    for pic, x, foot, w, e in (("greywell:needle", 10.55, 7.95, 1.9, dict(until="glNeedle")), ("greywell:broken", 10.55, 7.95, 1.9, dict(when="glNeedle")), ("swing", 13.55, 12.95, 1.9, {})): q = A.picture("made/" + pic); q = q.resize((round(w * K), round(q.height * w * K / q.width)), Image.LANCZOS); T.append((q, round(x * K), round(foot * K) - q.height, dict(e, base=foot - .2)))
+    sheet = Image.new("RGBA", (sum(t[0].width + 2 for t in T), max(t[0].height for t in T)), (0, 0, 0, 0)); X = 0; F = []
+    for q, x, y, e in T: sheet.paste(q, (X, 0)); F.append(dict(r=[X, 0, q.width, q.height], x=round(x / K, 3), y=round(y / K, 3), k=1 / K, **e)); X += q.width + 2
+    sheet.save(D + "sheet.webp", quality=88, method=6); [os.remove(p) for p in glob.glob(D + "front*")]
+    idx = json.load(open("public-godlee/painted/index.json")); idx["gl-greyvillage"].update(sheet="sheet.webp", fronts=F); json.dump(idx, open("public-godlee/painted/index.json", "w"), indent=1)
+    im.convert("RGB").save(D + "ground.webp", quality=84, method=6); print(sheet.size, os.path.getsize(D + "sheet.webp") // 1024, "KB"); print("greyford", os.path.getsize(D + "ground.webp") // 1024, "KB")
 
 
 if __name__ == "__main__": sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); greyford()

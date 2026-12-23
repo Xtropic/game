@@ -85,7 +85,7 @@ t.rect(30, 11, 31, 13, "."); t.put(31, 12, "e")
 t.rect(0, 8, 4, 8, "."); t.put(0, 8, "e")          # the lane west to Brookside (the harbour is down the steps)
 save("gl-puddlebrook", "Puddlebrook", "town", LEGEND_TOWN, t, (11, 7),
      lights=[dict(x=x, y=y, r=r, color=c, when={"stage": ["g3", "g108"]}) for x, y, r, c in ((12, 10, 3, 0xffb45a), (15, 9, 2.6, 0xff9a70), (19, 10, 3, 0xffb45a), (10, 7, 2.4, 0xffd070), (17, 7, 2.4, 0xff9a70), (22, 8, 2.4, 0xffd070), (12, 13, 3, 0xffc870), (15, 13, 3.4, 0xffc870), (20, 13, 3, 0xffc870), (13, 17, 2.8, 0xffc870))]
-     + [dict(x=16, y=11, r=6.5, color=0xffc870, when={"stage": "g108", "flag": "glBertramLit"}), dict(x=24, y=11, r=4, color=0xffb45a, when={"stage": "g108", "flag": "glBertramLit"}), dict(x=8, y=10, r=4, color=0xffb45a, when={"stage": "g108", "flag": "glBertramLit"})])  # the light of the paper lanterns, the stalls and Bertram's great lantern
+     + [dict(x=16, y=11, r=6.5, color=0x5a4426, when={"stage": "g108", "flag": "glBertramLit"}), dict(x=24, y=11, r=4, color=0xffb45a, when={"stage": "g108", "flag": "glBertramLit"}), dict(x=8, y=10, r=4, color=0xffb45a, when={"stage": "g108", "flag": "glBertramLit"})])  # the light of the paper lanterns, the stalls and Bertram's great lantern
 
 # ---------------- Lee's shed: half-built gadgets everywhere ----------------
 LEGEND_SHED = {"#": "iwall", "_": "plank", "t": "table", "x": "crate", "k": "shelf", "b": "bed", "e": "exit"}
@@ -438,7 +438,7 @@ for (x, y) in [(2, 2), (6, 2), (17, 2), (21, 2), (2, 9), (21, 9)]: cp10.rect(x, 
 cp10.put(12, 6, "o"); cp10.rect(7, 10, 9, 11, "w")                                                   # the camp fire; the giant omelette pan
 for x in (5, 8, 11, 14, 17, 20, 23): cp10.put(x, 5, "p")                                              # seven lanterns
 cp10.rect(1, 7, 24, 7, "."); cp10.put(25, 7, "e")
-save("gl-spirecamp", "The realms' camp", "camp", LEGEND_SC10, cp10, (2, 7), lights=[dict(x=x, y=y, r=3.2) for x, y in ((9, 8), (13, 6), (18, 6), (15, 8), (20, 8), (4, 6), (8, 6), (22, 8), (16, 11))])  # a lantern by everybody Lee can talk to: the camp is seen at night
+save("gl-spirecamp", "The realms' camp", "camp", LEGEND_SC10, cp10, (2, 7), lights=[dict(x=x, y=y, r=3.2) for x, y in ((9, 8), (18, 6), (15, 8), (20, 8), (4, 6), (8, 6), (22, 8), (16, 11))])  # a lantern by everybody Lee can talk to: the camp is seen at night
 
 LEGEND_ST = {"#": "iwall", "_": "plank", "w": "well", "e": "exit", "S": "stonewall", "p": "flag"}
 st = G(15, 12, "_")
@@ -616,7 +616,7 @@ fl.rect(0, 0, 33, 0, "T"); fl.rect(0, 21, 33, 21, "T"); fl.rect(0, 0, 0, 21, "T"
 fl.rect(29, 5, 32, 5, "."); fl.put(33, 5, "e")
 fl.rect(10, 8, 26, 17, "-")                                    # the frozen lake (ice you can walk on)
 for (x, y) in [(13, 10), (18, 12), (22, 15), (15, 15)]: fl.put(x, y, "~")   # fishing holes
-fl.rect(3, 4, 8, 4, "f"); fl.rect(3, 9, 8, 9, "f"); fl.rect(3, 4, 3, 9, "f"); fl.rect(8, 4, 8, 6, "f"); fl.rect(8, 8, 8, 9, "f")  # the reindeer pen
+fl.rect(3, 4, 8, 4, "f"); fl.rect(3, 9, 8, 9, "f"); fl.rect(3, 4, 3, 9, "f"); fl.rect(8, 4, 8, 6, "f"); fl.rect(8, 8, 8, 9, "f"); fl.put(5, 6, "R"); fl.put(6, 8, "R")  # the reindeer pen, and two of them in it
 fl.rect(27, 3, 29, 4, "t"); fl.put(28, 5, "d"); fl.put(28, 6, "o")       # the eagle hunter's ger
 fl.rect(9, 7, 15, 7, "."); fl.rect(15, 5, 15, 7, "."); fl.rect(16, 5, 28, 5, ".")
 for (x, y) in [(4, 15), (7, 18), (29, 17), (30, 11), (2, 12)]: fl.put(x, y, "T")

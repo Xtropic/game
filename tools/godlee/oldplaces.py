@@ -110,8 +110,8 @@ def brookside(p):  # the brook with its mill, Granny and Grandad's cottage and a
 
 def frozenlake(p):  # a round lake in a ring of firs
     p.art = dict(region="frost")
-    p.ground(("plank", "water"), "snow"); p.put("icelake", 8.3, 17.8, 19, dy=0, flat=True)
-    p.wood("snowpine:{}", w=2.1, bush="rock:{}-snow"); p.on("snowpine:{}", [(x, y) for x, y in p.at("tree") if 0 < x < p.w - 1 and 0 < y < p.h - 1], 2.0); p.on("rock:{}-snow", p.at("rock"), 1.4)
+    p.ground(("plank", "water", "rock"), "snow"); p.put("icelake", 8.3, 17.8, 19, dy=0, flat=True)
+    p.wood("snowpine:{}", w=2.1, bush="rock:{}-snow"); p.on("snowpine:{}", [(x, y) for x, y in p.at("tree") if 0 < x < p.w - 1 and 0 < y < p.h - 1], 2.0); p.on("rock:{}-snow", [t for t in p.at("rock") if t[0] != 5 and t[0] != 6 or t[1] > 9], 1.4); p.put("reindeer", 3.9, 6, 2.2); p.put("reindeer:7e6450", 5.1, 8, 2.2)  # the herd in its pen
     for x, y in p.at("water"): p.put("icehole", x - .35, y, 1.7, dy=.32, flat=True)
     p.put("frostmoor/ger_a", 26.7, 4, 3.7); p.on("firepit", p.at("campfire"), 1.5); p.scatter(["tuft:snow", "tuft:dry", "tuft:pebbles"], "snow", 15, 1.0); p.items = [i for i in p.items if "tuft" not in i["pic"] or ((i["x"] - 17.4) / 10) ** 2 + ((i["y"] - 12) / 6.4) ** 2 > 1]
 
@@ -146,6 +146,7 @@ def greywall(p):  # the last of the snow, and the Armada's wall across the road
 def icegorge(p):  # one bridge over a gorge so deep there are trees at the bottom like moss
     p.art = dict(region="frost", drop="cliff", rise=1.8, crag=.05, wallcolour=[150, 164, 184], river=[[13.6, -3], [14.6, 4], [13.3, 9], [14.4, 17]])
     for x, y in p.at("rock"): p.g[y][x] = "cliff" if 12 <= x <= 15 else "rock" if y == 0 else "snow"
+    p.ground(("bridge",), "cliff"); p.put("icebridge", 11.6, 7, 4.8, dy=.2, flat=True)
     p.on("snowpine:{}", p.at("tree"), 2.1)
     for x in np.arange(-2.5, p.w + 1, 1.5):
         if not 9.7 < x < 15.8: p.put("rock:%d-c4d8ea-snow" % (int(x * 2) % 5 + 1), x + p.r.uniform(-.4, .4), p.h - 1 + p.r.uniform(-.3, .2), p.r.uniform(1.1, 2.1), foot=.3); [p.put("snowpine:%d" % p.r.integers(1, 5), x + p.r.uniform(-.5, .9), p.h + d + p.r.uniform(-.3, .3), p.r.uniform(1.3, 2.2), foot=.3) for d in (.5, 1.6)]

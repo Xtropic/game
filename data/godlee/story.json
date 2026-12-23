@@ -2977,7 +2977,7 @@
     11
    ],
    "gl-lighthouse?!glDadTour": [
-    17,
+    18,
     12
    ],
    "gl-lighthouse": [
@@ -6352,7 +6352,7 @@
   {
    "id": "dad-lh",
    "map": "gl-lighthouse",
-   "x": 17,
+   "x": 18,
    "y": 12,
    "look": "dad",
    "talk": [
@@ -6472,7 +6472,7 @@
   {
    "id": "gloam-grey2",
    "map": "gl-gloam",
-   "x": 15,
+   "x": 13,
    "y": 12,
    "look": "kid",
    "talk": [
@@ -12563,7 +12563,7 @@
    "map": "gl-in-mill",
    "x": 3,
    "y": 4,
-   "look": "riveter",
+   "look": "th-painter",
    "talk": [
     {
      "run": "inMill"
@@ -96714,8 +96714,8 @@
   {
    "id": "q-bertram-15",
    "map": "gl-puddlebrook",
-   "x": 26,
-   "y": 7,
+   "x": 18,
+   "y": 13,
    "look": "rc-bertram",
    "talk": [
     {

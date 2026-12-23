@@ -8,6 +8,8 @@ process.env.SHOTS = JSON.stringify([
   ["grey-room1", "gl-in-grey1", 4, 3, ash], ["grey-room4", "gl-in-grey4", 4, 3, {}], ["grey-room1-after", "gl-in-grey1", 4, 3, { stage: "g34", light: "day" }],
   ["road-mound", "gl-eastroad", 30, 6, { stage: "g82", light: "day" }], ["gloam-hall", "gl-gloam", 12, 9, { stage: "g95", light: "day" }], ["gloam-keep", "gl-gloam", 28, 12, {}], ["doors-cages", "gl-doors", 17, 4, {}],
   ["night1", "gl-puddlebrook", 16, 13, { stage: "g3", light: "night" }], ["night2-before", "gl-puddlebrook", 16, 13, ln2], ["night2-lit", "gl-puddlebrook", 16, 13, { glBertramLit: true }], ["night2-orla", "gl-puddlebrook", 14, 16, {}],
+  ["greyford-needle", "gl-greyvillage", 12, 9, { stage: "g32", light: "ash", glNeedle: false }], ["greyford-swing", "gl-greyvillage", 14, 13, {}], ["greyford-broken", "gl-greyvillage", 12, 9, { stage: "g33", light: "day", glNeedle: true }],
+  ["mill-room", "gl-in-mill", 3, 5, {}], ["home-visit", "gl-lighthouse", 18, 13, { stage: "g70" }], ["after-bertram", "gl-puddlebrook", 17, 14, { stage: "g110" }], ["gloam-girl", "gl-gloam", 13, 13, { stage: "g95" }], ["camp-fire", "gl-spirecamp", 12, 7, { stage: "g100", light: "night" }],
   ["spiretop", "gl-spiretop", 7, 7, { stage: "g103", light: "night" }],
 ]);
 process.env.OUT = "test-results/oldlook"; await import("./shots.mjs");

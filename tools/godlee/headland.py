@@ -40,6 +40,9 @@ for x, y, dx, dy in ((19, 6, 2, 0), (23, 6, -2, 0), (20, 13, 2, 0), (24, 13, -2,
     if y == 16.2: s = int(1.1 * K); p = p.crop((0, 0, s, int(.5 * K)))
     m = Image.new("L", p.size, 0); ImageDraw.Draw(m).rounded_rectangle((12, 12, p.width - 12, p.height - 12), 30, fill=255); im.paste(p, tuple(a), m.filter(ImageFilter.GaussianBlur(7)))
 
+for x, y, w, hh, sx, sy in ((3018, 590, 124, 104, 2930, 684), (1868, 296, 46, 226, 1906, 296)):  # a flower bush cut off square, and a dark line beside Nan's cottage
+    p = im.crop((sx, sy, sx + w, sy + hh)); m = Image.new("L", p.size, 0); ImageDraw.Draw(m).rounded_rectangle((8, 8, w - 8, hh - 8), 12, fill=255); im.paste(p, (x, y), m.filter(ImageFilter.GaussianBlur(4)))
+
 # the tower's door was a hatch no higher than Lee's knee: a proper one, stone round it, two worn steps, under the big window
 def towerdoor():
     Z = 3; q = Image.new("RGBA", (150 * Z, 156 * Z), (0, 0, 0, 0)); d = ImageDraw.Draw(q); ink = (46, 40, 40); b = lambda *v: tuple(int(i * Z) for i in v); c = np.random.default_rng(4)
@@ -74,7 +77,8 @@ def low(q):  # the hall without its middle storey, so that its door is as tall a
     a = np.array(q); H, W = a.shape[:2]; X, Y = np.arange(W) * 1000 / H, np.arange(H)[:, None] * 1000 / H; cut, D = np.where(X < 310, 500 - .39 * (310 - X), 500 - .31 * (X - 310)), 240; n = round(D * H / 1000)
     top = a.copy(); top[Y >= cut] = 0; top = np.concatenate([np.zeros((n, W, 4), a.dtype), top[:H - n]]); a[Y < cut + D] = 0; return Image.alpha_composite(Image.fromarray(top), Image.fromarray(a)).crop((0, n, W, H))
 def bigdoor(q):  # the workshop's double doors, half as big again
-    W, H = q.size; b = [int(v) for v in (.255 * W, .69 * H, .49 * W, .905 * H)]; d = q.crop(b); w, h = int(d.width * 1.2), int(d.height * 1.2); q = q.copy(); q.alpha_composite(d.resize((w, h), Image.LANCZOS), (b[0] - (w - d.width) // 2, b[3] - h)); return q
+    W, H = q.size; b = [int(v) for v in (.255 * W, .69 * H, .49 * W, .905 * H)]; d = q.crop(b); m = Image.new("L", q.size, 0); ImageDraw.Draw(m).polygon([(x / 700 * W, y / 728 * H) for x, y in ((187, 562), (187, 530), (214, 511), (258, 504), (302, 512), (333, 536), (333, 562), (329, 566), (330, 690), (192, 690), (195, 562))], fill=255)
+    d.putalpha(m.crop(b).filter(ImageFilter.GaussianBlur(1))); w, h = int(d.width * 1.15), int(d.height * 1.15); q = q.copy(); q.alpha_composite(d.resize((w, h), Image.LANCZOS), (b[0] - (w - d.width) // 2, b[3] - h)); return q
 for b, q, x, y, w in ("workshop", bigdoor(A.cut("puddlebrook/salthut").convert("RGBA")), 23.95, 9, 4.3), ("kennel", "kennelhouse", 3.5, 13, 4.0), ("garden", "glasshouse", 20.6, 4, 3.8), ("hall", low(Image.open(KEEP + "b-hall.webp").convert("RGBA")), 11.5, 14, 4.5): put(q, x, y - 1.08, w, base=y, when=f"hq.{b}1")
 put("lookout", 26.15, 4.1, 2.7, when="hq.tower1"); put("sailboat", 20.7, 19.4, 4.0, when="hq.dock1"); put("rowboat:c0563e", 9.6, 19.5, 2.9)
 # always there: his home

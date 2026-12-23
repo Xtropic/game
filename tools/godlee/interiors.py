@@ -197,7 +197,7 @@ def add(G):
         "______",
         "__tt__",
         "______"],
-        [("in-miller", 2, 3, "riveter", run("inMill"), None, "Mrs Dunn")]))
+        [("in-miller", 2, 3, "th-painter", run("inMill"), None, "Mrs Dunn")]))
 
     S["inGrandadsTV"] = [n("Grandad's golf trophies, lined up on the mantelpiece. Every single one says RUNNER-UP."),
                          say(LEE, "He told me he won all of these.")]
