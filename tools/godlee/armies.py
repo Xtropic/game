@@ -80,6 +80,32 @@ def fort_field(g):
             if g[y][x] not in "=~": g[y][x] = ":"
 
 
+def lava_field(g):
+    """Emberglen's lava field: the two clans come up from the valley at the top; a river of lava with two cooled crossings,
+    left and right; and on the far side Sergeant Slag's diggers, dug in round the drill on its heap of black rock."""
+    W, H = len(g[0]), len(g)
+    _fill(g, 2, 0, W - 3, 1, "y")                       # where the clans gather
+    _fill(g, 13, 4, 18, 6, "^")                         # a hump of old black rock in the middle
+    _fill(g, 0, 9, W - 1, 10, "~")                      # the river of lava
+    _fill(g, 6, 9, 8, 10, "="); _fill(g, 23, 9, 25, 10, "=")   # its two cooled crossings
+    _fill(g, 11, 15, 20, 18, "^")                       # the heap the drill stands on
+    _fill(g, 0, 14, 2, H - 1, "~"); _fill(g, W - 3, 14, W - 1, H - 1, "~")   # more lava, down the sides
+
+
+def bridge_field(g):
+    """The Gloam's grey bridges: Lee's friends on the near side at the top, a drop with no bottom, the wide bridge in the
+    middle and a thin one far over on the right, and the keep's gate below."""
+    W, H = len(g[0]), len(g)
+    _fill(g, 1, 0, W - 2, 1, "y")
+    _fill(g, 5, 4, 9, 6, "^")                           # a slab to stand the slingers on
+    _fill(g, 0, 9, W - 1, 11, "~")                      # the drop
+    _fill(g, 14, 9, 17, 11, "="); _fill(g, 27, 9, 28, 11, "=")   # the wide bridge and the thin one
+    _fill(g, 0, H - 2, W - 1, H - 2, "#"); _fill(g, 14, H - 2, 17, H - 2, "g")   # the keep's wall and gate
+    for y in range(2, H - 2):
+        for x in (15, 16):
+            if g[y][x] not in "=~#g": g[y][x] = ":"
+
+
 # everyone who can lead a company in the kingdom's battles (the realm's own home guard always comes)
 KINGDOM_OURS = [
     dict(id="hq", name="Lee and Charlee", kind="foot", at=[15.5, 1.5]),
@@ -144,6 +170,90 @@ ARMIES = {
         ],
         won="The troopers fall back to their ships", lost="The troopers break through",
         wonNote="The cliff path holds.", lostNote="The troopers are through. Get to the pram!",
+    ),
+
+    # Part 5: the first story battle where Lee attacks. The clans have shaken hands an hour ago, and march together
+    "gl-lavafield": dict(
+        simple=True, foe="armada", hard=1.1, grow=0.04, quit="Carry on", attack=True, limit=240, tip="Two ways over the lava. Send somebody over each.",
+        name="The lava field", look="ember",
+        intro=["Sergeant Slag's diggers are lined up in front of the drill, across a river of lava. Ashfell and Steamrift have come to help, both at once.",
+               "This time you're attacking! Pick a company, then send it at an enemy. Be the side that's doing better before the spring runs cold."],
+        terrain=None, field=(32, 20, lava_field),
+        commander=dict(name="Sergeant Slag", cast="warden", level=8),
+        ours=[
+            dict(id="hq", name="Lee and Charlee", kind="foot", at=[15.5, 2]),
+            dict(id="ash", name="Ashfell fire-keepers", kind="foot", at=[5.5, 4.5]),
+            dict(id="steam", name="Steamrift well-diggers", kind="pike", at=[25.5, 4.5]),
+            dict(id="buns", name="Bolli's bun throwers", kind="bow", at=[21, 2]),
+            dict(id="ponies", name="Emberglen pony riders", kind="horse", at=[10, 2]),
+            dict(id="r-hetty", officer="hetty", name="Hetty's tinkers", kind="bow", at=[27, 2], **{"if": "recruited.hetty"}),
+            dict(id="r-archer", officer="tashi", name="Tashi's archers", kind="bow", at=[4, 2], **{"if": "recruited.tashi"}),
+            dict(id="r-founder", officer="founder", name="Big Ada's foundry hands", kind="foot", at=[27, 4], **{"if": "recruited.founder"}),
+        ],
+        theirs=[
+            dict(id="l-foot1", name="Grey diggers", kind="foot", at=[7, 13], officer="warden", level=7),
+            dict(id="l-pikes", name="Long-drill crew", kind="pike", at=[24, 13], officer="warden", level=7),
+            dict(id="l-bows", name="Grey crossbows", kind="bow", at=[15.5, 15.5], officer="archer", level=7),
+            dict(id="l-foot2", name="Slag's guards", kind="foot", at=[17, 17.5], officer="warden", level=8),
+        ],
+        plan=[
+            dict(when="contact", note="They hold the crossings. When you close, Slag's guards come down off the heap to help.", orders=[
+                dict(company="l-foot2", to=[16, 13.5])]),
+        ],
+        stratagems=[
+            dict(id="shout", name="Both clans shout at once", text="Ashfell and Steamrift have had a month's practice at shouting. Now they do it in the same direction. The diggers fight rattled.",
+                 opinions={"hero": "\"Two shouts together make a louder shout. The sound waves add up.\""}, effect=power("scare")),
+            dict(id="vents", name="Open the old steam vents", text="Grimma's people know every vent in the valley. Steam rolls over the crossings, and anyone fighting in it fights slower.",
+                 opinions={"hero": "\"Water boils where it touches the hot rock. Instant fog.\""}, effect=power("slow")),
+        ],
+        won="The diggers run for it", lost="The diggers hold the crossings",
+        wonNote="The way to the drill is open.", lostNote="But nobody is watching the middle...",
+    ),
+    # Part 9: the council holds the bridge so that Lee can reach the keep. If Skye came home, her troopers fight beside them
+    "gl-greybridge": dict(
+        simple=True, foe="gloam", hard=1.05, grow=0.05, quit="Carry on", tip="Two bridges. The thin one on the right is easy to forget.",
+        name="The grey bridges", hold=140, look="gloam",
+        intro=["The keep's guards are coming for the bridges. Behind you is everyone who ever sat at Nan's round table.",
+               "Hold on while Lee's way to the keep is cleared, and be the side that's doing better!"],
+        terrain=None, field=(32, 20, bridge_field),
+        commander=dict(name="The keep's captain", cast="warden", level=13),
+        ours=[
+            dict(id="hq", name="Lee and Charlee", kind="foot", at=[15.5, 2]),
+            dict(id="skye", name="Skye's own troopers", kind="pike", at=[11, 6], **{"if": "glSkyeHome"}),  # near the front of the list: only the first few start on the field
+            dict(id="c-snooze", officer="snooze", name="Snooze's riveters", kind="foot", at=[15.5, 6.5]),
+            dict(id="c-ami", officer="marisol", name="Captain Ami's crew", kind="pike", at=[20, 6]),
+            dict(id="c-clatter", officer="clatter", name="Clatter's bell-ringers", kind="bow", at=[7, 3]),  # always there: Part 4 can't be finished without Clatter
+            dict(id="c-brakk", officer="brakk", name="Brakk's guards", kind="foot", at=[25, 5], **{"if": "chair.brakk"}),
+            dict(id="r-hetty", officer="hetty", name="Hetty's tinkers", kind="bow", at=[18, 2], **{"if": "recruited.hetty"}),
+            dict(id="r-grimma", officer="grimma", name="Grimma's fire-keepers", kind="foot", at=[4, 5], **{"if": "recruited.grimma"}),
+            dict(id="r-azar", officer="azar", name="Azar's runners", kind="horse", at=[28, 3], **{"if": "recruited.azar"}),
+            dict(id="r-archer", officer="tashi", name="Tashi's archers", kind="bow", at=[12, 2], **{"if": "recruited.tashi"}),
+            dict(id="r-founder", officer="founder", name="Big Ada's foundry hands", kind="foot", at=[22, 3], **{"if": "recruited.founder"}),
+        ],
+        theirs=[
+            dict(id="b-foot1", name="Keep guards", kind="foot", at=[13, 15], officer="warden", level=12),
+            dict(id="b-pikes", name="Grey pikes", kind="pike", at=[17, 16], officer="warden", level=12),
+            dict(id="b-bows", name="Needle crossbows", kind="bow", at=[10, 16], officer="archer", level=12),
+            dict(id="b-horse", name="Slab riders", kind="horse", at=[26, 16], officer="warden", level=12),
+            dict(id="b-foot2", name="Keep guards", kind="foot", at=[20, 15], officer="warden", level=12, unless="glSkyeHome"),
+        ],
+        plan=[
+            dict(at=3, note="The guards march straight for the wide bridge, with the crossbows behind.", orders=[
+                dict(company="b-foot1", via=[15, 11], to=[14, 6]), dict(company="b-foot2", via=[16, 11], to=[18, 6]),
+                dict(company="b-pikes", via=[16, 11], to=[16, 7]), dict(company="b-bows", via=[15, 12], to=[13, 12.5])]),
+            dict(at=16, note="The slab riders gallop for the thin bridge on the right.", orders=[
+                dict(company="b-horse", via=[27.5, 11], to=[26, 5])]),
+            dict(when="half", note="When the attack stalls, the pikes push for Nan's lantern.", orders=[
+                dict(company="b-pikes", to=[15.5, 3])]),
+        ],
+        stratagems=[
+            dict(id="lantern", name="Nan's lantern", text="Nan holds up one small lantern. In all that grey, it's the only colour there is, and everybody stands a bit taller.",
+                 opinions={"hero": "\"One candle, and you can see it for miles when everything else is dark.\""}, effect=power("cheer")),
+            dict(id="bells", name="Clatter rings everything", text="Every bell from Tidewhistle, all at once, bouncing off the slabs. The guards can't tell where anybody is.",
+                 opinions={"hero": "\"Echoes! The sound comes back off every wall, a tiny bit late.\""}, effect=power("scare")),
+        ],
+        won="The keep's guards scatter", lost="Pushed back over the bridge",
+        wonNote="The way to the keep is clear.", lostNote="But they've left the keep door wide open.",
     ),
 
     "gl-pass": dict(

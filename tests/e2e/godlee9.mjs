@@ -2,7 +2,7 @@
 // Doors, the cages, Skarra's bridge and Umbrax's keep.
 import { LESSONS, play } from "./lib/godlee.mjs";
 
-await play("godlee9", async ({ fail, flags, choose, go, expect, fight, setUp }) => {
+await play("godlee9", async ({ fail, flags, choose, go, expect, fight, army, setUp }) => {
   // Part 8 is over: Lee refused Kade and walked alone. He saved Skarra's crew at Tidewhistle and told Nan the truth.
   await setUp({ flags: { glLight: 3, glBlaze: true, glSpark: true, glKind: "bugs", "chair.nan": true, glRefusedKade: true, glCompass: true, glSavedCrew: true, glToldNan: true, glThroughWall: true, ...LESSONS }, xp: 6500, start: "toGloam" });
   await expect("the Gloam", (s) => s.map === "gl-gloam" && s.stage === "g90");
@@ -12,7 +12,7 @@ await play("godlee9", async ({ fail, flags, choose, go, expect, fight, setUp }) 
   await go(13, 4, "right"); await choose(0); await choose(0);
   await fight("gl-cages-k"); // forgiven, Kade fights beside Lee here
   await expect("together again, over the bridge next", (s) => s.map === "gl-gloam" && s.stage === "g93");
-  await go(18, 8, "right"); await choose(0);
+  await go(18, 8, "right"); await choose(0); await army("gl-greybridge"); // Skye comes home, and her troopers help hold the bridges
   await expect("Skye goes home; the keep", (s) => s.stage === "g95");
   await go(30, 11, "up"); await choose(1);
   await expect("end of Part 9, on to the last battle", (s) => s.stage === "g100");

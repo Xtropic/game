@@ -28,6 +28,6 @@ try {
     await page.screenshot({ path: `test-results/field-${id}-${mode ?? "a"}.png` });
     await page.evaluate(() => { window.__lull.game.scenes.pop(); /* the scene itself is too tangled to hand back */ }); await page.waitForTimeout(150);
   }
-  for (const id of ["gl-headland", "gl-pass", "gl-spire"]) { await page.evaluate((id) => window.__field.army(id, () => {}), id); await page.waitForTimeout(700); await page.evaluate(() => { window.__lull.game.scenes.top.toField(); }); await page.waitForTimeout(700); await page.screenshot({ path: `test-results/field-${id}-a.png` }); await page.evaluate(() => { window.__lull.game.scenes.pop(); /* the scene itself is too tangled to hand back */ }); }
+  for (const id of ["gl-headland", "gl-pass", "gl-spire", "gl-lavafield", "gl-greybridge"]) { await page.evaluate((id) => window.__field.army(id, () => {}), id); await page.waitForTimeout(700); await page.evaluate(() => { window.__lull.game.scenes.top.toField(); }); await page.waitForTimeout(700); await page.screenshot({ path: `test-results/field-${id}-a.png` }); await page.evaluate(() => { window.__lull.game.scenes.pop(); /* the scene itself is too tangled to hand back */ }); }
   if (errs.length) fail(errs.slice(0, 3).join(" | ")); else ok(`no page errors on ${ids.length + 3} fields`);
 } finally { await b.close(); server.close(); }

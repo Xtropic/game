@@ -70,6 +70,12 @@ describe("God Lee's army battles", () => {
       for (let lv = from; lv <= to; lv += 3) { await breathe(); const w = [1, 2, 3, 4].filter((seed) => play(ARMY_BATTLES[id], flags, lv, think, seed).won).length, i = [1, 2, 3, 4].filter((seed) => play(ARMY_BATTLES[id], flags, lv, idle, seed).won).length; rate.push(`${id} L${lv}: ${w}/4 idle ${i}`); expect(w, `${id} at level ${lv}`).toBeGreaterThanOrEqual(3); }
     console.log(rate.join("; "));
   }, 120000);
+  it("so can the clans' march on the lava field and the stand at the grey bridges, with few friends or many", async () => {
+    const rate: string[] = [];
+    for (const [id, from, to, flags] of [["gl-lavafield", 8, 32, {}], ["gl-lavafield", 8, 32, MANY], ["gl-greybridge", 14, 41, FEW], ["gl-greybridge", 14, 41, { ...FEW, glSkyeHome: true }], ["gl-greybridge", 14, 41, { ...MANY, glSkyeHome: true }]] as [string, number, number, Flags][])
+      for (let lv = from; lv <= to; lv += 3) { await breathe(); const w = [1, 2, 3, 4].filter((seed) => play(ARMY_BATTLES[id], flags, lv, think, seed).won).length, i = [1, 2, 3, 4].filter((seed) => play(ARMY_BATTLES[id], flags, lv, idle, seed).won).length; rate.push(`${id} L${lv}: ${w}/4 idle ${i}`); expect(w, `${id} at level ${lv}`).toBeGreaterThanOrEqual(3); expect(i, `sitting still at ${id}, level ${lv}`).toBeLessThan(2); const x = [1, 2, 3, 4].filter((seed) => play(ARMY_BATTLES[id], flags, lv, wrong, seed).won).length; rate.push(`wrong ${x}`); }
+    console.log(rate.join("; "));
+  }, 120000);
   it("the kingdom's battles stay winnable, and losable, as Lee grows", async () => {
     for (const [flags, levels] of [[FEW, [6, 14, 22]], [MANY, [14, 22, 32]]] as [Flags, number[]][]) for (const lv of levels) {
       await breathe();
