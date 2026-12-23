@@ -141213,7 +141213,8 @@
   "lanternNight2": [
    {
     "set": {
-     "light": "night"
+     "light": "night",
+     "glWellBroken": false
     }
    },
    {
@@ -141237,11 +141238,6 @@
    {
     "say": "",
     "text": "And the old well is back in the middle of the square, rebuilt stone by stone by half the town. One new stone near the top has a little lightning bolt carved into it."
-   },
-   {
-    "set": {
-     "glWellBroken": false
-    }
    },
    {
     "if": {

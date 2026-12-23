@@ -121,7 +121,7 @@ export class DerbyScene implements Scene {
     this.cheer = this.phase === "run" ? 0.4 + Math.min(1, bap.x / TRACK) : this.phase === "over" ? 1.6 : 0.2;
     const now = performance.now() / 1000;
     this.crowd.forEach((sp, i) => { const h = H * [0.3, 0.25, 0.3, 0.22, 0.17, 0.23][i], k = sp.texture.height > 1 ? h / sp.texture.height : 0; sp.scale.set(k); sp.x = W * (0.1 + i * 0.16); sp.y = top + h * 0.3 - Math.abs(Math.sin(now * 6 + i * 1.7)) * this.cheer * 9; });
-    const sx = (x: number) => W * 0.17 + (x - camX) * unit;
+    const sx = (x: number) => W * 0.2 + (x - camX) * unit;
     for (let l = 0; l < LANES; l++) g.rect(0, top + l * laneH, W, laneH - 4).fill(l % 2 ? 0xb08455 : 0xbd925f).rect(0, top + l * laneH, W, 5).fill({ color: 0xffe2b0, alpha: 0.35 }).rect(0, top + (l + 1) * laneH - 12, W, 8).fill({ color: 0x3a2412, alpha: 0.35 }); // planks
     for (let x = Math.floor(camX / 5) * 5; x < camX + W / unit; x += 5) { g.rect(sx(x), top, 2, laneH * LANES - 4).fill({ color: 0x5a4028, alpha: 0.4 }); for (let l = 0; l < LANES; l++) for (let k = 0; k < 2; k++) g.ellipse(sx(x) + unit * (1.2 + k * 2.1), top + l * laneH + laneH * (0.3 + ((x * 7 + l * 3 + k) % 5) * 0.1), unit * 0.9, 2).fill({ color: 0x6a4826, alpha: 0.22 }); }
     for (const p of r.patches) {

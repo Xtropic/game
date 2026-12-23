@@ -46,10 +46,10 @@ const FONT = "Georgia, serif";
 /** Words in the picture: a big gold line that lands with a thump, and a smaller one under it a beat later. */
 export function words(g: G, t: number, big: string, small: string, x: number, y: number, size = 26, o: { align?: CanvasTextAlign; col?: string; at?: number; smallSize?: number; gap?: number } = {}): void {
   const at = o.at ?? 0.15, a = clamp01((t - at) / 0.14), b = clamp01((t - at - 0.45) / 0.3); if (a <= 0) return;
-  g.save(); g.textAlign = o.align ?? "center"; g.lineJoin = "round"; g.textBaseline = "alphabetic";
-  g.save(); g.translate(x, y); const k = 1 + (1 - a) * 0.7; g.scale(k, k); g.globalAlpha = a;
+  const seen = g.globalAlpha; g.save(); g.textAlign = o.align ?? "center"; g.lineJoin = "round"; g.textBaseline = "alphabetic";
+  g.save(); g.translate(x, y); const k = 1 + (1 - a) * 0.7; g.scale(k, k); g.globalAlpha = a * seen;
   g.font = `bold ${size}px ${FONT}`; g.strokeStyle = "#4a2200"; g.lineWidth = size * 0.16; g.fillStyle = o.col ?? "#ffd451"; const bs = big.split("\n"); bs.forEach((l, i) => { const yy = (i - bs.length + 1) * size * 1.02; g.strokeText(l, 0, yy); g.fillText(l, 0, yy); }); g.restore();
-  if (small) { const s = o.smallSize ?? 9; g.globalAlpha = b; g.font = `italic ${s}px ${FONT}`; g.strokeStyle = "rgba(10,6,16,0.9)"; g.lineWidth = s * 0.28; g.fillStyle = "#fff4dc"; small.split("\n").forEach((l, i) => { const yy = y + (o.gap ?? s * 1.7) + i * s * 1.3; g.strokeText(l, x, yy); g.fillText(l, x, yy); }); }
+  if (small) { const s = o.smallSize ?? 9; g.globalAlpha = b * seen; g.font = `italic ${s}px ${FONT}`; g.strokeStyle = "rgba(10,6,16,0.9)"; g.lineWidth = s * 0.28; g.fillStyle = "#fff4dc"; small.split("\n").forEach((l, i) => { const yy = y + (o.gap ?? s * 1.7) + i * s * 1.3; g.strokeText(l, x, yy); g.fillText(l, x, yy); }); }
   g.restore();
 }
 
@@ -155,7 +155,7 @@ const morning: CutDef = { id: "gl-morning", music: "home", shots: [
 // ------------------------------------------------------------------ Part 1: the grey ship, the burst
 const greyship: CutDef = { id: "gl-greyship", hold: 5, shots: [
   { dur: 2.4, from: C(150, 92, 1.1), to: C(168, 88, 1.16), ease: "linear", layers: [
-    L(1, (g, f) => { place(g, "puddlebrook", 0.48, 0.48, 1.5); const x = -170 + f.p * 330; g.save(); g.beginPath(); g.rect(-60, -60, x + 60, VH + 140); g.clip(); drain(g, 0.8); g.restore(); g.save(); g.translate(x, 84); g.filter = "blur(6px)"; g.fillStyle = "rgba(16,14,30,0.62)"; g.beginPath(); g.ellipse(0, 0, 118, 36, -0.12, 0, 7); g.fill(); g.restore(); }),
+    L(1, (g, f) => { place(g, "puddlebrook", 0.48, 0.48, 1.5); const x = -170 + f.p * 330; const dr = g.createLinearGradient(x - 60, 0, x + 60, 0); dr.addColorStop(0, "rgba(128,128,128,0.8)"); dr.addColorStop(1, "rgba(128,128,128,0)"); g.save(); g.globalCompositeOperation = "saturation"; g.fillStyle = dr; g.fillRect(-80, -80, VW + 160, VH + 160); g.restore(); g.save(); g.translate(x, 84); g.filter = "blur(6px)"; g.fillStyle = "rgba(16,14,30,0.62)"; g.beginPath(); g.ellipse(0, 0, 118, 36, -0.12, 0, 7); g.fill(); g.restore(); }),
   ], cues: [[0.2, () => sfx.miss()]] },
   { dur: 4.4, from: C(160, 96, 1), to: C(166, 80, 1.14), into: "cut", shake: (p) => (p > 0.5 && p < 0.62 ? 2.5 : 0), cues: [[2.25, () => { sfx.hit(); }]], layers: [
     L(0, (g) => sky(g, [[0, "#5a5a70"], [0.55, "#9a94a4"], [1, "#d8c8b8"]])),
@@ -164,7 +164,7 @@ const greyship: CutDef = { id: "gl-greyship", hold: 5, shots: [
     L(1, (g, f) => { rooftops(g, "#4a4450", null, f.T, 6); }),
   ] },
 ] };
-const burst: CutDef = { id: "gl-burst", hold: 1, shots: [
+const burst: CutDef = { id: "gl-burst", hold: 3, shots: [
   { dur: 2.3, from: C(160, 88, 1.1), to: C(158, 76, 1.5), ease: "in", shake: (p) => p * 3.4, cues: [[0.1, () => sfx.miss()], [1.2, () => sfx.heal()]], layers: [
     L(0.3, (g) => { place(g, "puddlebrook", 0.48, 0.44, 2.2, GREY); wash(g, "rgba(10,8,20,0.55)"); }),
     L(1, (g, f) => { fig(g, "charlee", 218, 152, 44, { flip: true, filter: "saturate(0.4) brightness(0.7)" }); fig(g, "lee", 156, 154, 108, { filter: "saturate(0.5) brightness(0.65)" }); const k = f.p * f.p; g.save(); g.globalCompositeOperation = "lighter"; glow(g, 157, 84, 8 + k * 90, `rgba(255,205,90,${0.3 + k * 0.7})`); orb(g, 157, 84, 1 + k * 7, "#fffbe8", "rgba(255,214,110,0.8)", 12 + k * 60); g.restore(); }),
@@ -420,8 +420,8 @@ const bridge: CutDef = { id: "gl-bridge", hold: 5, shots: [
   ] },
 ] };
 const bridgeDad: CutDef = { id: "gl-bridge-dad", hold: 5, shots: [
-  { dur: 3.6, from: C(146, 88, 1.02), to: C(164, 90, 1.1), into: "cut", layers: [
-    L(1, (g, f) => { greybridge(g, f); const m = smooth(0.2, 2.6, f.t); fig(g, "charlee", 32, 145, 40); fig(g, "npc3", 96 + m * 34, 144, 104); fig(g, "skarra", 226, 144, 100, { flip: true }); }),
+  { dur: 3.6, from: C(152, 90, 1), to: C(160, 90, 1.04), into: "cut", layers: [
+    L(1, (g, f) => { greybridge(g, f); const m = smooth(0.2, 2.6, f.t); fig(g, "charlee", 54, 145, 40); fig(g, "npc3", 96 + m * 34, 144, 104); fig(g, "skarra", 226, 144, 100, { flip: true }); }),
   ] },
 ] };
 /** Her own light, given back. */
@@ -430,7 +430,7 @@ const nanlight: CutDef = { id: "gl-nanlight", hold: 4, shots: [
     L(0.1, (g) => sky(g, [[0, "#5a4a78"], [0.55, "#e0987a"], [1, "#ffe0a8"]])),
     L(0.4, (g, f) => cloudSea(g, 126, f.T, "#ffe8c4", "#c890a0", 4, 3)),
     L(1, (g, f) => { g.fillStyle = "#4a4450"; g.fillRect(-60, 146, VW + 120, 100); const k = smooth(0.4, 1.8, f.t); fig(g, "b/glgod", 104, 152, 98, { shadow: false }); halo(g, 102, 49, 1.1, f.T); fig(g, "nan", 196, 152, 80, { flip: true });
-      glow(g, 168, 104, 16 + k * 46, `rgba(255,205,140,${0.5 + k * 0.4})`); orb(g, 168, 104, 2.6 + k * 1.6, "#fff6e0", "rgba(255,190,110,0.9)", 18); }),
+      glow(g, 183, 108, 12 + k * 30, `rgba(255,170,80,${0.5 + k * 0.4})`); orb(g, 183, 108, 1.5 + k * 0.9, "#fff0c8", "rgba(255,150,60,0.95)", 11); }), // the spark is in her palm, the colour of tea and toast
   ] },
 ] };
 

@@ -50,6 +50,7 @@ export class CutsceneScene implements Scene {
   private cv = document.createElement("canvas");
   private g = this.cv.getContext("2d")!;
   private prev = document.createElement("canvas");
+  private spare = document.createElement("canvas"); // the next shot is drawn here, out of sight, to find out which pictures it needs
   private tex: Texture | null = null;
   private sprite = new Sprite();
   private skipText = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 17, fill: "#f4ead2", fontStyle: "italic", dropShadow: { color: 0, distance: 1, blur: 4, alpha: 0.95 } } });
@@ -79,7 +80,7 @@ export class CutsceneScene implements Scene {
     this.skipText.eventMode = "static"; this.skipText.cursor = "pointer"; this.skipText.on("pointertap", () => this.end());
     this.view.addChild(this.sprite, this.skipText);
   }
-  exit(): void { this.tex?.destroy(true); this.tex = null; if (!this.def.hold || this.still) dropPictures(); }
+  exit(keepPictures = false): void { this.tex?.destroy(true); this.tex = null; if (!keepPictures && (!this.def.hold || this.still)) dropPictures(); }
   /** Turns this into the held picture: the last shot, going on quietly behind the story's lines. */
   asStill(game: Game, T: number): this { this.still = true; this.game = game; this.shot = this.def.shots.length - 1; this.st = this.def.shots[this.shot].dur; this.T = T; this.view.addChild(this.sprite); this.resize(game.width, game.height); return this; }
   get time(): number { return this.T; }
@@ -104,7 +105,7 @@ export class CutsceneScene implements Scene {
   /** Has shot n got its pictures? Asks for them the first time, by drawing the shot once where nobody sees it. */
   private ready(n: number): boolean {
     const s = this.def.shots[n]; if (!s) return true;
-    if (!this.needs[n]) this.needs[n] = picturesFor(() => { const g = this.prev.getContext("2d")!; for (const L of s.layers) { g.save(); L.draw(g, { t: 0, p: 0, T: 0 }); g.restore(); } });
+    if (!this.needs[n]) this.needs[n] = picturesFor(() => { const g = this.spare.getContext("2d")!; for (const L of s.layers) { g.save(); L.draw(g, { t: 0, p: 0, T: 0 }); g.restore(); } });
     return picturesHere(this.needs[n]) || this.waited > PATIENCE;
   }
   private end(): void { if (this.finished) return; this.finished = true; this.onDone(); }

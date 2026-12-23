@@ -747,7 +747,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!def || off) { done(); return; }
     this.flags[`seen.cut.${id}`] = true;
     const sc = new CutsceneScene(def, () => {
-      this.dropHeld();
+      this.dropHeld(!!def.hold); // the next held picture uses the paintings this scene has just loaded
       if (def.hold) { this.held = { sc: new CutsceneScene(def, () => undefined).asStill(this.game, sc.time), lines: def.hold }; this.hud.addChildAt(this.held.sc.view, this.hud.getChildIndex(this.dialog.view)); this.hud.addChild(this.toastLabel); this.held.sc.render(); }
       if (this.game.scenes.top === sc) this.game.scenes.pop(); setTimeout(done, 0);
     });
@@ -756,7 +756,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** The last picture of a big moment, kept up behind the lines that tell it. */
   private held: { sc: CutsceneScene; lines: number } | null = null;
   private heldLine(): void { if (this.held) this.held.lines--; }
-  private dropHeld(): void { const h = this.held; if (!h) return; this.held = null; h.sc.exit(); h.sc.view.destroy({ children: true }); }
+  private dropHeld(keepPictures = false): void { const h = this.held; if (!h) return; this.held = null; h.sc.exit(keepPictures); h.sc.view.destroy({ children: true }); }
   fade(caption: string, done: () => void): void { this.fading = { t: 0, done }; this.caption.text = caption; }
   goto(map: string, x: number, y: number, facing: Facing | undefined, done: () => void): void { this.dropHeld(); this.load(map, x * TILE + 2, y * TILE - 2, facing); this.save("auto"); done(); }
   sound(name: string): void { const f = (FUNNY as Record<string, (() => void) | undefined>)[name]; f?.(); }
@@ -1495,7 +1495,7 @@ export class ExploreScene implements Scene, StoryHost {
     const s = this.pet, spr = s.spr;
     if (spr.parent !== this.people) this.people.addChild(spr);
     const hp = (this.figs.get(this.player.sprite) as PaintFig | undefined)?.hpx ?? 24, h = (hp * (paintedHeight(fig) ?? 28)) / 54;
-    const back: [number, number] = facing === "left" ? [16, 2] : facing === "right" ? [-16, 2] : facing === "up" ? [13, 7] : [-15, -3];
+    const back: [number, number] = facing === "left" ? [30, -3] : facing === "right" ? [-30, -3] : facing === "up" ? [13, 7] : [-15, -3];
     const a = Math.min(1, dt * 5); s.x += (px + back[0] - s.x) * a; s.y += (py + back[1] - s.y) * a; s.t += dt;
     if (facing === "left") s.dir = -1; else if (facing === "right") s.dir = 1;
     const sc = h / img.height; spr.scale.set(sc * s.dir * (paintedLeft(fig) ? -1 : 1), sc);

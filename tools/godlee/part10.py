@@ -125,13 +125,12 @@ def add(G):
 
     # ---------------- the second Lantern Night ----------------
     S["lanternNight2"] = [
-        sett(light="night"),
+        sett(light="night", glWellBroken=False),
         goto(PB, 16, 13, "up"),
         stage("g108"),
         mood("triumph"),
         n("Puddlebrook holds a second Lantern Night. The bunting is up. The square is packed. The grey has gone from Mrs Crumb's blue door, and she's painted it again anyway, bluer than ever."),
         n("And the old well is back in the middle of the square, rebuilt stone by stone by half the town. One new stone near the top has a little lightning bolt carved into it."),
-        sett(glWellBroken=False),
         iff({"flag": "glGaveHetty"}, [n("Hetty from Greyford is here, pink as a peach, laughing her head off at nothing.")],
             [n("Hetty from Greyford is here, pink-cheeked again now the colour has flooded back over every land, laughing her head off at nothing."), sett(**{"recruited.hetty": True})]),
         n("Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf."),

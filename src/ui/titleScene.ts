@@ -104,7 +104,7 @@ export class TitleScene implements Scene {
     this.shade.clear().rect(0, 0, W, H).fill({ color: 0x0a0614, alpha: 0.22 });
     this.grad.x = 0; this.grad.y = 0; this.grad.width = W * 0.65; this.grad.height = H;
     if (device.tv && !padState.used) markPad(); // an Xbox is played with a controller: say A and B from the first screen
-    const s = this.picking ? Math.min(1, W / 1100, H / 700) : Math.min(1, W / 1100), top = this.picking ? H * 0.42 : H * 0.48; // three levels need the room
+    const s = this.picking ? Math.min(1, W / 1100, H / 700) : Math.min(1, W / 1100), top = this.picking ? H * 0.4 : H * 0.48; // three levels need the room
     const LV = [["STORY", "Gentle fights. Never get stuck."], ["NORMAL", "A real challenge!"], ["HARD", "Tougher foes, with shields!"]];
     for (let k = 0; k < this.items.length; k++) {
       const it = this.items[k], o = this.options[k];
