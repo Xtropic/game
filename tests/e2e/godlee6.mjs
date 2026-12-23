@@ -6,7 +6,7 @@ await play("godlee6", async ({ fail, shot, flags, choose, go, talk, expect, figh
   // Part 5 is over. This run seals the Light with Nan's bracelet.
   await setUp({ flags: { glLight: 2, glSpark: true, glBrakkFair: true, glClashDone: true, glKind: "bugs", "chair.nan": true, "chair.clatter": true, "chair.panic": true, glPageSon: true, glToldNan: true, ...LESSONS }, xp: 2400, start: "toSunmarch" });
   await expect("at the lighthouse", (s) => s.map === "gl-lighthouse" && s.stage === "g60");
-  await talk(8, 12, "up"); await choose("Talk her round"); // the rift envoy from Emberglen
+  await talk(13, 12, "up"); await choose("Talk her round"); // the rift envoy from Emberglen (she waits clear of the workshop crate)
   if ((await flags())["riftScene.emberglen"] !== "talked") fail("Chief Grimma wasn't talked round");
   await talk(10, 12, "left"); await choose(0); // Lee's workshop crate
   await go(16, 16, "down");
