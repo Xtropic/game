@@ -265,7 +265,7 @@ export class IslandScene implements Scene {
   private paintedAt = -1;
   private img?: ImageData;
   private top = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 17, fill: "#fff4dc", dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
-  private bottom = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 15, fill: "#f2e3c4", align: "center", wordWrap: true, wordWrapWidth: 760, dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
+  private bottom = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 17, fill: "#f2e3c4", align: "center", wordWrap: true, wordWrapWidth: 1000, dropShadow: { color: 0, distance: 1, blur: 3, alpha: 0.9 } } });
   private banner = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 22, fill: "#ffe9a0", align: "center", wordWrap: true, wordWrapWidth: 700, dropShadow: { color: 0, distance: 2, blur: 4, alpha: 1 } } });
   readonly sim: IslandSim;
   private game!: Game;
@@ -286,11 +286,11 @@ export class IslandScene implements Scene {
     this.view.addChild(this.g, this.land, this.fx, this.top, this.bottom, this.banner);
   }
   exit(): void {}
-  resize(w: number, h: number): void { this.W = w; this.H = h; this.bottom.style.wordWrapWidth = Math.min(760, w - 40); }
+  resize(w: number, h: number): void { this.W = w; this.H = h; this.bottom.style.wordWrapWidth = Math.min(1000, w * 0.9); }
 
   update(dt: number): void {
     const inp = this.game.input;
-    if (this.intro) { if (inp.wasPressed("confirm") || inp.wasPressed("cancel")) { this.intro = false; sfx.pickup(); } this.draw(); return; }
+    if (this.intro) { if (inp.wasPressed("cancel")) { this.finish(); return; } if (inp.wasPressed("confirm")) { this.intro = false; sfx.pickup(); } this.draw(); return; }
     if (inp.wasPressed("cancel")) { this.finish(); return; }
     const ax = inp.axis();
     this.moveT -= dt;
@@ -380,7 +380,7 @@ export class IslandScene implements Scene {
   private draw(): void {
     const { W, H } = this, s = this.sim, g = this.g.clear();
     g.rect(0, 0, W, H).fill(0x3a3026); // the stone basin
-    const cs = Math.floor(Math.min((W - 40) / IW, (H - 110) / IH)), ox = Math.floor((W - cs * IW) / 2), oy = Math.floor((H - cs * IH) / 2) + 6;
+    const cs = Math.floor(Math.min((W * 0.9 - 24) / IW, (H * 0.9 - 112) / IH)), ox = Math.floor((W - cs * IW) / 2), oy = Math.floor(H * 0.05 + 42);
     g.roundRect(ox - 12, oy - 12, cs * IW + 24, cs * IH + 24, 18).fill(0x6e6252).stroke({ color: 0x2a2018, width: 3 });
     const mix = (a: number, b: number, t: number) => { t = Math.max(0, Math.min(1, t)); const ar = a >> 16, ag = (a >> 8) & 255, ab = a & 255, br = b >> 16, bg = (b >> 8) & 255, bb = b & 255; return (Math.round(ar + (br - ar) * t) << 16) | (Math.round(ag + (bg - ag) * t) << 8) | Math.round(ab + (bb - ab) * t); };
     if (this.paintedAt !== s.ticks) { this.paint(); this.paintedAt = s.ticks; }
@@ -399,13 +399,13 @@ export class IslandScene implements Scene {
     g2.rect(ox + this.cx * cs, oy + this.cy * cs, cs, cs).stroke({ color: 0xffffff, width: 2 });
     const pw = this.powers[this.power];
     this.top.text = `ISLAND MAKER   ·   Year ${s.year}   ·   Wind ${ARROW[s.wind]}${this.fast ? "   ·   Fast" : ""}`;
-    this.top.x = (W - this.top.width) / 2; this.top.y = 10;
-    this.bottom.text = this.look || `${pw.name}: ${pw.tip}\n${["raise", "dig", "rain", "seeds"].includes(pw.id) ? `Hold ${keyFor("confirm")}: keep using` : `${keyFor("confirm")}: use`} · ${keyFor("notes")} / ${keyFor("ledger")}: change power · ${keyFor("company")}: look · ${keyFor("sing")}: speed · ${keyFor("cancel")}: leave`;
-    this.bottom.x = (W - this.bottom.width) / 2; this.bottom.y = H - this.bottom.height - 8;
+    this.top.x = (W - this.top.width) / 2; this.top.y = H * 0.05;
+    this.bottom.text = `${this.look || `${pw.name}: ${pw.tip}`}\n${["raise", "dig", "rain", "seeds"].includes(pw.id) ? `Hold ${keyFor("confirm")}: keep using` : `${keyFor("confirm")}: use`} · ${keyFor("notes")} / ${keyFor("ledger")}: change power · ${keyFor("company")}: look · ${keyFor("sing")}: speed · ${keyFor("cancel")}: leave`;
+    this.bottom.x = (W - this.bottom.width) / 2; this.bottom.y = H * 0.95 - this.bottom.height;
     this.banner.x = (W - this.banner.width) / 2; this.banner.y = oy + 10;
     if (this.intro) {
       g2.rect(0, 0, W, H).fill({ color: 0x000000, alpha: 0.65 });
-      this.banner.text = `The Island Maker\n\nShape a tiny island with the Old Light. Rain, rivers, plants${this.powers.some((q) => q.id === "life") ? " and life" : ""} follow the real rules of nature.\n\n${keyFor("confirm")} to begin`;
+      this.banner.text = `The Island Maker\n\nShape a tiny island with the Old Light. Rain, rivers, plants${this.powers.some((q) => q.id === "life") ? " and life" : ""} follow the real rules of nature.\n\nCan you turn bare rock into a forest? Raise some land, add rain, then sow seeds.\n\n${keyFor("confirm")} to begin    ${keyFor("cancel")} to leave`;
       this.banner.x = (W - this.banner.width) / 2; this.banner.y = (H - this.banner.height) / 2;
     }
   }

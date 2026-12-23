@@ -89,6 +89,8 @@ import { NAMED, keepsake } from "../gear/weapons";
 import { settings } from "../core/settings";
 import { CutsceneScene } from "../cutscene/cutsceneScene";
 import { CUTSCENES } from "../cutscene/scenes";
+import { MADE } from "../cutscene/moments";
+import { ENDING } from "../cutscene/ending";
 import { newTerm } from "../story/terms";
 import { safe } from "../ui/safe";
 import { NotesPanel } from "../ui/notesPanel";
@@ -195,6 +197,7 @@ export class ExploreScene implements Scene, StoryHost {
   private company = new CompanyPanel();
   private notes = new NotesPanel();
   private menu = new GameMenu();
+  private cardDue = false;
   private base = new BasePanel();
   private shop = new ShopPanel();
   private ring = new TourneyPanel();
@@ -341,7 +344,7 @@ export class ExploreScene implements Scene, StoryHost {
     else if (this.flags.ended === "act1") { this.flags.ended = false; this.runner.run([{ run: "act2Start" }]); } // a save made where Act I used to end
     else if (this.flags.ended === "act2") { this.flags.ended = false; this.runner.run([{ run: "act3Start" }]); } // ...or where Act II did
     else if (this.flags.ended === "act3") { this.flags.ended = false; this.runner.run([{ run: "act4Start" }]); } // ...or where Act III did
-    else if (this.flags.ended) this.end(String(this.flags.ended)); else this.save("auto");
+    else if (this.flags.ended) this.cardDue = true; /* the last card waits until the title screen has gone */ else this.save("auto");
   }
 
   private beginStory(): void {
@@ -417,11 +420,13 @@ export class ExploreScene implements Scene, StoryHost {
       this.refresh();
     }).catch(() => { clearTimeout(giveUp); if (this.painted !== place) return; this.painted = null; if (again < 2) { setTimeout(() => { if (!this.painted && this.map.file.id === id) this.setPainted(id, again + 1); }, 400); return; } this.world.renderable = true; }); // a picture that failed gets another try before the old tiles are shown
   }
+  private figLook = new WeakMap<Sprite, string>();
   private dropFig(sp: Sprite): void { const f = this.figs.get(sp); if (f) { f.view.destroy({ children: true }); this.figs.delete(sp); } }
   private clearFigs(): void { for (const [sp, f] of this.figs) { f.view.destroy({ children: true }); sp.renderable = true; } this.figs.clear(); }
   /** The painted figure for a pixel sprite, made on first use; null if this look has no painting here. */
   private figFor(sprite: Sprite, look: string, grey = false): PaintFig | null {
     if (!this.painted?.ready) return null;
+    if ((this.figLook.get(sprite) ?? look) !== look) this.dropFig(sprite); this.figLook.set(sprite, look); // Lee and Charlee swap places without leaving the map
     let f = this.figs.get(sprite);
     if (!f) { const made = this.painted.figure(look, grey); if (!made) return null; f = made; this.figs.set(sprite, f); this.people.addChild(f.view); }
     sprite.renderable = false; return f;
@@ -627,6 +632,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.screen = { w, h };
     this.zoom = this.zoomFor(w, h);
     this.world.scale.set(this.zoom);
+    this.held?.sc.resize(w, h);
     this.atmos.resize(w, h);
     this.w3?.resize(w, h);
     this.dialog.resize(w, h); this.joins.resize(w, h);
@@ -685,9 +691,10 @@ export class ExploreScene implements Scene, StoryHost {
     const t = newTerm(text, (id) => !!this.flags[`learned.${id}`]);
     if (t) { this.flags[`learned.${t.id}`] = true; if (GODLEE) this.toast(`New field note: ${t.name}`); }
     else if (GODLEE) { const c = newCaps(this.flags); if (c.length) this.toast(`New cap: ${c.map((x) => x.name).join(", ")}!`); }
+    this.heldLine();
     this.dialog.show({ who, name, text });
   }
-  choose(prompt: string, options: { label: string; hint?: string }[], done: (i: number) => void): void { this.choiceDone = done; this.dialog.choose({ who: "narrator", name: "", text: prompt }, options); }
+  choose(prompt: string, options: { label: string; hint?: string }[], done: (i: number) => void): void { this.heldLine(); this.choiceDone = done; this.dialog.choose({ who: "narrator", name: "", text: prompt }, options); }
   /** Plays a cut scene over the world (unless they're switched off, or automated tests are driving without ?cut). */
   minigame(id: string, done: () => void): void {
     if (id === "island") {
@@ -737,15 +744,25 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   cutscene(id: string, done: () => void): void {
-    const def = CUTSCENES[id];
+    const def = ENDING[id]?.(this.flags, Object.values(this.game.kith)) ?? MADE[id]?.(this.flags) ?? CUTSCENES[id];
     const off = !settings.get("cutscenes") || (navigator.webdriver && !location.search.includes("cut"));
     if (!def || off) { done(); return; }
     this.flags[`seen.cut.${id}`] = true;
-    const sc = new CutsceneScene(def, () => { if (this.game.scenes.top === sc) this.game.scenes.pop(); setTimeout(done, 0); });
+    const sc = new CutsceneScene(def, () => {
+      this.dropHeld(!!def.hold); // the next held picture uses the paintings this scene has just loaded
+      if (def.hold) { this.held = { sc: new CutsceneScene(def, () => undefined).asStill(this.game, sc.time), lines: def.hold }; this.hud.addChildAt(this.held.sc.view, this.hud.getChildIndex(this.dialog.view)); this.hud.addChild(this.toastLabel); this.held.sc.render(); }
+      if (this.game.scenes.top === sc) this.game.scenes.pop(); setTimeout(done, 0);
+    });
     this.game.scenes.push(sc);
   }
+  /** The last picture of a big moment, kept up behind the lines that tell it. */
+  private held: { sc: CutsceneScene; lines: number } | null = null;
+  private heldLine(): void { if (this.held) this.held.lines--; }
+  private dropHeld(keepPictures = false): void { const h = this.held; if (!h) return; this.held = null; h.sc.exit(keepPictures); h.sc.view.destroy({ children: true }); }
   fade(caption: string, done: () => void): void { this.fading = { t: 0, done }; this.caption.text = caption; }
-  goto(map: string, x: number, y: number, facing: Facing | undefined, done: () => void): void { this.load(map, x * TILE + 2, y * TILE - 2, facing); this.save("auto"); done(); }
+  goto(map: string, x: number, y: number, facing: Facing | undefined, done: () => void): void { this.dropHeld(); this.load(map, x * TILE + 2, y * TILE - 2, facing); this.save("auto");
+    // the next words wait for the place to be drawn, so none is said over a blank screen
+    const place = this.painted; let n = 0; const go = (): void => { if (!place || place.ready || this.painted !== place || ++n > 60) done(); else setTimeout(go, 50); }; go(); }
   sound(name: string): void { const f = (FUNNY as Record<string, (() => void) | undefined>)[name]; f?.(); }
 
   toast(t: string): void {
@@ -1134,15 +1151,15 @@ export class ExploreScene implements Scene, StoryHost {
     const how = f.glEndSeal ? "The Quiet Island" : f.glEndGrey ? "The Lonely Grey" : "A Spark to Start Again";
     const sc = Math.min(1, W / 1100, H / 680);
     const txt = (t: string, size: number, fill: string, y: number, bold = false, x = W * 0.36): Text => { const o = new Text({ text: t, style: { fontFamily: "Georgia, serif", fontSize: size, fontWeight: bold ? "bold" : "normal", fill, align: "center", wordWrap: true, wordWrapWidth: W * 0.6, lineHeight: size * 1.35, stroke: bold ? { color: 0x3a2208, width: 6 } : undefined, dropShadow: bold ? { color: 0, distance: 3, blur: 6, alpha: 0.7 } : undefined } }); o.anchor.set(0.5, 0); o.scale.set(sc); o.x = x; o.y = y; c.addChild(o); return o; };
-    const pic = new Sprite(); pic.anchor.set(0.5, 1); pic.x = W * 0.8; pic.y = H * 0.96; c.addChild(pic);
-    Assets.load<Texture>("battle/glgod.webp").then((tx) => { if (pic.destroyed) return; pic.texture = tx; const k = (H * 0.8) / tx.height; pic.scale.set(k); }).catch(() => undefined);
+    const pic = new Sprite(); pic.anchor.set(0.5, 1); pic.x = W * 0.8; pic.y = H * 0.9; c.addChild(pic);
+    Assets.load<Texture>("battle/glgod.webp").then((tx) => { if (pic.destroyed) return; pic.texture = tx; const k = (H * 0.76) / tx.height; pic.scale.set(k); }).catch(() => undefined);
     let y = H * 0.07;
-    y += txt("GOD LEE", 84, "#ffd451", y, true).height + 6 * sc;
+    y += txt("GOD LEE", 76, "#ffd451", y, true).height + 6 * sc;
     y += txt(how, 30, "#ffe9a8", y, true).height + 22 * sc;
-    y += txt("Haloria is bright again, and the lanterns of Puddlebrook are lit.\n\nThe end.", 20, "#f3ead6", y).height + 26 * sc;
+    y += txt("Haloria is bright again, and the lanterns of Puddlebrook are lit.", 20, "#f3ead6", y).height + 26 * sc;
     y += txt("Made for Lee, with love from Uncle Mathew.", 22, "#ffd9a0", y).height + 22 * sc;
-    y += txt("With the voices of Lee, Orla, Daddy, Jude, Grandad, Granny and Amy.\nBaby sounds: reinsamba (CC BY 3.0), Litlok (CC BY-SA 4.0) and stephan, from Wikimedia Commons.", 13, "#cfc3a8", y).height + 22 * sc;
-    txt(say(`Press ${keyFor("confirm")} to keep exploring Haloria`, "Tap to keep exploring Haloria") + "\n(New Game is on the title screen.)", 16, "#ffffff", y);
+    y += txt("With the voices of Lee, Orla, Daddy, Jude, Grandad, Granny and Amy.\nBaby sounds: reinsamba (CC BY 3.0), Litlok (CC BY-SA 4.0) and stephan, from Wikimedia Commons.", 16, "#efe6d0", y).height + 20 * sc;
+    txt(say(`Press ${keyFor("confirm")} to keep exploring Haloria`, "Tap to keep exploring Haloria") .toUpperCase(), 24, "#ffd451", y, true);
     this.cover.alpha = 0.94; this.ended = c; this.hud.addChild(c); this.objective.visible = false;
     this.cover.eventMode = "static"; this.cover.once("pointertap", () => { if (this.ended) this.carryOn(); });
   }
@@ -1168,6 +1185,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** Puts a battle over the map; on a win, records it, shares out experience, and continues the story. */
   startBattle(which: string | BattleDef, onWin?: () => void, onLose?: () => void): void {
+    this.dropHeld();
     const spot = this.painted?.def.fight, whole = this.painted?.photo;
     if (GODLEE && spot && this.painted?.ready && whole) { // in a city: a close view of open ground, not a slice of rooftops (paintBattleBg shows .42 of the width it's given)
       const d = this.painted.def, a = d.apron ?? 0, k = whole.w / (d.space[0] + 2 * a), w = 11 * k, h = (w * 9) / 16, c = document.createElement("canvas"); c.width = Math.round(w); c.height = Math.round(h);
@@ -1483,7 +1501,7 @@ export class ExploreScene implements Scene, StoryHost {
     const s = this.pet, spr = s.spr;
     if (spr.parent !== this.people) this.people.addChild(spr);
     const hp = (this.figs.get(this.player.sprite) as PaintFig | undefined)?.hpx ?? 24, h = (hp * (paintedHeight(fig) ?? 28)) / 54;
-    const back: [number, number] = facing === "left" ? [16, 2] : facing === "right" ? [-16, 2] : facing === "up" ? [13, 7] : [-15, -3];
+    const back: [number, number] = facing === "left" ? [30, -3] : facing === "right" ? [-30, -3] : facing === "up" ? [13, 7] : [-15, -3];
     const a = Math.min(1, dt * 5); s.x += (px + back[0] - s.x) * a; s.y += (py + back[1] - s.y) * a; s.t += dt;
     if (facing === "left") s.dir = -1; else if (facing === "right") s.dir = 1;
     const sc = h / img.height; spr.scale.set(sc * s.dir * (paintedLeft(fig) ? -1 : 1), sc);
@@ -1781,14 +1799,18 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.flags.opened && this.flags.stage === this.story.start.stage && this.story.scripts.opening && !this.runner.busy) { this.flags.opened = true; this.runner.run([{ run: "opening" }]); }
     const inp = this.game.input;
     if (this.map.file.world) { const k = this.accessKey(); if (k !== this.openKey) { this.openKey = k; this.drawFog(); } }
-    if (this.toastTime > 0) { this.toastTime -= dt; this.toastLabel.y = Math.max(56, this.objective.visible && this.objective.text ? this.objective.y + this.objective.height + 12 : 56); if (this.toastTime <= 0) this.toastLabel.text = ""; }
+    if (this.held) this.toastLabel.visible = false; // small notices wait until the big picture has gone
+    else if (this.toastTime > 0) { this.toastLabel.visible = true; this.toastTime -= dt; this.toastLabel.y = Math.max(56, this.objective.visible && this.objective.text ? this.objective.y + this.objective.height + 12 : 56); if (this.toastTime <= 0) this.toastLabel.text = ""; }
     if (this.bannerTime > 0) { this.bannerTime -= dt; this.banner.alpha = Math.min(1, this.bannerTime / 0.6); if (this.bannerTime <= 0) this.banner.text = ""; }
     this.drawNeedle(); this.drawPaws();
+    if (this.held) { const v = this.held.sc.view; if (this.held.lines < 0) v.alpha -= dt * 2.5; if ((this.runner.busy || this.dialog.open) && v.alpha > 0) this.held.sc.idle(dt); else this.dropHeld(); }
     this.player.moving = false;
     if (this.fading) {
       const f = this.fading; f.t += dt;
+      if (f.t > 0.9 && f.t < 1.8 && inp.wasPressed("confirm")) f.t = 1.8; // hurried on
       const a = f.t < 0.5 ? f.t / 0.5 : f.t < 2.0 ? 1 : Math.max(0, 1 - (f.t - 2.0) / 0.5);
       this.cover.alpha = a; this.caption.alpha = f.t < 0.6 ? 0 : f.t < 1.9 ? Math.min(1, (f.t - 0.6) / 0.3) : Math.max(0, 1 - (f.t - 1.9) / 0.3);
+      if (f.t >= 0.5) this.dropHeld();
       if (f.t >= 1.8 && f.done) { const d = f.done; f.done = null; d(); }
       if (f.t >= 2.5) { this.fading = null; this.cover.alpha = 0; this.caption.alpha = 0; }
       return;
@@ -1812,6 +1834,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.base.open) { if (!this.base.update(inp)) this.settle = true; return; }
     if (this.shop.open) { if (!this.shop.update(inp)) this.settle = true; return; }
     if (this.ring.open) { if (!this.ring.update(inp)) this.settle = true; return; }
+    if (this.cardDue) { this.cardDue = false; this.end(String(this.flags.ended)); return; }
     if (this.ended) { if (inp.wasPressed("confirm")) this.carryOn(); return; }
     if (this.dialog.open) {
       this.dialog.update(dt);
@@ -2004,7 +2027,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.guideButton.x = this.menuButton.x - this.guideButtonBg.width - 14; this.guideButton.y = this.screen.h - this.guideButtonBg.height - this.edge.y - 2;
     }
     this.guideButton.visible = this.game.scenes.top === this && !this.menu.open && !this.ended && !this.dialog.open && !this.pageUp;
-    this.menuButton.visible = !this.dialog.open && !this.pageUp;
+    this.menuButton.visible = !this.dialog.open && !this.pageUp && !this.ended;
     const gp = unread ? 0.5 + 0.5 * Math.sin(this.game.playSeconds * 4) : 0;
     this.guideButtonBg.tint = unread ? (gp > 0.5 ? 0xffffff : 0xffe0a0) : 0xffffff; this.guideButton.alpha = unread ? 1 : 0.85;
     const lc = this.ledgerCell();

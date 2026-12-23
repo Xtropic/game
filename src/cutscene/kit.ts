@@ -26,9 +26,11 @@ export function stars(g: G, n: number, t: number, alpha = 1, maxY = 110): void {
     const r = rnd(i, 5) > 0.93 ? 0.7 : 0.35; g.fillRect(x, y, r, r);
   }
 }
+/** The same colour, see-through: a glow that fades to clear black leaves a dirty ring on a bright sky. */
+const clear = (col: string): string => col.replace(/^(rgba\([^)]*,)[^,)]*\)$/, "$10)");
 /** A sun or moon with a soft halo. */
 export function orb(g: G, x: number, y: number, r: number, core: string, halo: string, haloR = r * 6): void {
-  const h = g.createRadialGradient(x, y, r * 0.5, x, y, haloR); h.addColorStop(0, halo); h.addColorStop(1, "rgba(0,0,0,0)");
+  const h = g.createRadialGradient(x, y, r * 0.5, x, y, haloR); h.addColorStop(0, halo); h.addColorStop(1, clear(halo));
   g.fillStyle = h; g.fillRect(x - haloR, y - haloR, haloR * 2, haloR * 2);
   g.fillStyle = core; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
 }
@@ -57,9 +59,9 @@ function cloudStrip(lit: string, shade: string): HTMLCanvasElement {
   const c = cv.getContext("2d")!, im = c.createImageData(W, H), L = rgb(lit), S = rgb(shade);
   const fbm = (x: number, y: number) => { let a = 0, amp = 0.55, f = 1; for (let o = 0; o < 4; o++) { a += vnoise(x * f, y * f, 16 * f) * amp; amp *= 0.5; f *= 2; } return a; };
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const nx = (x / W) * 16, ny = (y / H) * 3, n = fbm(nx, ny), up = fbm(nx, ny - 0.12);
+    const nx = (x / W) * 16, ny = (y / H) * 3, j = Math.max(0, (x / W - 0.85) / 0.15), at = (v: number) => (j ? fbm(nx, v) * (1 - j) + fbm(nx - 16, v) * j : fbm(nx, v)), n = at(ny), up = at(ny - 0.12); // the end runs into the start, so the strip repeats with no join
     const edge = n - 0.36 - (1 - y / H) * 0.22; // thinner toward the top: the billows' tops
-    const a = Math.max(0, Math.min(1, edge * 6)), light = Math.max(0, Math.min(1, 0.55 + (n - up) * 5 + (1 - y / H) * 0.3));
+    const a = Math.max(0, Math.min(1, (edge - Math.max(0, 0.3 - y / H, y / H - 0.7) * 1.1) * 6)), light = Math.max(0, Math.min(1, 0.55 + (n - up) * 5 + (1 - y / H) * 0.3));
     const p = (y * W + x) * 4;
     im.data[p] = S[0] + (L[0] - S[0]) * light; im.data[p + 1] = S[1] + (L[1] - S[1]) * light; im.data[p + 2] = S[2] + (L[2] - S[2]) * light; im.data[p + 3] = a * 255;
   }
@@ -86,11 +88,11 @@ export function haze(g: G, y: number, h: number, col: string): void {
   const gr = g.createLinearGradient(0, y - h, 0, y + h); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.5, col); gr.addColorStop(1, "rgba(0,0,0,0)");
   g.fillStyle = gr; g.fillRect(-200, y - h, VW + 400, h * 2);
 }
-/** Shafts of light fanning out from a point (low sun through cloud). */
+/** Shafts of light fanning out from a point (low sun through cloud), or all the way round it when there are more than nine. */
 export function rays(g: G, x: number, y: number, t: number, col: string, n = 9, len = 260): void {
   g.save(); g.globalCompositeOperation = "lighter";
   for (let i = 0; i < n; i++) {
-    const a = Math.PI * (0.55 + (i / n) * 0.9) + Math.sin(t * 0.3 + i) * 0.02, w = 0.03 + rnd(i, 4) * 0.05;
+    const a = Math.PI * (n > 9 ? (i / n) * 2 : 0.55 + (i / n) * 0.9) + Math.sin(t * 0.3 + i) * 0.02, w = 0.03 + rnd(i, 4) * 0.05;
     const gr = g.createRadialGradient(x, y, 0, x, y, len); gr.addColorStop(0, col); gr.addColorStop(1, "rgba(0,0,0,0)");
     g.globalAlpha = 0.25 + 0.2 * Math.sin(t * 0.6 + i * 1.7);
     g.fillStyle = gr; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a - w) * len, y + Math.sin(a - w) * len); g.lineTo(x + Math.cos(a + w) * len, y + Math.sin(a + w) * len); g.fill();
@@ -150,7 +152,7 @@ export function houses(g: G, list: House[], t: number, wall: string, roof: strin
   }
 }
 export function glow(g: G, x: number, y: number, r: number, col: string): void {
-  const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, "rgba(0,0,0,0)");
+  const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, clear(col));
   g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
 }
 

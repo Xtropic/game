@@ -1,7 +1,7 @@
 # Voices still to record
 
 Made by `tools/godlee/vochanges.py 25bef7d2`: lines added or changed since the voices were recorded from `25bef7d2`.
-36 to record, 0 no longer used, 1907 in all.
+36 to record, 1 no longer used, 1906 in all.
 
 ## To record
 
@@ -44,4 +44,4 @@ Made by `tools/godlee/vochanges.py 25bef7d2`: lines added or changed since the v
 
 ## No longer used
 
-Nothing.
+- narrator: Charlee lifts one enormous floppy ear, then the other, and thumps his tail on the floor.

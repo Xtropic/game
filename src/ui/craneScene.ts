@@ -48,6 +48,7 @@ export class CraneScene extends MiniScene {
   private won(): void { this.phase = "won"; this.over = 0; sfx.win(); }
 
   private draw(): void {
+    this.dimAll(0); // the plates behind the words are drawn afresh each frame
     const { W, H } = this, g = this.g.clear(), u = Math.min(W / 16, H / 9), L = LIFTS[this.n], ink = 0x2a1a12;
     // evening over the gorge, the far cliffs, the yard
     for (let i = 0; i < 12; i++) g.rect(0, (H * 0.8 * i) / 12, W, H * 0.8 / 12 + 1).fill([0x4a6a8c, 0x54769a, 0x6284a4, 0x7492ac, 0x889fb2, 0x9cacb6, 0xb0b8b6, 0xc6c2b2, 0xd8caaa, 0xe4cea0, 0xead09a, 0xeed298][i]);
@@ -82,8 +83,8 @@ export class CraneScene extends MiniScene {
     for (const [v0, v1, c] of [[-1, -green, 0xd8604a], [-green, green, 0x5aa84c], [green, 1, 0xd8604a]] as const) g.moveTo(dx + Math.cos(ang(v0)) * R * 0.8, dy + Math.sin(ang(v0)) * R * 0.8).arc(dx, dy, R * 0.8, ang(v0), ang(v1)).stroke({ color: c, width: R * 0.24 });
     g.moveTo(dx, dy).lineTo(dx + Math.cos(ang(this.tilt)) * R * 0.86, dy + Math.sin(ang(this.tilt)) * R * 0.86).stroke({ color: 0x2a2a30, width: 6 }); g.circle(dx, dy, 7).fill(0x2a2a30);
     const lr = `${keyFor("left")} / ${keyFor("right")}: slide the iron weight`;
-    if (this.phase === "intro") { g.rect(0, 0, W, H).fill({ color: 0, alpha: 0.62 }); this.hud.text = `BIG MARIGOLD\n\nA crane is a see-saw. The load pulls her nose down. The iron weight pulls her back up. The further along the arm a thing is, the harder it pulls.\n\n${this.press()} to start · ${keyFor("cancel")} to leave`; this.foot.text = ""; this.place(); this.hud.y = H * 0.24; return; }
-    this.foot.text = L.from !== L.to && this.high >= 1 ? `${lr}   ·   ${keyFor("up")} / ${keyFor("down")}: send the wheel out, or bring it back` : `${lr}   ·   ${keyFor("cancel")}: leave`;
+    if (this.phase === "intro") { g.rect(0, 0, W, H).fill({ color: 0, alpha: 0.62 }); this.hud.text = `BIG MARIGOLD\n\nA crane is a see-saw. The load pulls her nose down. The iron weight pulls her back up. The further along the arm a thing is, the harder it pulls.\n\n${this.press()} to start · ${keyFor("cancel")} to leave`; this.foot.text = ""; this.place(); this.hud.y = H * 0.24; this.dimAll(0); this.plate(this.hud); return; }
+    this.foot.text = this.phase === "won" ? "" : L.from !== L.to && this.high >= 1 ? `${lr}   ·   ${keyFor("up")} / ${keyFor("down")}: send the wheel out, or bring it back` : `${lr}   ·   ${keyFor("cancel")}: leave`;
     this.hud.text = this.phase === "won" ? `${["Up she goes! That's the way.", "Twice the load, so twice as far back. You've GOT it!", "Down the shaft, as smooth as butter! The whole Yard is cheering."][this.n]}\n${this.press()}` : this.oops > 0 ? "Whoa! Down we come. No harm done. When the wheel goes out a bit, the weight goes back a bit." : `Hob: ${L.say}`;
     this.place();
   }

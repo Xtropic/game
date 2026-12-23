@@ -109,7 +109,7 @@ export class WhyGame {
   /** Chains answered all five right. */
   perfect: Chain[] = [];
   private chainOk = true;
-  constructor(private rng: Rng, count = 2) {
+  constructor(private rng: Rng, count = 1) {
     const pool = [...CHAINS]; this.chains = [];
     while (this.chains.length < count && pool.length) this.chains.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);
     this.deal();
@@ -131,8 +131,8 @@ export class WhyGame {
     this.deal();
     return ok;
   }
-  /** Out of ten: under 6 Rookie, 6 Pro, 8 Expert, all 10 Master; all 10 with every answer inside 10 seconds Legend. */
-  rank(): number { const r = this.right, all = this.total; if (r === all && all >= 10) return this.slowest <= 10 ? 5 : 4; return r >= 8 ? 3 : r >= 6 ? 2 : 1; }
+  /** Out of five: under 3 Rookie, 3 Pro, 4 Expert, all 5 Master; all 5 with every answer inside 10 seconds Legend. */
+  rank(): number { const r = this.right; return r >= 5 ? (this.slowest <= 10 ? 5 : 4) : r === 4 ? 3 : r === 3 ? 2 : 1; }
 }
 
 // ---------------------------------------------------------------- Light Bender

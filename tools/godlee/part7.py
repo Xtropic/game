@@ -16,7 +16,7 @@ def add(G):
     cast.update({"hask": "Captain Hask"})
     objectives.update({
         "g70": "Visiting day! Show everyone round: Jude, Daddy and Orla.",
-        "g72": "The Armada! Get to Loughlan's pram.",
+        "g72": "The Armada! Get to Loughlan's pram.", "g72?glRaidOver": "",
         "g79": "",
     })
     goals.update({"g70": {LH + "?!glWhyChain": [20, 11], LH + "?!glDadTour": [18, 12], LH: [9, 8]}, "g72": {LH: [10, 9]}})
@@ -148,11 +148,12 @@ def add(G):
         ]),
     ]
     S["afterRaid"] = [
+        sett(glRaidOver=True),
         mood("tender"),
         n("The troopers tumble back down the cliff, singed and shouting. Lee scoops up Loughlan, pram and all, and carries him into the tower."),
         n("Loughlan is still laughing. He hasn't stopped the whole time."),
         fade("The lamp room."),
-        goto(LAMP, 6, 7, "up"),
+        goto(LAMP, 6, 6, "up"),
         n("Everyone is packed into the lamp room: the family, Nan, the council. Daddy is holding the deckchair like a shield. Jude is under the round table."),
         run("stair"),
     ]
@@ -162,6 +163,7 @@ def add(G):
         mood("skarra"),
         n("Behind the map shelves, a panel in the floor creaks. Then it lifts. A secret stair, winding down into the rock. Nobody knew it was there."),
         say("nan", "The old stair. Only my journal knew about that..."),
+        sett(glStairKade=True, glStairSkarra=True),
         n("Up the stair, slowly, comes Kade. Behind him, tall and grey and silent, comes Commander Skarra."),
         n("Kade's face is wet."),
         say("kade", "They've got Pip. They've had her since the Grand Clash. She was never at our aunt's. I'm so sorry. I'm so sorry, Lee."),
@@ -175,15 +177,17 @@ def add(G):
                    n("Lee kneels and puts his forehead against Charlee's. Charlee whines and pushes against him."),
                    say(LEE, "Stay, boy. Look after them. You're the best boy in the whole world."),
                    n("Then Lee follows Kade down the secret stair, and Skarra follows him. Charlee howls."),
-                   sett(glWentWithKade=True),
+                   sett(glWentWithKade=True, glStairKade=False, glStairSkarra=False),
+                   {"alone": True}, {"hero": "ash"},  # Lee has gone: from here the player is Charlee
                ]),
                opt("Refuse", [
                    say(LEE, "No. I'm not going anywhere with you."),
                    n("Skarra moves faster than anyone has ever seen anyone move. She grabs Charlee by the scruff, star-stone still in his mouth, and is down the stair before Lee can blink."),
+                   sett(glStairSkarra=False), {"alone": True},
                    say("kade", "Lee, I'm sorry! She'll give him back when you give up the Light yourself! That's what they said! I'm SORRY!"),
+                   sett(glStairKade=False),
                    n("Kade runs down after her. Charlee's barking gets fainter, and fainter, and stops."),
                    sett(glRefusedKade=True),
-                   {"alone": True},
                ])),
         run("greyLighthouse"),
     ]
@@ -191,7 +195,7 @@ def add(G):
         mood("menace"),
         n("From the lamp room window, everyone watches the grey ship pull away from the cliff. And through one round window of the ship, for a moment, there is a face."),
         n("A small girl. Grey from head to toe, in a yellow coat. Waving."),
-        say(LEE, "Pip."),
+        iff({"flag": "glWentWithKade"}, [], [say(LEE, "Pip.")]),
         n("Then the ship's needle swings round and points at the lighthouse. The great lamp flickers, and dims, and goes out. Grey creeps up the walls, over the floor, over the round table."),
         iff({"flag": "glWentWithKade"}, [
             n("On the deck of the ship, Kade grabs Skarra's arm. \"You PROMISED!\" Skarra shakes him off without a word."),
@@ -226,7 +230,10 @@ def add(G):
         actor("dad-lh", LH, 18, 12, "dad", [run("dadVisit")], {"stage": "g70"}),
         actor("mum-lh", LH, 9, 8, "mum", [run("orlaVisit")], {"stage": "g70"}),
         actor("pram-lh", LH, 10, 8, "loughlan", [say("loughlan", "Ba!")], {"stage": "g70"}, "Loughlan"),
-        actor("pram-raid", LH, 10, 8, "loughlan", [run("pram")], {"stage": "g72"}, "Loughlan"),
+        actor("raid1", LH, 11, 8, "scout", [run("pram")], {"stage": "g72", "not": "glRaidOver"}, "A grey trooper"), actor("raid2", LH, 12, 7, "scout", [run("pram")], {"stage": "g72", "not": "glRaidOver"}, "A grey trooper"),
+        actor("pram-raid", LH, 10, 8, "loughlan", [run("pram")], {"stage": "g72", "not": "glRaidOver"}, "Loughlan"),
+        *[actor(f"lamp-{who}", LAMP, x, y, look, [], {"stage": "g72", "flag": "glRaidOver"}, name) for who, x, y, look, name in (("nan", 3, 6, "nan", "Nan Tilly"), ("mum", 11, 4, "mum", "Orla"), ("dad", 9, 6, "dad", "Daddy"), ("jude", 9, 4, "jude", "Jude"), ("pram", 11, 5, "loughlan", "Loughlan"))],
+        actor("lamp-kade", LAMP, 3, 3, "kade", [], {"stage": "g72", "flag": "glStairKade"}, "Kade"), actor("lamp-skarra", LAMP, 2, 2, "skarra", [], {"stage": "g72", "flag": "glStairSkarra"}, "Commander Skarra"),
     ])
     zones.extend([
         {"map": LH, "area": [9, 9, 11, 9], "when": {"stage": "g72"}, "do": [run("pram")]},

@@ -815,6 +815,7 @@
   "g69": "",
   "g70": "Visiting day! Show everyone round: Jude, Daddy and Orla.",
   "g72": "The Armada! Get to Loughlan's pram.",
+  "g72?glRaidOver": "",
   "g79": "",
   "g80": "Set off east (the cliff path, east edge).",
   "g81": "Follow the trail east.",
@@ -3609,7 +3610,8 @@
      "g1",
      "g2",
      "g3",
-     "g9"
+     "g9",
+     "g10"
     ]
    }
   },
@@ -3630,7 +3632,8 @@
      "g2",
      "g3",
      "g8",
-     "g9"
+     "g9",
+     "g10"
     ]
    }
   },
@@ -3667,7 +3670,8 @@
    "when": {
     "stage": [
      "g8",
-     "g9"
+     "g9",
+     "g10"
     ]
    }
   },
@@ -3705,9 +3709,62 @@
      "g2",
      "g3",
      "g8",
-     "g9"
+     "g9",
+     "g10"
     ]
    }
+  },
+  {
+   "id": "scout0",
+   "map": "gl-puddlebrook",
+   "x": 18,
+   "y": 10,
+   "look": "scout",
+   "talk": [],
+   "when": {
+    "stage": "g10",
+    "flag": "glScoutsDown"
+   },
+   "name": "Grey scout"
+  },
+  {
+   "id": "scout1",
+   "map": "gl-puddlebrook",
+   "x": 20,
+   "y": 11,
+   "look": "scout",
+   "talk": [],
+   "when": {
+    "stage": "g10",
+    "flag": "glScoutsDown"
+   },
+   "name": "Grey scout"
+  },
+  {
+   "id": "scout2",
+   "map": "gl-puddlebrook",
+   "x": 14,
+   "y": 10,
+   "look": "scout",
+   "talk": [],
+   "when": {
+    "stage": "g10",
+    "flag": "glScoutsDown"
+   },
+   "name": "Grey scout"
+  },
+  {
+   "id": "skarra-square",
+   "map": "gl-puddlebrook",
+   "x": 18,
+   "y": 12,
+   "look": "skarra",
+   "talk": [],
+   "when": {
+    "stage": "g10",
+    "flag": "glSkarraDown"
+   },
+   "name": "Commander Skarra"
   },
   {
    "id": "pottle",
@@ -7150,6 +7207,40 @@
    "name": "Loughlan"
   },
   {
+   "id": "raid1",
+   "map": "gl-lighthouse",
+   "x": 11,
+   "y": 8,
+   "look": "scout",
+   "talk": [
+    {
+     "run": "pram"
+    }
+   ],
+   "when": {
+    "stage": "g72",
+    "not": "glRaidOver"
+   },
+   "name": "A grey trooper"
+  },
+  {
+   "id": "raid2",
+   "map": "gl-lighthouse",
+   "x": 12,
+   "y": 7,
+   "look": "scout",
+   "talk": [
+    {
+     "run": "pram"
+    }
+   ],
+   "when": {
+    "stage": "g72",
+    "not": "glRaidOver"
+   },
+   "name": "A grey trooper"
+  },
+  {
    "id": "pram-raid",
    "map": "gl-lighthouse",
    "x": 10,
@@ -7161,9 +7252,101 @@
     }
    ],
    "when": {
-    "stage": "g72"
+    "stage": "g72",
+    "not": "glRaidOver"
    },
    "name": "Loughlan"
+  },
+  {
+   "id": "lamp-nan",
+   "map": "gl-lamproom",
+   "x": 3,
+   "y": 6,
+   "look": "nan",
+   "talk": [],
+   "when": {
+    "stage": "g72",
+    "flag": "glRaidOver"
+   },
+   "name": "Nan Tilly"
+  },
+  {
+   "id": "lamp-mum",
+   "map": "gl-lamproom",
+   "x": 11,
+   "y": 4,
+   "look": "mum",
+   "talk": [],
+   "when": {
+    "stage": "g72",
+    "flag": "glRaidOver"
+   },
+   "name": "Orla"
+  },
+  {
+   "id": "lamp-dad",
+   "map": "gl-lamproom",
+   "x": 9,
+   "y": 6,
+   "look": "dad",
+   "talk": [],
+   "when": {
+    "stage": "g72",
+    "flag": "glRaidOver"
+   },
+   "name": "Daddy"
+  },
+  {
+   "id": "lamp-jude",
+   "map": "gl-lamproom",
+   "x": 9,
+   "y": 4,
+   "look": "jude",
+   "talk": [],
+   "when": {
+    "stage": "g72",
+    "flag": "glRaidOver"
+   },
+   "name": "Jude"
+  },
+  {
+   "id": "lamp-pram",
+   "map": "gl-lamproom",
+   "x": 11,
+   "y": 5,
+   "look": "loughlan",
+   "talk": [],
+   "when": {
+    "stage": "g72",
+    "flag": "glRaidOver"
+   },
+   "name": "Loughlan"
+  },
+  {
+   "id": "lamp-kade",
+   "map": "gl-lamproom",
+   "x": 3,
+   "y": 3,
+   "look": "kade",
+   "talk": [],
+   "when": {
+    "stage": "g72",
+    "flag": "glStairKade"
+   },
+   "name": "Kade"
+  },
+  {
+   "id": "lamp-skarra",
+   "map": "gl-lamproom",
+   "x": 2,
+   "y": 2,
+   "look": "skarra",
+   "talk": [],
+   "when": {
+    "stage": "g72",
+    "flag": "glStairSkarra"
+   },
+   "name": "Commander Skarra"
   },
   {
    "id": "rootwarden",
@@ -7200,6 +7383,58 @@
     "not": "glWallGuard"
    },
    "name": "A slab guardian"
+  },
+  {
+   "id": "cage-boy",
+   "map": "gl-doors",
+   "x": 19,
+   "y": 4,
+   "look": "rhea",
+   "talk": [],
+   "when": {
+    "stage": "g91",
+    "flag": "glCageBoy"
+   },
+   "name": "Lee"
+  },
+  {
+   "id": "cage-dog",
+   "map": "gl-doors",
+   "x": 19,
+   "y": 4,
+   "look": "ash",
+   "talk": [],
+   "when": {
+    "stage": "g91",
+    "flag": "glCageDog"
+   },
+   "name": "Charlee"
+  },
+  {
+   "id": "cage-kade",
+   "map": "gl-doors",
+   "x": 16,
+   "y": 6,
+   "look": "kade",
+   "talk": [],
+   "when": {
+    "stage": "g91",
+    "flag": "glCageKade"
+   },
+   "name": "Kade"
+  },
+  {
+   "id": "cage-pip",
+   "map": "gl-doors",
+   "x": 17,
+   "y": 6,
+   "look": "pip",
+   "talk": [],
+   "when": {
+    "stage": "g91",
+    "flag": "glCagePip"
+   },
+   "name": "Pip"
   },
   {
    "id": "gloam-grey1",
@@ -7337,7 +7572,8 @@
     }
    ],
    "when": {
-    "stage": "g103"
+    "stage": "g103",
+    "not": "glUmbraxGone"
    },
    "name": "Lord Umbrax"
   },
@@ -97887,8 +98123,8 @@
   {
    "id": "q-fenwick-13",
    "map": "gl-lighthouse",
-   "x": 26,
-   "y": 11,
+   "x": 18,
+   "y": 9,
    "look": "rc-fenwick",
    "talk": [
     {
@@ -97920,8 +98156,8 @@
   {
    "id": "q-tam-14",
    "map": "gl-lighthouse",
-   "x": 13,
-   "y": 6,
+   "x": 27,
+   "y": 10,
    "look": "rc-tam",
    "talk": [
     {
@@ -126238,14 +126474,6 @@
     "text": "\"Last bolt... and... done. Charlee, look. The Lantern Launcher. It's finished.\""
    },
    {
-    "say": "",
-    "text": "Charlee lifts one enormous floppy ear, then the other, and thumps his tail on the floor."
-   },
-   {
-    "say": "ash",
-    "text": "\"Wuff.\""
-   },
-   {
     "say": "rhea",
     "text": "\"It throws a lantern higher than the bakery chimney. Probably. Unless it blows up. It won't blow up.\""
    },
@@ -127662,6 +127890,14 @@
   ],
   "greyShip": [
    {
+    "goto": {
+     "map": "gl-puddlebrook",
+     "x": 16,
+     "y": 12,
+     "facing": "right"
+    }
+   },
+   {
     "mood": "armada"
    },
    {
@@ -127683,6 +127919,11 @@
    {
     "say": "rhea",
     "text": "\"That's a compass needle. But it isn't pointing north. It's pointing at us.\""
+   },
+   {
+    "set": {
+     "glScoutsDown": true
+    }
    },
    {
     "say": "",
@@ -127774,6 +128015,11 @@
     "mood": "skarra"
    },
    {
+    "set": {
+     "glSkarraDown": true
+    }
+   },
+   {
     "say": "",
     "text": "A fourth figure drops from the ship and lands without a sound. Taller. A long grey coat, a silver mask pushed up on her forehead, and eyes that look bored by everything."
    },
@@ -127832,6 +128078,12 @@
    {
     "say": "",
     "text": "For a few seconds, Lee was something else: blazing gold, lifted right off his feet, his tweed cap shining like a halo."
+   },
+   {
+    "set": {
+     "glScoutsDown": false,
+     "glSkarraDown": false
+    }
    },
    {
     "say": "",
@@ -137910,6 +138162,11 @@
   ],
   "afterRaid": [
    {
+    "set": {
+     "glRaidOver": true
+    }
+   },
+   {
     "mood": "tender"
    },
    {
@@ -137927,7 +138184,7 @@
     "goto": {
      "map": "gl-lamproom",
      "x": 6,
-     "y": 7,
+     "y": 6,
      "facing": "up"
     }
    },
@@ -137950,6 +138207,12 @@
    {
     "say": "nan",
     "text": "\"The old stair. Only my journal knew about that...\""
+   },
+   {
+    "set": {
+     "glStairKade": true,
+     "glStairSkarra": true
+    }
    },
    {
     "say": "",
@@ -138003,8 +138266,16 @@
        },
        {
         "set": {
-         "glWentWithKade": true
+         "glWentWithKade": true,
+         "glStairKade": false,
+         "glStairSkarra": false
         }
+       },
+       {
+        "alone": true
+       },
+       {
+        "hero": "ash"
        }
       ]
      },
@@ -138020,8 +138291,21 @@
         "text": "Skarra moves faster than anyone has ever seen anyone move. She grabs Charlee by the scruff, star-stone still in his mouth, and is down the stair before Lee can blink."
        },
        {
+        "set": {
+         "glStairSkarra": false
+        }
+       },
+       {
+        "alone": true
+       },
+       {
         "say": "kade",
         "text": "\"Lee, I'm sorry! She'll give him back when you give up the Light yourself! That's what they said! I'm SORRY!\""
+       },
+       {
+        "set": {
+         "glStairKade": false
+        }
        },
        {
         "say": "",
@@ -138031,9 +138315,6 @@
         "set": {
          "glRefusedKade": true
         }
-       },
-       {
-        "alone": true
        }
       ]
      }
@@ -138056,8 +138337,16 @@
     "text": "A small girl. Grey from head to toe, in a yellow coat. Waving."
    },
    {
-    "say": "rhea",
-    "text": "\"Pip.\""
+    "if": {
+     "flag": "glWentWithKade"
+    },
+    "then": [],
+    "else": [
+     {
+      "say": "rhea",
+      "text": "\"Pip.\""
+     }
+    ]
    },
    {
     "say": "",
@@ -139250,6 +139539,11 @@
     },
     "then": [
      {
+      "set": {
+       "glCageBoy": true
+      }
+     },
+     {
       "say": "",
       "text": "Behind the door are cages. In the biggest one, curled up asleep with his flat cap over his face, is Lee."
      },
@@ -139262,10 +139556,21 @@
       "text": "\"Charlee? CHARLEE?\""
      },
      {
+      "set": {
+       "glCageBoy": false,
+       "glCageDog": true
+      }
+     },
+     {
       "hero": "rhea"
      }
     ],
     "else": [
+     {
+      "set": {
+       "glCageDog": true
+      }
+     },
      {
       "say": "",
       "text": "Behind the door are cages. In the biggest one, a golden dog lifts his head. He sees Lee. He stands up so fast he bangs his head on the bars, and doesn't care."
@@ -139275,6 +139580,11 @@
       "text": "\"Charlee!\""
      }
     ]
+   },
+   {
+    "set": {
+     "glCageKade": true
+    }
    },
    {
     "say": "",
@@ -139287,6 +139597,12 @@
    {
     "say": "",
     "text": "He unlocks the big cage. Lee and Charlee crash into each other in a heap on the floor. Lee holds on to him for a very long time. Charlee licks every bit of his face he can reach."
+   },
+   {
+    "set": {
+     "glCageDog": false,
+     "glCagePip": true
+    }
    },
    {
     "follow": [
@@ -139342,7 +139658,8 @@
        },
        {
         "set": {
-         "glForgaveKade": true
+         "glForgaveKade": true,
+         "glCageKade": false
         }
        },
        {
@@ -139374,7 +139691,8 @@
        },
        {
         "set": {
-         "glTurnedKade": true
+         "glTurnedKade": true,
+         "glCageKade": false
         }
        }
       ]
@@ -141227,7 +141545,8 @@
        },
        {
         "set": {
-         "glEndSpark": true
+         "glEndSpark": true,
+         "glUmbraxGone": true
         }
        }
       ]
@@ -141245,7 +141564,8 @@
        },
        {
         "set": {
-         "glEndSeal": true
+         "glEndSeal": true,
+         "glUmbraxGone": true
         }
        }
       ]
@@ -141346,7 +141666,8 @@
   "lanternNight2": [
    {
     "set": {
-     "light": "night"
+     "light": "night",
+     "glWellBroken": false
     }
    },
    {
@@ -141370,11 +141691,6 @@
    {
     "say": "",
     "text": "And the old well is back in the middle of the square, rebuilt stone by stone by half the town. One new stone near the top has a little lightning bolt carved into it."
-   },
-   {
-    "set": {
-     "glWellBroken": false
-    }
    },
    {
     "if": {

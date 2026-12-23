@@ -87,6 +87,7 @@ export const critterSkills = (id: string, species = ""): string[] => {
 
 /** A critter's battle figure: its own painting, or its kind's. */
 export function critterLook(id: string, species: string): string {
+  if (id === "gl-starwing") return "starwing"; // Lee's last present, out of the star-stone: nothing else looks like it
   if (id === "gl-crab") return "glcrab";
   if (species === "glass-delver" || species === "mistwing") return species;
   if (CRITTERS[species]) return CRITTERS[species].look;

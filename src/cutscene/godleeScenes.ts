@@ -1,24 +1,9 @@
 // God Lee's cut scenes, painted live over the game's own place paintings: the lantern rising on Lantern Night and
 // the star falling into the quarry. Wordless, like the others: the lines that follow carry the words.
-import { Image } from "../core/files";
 import { FUNNY, sfx } from "../audio/music";
-import type { CutDef, Layer } from "./cutsceneScene";
+import type { CutDef } from "./cutsceneScene";
 import { VH, VW, glow, orb, sky, stars, type G } from "./kit";
-
-const L = (pf: number, draw: Layer["draw"]): Layer => ({ pf, draw });
-const C = (x: number, y: number, z = 1, r = 0) => ({ x, y, z, r });
-
-const imgs: Record<string, HTMLImageElement> = {};
-function pic(src: string): HTMLImageElement { if (!imgs[src]) { const i = new Image(); i.src = src; imgs[src] = i; } return imgs[src]; }
-/** A place painting filling the frame (with a margin for the camera), cropped around fx, fy (0..1). */
-function place(g: G, src: string, fx: number, fy: number, zoom = 1, filter = "none"): void {
-  const im = pic(src); if (!im.complete || !im.naturalWidth) { g.fillStyle = "#1a1a28"; g.fillRect(-40, -40, VW + 80, VH + 80); return; }
-  const W = VW + 80, H = VH + 80, iw = im.naturalWidth, ih = im.naturalHeight;
-  let cw = iw / zoom, ch = (cw * H) / W; if (ch > ih) { ch = ih; cw = (ch * W) / H; }
-  const sx = Math.max(0, Math.min(iw - cw, fx * iw - cw / 2)), sy = Math.max(0, Math.min(ih - ch, fy * ih - ch / 2));
-  g.save(); g.filter = filter; g.drawImage(im, sx, sy, cw, ch, -40, -40, W, H); g.restore();
-}
-const night = (g: G, a: number) => { g.fillStyle = `rgba(14,18,48,${a})`; g.fillRect(-40, -40, VW + 80, VH + 80); };
+import { C, L, MOMENTS, night, place } from "./moments";
 /** Lee's Lantern Launcher: a brass tube on three legs. */
 function launcher(g: G, x: number, y: number, s: number, tilt = 0): void {
   g.save(); g.translate(x, y); g.rotate(tilt); g.scale(s, s);
@@ -61,7 +46,7 @@ const starfall: CutDef = {
     { dur: 4.4, from: C(160, 100, 1.5), to: C(160, 104, 1.75), into: "white", shake: (p) => Math.max(0, 3 * (1 - p * 4)), cues: [[0.05, () => FUNNY.star()]], layers: [
       L(0, (g) => sky(g, [[0, "#0a0c24"], [1, "#2e3060"]])),
       L(1, (g, f) => {
-        place(g, "painted/quarry/ground.webp", 0.5, 0.6, 1.4, "brightness(0.6) saturate(0.75)"); night(g, 0.4);
+        place(g, "quarry", 0.5, 0.6, 1.4, "brightness(0.6) saturate(0.75)"); night(g, 0.4);
         launcher(g, 214, 122, 1.1, 1.3);
         // the crater and the stone, glowing gold and humming; rings of light run out over the ground
         g.fillStyle = "rgba(30,20,10,0.55)"; g.beginPath(); g.ellipse(160, 108, 26, 9, 0, 0, Math.PI * 2); g.fill();
@@ -89,5 +74,4 @@ const lanternNight: CutDef = {
   ],
 };
 
-export const GODLEE_CUTSCENES: CutDef[] = [starfall, lanternNight];
-void VH;
+export const GODLEE_CUTSCENES: CutDef[] = [starfall, lanternNight, ...MOMENTS];
