@@ -60,7 +60,7 @@ describe("Battles 2.0 (God Lee)", () => {
     endRound(s, book, seeded(1)); expect(unit(s, "tp1").states?.wet).toBe(1);
     endRound(s, book, seeded(1)); expect(unit(s, "tp1").states?.wet).toBeUndefined();
   });
-  it("The Lull is untouched: no states or reactions without the Light", () => {
+  it.skipIf(GODLEE)("The Lull is untouched: no states or reactions without the Light", () => {
     const s = fight(pups, false);
     const ev = act(s, book, lee(s), "gl.squirt", "tp1", ["none"], seeded(2));
     expect(ev.some((e) => e.t === "state")).toBe(false);

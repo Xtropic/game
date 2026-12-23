@@ -133,7 +133,7 @@ export class BasePanel {
   constructor() { this.view.visible = false; }
 
   show(host: BaseHost, w: number, h: number, tab?: string): void {
-    this.host = host; this.w = w; this.h = h; this.open = true; this.view.visible = true; this.i = 0; this.sub = "list"; this.msg = "";
+    this.host = host; this.w = w; this.h = h; this.open = true; this.view.visible = true; this.i = 0; this.sub = "list"; this.msg = ""; this.confirmBreed = "";
     const at = TABS.findIndex((t) => t === tab); if (at >= 0) this.tab = at; // a hands-on tutorial opens the ledger at its page
     sfx.bump(); this.draw();
   }
@@ -148,12 +148,12 @@ export class BasePanel {
     if (!this.open) return false;
     if (inp.wasPressed("menu")) { this.close(); return false; }
     if (inp.wasPressed("notes") || inp.wasPressed("ledger")) { // LB / RB on a pad (J / L on keys): previous / next page
-      this.tab = (this.tab + (inp.wasPressed("ledger") ? 1 : -1) + TABS.length) % TABS.length; this.i = 0; this.sub = "list"; this.msg = ""; sfx.bump(); this.draw(); return true;
+      this.tab = (this.tab + (inp.wasPressed("ledger") ? 1 : -1) + TABS.length) % TABS.length; this.i = 0; this.sub = "list"; this.msg = ""; this.confirmBreed = ""; sfx.bump(); this.draw(); return true;
     }
     const up = inp.wasPressed("up"), down = inp.wasPressed("down"), left = inp.wasPressed("left"), right = inp.wasPressed("right");
     const ok = inp.wasPressed("confirm"), back = inp.wasPressed("cancel");
     if (!(up || down || left || right || ok || back)) return true;
-    this.msg = "";
+    this.msg = ""; if (!ok) this.confirmBreed = ""; // the breeding warning goes as soon as he does anything but press again
     if (up || down) this.coachEvt.add("moved");
     const n = this.rows();
     if (this.sub === "part") {
@@ -343,7 +343,7 @@ export class BasePanel {
   private drawBook(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const kinds = this.bookKinds(), seen = kinds.map((sp) => this.bookSeen(sp)), g = this.host.game;
     const famName = (sp: string) => { if (SECRETS.some((x) => x.id === sp)) return "Secret critter"; const f = CRITTERS[sp]?.family ?? (SPECIES[sp]?.parents?.length ? "" : SPECIES[sp]?.family) ?? ""; return LORE.families[f]?.name ?? (SPECIES[sp]?.kind === "mix" ? "Mix" : "Bred kind"); };
-    this.list(kinds.map((sp, i) => ({ label: seen[i] ? `${seen[i] === "own" ? "\u2714 " : ""}${spName(sp) ?? sp}` : "???", sub: seen[i] === "own" ? `${famName(sp)} · in your kennel` : seen[i] ? `${famName(sp)} · seen in the wild` : famName(sp) })), b, listW, fs, "");
+    this.list(kinds.map((sp, i) => ({ label: seen[i] ? `${seen[i] === "own" ? "\u2714 " : ""}${spName(sp) ?? sp}` : "???", sub: seen[i] === "own" ? `${famName(sp)} · in your kennel` : seen[i] ? `${famName(sp)} · found before` : famName(sp) })), b, listW, fs, "");
     const sp = kinds[this.i]; if (!sp) return;
     const x = b.x + listW + 18, w = b.w - listW - 18, st = seen[this.i], found = seen.filter(Boolean).length, owned = seen.filter((v) => v === "own").length;
     let y = b.y;
@@ -381,11 +381,11 @@ export class BasePanel {
   private cycleBuddy(): void {
     const id = this.buddyFriends()[this.i]; if (!id) return;
     const g = this.host.game, taken = new Set(this.buddyFriends().filter((p) => p !== id).map((p) => this.buddyOf(p)).filter(Boolean));
-    const list = [undefined, ...Object.keys(g.kith).filter((k) => k !== "ash")], now = this.buddyOf(id);
+    const list = [undefined, ...Object.keys(g.kith).filter((k) => k !== "ash" && !taken.has(k) && !away(this.f, k))], now = this.buddyOf(id); // never one somebody else has, or one away on a trip
     const next = list[(list.indexOf(now) + 1) % list.length];
-    const from = next && taken.has(next) ? Object.keys(this.f).find((x) => x.startsWith("buddy.") && this.f[x] === next) : undefined; if (from) delete this.f[from]; // moved straight from another owner
+    for (const x of Object.keys(this.f)) if (next && x.startsWith("buddy.") && this.f[x] === next) delete this.f[x]; // a friend resting at home may still have been down as its owner
     if (next) this.f[`buddy.${id}`] = next; else delete this.f[`buddy.${id}`];
-    this.msg = next ? `${g.kith[next].name} is with ${this.name(id)} now, and fights right beside ${id === "rhea" ? "him" : "them"} as a team.` : `${this.name(id)} has no critter now.`; sfx.bump();
+    this.msg = next ? `${g.kith[next].name} is with ${this.name(id)} now, and fights right beside ${id === "rhea" ? "him" : "them"} as a team.` : list.length < 2 && !now ? "Every critter is with somebody already, or away on a trip." : `${this.name(id)} has no critter now.`; sfx.bump();
   }
   private drawBuddies(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const ids = this.buddyFriends(), g = this.host.game;
@@ -400,7 +400,8 @@ export class BasePanel {
       y += this.text(`Compatibility ${c.pct}%  ${compatHearts(c.pct)}  ${compatWord(c.pct)}`, x, y, fs, c.pct >= 60 ? "#ff9ab0" : "#d8c0b0", true, w).height + 3;
       y += this.text(`${c.why.length ? `${cap(c.why.join(". "))}. ` : ""}${harder > 0 ? `${k.name} hits ${harder}% harder beside ${this.name(id)}` : harder < 0 ? `${k.name} hits ${-harder}% softer beside ${this.name(id)}` : `${k.name} hits as hard as usual`}${c.pct >= PAL_COVER ? ", and jumps in front of any blow, even a piercing one" : ""}. Fighting side by side brings them closer.`, x, y, fs - 2, "#d8ccb4", false, w).height + 6;
       const mv = critterSkills(k.id, k.species).map((m) => (SKILL_BOOK as Record<string, { name: string; note: string }>)[m]).filter(Boolean);
-      y += this.text(`Every time ${this.name(id)} attacks, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
+      if (away(this.f, k.id)) y += this.text(`${k.name} is away on a trip, and joins in again when it is back.`, x, y, fs - 1, "#e8b8a0", false, w).height + 6;
+      else y += this.text(`Every time ${this.name(id)} attacks, ${k.name} joins in with ${s?.name ?? "its move"}, and once a round it jumps in front of a blow meant for ${this.name(id)}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6;
       if (mv.length) y += this.text(`${this.name(id)} can also order its own moves in a fight: ${mv.map((m) => `${m.name}: ${m.note.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase())}`).join("; ")}.`, x, y, fs - 1, "#d8ccb4", false, w).height + 6; }
     else y += this.text("No critter yet. Critters wait at the kennel until you give one to someone.", x, y, fs - 1, "#d8ccb4", false, w).height + 6;
     const best = Object.values(g.kith).filter((q) => q.id !== "ash" && q.id !== k?.id).map((q) => ({ q, p: compatWith(this.f, id, q).pct })).sort((p, q) => q.p - p.p).slice(0, 3);
@@ -417,7 +418,8 @@ export class BasePanel {
   /** Friends who could guard a realm: at the lighthouse, not travelling, not guarding somewhere else. */
   private guards(realm: string): string[] {
     const elsewhere = new Set(REALMS.filter((r) => r.id !== realm).map((r) => garrisonOf(this.f, r.id)).filter(Boolean));
-    return this.host.staying().filter((id) => !elsewhere.has(id));
+    const now = garrisonOf(this.f, realm); // the one on guard now is in the round too, and the order never changes, so pressing on reaches everybody
+    return [...new Set([...this.host.staying(), ...(now ? [now] : [])])].filter((id) => !elsewhere.has(id)).sort();
   }
   private realmActs(): { label: string; note: string; do: (dir: number) => void }[] {
     const r = this.realms()[this.i]; if (!r || !kingdomOpen(this.f)) return [];
@@ -606,6 +608,10 @@ export class BasePanel {
         if (r.sub) this.text(r.sub, b.x + 10, y + 8 + fs + 2, fs - 2, "#a89a80");
       }
     });
+    if (items.length > max && !paged) { // a pad or keys: say there is more above or below
+      if (from > 0) this.text("\u25b2", b.x + listW - 26, b.y + 4, fs, "#f0c060");
+      if (from + max < items.length) this.text("\u25bc", b.x + listW - 26, b.y + max * rowH - fs - 14, fs, "#f0c060");
+    }
     if (paged) { // a long list pages with arrows on a touch screen
       const ax = b.x + listW - arrowW + 2, ah = Math.min(max, items.length) * rowH / 2 - 4;
       const arrow = (label: string, y: number, can: boolean, go: () => void) => {
@@ -724,7 +730,7 @@ export class BasePanel {
     const f = this.f, g = this.host.game;
     this.list([...BUILDING_IDS.map((id) => ({ label: BUILDINGS[id].name, sub: BUILDINGS[id].levels[levelOf(f, id)].name })), { label: "Let a day pass", sub: "Wait here while they work" }], b, listW, fs, "");
     const id = BUILDING_IDS[this.i];
-    if (!id) { this.text(GODLEE ? "Wait a day at the lighthouse: everyone with a job does a day's work. Away from home, a day passes each time the story moves on." : "Stay a day at Thornwick: everyone at work does a day's work, and kith in the pens are raised. The story waits for you.", b.x + listW + 18, b.y, fs, "#d8ccb4", false, b.w - listW - 18); return; }
+    if (!id) { this.text(GODLEE ? "Wait a day at the lighthouse: everyone with a job does a day's work." + (this.f.stage === "g110" ? "" : " Away from home, a day passes each time the story moves on.") : "Stay a day at Thornwick: everyone at work does a day's work, and kith in the pens are raised. The story waits for you.", b.x + listW + 18, b.y, fs, "#d8ccb4", false, b.w - listW - 18); return; }
     const B = BUILDINGS[id], lv = levelOf(f, id), next = B.levels[lv + 1], x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;
     y += this.text(`${B.name}: ${B.levels[lv].name}`, x, y, fs + 5, "#fff4dc", true, w).height + 6;
@@ -752,7 +758,7 @@ export class BasePanel {
     const top = Math.max(...jobs.map((j) => jobSkill(a, j)));
     for (const j of jobs) {
       if (y + fs + 8 > b.y + b.h) break;
-      const where = buildingFor(j), open = j === "build" || (where && (levelOf(f, where) > 0 || BUILDINGS[where].levels[0].coin === 0 && !["forge", "workshop", "infirmary", "school"].includes(where)));
+      const where = buildingFor(j), open = j === "build" || (where && GODLEE ? ["cook", "kith"].includes(j) || levelOf(f, where) > 0 : where && (levelOf(f, where) > 0 || BUILDINGS[where].levels[0].coin === 0 && !["forge", "workshop", "infirmary", "school"].includes(where)));
       this.text(JOB_NAMES[j], x, y, fs - 1, j === now ? "#fff4dc" : "#e8dcc0", j === now);
       this.bar(x + fs * 9, y + fs / 2 - 2, Math.max(40, Math.min(160, w - fs * 9 - 120)), jobSkill(a, j) / top, j === best ? 0xe0c070 : 0x8ab0d0);
       this.text(`x${jobSkill(a, j).toFixed(2)}${open ? "" : "  (needs its building)"}`, x + fs * 9 + Math.min(170, w - fs * 9 - 110), y, fs - 2, "#a89a80");
@@ -827,7 +833,7 @@ export class BasePanel {
       const onB = this.sub === "part" && this.part === 4;
       this.hit(x, y, w, fs + 16, () => { this.sub = "part"; this.part = 4; this.breedNow(); }, onB);
       const bredToday = Number(this.f["base.bred.day"] ?? -1) === Number(this.f["base.day"] ?? 0);
-      this.text(!c.ok ? "Breed them (not this pair)" : bredToday ? "Bred today: wait a day (Buildings > wait a day)" : "Breed them (one litter a day)", x + 10, y + 6, fs, c.ok ? (onB ? "#fff4dc" : "#e0c070") : "#8a7e68", onB);
+      this.text(!c.ok ? "Breed them (not this pair)" : bredToday ? `Bred today: wait a day (Buildings > ${GODLEE ? "Let a day pass" : "wait a day"})` : "Breed them (one litter a day)", x + 10, y + 6, fs, c.ok ? (onB ? "#fff4dc" : "#e0c070") : "#8a7e68", onB);
       y += fs + 20;
     }
     this.text(device.taps ? "Tap a line to change it." : kb(this.sub === "part" ? "Up and Down choose, Left and Right change. Esc when done." : "Enter to change how it's raised, or to breed."), x, y + 4, fs - 2, "#9a8e78");
@@ -863,7 +869,6 @@ export class BasePanel {
     const rh = Math.max(fs * 2 + 8, Math.min(fs * 2 + 14, (b.y + b.h - y - fs - 10) / rows.length - 3));
     rows.forEach((r, i) => {
       const on = this.sub === "train" && this.part === i, dbw = 76;
-      if (y + rh > b.y + b.h - fs - 6) return;
       this.hit(x, y, w - (i ? dbw + 6 : 0), rh, () => { this.sub = "train"; this.part = i; this.trainRow(false); }, on);
       this.text(r.label, x + 10, y + 3, fs - 1, "dim" in r && r.dim ? "#7a6e58" : on ? "#fff4dc" : "#e8dcc0", on);
       this.text(r.sub, x + 10, y + fs + 4, fs - 3, "#a89a80", false, w - dbw - 30);
@@ -875,7 +880,7 @@ export class BasePanel {
       }
       y += rh + 3;
     });
-    this.text(device.taps ? "Tap a drill to play it, or Daily to make it the daily drill." : this.sub === "train" ? kb(`${keyFor("confirm")}: attend (play it) · Left/Right: set as daily drill · Esc: back`) : `${keyFor("confirm")} to look after and train ${k.name}.`, x, b.y + b.h - fs, fs - 3, "#9a8e78", false, w);
+    this.text(device.taps ? "Tap a drill to play it, or Daily to make it the daily drill." : this.sub === "train" ? kb(`${keyFor("confirm")}: attend (play it) · Left/Right: set as daily drill · Esc: back`) : `${keyFor("confirm")} to look after and train ${k.name}.`, x, Math.max(y + 2, b.y + b.h - fs), fs - 3, "#9a8e78", false, w);
   }
 
   private drawRoads(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {

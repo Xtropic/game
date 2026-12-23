@@ -411,7 +411,7 @@ export class GameMenu {
     const p0 = t.pages[0], tp = device.taps;
     line(tp && p0.touchHead ? p0.touchHead : p0.head, fs, "#ffe39a", true, 4);
     line(keys(tp && p0.touch ? p0.touch : p0.text), fs - 1, "#d8ccb4", false, 10);
-    if (t.pages.length > 1) line(`${t.pages.length - 1} more: ${t.pages.slice(1).map((p) => p.head).join(", ")}.`, fs - 2, "#9a8e78");
+    if (t.pages.length > 1) line(`${t.pages.length - 1} more: ${t.pages.slice(1).map((p) => (padState.used && p.padHead) || p.head).join(", ")}.`, fs - 2, "#9a8e78");
     if (!this.msg) this.msg = say(`${keyFor("confirm")} reads the whole page.`, "Tap it again to read the whole page.");
   }
 
@@ -507,7 +507,7 @@ export class GameMenu {
     "Text speed": "How fast words appear when a line isn't spoken.",
     "How-it-works cards": "A card explaining each new system the first time you meet it. The Guide (G) keeps every page either way.",
     "Cut scenes": "Short wordless scenes at the story's big moments. Esc skips one.",
-    "Move cut-ins": "The flash of the fighter and the move's name when a finisher, kith art or Call goes in.",
+    "Move cut-ins": `The flash of the fighter and the move's name when a finisher, ${GODLEE ? "team move or call" : "kith art or Call"} goes in.`,
     "Battle speed": "Hurries fights along. Timing rings keep their pace.",
     "Auto timing": "Hits and braces land well without pressing. T in a fight.",
     "Always run": "Run without holding Shift.",

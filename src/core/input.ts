@@ -43,13 +43,14 @@ const PAD_WORDS: [RegExp, string][] = [
   [/\b(?:Tab or M|Tab\/M|M or Tab)\b/g, "Menu"],
   [/\b(?:the )?arrow keys or WASD\b/gi, "the left stick or D-pad"],
   [/\b(?:the )?arrow keys\b/gi, "the left stick or D-pad"],
-  [/\bArrows\b/g, "D-pad"], [/\barrows\b/g, "D-pad"],
+  [/\b[Aa]rrows\b(?=:| move)/g, "D-pad"], // only as keys: "green arrows" and "a bow and arrows" stay arrows
   [/\bUp \/ Down\b/g, "D-pad Up / Down"], [/\bLeft\/Right\b/g, "D-pad Left/Right"], [/\bUp\/Down\b/g, "D-pad Up/Down"],
   [/\bLeft and Right\b/g, "D-pad Left and Right"], [/\bUp and Down\b/g, "D-pad Up and Down"],
   [/\bEnter\b/g, "A"], [/\bSpace\b/g, "A"], [/\bEsc(?:ape)?\b/g, "B"], [/\bBackspace\b/g, "B"],
   [/\bShift\b/g, "RT"], [/\bTab\b/g, "Menu"],
   [/\(G\)/g, "(Menu > Guide)"], [/\bT in a fight\b/g, "LT in a fight"], [/\bN switches it any time\b/g, "N on a keyboard switches it any time"],
-  [/\b[Cc]lick(?:ing|s)?\b/g, "point with the right stick and press A on"],
+  [/\b[Cc]lick\b(?= (?:an?|one|on|it|the|your|to|or|ground)\b)/g, // only as an order: a click beetle, and a pane that clicks into place, stay as they are
+    "point with the right stick and press A on"],
 ];
 export const padWords = (t: string): string => PAD_WORDS.reduce((s, [re, w]) => s.replace(re, w), t);
 

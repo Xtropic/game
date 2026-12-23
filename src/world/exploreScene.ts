@@ -339,6 +339,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (s.x != null && s.y != null) Object.assign(this.player, landing(this.map, s.x, s.y, BOX, this.map.file.world ? null : [...this.story.zones.filter((z) => z.map === s.map).map((z) => z.area), ...this.story.steps.filter((q) => q.map === s.map).map((q) => [...q.at, ...q.at])])); // the place may have been redrawn since this save
     const fl = String(this.flags.follow ?? ""); if (fl) this.follow(fl.split(","));
     this.checkJoins(true);
+    if (GODLEE) for (const k of Object.keys(this.flags)) if (k.startsWith("naming.") && this.flags[k] && this.game.kith[k.slice(7)] && !this.nameQueue.includes(k.slice(7))) this.nameQueue.push(k.slice(7)); // the game was closed before he had named it
+    if (GODLEE && Number(this.flags["ring.fee"] ?? 0) > 0) { const fee = Number(this.flags["ring.fee"]); delete this.flags["ring.fee"]; this.game.coin += fee; setTimeout(() => this.toast(`The contest stopped when the game closed. You get your ${fee} coin back.`), 1500); }
     // a save made at the old end of the prologue carries straight on into the story, as it would now
     if (this.flags.ended === true || this.flags.ended === "prologue") { this.flags.ended = false; this.runner.run([{ run: "act1Start" }]); }
     else if (this.flags.ended === "act1") { this.flags.ended = false; this.runner.run([{ run: "act2Start" }]); } // a save made where Act I used to end
@@ -815,9 +817,11 @@ export class ExploreScene implements Scene, StoryHost {
     if (raid && this.map.file.id === "thornwick") setTimeout(() => this.raidNow(), 1200);
     if (GODLEE) syncHq(f);
     this.save("auto"); setTimeout(() => this.rebuildWorks(), 0);
+    const must = (l: string): boolean => /grumble|risen up|Armada| is finished\./.test(l) || l === f["kd.lastNews"]; // never left out, however busy the day
+    const told = GODLEE ? out.lines.filter((l, i) => i < 2 || must(l)) : out.lines.slice(0, 3);
     if (raid) return [...back, raid].join(" ");
-    if (GODLEE && back.length) return [...back, out.lines.slice(0, GODLEE ? 2 : 3).join(" ")].filter(Boolean).join("\n"); // each traveller's postcard or news on its own line, first
-    const said = [...back, out.lines.length ? out.lines.slice(0, GODLEE ? 2 : 3).join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
+    if (GODLEE && back.length) return [...back, told.join(" ")].filter(Boolean).join("\n"); // each traveller's postcard or news on its own line, first
+    const said = [...back, out.lines.length ? told.join(" ") : back.length ? "" : "A quiet day: nobody is set to work."].join(" ").trim();
     return said;
   }
   /** "Let a day pass": only at Thornwick, a few days per turn of the story, and every idle day eats the stores. */
@@ -841,13 +845,14 @@ export class ExploreScene implements Scene, StoryHost {
   }
   /** People who stay at Thornwick: everyone recruited who isn't travelling. */
   private baseStaying(): string[] { const trav = new Set([this.hero(), ...this.followers.map((f) => f.id), ...partyOf(this.flags), ...(GODLEE ? REALMS.map((r) => garrisonOf(this.flags, r.id)).filter(Boolean) as string[] : [])]); return this.joinedIds().filter((id) => !trav.has(id) && !this.game.kith[id] && PEOPLE[id]); }
-  private baseKith(): string[] { const trav = new Set([...this.followers.map((f) => f.id), ...partyOf(this.flags), "ash", ...(GODLEE ? Object.keys(this.flags).filter((k) => k.startsWith("buddy.")).map((k) => String(this.flags[k])) : [])]); return this.joinedIds().filter((id) => this.game.kith[id] && !trav.has(id) && !awayOn(this.flags, id)); }
+  /** The critters at the lighthouse: not the ones out with Lee or a friend beside him. A friend resting at home has left theirs in the kennel. */
+  private baseKith(): string[] { const out = ["rhea", ...partyOf(this.flags)], trav = new Set([...this.followers.map((f) => f.id), ...partyOf(this.flags), "ash", ...(GODLEE ? Object.keys(this.flags).filter((k) => k.startsWith("buddy.") && out.includes(k.slice(6))).map((k) => String(this.flags[k])) : [])]); return this.joinedIds().filter((id) => this.game.kith[id] && !trav.has(id) && !awayOn(this.flags, id)); }
   openBase(tab?: string): void {
     this.flags.ledgerSeen = true;
     this.base.show({ game: this.game, names: this.story.cast, staying: () => this.baseStaying(), kithHere: () => this.baseKith(),
       armed: () => [this.hero(), ...this.joinedIds()].filter((id, i, a) => a.indexOf(id) === i && keepsake(id) && !this.game.kith[id]),
       addFoal: (k) => { this.game.kith[k.id] = k; this.checkJoins(); },
-      retireKith: (id) => { this.loseKith(id); const f = this.flags; f.company = this.joinedIds().filter((x) => x !== id).join(","); for (const x of Object.keys(f)) if ((x.startsWith("buddy.") && f[x] === id) || x === `drill.${id}`) delete f[x]; }, rng: () => this.rng(), passDay: () => this.waitDay(),
+      retireKith: (id) => { const f = this.flags, sp = this.game.kith[id]?.species; if (sp) f[`seen.${sp}`] = true; /* the Critter Book never forgets a kind he has raised */ this.loseKith(id); f.company = this.joinedIds().filter((x) => x !== id).join(","); for (const x of Object.keys(f)) if ((x.startsWith("buddy.") && f[x] === id) || x === `drill.${id}`) delete f[x]; }, rng: () => this.rng(), passDay: () => this.waitDay(),
       company: () => this.joinedIds(), inParty: () => partyOf(this.flags), setTravelling: (id) => this.setTravelling(id), partyRoom: () => Math.min(MAX_TRAVEL, rankOf(this.flags).party),
       attend: (k, d, done) => { if (GODLEE && this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } this.game.scenes.push(new TrainingScene(d, k, (score) => { const o = train(this.flags, k, d, score, true, this.rng); this.save("auto"); setTimeout(() => done(o), 0); return o; }, this.rng)); },
       officer: (id) => recruitAttrs(id, this.game.progress(id).level),
@@ -887,7 +892,7 @@ export class ExploreScene implements Scene, StoryHost {
       have.push(id);
       if (!quiet && id !== "ash") this.joins.push(joinerFor(id, game.kith, this.story.cast));
       if (GODLEE && game.kith[id] && id !== "ash" && !equippedOf(f, "rhea") && !f["buddy.first"]) { f["buddy.first"] = true; f["buddy.rhea"] = id; } // Lee's first critter goes with him straight away
-      if (GODLEE && !quiet && game.kith[id] && id !== "ash" && (!LORE.named[id] || id === "gl-starter") && !f[`named.${id}`]) this.nameQueue.push(id); // Lee names a new critter once its card has been seen
+      if (GODLEE && !quiet && game.kith[id] && id !== "ash" && (!LORE.named[id] || id === "gl-starter") && !f[`named.${id}`]) { this.nameQueue.push(id); f[`naming.${id}`] = true; } // Lee names a new critter once its card has been seen
     }
     f.company = have.join(",");
     if (GODLEE) f.glRecruits = have.filter((id) => RECRUIT[id]).length; // the lighthouse works need people to run them
@@ -978,14 +983,14 @@ export class ExploreScene implements Scene, StoryHost {
   private askName(id: string): void {
     const k = this.game.kith[id]; if (!k) return;
     if (this.base.open) this.base.close(); // name it now, while it's new (a baby born in the pens)
-    this.flags[`named.${id}`] = true;
+    const done = { set: { [`named.${id}`]: true, [`naming.${id}`]: false } }; // only once it has a name: closing the game while he is choosing asks him again
     const used = new Set(Object.values(this.game.kith).map((x) => x.name)), pool = PET_NAMES.filter((x) => !used.has(x)), picks: string[] = [];
     while (picks.length < 3 && pool.length) picks.push(pool.splice(Math.floor(this.rng() * pool.length), 1)[0]);
     const kind = glKindOf(id, k.species), Kind = kind[0].toUpperCase() + kind.slice(1);
     this.runner.run([{ choose: `What will Lee call the new ${kind}?`, options: [
-      ...picks.map((nm) => ({ label: nm, do: [{ set: { [`name.${id}`]: nm } }] })),
-      ...(k.name !== Kind ? [{ label: `Keep "${k.name}"`, do: [] }] : []),
-      { label: `Just "${Kind}"`, do: [{ set: { [`name.${id}`]: Kind } }] },
+      ...picks.map((nm) => ({ label: nm, do: [{ set: { [`name.${id}`]: nm } }, done] })),
+      ...(k.name !== Kind ? [{ label: `Keep "${k.name}"`, do: [done] }] : []),
+      { label: `Just "${Kind}"`, do: [{ set: { [`name.${id}`]: Kind } }, done] },
       { label: "Spell out a name of my own", do: [{ set: { [`name.${id}`]: "?type" } }] },
     ] }]);
   }
@@ -997,7 +1002,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (!k) continue;
       const give = (typed: string): void => {
         const nm = typed.replace(/[^A-Za-z0-9' -]/g, "").trim().slice(0, NAME_MOST);
-        if (nm) { k.name = nm[0].toUpperCase() + nm.slice(1); this.toast(`Welcome, ${k.name}!`); this.save("auto"); }
+        if (nm) { this.flags[`named.${id}`] = true; this.flags[`naming.${id}`] = false; k.name = nm[0].toUpperCase() + nm.slice(1); this.toast(`Welcome, ${k.name}!`); this.save("auto"); }
       };
       if (v === "?type") this.namer.show(glKindOf(id, k.species), this.screen.w, this.screen.h, (nm) => (nm ? give(nm) : this.askName(id))); // backed out: the choice of names again
       else give(v);
@@ -1311,21 +1316,24 @@ export class ExploreScene implements Scene, StoryHost {
   /** The card step: Guide topics shown now as cards, even ones met before; done when they're closed (this scene is on top again). */
   cards(ids: string[], done: () => void): void { for (const id of ids) delete this.flags[`guide.${id}`]; teach(this.game, ...ids); this.pageWait = done; }
 
+  /** A contest is under way: between its rounds Lee waits at the ring (walking off, or entering again, would start two at once). */
+  private contest = false;
   /** A tournament: the fee, then each round in turn; a loss or a forfeit ends it, the final makes champions. */
   private runTourney(t: Tourney, team: Kith[]): void {
-    this.game.coin -= t.fee;
+    this.game.coin -= t.fee; this.contest = true; if (GODLEE && t.fee > 0) this.flags["ring.fee"] = t.fee; // handed back if the game is closed part way
+    const over = (): void => { this.contest = false; delete this.flags["ring.fee"]; };
     for (const k of team) delete this.flags[`health.${k.id}`];
     const rival = (when: "before" | "after") => (t.rival ? [["", t.rival[when][0]], [t.rival.who, t.rival[when][1]]] : []).filter(([, text]) => text).map(([say, text]) => ({ say, text }));
     const round = (i: number): void => {
       if (i >= t.rounds.length) {
-        const c = champions(this.flags, t, team); this.game.coin += c.coin;
+        over(); const c = champions(this.flags, t, team); this.game.coin += c.coin;
         sfx.join(); this.save("auto");
         this.runner.run([{ say: "", text: `${t.name}: your ${GODLEE ? "critters" : "kith"} win it. The crowd is on its feet.` }, ...c.lines.map((text) => ({ say: "", text })), ...rival("after")]);
         return;
       }
       const top = Math.max(...t.rounds[i].foes.map((x) => x.level));
       const fight = () => this.startBattle(roundBattle(t, i, team, () => this.rng()), () => setTimeout(() => round(i + 1), 400),
-        () => { this.runner.run([{ say: "", text: `Out in the ${t.rounds[i].name.toLowerCase()}. ${team.length === 1 ? team[0].name + " limps" : "Your kith limp"} out of the ring to a little applause.` },
+        () => { over(); this.runner.run([{ say: "", text: `Out in the ${t.rounds[i].name.toLowerCase()}. ${team.length === 1 ? team[0].name + " limps" : "Your kith limp"} out of the ring to a little applause.` },
           ...(GODLEE ? [{ say: "", text: `${top > Math.max(...team.map((k) => k.level)) ? `They were level ${top}. ` : ""}A few drills first will help (lighthouse ledger: Training). Good timing helps too.` }] : [])]); });
       if (t.rival && i === t.rounds.length - 1) { // the rival has her say before the final
         const wait = (): void => { if (this.runner.busy) setTimeout(wait, 150); else fight(); };
@@ -1855,6 +1863,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.hazard(dt);
     if (this.runner.busy) return;
     if (this.teachNow(dt)) return;
+    if (this.contest) return;
     if (inp.wasPressed("confirm")) { this.interact(); return; }
     if (inp.wasPressed("sing")) { this.sing(); return; }
     if (inp.wasPressed("company")) { this.toggleCompany(); return; }

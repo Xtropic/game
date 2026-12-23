@@ -47,7 +47,7 @@ export function critterStory(k: Kith, kindName: (species: string) => string): st
 }
 
 /** Names for babies born in the kennel: short, friendly, and none the same as a critter Lee already has. */
-export const PET_NAMES = ["Biscuit", "Pickle", "Noodle", "Bean", "Pebble", "Sprout", "Muffin", "Button", "Toffee", "Nugget", "Waffle", "Clover", "Dumpling", "Fudge", "Jellybean", "Kipper", "Marble", "Nibbles",
+export const PET_NAMES = ["Pickle", "Noodle", "Bean", "Pebble", "Sprout", "Muffin", "Button", "Toffee", "Nugget", "Waffle", "Clover", "Dumpling", "Fudge", "Jellybean", "Kipper", "Marble", "Nibbles",
   "Parsnip", "Pudding", "Rascal", "Scamp", "Sprocket", "Tumble", "Wiggles", "Ziggy", "Crumpet", "Doodle", "Gizmo", "Hopscotch", "Turnip", "Mochi", "Nutmeg", "Pancake", "Scone", "Sherbet",
   "Socks", "Squeak", "Taffy", "Thimble", "Tinker", "Treacle", "Wobble", "Zippy", "Bolt", "Comet", "Cosmo", "Dynamo", "Echo", "Gadget", "Rocket", "Sparky", "Widget", "Pixel", "Turbo", "Fizz"];
 

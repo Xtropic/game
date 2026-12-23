@@ -136,3 +136,14 @@ const plural = ["bramble-downs", "lower-works", "slag-hills", "mangroves", "fire
     expect(two.ours.map((c) => c.id)).toEqual(["hq"]); expect(two.theirs[0].level).toBe(15);
   });
 });
+
+describe("the day's news", () => {
+  it("names every region that grumbles, and every one that is lost, on a busy day", () => {
+    const f: Record<string, string | number | boolean> = { stage: "g64", "chair.nan": true, "kd.day": 10 };
+    for (const id of ["gull-point", "bramble-downs"]) { f[`kd.own.${id}`] = "lee"; f[`kd.was.${id}`] = "wild"; f[`kd.taken.${id}`] = 10; }
+    const day = () => kingdomDay(f, 0, () => undefined, 0, () => 0.9).lines;
+    expect(day().filter((l) => /Gull Point and Bramble Downs grumble:/.test(l) || /Bramble Downs and Gull Point grumble:/.test(l)).length).toBe(1);
+    day(); const last = day().join(" ");
+    expect(last).toMatch(/Gull Point ha\w+ risen up/); expect(last).toMatch(/Bramble Downs ha\w+ risen up/);
+  });
+});
