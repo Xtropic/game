@@ -29,7 +29,7 @@ try {
   /** Reads on until Lee is free to walk or has a choice to make. */
   const read = async () => { for (let i = 0; i < 160; i++) { const d = await ex(); if (d.choosing) return d; if (d.dialog || d.joining) { await press("Enter"); continue; } if (d.fading || d.busy) { await page.waitForTimeout(150); continue; } return d; } return ex(); };
   /** Picks an answer by its label with the arrow keys. */
-  const pick = async (want) => { const l = await label(), i = l.indexOf(want); if (i < 0) { fail(`no "${want}" in ${JSON.stringify(l)}`); return read(); } for (let k = 0; k < i; k++) await press("ArrowDown"); await press("Enter", 250); return read(); };
+  const pick = async (want) => { const l = await label(), i = l.indexOf(want); if (i < 0) { fail(`no "${want}" in ${JSON.stringify(l)}: ${await stuckOn(page)}`); return read(); } for (let k = 0; k < i; k++) await press("ArrowDown"); await press("Enter", 250); return read(); };
   const painted = async () => { await page.waitForFunction(() => { const s = window.__lull.scene(); return s.painted?.ready && s.world.renderable; }).catch(() => fail("no painting showing")); await page.waitForTimeout(300); };
 
   /** The way from Lee's feet to a tile (or next to it), round walls and people, as straight runs. */
@@ -67,12 +67,13 @@ try {
   const through = async (x, y, to, name) => { await walk(x, y); for (let i = 0; i < 40 && (await ex()).map !== to; i++) await page.waitForTimeout(150); const d = await read(); if (d.map !== to) fail(`${name}: Lee is at ${d.map}, not ${to}`); else ok(name); await painted(); };
   const find = (id) => page.evaluate((id) => { const a = window.__lull.scene().shown.find((s) => s.a.id === id)?.a; return a && [a.x, a.y]; }, id);
   /** Walks up to someone, turns to face them and talks. */
-  const talk = async (id) => {
+  const talk = async (id, again = true) => {
     const at = await find(id); if (!at) { fail(`${id} isn't here (${(await ex()).map})`); return read(); }
     if (!(await walk(at[0], at[1], true))) return read(); const [fx, fy] = await page.evaluate(() => window.__lull.scene().feetTile());
     const way = at[0] > fx ? "right" : at[0] < fx ? "left" : at[1] > fy ? "down" : "up", k = `Arrow${way[0].toUpperCase()}${way.slice(1)}`;
     await page.keyboard.down(k); await page.waitForFunction((w) => window.__lull.explore().facing === w, way, { polling: "raf", timeout: 8000 }).catch(() => fail(`Lee won't turn ${way} to ${id}`)); await page.keyboard.up(k); await page.waitForTimeout(100); // held till he turns: on a slow machine a tap can fall between two frames
-    for (let i = 0; i < 3; i++) { await press("Enter", 100); if (await page.waitForFunction(() => { const s = window.__lull.scene(); return !s.dialog || s.dialog.open || s.runner.busy; }, null, { timeout: 2500 }).then(() => true).catch(() => false)) break; } // a busy machine can miss a press
+    let heard = false; for (let i = 0; i < 3 && !heard; i++) { await press("Enter", 100); heard = await page.waitForFunction(() => { const s = window.__lull.scene(); return !s.dialog || s.dialog.open || s.runner.busy; }, null, { timeout: 2500 }).then(() => true).catch(() => false); } // a busy machine can miss a press
+    if (!heard) { console.log(`  nobody answered at ${id}: ${await stuckOn(page)}`); if (again) return talk(id, false); } // walks up once more, as a person would
     await page.waitForTimeout(150); return read();
   };
   /** Runs after someone who runs away (Actor.flee) until Lee catches them and they talk; then reads on. The way is worked
