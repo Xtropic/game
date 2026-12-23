@@ -101501,6 +101501,14 @@
      "g67",
      "g68",
      "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
      "g110"
     ]
    },
@@ -101571,6 +101579,14 @@
      "g67",
      "g68",
      "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
      "g110"
     ]
    },
@@ -101629,6 +101645,14 @@
      "g67",
      "g68",
      "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
      "g110"
     ]
    },
@@ -101687,6 +101711,14 @@
      "g67",
      "g68",
      "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
      "g110"
     ]
    },
@@ -101834,6 +101866,14 @@
      "g67",
      "g68",
      "g69",
+     "g100",
+     "g101",
+     "g102",
+     "g103",
+     "g104",
+     "g105",
+     "g106",
+     "g107",
      "g110"
     ]
    },
@@ -102252,8 +102292,31 @@
      "then": [],
      "else": [
       {
-       "say": "",
-       "text": "The tide road home. Not yet: Emberglen still needs you."
+       "if": {
+        "stage": [
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58"
+        ]
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "The tide road home. Not yet: Emberglen still needs you."
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "The tide road, and the sea is over it. Ami's boat is quicker."
+        }
+       ]
       }
      ]
     }
@@ -134960,11 +135023,7 @@
     "else": [
      {
       "if": {
-       "stage": [
-        "g44",
-        "g45",
-        "g49"
-       ]
+       "flag": "glBellRung"
       },
       "then": [
        {
@@ -139868,6 +139927,9 @@
      {
       "say": "",
       "text": "Charlee looks back at Brakk once. Then he puts his nose to the crack, and squeezes through into the grey."
+     },
+     {
+      "alone": true
      }
     ],
     "else": [

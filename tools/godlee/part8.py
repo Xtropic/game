@@ -210,6 +210,7 @@ def add(G):
         iff(AS_DOG, [
             say("brakk", "I'm not fitting through that. Go on, Charlee. I'll go round and find another way. Bring him back."),
             n("Charlee looks back at Brakk once. Then he puts his nose to the crack, and squeezes through into the grey."),
+            {"alone": True},  # Brakk really does go round
         ], [
             n("Lee takes a breath, and squeezes sideways through the crack, into the grey."),
         ]),

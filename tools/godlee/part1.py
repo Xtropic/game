@@ -662,7 +662,7 @@ actors = [
 ]
 
 looks_cart = {"map": "gl-puddlebrook", "tile": "crate", "do": [run("flourCart")]}
-FREE = [f"g{i}" for i in (*range(30, 70), 110) if i != 31]  # Lee can sail about: the cliff path and the quarry stay open (g31 has its own way out)
+FREE = [f"g{i}" for i in (*range(30, 70), *range(100, 108), 110) if i != 31]  # Lee can sail about: the cliff path and the quarry stay open (g31 has its own way out)
 steps = [
     {"map": "gl-shed", "at": [4, 6], "do": [run("shedDoor")]},
     {"map": "gl-puddlebrook", "at": [11, 5], "do": [goto("gl-shed", 4, 5, "up")]},
