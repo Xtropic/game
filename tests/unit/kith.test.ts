@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ATTRS } from "../../src/cast/attributes";
 import { seeded } from "../../src/battle/rules";
-import { FAMILIES, SPECIES, TRAITS, addKithXp, breed, canBreed, crossFor, familiesOf, foalToKith, hybridFor, kithAttrs, movesAt, stageOf, unseenFor, wildKith, type Kith } from "../../src/kith/kith";
+import { FAMILIES, SPECIES, TRAITS, addKithXp, breed, canBreed, crossFor, familiesOf, foalToKith, freshKithId, hybridFor, kithAttrs, movesAt, stageOf, unseenFor, wildKith, type Kith } from "../../src/kith/kith";
 
 const make = (species: string, level = 25, over: Partial<Kith> = {}): Kith => ({
   id: `${species}-${level}`, name: species, species, level, xp: 0, potential: [3, 3, 3, 3, 3, 3, 3], trained: [0, 0, 0, 0, 0, 0, 0],
@@ -113,5 +113,15 @@ describe("kith breeding", () => {
     const a = make("reedcat", 30, { moves: ["Pounce", "Ledge Kick"] }), f = breed(a, make("salt-reedcat", 30), { rng: seeded(8) })!;
     expect(f.moves.length).toBeGreaterThanOrEqual(1); expect(f.generation).toBe(2);
     const w = wildKith("loftbuck", 8, seeded(9)); expect(w.moves.length).toBeGreaterThan(0); expect(w.potential.every((p) => p >= 1 && p <= 5)).toBe(true);
+  });
+});
+
+describe("new kith ids", () => {
+  it("never hands out an id that is in use, or that belonged to a kith that has left", () => {
+    const kith: Record<string, Kith> = {}, add = (from: "wild" | "trip" | "foal", flags = {}) => { const id = freshKithId(from, "reedcat", kith, flags); expect(kith[id]).toBeUndefined(); kith[id] = make("reedcat", 5, { id }); return id; };
+    expect([add("wild"), add("wild"), add("foal"), add("foal"), add("trip"), add("trip")]).toEqual(["wild-reedcat-1", "wild-reedcat-2", "foal-reedcat-1", "foal-reedcat-2", "trip-reedcat-1", "trip-reedcat-2"]);
+    delete kith["wild-reedcat-1"]; delete kith["foal-reedcat-2"]; // the parents leave
+    expect(add("wild", { "named.wild-reedcat-1": true })).toBe("wild-reedcat-3");
+    expect(add("foal", { "krank.foal-reedcat-2": 1 })).toBe("foal-reedcat-3");
   });
 });

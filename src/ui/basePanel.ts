@@ -18,7 +18,7 @@ import { ATTRS, attrsAt, jobSkill, type Attrs, type Job } from "../cast/attribut
 import { KEEPSAKES, TIERS, canReforge, keepsake, reforge, weaponName, type Loadout } from "../gear/weapons";
 import { ITEMS } from "../gear/items";
 import { teach } from "../guide/guideScene";
-import { SECRETS, SPECIES, breedLitter, breedOutlook, canBreed, foalToKith, secretsFor, kithAttrs, trainCap, type Kith } from "../kith/kith";
+import { SECRETS, SPECIES, breedLitter, breedOutlook, canBreed, foalToKith, freshKithId, secretsFor, kithAttrs, trainCap, type Kith } from "../kith/kith";
 import { SOURCES, readKith } from "../kith/upbringing";
 import { sfx } from "../audio/music";
 import { EXPEDITIONS, away, awayIds, cannotSend, odds, send } from "../kith/expedition";
@@ -554,7 +554,7 @@ export class BasePanel {
     const n = Object.keys(g.kith).length, had = new Set(Object.values(g.kith).map((x) => x.species));
     const fresh = !had.has(foals[0].species) && ["hybrid", "mix"].includes(SPECIES[foals[0].species]?.kind ?? ""); // a cross nobody in the company has raised yet
     const used = new Set(Object.values(g.kith).map((x) => x.name)), petName = () => { const free = PET_NAMES.filter((x) => !used.has(x)), nm = free.length ? free[Math.floor(this.host.rng() * free.length)] : `Baby ${n + 1}`; used.add(nm); return nm; };
-    foals.forEach((fo, i) => { const sp = spName(fo.species) ?? fo.species, k = foalToKith(fo, `foal-${fo.species}-${n + i + 1}`, GODLEE ? petName() : `${sp} foal`); this.host.addFoal(k); }); // God Lee: a baby gets a pet name of its own
+    foals.forEach((fo) => { const sp = spName(fo.species) ?? fo.species, k = foalToKith(fo, freshKithId("foal", fo.species, g.kith, this.f), GODLEE ? petName() : `${sp} foal`); this.host.addFoal(k); }); // God Lee: a baby gets a pet name of its own
     const sp = spName(foals[0].species) ?? foals[0].species, stars = (p: number[]) => p.reduce((x, y) => x + y, 0);
     const named = foals.map((fo) => Object.values(g.kith).find((x) => x.potential === fo.potential)?.name).filter(Boolean).join(" and ");
     this.msg = `${foals.length > 1 ? "Twins" : "A foal"}${GODLEE && named ? ` called ${named}` : ""}: ${sp.toLowerCase()}${foals[0].unseen ? " (never seen before!)" : fresh ? " (a new kind of kith!)" : foals[0].throwback ? " (it takes after a grandparent)" : ""}. Stars ${stars(foals[0].potential)} (parents ${stars(a.potential)} and ${stars(b.potential)}). ${foals.length > 1 ? "They join" : "It joins"} the company.`;

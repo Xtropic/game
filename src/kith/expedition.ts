@@ -11,7 +11,7 @@ const data = (GODLEE ? godlee : lull) as { expeditions: unknown[]; lands?: Recor
 /** God Lee: the story stage at which Lee has reached each land (a trip there opens from then on). */
 export const LAND_FROM: Record<string, number> = data.lands ?? {};
 import { ATTRS, type Attr } from "../cast/attributes";
-import { TRAITS, addKithXp, kithAttrs, trainCap, wildKith, type Kith } from "./kith";
+import { TRAITS, addKithXp, freshKithId, kithAttrs, trainCap, wildKith, type Kith } from "./kith";
 import { critterName } from "../edition/critters";
 const cap = (w: string): string => w[0].toUpperCase() + w.slice(1);
 
@@ -72,8 +72,8 @@ export function expeditionDay(f: Flags, kith: Record<string, Kith>, rng: () => n
     } else out.push(`${k.name} is back from ${e.name.toLowerCase()} empty-handed, but stronger for it: its ${cap(e.test)} has grown.`);
     // God Lee: sometimes a wild critter of that land tags along home and joins
     if (e.finds?.length && rng() < FRIEND_CHANCE) {
-      const sp = e.finds[Math.floor(rng() * e.finds.length) % e.finds.length], n = Object.keys(kith).filter((x) => x.startsWith(`wild-${sp}`)).length;
-      const nk = wildKith(sp, Math.max(1, Math.min(k.level, e.minLevel + 2)), rng, `trip-${sp}-${n + 1}`); nk.lull = false; nk.name = critterName(sp) ?? nk.name; // its Haloria name
+      const sp = e.finds[Math.floor(rng() * e.finds.length) % e.finds.length];
+      const nk = wildKith(sp, Math.max(1, Math.min(k.level, e.minLevel + 2)), rng, freshKithId("trip", sp, kith, f)); nk.lull = false; nk.name = critterName(sp) ?? nk.name; // its Haloria name
       kith[nk.id] = nk; f[`seen.${sp}`] = true; // it joins the company (and gets its welcome card) when the game next looks
       out.push(`And it isn't alone: a wild ${nk.name.toLowerCase()} followed it all the way home, and wants to stay!`);
     }

@@ -476,3 +476,12 @@ export function wildKith(species: string, level: number, rng: () => number, id =
   const potential = ATTRS.map(() => Math.max(1, Math.min(5, Math.round(3 + (rng() - 0.5) * 2))));
   return { id, name: SPECIES[species].name, species, level, xp: 0, potential, trained: ATTRS.map(() => 0), traits: rng() < 0.4 ? [pick(rng, Object.keys(TRAITS).filter((t) => t !== "bone-sickness"))] : [], moves: movesAt(species, level).slice(-4), temperament: pick(rng, TEMPERAMENTS), strain: shownCoat(coat).colour, bond: 0, lull: rng() < 0.35, generation: 0, coat };
 }
+
+/** An id no kith has now or has ever had. Ids were once made from a count, and the count goes down when parents leave
+ *  after breeding, so a new baby was written over a raised one (release audit, 23 December). A kith that has left still
+ *  has flags of its own ("named.<id>", "krank.<id>"), and a newcomer must not inherit them. */
+export function freshKithId(from: "wild" | "trip" | "foal", species: string, kith: Record<string, unknown>, flags: Record<string, unknown>): string {
+  const past = new Set(Object.keys(flags).map((k) => k.slice(k.indexOf(".") + 1)));
+  let n = 1; while (kith[`${from}-${species}-${n}`] || past.has(`${from}-${species}-${n}`)) n++;
+  return `${from}-${species}-${n}`;
+}

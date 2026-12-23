@@ -1,10 +1,11 @@
 # Voices still to record
 
 Made by `tools/godlee/vochanges.py 25bef7d2`: lines added or changed since the voices were recorded from `25bef7d2`.
-36 to record, 1 no longer used, 1906 in all.
+38 to record, 3 no longer used, 1906 in all.
 
 ## To record
 
+- **narrator**: Charlee doesn't wait. His nose goes down, his ears go up, and he's off across the square towards the east road.
 - **narrator**: Slag whistles. All along the far side of the field, grey diggers put down their shovels and pick up their batons. There are a great many of them.
 - **narrator**: Then Lee hears boots. Two crowds are coming up the slope behind him, one from the left and one from the right. Ashfell and Steamrift. They have never marched anywhere together before. They keep bumping into each other.
 - **lee**: There are two ways over the lava. One for each clan!
@@ -15,6 +16,7 @@ Made by `tools/godlee/vochanges.py 25bef7d2`: lines added or changed since the v
 - **narrator**: An army battle: the council and all their friends hold the bridges, so that Lee can get to the keep.
 - **narrator**: The guards break, and scatter away into the grey. The way to the keep is clear.
 - **narrator**: The council gives ground, one step at a time, and draws every last guard after it, right back over the bridge. Nobody at all is left by the keep door.
+- **narrator**: Flop, flop, flop, SPLASH. Button shoots away down the deep channel towards the sea.
 - **mum**: Rest, Lee.
 - **dad**: Back to sleep, champ.
 - **marisol**: The sea's that way, mate. Probably.
@@ -45,3 +47,5 @@ Made by `tools/godlee/vochanges.py 25bef7d2`: lines added or changed since the v
 ## No longer used
 
 - narrator: Charlee lifts one enormous floppy ear, then the other, and thumps his tail on the floor.
+- narrator: Charlee doesn't wait. His nose goes down, his ears go up, and he's off across the square toward the east road.
+- narrator: Flop, flop, flop, SPLASH. Button shoots away down the deep channel toward the sea.

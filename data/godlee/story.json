@@ -127328,7 +127328,7 @@
    },
    {
     "say": "",
-    "text": "Charlee doesn't wait. His nose goes down, his ears go up, and he's off across the square toward the east road."
+    "text": "Charlee doesn't wait. His nose goes down, his ears go up, and he's off across the square towards the east road."
    },
    {
     "say": "rhea",
@@ -127955,7 +127955,7 @@
     "text": "\"You. Boy. What's the dog got?\""
    },
    {
-    "choose": "The scout is walking toward Charlee.",
+    "choose": "The scout is walking towards Charlee.",
     "options": [
      {
       "label": "\"Just a stone. He likes stones.\"",
@@ -146958,7 +146958,7 @@
    },
    {
     "say": "",
-    "text": "Flop, flop, flop, SPLASH. Button shoots away down the deep channel toward the sea."
+    "text": "Flop, flop, flop, SPLASH. Button shoots away down the deep channel towards the sea."
    },
    {
     "look": {

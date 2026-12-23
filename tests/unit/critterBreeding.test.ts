@@ -3,6 +3,7 @@
 // Runs with God Lee's rules: npx vitest run --mode godlee tests/unit/critterBreeding.test.ts
 import { describe, expect, it } from "vitest";
 import { GODLEE } from "../../src/edition/edition";
+import { EXPEDITIONS, expeditionDay, send, type Expedition } from "../../src/kith/expedition";
 import { SECRETS, breed, secretsFor, trainCap, wildKith, type Kith } from "../../src/kith/kith";
 
 let seed = 11; const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -34,4 +35,13 @@ describe.skipIf(!GODLEE)("God Lee breeding", { timeout: 60000 }, () => {
     let none = 0; for (let i = 0; i < 500; i++) if (breed(a, b, { rng })!.species === glim.id) none++;
     expect(none).toBe(0);
   });
+});
+
+// Release audit, 23 December: the second friend of a kind was written over the first
+it.runIf(GODLEE)("two trips can each bring home a friend of the same kind, and both stay", () => {
+  const e = EXPEDITIONS.find((x) => x.finds?.length); expect(e).toBeDefined();
+  const one: Expedition = { ...e!, days: 1, finds: [e!.finds![0]] }; EXPEDITIONS[EXPEDITIONS.indexOf(e!)] = one;
+  const kith: Record<string, Kith> = { a: wildKith("reedcat", 25, () => 0.5, "a") }, f: Record<string, string | number | boolean> = {};
+  for (let i = 0; i < 3; i++) { send(f, kith.a, one); expeditionDay(f, kith, () => 0); }
+  expect(Object.keys(kith).filter((x) => x.startsWith("trip-")).length).toBe(3);
 });

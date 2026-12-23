@@ -14,7 +14,7 @@ import { CompanyPanel, JoinCards, glKindOf, joinerFor } from "../ui/joinCard";
 import { LORE, PET_NAMES } from "../kith/lore";
 import { PAL_COVER, foughtTogether } from "../kith/compat";
 import companions from "../../data/kith/companions.json";
-import { addKithXp, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
+import { addKithXp, freshKithId, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
 import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, compatWith, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
 import { paintedHeight, paintedImage, paintedLeft } from "../battle/painted";
@@ -1258,8 +1258,7 @@ export class ExploreScene implements Scene, StoryHost {
     const k = s.units.find((u) => u.side === "foe" && u.calmed && u.species);
     if (!k || (GODLEE ? this.hero() !== "rhea" : this.flags.hero !== "rhea") || s.phase !== "won") return [];
     const heart = s.units.find((u) => u.id === "rhea")?.stats?.heart ?? 10, roll = this.rng();
-    const n = Object.keys(this.game.kith).filter((id) => id.startsWith(`wild-${k.species}`)).length;
-    const gift: KithGift = { species: k.species!, level: k.level ?? 3, id: `wild-${k.species}-${n + 1}`, temperament: k.temperament };
+    const gift: KithGift = { species: k.species!, level: k.level ?? 3, id: freshKithId("wild", k.species!, this.game.kith, this.flags), temperament: k.temperament };
     const name = k.name.toLowerCase();
     if (GODLEE) { // Lee's words, his treats, and the critter keeps its Haloria name
       gift.name = k.name;
