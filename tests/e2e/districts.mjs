@@ -99,7 +99,8 @@ for (const [stage, town, from, dir, district, back, hatAt, hat, room] of [
 ]) {
   await flags({ stage, glNeedle: true });
   await goto(town, from[0], from[1]); await settle(); await read();
-  await walk(dir, 500); await settle(); await read();
+  // hold the key until the way out is reached: on a slow machine a town still loading its pictures can swallow half a second of walking
+  await page.waitForFunction(() => window.__lull.scene().painted?.ready); await page.keyboard.down(dir); await page.waitForFunction((t) => window.__lull.explore().map !== t, town, { timeout: 5000 }).catch(async () => console.log("still at", JSON.stringify(await page.evaluate(() => { const s = window.__lull.scene(), e = window.__lull.explore(); return [s.feetTile(), e.busy, e.fading, e.joining, e.dialog]; })))); await page.keyboard.up(dir); await settle(); await read();
   await expect(`${town} leads to ${district}`, (s) => s.map === district);
   if (room) { await goto(room, 4, 3); await settle(); await read(); }
   const [hx, hy, hf] = hatAt; await talkAt(hx + (hf === "left" ? 1 : 0), hy, hf); await read();

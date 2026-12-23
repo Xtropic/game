@@ -6081,7 +6081,8 @@
     }
    ],
    "when": {
-    "stage": "g43"
+    "stage": "g43",
+    "not": "glGrisleOut"
    },
    "name": "Lieutenant Grisle"
   },
@@ -7547,7 +7548,7 @@
   {
    "id": "kade-ln2",
    "map": "gl-puddlebrook",
-   "x": 20,
+   "x": 18,
    "y": 15,
    "look": "kade",
    "talk": [
@@ -95482,7 +95483,7 @@
   {
    "id": "q-peg",
    "map": "gl-puddlebrook",
-   "x": 15,
+   "x": 27,
    "y": 6,
    "look": "rc-peg",
    "talk": [
@@ -97039,7 +97040,7 @@
   {
    "id": "q-crumb-0",
    "map": "gl-puddlebrook",
-   "x": 10,
+   "x": 11,
    "y": 11,
    "look": "rc-crumb",
    "talk": [
@@ -100956,7 +100957,7 @@
   {
    "id": "loughlan-ln2",
    "map": "gl-puddlebrook",
-   "x": 14,
+   "x": 15,
    "y": 13,
    "look": "loughlan",
    "talk": [
@@ -130658,7 +130659,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"\"Lightwells. Greyford, the small one, in the well. Clanghammer, the great one, under the engine. Tidewhistle, the tide bell.\"\""
+      "text": "\"Lightwells. Greyford, the small one, in the well. Clanghammer, the great one, under the engine. Tidewhistle, the tide bell.\""
      },
      {
       "say": "nan",
@@ -134320,6 +134321,11 @@
   ],
   "bellFreed": [
    {
+    "set": {
+     "glGrisleOut": true
+    }
+   },
+   {
     "mood": "triumph"
    },
    {
@@ -134365,9 +134371,9 @@
    {
     "goto": {
      "map": "gl-tidewhistle",
-     "x": 27,
-     "y": 12,
-     "facing": "down"
+     "x": 29,
+     "y": 14,
+     "facing": "right"
     }
    },
    {
@@ -134407,11 +134413,6 @@
         "text": "\"They're still people. Charlee, with me!\""
        },
        {
-        "set": {
-         "glSavedCrew": true
-        }
-       },
-       {
         "battle": "gl-flood",
         "win": [
          {
@@ -134433,13 +134434,13 @@
         "text": "Lee and Kade and Ami herd the whole town up to the high side of the shell. The grey ship rolls, and groans, and slides under."
        },
        {
-        "say": "",
-        "text": "A moment later, grey heads bob up beside the shell, spluttering and coughing. Doldrum's lifeboat hauls them in, one soggy sailor at a time. They're safe, but the ship and everything on it is gone."
-       },
-       {
         "set": {
          "glLeftCrew": true
         }
+       },
+       {
+        "say": "",
+        "text": "A moment later, grey heads bob up beside the shell, spluttering and coughing. Doldrum's lifeboat hauls them in, one soggy sailor at a time. They're safe, but the ship and everything on it is gone."
        },
        {
         "run": "tideAfter"
@@ -134463,7 +134464,8 @@
    },
    {
     "set": {
-     "glTreasureLost": true
+     "glTreasureLost": true,
+     "glSavedCrew": true
     }
    },
    {
@@ -134540,7 +134542,7 @@
    },
    {
     "say": "rhea",
-    "text": "\"\"He has my eyes. He has his father's laugh.\"\""
+    "text": "\"He has my eyes. He has his father's laugh.\""
    },
    {
     "say": "rhea",
@@ -135964,7 +135966,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"\"The grey sickness has me. The doctors say nothing can be done. My boy sat with me all night and held my hand. His hands were so warm. In the morning, I could breathe again.\"\""
+      "text": "\"The grey sickness has me. The doctors say nothing can be done. My boy sat with me all night and held my hand. His hands were so warm. In the morning, I could breathe again.\""
      },
      {
       "say": "",
@@ -135972,7 +135974,7 @@
      },
      {
       "say": "rhea",
-      "text": "\"\"You never asked why you got better. I gave it to you, Mother. All of my light. Every last bit. And you thought I had simply turned bad.\"\""
+      "text": "\"You never asked why you got better. I gave it to you, Mother. All of my light. Every last bit. And you thought I had simply turned bad.\""
      },
      {
       "say": "",

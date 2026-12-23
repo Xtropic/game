@@ -10,7 +10,7 @@ OUT = os.path.join(ROOT, "data/godlee/story.json")
 BATTLES = os.path.join(ROOT, "data/battle")
 
 
-def say(who, text): return {"say": who, "text": '"' + text + '"'}
+def say(who, text): return {"say": who, "text": text if text[:1] == text[-1:] == '"' and text.count('"') == 2 else '"' + text + '"'}  # somebody reading a page aloud is in speech marks already
 def n(text): return {"say": "", "text": text}
 def stage(s): return {"stage": s}
 def run(s): return {"run": s}

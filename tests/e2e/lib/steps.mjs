@@ -45,3 +45,18 @@ export const centre = async (page, map) => {
 
 /** What is going on when Lee can't get somewhere: what is on top of the map, and what the game thinks he is doing. */
 export const stuckOn = (page) => page.evaluate(() => { const g = window.__lull.game, s = window.__lull.scene(), e = window.__lull.explore(); return JSON.stringify({ top: g.scenes.top.id, tile: s.feetTile(), off: [s.player.x - s.feetTile()[0] * 16 - 2, s.player.y - s.feetTile()[1] * 16 + 2].map(Math.round), axis: g.input.axis(), settle: s.settle, lit: s.world.renderable, busy: e.busy, dialog: e.dialog, fading: e.fading, joining: e.joining, glide: !!s.glide, pages: ["menu", "base", "shop", "ring", "namer", "notes", "company"].filter((k) => s[k]?.open), nothing: s.pageWait ? "waiting for a page" : "" }); });
+
+/** People take up less than a whole tile, so Lee can slip between two of them into a corner the whole-tile route sees no way
+ *  out of (Pia's telescope in Tidewhistle). He gets out as a person would: walks one way till he stops, then another, till
+ *  there is a route again. Gives that route, or null if there really is no way out. */
+export const slipOut = async (page, map, route) => {
+  for (const code of ["ArrowDown", "ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "ArrowUp", "ArrowRight"]) {
+    const gone = await page.evaluate(([code, map]) => new Promise((done) => {
+      const key = (t) => window.dispatchEvent(new KeyboardEvent(t, { code, key: code, bubbles: true })); let at = "", still = 0, frames = 0;
+      const f = () => { const s = window.__lull.scene(), now = `${s.player.x},${s.player.y}`; still = now === at ? still + 1 : 0; at = now; if (s.map.file.id !== map || still > 6 || ++frames > 90) { key("keyup"); return done(s.map.file.id !== map); } requestAnimationFrame(f); };
+      key("keydown"); requestAnimationFrame(f);
+    }), [code, map]);
+    if (gone) return null; const p = await route(); if (p) return p;
+  }
+  return null;
+};

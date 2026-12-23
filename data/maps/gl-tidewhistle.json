@@ -2,6 +2,21 @@
  "id": "gl-tidewhistle",
  "name": "Tidewhistle",
  "music": "town",
+ "lights": [
+  {
+   "x": 33.4,
+   "y": 13.8,
+   "r": 4.8,
+   "color": 3161176,
+   "when": {
+    "stage": "g44",
+    "not": [
+     "glSavedCrew",
+     "glLeftCrew"
+    ]
+   }
+  }
+ ],
  "legend": {
   "~": "water",
   ":": "cobble",

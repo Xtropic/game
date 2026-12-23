@@ -178,4 +178,4 @@ def add(G):
     # whoever there wasn't room for in the scene: a look round the square
     rest = [iff({"flag": flag, "not": [f"night.{flag}"] + ([f"kd.broken.{land}"] if land else [])}, [n(lines[1])]) for flag, land, *lines in PLACES]
     actors.append(actor("faces-ln2", "gl-puddlebrook", 20, 13, "glint", [n("Every face in the lantern light is somebody Lee knows."), *rest], {"stage": "g108"}, "Faces in the crowd"))
-    actors.append(actor("loughlan-ln2", "gl-puddlebrook", 14, 13, "loughlan", [n("Loughlan is up long past his bedtime. He's wearing {hat}. He looks magnificent.")], {"stage": "g108"}, "Loughlan"))
+    actors.append(actor("loughlan-ln2", "gl-puddlebrook", 15, 13, "loughlan", [n("Loughlan is up long past his bedtime. He's wearing {hat}. He looks magnificent.")], {"stage": "g108"}, "Loughlan"))
