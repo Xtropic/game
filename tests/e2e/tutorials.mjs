@@ -231,6 +231,8 @@ try {
     if (!/press Space/.test(a.coach)) fail(`no pause prompt after the trick (${a.coach})`); else ok(`pause prompt: ${a.coach}`);
     await key("Space", 400);
     a = await army();
+    await page.waitForTimeout(600); await shot("11b-drill-paused");
+    if (await page.evaluate(() => window.__lull.game.scenes.top.panel.children.some((c) => /^PAUSED/.test(c.text ?? "")))) fail("PAUSED shows through Snooze's words");
     if (!a.paused || !/Stopped!/.test(a.coach)) fail(`pause not taught (${JSON.stringify(a)})`); else ok(`paused: ${a.coach}`);
     await key("Space", 400);
     a = await army(); if (a.paused || a.coach) fail(`still paused or prompting (${JSON.stringify(a)})`); else ok("carried on; the drill prompts are done");
