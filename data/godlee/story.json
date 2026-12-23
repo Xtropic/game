@@ -4238,8 +4238,7 @@
     "stage": [
      "g24",
      "g25",
-     "g26",
-     "g27"
+     "g26"
     ]
    }
   },
@@ -4275,7 +4274,24 @@
    ],
    "when": {
     "stage": "g27",
-    "flag": "glPipGone"
+    "flag": "glKadeAlone"
+   }
+  },
+  {
+   "id": "nan-dome",
+   "map": "gl-arena",
+   "x": 10,
+   "y": 7,
+   "look": "nan",
+   "talk": [
+    {
+     "say": "",
+     "text": "Nan is looking at her hands."
+    }
+   ],
+   "when": {
+    "stage": "g27",
+    "flag": "glNanDome"
    }
   },
   {
@@ -125645,16 +125661,6 @@
    ]
   },
   {
-   "map": "gl-tidewhistle",
-   "tile": "stonewall",
-   "do": [
-    {
-     "say": "",
-     "text": "The grey ship's hull, cold and smooth, humming faintly."
-    }
-   ]
-  },
-  {
    "map": "gl-emberglen",
    "tile": "boiler",
    "do": [
@@ -129846,6 +129852,11 @@
     "text": "And a very small old lady with a flask of tea walks out into the middle of the arena, and puts it down carefully on the sand."
    },
    {
+    "set": {
+     "glNanDome": true
+    }
+   },
+   {
     "say": "nan",
     "text": "\"Not today, thank you.\""
    },
@@ -129890,6 +129901,11 @@
    {
     "say": "",
     "text": "And when Kade comes running back across the empty arena, he's alone."
+   },
+   {
+    "set": {
+     "glKadeAlone": true
+    }
    },
    {
     "say": "kade",

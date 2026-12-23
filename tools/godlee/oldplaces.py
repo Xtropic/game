@@ -383,10 +383,13 @@ def arena():  # a good painting with two torn flags: floor laid over them, then 
     spots = done
     def stand(c, q, x, y): y = min(y + .12 * k, c.height - 2); c.alpha_composite(q, (int(max(0, min(c.width - q.width, x - q.width / 2))), int(max(0, y - q.height))))
     for (x, y), n in sorted(spots, key=lambda s: s[0][1]): stand(crowd, folk[n] if r.random() < .5 else ImageOps.mirror(folk[n]), x, y)
-    wall(ImageDraw.Draw(crowd), [t for t in ts if t > math.pi * .98]); stand(crowd, fig("pip"), 15.62 * k, 13.12 * k); stand(crowd, fig("kade"), 15.5 * k, 13.95 * k)  # she is on his shoulders
+    wall(ImageDraw.Draw(crowd), [t for t in ts if t > math.pi * .98]); stand(crowd, fig("pip"), 15.47 * k, 12.98 * k); stand(crowd, fig("kade"), 15.5 * k, 13.95 * k)  # she is on his shoulders
     kin = Image.new("RGBA", (int(4 * k), int(2.4 * k)), (0, 0, 0, 0)); [stand(kin, fig(n), x * k, 2.2 * k) for n, x in (("mum", .6), ("loughlan", 1.45), ("dad", 2.3), ("jude", 3.2))]
-    sheet = Image.new("RGBA", (im.width, im.height + kin.height + 2), (0, 0, 0, 0)); sheet.paste(crowd, (0, 0)); sheet.paste(kin, (0, im.height + 2)); sheet.save("public-godlee/painted/arena/sheet.webp", quality=80, method=6)
-    idx["gl-arena"].update(sheet="sheet.webp", fronts=[dict(r=[0, 0, *im.size], x=0, y=0, k=round(1 / k, 6), base=0, flat=True, when={"stage": "g27", "not": "glPipGone"}), dict(r=[0, im.height + 2, *kin.size], x=3.3, y=11.75, k=round(1 / k, 6), base=0, flat=True, when={"stage": "g27", "flag": "glFamilyCome", "not": "glJudeSafe"})])
+    A.MADE.update(oldart.OURS); fire = A.made("firepit"); fire = fire.resize((round(1.5 * k), round(1.5 * k * fire.height / fire.width)), Image.LANCZOS)  # that night: a little fire, and the broken mirror in the sand
+    night = Image.new("RGBA", (int(6 * k), int(2.4 * k)), (0, 0, 0, 0)); night.alpha_composite(fire, (0, int(2.3 * k) - fire.height)); d = ImageDraw.Draw(night)
+    for x, y, a in ((3.6, .7, .2), (3.95, .95, 1.4), (4.3, .65, 2.5), (4.05, .45, 3.6), (4.6, 1.0, .9)): d.polygon([((x + .15 * math.cos(a + b)) * k, (y + .1 * math.sin(a + b)) * k) for b in (0, 1.7, 3.4)], fill=(206, 228, 240), outline=(70, 60, 60), width=3)
+    sheet = Image.new("RGBA", (im.width, im.height + kin.height + 2), (0, 0, 0, 0)); sheet.paste(crowd, (0, 0)); sheet.paste(kin, (0, im.height + 2)); sheet.paste(night, (kin.width + 2, im.height + 2)); sheet.save("public-godlee/painted/arena/sheet.webp", quality=80, method=6)
+    idx["gl-arena"].update(sheet="sheet.webp", fronts=[dict(r=[0, 0, *im.size], x=0, y=0, k=round(1 / k, 6), base=0, flat=True, when={"stage": "g27", "not": "glPipGone"}), dict(r=[0, im.height + 2, *kin.size], x=3.3, y=11.75, k=round(1 / k, 6), base=0, flat=True, when={"stage": "g27", "flag": "glFamilyCome", "not": "glJudeSafe"}), dict(r=[kin.width + 2, im.height + 2, *night.size], x=7.9, y=8.6, k=round(1 / k, 6), base=0, flat=True, when={"stage": "g27", "flag": "glClashDone"})])
     json.dump(idx, open("public-godlee/painted/index.json", "w"), indent=1); print("arena", im.size, [os.path.getsize("public-godlee/painted/arena/" + f) // 1024 for f in ("ground.webp", "sheet.webp")])
 
 if __name__ == "__main__":

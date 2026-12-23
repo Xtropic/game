@@ -444,7 +444,7 @@ def add(G):
     S["nanShield"] = [
         mood("tension"),
         n("The biggest grey ship is turning. A huge grey needle on its nose swings round and points at the stands, where people are still packed in, and starts to glow."),
-        n("And a very small old lady with a flask of tea walks out into the middle of the arena, and puts it down carefully on the sand."),
+        n("And a very small old lady with a flask of tea walks out into the middle of the arena, and puts it down carefully on the sand."), sett(glNanDome=True),
         say("nan", "Not today, thank you."),
         n("Nan Tilly lifts her hands. Light pours out of her, gold and white, and spreads over the stands like a great glass dome. The grey beam hits it, and breaks, and scatters into nothing."),
         n("The dome holds. And holds. Nan's knees shake. The light gets thinner. Thinner."),
@@ -455,7 +455,7 @@ def add(G):
         say("nan", "I'm fine, dear. I'm perfectly fine. I'm just... ordinary now."),
         say("nan", "That was the last of it. My light. All of it. I gave it away."),
         n("In the chaos, nobody saw Skarra's troopers in the tea shop. Nan's old Lightkeeper journal, the one she kept under the counter, is gone."),
-        n("And when Kade comes running back across the empty arena, he's alone."),
+        n("And when Kade comes running back across the empty arena, he's alone."), sett(glKadeAlone=True),
         say("kade", "Pip. I can't find Pip. She was right behind me. She was RIGHT behind me."),
         sett(**{"glClashDone": True, "cloudspire.hush": True}),  # the city goes indoors (city_cloudspire.py)
         run("spark"),
@@ -522,9 +522,10 @@ def add(G):
         actor("teapot", TS, 8, 3, "glint", [run("chorePour")], {"stage": "g22", "not": "glChorePour"}, "The big teapot"),
         actor("wren", CS, 3, 14, "wren", [run("wren")], {"stage": ["g23", "g24", "g25", "g26", "g27", "g29"]}),
         actor("kade", CS, 30, 12, "kade", [run("kade")], {"stage": ["g24", "g25", "g26"]}),
-        actor("pip", CS, 28, 13, "pip", [run("pip")], {"stage": ["g24", "g25", "g26", "g27"]}),
+        actor("pip", CS, 28, 13, "pip", [run("pip")], {"stage": ["g24", "g25", "g26"]}),
         actor("kade-clash", AR, 15, 13, "glint", [say("kade", "Go on, lightbulb! Pip's cheering for you. Well. For the dog.")], {"stage": "g27", "not": "glPipGone"}, "Kade and Pip"),  # painted among the crowd, Pip on his shoulders
-        actor("kade-alone", AR, 12, 13, "kade", [n("Kade keeps looking round the empty stands.")], {"stage": "g27", "flag": "glPipGone"}),
+        actor("kade-alone", AR, 12, 13, "kade", [n("Kade keeps looking round the empty stands.")], {"stage": "g27", "flag": "glKadeAlone"}),
+        actor("nan-dome", AR, 10, 7, "nan", [n("Nan is looking at her hands.")], {"stage": "g27", "flag": "glNanDome"}),
         actor("jude-clash", CS, 15, 9, "jude", [run("judeCam")], {"stage": "g27", "flag": "glFamilyCome"}),
         actor("liftman", CS, 17, 22, "fisher", [say("liftman", "Lift's for going down. You've only just come up.")], {"stage": ["g21", "g22", "g23", "g24", "g25", "g26", "g27"]}, "The lift keeper"),
         actor("brakk-town", CS, 19, 13, "brakk", [say("brakk", "Grand Clash, lightbulb. I'll see you on the sand.")], {"stage": ["g24", "g25", "g26"]}),

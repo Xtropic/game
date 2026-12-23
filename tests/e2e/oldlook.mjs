@@ -12,6 +12,7 @@ process.env.SHOTS = JSON.stringify([
   ["mill-room", "gl-in-mill", 3, 5, {}], ["home-visit", "gl-lighthouse", 18, 13, { stage: "g70" }], ["after-bertram", "gl-puddlebrook", 17, 14, { stage: "g110" }], ["gloam-girl", "gl-gloam", 13, 13, { stage: "g95" }], ["camp-fire", "gl-spirecamp", 12, 7, { stage: "g100", light: "night" }],
   ["tea-shop", "gl-teashop", 5, 5, { stage: "g22", light: "day" }], ["clash-way-in", "gl-arena", 10, 14, { stage: "g27", glFamilyCome: true, glClashDone: true }], ["clash-sand", "gl-arena", 10, 7, {}], ["clash-side", "gl-arena", 6, 9, {}], ["clash-raid", "gl-arena", 10, 11, { light: "ash", glJudeSafe: true }], ["clash-pip-gone", "gl-arena", 10, 11, { light: "dusk", glPipGone: true }], ["clash-after", "gl-arena", 10, 12, { stage: "g29", light: "day" }],
   ["gloam-north", "gl-gloam", 16, 2, { stage: "g95", light: "day" }], ["gloam-south", "gl-gloam", 18, 15, {}], ["gloam-gorge", "gl-gloam", 20, 15, {}], ["camp-edge", "gl-spirecamp", 23, 7, { stage: "g100", light: "night" }],
+  ["clash-night", "gl-arena", 10, 11, { stage: "g27", light: "night", glPipGone: true, glNanDome: true, glKadeAlone: true, glClashDone: true }], ["shell-square", "gl-tidewhistle", 17, 12, { stage: "g41", light: "day" }], ["shell-ship", "gl-tidewhistle", 30, 12, {}], ["shell-after", "gl-tidewhistle", 27, 14, { stage: "g49", glSavedCrew: true }],
   ["spiretop", "gl-spiretop", 7, 7, { stage: "g103", light: "night" }],
 ]);
 process.env.OUT = "test-results/oldlook"; await import("./shots.mjs");

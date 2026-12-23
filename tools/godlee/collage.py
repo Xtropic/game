@@ -86,6 +86,7 @@ def harvest():
         th, tw = len(rows), len(rows[0])
         kinds = [[GROUND_OF.get(L.get(c, "grass"), L.get(c, "grass")) for c in r] for r in rows]
         first = os.path.expanduser(f"~/code/god-lee-private/art/city-backup/{mid}.webp")  # as it was before a city was joined to it (cityart.join): no lamps or stairs in the patches
+        if mid in ("gl-clanghammer", "gl-cloudspire") and not os.path.exists(first): print("no clean copy of", mid, "here: its lamps and signs would be printed all over the paving, so its patches are left out"); continue
         img = Image.open(first if os.path.exists(first) else f"{OUT}/{e['dir']}{e['ground']}").convert("RGB")
         A = e.get("apron", 0)
         ppt = img.width / (tw + 2 * A)

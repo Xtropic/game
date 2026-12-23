@@ -191,7 +191,7 @@ for y in range(3, 14):
     for x in range(3, 19):
         if ((x - 10.5) / 7.4) ** 2 + ((y - 8) / 5.0) ** 2 < 1: ar.put(x, y, "-")
 [ar.put(x, y, "S") for y in range(1, 15) for x in range(1, 21) if ((x - 10.5) / 7.9) ** 2 + ((y - 8) / 5.2) ** 2 >= 1 and not (6 < x < 15 and y > 11)]  # the crowd's steps: nobody walks on those
-ar.put(3, 3, "p"); ar.put(18, 3, "p"); ar.put(10, 15, "e"); ar.put(11, 15, "e")
+ar.put(3, 3, "p"); ar.put(18, 3, "p"); ar.put(15, 12, "S"); ar.put(10, 15, "e"); ar.put(11, 15, "e")
 save("gl-arena", "The Grand Clash", "town", LEGEND_ARENA, ar, (10, 14))
 
 # ================= Part 3: the lighthouse and Clanghammer =================
@@ -279,7 +279,7 @@ tw.put(16, 10, "p")                                                             
 house(tw, 10, 17, 4, 3, 12)                                                          # the float house
 tw.rect(13, 20, 15, 20, "x")                                                         # ballast stones
 tw.rect(0, 12, 3, 12, "_"); tw.put(0, 12, "e")                                       # Ami's jetty, west
-tw.rect(30, 12, 33, 12, "_"); tw.rect(31, 13, 33, 16, "S")                           # the grey ship, moored east
+tw.rect(30, 12, 33, 12, "_"); tw.rect(31, 13, 33, 16, "~")                           # the grey ship is moored east (its picture: city_tidewhistle.py, until it sinks)
 for (x, y) in [(9, 4), (24, 4), (3, 11), (30, 9)]: tw.put(x, y, "T")
 tw.rect(4, 12, 29, 12, "."); tw.rect(16, 7, 16, 21, ".")
 tw.put(16, 10, "p"); tw.put(16, 21, "R")

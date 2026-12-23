@@ -276,7 +276,6 @@ def add(G):
         {"map": TW, "tile": "flag", "do": [run("tideClock")]},
         {"map": TW, "tile": "stall", "do": [iff({"stage": "g41", "not": "chair.clatter"}, [run("clatterHunt")], [n("Bells of every size, all tinkling in the breeze.")])]},
         {"map": TW, "tile": "crate", "do": [n("Ballast stones, heavy as anything.")]},
-        {"map": TW, "tile": "stonewall", "do": [n("The grey ship's hull, cold and smooth, humming faintly.")]},
     ])
     zones.extend([
         {"map": BH, "area": [4, 5, 8, 6], "when": {"stage": "g43"}, "do": [run("bell")]},
