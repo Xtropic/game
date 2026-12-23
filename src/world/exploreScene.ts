@@ -1152,7 +1152,7 @@ export class ExploreScene implements Scene, StoryHost {
     y += txt(how, 30, "#ffe9a8", y, true).height + 22 * sc;
     y += txt("Haloria is bright again, and the lanterns of Puddlebrook are lit.", 20, "#f3ead6", y).height + 26 * sc;
     y += txt("Made for Lee, with love from Uncle Mathew.", 22, "#ffd9a0", y).height + 22 * sc;
-    y += txt("With the voices of Lee, Orla, Daddy, Jude, Grandad, Granny and Amy.\nBaby sounds: reinsamba (CC BY 3.0), Litlok (CC BY-SA 4.0) and stephan, from Wikimedia Commons.", 16, "#d8ccb0", y).height + 20 * sc;
+    y += txt("With the voices of Lee, Orla, Daddy, Jude, Grandad, Granny and Amy.\nBaby sounds: reinsamba (CC BY 3.0), Litlok (CC BY-SA 4.0) and stephan, from Wikimedia Commons.", 16, "#efe6d0", y).height + 20 * sc;
     txt(say(`Press ${keyFor("confirm")} to keep exploring Haloria`, "Tap to keep exploring Haloria") .toUpperCase(), 24, "#ffd451", y, true);
     this.cover.alpha = 0.94; this.ended = c; this.hud.addChild(c); this.objective.visible = false;
     this.cover.eventMode = "static"; this.cover.once("pointertap", () => { if (this.ended) this.carryOn(); });

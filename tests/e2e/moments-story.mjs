@@ -34,9 +34,9 @@ if(PART==="tour"){
 // big moments, each from the map where the story starts it. node tour.mjs outdir name...
 const S={greyShip:["g10","gl-puddlebrook",16,12],afterBurst:["g11","gl-puddlebrook",16,12],race:["g25","gl-cloudspire",29,13],nanShield:["g27","gl-arena",10,8],lamp:["g30","gl-lamproom",8,3],pram:["g72","gl-lighthouse",10,10],greyLighthouse:["g73","gl-lighthouse",10,10],cages:["g92","gl-doors",14,5],bridge9:["g93","gl-gloam",20,10],umbrax:["g95","gl-gloam",30,11]};
 const EX={"recruited.brakk":true,"recruited.fen":true,"recruited.hetty":true,"recruited.snooze":true,"recruited.marisol":true,"recruited.oyun":true,glPainted:true};
-for(const [dir,names,PICK] of [["tour",Object.keys(S),0],["talk",["bridge9"],0],["fight",["bridge9"],1]]){
+for(const [dir,names,PICK] of [["tour",Object.keys(S),0],["talk",["bridge9"],0],["fight",["bridge9"],1],["told",["umbrax"],1]]){
 const g=await start("?tv&cut",dir); const {st,btn,shot,wait,sec,flags,run,noFight,clear}=g; await wait(1500); await clear(); await noFight();
-for(const n of names){const [stg,map,x,y]=S[n]; await flags({stage:stg,opened:true,...EX,glSavedCrew:dir==="talk"}); if(n==="greyShip")await flags({glWellBroken:false}); await run([{goto:{map,x,y,facing:"up"}}]); await wait(1500); await run([{run:n}]); console.log("=====",n,sec());
+for(const n of names){const [stg,map,x,y]=S[n]; await flags({stage:stg,opened:true,...EX,glSavedCrew:dir==="talk",glToldNan:dir==="told"}); if(n==="greyShip")await flags({glWellBroken:false}); await run([{goto:{map,x,y,facing:"up"}}]); await wait(1500); await run([{run:n}]); console.log("=====",n,sec());
  let last="",idle=0,post=0,seen=0,t0=Date.now();
  while(idle<6&&Date.now()-t0<400000){const s=await st();const key=s.top+s.cut+s.sh+s.dialog;
   if(s.top==="cutscene"){idle=0;seen=1;post=0;if(key!==last&&s.st>.9){last=key;console.log(sec(),"CUT",s.cut,s.sh,"/",s.sn,s.map);await shot(`${s.cut}-${s.sh}`)}else await wait(100);continue;}

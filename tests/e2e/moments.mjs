@@ -28,7 +28,7 @@ async function start(query, out) {
 const A=0,B=1,UP=12,DOWN=13,LEFT=14,RIGHT=15;
 const PART=process.argv[2]??"cuts"; // cuts, endings (moments-endings.mjs) games (moments-games.mjs) or games2: four runs, as one would be too long for a slow machine
 if(PART==="cuts"){ // the moments
-const ids="gl-morning,gl-greyship,gl-burst,gl-burst-ship,gl-burst-well,gl-race,gl-dock,gl-dome,gl-ordinary,gl-spark,gl-lamp,gl-blaze,gl-greyface,gl-lampdies,gl-reunion,gl-bridge,gl-bridge-dad,gl-skye,gl-keep,gl-drained,gl-godlee,gl-march,gl-spire,gl-colours,gl-nanlight,gl-lanterns,gl-hatch,gl-slap,gl-starfall,gl-lantern".split(",");
+const ids="gl-morning,gl-greyship,gl-burst,gl-burst-ship,gl-burst-well,gl-race,gl-dock,gl-dome,gl-ordinary,gl-spark,gl-lamp,gl-blaze,gl-greyface,gl-lampdies,gl-reunion,gl-bridge,gl-bridge-dad,gl-asleep,gl-skye,gl-keep,gl-drained,gl-godlee,gl-mother,gl-doorway,gl-march,gl-spire,gl-beaten,gl-colours,gl-nanlight,gl-lanterns,gl-hatch,gl-slap,gl-starfall,gl-lantern".split(",");
 { const g=await start("?title&tv&cut","open"); for(let i=0;i<40&&await g.top()!=="title";i++) await g.wait(500); await g.wait(1500); await g.shot("title"); await g.btn(A); await g.wait(1200); await g.shot("difficulty"); await g.stop(); }
 const g=await start("?tv&cut","cut"); const {page,shot,wait,flags}=g;
 await wait(1500);

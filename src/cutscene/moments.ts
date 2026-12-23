@@ -181,7 +181,7 @@ const burstShip: CutDef = { id: "gl-burst-ship", hold: 1, shots: [
     L(0.8, (g, f) => { const x = 130 + f.p * 120, y = 74 - f.p * 28; smoke(g, [[x - 30, y], [x + 26, y + 4]], f.T * 2, [40, 36, 46], 0.7, 74); g.save(); g.translate(x, y); g.rotate(-0.24 + Math.sin(f.t * 5) * 0.05); ship(g, 0, 0, 0.95 - f.p * 0.45, f.T, 1.2); g.restore(); }),
   ] },
 ] };
-const burstWell: CutDef = { id: "gl-burst-well", hold: 1, shots: [
+const burstWell: CutDef = { id: "gl-burst-well", hold: 2, shots: [
   { dur: 3, from: C(160, 80, 1.02), to: C(160, 76, 1.12), into: "dissolve", shake: (p) => (p > 0.18 && p < 0.34 ? 4 : 0), cues: [[0.55, () => { sfx.hit(); sfx.miss(); }]], layers: [
     L(1, (g, f) => { place(g, "puddlebrook", 0.48, 0.44, 2.4); if (f.t < 0.6) fig(g, "painted/puddlebrook/well", 160, 116, 74); else { fig(g, "wellbroken", 160, 118, 60); for (let i = 0; i < 9; i++) { const k = f.t - 0.6, r = 9 + k * 15 + rnd(i, 1) * 8, x = 160 + (rnd(i, 2) - 0.5) * 90, y = 112 - k * 8 - rnd(i, 3) * 12, a = Math.max(0, 0.6 - k * 0.28); const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(226,210,190,${a})`); gr.addColorStop(1, "rgba(226,210,190,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } } }),
     L(0, (g) => { const gr = g.createLinearGradient(0, 0, VW, VH); gr.addColorStop(0, "rgba(90,50,120,0.42)"); gr.addColorStop(1, "rgba(255,150,70,0.3)"); g.fillStyle = gr; g.fillRect(-60, -60, VW + 120, VH + 120); }),
@@ -393,6 +393,7 @@ const hatch: CutDef = { id: "gl-hatch", hold: 2, shots: [
 /** The grey hall at the heart of the Gloam: Lord Umbrax by his pool, before the last great choice. */
 const greyhall = (g: G, f: Frame): void => {
   place(g, "keep", 0.5, 0.5, 1.3, "brightness(0.45)"); for (const x of [8, 82, 158, 236, 312]) { g.fillStyle = "#24222c"; g.fillRect(x - 8, -60, 20, 192); }
+  g.fillStyle = "#1a1922"; g.fillRect(-80, -80, VW + 160, 100); // the roof, lost in the dark
   g.fillStyle = "#3a3844"; g.fillRect(-60, 128, VW + 120, 120); for (let i = 0; i < 12; i++) { g.fillStyle = "rgba(20,18,28,0.5)"; g.fillRect(-50 + i * 36, 128, 1, 60); }
   glow(g, 222, 138, 60, "rgba(200,195,230,0.6)"); g.fillStyle = "#c8c6d8"; g.beginPath(); g.ellipse(222, 140, 44, 7 + Math.sin(f.T * 2) * 0.4, 0, 0, 7); g.fill();
 };
@@ -402,7 +403,7 @@ const greykeep: CutDef = { id: "gl-keep", hold: 5, shots: [
   ] },
 ] };
 /** His cold hand on Charlee's paw, and the gold draining out. */
-const drained: CutDef = { id: "gl-drained", hold: 4, shots: [
+const drained: CutDef = { id: "gl-drained", hold: 9, shots: [
   { dur: 4.2, from: C(164, 90, 1), to: C(162, 90, 1.06), into: "cut", ease: "linear", cues: [[0.4, () => sfx.miss()]], layers: [
     L(1, (g, f) => { greyhall(g, f); const k = smooth(0.8, 3.6, f.t); fig(g, "umbrax", 214, 146, 104, { flip: true, rot: -0.1 }); fig(g, "lee", 86, 152, 96, { rot: 0.05 });
       fig(g, "charlee", 158, 154, 54); fig(g, "charlee", 158, 154, 54, { filter: GREY, alpha: k, shadow: false }); glow(g, 184, 138, 26 + k * 18, `rgba(210,205,240,${0.3 + k * 0.4})`);
@@ -414,14 +415,39 @@ const greybridge = (g: G, f: Frame): void => {
   sky(g, [[0, "#3c3a48"], [0.7, "#76727e"], [1, "#a8a2a4"]]); smoke(g, [[60, 176], [170, 184], [270, 176]], f.T, [70, 66, 80], 0.5, 60);
   g.fillStyle = "#4e4c58"; g.fillRect(-60, 142, VW + 120, 14); for (let i = 0; i < 14; i++) { g.fillStyle = "#3f3d48"; g.fillRect(-40 + i * 30, 142, 1.2, 14); }
 };
-const bridge: CutDef = { id: "gl-bridge", hold: 5, shots: [
+const bridge: CutDef = { id: "gl-bridge", hold: 6, shots: [
   { dur: 4, from: C(214, 92, 1.4), to: C(160, 84, 1.02), cues: [[0.5, () => sfx.miss()]], layers: [
     L(1, (g, f) => { greybridge(g, f); fig(g, "skarra", 250, 144, 100, { flip: true }); fig(g, "charlee", 114, 145, 44); fig(g, "lee", 68, 144, 94); }),
   ] },
 ] };
-const bridgeDad: CutDef = { id: "gl-bridge-dad", hold: 5, shots: [
+const bridgeDad: CutDef = { id: "gl-bridge-dad", hold: 10, shots: [
   { dur: 3.6, from: C(152, 90, 1), to: C(160, 90, 1.04), into: "cut", layers: [
     L(1, (g, f) => { greybridge(g, f); const m = smooth(0.2, 2.6, f.t); fig(g, "charlee", 54, 145, 40); fig(g, "npc3", 96 + m * 34, 144, 104); fig(g, "skarra", 226, 144, 100, { flip: true }); }),
+  ] },
+] };
+/** Down on his knees, or hers: the legs are below the floor's edge. */
+const kneel = (g: G, id: string, x: number, y: number, h: number, o: FigOpts = {}): void => above(g, y, () => fig(g, id, x, y + h * 0.27, h, { ...o, shadow: false }));
+/** Beaten, and fast asleep, with her father beside her. */
+const asleep: CutDef = { id: "gl-asleep", hold: 3, shots: [
+  { dur: 3.8, from: C(176, 92, 1.12), to: C(172, 92, 1.3), into: "fade", cues: [[0.6, () => sfx.heal()]], layers: [
+    L(1, (g, f) => { greybridge(g, f); glow(g, 178, 100, 70, `rgba(255,190,130,${0.35 * smooth(0.6, 3, f.t)})`); kneel(g, "skarra", 192, 146, 100, { flip: true, rot: -0.14 }); fig(g, "npc3", 154, 146, 104, { rot: 0.07 }); }),
+  ] },
+] };
+/** Nan Tilly and the boy she lost: beside him if Lee told her the truth, in the doorway if he didn't. */
+const mother = (told: boolean): CutDef => ({ id: told ? "gl-mother" : "gl-doorway", hold: told ? 5 : 3, shots: [
+  { dur: 4, from: told ? C(180, 92, 1.1) : C(150, 90, 1.02), to: told ? C(190, 92, 1.3) : C(170, 90, 1.08), into: "fade", cues: [[0.5, () => sfx.heal()]], layers: [
+    L(1, (g, fr) => { greyhall(g, fr); const k = told ? smooth(1, 3.4, fr.t) : 0;
+      if (!told) { g.fillStyle = "#c8a878"; g.fillRect(22, 48, 44, 80); glow(g, 44, 104, 60, "rgba(255,214,150,0.4)"); }
+      glow(g, 206, 84, 50, `rgba(255,190,120,${0.45 * k})`); fig(g, "umbrax", 222, 138, 104, { flip: true }); fig(g, "nan", told ? 192 : 46, told ? 142 : 134, 80);
+      fig(g, "b/glgod", 112, 152, 96, { shadow: false }); halo(g, 110, 51, 1.1, fr.T); fig(g, "charlee", told ? 58 : 152, 152, 46); }),
+  ] },
+] });
+/** No fight left in him: what happens to Lord Umbrax is up to Lee. */
+const beaten: CutDef = { id: "gl-beaten", hold: 8, shots: [
+  { dur: 3.8, from: C(190, 92, 1.24), to: C(160, 84, 1.03), into: "fade", cues: [[0.5, () => sfx.miss()]], layers: [
+    L(0.1, (g, f) => { sky(g, [[0, "#1c1a2c"], [0.6, "#4a4458"], [1, "#8a7a7c"]]); smoke(g, [[40, 70], [280, 66]], f.T, [90, 84, 104], 0.35, 90); }),
+    L(1, (g, f) => { g.fillStyle = "#3a3844"; g.fillRect(-60, 128, VW + 120, 120); for (let i = 0; i < 12; i++) { g.fillStyle = "rgba(20,18,28,0.5)"; g.fillRect(-50 + i * 36, 128, 1, 60); } for (const x of [6, 300]) { g.fillStyle = "#24222c"; g.fillRect(x - 8, 40, 20, 92); }
+      g.fillStyle = "rgba(0,0,0,0.3)"; g.beginPath(); g.ellipse(222, 144, 24, 4, 0, 0, 7); g.fill(); kneel(g, "umbrax", 222, 144, 100, { flip: true, rot: -0.1 }); fig(g, "charlee", 60, 150, 44); fig(g, "b/glgod", 128, 150, 98, { shadow: false }); halo(g, 126, 47, 1.1, f.T); }),
   ] },
 ] };
 /** Her own light, given back. */
@@ -429,8 +455,8 @@ const nanlight: CutDef = { id: "gl-nanlight", hold: 4, shots: [
   { dur: 3.6, from: C(160, 96, 1.4), to: C(160, 84, 1.04), bloom: 0.85, cues: [[0.5, () => sfx.heal()], [1.3, () => sfx.pickup()]], layers: [
     L(0.1, (g) => sky(g, [[0, "#5a4a78"], [0.55, "#e0987a"], [1, "#ffe0a8"]])),
     L(0.4, (g, f) => cloudSea(g, 126, f.T, "#ffe8c4", "#c890a0", 4, 3)),
-    L(1, (g, f) => { g.fillStyle = "#4a4450"; g.fillRect(-60, 146, VW + 120, 100); const k = smooth(0.4, 1.8, f.t); fig(g, "b/glgod", 104, 152, 98, { shadow: false }); halo(g, 102, 49, 1.1, f.T); fig(g, "nan", 196, 152, 80, { flip: true });
-      glow(g, 190, 101, 12 + k * 30, `rgba(255,170,80,${0.5 + k * 0.4})`); orb(g, 190, 101, 1.5 + k * 0.9, "#fff0c8", "rgba(255,150,60,0.95)", 11); }), // the spark is in her palm, the colour of tea and toast
+    L(1, (g, f) => { g.fillStyle = "#4a4450"; g.fillRect(-60, 146, VW + 120, 100); const k = smooth(0.4, 1.8, f.t); fig(g, "b/glgod", 104, 152, 98, { shadow: false }); halo(g, 102, 49, 1.1, f.T); glow(g, 190, 101, 14 + k * 34, `rgba(255,170,80,${0.45 + k * 0.4})`); fig(g, "nan", 196, 152, 80, { flip: true });
+      orb(g, 187, 96, 1.2 + k * 0.6, "#fff0c8", "rgba(255,150,60,0.9)", 7); }), // the spark is in her palm, the colour of tea and toast
   ] },
 ] };
 
@@ -444,6 +470,6 @@ const slap: CutDef = { id: "gl-slap", hold: 2, shots: [
   ], over: (g, f) => words(g, f.t, "SLAP!", "", 244, 66, 30, { at: 0.02, col: "#ffd451" }) },
 ] };
 
-export const MOMENTS: CutDef[] = [morning, greyship, burst, race, dock, dome, ordinary, spark, lamp, blaze, greyface, lampdies, reunion, skye, godlee, colours, lanterns2, hatch, slap, burstShip, burstWell, greykeep, drained, bridge, bridgeDad, nanlight];
+export const MOMENTS: CutDef[] = [morning, greyship, burst, race, dock, dome, ordinary, spark, lamp, blaze, greyface, lampdies, reunion, skye, godlee, colours, lanterns2, hatch, slap, burstShip, burstWell, greykeep, drained, bridge, bridgeDad, asleep, mother(true), mother(false), beaten, nanlight];
 /** Scenes painted afresh from the save each time, because who is in them depends on what Lee has done. */
 export const MADE: Record<string, (f: Flags) => CutDef> = { "gl-march": march, "gl-spire": spiretop };
