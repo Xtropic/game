@@ -51,7 +51,7 @@
   {
    "id": "grisle",
    "name": "Lieutenant Grisle",
-   "look": "scout",
+   "look": "grisle",
    "side": "foe",
    "row": "front",
    "skills": [

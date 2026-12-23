@@ -2,6 +2,20 @@
  "id": "gl-arena",
  "name": "The Grand Clash",
  "music": "town",
+ "lights": [
+  {
+   "x": 8,
+   "y": 10,
+   "r": 4,
+   "when": {
+    "stage": [
+     "g27",
+     "g29"
+    ],
+    "flag": "glClashNight"
+   }
+  }
+ ],
  "legend": {
   "S": "stonewall",
   ":": "cobble",
@@ -13,20 +27,20 @@
  },
  "rows": [
   "SSSSSSSSSSSSSSSSSSSSSS",
-  "SssssssssssssssssssssS",
-  "SssssssssssssssssssssS",
-  "Ss:p::::::::::::::p:sS",
-  "Ss:::::--------:::::sS",
-  "Ss:::------------:::sS",
-  "Ss::--------------::sS",
-  "Ss::--------------::sS",
-  "Ss::--------------::sS",
-  "Ss::--------------::sS",
-  "Ss::--------------::sS",
-  "Ss:::------------:::sS",
-  "Ss:::::--------:::::sS",
-  "Ss::::::::::::::::x:sS",
-  "Ss::::::::::::::::::sS",
+  "SSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSS",
+  "SSSpSSSSS::::SSSSSpSSS",
+  "SSSSSS:--------:SSSSSS",
+  "SSSSS------------SSSSS",
+  "SSSS--------------SSSS",
+  "SSS:--------------:SSS",
+  "SSS:--------------:SSS",
+  "SSS:--------------:SSS",
+  "SSSS--------------SSSS",
+  "SSSSS------------SSSSS",
+  "SSSSSS:--------SSSSSSS",
+  "SSSSSSS::::::::SSSSSSS",
+  "SSSSSSS::::::::SSSSSSS",
   "SSSSSSSSSSeeSSSSSSSSSS"
  ],
  "entities": [

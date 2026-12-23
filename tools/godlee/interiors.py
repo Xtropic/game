@@ -94,7 +94,7 @@ def add(G):
                        n("Jude puts a crayony finger to his lips, very loudly.")]
     S["inHomeBed"] = [n("Lee's bed, his own pillow, and Charlee's blanket on the end."),
                       n("Coming home always makes everyone feel better. Charlee has already claimed the pillow.")]
-    ROOMS.append((PB, (5, 5), "home", "Lee's house", "puddle", [
+    ROOMS.append((PB, (7, 5), "home", "Lee's house", "puddle", [
         "k__t_____",
         "______m__",
         "b________",
@@ -181,7 +181,7 @@ def add(G):
     S["inFishMarket"] = [say("monger", "Fresh this morning! Mackerel, crab, and a lobster called Derek who is NOT for sale. He's the manager."),
                          say("monger", "Lobsters aren't red till they're cooked, you know. Alive, they're dark blue-green, so they hide on the sea floor."),
                          n("Derek waves a claw at Charlee. Charlee hides behind Lee.")]
-    ROOMS.append((HB, (23, 4), "fishmarket", "The fish market", "puddle", [
+    ROOMS.append((HB, (25, 4), "fishmarket", "The fish market", "puddle", [
         "sssssss",
         "_______",
         "x_____x",
@@ -192,18 +192,18 @@ def add(G):
     S["inMill"] = [say("millwife", "No candles in here, love. Flour dust floating in the air can catch fire all at once from one spark."),
                    say("millwife", "So we sweep every day and keep the lamps outside. My husband says I'm fussy. The mill's still standing, isn't it?"),
                    n("Everything in the mill is very gently shaking. So is Mrs Dunn. So, after a minute, is Lee.")]
-    ROOMS.append((BS, (18, 5), "mill", "The water mill", "puddle", [
+    ROOMS.append((BS, (20, 5), "mill", "The water mill", "puddle", [
         "yy__xx",
         "______",
         "__tt__",
         "______"],
-        [("in-miller", 2, 3, "riveter", run("inMill"), None, "Mrs Dunn")]))
+        [("in-miller", 2, 3, "th-painter", run("inMill"), None, "Mrs Dunn")]))
 
     S["inGrandadsTV"] = [n("Grandad's golf trophies, lined up on the mantelpiece. Every single one says RUNNER-UP."),
                          say(LEE, "He told me he won all of these.")]
     S["inGrannyTin"] = [n("Granny's biscuit tin. Inside: no biscuits, just buttons, string, and three spare reading glasses."),
                         find("in.grannySalve", "salve", "Under the buttons is a honey salve with a label in Granny's writing: FOR LEE'S KNEES.")]
-    ROOMS.append((BS, (7, 6), "grans", "Grandad and Granny's cottage", "puddle", [
+    ROOMS.append((BS, (8, 6), "grans", "Grandad and Granny's cottage", "puddle", [
         "kkk_m__",
         "_______",
         "b__t___",
@@ -278,7 +278,7 @@ def add(G):
                          "A cradle rocks very slowly by itself. The room is quiet and grey.")]
     S["inGrey4"] = [grey([say("greyfolk", "Look, a rainbow in the window glass! Light gets split up when it bends through the edge. Isn't it lovely?")],
                          "Two children sit on the floor with a pile of grey crayons, not drawing.")]
-    for i, door in enumerate([(5, 4), (17, 4), (5, 12), (17, 12)], 1):
+    for i, door in enumerate([(6, 4), (18, 4), (6, 12), (18, 12)], 1):
         ROOMS.append((GV, door, "grey%d" % i, "A Greyford house", "grey", [
             "k_____",
             "______",
@@ -310,7 +310,7 @@ def add(G):
     S["inReefHut"] = [say("apprentice", "Coral looks like rock, but it's alive. Each bump is a tiny animal, a polyp, building itself a stony cup."),
                       say("apprentice", "Millions of them, over thousands of years, make a reef. The biggest one in the world can be seen from space."),
                       n("A jar on the table holds a hermit crab in a shell that is clearly a thimble.")]
-    ROOMS.append((MG, (27, 9), "reefhut", "The reef keeper's hut", "tide", [
+    ROOMS.append((MG, (28, 9), "reefhut", "The reef keeper's hut", "tide", [
         "k__w_",
         "_____",
         "_t__b",
@@ -386,7 +386,7 @@ def add(G):
         "______",
         "_tt__b",
         "______"],
-        [("in-windman", 3, 1, "rc-kaveh", run("inWindTower"), None, "Old Kaveh")]))
+        [("in-windman", 4, 1, "rc-kaveh", run("inWindTower"), None, "Old Kaveh")]))
     ROOMS.append((SM, (25, 6), "bluedoor", "The house with the blue door", "sun", [
         "k____m",
         "______",

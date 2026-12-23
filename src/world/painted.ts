@@ -276,7 +276,7 @@ export class PaintedPlace {
       const s = new Sprite(new Texture({ source: sheet.source, frame: new Rectangle(...f.r) })); s.position.set(f.x * wx, f.y * wy); s.scale.set(f.k * wx, f.k * wy);
       const when: Cond | undefined = typeof f.when === "string" || f.until ? { ...(f.when ? { flag: f.when as string } : {}), ...(f.until ? { not: f.until } : {}) } : (f.when as Cond | undefined);
       if (when) { s.visible = false; this.some.push({ view: s, when, slide: f.slide ? [f.slide[0] * wx, f.slide[1] * wy, f.slide[2]] : undefined, x: s.x, y: s.y }); }
-      if (f.lit) this.lit.addChild(s); else if (f.flat) this.under.addChild(s); else this.depth.push({ view: s, feet: f.base * wy });
+      if (f.lit) this.lit.addChild(s); else if (f.flat) { s.label = "flat"; this.under.addChild(s); } else this.depth.push({ view: s, feet: f.base * wy });
       if (f.leans) this.heel(s, f.leans, f.r[2] * f.k * wx, f.r[3] * f.k * wy);
       if (f.spin) { const v = (f.spin * Math.PI) / 180; s.anchor.set(0.5); s.x += (f.r[2] * f.k * wx) / 2; s.y += (f.r[3] * f.k * wy) / 2; this.anim.push((dt) => { if (s.visible) s.rotation += v * dt; }); }
     }
@@ -404,7 +404,7 @@ export class PaintedPlace {
     this.greyK = Math.max(this.greyWant, this.greyK - dt / 4);
     if (this.greyK && !this.greys) {
       this.greys = [];
-      const flat = this.under.children.filter((v) => v instanceof Sprite && v.texture.source === this.groundTex?.source);
+      const flat = this.under.children.filter((v) => v instanceof Sprite && (v.label === "flat" || v.texture.source === this.groundTex?.source));
       for (const v of [...flat, ...this.depth.map((d) => d.view)]) {
         const t = v instanceof Sprite && v.parent ? drainedCopy(v.texture, 0.5) : null; if (!t) continue;
         const of = v as Sprite, s = new Sprite(t); s.anchor.copyFrom(of.anchor); this.greys.push({ s, of });

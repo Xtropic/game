@@ -166,6 +166,17 @@ def rowboat(im, d, k, col="c8503c"):
     d = ImageDraw.Draw(im); d.line((.9 * k, .5 * k, 2.6 * k, 1.9 * k), fill=INK, width=30); d.line((.9 * k, .5 * k, 2.6 * k, 1.9 * k), fill=(206, 164, 104), width=18)
 
 
+@thing(5.8, 4)
+def greyship(im, d, k, _="1"):  # the Armada's ship, tied to the shell: grey plates, no windows to speak of, and a needle on its nose
+    HULL, DECK, PALE = (112, 114, 124), (138, 140, 150), (164, 166, 176); d = ImageDraw.Draw(im)
+    box(im, k, 3.5, .75, 4.1, 1.7, HULL); box(im, k, 1.9, 1.25, 4.6, 2.3, DECK); box(im, k, 1.7, 1.1, 4.8, 1.34, PALE)
+    for x in (2.2, 2.8, 3.4, 4.0): box(im, k, x, 1.6, x + .34, 1.86, (92, 74, 128))
+    poly(im, k, [(.15, 2.1), (5.65, 2.1), (5.3, 3.3), (4.9, 3.8), (1.2, 3.8), (.7, 3.2)], HULL, .6, 1.2, 6); poly(im, k, [(.1, 2.02), (5.7, 2.02), (5.64, 2.26), (.2, 2.26)], PALE)
+    for x in (1.5, 2.5, 3.5, 4.5): d.line((x * k, 2.3 * k, x * k, 3.7 * k), fill=(74, 76, 86), width=6)
+    d.line((.75 * k, 2.95 * k, 5.35 * k, 2.95 * k), fill=(74, 76, 86), width=6)
+    poly(im, k, [(.62, 2.05), (.74, .35), (.8, .35), (.92, 2.05)], (96, 90, 116)); ell(im, k, .77, .32, .12, .12, (176, 140, 236))
+
+
 @thing(3, 2)
 def boatribs(im, d, k, _="1"):  # a half-built boat on its blocks
     for x in (.6, 2.1): box(im, k, x, 1.6, x + .3, 1.95, DARK)

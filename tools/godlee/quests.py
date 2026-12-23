@@ -174,7 +174,8 @@ def add(G):
     byid = {c["id"]: c for c in COMPANY}
     def line(who, t): return n(t) if who == "" else say(who, t)
     def spot(m):
-        at = spot_on(m, [(a["x"], a["y"]) for a in actors if a["map"] == m], len([a for a in actors if a["map"] == m]) % 2, open_around=4, extra=("plank", "bridge"))
+        behind = [(x, y) for x0, x1, y0, y1 in ((11, 15, 9, 11), (24, 28, 4, 6), (20, 24, 0, 1), (3, 7, 9, 10)) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)] if m == "gl-lighthouse" else []  # behind the buildings Lee puts up there
+        at = spot_on(m, behind + [(a["x"], a["y"]) for a in actors if a["map"] == m], len([a for a in actors if a["map"] == m]) % 2, open_around=4, extra=("plank", "bridge"))
         assert at, f"no free spot on {m}"
         return at
     joined = lambda c: [say(c["id"], c["join"]["line"]), sett(**{f"recruited.{c['id']}": True}), toast(f"{c['name']} joins the lighthouse! Menu > Party: choose who travels with Lee.")]
@@ -248,7 +249,7 @@ def add(G):
     # people from the story
     for s in STORY: favours.setdefault(s["id"], dict(name=byid[s["id"]]["name"], where=place(s["map"]), flag=s["flag"], stages=s["st"], story=True))
     with open(os.path.join(MAPS, "..", "godlee", "favours.json"), "w") as f: json.dump(favours, f, indent=1); f.write("\n")
-    AT = {"tock": (8, 12)}  # a spot the picker chose that the painted buildings cover (round 5 audit: Tock stood behind the tower at 6,7)
+    AT = {"tock": (8, 12), "bertram": (18, 13)}  # spots the picker chose that the painted buildings cover (round 5 audit: Tock stood behind the tower at 6,7)
     for i, s in enumerate(STORY):
         c, m = byid[s["id"]], s["map"]
         x, y = AT.get(s["id"]) or spot(m)

@@ -21,7 +21,7 @@ def add(G):
         "g109": "Something is happening in the old quarry.",
         "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames.",
     })
-    goals.update({"g100": {CAMP: [13, 6]}, "g103": {TOP: [7, 5]}, "g108": {PB + "?glBertramLit": [13, 17], PB: [16, 10]}, "g109": {QY: [9, 8]}})
+    goals.update({"g100": {CAMP: [13, 6]}, "g103": {TOP: [7, 5]}, "g108": {PB + "?glBertramLit": [13, 17], PB: [18, 13]}, "g109": {QY: [9, 8]}})
 
     # ---------------- the night before ----------------
     S["toSpire"] = [
@@ -94,12 +94,12 @@ def add(G):
                    n("God Lee kneels down and holds out one hand. In it, a spark, no bigger than a firefly."),
                    say(LEE, "It's given. So nobody can take it off you. Not even you."),
                    n("Umbrax takes it. His fingers turn pink. He stares at them as if he's never seen a hand before."),
-                   sett(glEndSpark=True),
+                   sett(glEndSpark=True, glUmbraxGone=True),
                ]),
                opt("Seal him somewhere quiet, where he can't hurt anyone", [
                    n("God Lee draws a circle of light round him. It hardens into a little round room with one window, on a quiet island far out at sea, with a bed and a kettle and a shelf of books."),
                    say(LEE, "You'll be safe there. And so will everyone else."),
-                   sett(glEndSeal=True),
+                   sett(glEndSeal=True, glUmbraxGone=True),
                ]),
                opt("Leave him alone in the grey", [
                    n("God Lee turns away. Behind him, Lord Umbrax sits alone in the grey, with nothing at all."),
@@ -212,8 +212,8 @@ def add(G):
         actor("brakk-camp", CAMP, 18, 6, "brakk", [say("brakk", "Tomorrow, I'm going to hit SO many slabs.")], {"stage": "g100"}),
         actor("kade-camp", CAMP, 15, 8, "kade", [say("kade", "Pip's with Orla. She's teaching her about small print. Pip loves it. Pip's going to be a solicitor.")], {"stage": "g100", "flag": "glKadeWith"}),
         actor("skye-camp", CAMP, 20, 8, "skye", [say("skye", "Dad made me a cup of tea. He didn't say a word. Best tea I've ever had.")], {"stage": "g100", "flag": "glSkyeHome"}, "Skye"),
-        actor("umbrax-top", TOP, 7, 4, "umbrax", [run("umbraxLast")], {"stage": "g103"}, "Lord Umbrax"),
-        actor("bertram-ln2", PB, 16, 10, "bertram", [run("bertram2")], {"stage": "g108"}, "Big Bertram"),
+        actor("umbrax-top", TOP, 7, 4, "umbrax", [run("umbraxLast")], {"stage": "g103", "not": "glUmbraxGone"}, "Lord Umbrax"),
+        actor("bertram-ln2", PB, 18, 13, "bertram", [run("bertram2")], {"stage": "g108"}, "Big Bertram"),
         actor("mum-wall", PB, 13, 17, "mum", [run("orlaWall")], {"stage": "g108"}),
         actor("hetty-ln2", PB, 13, 12, "hetty", [iff({"flag": "glKeptLight"}, [say("hetty", "You said you'd find a way to get it back. And you DID! I'm not grey! Look! I'm PINK!")], [say("hetty", "You came! Push me? There isn't a swing. I've looked.")])], {"stage": "g108"}, "Hetty"),
         actor("kade-ln2", PB, 18, 14, "kade", [iff(KADE_WITH, [say("kade", "Pip keeps counting the lanterns. She was in the dark a long time. I'm letting her count.")],

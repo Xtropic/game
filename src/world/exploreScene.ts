@@ -492,7 +492,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (a.from && here && !were.has(a.id)) { const dx = (a.from[0] - a.x) * TILE, dy = (a.from[1] - a.y) * TILE; this.bound = { id: a.id, t: 0, d: Math.max(0.5, Math.hypot(dx, dy) / 190), dx, dy }; }
       if (GODLEE && (a as Actor & { trader?: boolean }).trader) {
         const sign = new Text({ text: "SHOP", style: { fontFamily: "Georgia, serif", fontSize: 6, fontWeight: "bold", fill: "#ffd451", stroke: { color: 0x3a2208, width: 2 } }, resolution: 8 });
-        sign.anchor.set(0.5, 1); sign.x = a.x * TILE + TILE / 2; sign.y = a.y * TILE - TILE * 0.88; sign.zIndex = 1e6;
+        sign.anchor.set(0.5, 1); sign.x = a.x * TILE + TILE / 2; sign.y = a.y * TILE - TILE * (a.look === "glint" ? 0 : 0.88); sign.zIndex = 1e6;
         this.people.addChild(sign); this.shopSigns.push(sign);
       }
     }
@@ -791,10 +791,11 @@ export class ExploreScene implements Scene, StoryHost {
     const lines = this.baseWork(), n = Number(st.slice(1)); if (lines && !(GODLEE && n >= 70 && n <= 99)) this.toast(GODLEE ? `The lighthouse: ${lines}` : `Thornwick: ${lines}`);
   }
   private works = "";
-  /** Redraws Thornwick in place when a building has gone up while Rhea is standing in it. */
+  /** Redraws Thornwick, or the lighthouse, in place when a building has gone up while the hero is standing in it. */
   private rebuildWorks(): void {
     if ((this.map?.file.id !== "thornwick" && this.map?.file.id !== "gl-lighthouse") || worksKey(this.flags) === this.works) return;
-    const p = this.player; this.load("thornwick", p.x, p.y, p.facing);
+    const p = this.player; this.load(this.map.file.id, p.x, p.y, p.facing);
+    for (let i = 0; i < 3 && this.map.boxBlocked(p.x + BOX.ox, p.y + BOX.oy, BOX.w, BOX.h); i++) p.y += TILE; // he was standing where it went up: he steps out to its front
   }
   /** A day of work at Thornwick; returns the first lines of its report. */
   private baseWork(): string {

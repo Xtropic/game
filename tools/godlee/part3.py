@@ -21,6 +21,7 @@ def add(G):
     objectives.update({
         "g30": "Light the old lighthouse lamp (the tower, top left).",
         "g31": "Kade's sky-boat is at the jetty. Time for a visit home.",
+        "g32?glNeedle": "The needle is broken. There's a little girl by the swing, south of the well.",
         "g32": "Greyford has gone grey. Find out why.",
         "g33": "Look through the map room shelves, top of the tower.",
         "g34": "Fly to Clanghammer and get the great engine going.",
@@ -33,7 +34,7 @@ def add(G):
     goals.update({
         "g30": {LH: [6, 6], LAMP: [8, 2]},
         "g31": {LH: [17, 19], LAMP: [6, 9], PB: [31, 12]},
-        "g32": {GV: [11, 8]},
+        "g32": {GV + "?glNeedle": [14, 12], GV: [11, 8]},
         "g33": {GV: [23, 8], LH: [6, 6], LAMP: [2, 2]},
         "g34": {LH: [17, 19], LAMP: [6, 9], CH + "?glEngine": [14, 9], CH + "?glWater": [15, 7], CH + "?glGears": [26, 18], CH: [15, 7]},
         "g35": {CH: [0, 11], LH: [16, 17], LAMP: [6, 9]},
@@ -260,7 +261,7 @@ def add(G):
             {"battle": "gl-greyford", "win": [
                 mood("wonder"),
                 n("Lee puts both hands on the cold grey needle. He doesn't push. He just points a steady Spark into it, the way he pointed the lamp."),
-                sfx("crack"), n("The needle cracks right down the middle."),
+                sfx("crack"), sett(glNeedle=True), n("The needle cracks right down the middle."),
                 sett(light="day"),  # the place gets its colour back on screen (exploreScene.ts), under the next line
                 n("Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."),
                 n("People blink, and stretch, and look at each other. Somebody starts crying with relief. A dog barks."),
@@ -269,7 +270,7 @@ def add(G):
                 say("kade", "She draws loads of those. It... must have blown here."),
                 say(LEE, "All the way from Cloudspire?"),
                 say("kade", "It's very windy up there."),
-                sett(glNeedle=True, glJournalPage=True),
+                sett(glJournalPage=True),
                 n("But not everything has its colour back. By the swing, a little girl is still sitting, grey from head to toe."),
                 mood(""),
             ]},
@@ -605,7 +606,7 @@ def add(G):
         actor("mayor-v", PB, 17, 10, "mayor", [run("mayorHerald")], {"stage": "g31"}),
         actor("pottle-v", PB, 25, 9, "pottle", [run("pottleV")], {"stage": "g31"}),
         # Greyford
-        actor("hetty", GV, 15, 12, "hetty", [run("hetty")], {"stage": ["g32", "g33"]}),
+        actor("hetty", GV, 14, 12, "hetty", [run("hetty")], {"stage": ["g32", "g33"]}),
         actor("hettymum", GV, 12, 11, "hettymum", [run("hettyMum")], {"stage": ["g32", "g33"]}),
         actor("grey1", GV, 7, 8, "baker", [iff({"flag": "glNeedle"}, [say("greyfolk", "Was I asleep? I feel like I've been asleep for a week.")], [n("A villager sits grey and still, staring at nothing.")])], {"stage": ["g32", "g33"]}, "A villager"),
         actor("grey2", GV, 18, 6, "fisher", [iff({"flag": "glNeedle"}, [say("greyfolk", "My washing's blue again! I'd forgotten it was blue!")], [n("A villager stands grey and still by her washing line.")])], {"stage": ["g32", "g33"]}, "A villager"),
@@ -618,7 +619,7 @@ def add(G):
     steps.extend([
         {"map": LH, "at": [6, 6], "do": [goto(LAMP, 6, 8, "up")]},
         {"map": LAMP, "at": [6, 9], "do": [goto(LH, 6, 7, "down")]},
-        {"map": LH, "at": [12, 5], "do": [n("Nan's cottage. It smells of toast and old books. Her kettle is already on.")]},
+        {"map": LH, "at": [13, 5], "do": [n("Nan's cottage. It smells of toast and old books. Her kettle is already on.")]},
         {"map": LH, "at": [29, 10], "do": [iff({"stage": "g80"}, [run("roadStart")], [n("The bridge back to Cloudspire town is down for mending after the raid.")])]},
         {"map": PB, "at": [31, 12], "when": {"stage": "g31"}, "do": [run("homeLeave")]},
         {"map": GV, "at": [0, 7], "do": [run("greyLeave")]},

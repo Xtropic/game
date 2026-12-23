@@ -3,9 +3,10 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { createServer } from "node:http";
 import { readFile, mkdir } from "node:fs/promises";
-import { extname, join } from "node:path";
+import { extname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("../../dist-godlee/", import.meta.url).pathname;
+const root = process.env.DIST ? resolve(process.env.DIST) : fileURLToPath(new URL("../../dist-godlee/", import.meta.url)); // DIST=<folder> plays another build
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".map": "application/json" };
 const server = createServer(async (req, res) => {
   try { const p = join(root, decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/\/$/, "/index.html")); const body = await readFile(p); res.writeHead(200, { "content-type": types[extname(p)] ?? "application/octet-stream" }); res.end(body); }
@@ -18,6 +19,7 @@ await mkdir("test-results", { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const errors = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+if (process.env.SLOW) await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: Number(process.env.SLOW) }); // SLOW=6 plays it about as slowly as GitHub's machines do
 await page.goto(url); await page.waitForFunction(() => window.__lull?.explore);
 await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction(() => window.__lull?.explore);
 
@@ -47,6 +49,7 @@ const talkAt = async (x, y, f) => { await put(x, y, f); await page.waitForTimeou
 await read();
 const top = () => page.evaluate(() => window.__lull.game.scenes.top.id);
 const sc = (f) => page.evaluate(`(${f})(window.__lull.game.scenes.top)`);
+const until = (test) => page.waitForFunction(`(() => { const s = window.__lull.game.scenes.top; return ${test}; })()`, null, { timeout: 60000 });
 async function open(id, map, x, y, facing, stage) {
   await flags({ stage, "guide.items": 1, "guide.wounds": 1, "guide.levels": 1, "guide.company": 1, "guide.basics": 1 }); await goto(map, x, y); await settle(); await read();
   await put(x, y, facing); await page.waitForTimeout(150); await tap("Enter", 200);
@@ -60,7 +63,7 @@ async function back(id) { for (let i = 0; i < 30 && (await top()) === id; i++) a
 
 await read();
 // ---- Mr Pottle Says: copy 10, then slip -> Master
-if (await open("pottle", "gl-harbour", 7, 14, "down", "g20")) {
+if (await open("pottle", "gl-harbour", 6, 14, "down", "g20")) {
   const K = { tip: "ArrowUp", hop: "ArrowLeft", spin: "ArrowRight", bow: "ArrowDown" };
   for (let guard = 0; guard < 3000; guard++) {
     const st = await sc((s) => ({ ph: s.phase, seq: s.game2.seq, at: s.game2.at }));
@@ -92,9 +95,10 @@ if (await open("light", "gl-lamproom", 2, 5, "up", "g40")) {
     const sol = await sc((s) => { const P = s.puzzle, ps = P.pieces(), C = P.constructor; let best = null;
       for (let m = 0; m < 1 << ps.length; m++) { const q = new C(P.level); let n = 0; ps.forEach((c, i) => { if (m & (1 << i)) { q.turn(c.x, c.y); n++; } }); if (q.solved() && (!best || n < best.length)) best = ps.map((c, i) => i).filter((i) => m & (1 << i)); }
       return best; });
-    for (const i of sol) { await page.evaluate((i) => { window.__lull.game.scenes.top.cur = i; }, i); await tap("Enter", 60); }
+    for (const i of sol) { await page.evaluate((i) => { window.__lull.game.scenes.top.cur = i; }, i); const n = await sc((s) => s.puzzle.turns); await tap("Enter", 60); await until(`s.puzzle.turns > ${n}`); }
     if (lv === 2) await page.screenshot({ path: "test-results/mini-light.png" });
-    await page.waitForFunction(() => { const s = window.__lull.game.scenes.top; return s.phase !== "lit" || s.clock > 1.45; }); await tap("Enter", 120); // a slow machine's clock runs behind
+    // the game takes the next press only after 1.4 seconds of its own time, which a slow machine takes longer over
+    await until("s.phase === 'lit' && s.clock > 1.4"); await tap("Enter", 120); await until("s.phase !== 'lit'");
   }
   await tap("Enter", 200); await back("light");
   const f = await page.evaluate(() => window.__lull.game.flags);

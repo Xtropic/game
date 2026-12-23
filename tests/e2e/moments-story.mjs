@@ -38,7 +38,7 @@ for(const [dir,names,PICK] of (PART==="tour"?[["tour",Object.keys(S).filter(k=>k
 const g=await start("?tv&cut",dir); const {st,btn,shot,wait,sec,flags,run,noFight,clear}=g; await wait(1500); await clear(); await noFight();
 for(const n of names){const [stg,map,x,y]=S[n]; await flags({stage:stg,opened:true,...EX,glSavedCrew:dir==="talk",glToldNan:dir==="told"}); if(n==="greyShip")await flags({glWellBroken:false}); await run([{goto:{map,x,y,facing:"up"}}]); await wait(1500); await run([{run:n}]); console.log("=====",n,sec());
  let last="",idle=0,post=0,seen=0,t0=Date.now();
- while(idle<6&&Date.now()-t0<400000){const s=await st();const key=s.top+s.cut+s.sh+s.dialog;
+ while(idle<6&&Date.now()-t0<1200000){const s=await st();const key=s.top+s.cut+s.sh+s.dialog;
   if(s.top==="cutscene"){idle=0;seen=1;post=0;if(key!==last&&s.st>.9){last=key;console.log(sec(),"CUT",s.cut,s.sh,"/",s.sn,s.map);await shot(`${s.cut}-${s.sh}`)}else await wait(100);continue;}
   if(s.dialog){idle=0;if(seen&&!s.held&&++post>7&&n!=="umbrax"&&n!=="nanShield"&&n!=="greyShip")break;if(key!==last){last=key;if(s.held||post<3||post%6===0){await wait(500);await shot(`${n}-${s.held?"held":"plain"}`)}console.log(sec(),"SAY",s.held,s.map,"|",s.dialog.slice(0,130));}
    if(s.choosing)for(let i=0;i<PICK;i++)await btn(DOWN);await wait(250);await btn(A,60);await wait(120);continue;}

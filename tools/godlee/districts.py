@@ -21,6 +21,7 @@ def add(G):
                  "reefkeeper": "Reef keeper Kai"})
 
     # ---------------- ways in and out ----------------
+    G["looks"].append({"map": FL, "tile": "tent", "do": [n("A round felt tent, warm as toast inside. Everybody who lives here is out on the ice.")]})
     steps.extend([
         {"map": PB, "at": [14, 18], "do": [goto(HB, 16, 2, "down")]},
         {"map": PB, "at": [15, 18], "do": [goto(HB, 17, 2, "down")]},
@@ -559,7 +560,7 @@ def add(G):
         actor("hb-pools", HB, 28, 10, "glint", [run("hbPools")], None, "A rock pool"),
         actor("hb-arch", HB, 32, 7, "glint", [run("hbArch")], None, "The sea arch"),
         actor("hb-mo", HB, 15, 16, "mo", [run("hbMo")], None, "Mo"),
-        actor("hb-pottle", HB, 7, 15, "pottle", [run("hbPottle")], None, "Mr Pottle"),
+        actor("hb-pottle", HB, 6, 15, "pottle", [run("hbPottle")], None, "Mr Pottle"),
         actor("hb-hat", HB, 10, 5, "glint", [run("findLifeboat")], {"not": "hat.lifeboat"}, "A peg in the net loft"),
         actor("hb-market", HB, 23, 5, "haddock", [run("hbMarket")], None, "The fish market"),
         # Brookside

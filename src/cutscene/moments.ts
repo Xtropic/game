@@ -300,7 +300,7 @@ const reunion: CutDef = { id: "gl-reunion", hold: 1, shots: [
       for (let i = 0; i < 20; i++) { const k = (f.T * 0.25 + rnd(i, 1)) % 1; g.fillStyle = `rgba(255,224,140,${Math.sin(k * 3.14)})`; g.fillRect(60 + rnd(i, 2) * 200, 150 - k * 130, 1.2, 1.2); } }),
   ] },
 ] };
-const skye: CutDef = { id: "gl-skye", hold: 1, shots: [
+const skye: CutDef = { id: "gl-skye", hold: 3, shots: [
   { dur: 4.6, from: C(170, 92, 1.32), to: C(160, 82, 1.02), bloom: 0.85, cues: [[1.1, () => sfx.heal()], [2, () => sfx.pickup()]], layers: [
     L(0.2, (g, f) => { sky(g, [[0, "#3c3a48"], [0.7, "#76727e"], [1, "#a8a2a4"]]); const k = smooth(1, 3.6, f.t); glow(g, 160, 96, 190, `rgba(255,190,120,${0.55 * k})`); }),
     L(1, (g, f) => { g.fillStyle = "#4e4c58"; g.fillRect(-60, 142, VW + 120, 14); g.fillStyle = "#35333e"; g.fillRect(-60, 156, VW + 120, 80); for (let i = 0; i < 14; i++) { g.fillStyle = "#3f3d48"; g.fillRect(-40 + i * 30, 142, 1.2, 14); }
@@ -309,7 +309,7 @@ const skye: CutDef = { id: "gl-skye", hold: 1, shots: [
       g.save(); g.globalCompositeOperation = "lighter"; glow(g, 200 - m * 20, 92, 60 * k, `rgba(255,190,130,${0.5 * k * (1 - m * 0.5)})`); for (let i = 0; i < 26; i++) { const p = clamp01(f.t - 0.9 - rnd(i, 1)); g.fillStyle = `rgba(255,${150 + rnd(i, 2) * 90},110,${Math.sin(p * 3.14)})`; g.fillRect(206 + (rnd(i, 3) - 0.5) * 70, 144 - p * 110 * rnd(i, 4), 1.8, 1.8); } g.restore(); }),
   ] },
 ] };
-const godlee: CutDef = { id: "gl-godlee", hold: 4, shots: [
+const godlee: CutDef = { id: "gl-godlee", hold: 5, shots: [
   { dur: 3.6, from: C(160, 88, 1), to: C(160, 80, 1.4), ease: "in", bloom: 0.9, cues: [[0.2, () => sfx.heal()], [1.4, () => sfx.heal()], [2.5, () => sfx.pickup()]], layers: [
     L(0.2, (g) => { place(g, "keep", 0.5, 0.5, 1.3); wash(g, "rgba(12,10,22,0.6)"); }),
     L(1, (g, f) => { fig(g, "charlee", 214, 150, 46, { flip: true, filter: "grayscale(0.5) brightness(0.9)" }); fig(g, "lee", 160, 152, 108, { filter: GREY }); g.save(); g.globalCompositeOperation = "lighter";
@@ -347,7 +347,7 @@ const march = (f: Flags): CutDef => {
     ] },
   ] };
 };
-const spiretop = (f: Flags): CutDef => ({ id: "gl-spire", hold: 4, shots: [
+const spiretop = (f: Flags): CutDef => ({ id: "gl-spire", hold: 5, shots: [
   { dur: 4.6, from: C(176, 98, 1.32), to: C(160, 80, 1.02), bloom: 0.85, cues: [[0.6, () => sfx.miss()]], layers: [
     L(0.1, (g, fr) => { sky(g, [[0, "#121020"], [0.6, "#3a364a"], [1, "#6a6474"]]); smoke(g, [[40, 70], [150, 50], [280, 66]], fr.T, [90, 84, 104], 0.5, 90); if ((fr.t > 0.6 && fr.t < 0.7) || Math.sin(fr.T * 1.9) > 0.992) wash(g, "rgba(230,220,255,0.4)"); }),
     L(1, (g, fr) => { g.fillStyle = "#3a3844"; g.fillRect(-60, 128, VW + 120, 120); for (let i = 0; i < 12; i++) { g.fillStyle = "rgba(20,18,28,0.5)"; g.fillRect(-50 + i * 36, 128, 1, 60); } for (const x of [6, 300]) { g.fillStyle = "#24222c"; g.fillRect(x - 8, 40, 20, 92); }
@@ -427,10 +427,10 @@ const bridgeDad: CutDef = { id: "gl-bridge-dad", hold: 10, shots: [
 ] };
 /** Down on his knees, or hers: the legs are below the floor's edge. */
 const kneel = (g: G, id: string, x: number, y: number, h: number, o: FigOpts = {}): void => above(g, y, () => fig(g, id, x, y + h * 0.27, h, { ...o, shadow: false }));
-/** Beaten, and fast asleep, with her father beside her. */
+/** Beaten, and fast asleep: her father looks down at her, and she is below the picture's edge. */
 const asleep: CutDef = { id: "gl-asleep", hold: 3, shots: [
-  { dur: 3.8, from: C(168, 88, 1), to: C(170, 84, 1.05), into: "fade", cues: [[0.6, () => sfx.heal()]], layers: [
-    L(1, (g, f) => { greybridge(g, f); glow(g, 178, 100, 70, `rgba(255,190,130,${0.35 * smooth(0.6, 3, f.t)})`); kneel(g, "skarra", 192, 146, 100, { flip: true, rot: -0.14 }); fig(g, "npc3", 154, 146, 104, { rot: 0.07 }); }),
+  { dur: 3.8, from: C(160, 78, 1.36), to: C(160, 70, 1.44), into: "fade", cues: [[0.6, () => sfx.heal()]], layers: [
+    L(1, (g, f) => { greybridge(g, f); glow(g, 172, 112, 80, `rgba(255,190,130,${0.5 * smooth(0.6, 3, f.t)})`); fig(g, "npc3", 160, 146, 104, { rot: 0.05 }); }),
   ] },
 ] };
 /** Nan Tilly and the boy she lost: beside him if Lee told her the truth, in the doorway if he didn't. */
@@ -456,7 +456,7 @@ const nanlight: CutDef = { id: "gl-nanlight", hold: 4, shots: [
     L(0.1, (g) => sky(g, [[0, "#5a4a78"], [0.55, "#e0987a"], [1, "#ffe0a8"]])),
     L(0.4, (g, f) => cloudSea(g, 126, f.T, "#ffe8c4", "#c890a0", 4, 3)),
     L(1, (g, f) => { g.fillStyle = "#4a4450"; g.fillRect(-60, 146, VW + 120, 100); const k = smooth(0.4, 1.8, f.t); fig(g, "b/glgod", 104, 152, 98, { shadow: false }); halo(g, 102, 49, 1.1, f.T); glow(g, 190, 101, 14 + k * 34, `rgba(255,170,80,${0.45 + k * 0.4})`); fig(g, "nan", 196, 152, 80, { flip: true });
-      orb(g, 187, 96, 1.2 + k * 0.6, "#fff0c8", "rgba(255,150,60,0.9)", 7); }), // the spark is in her palm, the colour of tea and toast
+      orb(g, 193, 98, 1.2 + k * 0.6, "#fff0c8", "rgba(255,150,60,0.9)", 7); }), // the spark is in her palm, the colour of tea and toast
   ] },
 ] };
 

@@ -86,6 +86,7 @@ def harvest():
         th, tw = len(rows), len(rows[0])
         kinds = [[GROUND_OF.get(L.get(c, "grass"), L.get(c, "grass")) for c in r] for r in rows]
         first = os.path.expanduser(f"~/code/god-lee-private/art/city-backup/{mid}.webp")  # as it was before a city was joined to it (cityart.join): no lamps or stairs in the patches
+        if mid in ("gl-clanghammer", "gl-cloudspire") and not os.path.exists(first): print("no clean copy of", mid, "here: its lamps and signs would be printed all over the paving, so its patches are left out"); continue
         img = Image.open(first if os.path.exists(first) else f"{OUT}/{e['dir']}{e['ground']}").convert("RGB")
         A = e.get("apron", 0)
         ppt = img.width / (tw + 2 * A)
@@ -602,7 +603,7 @@ def build(mid, pats):
                     wd.rectangle((X0, Y0 + int(PX * 0.38), X1, Y0 + int(PX * 0.44)), fill=(110, 74, 44))
                     for k in range(2): wd.rectangle((X0 + k * PX // 2 + 10, Y0 + int(PX * 0.52), X0 + (k + 1) * PX // 2 - 10, Y1 - 12), outline=(118, 80, 48), width=4)
                 elif tx % 3 == 1 and FX0 <= tx <= FX1:
-                    fx0, fy0 = X0 + int(PX * 0.25), Y0 + int(PX * 0.3)
+                    fx0, fy0 = X0 + int(PX * 0.25), Y0 + int(PX * 0.1)  # high, clear of the curtain rails
                     wd.rectangle((fx0, fy0, fx0 + int(PX * 0.5), fy0 + int(PX * 0.4)), fill=(120, 84, 50))
                     wd.rectangle((fx0 + 8, fy0 + 8, fx0 + int(PX * 0.5) - 8, fy0 + int(PX * 0.4) - 8), fill=((150, 186, 210), (196, 170, 110), (140, 170, 120))[tx % 3 == 1 and (tx // 3) % 3])
                 if ty == FY0 - 2: wd.rectangle((X0, Y0, X1, Y0 + 7), fill=(240, 230, 210))

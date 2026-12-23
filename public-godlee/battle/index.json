@@ -49,6 +49,31 @@
   "rig": "person",
   "h": 66
  },
+ "scout": {
+  "file": "scout.webp",
+  "rig": "person",
+  "h": 60
+ },
+ "skarra": {
+  "file": "skarra.webp",
+  "rig": "person",
+  "h": 60
+ },
+ "kade": {
+  "file": "kade.webp",
+  "rig": "person",
+  "h": 50
+ },
+ "grisle": {
+  "file": "grisle.webp",
+  "rig": "person",
+  "h": 62
+ },
+ "grit": {
+  "file": "grit.webp",
+  "rig": "person",
+  "h": 60
+ },
  "fen": {
   "file": "fen.webp",
   "rig": "person",
