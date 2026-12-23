@@ -51,7 +51,7 @@ await talkAt(28, 6, "right");
 await choose(0);
 await read();
 await expect("the kite lifts Lee to Skyreef", (s) => s.map === "gl-skyreef" && s.flags?.["realm.skyreef"] !== false);
-await talkAt(15, 9, "up");
+await talkAt(17, 9, "up");
 await choose(0); await read();
 const c1 = await page.evaluate(() => ({ bridge: window.__lull.game.flags.glSkyBridge, cap: window.__lull.game.flags.glCapSkyreef, realm: window.__lull.game.flags["realm.skyreef"] }));
 if (!c1.bridge || !c1.cap || !c1.realm) fail("skyreef: " + JSON.stringify(c1)); else console.log("ok: bowline holds, Skyreef cap");
