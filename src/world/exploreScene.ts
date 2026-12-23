@@ -488,7 +488,7 @@ export class ExploreScene implements Scene, StoryHost {
       if (a.from && here && !were.has(a.id)) { const dx = (a.from[0] - a.x) * TILE, dy = (a.from[1] - a.y) * TILE; this.bound = { id: a.id, t: 0, d: Math.max(0.5, Math.hypot(dx, dy) / 190), dx, dy }; }
       if (GODLEE && (a as Actor & { trader?: boolean }).trader) {
         const sign = new Text({ text: "SHOP", style: { fontFamily: "Georgia, serif", fontSize: 6, fontWeight: "bold", fill: "#ffd451", stroke: { color: 0x3a2208, width: 2 } }, resolution: 8 });
-        sign.anchor.set(0.5, 1); sign.x = a.x * TILE + TILE / 2; sign.y = a.y * TILE - TILE * 0.88; sign.zIndex = 1e6;
+        sign.anchor.set(0.5, 1); sign.x = a.x * TILE + TILE / 2; sign.y = a.y * TILE - TILE * (a.look === "glint" ? 0 : 0.88); sign.zIndex = 1e6;
         this.people.addChild(sign); this.shopSigns.push(sign);
       }
     }
