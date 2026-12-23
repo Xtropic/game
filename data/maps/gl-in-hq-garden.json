@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-hq-garden",
+ "name": "The glasshouse",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "###########",
+  "#_________#",
+  "#sss_xxxxs#",
+  "#_________#",
+  "#sss___xxx#",
+  "#_________#",
+  "#m_______m#",
+  "#####e#####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 6
+  }
+ ]
+}

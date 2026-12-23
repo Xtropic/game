@@ -98325,6 +98325,28 @@
        "text": "Level 3. Gadgets hit 45% harder."
       }
      ]
+    },
+    {
+     "choose": "Go inside?",
+     "options": [
+      {
+       "label": "Go in",
+       "do": [
+        {
+         "goto": {
+          "map": "gl-in-hq-workshop",
+          "x": 5,
+          "y": 6,
+          "facing": "up"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "when": {
@@ -98537,6 +98559,28 @@
        "text": "Level 3. Twelve levels stronger."
       }
      ]
+    },
+    {
+     "choose": "Go inside?",
+     "options": [
+      {
+       "label": "Go in",
+       "do": [
+        {
+         "goto": {
+          "map": "gl-in-hq-kennel",
+          "x": 5,
+          "y": 6,
+          "facing": "up"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "when": {
@@ -98607,6 +98651,28 @@
     {
      "say": "",
      "text": "The council hall. Two council calls a fight instead of one."
+    },
+    {
+     "choose": "Go inside?",
+     "options": [
+      {
+       "label": "Go in",
+       "do": [
+        {
+         "goto": {
+          "map": "gl-in-hq-hall",
+          "x": 6,
+          "y": 7,
+          "facing": "up"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "when": {
@@ -98676,6 +98742,28 @@
    "talk": [
     {
      "run": "hqGarden"
+    },
+    {
+     "choose": "Go inside?",
+     "options": [
+      {
+       "label": "Go in",
+       "do": [
+        {
+         "goto": {
+          "map": "gl-in-hq-garden",
+          "x": 5,
+          "y": 6,
+          "facing": "up"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Not now",
+       "do": []
+      }
+     ]
     }
    ],
    "when": {
@@ -99356,6 +99444,236 @@
     "flag": "hq.dock1"
    },
    "name": "Ami's boat"
+  },
+  {
+   "id": "hq-kettle",
+   "map": "gl-in-hq-cottage",
+   "x": 1,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-kettle": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Nan's kettle. It hasn't been off the boil since the day she moved in. Nobody is allowed to ask how."
+    }
+   ],
+   "name": "Nan's kettle"
+  },
+  {
+   "id": "hq-bench",
+   "map": "gl-in-hq-workshop",
+   "x": 2,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-bench": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Lee's bench. Everything on it is almost finished. Some of it has been almost finished for weeks."
+    }
+   ],
+   "name": "Lee's workbench"
+  },
+  {
+   "id": "hq-beds",
+   "map": "gl-in-hq-kennel",
+   "x": 2,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-beds": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Every bed has a name chalked over it. One just says BISCUIT THIEF. Charlee looks the other way."
+    }
+   ],
+   "name": "The critters' beds"
+  },
+  {
+   "id": "hq-table",
+   "map": "gl-in-hq-hall",
+   "x": 6,
+   "y": 4,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-table": true
+     }
+    },
+    {
+     "say": "",
+     "text": "Somebody has carved NO ELBOWS into the long table. Somebody else has carved an elbow."
+    }
+   ],
+   "name": "The long table"
+  },
+  {
+   "id": "hq-pots",
+   "map": "gl-in-hq-garden",
+   "x": 2,
+   "y": 2,
+   "look": "glint",
+   "talk": [
+    {
+     "set": {
+      "seen.hq-pots": true
+     }
+    },
+    {
+     "say": "",
+     "text": "It's warm in here, and it smells of mint. The glass lets the sunlight in, and stops the warm air blowing away."
+    }
+   ],
+   "name": "Rows of pots"
+  },
+  {
+   "id": "hq-in-lhamo",
+   "map": "gl-in-hq-cottage",
+   "x": 7,
+   "y": 4,
+   "look": "rc-lhamo",
+   "talk": [
+    {
+     "say": "lhamo",
+     "text": "\"Tilly and I have been having the same argument about milk for years. We're both enjoying it very much.\""
+    }
+   ],
+   "name": "Master Lhamo",
+   "home": "lhamo"
+  },
+  {
+   "id": "hq-in-fizz",
+   "map": "gl-in-hq-workshop",
+   "x": 5,
+   "y": 2,
+   "look": "rc-fizz",
+   "talk": [
+    {
+     "say": "fizz",
+     "text": "\"I've given all your spanners names, so they don't get lost. That one's Susan.\""
+    }
+   ],
+   "name": "Fizz",
+   "home": "fizz"
+  },
+  {
+   "id": "hq-in-tock",
+   "map": "gl-in-hq-workshop",
+   "x": 6,
+   "y": 5,
+   "look": "rc-tock",
+   "talk": [
+    {
+     "say": "tock",
+     "text": "\"Nothing to shovel in here, so I've been sweeping. It's like shovelling, only politer.\""
+    }
+   ],
+   "name": "Stoker Tock",
+   "home": "tock"
+  },
+  {
+   "id": "hq-in-mo",
+   "map": "gl-in-hq-kennel",
+   "x": 4,
+   "y": 3,
+   "look": "rc-mo",
+   "talk": [
+    {
+     "say": "mo",
+     "text": "\"Shh! Zoom's asleep in somebody's slipper. If you see anyone hopping, you don't know anything.\""
+    }
+   ],
+   "name": "Mo",
+   "home": "mo"
+  },
+  {
+   "id": "hq-in-wren",
+   "map": "gl-in-hq-kennel",
+   "x": 6,
+   "y": 5,
+   "look": "wren",
+   "talk": [
+    {
+     "say": "wren",
+     "text": "\"They all like to sleep facing the door. They want to be the first to see who's come home.\""
+    }
+   ],
+   "name": "Keeper Wren",
+   "home": "wren"
+  },
+  {
+   "id": "hq-in-crumb",
+   "map": "gl-in-hq-hall",
+   "x": 4,
+   "y": 3,
+   "look": "rc-crumb",
+   "talk": [
+    {
+     "say": "crumb",
+     "text": "\"Sit down, love, before it goes cold. Then sit down again. There's pudding.\""
+    }
+   ],
+   "name": "Mrs Crumb",
+   "home": "crumb"
+  },
+  {
+   "id": "hq-in-bertram",
+   "map": "gl-in-hq-hall",
+   "x": 9,
+   "y": 6,
+   "look": "bertram",
+   "talk": [
+    {
+     "say": "bertram",
+     "text": "\"I carried this table in all by MYSELF! Then they said it was the wrong way round. So I carried it out, and I carried it in again!\""
+    }
+   ],
+   "name": "Big Bertram",
+   "home": "bertram"
+  },
+  {
+   "id": "hq-in-roya",
+   "map": "gl-in-hq-garden",
+   "x": 5,
+   "y": 4,
+   "look": "rc-roya",
+   "talk": [
+    {
+     "say": "roya",
+     "text": "\"Don't pull that one up! It isn't a weed. It's a carrot with big ideas.\""
+    }
+   ],
+   "name": "Gardener Roya",
+   "home": "roya"
+  },
+  {
+   "id": "hq-in-hesketh",
+   "map": "gl-in-hq-garden",
+   "x": 6,
+   "y": 5,
+   "look": "rc-hesketh",
+   "talk": [
+    {
+     "say": "hesketh",
+     "text": "\"The bees do the flowers, and I do the toast. We all know our jobs.\""
+    }
+   ],
+   "name": "Old Mother Hesketh",
+   "home": "hesketh"
   },
   {
    "id": "rift-bodge",
@@ -101413,8 +101731,93 @@
    ],
    "do": [
     {
-     "say": "",
-     "text": "Nan's cottage. It smells of toast and old books. Her kettle is already on."
+     "if": {
+      "stage": [
+       "g30",
+       "g31",
+       "g32",
+       "g33",
+       "g34",
+       "g35",
+       "g36",
+       "g37",
+       "g38",
+       "g39",
+       "g40",
+       "g41",
+       "g42",
+       "g43",
+       "g44",
+       "g45",
+       "g46",
+       "g47",
+       "g48",
+       "g49",
+       "g50",
+       "g51",
+       "g52",
+       "g53",
+       "g54",
+       "g55",
+       "g56",
+       "g57",
+       "g58",
+       "g59",
+       "g60",
+       "g61",
+       "g62",
+       "g63",
+       "g64",
+       "g65",
+       "g66",
+       "g67",
+       "g68",
+       "g69",
+       "g100",
+       "g101",
+       "g102",
+       "g103",
+       "g104",
+       "g105",
+       "g106",
+       "g107",
+       "g108",
+       "g109",
+       "g110"
+      ]
+     },
+     "then": [
+      {
+       "if": {
+        "not": "hq.cottage.in"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "Nan's cottage. It smells of toast and old books. Her kettle is already on."
+        },
+        {
+         "set": {
+          "hq.cottage.in": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-in-hq-cottage",
+        "x": 5,
+        "y": 6,
+        "facing": "up"
+       }
+      }
+     ],
+     "else": [
+      {
+       "say": "",
+       "text": "Nan's cottage. It smells of toast and old books. Her kettle is already on."
+      }
+     ]
     }
    ]
   },
@@ -120614,6 +121017,91 @@
       "map": "gl-mw-glade",
       "x": 19,
       "y": 2,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hq-cottage",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lighthouse",
+      "x": 13,
+      "y": 6,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hq-workshop",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lighthouse",
+      "x": 25,
+      "y": 10,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hq-kennel",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lighthouse",
+      "x": 5,
+      "y": 14,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hq-hall",
+   "at": [
+    6,
+    8
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lighthouse",
+      "x": 14,
+      "y": 15,
+      "facing": "down"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-in-hq-garden",
+   "at": [
+    5,
+    7
+   ],
+   "do": [
+    {
+     "goto": {
+      "map": "gl-lighthouse",
+      "x": 22,
+      "y": 5,
       "facing": "down"
      }
     }

@@ -1,0 +1,37 @@
+{
+ "id": "gl-in-hq-workshop",
+ "name": "The workshop",
+ "music": "home",
+ "legend": {
+  "#": "iwall",
+  "_": "plank",
+  "t": "table",
+  "k": "shelf",
+  "b": "bed",
+  "x": "crate",
+  "m": "flowers",
+  "c": "campfire",
+  "y": "hay",
+  "w": "well",
+  "s": "stall",
+  "e": "exit"
+ },
+ "rows": [
+  "###########",
+  "#sss______#",
+  "#sss____xx#",
+  "#_________#",
+  "#_______xx#",
+  "#xx_______#",
+  "#________s#",
+  "#####e#####"
+ ],
+ "entities": [
+  {
+   "id": "start",
+   "kind": "spawn",
+   "x": 5,
+   "y": 6
+  }
+ ]
+}

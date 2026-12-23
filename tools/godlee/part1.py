@@ -815,6 +815,7 @@ import quests; quests.add(globals())  # favours asked by district recruits, and 
 cities.finish(globals())
 company.add(globals())  # recruits: join cards, party, army and lighthouse jobs
 hq.add(globals())  # the lighthouse works: buildings paid for with coin and recruits
+import hqrooms; hqrooms.add(globals())  # the rooms inside them
 import rifts; rifts.add(globals())  # rifts with allies: envoys at the lighthouse, cold words if Lee marches on a friend, ending changes
 import tutorials; tutorials.add(globals())  # hands-on tutorials: a practice go at each new system, then its card
 import gathering; gathering.add(globals())  # the story thread: who sends Lee to the places off the road, and where each is remembered
