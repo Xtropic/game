@@ -162,7 +162,10 @@
   "look": "rc-hetty",
   "short": "Hetty",
   "when": {
-   "flag": "glNeedle"
+   "flag": [
+    "glGaveHetty",
+    "glHettyDone"
+   ]
   },
   "arch": "artisan",
   "up": [

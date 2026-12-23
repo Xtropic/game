@@ -162,7 +162,7 @@ save("gl-cloudspire", "Cloudspire", "town", LEGEND_SPIRE, cs, (16, 21))
 LEGEND_TEA = {"#": "iwall", "_": "plank", "t": "table", "k": "shelf", "x": "crate", "b": "bed", "e": "exit", "m": "flowers"}
 ts = G(11, 8, "_")
 ts.rect(0, 0, 10, 0, "#"); ts.rect(0, 0, 0, 7, "#"); ts.rect(10, 0, 10, 7, "#"); ts.rect(0, 7, 10, 7, "#")
-ts.rect(1, 1, 9, 1, "k"); ts.rect(3, 3, 4, 3, "t"); ts.rect(6, 4, 7, 4, "t"); ts.put(1, 5, "b"); ts.put(9, 5, "x"); ts.put(9, 2, "m")
+ts.rect(1, 1, 9, 1, "k"); ts.rect(3, 3, 4, 3, "t"); ts.rect(6, 4, 7, 4, "t"); ts.put(1, 5, "b"); ts.put(9, 5, "x"); ts.put(8, 3, "x"); ts.put(9, 2, "m")  # 8,3: the big teapot
 ts.put(5, 7, "e")
 save("gl-teashop", "Nan Tilly's tea shop", "home", LEGEND_TEA, ts, (5, 6), rest=True)
 
@@ -190,7 +190,8 @@ ar.rect(0, 0, 21, 0, "S"); ar.rect(0, 0, 0, 15, "S"); ar.rect(21, 0, 21, 15, "S"
 for y in range(3, 14):
     for x in range(3, 19):
         if ((x - 10.5) / 7.4) ** 2 + ((y - 8) / 5.0) ** 2 < 1: ar.put(x, y, "-")
-ar.put(3, 3, "p"); ar.put(18, 3, "p"); ar.put(18, 13, "x"); [ar.put(x, y, "x") for x, y in ((2, 3), (2, 14), (5, 14), (6, 14), (14, 14), (15, 14))]; ar.put(10, 15, "e"); ar.put(11, 15, "e")
+[ar.put(x, y, "S") for y in range(1, 15) for x in range(1, 21) if ((x - 10.5) / 7.9) ** 2 + ((y - 8) / 5.2) ** 2 >= 1 and not (6 < x < 15 and y > 11)]  # the crowd's steps: nobody walks on those
+ar.put(3, 3, "p"); ar.put(18, 3, "p"); ar.put(10, 15, "e"); ar.put(11, 15, "e")
 save("gl-arena", "The Grand Clash", "town", LEGEND_ARENA, ar, (10, 14))
 
 # ================= Part 3: the lighthouse and Clanghammer =================
@@ -235,7 +236,7 @@ gv = G(24, 16, ",")
 gv.rect(0, 0, 23, 0, "T"); gv.rect(0, 15, 23, 15, "T"); gv.rect(0, 0, 0, 15, "T"); gv.rect(23, 0, 23, 15, "T")
 house(gv, 3, 2, 5, 3, 6); house(gv, 15, 2, 5, 3, 18); house(gv, 4, 10, 4, 3, 6); house(gv, 16, 10, 4, 3, 18)
 gv.rect(1, 7, 22, 8, "."); gv.rect(11, 5, 12, 13, "."); gv.put(11, 7, "w")
-gv.put(14, 12, "p")                                                            # the swing
+gv.put(14, 12, "f")                                                            # the swing
 pass; gv.put(0, 7, "e"); gv.put(23, 8, "e")
 gv.rect(11, 1, 12, 4, "."); gv.put(11, 0, "e"); gv.put(12, 0, "e")   # the lane north to the orchards
 save("gl-greyvillage", "Greyford", "town", LEGEND_GREY, gv, (1, 7))

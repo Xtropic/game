@@ -4871,7 +4871,49 @@
    16
   ],
   "S": 1,
-  "ground": "ground.webp"
+  "ground": "ground.webp",
+  "sheet": "sheet.webp",
+  "fronts": [
+   {
+    "r": [
+     0,
+     0,
+     2200,
+     1600
+    ],
+    "x": 0,
+    "y": 0,
+    "k": 0.01,
+    "base": 0,
+    "flat": true,
+    "when": {
+     "stage": [
+      "g27",
+      "g28"
+     ]
+    }
+   },
+   {
+    "r": [
+     0,
+     1602,
+     400,
+     240
+    ],
+    "x": 3.3,
+    "y": 11.75,
+    "k": 0.01,
+    "base": 0,
+    "flat": true,
+    "when": {
+     "stage": [
+      "g27",
+      "g28"
+     ],
+     "flag": "glFamilyCome"
+    }
+   }
+  ]
  },
  "gl-ferry": {
   "dir": "ferry/",
@@ -4889,7 +4931,9 @@
    8
   ],
   "S": 1,
-  "ground": "ground.webp"
+  "ground": "ground.webp",
+  "apron": 3,
+  "interim": true
  },
  "gl-greyvillage": {
   "dir": "greyvillage/",

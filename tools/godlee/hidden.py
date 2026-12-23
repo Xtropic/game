@@ -192,7 +192,7 @@ def add(G):
     # ---------------- who stands where ----------------
     actors.extend([
         actor("hd-cliff", FM, 29, 6, "glint", [run("cliffEdge")], {"stage": HERE, "flag": "glOyun"}, "The cliff edge"),
-        actor("haldis", SR, 15, 8, "fisher", [run("haldis")], None, "Haldis the ropewalker"),
+        actor("haldis", SR, 17, 8, "fisher", [run("haldis")], None, "Haldis the ropewalker"),
         actor("hd-rope", SR, 22, 9, "glint", [run("haldis")], {"not": "glSkyBridge"}, "A snapped bridge rope"),
         actor("moss", SR, 25, 13, "kid", [run("moss")], None, "Moss"),
         actor("hd-fulmar", SR, 27, 15, "glint", [run("fulmar")], None, "A grumpy seabird on a ledge"),

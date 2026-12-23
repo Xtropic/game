@@ -37,6 +37,7 @@ def add(G):
         say("dad", "He looks like he needs a sandwich."),
         n("Loughlan is wearing a sailor's woolly hat with a bobble. It is Captain Ami's. Nobody can work out how."),
         mood(""),
+        iff({"flag": "chair.snooze", "not": "kd.broken.sunmarch"}, [say("snooze", "That's ten more barrels of Sunmarch's well water gone north. Frostmoor's is frozen solid, and there's hardly a stick of firewood to melt it.")]),
     ]
     S["judeWhy"] = [
         mood("jude"),

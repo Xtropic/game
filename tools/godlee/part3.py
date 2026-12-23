@@ -260,15 +260,16 @@ def add(G):
             {"battle": "gl-greyford", "win": [
                 mood("wonder"),
                 n("Lee puts both hands on the cold grey needle. He doesn't push. He just points a steady Spark into it, the way he pointed the lamp."),
-                sfx("crack"), n("The needle cracks right down the middle. Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."),
-                sett(light="day"),
+                sfx("crack"), sett(glNeedle=True), n("The needle cracks right down the middle."),
+                sett(light="day"),  # the place gets its colour back on screen (exploreScene.ts), under the next line
+                n("Colour comes seeping back into Greyford, slowly, like dawn: green into the grass, red into the roofs, blue into the washing."),
                 n("People blink, and stretch, and look at each other. Somebody starts crying with relief. A dog barks."),
                 n("By the well, the trooper dropped a satchel. Inside: a torn page in Nan's handwriting. And a crayon drawing of a golden cloud with a face."),
                 mood("tension"), say(LEE, "Kade. This is Pip's. She drew Charlee like this at the docks."),
                 say("kade", "She draws loads of those. It... must have blown here."),
                 say(LEE, "All the way from Cloudspire?"),
                 say("kade", "It's very windy up there."),
-                sett(glNeedle=True, glJournalPage=True),
+                sett(glJournalPage=True),
                 n("But not everything has its colour back. By the swing, a little girl is still sitting, grey from head to toe."),
                 mood(""),
             ]},
@@ -294,12 +295,11 @@ def add(G):
             choose("Lee could give Hetty some of his own light. What does he do?",
                    opt("Give her some of his light", [
                        n("Lee takes Hetty's cold grey hands, the way she held her mum's. He lets some of his light go. Not a burst. A gift."),
-                       mood("wonder"), n("The colour comes into Hetty like water into a sponge: rosy cheeks, a yellow dress, mud on her knees. She blinks."),
+                       mood("wonder"), sett(glGaveHetty=True), n("The colour comes into Hetty like water into a sponge: rosy cheeks, a yellow dress, mud on her knees. She blinks."),
                        say("hetty", "Push me?"),
                        n("Lee pushes her, high, higher. Hetty shrieks with laughter. Her mum runs out of the house with her apron over her face."),
                        n("Lee feels cold for a moment, and a bit thin, like the end of a candle."),
                        n("Then Charlee leans against him, warm all down one side, and the cold goes away. On the way home, Charlee sleeps the whole trip."),
-                       sett(glGaveHetty=True),
                    ]),
                    opt("Keep his light for the fight ahead", [
                        say(LEE, "Hetty, I need my light. There's a whole list of places they're going to drain next. But I'll find a way to get yours back. I promise."),
@@ -605,7 +605,7 @@ def add(G):
         actor("mayor-v", PB, 17, 10, "mayor", [run("mayorHerald")], {"stage": "g31"}),
         actor("pottle-v", PB, 25, 9, "pottle", [run("pottleV")], {"stage": "g31"}),
         # Greyford
-        actor("hetty", GV, 15, 12, "hetty", [run("hetty")], {"stage": ["g32", "g33"]}),
+        actor("hetty", GV, 14, 12, "hetty", [run("hetty")], {"stage": ["g32", "g33"]}),
         actor("hettymum", GV, 12, 11, "hettymum", [run("hettyMum")], {"stage": ["g32", "g33"]}),
         actor("grey1", GV, 7, 8, "baker", [iff({"flag": "glNeedle"}, [say("greyfolk", "Was I asleep? I feel like I've been asleep for a week.")], [n("A villager sits grey and still, staring at nothing.")])], {"stage": ["g32", "g33"]}, "A villager"),
         actor("grey2", GV, 18, 6, "fisher", [iff({"flag": "glNeedle"}, [say("greyfolk", "My washing's blue again! I'd forgotten it was blue!")], [n("A villager stands grey and still by her washing line.")])], {"stage": ["g32", "g33"]}, "A villager"),

@@ -132,14 +132,21 @@ def add(G):
         n("Puddlebrook holds a second Lantern Night. The bunting is up. The square is packed. The grey has gone from Mrs Crumb's blue door, and she's painted it again anyway, bluer than ever."),
         n("And the old well is back in the middle of the square, rebuilt stone by stone by half the town. One new stone near the top has a little lightning bolt carved into it."),
         sett(glWellBroken=False),
-        n("Hetty from Greyford is here, pink-cheeked again now the colour has flooded back over every land, laughing her head off at nothing. Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf."),
+        iff({"flag": "glGaveHetty"}, [n("Hetty from Greyford is here, pink as a peach, laughing her head off at nothing.")],
+            [n("Hetty from Greyford is here, pink-cheeked again now the colour has flooded back over every land, laughing her head off at nothing."), sett(**{"recruited.hetty": True})]),
+        n("Granny is carrying everything and laughing her enormous laugh at everything. Grandad is telling Charlee about golf."),
+        mood("tender"),
+        iff(KADE_WITH, [n("Kade and Pip are at the long table. This time he isn't looking in through a window. Orla has put a second helping on both their plates.")],
+            [n("Kade stands at the edge of the square, with Pip holding his hand. Orla looks at him for a moment. Then she pulls out two chairs.")]),
         iff({"flag": "glSkyeHome"}, [
             n("At his gate, Mr Pottle and his daughter do the routine together, perfectly in time. Tip. Hop, hop. Spin. \"Hmm.\""),
         ], [
             n("At his gate, Mr Pottle sits by his daughter's chair. Skye has slept for a week, ever since the bridge. Now her eyes flicker open. She looks at him. Then, slowly, she tips a hat that isn't there."),
             n("Then they do the routine together, perfectly in time. Tip. Hop, hop. Spin. \"Hmm.\""),
         ]),
+        mood("triumph"),
     ]
+    S["pipHug"] = [say("pip", "Golden cloud. You're still gold."), n("Pip puts both arms round Charlee's neck, and he shuts his eyes.")]
     S["bertram2"] = [
         mood("tender"),
         iff({"stage": "g108", "not": "glBertramLit"}, [
@@ -181,7 +188,7 @@ def add(G):
         mood("wonder"), sfx("clear"), n("The egg splits open. Out climbs something shining and new, with wings like stained glass. It shakes itself, blinks at everyone, and sings one clear note that makes every lantern in Puddlebrook glow brighter."),
         say(LEE, "A Starwing."),
         {"kith": {"species": "mistwing", "level": 20, "id": "gl-starwing", "name": "Starwing", "temperament": "bold"}},
-        mood("funny"), n("Daddy lowers the frying pan very slowly. His lip wobbles. He had been so close. The biggest egg in the world, right there, and it had turned into a bird."),
+        mood("funny"), n("Daddy lowers the frying pan very slowly. His lip wobbles. He had been so close. The biggest egg in the world, right there, and it had hatched into a Starwing."),
         n("He sits down on a rock and cries like his heart would break. Granny pats his back. Grandad tells him about golf."),
         n("Then Big Bertram comes puffing down the quarry path, looking for everyone. It's a warm night. He takes off his hat to mop his brow. Underneath, he is as bald as an egg."),
         n("Daddy stops crying. Instantly. He wipes his nose on his sleeve. He stands up, very slowly, and watches that shining head go by, the way Charlee watches a sausage."),
@@ -209,7 +216,10 @@ def add(G):
         actor("umbrax-top", TOP, 7, 4, "umbrax", [run("umbraxLast")], {"stage": "g103"}, "Lord Umbrax"),
         actor("bertram-ln2", PB, 18, 13, "bertram", [run("bertram2")], {"stage": "g108"}, "Big Bertram"),
         actor("mum-wall", PB, 13, 17, "mum", [run("orlaWall")], {"stage": "g108"}),
-        actor("hetty-ln2", PB, 13, 12, "hetty", [iff({"flag": "glKeptLight"}, [say("hetty", "You said you'd find a way to get it back. And you DID! I'm not grey! Look! I'm PINK!")], [say("hetty", "I'm not grey! Look! I'm PINK!")])], {"stage": "g108"}, "Hetty"),
+        actor("hetty-ln2", PB, 13, 12, "hetty", [iff({"flag": "glKeptLight"}, [say("hetty", "You said you'd find a way to get it back. And you DID! I'm not grey! Look! I'm PINK!")], [say("hetty", "You came! Push me? There isn't a swing. I've looked.")])], {"stage": "g108"}, "Hetty"),
+        actor("kade-ln2", PB, 18, 14, "kade", [iff(KADE_WITH, [say("kade", "Pip keeps counting the lanterns. She was in the dark a long time. I'm letting her count.")],
+            [say("kade", "I didn't think anybody would want me here. Then Orla put a plate down in front of me. Thank you, Lee. For Pip. For all of it.")])], {"stage": "g108"}),
+        actor("pip-ln2", PB, 19, 14, "pip", [run("pipHug")], {"stage": "g108"}),
         actor("jude-ln2", PB, 19, 12, "jude", [say("jude", "I say, Lee! BAP BANAP! Tally-ho!"), run("bsJude")], {"stage": "g108"}),
         # after the end: everyone is home, in daylight, glad to see him
         actor("egg-q", QY, 10, 8, "starcrater", [n("The star-stone. Glowing, and cracked right round.")], {"stage": "g109"}, "The star-stone"),
@@ -235,7 +245,9 @@ def add(G):
         actor("ami-lamp", "gl-lamproom", 8, 8, "marisol", [choose("Captain Ami is waiting by the door.",
                 opt("Sail home to Puddlebrook", [fade("Home to Puddlebrook."), goto(PB, 16, 12, "down")]),
                 opt("Stay a bit longer", [say("marisol", "Take your time, mate. The sea's not going anywhere.")]))], {"stage": "g110"}, "Captain Ami"),
-        actor("skye-after", PB, 20, 8, "skye", [n("Skye and Mr Pottle are doing the gate routine. Tip. Hop, hop. Spin."), say("pottle", "Hmm.")], {"stage": "g110", "flag": "glSkyeHome"}, "Skye"),
+        actor("kade-after", PB, 22, 10, "kade", [say("kade", "Orla says dinner is every Sunday. She says it isn't a question.")], {"stage": "g110"}),
+        actor("pip-after", PB, 23, 10, "pip", [say("pip", "I drew Charlee again. I've used up all the yellow.")], {"stage": "g110"}),
+        actor("skye-after", PB, 20, 8, "skye", [n("Skye and Mr Pottle are doing the gate routine. Tip. Hop, hop. Spin."), say("pottle", "Hmm.")], {"stage": "g110"}, "Skye"),
     ])
     steps.extend([
         {"map": CAMP, "at": [25, 7], "do": [n("Beyond the camp, the grey plain and the Spire. Talk to Nan when you're ready.")]},

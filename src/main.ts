@@ -1,3 +1,4 @@
+import { townsBack } from "./edition/kingdom";
 import { Game } from "./core/game";
 import { SAVE_PREFIX } from "./core/save";
 import { Vault } from "./core/vault";
@@ -44,6 +45,7 @@ async function boot(): Promise<void> {
   if (saved?.place.map === "ostrel") { const at = fromOldWorld(saved.place.x, saved.place.y, MAPS); if (at) saved.place = at; }
   const going = !!(saved && saved.flags.stage);
   if (saved && going) { game.playSeconds = saved.playSeconds; game.flags = { ...saved.flags }; game.party = { ...saved.party }; game.gear = { ...saved.gear }; game.coin = saved.coin; game.kith = { ...game.kith, ...saved.kith }; }
+  if (GODLEE) townsBack(game.flags); // an older save may have towns the Armada captured
   game.flags.gid ??= String(Date.now()); // which game this is, so an older copy of it is known from a different game
   // opened twice: the tab left behind starts again from the newer save instead of writing over it
   const again = (): void => { if (vault.overtaken && !document.hidden) { game.leaving = true; location.reload(); } };
