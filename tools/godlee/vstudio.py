@@ -36,7 +36,7 @@ CAST = {
     "grandad": ("59a941b5", None, "", "GRANDAD"),
     "granny": ("b7c04f74", None, "", "GRANNY"),
     "marisol": ("4f46d9e5", None, "", ""),
-    "": ("18424317", "0.92", "", "NARRATOR"),
+    "": ("7c970846", None, "", "NARRATOR"),  # one fixed British voice, cloned from a line Mathew passed; the old one was only a description, so every line came out as a new speaker, some of them American (23 Dec)
 }
 words = lambda s: re.findall(r"[a-z']+", s.lower().replace("-", " "))
 
