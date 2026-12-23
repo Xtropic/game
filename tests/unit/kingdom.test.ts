@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { REALMS, REALM, MAP_AT, attackResult, canAttack, canBetray, defence, spireArmy, kingdomDay, kingdomOpen, marchOf, need, odds, owner, siegeFought, siegeResult, townsBack } from "../../src/edition/kingdom";
+import { REALMS, REALM, MAP_AT, attackResult, canAttack, canBetray, defence, spireArmy, kingdomDay, kingdomOpen, marchOf, need, odds, owner, siegeFought, siegeResult, townsBack, verb } from "../../src/edition/kingdom";
 import story from "../../data/godlee/story.json";
 import type { Story } from "../../src/story/story";
 import { mapSeen } from "../../src/ui/mapFog";
@@ -96,6 +96,17 @@ describe("God Lee kingdom", () => {
   });
   it("a rift's land is in the ledger the day the rift opens", () => {
     for (const [land, st] of [["clanghammer", 35], ["emberglen", 60], ["sunmarch", 70], ["cloudspire", 35]] as const) { const f = { stage: `g${st}`, "chair.nan": true, [`kd.rift.${land}`]: true }; expect(kingdomOpen(f), land).toBe(true); expect(canBetray(f, land), land).toBe(true); expect(mapSeen(f, ...MAP_AT[land]), land).toBe(true); }
+  });
+  it("after the ending, letting days pass still brings coin, and a region held badly still rises up, as the page says", () => {
+    const f = { stage: "g110", "chair.nan": true, "kd.own.red-dunes": "lee", "kd.was.red-dunes": "wild", "kd.day": 0, "kd.taken.red-dunes": 0 } as Record<string, string | number | boolean>;
+    let coin = 0; for (let d = 0; d < 5; d++) coin = kingdomDay(f, coin, () => undefined, 0, () => 0.5).coin;
+    expect(coin).toBeGreaterThan(0); expect(owner(f, "red-dunes")).toBe("wild");
+  });
+  it("places with plural names read properly", () => {
+    const f = { stage: "g99", "chair.nan": true } as Record<string, string | number | boolean>;
+const plural = ["bramble-downs", "lower-works", "slag-hills", "mangroves", "fire-terraces", "ash-fields", "qanat-wells", "red-dunes"];
+    for (const r of REALMS) expect(verb(r.name, "is", "are"), r.name).toBe(plural.includes(r.id) ? "are" : "is");
+    expect(attackResult(f, "red-dunes", true).line).toMatch(/^The Red Dunes are/);
   });
   it("a player who leaves the ledger alone never loses Puddlebrook, nor more than two of his friends' regions", () => {
     for (let seed = 1; seed <= 40; seed++) {

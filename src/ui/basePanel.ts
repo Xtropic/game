@@ -487,6 +487,7 @@ export class BasePanel {
     if (!kingdomOpen(f)) { this.text("Lee is far from home just now. His regions look after themselves until he's back.", x, y, fs - 1, "#e8b8a0", false, w); return; }
     if (owner(f, r.id) === "lee") {
       y += this.text(`Sends ${r.income} coin a day. Defence ${Math.round(defence(f, r.id, garrisonOf(f, r.id) ? this.host.officer?.(garrisonOf(f, r.id)!) : undefined))}.`, x, y, fs - 1, "#b8d0a0", false, w).height + 4;
+      if (f.stage === "g110") y += this.text("The story is over, so days pass only when Lee says so: Buildings page, \"Let a day pass\".", x, y, fs - 1, "#d8ccb4", false, w).height + 4;
       const nd = need(f, r.id), gd = garrisonOf(f, r.id), hd = hold(f, r.id, gd ? this.host.officer?.(gd) : undefined);
       if (nd) y += this.text(hd >= nd ? `Held firmly (needs ${nd}, has ${Math.round(hd)}).` : `Not held firmly enough: needs ${nd}, has ${Math.round(hd)}. Build walls or put a stronger friend on guard, or it may rise up.`, x, y, fs - 1, hd >= nd ? "#b8d0a0" : "#e8b8a0", hd < nd, w).height + 4;
       if (f[`kd.rift.${r.land}`] && !f[`kd.broken.${r.land}`] && !f[`kd.own.${r.id}`]) y += this.text(`A rift with ${LANDS[r.land]}: make peace, or march on them (it breaks the alliance).`, x, y, fs - 1, "#e8c890", true, w).height + 4;

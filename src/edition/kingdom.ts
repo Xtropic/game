@@ -74,6 +74,8 @@ export const MAP_AT: Record<string, [number, number]> = {
 };
 export const REALM: Record<string, Realm> = Object.fromEntries(REALMS.map((r) => [r.id, r]));
 /** A region's name in the middle of a sentence. */
+/** The right word for a place's name: "Greyford is", but "the Red Dunes are". */
+export const verb = (name: string, one: string, many: string): string => (/(Downs|Works|Hills|Mangroves|Terraces|Fields|Wells|Dunes)$/.test(name) ? many : one);
 export const the = (id: string): string => REALM[id].name.replace(/^The /, "the ");
 /** Who won't march on their own home, by land: a friend from there, and the company they lead. */
 export const HOME_OF: Record<string, string[]> = { clanghammer: ["snooze", "founder", "nell", "tock"], emberglen: ["grimma", "bolli", "sigga"], sunmarch: ["azar", "shirin", "kaveh", "roya", "bahram", "nasrin"], cloudspire: ["tashi", "kiteboy", "herder", "lungten", "sonam", "tenzin", "yangchen", "lhamo"] };
@@ -164,11 +166,11 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
     const nd = need(f, r.id); if (!nd || (warOver(f) && stageNum(f) < 110)) continue; // nobody rises up in the middle of the party
     if (hold(f, r.id, officer(r.id)) >= nd) { delete f[`kd.unrest.${r.id}`]; continue; }
     const u = num(f, `kd.unrest.${r.id}`) + 1;
-    if (u < 3) { f[`kd.unrest.${r.id}`] = u; lines.push(`${r.name} grumbles${u === 2 ? " louder" : ""}: it needs stronger walls or a better friend on guard, or it will rise up. (Ledger: Kingdom)`); continue; }
+    if (u < 3) { f[`kd.unrest.${r.id}`] = u; lines.push(`${r.name} ${verb(r.name, "grumbles", "grumble")}${u === 2 ? " louder" : ""}: ${verb(r.name, "it needs", "they need")} stronger walls or a better friend on guard, or ${verb(r.name, "it", "they")} will rise up. (Ledger: Kingdom)`); continue; }
     const was = f[`kd.was.${r.id}`];
     if (was === "rival") delete f[`kd.own.${r.id}`]; else f[`kd.own.${r.id}`] = was === "grey" ? "grey" : "wild";
     for (const k of ["wall", "garrison", "was", "taken", "unrest"]) delete f[`kd.${k}.${r.id}`];
-    lines.push(news(f, `${r.name} has risen up and thrown out Lee's guard! It belongs to ${heldBy(f, r.id)} again.`));
+    lines.push(news(f, `${r.name} ${verb(r.name, "has", "have")} risen up and thrown out Lee's guard! ${verb(r.name, "It belongs", "They belong")} to ${heldBy(f, r.id)} again.`));
   }
   if (warOver(f)) { f["kd.march"] = ""; return { coin, lines }; }
   const m = marchOf(f);
@@ -198,13 +200,13 @@ export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attr
  * in them, and nobody there would know (story audit, round 3). Losing still costs: see raided(). Bandit country, forts and,
  * after the ending, towns can be taken.
  */
-const holdsFast = (f: Flags, id: string): boolean => id === "lighthouse" || (stageNum(f) < 110 && !REALM[id].wild && !REALM[id].fort);
+export const holdsFast = (f: Flags, id: string): boolean => id === "lighthouse" || (stageNum(f) < 110 && !REALM[id].wild && !REALM[id].fort);
 /** A lost defence at a place that holds fast: up to a quarter of Lee's coin (never more than 60) and one level of wall. */
 function raided(f: Flags, id: string, purse: { coin: number }): string {
   const took = Math.min(60, Math.floor(purse.coin / 4)), wall = wallOf(f, id);
   purse.coin -= took; if (wall) f[`kd.wall.${id}`] = wall - 1;
   const lost = [took ? `carried off ${took} coin` : "", wall ? "pulled down a wall" : ""].filter(Boolean).join(" and ") || "found no coin to take";
-  return `${REALM[id].name} was raided! The Armada broke in and ${lost} before everyone drove them off. ${wall ? "Build the wall again" : "Build a wall"}, or put a stronger friend on guard.`;
+  return `${REALM[id].name} ${verb(REALM[id].name, "was", "were")} raided! The Armada broke in and ${lost} before everyone drove them off. ${wall ? "Build the wall again" : "Build a wall"}, or put a stronger friend on guard.`;
 }
 /** Towns the Armada captured in a save from before that rule go back to Lee, once. */
 export function townsBack(f: Flags): void {
@@ -222,7 +224,7 @@ export function siegeResult(f: Flags, m: March, officer: (id: string) => Attrs |
   if (d >= a) return `${REALM[m.to].name} held! The Armada from ${the(m.from)} gave up and went home.`;
   if (holdsFast(f, m.to)) return raided(f, m.to, purse);
   f[`kd.own.${m.to}`] = "grey"; f[`kd.wall.${m.to}`] = 0; delete f[`kd.garrison.${m.to}`]; delete f[`kd.was.${m.to}`];
-  return `${REALM[m.to].name} has fallen to the Armada. March on it to win it back.`;
+  return `${REALM[m.to].name} ${verb(REALM[m.to].name, "has fallen to the Armada. March on it to win it back.", "have fallen to the Armada. March on them to win them back.")}`;
 }
 
 /** Lee leads the battle himself: the result of the army battle decides it. */
@@ -231,7 +233,7 @@ export function siegeFought(f: Flags, m: March, won: boolean, purse: { coin: num
   if (won) return `${REALM[m.to].name} held, with Lee leading the defence! The Armada from ${the(m.from)} runs for home.`;
   if (holdsFast(f, m.to)) return raided(f, m.to, purse);
   f[`kd.own.${m.to}`] = "grey"; f[`kd.wall.${m.to}`] = 0; delete f[`kd.garrison.${m.to}`]; delete f[`kd.was.${m.to}`];
-  return `${REALM[m.to].name} has fallen to the Armada. March on it to win it back.`;
+  return `${REALM[m.to].name} ${verb(REALM[m.to].name, "has fallen to the Armada. March on it to win it back.", "have fallen to the Armada. March on them to win them back.")}`;
 }
 
 /** Lee marches on a region: an Armada fort, bandit country, a land he broke with, or (in a rift) an ally. `won` from an army battle Lee led, or a roll when a friend leads. */
@@ -244,8 +246,8 @@ export function attackResult(f: Flags, id: string, won: boolean, sent = false): 
   const first = !f[`kd.won.${id}`]; f[`kd.won.${id}`] = true;
   const coin = Math.round((first ? 40 + 10 * (r.fort ?? r.wild ?? 4) : 20) * (sent ? 0.5 : 1)); // a friend sent alone brings back half of what Lee would have found
   const keep = !need(f, id) ? "" : ` Now hold it: walls and a friend on guard, or it may rise up against Lee.`;
-  if (o === "wild") return { coin, line: `${r.name} is cleared of ${r.foe ?? "bandits"}! ${coin} coin from their hideout.${keep}` };
-  if (o === "grey") return { coin, line: `${r.name} is free! ${first ? `The Armada left its war chest behind: ${coin} coin.` : `${coin} coin from the stores they left.`} It sends coin each day now.${keep}` };
+  if (o === "wild") return { coin, line: `${r.name} ${verb(r.name, "is", "are")} cleared of ${r.foe ?? "bandits"}! ${coin} coin from their hideout.${keep}` };
+  if (o === "grey") return { coin, line: `${r.name} ${verb(r.name, "is", "are")} free! ${first ? `The Armada left its war chest behind: ${coin} coin.` : `${coin} coin from the stores they left.`} ${verb(r.name, "It sends", "They send")} coin each day now.${keep}` };
   return { coin, line: `${r.name} is Lee's now, but its people have run things their own way for a very long time. It will take strong walls and a good guard to keep it.${broke}` };
 }
 /** The chance a friend leading the march takes a place (without Lee). */

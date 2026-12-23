@@ -19,7 +19,7 @@ import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
 import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, compatWith, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
 import { paintedHeight, paintedImage, paintedLeft } from "../battle/painted";
 import { hqBattle, hqLevel, syncHq, towerScouting, yardBonus } from "../edition/hq";
-import { LANDS, REALM, REALMS, HOME_OF, canBetray, garrisonOf, kingdomDay, kingdomOpen, owner, spireArmy, strength, the, wallOf } from "../edition/kingdom";
+import { LANDS, REALM, REALMS, HOME_OF, canBetray, garrisonOf, holdsFast, kingdomDay, kingdomOpen, owner, spireArmy, strength, the, verb, wallOf } from "../edition/kingdom";
 import { regionBattle } from "../army/fields";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
@@ -838,7 +838,7 @@ export class ExploreScene implements Scene, StoryHost {
         const id = attack ? "gl-assault" : "gl-defend", held = owner(this.flags, realm), holder = held === "wild" ? "bandits" : held === "rival" || canBetray(this.flags, realm) ? "land" : "armada";
         const battle = regionBattle(r, attack, attack ? holder : "armada", lv, ARMY_BATTLES[id], LANDS[r.land] ?? r.name);
         this.army(id, (won) => { done(won); const news = String(this.flags["kd.lastNews"] ?? ""); if (news) this.runner.run([{ say: "", text: news }]); this.save("auto"); },
-          { ...battle, back, ...(attack ? { ...(holder === "land" ? { away: HOME_OF[r.land], stake: canBetray(this.flags, realm) ? `Win or lose, ${LANDS[r.land]} isn't Lee's friend any more.` : undefined } : {}) } : { hard: battle.hard! - 0.06 * wallOf(this.flags, realm) /* walls help the ones behind them */, stake: realm === "lighthouse" ? "If you go home now, they pull down one of the lighthouse's walls." : `If you go home now, ${the(realm)} falls to the Armada.` }) });
+          { ...battle, back, ...(attack ? { ...(holder === "land" ? { away: HOME_OF[r.land], stake: canBetray(this.flags, realm) ? `Win or lose, ${LANDS[r.land]} isn't Lee's friend any more.` : undefined } : {}) } : { hard: battle.hard! - 0.06 * wallOf(this.flags, realm) /* walls help the ones behind them */, stake: realm === "lighthouse" ? "If you go home now, they pull down one of the lighthouse's walls." : holdsFast(this.flags, realm) ? `If you go home now, the Armada raids ${the(realm)} and takes some of Lee's coin.` : `If you go home now, ${the(realm)} ${verb(REALM[realm].name, "falls", "fall")} to the Armada.` }) });
       }, 200) }, this.screen.w, this.screen.h, tab);
   }
 
