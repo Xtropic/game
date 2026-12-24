@@ -178,8 +178,8 @@ try {
   await page.evaluate(() => { const l = window.__lull; l.game.flags["recruited.peg"] = true; l.game.scenes.top.changed(); });
   await page.waitForTimeout(600); await settle();
   await run("tutParty.peg");
-  t = await settle((t) => t.ledger);
-  if (!t.ledger) fail("Peg's ask did not open the Team page");
+  t = await settle((t) => t.base);
+  if (!t.base) fail("Peg's ask did not open the Team page");
   else {
     const who = await page.evaluate(() => window.__lull.scene().base.members()), at = who.indexOf("peg");
     for (let i = 0; i < 40; i++) { const cur = await page.evaluate(() => window.__lull.scene().base.i); if (cur === at) break; await key(cur > at ? "ArrowUp" : "ArrowDown", 150); }
