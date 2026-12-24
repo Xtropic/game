@@ -18,7 +18,7 @@ AFTER = ["g110"]                    # and, once everything is over, the ones nob
 # Away from home, a gull brings a note from Nan that something is up (nudge(), below): only in the quiet stretches of the story, and in the
 # middle of a town, away from where its scenes happen.
 QUIET = ["g51", "g52", "g62", "g64"]
-NOTES = dict(perrin="BIG STORM COMING. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN.", escape="THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN.",
+NOTES = dict(perrin="FUNNY SORT OF WEATHER. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN.", escape="THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN.",
              larder="SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN.", spoon="TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN.")
 TOWNS = {"gl-emberglen": [[5, 5, 9, 10], [14, 13, 18, 17]], "gl-sunmarch": [[9, 6, 20, 8], [11, 14, 18, 17]], "gl-frostmoor": [[13, 8, 16, 14]]}
 BATTLE = "public-godlee/battle/gl-"
@@ -51,7 +51,8 @@ class Incidents:
         spaced = lambda but=None: free([iff({"sameStage": "inc.last"}, [], first(False, but))])
         zone(["g36"], spaced("perrin"), "riftScene.clanghammer")  # (no storm on the eve of sailing)
         zone(["g60"], free([iff({"sameStage": "inc.last2"}, [], first(False))]), "riftScene.emberglen")  # the story brings him home only this once: two may happen, one after the other
-        zone([s for s in WINDOW if s not in ("g36", "g60")], spaced()); zone(AFTER, free(first(True)))
+        sad = hq.stages(67, 69)  # Kade and Charlee have just been hurt: nothing starts by itself, but a note from Nan is still kept (not at g67)
+        zone([s for s in WINDOW if s not in ("g36", "g60", *sad)], spaced()); zone([s for s in sad if s != "g67"], spaced(), "inc.note"); zone(AFTER, free(first(True)))
         I.nudge(free)
         for id, *_ in I.all:  # "later" is the first stage after it ended (or, once everything is over, the next time Lee is home)
             on = [sett(**{f"inc.{id}.later": True})]
@@ -260,4 +261,4 @@ def last(G):
     run = lambda k: {"run": f"inc.spoon.{k}"}
     for a in G["actors"]:
         if a["id"] in ("snooze-lh", "mayor-lh"):
-            k = a["id"][:-3]; was = a["talk"]; a["talk"] = [iff({"stage": hq.HQ_STAGES, "flag": f"quest.inc-spoon.1", "not": f"quest.inc-spoon.end"}, [run(k)], [iff({**LATE, "flag": "inc.spoon.before", "not": f"inc.spoon.told-{k}"}, [run(k + "2"), sett(**{f"inc.spoon.told-{k}": True})], [iff({"stage": [*WINDOW, *AFTER], "flag": f"quest.inc-spoon.end", "not": [f"inc.spoon.said-{k}", "inc.spoon.dropped"]}, [run(k + "1"), sett(**{f"inc.spoon.said-{k}": True})], was)])])]
+            k = a["id"][:-3]; was = a["talk"]; a["talk"] = [iff({"stage": hq.HQ_STAGES, "flag": f"quest.inc-spoon.1", "not": f"quest.inc-spoon.end"}, [run(k)], [iff({**LATE, "flag": "inc.spoon.before", "not": f"inc.spoon.told-{k}"}, [run(k + "2"), sett(**{f"inc.spoon.told-{k}": True})], [iff({"stage": [*WINDOW, *AFTER], "flag": f"quest.inc-spoon.end", "not": [f"inc.spoon.said-{k}", "inc.spoon.dropped", "kd.broken." + ("clanghammer" if "snooze" in k else "puddlebrook")]}, [run(k + "1"), sett(**{f"inc.spoon.said-{k}": True})], was)])])]

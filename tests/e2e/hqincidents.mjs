@@ -188,7 +188,7 @@ try {
   const GULL = /gull lands/, quest = async (id, k) => await f(`quest.inc-${id}-note.${k}`);
   await part("nudge", async () => {
     let d = await away("g50", "gl-emberglen"); check(!said(d, GULL), "no gull while the chiefs are shouting"); d = await away("g54", "gl-emberglen"); check(!said(d, GULL), "nor while the spring is dying");
-    d = await away("g51", "gl-emberglen", { "tut.ledger": null }); check(!said(d, GULL), "nor before Lee knows what the ledger is"); d = await away("g51", "gl-emberglen"); check(said(d, GULL) && said(d, /BIG STORM/) && (await quest("perrin", 1)) && (await f("inc.lift")), "a note from Nan, and a lift, as there is no dock");
+    d = await away("g51", "gl-emberglen", { "tut.ledger": null }); check(!said(d, GULL), "nor before Lee knows what the ledger is"); d = await away("g51", "gl-emberglen"); check(said(d, GULL) && said(d, /FUNNY SORT OF WEATHER/) && (await quest("perrin", 1)) && (await f("inc.lift")), "a note from Nan, and a lift, as there is no dock");
     check((await ex()).stage === "g51", "the story hasn't moved"); d = await away("g52", "gl-emberglen"); check(!said(d, GULL), "one note at a time");
     await set("g52", { "hq.dock1": true, "base.lv.dock": 1 }, "gl-emberglen", 16, 19); check((await seen("hq-boat-gl-emberglen")) && !(await seen("inc-lift-gl-emberglen")), "once there's a dock, it's the usual boat");
     const boat = await talk("hq-boat-gl-emberglen", "g52", "gl-emberglen"); check(boat.options.includes("Yes, back to the lighthouse"), "Ami's boat is there"); await pick("Yes, back to the lighthouse"); await read(); await hold(UP, true); for (let t = 0; t < 4000; t += 60) { await page.waitForTimeout(60); if ((await ex()).dialog) break; } await hold(UP, false); d = await read(); check(said(d, /wind gets up/) && !(await quest("perrin", 1)), "home: the storm, and the note is put away");
@@ -200,6 +200,11 @@ try {
     await wipe(); await homecoming("g60"); check((await f("quest.inc-perrin.1")) && !(await f("quest.inc-escape.1")), "g60: the first"); await homecoming("g60", { "quest.inc-perrin.end": true, "inc.on": false }); check(await f("quest.inc-escape.1"), "g60: the second, once the first is over"); await homecoming("g60", { "quest.inc-escape.end": true, "inc.on": false }); check(!(await f("quest.inc-larder.1")), "g60: no third");
   });
   // no dock: Ami comes to fetch him, waits, and brings him back; then it's over
+  // after the sad scene at Frostmoor nothing starts by itself, but a note from Nan is still kept
+  await part("sad", async () => {
+    await wipe(); let d = await homecoming("g69"); check(!d.said.length && !(await f("inc.on")), "g69: nothing starts by itself");
+    await wipe(); d = await homecoming("g69", { "inc.note": true, "inc.perrin.told": true, "quest.inc-perrin-note.1": true }); check(said(d, /wind gets up/), "g69: but what Nan wrote about does");
+  });
   for (const [stage, map, from] of [["g62", "gl-sunmarch", "Sunmarch"], ["g64", "gl-frostmoor", "Frostmoor"]]) await part(`lift${from}`, async () => {
       let d; const none = { "hq.dock1": null, "base.lv.dock": 0 }, lift = `inc-lift-${map}`, go = async () => { const a = await talk(lift, stage, map); if (!a.options.length) console.log("instead:", a.said); await pick("Yes, back to the lighthouse"); return read(); }, ret = async (who = "inc-lift-home") => { d = await talk(who, stage, LH); check(d.options.join() === `Sail to ${from},Not now`, `${from}: back to where he was, and nowhere else`); await pick(`Sail to ${from}`); return read(); };
       await set(stage, { ...BASE, ...none }, map, ...CROSS[map]); check(!(await seen(lift)), `${from}: no boat before the note`); d = await away(stage, map, none); check(said(d, GULL) && (await seen(lift)), `${from}: the note, and Ami's boat`);

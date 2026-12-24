@@ -856,8 +856,8 @@
   "g108?glBertramLit": "Every lantern is lit! Find Orla on the harbour wall (south).",
   "g108": "The second Lantern Night! Light Big Bertram's lantern (the square), then find Orla (the harbour wall).",
   "g109": "Something is happening in the old quarry.",
-  "g110@gl-puddlebrook": "Haloria is yours. Visit friends, or find Captain Ami (bottom right of town): she'll sail you to the lighthouse.",
-  "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames.",
+  "g110@gl-puddlebrook": "Haloria is yours to explore. Visit friends, or find Captain Ami (bottom right of town): she'll sail you to the lighthouse.",
+  "g110": "Haloria is yours to explore. Visit friends, finish your collections and play the minigames.",
   "g50@gl-eg-ashfell": "The story goes on back in the old valley. Take the east gate.",
   "g51@gl-eg-ashfell": "The story goes on back in the old valley. Take the east gate.",
   "g52@gl-eg-ashfell": "The story goes on back in the old valley. Take the east gate.",
@@ -4938,7 +4938,8 @@
           "flag": "quest.inc-spoon.end",
           "not": [
            "inc.spoon.said-mayor",
-           "inc.spoon.dropped"
+           "inc.spoon.dropped",
+           "kd.broken.puddlebrook"
           ]
          },
          "then": [
@@ -5163,7 +5164,8 @@
           "flag": "quest.inc-spoon.end",
           "not": [
            "inc.spoon.said-snooze",
-           "inc.spoon.dropped"
+           "inc.spoon.dropped",
+           "kd.broken.clanghammer"
           ]
          },
          "then": [
@@ -100683,7 +100685,7 @@
    "talk": [
     {
      "say": "fizz",
-     "text": "\"I've given all your spanners names, so they don't get lost. That one's Susan.\""
+     "text": "\"I'm only up for the day. I've given all your spanners names, so they don't get lost. That one's Susan.\""
     }
    ],
    "name": "Fizz",
@@ -100751,7 +100753,7 @@
    "talk": [
     {
      "say": "mo",
-     "text": "\"Shh! Zoom's asleep in somebody's slipper. If you see anyone hopping, you don't know anything.\""
+     "text": "\"Shh! We're only visiting, and Zoom's asleep in somebody's slipper. If you see anyone hopping, you don't know anything.\""
     }
    ],
    "name": "Mo",
@@ -100781,7 +100783,7 @@
    "talk": [
     {
      "say": "crumb",
-     "text": "\"Sit down, love, before it goes cold. Then sit down again. There's pudding.\""
+     "text": "\"Sit down, love, before it goes cold. Then sit down again. There's pudding. I can't stop long, I've bread in the oven at home.\""
     }
    ],
    "name": "Mrs Crumb",
@@ -100811,7 +100813,7 @@
    "talk": [
     {
      "say": "roya",
-     "text": "\"Don't pull that one up! It isn't a weed. It's a carrot with big ideas.\""
+     "text": "\"Don't pull that one up! It isn't a weed. It's a carrot with big ideas. I'm just up from Sunmarch to check on it.\""
     }
    ],
    "name": "Gardener Roya",
@@ -100826,7 +100828,7 @@
    "talk": [
     {
      "say": "hesketh",
-     "text": "\"The bees do the flowers, and I do the toast. We all know our jobs.\""
+     "text": "\"The bees do the flowers, and I do the toast. We all know our jobs. The orchard can manage without me till supper.\""
     }
    ],
    "name": "Old Mother Hesketh",
@@ -100841,7 +100843,7 @@
    "talk": [
     {
      "say": "",
-     "text": "The old keeper's way down to the beach. The ladder goes all the way down inside the wall, and yes, it's as long as you'd think."
+     "text": "The old keeper's way down to the beach. The ladder goes all the way down inside the wall, and yes, it's as long as you'd think. It only goes to the beach."
     },
     {
      "choose": "Climb down?",
@@ -100989,7 +100991,7 @@
    "talk": [
     {
      "say": "saran",
-     "text": "\"No ice to cut through, and the fish come right up to say hello. It's almost cheating.\""
+     "text": "\"No ice to cut through, and the fish come right up to say hello. It's almost cheating. I'm only here till the tide turns.\""
     }
    ],
    "name": "Old Saran",
@@ -101007,7 +101009,7 @@
    "talk": [
     {
      "say": "beachkid",
-     "text": "\"I've found four shells, a boot, and another boot. They're both left ones. I'm looking for somebody very unusual.\""
+     "text": "\"I've found four shells, a boot, and another boot. They're both left ones. I'm looking for somebody very unusual. I'm on holiday.\""
     }
    ],
    "name": "Hekla",
@@ -108976,7 +108978,8 @@
      "g108",
      "g109",
      "g110"
-    ]
+    ],
+    "flag": "riftScene.sunmarch"
    },
    "name": "Farrokh the merchant"
   },
@@ -136527,14 +136530,498 @@
      "g63",
      "g64",
      "g65",
-     "g66",
-     "g67",
+     "g66"
+    ],
+    "flag": [
+     "chair.nan",
+     "tut.ledger"
+    ],
+    "not": "inc.on"
+   },
+   "do": [
+    {
+     "if": {
+      "flag": "kd.broken.cloudspire",
+      "not": "amends.cloudspire.1"
+     },
+     "then": [],
+     "else": [
+      {
+       "if": {
+        "flag": "kd.broken.sunmarch",
+        "not": "amends.sunmarch.1"
+       },
+       "then": [],
+       "else": [
+        {
+         "if": {
+          "flag": "kd.broken.emberglen",
+          "not": "amends.emberglen.1"
+         },
+         "then": [],
+         "else": [
+          {
+           "if": {
+            "flag": "kd.broken.clanghammer",
+            "not": "amends.clanghammer.1"
+           },
+           "then": [],
+           "else": [
+            {
+             "if": {
+              "eq": {
+               "kd.own.yak-pass": "lee"
+              },
+              "not": "riftScene.cloudspire"
+             },
+             "then": [],
+             "else": [
+              {
+               "if": {
+                "sameStage": "inc.last"
+               },
+               "then": [],
+               "else": [
+                {
+                 "if": {
+                  "flag": [
+                   "chair.marisol",
+                   "quest.inc-perrin-note.1"
+                  ],
+                  "not": [
+                   "quest.inc-perrin.1"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "set": {
+                    "quest.inc-perrin.1": true,
+                    "inc.on": true,
+                    "inc.note": false,
+                    "quest.inc-perrin-note.1": false
+                   }
+                  },
+                  {
+                   "if": {
+                    "not": "hq.dock1"
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "inc.lift": true
+                     }
+                    }
+                   ]
+                  },
+                  {
+                   "if": {
+                    "sameStage": "inc.last"
+                   },
+                   "then": [
+                    {
+                     "mark": "inc.last2"
+                    }
+                   ]
+                  },
+                  {
+                   "mark": "inc.last"
+                  },
+                  {
+                   "run": "inc.perrin.start"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "if": {
+                    "flag": [
+                     "hq.kennel1",
+                     "quest.inc-escape-note.1"
+                    ],
+                    "not": [
+                     "quest.inc-escape.1"
+                    ]
+                   },
+                   "then": [
+                    {
+                     "set": {
+                      "quest.inc-escape.1": true,
+                      "inc.on": true,
+                      "inc.note": false,
+                      "quest.inc-escape-note.1": false
+                     }
+                    },
+                    {
+                     "if": {
+                      "not": "hq.dock1"
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "inc.lift": true
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "if": {
+                      "sameStage": "inc.last"
+                     },
+                     "then": [
+                      {
+                       "mark": "inc.last2"
+                      }
+                     ]
+                    },
+                    {
+                     "mark": "inc.last"
+                    },
+                    {
+                     "run": "inc.escape.start"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "if": {
+                      "flag": [
+                       "chair.snooze",
+                       "quest.inc-larder-note.1"
+                      ],
+                      "not": [
+                       "quest.inc-larder.1"
+                      ]
+                     },
+                     "then": [
+                      {
+                       "set": {
+                        "quest.inc-larder.1": true,
+                        "inc.on": true,
+                        "inc.note": false,
+                        "quest.inc-larder-note.1": false
+                       }
+                      },
+                      {
+                       "if": {
+                        "not": "hq.dock1"
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "inc.lift": true
+                         }
+                        }
+                       ]
+                      },
+                      {
+                       "if": {
+                        "sameStage": "inc.last"
+                       },
+                       "then": [
+                        {
+                         "mark": "inc.last2"
+                        }
+                       ]
+                      },
+                      {
+                       "mark": "inc.last"
+                      },
+                      {
+                       "run": "inc.larder.start"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "if": {
+                        "flag": [
+                         "chair.snooze",
+                         "chair.mayor",
+                         "quest.inc-spoon-note.1"
+                        ],
+                        "not": [
+                         "quest.inc-spoon.1",
+                         "kd.broken.clanghammer",
+                         "kd.broken.puddlebrook"
+                        ]
+                       },
+                       "then": [
+                        {
+                         "set": {
+                          "quest.inc-spoon.1": true,
+                          "inc.on": true,
+                          "inc.note": false,
+                          "quest.inc-spoon-note.1": false
+                         }
+                        },
+                        {
+                         "if": {
+                          "not": "hq.dock1"
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "inc.lift": true
+                           }
+                          }
+                         ]
+                        },
+                        {
+                         "if": {
+                          "sameStage": "inc.last"
+                         },
+                         "then": [
+                          {
+                           "mark": "inc.last2"
+                          }
+                         ]
+                        },
+                        {
+                         "mark": "inc.last"
+                        },
+                        {
+                         "run": "inc.spoon.start"
+                        }
+                       ],
+                       "else": [
+                        {
+                         "if": {
+                          "flag": [
+                           "chair.marisol"
+                          ],
+                          "not": [
+                           "quest.inc-perrin.1"
+                          ]
+                         },
+                         "then": [
+                          {
+                           "set": {
+                            "quest.inc-perrin.1": true,
+                            "inc.on": true,
+                            "inc.note": false,
+                            "quest.inc-perrin-note.1": false
+                           }
+                          },
+                          {
+                           "if": {
+                            "not": "hq.dock1"
+                           },
+                           "then": [
+                            {
+                             "set": {
+                              "inc.lift": true
+                             }
+                            }
+                           ]
+                          },
+                          {
+                           "if": {
+                            "sameStage": "inc.last"
+                           },
+                           "then": [
+                            {
+                             "mark": "inc.last2"
+                            }
+                           ]
+                          },
+                          {
+                           "mark": "inc.last"
+                          },
+                          {
+                           "run": "inc.perrin.start"
+                          }
+                         ],
+                         "else": [
+                          {
+                           "if": {
+                            "flag": [
+                             "hq.kennel1"
+                            ],
+                            "not": [
+                             "quest.inc-escape.1"
+                            ]
+                           },
+                           "then": [
+                            {
+                             "set": {
+                              "quest.inc-escape.1": true,
+                              "inc.on": true,
+                              "inc.note": false,
+                              "quest.inc-escape-note.1": false
+                             }
+                            },
+                            {
+                             "if": {
+                              "not": "hq.dock1"
+                             },
+                             "then": [
+                              {
+                               "set": {
+                                "inc.lift": true
+                               }
+                              }
+                             ]
+                            },
+                            {
+                             "if": {
+                              "sameStage": "inc.last"
+                             },
+                             "then": [
+                              {
+                               "mark": "inc.last2"
+                              }
+                             ]
+                            },
+                            {
+                             "mark": "inc.last"
+                            },
+                            {
+                             "run": "inc.escape.start"
+                            }
+                           ],
+                           "else": [
+                            {
+                             "if": {
+                              "flag": [
+                               "chair.snooze"
+                              ],
+                              "not": [
+                               "quest.inc-larder.1"
+                              ]
+                             },
+                             "then": [
+                              {
+                               "set": {
+                                "quest.inc-larder.1": true,
+                                "inc.on": true,
+                                "inc.note": false,
+                                "quest.inc-larder-note.1": false
+                               }
+                              },
+                              {
+                               "if": {
+                                "not": "hq.dock1"
+                               },
+                               "then": [
+                                {
+                                 "set": {
+                                  "inc.lift": true
+                                 }
+                                }
+                               ]
+                              },
+                              {
+                               "if": {
+                                "sameStage": "inc.last"
+                               },
+                               "then": [
+                                {
+                                 "mark": "inc.last2"
+                                }
+                               ]
+                              },
+                              {
+                               "mark": "inc.last"
+                              },
+                              {
+                               "run": "inc.larder.start"
+                              }
+                             ],
+                             "else": [
+                              {
+                               "if": {
+                                "flag": [
+                                 "chair.snooze",
+                                 "chair.mayor"
+                                ],
+                                "not": [
+                                 "quest.inc-spoon.1",
+                                 "kd.broken.clanghammer",
+                                 "kd.broken.puddlebrook"
+                                ]
+                               },
+                               "then": [
+                                {
+                                 "set": {
+                                  "quest.inc-spoon.1": true,
+                                  "inc.on": true,
+                                  "inc.note": false,
+                                  "quest.inc-spoon-note.1": false
+                                 }
+                                },
+                                {
+                                 "if": {
+                                  "not": "hq.dock1"
+                                 },
+                                 "then": [
+                                  {
+                                   "set": {
+                                    "inc.lift": true
+                                   }
+                                  }
+                                 ]
+                                },
+                                {
+                                 "if": {
+                                  "sameStage": "inc.last"
+                                 },
+                                 "then": [
+                                  {
+                                   "mark": "inc.last2"
+                                  }
+                                 ]
+                                },
+                                {
+                                 "mark": "inc.last"
+                                },
+                                {
+                                 "run": "inc.spoon.start"
+                                }
+                               ],
+                               "else": []
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-lighthouse",
+   "area": [
+    15,
+    10,
+    17,
+    15
+   ],
+   "when": {
+    "stage": [
      "g68",
      "g69"
     ],
     "flag": [
      "chair.nan",
-     "tut.ledger"
+     "tut.ledger",
+     "inc.note"
     ],
     "not": "inc.on"
    },
@@ -137487,7 +137974,7 @@
                   },
                   {
                    "say": "",
-                   "text": "BIG STORM COMING. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN."
+                   "text": "FUNNY SORT OF WEATHER. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN."
                   },
                   {
                    "toast": "Captain Ami can take you home and back. See the Quests page."
@@ -137753,7 +138240,7 @@
                   },
                   {
                    "say": "",
-                   "text": "BIG STORM COMING. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN."
+                   "text": "FUNNY SORT OF WEATHER. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN."
                   },
                   {
                    "toast": "Captain Ami can take you home and back. See the Quests page."
@@ -138045,7 +138532,7 @@
                   },
                   {
                    "say": "",
-                   "text": "BIG STORM COMING. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN."
+                   "text": "FUNNY SORT OF WEATHER. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN."
                   },
                   {
                    "toast": "Captain Ami can take you home and back. See the Quests page."
@@ -138311,7 +138798,7 @@
                   },
                   {
                    "say": "",
-                   "text": "BIG STORM COMING. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN."
+                   "text": "FUNNY SORT OF WEATHER. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN."
                   },
                   {
                    "toast": "Captain Ami can take you home and back. See the Quests page."
@@ -138603,7 +139090,7 @@
                   },
                   {
                    "say": "",
-                   "text": "BIG STORM COMING. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN."
+                   "text": "FUNNY SORT OF WEATHER. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN."
                   },
                   {
                    "toast": "Captain Ami can take you home and back. See the Quests page."

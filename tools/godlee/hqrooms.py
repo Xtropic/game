@@ -70,15 +70,15 @@ def add(G):
     C.thing("table", "in:hall", 5, 3, "The long table", ["*Somebody has carved NO ELBOWS into the long table. Somebody else has carved an elbow."])
     C.thing("pots", "in:garden", 1, 1, "Rows of pots", ["*It's warm in here, and it smells of mint. The glass lets the sunlight in, and stops the warm air blowing away."])
     home("lhamo", "cottage", 6, 3, "rc-lhamo", "Tilly and I have been having the same argument about milk for years. We're both enjoying it very much.")
-    home("fizz", "workshop", 4, 1, "rc-fizz", "I've given all your spanners names, so they don't get lost. That one's Susan.")
+    home("fizz", "workshop", 4, 1, "rc-fizz", "I'm only up for the day. I've given all your spanners names, so they don't get lost. That one's Susan.")
     home("tock", "workshop", 5, 4, "rc-tock", "Nothing to shovel in here, so I've been sweeping. It's like shovelling, only politer.")
     for i, (x, y, look, name, line) in enumerate(((0, 5, "hq-pup", "A thornpup", "*It fetches Lee a slipper. It's the wrong slipper, and it isn't Lee's, but it's very proud."), (8, 5, "hq-doe", "A terrace doe", "*It looks at Lee's pocket. It looks at Lee. It looks at the pocket again. It knows."))): C.thing(f"sleeper{i}", "in:kennel", x, y, name, [line], look)
-    home("mo", "kennel", 3, 2, "rc-mo", "Shh! Zoom's asleep in somebody's slipper. If you see anyone hopping, you don't know anything.")
+    home("mo", "kennel", 3, 2, "rc-mo", "Shh! We're only visiting, and Zoom's asleep in somebody's slipper. If you see anyone hopping, you don't know anything.")
     home("wren", "kennel", 5, 4, "wren", "They all like to sleep facing the door. They want to be the first to see who's come home.")
-    home("crumb", "hall", 3, 2, "rc-crumb", "Sit down, love, before it goes cold. Then sit down again. There's pudding.")
+    home("crumb", "hall", 3, 2, "rc-crumb", "Sit down, love, before it goes cold. Then sit down again. There's pudding. I can't stop long, I've bread in the oven at home.")
     home("bertram", "hall", 8, 5, "bertram", "I carried this table in all by MYSELF! Then they said it was the wrong way round. So I carried it out, and I carried it in again!")
-    home("roya", "garden", 3, 4, "rc-roya", "Don't pull that one up! It isn't a weed. It's a carrot with big ideas.")
-    home("hesketh", "garden", 5, 4, "rc-hesketh", "The bees do the flowers, and I do the toast. We all know our jobs.")
+    home("roya", "garden", 3, 4, "rc-roya", "Don't pull that one up! It isn't a weed. It's a carrot with big ideas. I'm just up from Sunmarch to check on it.")
+    home("hesketh", "garden", 5, 4, "rc-hesketh", "The bees do the flowers, and I do the toast. We all know our jobs. The orchard can manage without me till supper.")
 
     under(G, C, home)
     gulls(G, C)
@@ -101,7 +101,7 @@ def under(G, C, home):
     C.room("cellar", "The keeper's cellar", ["_________", "_________", "_________", "###___###", "###___###"], region="tide", floor="plank", walls=("stone", "cdbf9f"),
            things=[("made/ladder", .6, 0, .9), ("made/gullrail", 2.2, -1, 6.4), ("made/barrel", 8, 0, 1, 1), ("made/barrel:apples", 7, 0, 1, 1), ("made/crate:books", 0, 2, 1, 1), ("made/lantern", 6, 2, .9, 1), ("made/bigknot", 7, 2, 1.3, 1), ("made/glow", 3.3, 4, 2.6)])
     cellar, ex, h, _ = C.rooms["cellar"]
-    a = G["actor"]("hq-trapdoor", LAMP, 10, 8, "hq-trapdoor", [n("The old keeper's way down to the beach. The ladder goes all the way down inside the wall, and yes, it's as long as you'd think."),
+    a = G["actor"]("hq-trapdoor", LAMP, 10, 8, "hq-trapdoor", [n("The old keeper's way down to the beach. The ladder goes all the way down inside the wall, and yes, it's as long as you'd think. It only goes to the beach."),
         choose("Climb down?", opt("Down we go", [goto(cellar, 2, 2, "down")]), opt("Not now", []))], OPEN, "A trapdoor"); C.actors.append(a)
     C.way(cellar, 2, 1, LAMP, 9, 8, "down")  # up the ladder again
 
@@ -119,8 +119,8 @@ def under(G, C, home):
     C.thing("cellar", "in:cellar", 7, 0, "Old barrels", ["*Barrels, a very big knot, and a hundred years of dust. Somebody has left a lamp burning, so that nobody trips over the dust."])
     C.thing("pool", m.id, 13, 9, "A rock pool", ["*A rock pool. The tide comes in and fills it twice a day, like a bath that runs itself."])
     C.thing("boat", m.id, 7, 10, "An old rowing boat", ["*A little blue rowing boat. In faded white paint, along the side: PROPERTY OF THE KEEPER. HANDS OFF. THIS MEANS YOU, GULLS."])
-    home("saran", m.id, 18, 13, "rc-saran", "No ice to cut through, and the fish come right up to say hello. It's almost cheating.")
-    home("beachkid", m.id, 16, 9, "rc-beachkid", "I've found four shells, a boot, and another boot. They're both left ones. I'm looking for somebody very unusual.")
+    home("saran", m.id, 18, 13, "rc-saran", "No ice to cut through, and the fish come right up to say hello. It's almost cheating. I'm only here till the tide turns.")
+    home("beachkid", m.id, 16, 9, "rc-beachkid", "I've found four shells, a boot, and another boot. They're both left ones. I'm looking for somebody very unusual. I'm on holiday.")
 
 
 def gulls(G, C):

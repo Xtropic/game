@@ -19,8 +19,8 @@ def add(G):
         "g108?glBertramLit": "Every lantern is lit! Find Orla on the harbour wall (south).",
         "g108": "The second Lantern Night! Light Big Bertram's lantern (the square), then find Orla (the harbour wall).",
         "g109": "Something is happening in the old quarry.",
-        "g110@gl-puddlebrook": "Haloria is yours. Visit friends, or find Captain Ami (bottom right of town): she'll sail you to the lighthouse.",
-        "g110": "Haloria is yours. Visit friends, finish your collections and play the minigames.",
+        "g110@gl-puddlebrook": "Haloria is yours to explore. Visit friends, or find Captain Ami (bottom right of town): she'll sail you to the lighthouse.",
+        "g110": "Haloria is yours to explore. Visit friends, finish your collections and play the minigames.",
     })
     goals.update({"g100": {CAMP: [13, 6]}, "g103": {TOP: [7, 5]}, "g108": {PB + "?glBertramLit": [13, 17], PB: [18, 13]}, "g109": {QY: [9, 8]}})
 

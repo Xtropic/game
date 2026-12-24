@@ -272,7 +272,7 @@ def add(G):
             [say("farrokh", "My caravans don't stop for the lighthouse any more, Lee. Maybe one day. Not today.")],
             [say("farrokh", "We're not friends on this, Lee. Not while the water goes north.")],
             [say("farrokh", "Speedy says hello. Speedy also says your fence was delicious.")]),
-            {"stage": after(63)}, "Farrokh the merchant"),
+            {"stage": after(63), "flag": "riftScene.sunmarch"}, "Farrokh the merchant"),
         actor("pasang-home", CS, 22, 10, "pasang", mood3("cloudspire",
             [say("pasang", "You marched on Cloudspire, Lee. I remember the boy who chased the bandits away. I miss him.")],
             [say("pasang", "We are not friends on this, Lee. The herds are hungry.")],
