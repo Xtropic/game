@@ -410,7 +410,7 @@ export class ExploreScene implements Scene, StoryHost {
     // never flash the old pixel tiles while the painting loads (Mathew 2026-12-11): the world stays dark until it's ready
     // (or, if a picture never arrives, the tiles come back after a while rather than leaving a black screen)
     this.world.renderable = false;
-    const giveUp = setTimeout(() => { if (this.painted === place && !place.ready) this.world.renderable = true; }, 12000);
+    const giveUp = setTimeout(() => { if (this.painted === place && !place.ready) this.world.renderable = true; }, 90000); // a slow line gets the loading screen, not the old tiles (24 December: they showed at the shore)
     void place.load().then(() => {
       clearTimeout(giveUp);
       if (this.painted !== place) { place.destroy(); return; }
@@ -424,7 +424,9 @@ export class ExploreScene implements Scene, StoryHost {
       { const b = this.roomBox(); if (b) place.carryWalls(b); }
       if (place.def.apron && this.screen.w) { this.zoom = this.zoomFor(this.screen.w, this.screen.h); this.world.scale.set(this.zoom); } // the apron changes what fills the screen
       this.refresh();
-    }).catch(() => { clearTimeout(giveUp); if (this.painted !== place) return; this.painted = null; if (again < 2) { setTimeout(() => { if (!this.painted && this.map.file.id === id) this.setPainted(id, again + 1); }, 400); return; } this.world.renderable = true; }); // a picture that failed gets another try before the old tiles are shown
+      // the places next door, while Lee looks round this one
+      setTimeout(() => { if (this.painted === place) for (const m of new Set(this.story.steps.filter((s) => s.map === id).flatMap((s) => s.do.flatMap((d) => ("goto" in d && d.goto ? [(d.goto as { map: string }).map] : []))))) PaintedPlace.ahead(m); }, 1500);
+    }).catch(() => { clearTimeout(giveUp); if (this.painted !== place) return; this.painted = null; if (again < 6) { setTimeout(() => { if (!this.painted && this.map.file.id === id) this.setPainted(id, again + 1); }, 400 * (again + 1)); return; } this.world.renderable = true; }); // a picture that failed gets another try before the old tiles are shown
   }
   private figLook = new WeakMap<Sprite, string>();
   private dropFig(sp: Sprite): void { const f = this.figs.get(sp); if (f) { f.view.destroy({ children: true }); this.figs.delete(sp); } }
@@ -770,10 +772,21 @@ export class ExploreScene implements Scene, StoryHost {
   private held: { sc: CutsceneScene; lines: number } | null = null;
   private heldLine(): void { if (this.held) this.held.lines--; }
   private dropHeld(keepPictures = false): void { const h = this.held; if (!h) return; this.held = null; h.sc.exit(keepPictures); h.sc.view.destroy({ children: true }); }
+  private wait = 0; private waitView = new Container(); private waitText = new Text({ text: "Loading...", style: { fontFamily: "Georgia, serif", fontSize: 30, fill: "#fff4dc" } }); private waitGlow = new Graphics();
+  /** The loading screen: a lantern glowing in the dark, whenever a place's pictures take more than a moment. */
+  private loadingScreen(dt: number): void {
+    const on = !!this.painted && !this.painted.ready && !this.world.renderable; this.wait = on ? this.wait + dt : 0;
+    if (!this.waitView.parent) { this.waitText.anchor.set(0.5); this.waitView.eventMode = "none"; this.waitView.addChild(this.waitGlow, this.waitText); this.hud.addChildAt(this.waitView, this.hud.getChildIndex(this.cover)); }
+    this.waitView.visible = this.wait > 0.35; if (!this.waitView.visible) return;
+    const { w, h } = this.screen, k = 1 + Math.sin(this.wait * 3) * 0.08, x = w / 2, y = h * 0.44;
+    this.waitGlow.clear().rect(0, 0, w, h).fill(0x120d0a); for (const [r, a] of [[90, 0.06], [62, 0.1], [40, 0.18]]) this.waitGlow.circle(x, y, r * k).fill({ color: 0xffc860, alpha: a });
+    this.waitGlow.roundRect(x - 17, y - 22, 34, 44, 7).fill(0xffd98a).stroke({ width: 4, color: 0x6a4420 }).rect(x - 11, y - 31, 22, 8).fill(0x6a4420).rect(x - 21, y + 22, 42, 7).fill(0x6a4420);
+    this.waitText.position.set(x, y + 78);
+  }
   fade(caption: string, done: () => void): void { this.fading = { t: 0, done }; this.caption.text = caption; }
   goto(map: string, x: number, y: number, facing: Facing | undefined, done: () => void): void { this.dropHeld(); this.load(map, x * TILE + 2, y * TILE - 2, facing); this.save("auto");
     // the next words wait for the place to be drawn, so none is said over a blank screen
-    const place = this.painted; let n = 0; const go = (): void => { if (!place || place.ready || this.painted !== place || ++n > 60) done(); else setTimeout(go, 50); }; go(); }
+    const place = this.painted; let n = 0; const go = (): void => { if (!place || place.ready || this.painted !== place || ++n > 1800) done(); else setTimeout(go, 50); }; go(); }
   sound(name: string): void { const f = (FUNNY as Record<string, (() => void) | undefined>)[name]; f?.(); }
 
   toast(t: string): void {
@@ -1836,6 +1849,8 @@ export class ExploreScene implements Scene, StoryHost {
   update(dt: number): void {
     // a new game opens with someone calling Rhea over, and a hint on the controls
     if (!this.flags.opened && this.flags.stage === this.story.start.stage && this.story.scripts.opening && !this.runner.busy) { this.flags.opened = true; this.runner.run([{ run: "opening" }]); }
+    this.loadingScreen(dt);
+    if (this.waitView.visible && !this.fading) return; // nothing is said or pressed behind it
     const inp = this.game.input;
     if (this.map.file.world) { const k = this.accessKey(); if (k !== this.openKey) { this.openKey = k; this.drawFog(); } }
     if (this.held) this.toastLabel.visible = false; // small notices wait until the big picture has gone

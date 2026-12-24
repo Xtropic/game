@@ -50,8 +50,7 @@ let RIGS: Record<string, RigInfo> = {};
 let INDEX: Record<string, PaintedDef> = {};
 let BASE = "painted/";
 // (down here so branches that add imports at the top merge without a conflict)
-import { cameTo, fetch } from "../core/files";
-import { bertramsHat } from "../edition/hats";
+import { cameTo, fetch, warm } from "../core/files";
 /** The painted figure file for a look (in painted/people/), if there is one. */
 export const personFile = (look: string): string | undefined => (PEOPLE.figs[look] ? BASE + PEOPLE.dir + PEOPLE.figs[look].file : undefined);
 export async function loadPaintedIndex(base = "painted/"): Promise<void> {
@@ -69,15 +68,11 @@ const peopleTex: Record<string, Promise<Texture>> = {};
 const inUse = new Map<string, number>();
 /** Townsfolk with no name in Puddlebrook, one each for the Lantern Night crowd. */
 const STRANGERS = ["hg-clerk", "hg-cheese", "hg-twin1", "hg-mayor", "hg-marrable", "hg-gent", "hg-bargekid", "hg-miller", "hg-gran", "hg-painter", "hg-porter", "hg-angler", "hg-candle", "hg-goatherd", "hg-twin2"]; // all off one sheet
-const HATTED = "bertram-hat.webp"; // no such file: his painting with the hat drawn on
-const hatted = async (): Promise<Texture> => {
-  const im = (await personTex("bertram.webp")).source, k = im.height / 90;
-  return canvasTex(im.width, im.height, (g) => { g.drawImage(im.resource as CanvasImageSource, 0, 0); g.setTransform(k, 0, 0, k, im.width / 2 - 134 * k, im.height - 156 * k); bertramsHat(g); });
-};
-const personTex = (file: string): Promise<Texture> => (peopleTex[file] ??= file === HATTED ? hatted() : Assets.load<Texture>(BASE + PEOPLE.dir + file));
+const HATTED = "bertram-hat.webp"; // his painting with the hat on. A real file: drawn on a canvas as he loaded, he never showed on Lee's Xbox (24 December)
+const personTex = (file: string): Promise<Texture> => (peopleTex[file] ??= Assets.load<Texture>(BASE + PEOPLE.dir + file).catch((e) => { delete peopleTex[file]; throw e; }));
 export const paintedMap = (id: string): PaintedDef | undefined => INDEX[id];
 
-const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): Texture => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!); return Texture.from(c); };
+const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): Texture => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d", { willReadFrequently: true })!); return Texture.from(c); }; // kept in ordinary memory (core/steady.ts)
 let TEX: Record<string, Texture> | null = null;
 function fxTextures(): Record<string, Texture> {
   if (TEX) return TEX;
@@ -248,6 +243,8 @@ export class PaintedPlace {
   /** How far (map px) the painting reaches past the map on each side, once it is showing. */
   get apronPx(): { x: number; y: number } { const a = this.ready ? this.def.apron ?? 0 : 0; return { x: a * this.sx, y: a * this.sy }; }
 
+  /** Fetches a place's art ahead of time, before anybody walks in. */
+  static ahead(id: string): void { const d = INDEX[id]; if (d) warm([d.ground, ...(d.sheet ? [d.sheet] : []), ...(typeof d.fronts === "string" ? [d.fronts] : [])].map((f) => BASE + d.dir + f)); }
   /** Loads every picture; until then the scene keeps its tiles. */
   private loading: Promise<void> | null = null;
   private get heavy(): string[] { return this.def.sheet && this.def.ground ? [this.def.ground, this.def.sheet].map((f) => BASE + this.def.dir + f) : []; }
@@ -269,10 +266,11 @@ export class PaintedPlace {
     const here = new Set([...this.looks, ...(d.crowd ? STRANGERS : [])].map((k) => PEOPLE.figs[k]?.file));
     const files = [...new Set([...Object.values(PEOPLE.figs).map((f) => f.file), ...(d.crowd ?? []).map((c) => c.file)])].filter((f) => !f.endsWith("-folk.webp") || here.has(f));
     for (const f of files) if (f.endsWith("-folk.webp")) this.folk(f);
-    const loaded = await Promise.all([...fronts.map((f) => Assets.load<Texture>(base + f.f)), ...foliage.map((f) => Assets.load<Texture>(base + f.f)), ...files.map((f) => personTex(f)),
+    const loaded = await Promise.all([...fronts.map((f) => Assets.load<Texture>(base + f.f)), ...foliage.map((f) => Assets.load<Texture>(base + f.f)), ...files.map((f) => personTex(f).catch(() => null)), // one missing person must not take the whole place back to its old tiles: figure() asks for them again
+     
       d.well ? Assets.load<Texture>(base + "well.webp") : Promise.resolve(null), d.flags?.length ? Assets.load<Texture>(base + "flag.webp") : Promise.resolve(null)]);
     const frontTex = loaded.slice(0, fronts.length) as Texture[], folTex = loaded.slice(fronts.length, fronts.length + foliage.length) as Texture[];
-    files.forEach((f, i) => { this.figTex[f] = loaded[fronts.length + foliage.length + i] as Texture; });
+    files.forEach((f, i) => { const t = loaded[fronts.length + foliage.length + i]; if (t) this.figTex[f] = t as Texture; });
     const wellTex = loaded[loaded.length - 2] as Texture | null, flagTex = loaded[loaded.length - 1] as Texture | null;
     const { sx, sy, mw, mh } = this, wx = sx / d.S, wy = sy / d.S; // demo world units -> map px
 

@@ -7,7 +7,7 @@ import { Assets, ImageSource, Texture } from "pixi.js";
 /** path -> [pack, offset, length] */
 interface Index { packs: string[]; files: Record<string, [number, number, number]> }
 /** A pack is let go this long after its last use: by then a place has taken its pictures out, and a next visit asks again. */
-const KEEP_MS = 30_000;
+const KEEP_MS = 180_000; // long enough to walk about a town and out again without downloading it twice
 
 let index: Promise<Index> | null | undefined;
 /** The pack index, or null when this build isn't packed (known at once, so nothing waits). */
@@ -24,7 +24,9 @@ const open = new Map<string, { data: Promise<Blob>; timer?: ReturnType<typeof se
 async function readPack(name: string): Promise<Blob> {
   const r = await globalThis.fetch(name); if (!r.ok) throw new Error(`${name}: ${r.status}`);
   if (!name.endsWith(".json")) return r.blob();
-  const text = atob(await r.json() as string), bytes = new Uint8Array(text.length); // PACK_TEXT=1 packs: base64 in JSON
+  const b64 = await r.json() as string, quick = (Uint8Array as unknown as { fromBase64?: (s: string) => Uint8Array<ArrayBuffer> }).fromBase64;
+  if (quick) return new Blob([quick.call(Uint8Array, b64)]);
+  const text = atob(b64), bytes = new Uint8Array(text.length); // PACK_TEXT=1 packs: base64 in JSON
   for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i);
   return new Blob([bytes]);
 }
@@ -42,6 +44,12 @@ const clean = (path: string): string => path.replace(/^(\.?\/)+/, "");
 async function packed(path: string): Promise<Blob | null> {
   const ix = await packs(), at = ix?.files[clean(path)]; if (!ix || !at) return null;
   return (await packData(ix.packs[at[0]])).slice(at[1], at[1] + at[2], TYPES[path.split(".").pop()!] ?? "");
+}
+
+/** Downloads the packs these files are in, one after another, so they are here when they are wanted. */
+export function warm(paths: string[]): void {
+  const ix = packs(); if (!ix) return;
+  void ix.then(async (x) => { for (const n of new Set(paths.map((p) => x.files[clean(p)]?.[0]).filter((v) => v !== undefined))) await packData(x.packs[n]); }).catch(() => {});
 }
 
 export async function fetch(path: string): Promise<Response> {

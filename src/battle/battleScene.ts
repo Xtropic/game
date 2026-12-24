@@ -141,7 +141,7 @@ export class BattleScene implements Scene {
     this.view.addChild(this.backFill, this.sideFill, this.stageSprite, this.hud);
     this.hud.addChild(this.panel, this.boxes, this.cmdTitle, this.cmdNote, this.logText, this.party, this.hint, this.touchBar);
     this.coachBox.addChild(this.coachBg, this.coachText); this.coachBox.eventMode = "none"; this.coachBox.visible = false; this.view.addChild(this.coachBox);
-    this.hint.eventMode = "static"; this.hint.cursor = "pointer"; this.hint.on("pointertap", (e: FederatedPointerEvent) => { const lx = e.global.x - this.hint.x; if (lx > this.hint.width / 2) this.toggleAutoBattle(); else this.toggleAuto(); });
+    this.hint.eventMode = "static"; this.hint.cursor = "pointer"; this.hint.on("pointertap", (e: FederatedPointerEvent) => { if (GODLEE) { if (this.autoBattle) this.toggleAutoBattle(); else if (this.autoTiming) this.toggleAuto(); return; } const lx = e.global.x - this.hint.x; if (lx > this.hint.width / 2) this.toggleAutoBattle(); else this.toggleAuto(); });
     this.stageSprite.eventMode = "static";
     this.stageSprite.on("pointerdown", (e: FederatedPointerEvent) => this.tapStage(e.global.x, e.global.y));
     this.reset();
@@ -814,8 +814,9 @@ export class BattleScene implements Scene {
     if (GODLEE && this.inset.x !== (sofa() && !this.touchHud ? safe(this.game.width, this.game.height).x : 20)) this.resize(this.game.width, this.game.height); // a pad has just been picked up
     if ((inp.wasPressed("guide") || (GODLEE && inp.wasPressed("menu"))) && !this.qte) { openGuide(this.game, "battles"); return; }
     this.dt = dt; this.time += dt;
-    if (inp.wasPressed("timing")) this.toggleAuto();
-    if (inp.wasPressed("auto") || inp.wasPressed("notes")) this.toggleAutoBattle(); // View or LB on a pad
+    // God Lee: these buttons only ever switch it off. One stray LB used to make every fight after it play itself (24 December); Menu > Settings switches it on.
+    if (inp.wasPressed("timing") && (!GODLEE || this.autoTiming)) this.toggleAuto();
+    if ((inp.wasPressed("auto") || inp.wasPressed("notes")) && (!GODLEE || this.autoBattle)) this.toggleAutoBattle(); // View or LB on a pad
     // a cut-in runs on real time; a press cuts it short
     if (this.cut) { this.cut.t += dt; if (inp.wasPressed("confirm")) this.cut.t = 99; }
     if (this.impact) { this.impact.t += dt; if (this.impact.t > IMPACT_LENGTH) this.impact = null; }
@@ -1038,8 +1039,11 @@ export class BattleScene implements Scene {
     for (let j = rows.length; j < this.hpText.length; j++) this.hpText[j].visible = false;
     const ct = this.partyText[rows.length]; ct.text = GODLEE ? (!this.teamOn() ? "" : this.charleeIn() && s.bond >= 100 ? "Call ready!" : s.bond >= ART_COST ? "Move ready!" : "Team") : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
     if (!GODLEE || this.teamOn()) p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0 && (!GODLEE || this.teamOn())) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
-    this.hint.visible = !this.touchHud && !(sofa() && this.game.flags["seen.fight"]); // with a controller, the first fight only
+    const autos = GODLEE ? [this.autoBattle ? `Auto battle is ON. ${keyFor("auto")}: stop` : "", this.autoTiming ? `Auto timing is ON. ${keyFor("timing")}: stop` : ""].filter(Boolean) : [];
+    this.hint.visible = !this.touchHud && (autos.length > 0 || !(sofa() && this.game.flags["seen.fight"])); // with a controller, the first fight only, and whenever the fight is playing itself
     this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor(GODLEE && padState.used ? "menu" : "guide")}: guide`}`;
+    if (GODLEE) { this.hint.style.fill = autos.length ? "#ffd890" : "#9a8e78"; this.hint.style.stroke = { color: 0x1a120c, width: autos.length ? 5 : 0 }; this.hint.style.fontWeight = autos.length ? "bold" : "normal"; }
+    if (GODLEE) this.hint.text = autos.join("   ·   ") || `${keyFor(padState.used ? "menu" : "guide")}: guide`;
     if (this.wide) this.floatBoxes(ks.length, step * (rows.length + (this.teamOn() ? 1 : 0)));
     else if (this.inset.y) { this.cmdNote.style.wordWrapWidth = this.hint.x - this.hint.width - this.cmdNote.x - 24; this.cmdNote.y = this.hint.y + this.hint.height - this.cmdNote.height; } // the note fills the line up to the hints; a longer one grows upwards
   }

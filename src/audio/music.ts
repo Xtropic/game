@@ -73,6 +73,8 @@ class Engine {
     } catch { this.ctx = null; }
   }
 
+  /** The browser is holding the sound back until it sees a click, a tap or a key. */
+  get blocked(): boolean { return this.on && !this.ran && this.ctx?.state === "suspended" && !document.hidden; }
   /** True once sound can actually be heard (a phone may keep it suspended until a proper tap). */
   get running(): boolean { return this.ctx?.state === "running"; }
   private hiddenPause = false;

@@ -45,7 +45,7 @@ const LULL_TOPICS: GuideTopic[] = [
     { head: "Nerve: how fights are won", text: "NERVE (top right) is the other side's nerve. Every blow wears it down, and more so from someone with presence. When it breaks, whoever is left runs and the fight is won. You also win when every foe is down. You lose when all of yours are down." },
     { head: "Rows and guarding", text: "Each side has a front and a back row. Blows up close can only reach the front row while anyone stands in it; shots and thrown things reach anyone. Guard puts someone in front of a friend: they take the blows meant for that friend this round." },
     { head: "Dodging and ambush", text: "Anyone can slip a blow completely: their finesse against the attacker's, from 2% to 25%. A foe blinded by smoke loses its next move, and hits on it land as an ambush for 1.4 times the damage or more (wits)." },
-    { head: "Help with timing", text: "{timing} turns on auto timing: every ring lands as Good without pressing. {auto} turns on auto battle: moves are chosen for you as well. Both are in Menu > Settings too, with the battle speed." },
+    { head: "Help with timing", text: "Auto timing: every ring lands as Good without pressing. Auto battle: moves are chosen for you as well. Turn them on in Menu > Settings, with the battle speed. In a fight, {timing} stops auto timing and {auto} stops auto battle." },
   ] },
   { id: "kithcall", group: "Battles", title: "Kith beside you: the Call", pages: [
     { head: "Bonded kith", text: "A bonded kith doesn't take turns of its own. It follows its partner's good and perfect blows with one of its own, and once a round it jumps in front of its partner to take a blow for them. Kith never die in these fights: badly hurt, they bolt and come back after." },
@@ -161,7 +161,7 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Timing", more: true, text: "Press {space} as the ring closes: a perfect hit does 1.5x. Do it on a blue ring to block.", touch: "Tap as the ring closes: a perfect hit does 1.5x. Tap on a blue ring to block." },
     { head: "Choosing moves", more: true, text: "Lee takes four moves into a fight. Once he knows more than four, Menu > Moves is where you choose which four." },
     { head: "Winning", text: "The mark over a foe shows its next move. Break their NERVE (top right) and they run." },
-    { head: "Help", more: true, text: "{timing}: auto timing. {auto}: auto battle. Both are in Settings." },
+    { head: "Help", more: true, text: "Auto timing and auto battle are in Menu > Settings. In a fight, {timing} and {auto} stop them." },
   ] },
   { id: "kithcall", group: "Battles", title: "Charlee and the team move", pages: [
     { head: "Charlee", text: "Charlee doesn't fight. He waits nearby, and once a fight he jumps in front of the blow that would knock Lee out." },
