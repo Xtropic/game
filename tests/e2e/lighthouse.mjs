@@ -51,7 +51,8 @@ try {
   // the real way in: face Nan's ledger and press A
   await page.evaluate(() => { const p = window.__lull.game.scenes.top.player; p.facing = "up"; });
   await page.keyboard.press("Enter"); await page.waitForTimeout(300);
-  for (let i = 0; i < 12; i++) { const d = await page.evaluate(() => window.__lull.explore()); if (!d.dialog) break; await page.keyboard.press("Enter"); await page.waitForTimeout(250); }
+  for (let i = 0; i < 40; i++) { if (await page.evaluate(() => window.__lull.game.scenes.top.base?.open)) break; // Nan's lesson comes first the first time
+    await page.keyboard.press("Enter"); await page.waitForTimeout(250); }
   await page.waitForTimeout(400);
   if (!(await page.evaluate(() => window.__lull.game.scenes.top.base.open))) fail("Nan's ledger did not open the ledger panel"); else ok("Nan's ledger opens the panel");
   await shot("2-buildings");
@@ -68,7 +69,7 @@ try {
   // jobs page: everyone at home, each with a job
   await page.keyboard.press("ArrowRight"); await page.waitForTimeout(150);
   await shot("5-jobs");
-  await page.keyboard.press("Escape"); await page.waitForTimeout(200);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(200); await settle(); // the rest of the lesson
 
   // days pass as the story moves on
   await page.evaluate(() => window.__lull.goto("gl-lighthouse", 14, 12)); await page.waitForTimeout(300); // step away from the ledger: Enter must not reopen it

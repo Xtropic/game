@@ -7,6 +7,7 @@ import { Container, Sprite, Text, Texture, type FederatedPointerEvent } from "pi
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { device } from "../core/device";
+import { stillNew } from "../ui/safe";
 import { keyFor } from "../core/input";
 import { setScale } from "../battle/art";
 import { VH, VW, clamp01, type G } from "./kit";
@@ -80,7 +81,7 @@ export class CutsceneScene implements Scene {
     this.skipText.eventMode = "static"; this.skipText.cursor = "pointer"; this.skipText.on("pointertap", () => this.end());
     this.view.addChild(this.sprite, this.skipText);
   }
-  exit(keepPictures = false): void { this.tex?.destroy(true); this.tex = null; if (!keepPictures && (!this.def.hold || this.still)) dropPictures(); }
+  exit(keepPictures = false): void { this.tex?.destroy(true); this.tex = null; for (const c of [this.cv, this.prev, this.bloom]) c.width = c.height = 0; /* their room back now, not whenever the browser tidies up */ if (!keepPictures && (!this.def.hold || this.still)) dropPictures(); }
   /** Turns this into the held picture: the last shot, going on quietly behind the story's lines. */
   asStill(game: Game, T: number): this { this.still = true; this.game = game; this.shot = this.def.shots.length - 1; this.st = this.def.shots[this.shot].dur; this.T = T; this.view.addChild(this.sprite); this.resize(game.width, game.height); return this; }
   get time(): number { return this.T; }
@@ -174,7 +175,7 @@ export class CutsceneScene implements Scene {
     g.fillStyle = "#000"; g.fillRect(0, 0, W, bar); g.fillRect(0, H - bar, W, bar);
     this.tex.source.update();
     this.skipText.text = device.taps ? "Skip ▸" : `${keyFor("confirm")}: next    ${keyFor("cancel")}: skip`;
-    this.skipText.alpha = Math.max(0.85, 1 - this.T / 4);
+    this.skipText.alpha = Math.max(0.85, 1 - this.T / 4); this.skipText.visible = !this.still && stillNew(this.game.flags, "skip", true, 1 / 60, 12);
   }
 }
 

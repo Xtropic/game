@@ -404,7 +404,7 @@ def quests(C):
 
     d = next(a for a in C.actors if a["id"] == "cloudspire-dema"); G = C.G  # if Lee only meets her at the very end, the city has come out without him
     d["talk"] = [G["iff"]({"stage": [f"g{i}" for i in range(100, 111)], "not": "quest.csbell.1"}, C.lines("cloudspire-dema", ["They all came out in the end, you know. After the grey ships. It took them weeks. Everybody was waiting for somebody else to go first.", "I had a bell the whole time, and I never thought to ring it. I won't make that mistake twice."])
-                 + [G["iff"]({"flag": "chair.nan"}, [G["say"]("dema", "Have you got room for a bell-ringer, up at that lighthouse? A lamp's not much use in fog. You need somebody to make a NOISE."), G["sett"](**{"met.dema": True}), G["toast"]("Dema the bell-ringer joins the lighthouse! Menu > Party: choose who travels with Lee.")], [])], d["talk"])]
+                 + [G["iff"]({"flag": "chair.nan"}, [G["say"]("dema", "Have you got room for a bell-ringer, up at that lighthouse? A lamp's not much use in fog. You need somebody to make a NOISE."), G["sett"](**{"met.dema": True}), G["toast"]("Dema the bell-ringer joins the lighthouse! Choose your team there, or at an inn.")], [])], d["talk"])]
 
     # ---- the lost yak ----
     C.quest("csyak", "Has anyone seen Dumpling?", "pem", ["Have you seen a yak? Brown. Big. Kind eyes. Answers to Dumpling.", "She's not run away. She's just... friendly. She wanders in, and people are too polite to say anything."],

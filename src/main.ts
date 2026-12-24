@@ -1,6 +1,6 @@
 import { townsBack } from "./edition/kingdom";
 import { Game } from "./core/game";
-import { SAVE_PREFIX } from "./core/save";
+import { SAVE_PREFIX, SaveStore } from "./core/save";
 import { Vault } from "./core/vault";
 import { ExploreScene } from "./world/exploreScene";
 import { BattleScene } from "./battle/battleScene";
@@ -38,6 +38,7 @@ async function boot(): Promise<void> {
   device.attach(window);
   const vault = await Vault.open(SAVE_PREFIX, !TESTING);
   if (!TESTING) settings.copy(vault);
+  if (GODLEE && !TESTING) new SaveStore(vault).startAfresh();
   const game = new Game(vault);
   await game.init(document.getElementById("game")!);
   await Promise.all([game.voices.load(), loadPortraits(), loadBattleArt(), GODLEE ? loadPaintedIndex().then(() => preloadRecruitFaces()) : Promise.resolve()]);
@@ -61,7 +62,7 @@ async function boot(): Promise<void> {
   document.getElementById("loading")?.remove();
   if (GODLEE && titleWanted() && !skip) game.scenes.push(new TitleScene(going, () => { if (!going) scene.save("auto"); }, () => { game.leaving = true; game.saves.shelve(); note.put("godlee.skipTitle", "1"); void game.saves.settled().then(() => location.reload()); }));
   // phones and tablets: tilt (or a stick) to walk, A/B/Sing/Run buttons
-  if (TouchControls.wanted() || location.search.includes("touch")) { game.touch = new TouchControls(game.input, () => scene.canWalk()); game.touch.attach(); }
+  if ((TouchControls.wanted() && !device.tv) || location.search.includes("touch")) { game.touch = new TouchControls(game.input, () => scene.canWalk()); game.touch.attach(); }
   // sound: starts on the first press; N switches music, effects and voices on and off together
   attachSound(window); game.pads.onPress.push(() => audio.start());
   if (GODLEE) audio.start(); // straight away where the browser allows it (a new game loads the page afresh, and its first scene has music); otherwise the first press wakes it

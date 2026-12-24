@@ -18,7 +18,8 @@ const A = 0, B = 1, LB = 4, MENU = 9, DOWN = 13, RIGHT = 15;
 const browser = await chromium.launch(process.platform === "darwin" ? { channel: "chromium", args: ["--use-angle=metal"] } : {}); // a Mac draws with its graphics chip: several times faster
 
 const open = async (path = "/?title") => {
-  const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Xbox; Xbox Series X) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0" });
+  // PLAIN=1: as Lee's own console did on 24 December, with no "Xbox" in its name and a touch screen
+  const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, hasTouch: !!process.env.PLAIN, userAgent: (process.env.PLAIN ? "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " : "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Xbox; Xbox Series X) ") + "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0" });
   await ctx.addInitScript(() => {
     const pad = window.__pad = { id: "Xbox Wireless Controller", index: 0, connected: true, mapping: "standard", timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })) };
     window.__gone = false; navigator.getGamepads = () => (window.__gone ? [null] : [pad, null]);
@@ -120,8 +121,9 @@ try {
   await g.f.evaluate(() => { window.__lull.scene().runner.run([{ battle: "gl-clash1", win: [{ say: "", text: "Beaten." }] }]); }); await g.wait(1200); check((await g.top()) === "explore" && (await g.ex()).dialog, "...and isn't fought again"); await g.settle();
   // Bertram's long wail (a private file, so only where it's there): the narrator waits for it, and A moves on to him
   if (existsSync(join(root, "sfx/nothing-left.mp3"))) {
-    await g.f.evaluate(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (/nothing-left/.test(this.src)) window.__wail = this; return play.apply(this); }; window.__lull.scene().runner.run([{ sfx: "nothingleft" }, { say: "", text: "And then a noise comes out of him." }]); });
-    const wail = () => g.f.evaluate(() => ({ t: window.__wail.currentTime, on: !window.__wail.paused })); await g.wait(4000); const w = await wail(); check(w.on && w.t > 2.5, "Bertram's wail keeps going under the narrator's line");
+    await g.f.evaluate(() => { const start = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer?.duration > 15) { window.__wail = { t0: performance.now(), on: true }; this.addEventListener("ended", () => { window.__wail.on = false; }); } return start.apply(this, a); }; window.__lull.scene().runner.run([{ sfx: "nothingleft" }, { say: "", text: "And then a noise comes out of him." }]); });
+    const wail = () => g.f.evaluate(() => ({ t: (performance.now() - window.__wail.t0) / 1000, on: window.__wail.on })); await g.wait(4000); const w = await wail(); check(w.on && w.t > 2.5, "Bertram's wail keeps going under the narrator's line");
+    await g.btn(A); await g.wait(1800); check((await g.ex()).dialog && (await wail()).on, "...an early A doesn't cut his words off"); await g.wait(2500);
     await g.btn(A); check((await g.ex()).dialog, "...A goes to the narrator, not past him"); await g.wait(2200); check(!(await wail()).on, "...and the wail fades"); await g.settle();
   }
   check(!g.errs.length, `no page errors ${g.errs.join(" | ")}`); await g.ctx.close();

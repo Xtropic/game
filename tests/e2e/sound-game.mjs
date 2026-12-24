@@ -56,7 +56,7 @@ try {
   // menus: every move and every way out is heard
   const tok = async (k, what) => { const n = await page.evaluate(() => window.__lull.sound.asked); await press(k); await wait(150); if ((await page.evaluate(() => window.__lull.sound.asked)) === n) fail(`${what}: silent`); else ok(`${what}: heard`); };
   await press("Escape"); await wait(300); for (const [k, w] of [["ArrowRight", "the menu's next page"], ["ArrowDown", "into the page"], ["ArrowDown", "down the page"], ["Escape", "leaving the menu"]]) await tok(k, w); await settle(); if (await page.evaluate(() => window.__lull.scene().panelUp)) await press("Escape");
-  await press("Escape"); await wait(300); await page.evaluate(() => { const m = window.__lull.scene().menu; m.goTab(7); m.focus = "list"; m.i = m.settingRows().findIndex((r) => r.label === "Text speed"); }); await tok("ArrowRight", "changing a setting"); await press("Escape"); await wait(200); if (await page.evaluate(() => window.__lull.scene().panelUp)) await press("Escape");
+  await press("Escape"); await wait(300); await page.evaluate(() => { const m = window.__lull.scene().menu; m.goTab(m.tabs.indexOf("Settings")); m.focus = "list"; m.i = m.settingRows().findIndex((r) => r.label === "Text speed"); }); await tok("ArrowRight", "changing a setting"); await press("Escape"); await wait(200); if (await page.evaluate(() => window.__lull.scene().panelUp)) await press("Escape");
   await listen();
 
   // a scene asks for a feeling, then hands the place its theme back
@@ -81,6 +81,14 @@ try {
   await wait(2500); const before = await dip(); if (!(await page.evaluate(([w, l]) => window.__lull.game.voices.play(w, l), [WHO, LINE]))) fail("the test voice did not play");
   const until = async (want, ms) => { let g = await dip(); for (let i = 0; i < ms / 100 && !want(g); i++) { await wait(100); g = await dip(); } return g; }, during = await until((g) => g < 0.45, 5000), after = await until((g) => g > 0.95, 9000);
   if (before < 0.95 || during > 0.5 || after < 0.95) fail(`music level ${before.toFixed(2)}, ${during.toFixed(2)} under a voice, ${after.toFixed(2)} after`); else ok(`the music dips to ${during.toFixed(2)} under a voice and comes back to ${after.toFixed(2)}`);
+
+  // an Xbox lost all its sound, music and voices together, and never got it back (24 December 2026): however it goes, it comes back by itself
+  const speaks = () => page.evaluate(async ([w, l]) => { const v = window.__lull.game.voices; v.play(w, l); for (let i = 0; i < 40 && !v.playing; i++) await new Promise((r) => setTimeout(r, 100)); return v.playing; }, [WHO, LINE]);
+  for (const [how, break_] of [["the browser closes it", () => window.__lull.sound.ctx.close()], ["a broken number gets into it", () => { const s = window.__lull.sound, b = s.ctx.createBuffer(1, 4800, 48000), n = s.ctx.createBufferSource(); b.getChannelData(0).fill(NaN); n.buffer = b; n.connect(s.master); n.start(); }], ["it stands still", () => { const a = window.__lull.sound.ctx; a.resume = () => Promise.resolve(); void a.suspend(); }], ["sound off and on", () => { window.__lull.sound.setOn(false); window.__lull.sound.setOn(true); }]]) {
+    const was = await page.evaluate(() => window.__lull.sound.remade); await page.evaluate(break_); await wait(500);
+    let back = false; for (let i = 0; i < 80 && !back; i++) { await wait(100); back = await page.evaluate((n) => { const s = window.__lull.sound; if (s.remade <= n || !s.running) return false; const o = new Float32Array(2048); s.ear.getFloatTimeDomainData(o); return o.some((x) => x !== 0) && o.every(Number.isFinite); }, was); }
+    if (!back) fail(`the music doesn't come back when ${how}`); else if (!(await speaks())) fail(`no voice after ${how}`); else ok(`music and voices come back when ${how}`);
+  }
 
   // settings, changed in the menu's own store, are heard at once and survive a reload; N is remembered too
   await page.evaluate(() => { const s = window.__lull.settings; s.set("music", 0.3); s.set("effects", 0.5); s.set("voices", 0.6); });

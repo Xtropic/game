@@ -9,7 +9,7 @@ const turn = async (a, name, flag, want = true) => { for (let k = 0; k < 3 && !!
 const parts = [
   async (a) => { // the Rooftops: one mirror, then two
     await a.use("note"); await a.has("Azar's note", f("sent")); await a.shot("00-garden"); await a.to(27, 11); await a.shot("00-gate"); await a.through(31, 8, RF); await a.shot("01-roofs"); await a.use("mahin"); await a.choose("Let's turn"); await a.has("Mahin has asked", q(1)); await a.shot("02-beam"); await turn(a, "r-one", f("r.one")); await a.has("the first stone sun", f("r.gate")); await a.shot("03-lit");
-    await a.use("awning"); await a.use("find-turban"); await a.has("a hat for Loughlan", "hat.turban"); await a.shot("04-high"); await a.to(7, 6);
+    await a.use("awning"); await a.use("find-turban"); await a.has("a hat for Lochlann", "hat.turban"); await a.shot("04-high"); await a.to(7, 6);
     await turn(a, "s-two", f("s.two")); await a.has("the stairs are open", f("s.stair")); await a.shot("05-square"); await a.use("find-roofcoins"); await a.use("hodhod-roofs"); await a.through(34, 29, CO);
   },
   async (a) => { // the Court of Oranges: a mirror on wheels, a fountain in the way

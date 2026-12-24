@@ -50,7 +50,7 @@ export function joinerFor(id: string, kith: Record<string, Kith>, names: Record<
     return { id, name: k.name, kith: true, species: k.species, what: `${kind.charAt(0).toUpperCase() + kind.slice(1)}, level ${k.level}. Joins Lee's critter collection.` };
   }
   if (k) return { id, name: k.name, kith: true, species: k.species, what: `Kith: ${SPECIES[k.species]?.name ?? k.species}, level ${k.level}. ${id.startsWith("wild-") || id.startsWith("shy-") ? "Won over in the wild. Travels with your company." : "Fights in the party."}` };
-  if (GODLEE && RECRUIT[id]) return { id, name: RECRUIT[id].name, what: `${RECRUIT[id].role}. Joins the lighthouse! They can travel with Lee and fight beside him (Menu > Party), lead in army battles, and work at the lighthouse.` };
+  if (GODLEE && RECRUIT[id]) return { id, name: RECRUIT[id].name, what: `${RECRUIT[id].role}. Joins the lighthouse! They can travel with Lee and fight beside him (choose your team at the lighthouse or an inn), lead in army battles, and work at the lighthouse.` };
   const r = recruit(id);
   return { id, name: names[id] ?? r?.name ?? id, what: r ? ROLE[r.role] ?? "" : "Travels with Rhea." };
 }
@@ -174,7 +174,7 @@ export class JoinCards {
     name.anchor.set(0.5, 0); name.x = cx; name.y = tag.y + 26;
     const what = new Text({ text: j.what, style: { ...serif(17, "#e8dcc4"), align: "center", wordWrap: true, wordWrapWidth: Math.min(560, w - 40) } });
     what.anchor.set(0.5, 0); what.x = cx; what.y = name.y + 54;
-    const hint = new Text({ text: device.taps ? "Tap to go on" : `Press ${keyFor("confirm")} to go on   ·   ${keyFor("company")} shows ${GODLEE ? "Lee's friends" : "your company"}`, style: serif(14, "#c8b890") });
+    const hint = new Text({ text: device.taps ? "Tap to go on" : `Press ${keyFor("confirm")} to go on${GODLEE ? "" : `   ·   ${keyFor("company")} shows your company`}`, style: serif(14, "#c8b890") });
     hint.label = "hint"; hint.anchor.set(0.5, 0); hint.x = cx; hint.y = Math.min(h - 30, what.y + what.height + 22); hint.alpha = 0;
     root.addChild(tag, name, what, hint);
     root.alpha = 0;

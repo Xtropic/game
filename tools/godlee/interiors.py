@@ -82,7 +82,7 @@ def add(G):
     ROOMS = []
 
     # ======================================================== Puddlebrook
-    S["inHomeCot"] = [n("Loughlan's cot. There is a baby-sized dent in the middle, surrounded by a ring of other people's woolly hats, like a nest."),
+    S["inHomeCot"] = [n("Lochlann's cot. There is a baby-sized dent in the middle, surrounded by a ring of other people's woolly hats, like a nest."),
                       say(LEE, "He's built a hat fortress.")]
     S["inHomeChair"] = [n("Daddy's armchair. It has a Daddy-shaped dip and a faint smell of cheese and onion crisps."),
                         n("Lee sits in it for a second. The cushion lets out a long, rude noise."), say(LEE, "...That was the CHAIR.")]
@@ -101,7 +101,7 @@ def add(G):
         "__x____t_",
         "_________",
         "_________"],
-        [("in-home-cot", 3, 2, "glint", run("inHomeCot"), None, "Loughlan's cot"),
+        [("in-home-cot", 3, 2, "glint", run("inHomeCot"), None, "Lochlann's cot"),
          ("in-home-chair", 7, 4, "glint", run("inHomeChair"), None, "Daddy's armchair"),
          ("in-home-wall", 2, 0, "glint", run("inHomeWall"), None, "Jude's wall"),
          ("in-home-desk", 8, 3, "glint", run("inHomeDesk"), None, "Orla's desk"),
@@ -214,7 +214,7 @@ def add(G):
     # ======================================================== Cloudspire, the Terraces, the Kite Meadow
     S["inWeaver"] = [say("weaver", "Every pattern on this cloth means something. This one is a mountain. This one is a cloud. This one is me getting bored and doing a zigzag."),
                      say("weaver", "The red comes from madder root, and the yellow from a plant that grows by the river. We boil them with the wool."),
-                     n("Charlee sits on the loom. He is now part of the pattern.")]
+                     n("Charlee rolls in the wool. He is now part of the pattern.")]
     ROOMS.append((CS, (21, 16), "weaver", "The weaver's house", "cloud", [
         "k__x__",
         "______",
@@ -270,14 +270,14 @@ def add(G):
         return iff({"flag": "glNeedle"}, colour, [n(grey_line)])
     S["inGrey1"] = [grey([say("greyfolk", "The colour's back in everything! I keep staring at my own socks. They're GREEN."),
                           say("greyfolk", "Do you know, I'd forgotten green was a colour.")],
-                         "Everything in here is grey: the curtains, the cups, the cat. A woman sits at the table, not moving.")]
+                         "Everything in here is grey: the curtains, the cups, the rug. A woman stands by the table, not moving.")]
     S["inGrey2"] = [grey([say("greyfolk", "I'm making soup. I put in carrots just to look at them. Orange! Brilliant!")],
                          "A man stands by a cold stove, holding a carrot. It's grey too.")]
     S["inGrey3"] = [mood("tender"), grey([say("greyfolk", "The baby laughed this morning. First time in weeks. We all cried."),
                           find("in.greySalve", "salve", "\"Here. For whoever fixed it. It's only a salve, but it's my best one.\"")],
-                         "A cradle rocks very slowly by itself. The room is quiet and grey.")]
+                         "Somebody is humming a lullaby, very slowly, all on one note. The room is quiet and grey.")]
     S["inGrey4"] = [grey([say("greyfolk", "Look, a rainbow in the window glass! Light gets split up when it bends through the edge. Isn't it lovely?")],
-                         "Two children sit on the floor with a pile of grey crayons, not drawing.")]
+                         "A child stands holding a grey crayon, not drawing.")]
     for i, door in enumerate([(6, 4), (18, 4), (6, 12), (18, 12)], 1):
         ROOMS.append((GV, door, "grey%d" % i, "A Greyford house", "grey", [
             "k_____",
@@ -355,7 +355,7 @@ def add(G):
     S["inSneeze"] = [say("sneezer", "ACHOO! Ash. It gets up your nose. Excuse me. ACHOO!"),
                      say("sneezer", "Volcanic ash isn't soft like fire ash. It's tiny bits of rock and glass, so we wear cloths over our faces when it falls."),
                      n("Charlee sneezes in sympathy. Then can't stop.")]
-    S["inWarmTurf"] = [n("A turf house, warm as toast. Three cats are asleep on the warmest bit of floor, in a perfect row."),
+    S["inWarmTurf"] = [n("A turf house, warm as toast. Charlee finds the warmest bit of floor and flops down on it."),
                        say(LEE, "They've found the hot pipe. Cats are better at physics than people.")]
     for (door, rid, script, look) in [((4, 9), "turf1", "inTurfKnit", "grimma"), ((24, 8), "hotbread", "inHotBread", "kid"),
                                       ((26, 15), "turf2", "inSneeze", "tansy"), ((5, 15), "turf3", "inWarmTurf", "glint")]:

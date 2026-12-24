@@ -13,11 +13,11 @@ Pictures are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit9/`: `ea
 ### M1. Lee can walk into the tower first, find the baby already safe, and be told to stay there
 - **Repeat:** stage `g72`, just after the picnic and the army battle. Nan shouts "Everyone into the tower! NOW!" Follow the painted path round to the tower door. It passes below the pram without setting off the scene. Go in. I walked it by pad.
 - **Pictures:** `early/000` to `008`, all together in `early.jpg`. Clearest: `early/005-talk-nan.jpg`.
-- **What Lee sees:** outside, two troopers stand over Loughlan's pram. Inside, Loughlan is in his pram beside Orla, with Daddy, Jude and Nan all calm. The corner changes from "Get to Loughlan's pram" to **"Stay with the family."**
+- **What Lee sees:** outside, two troopers stand over Lochlann's pram. Inside, Lochlann is in his pram beside Orla, with Daddy, Jude and Nan all calm. The corner changes from "Get to Lochlann's pram" to **"Stay with the family."**
 - **What happens then:** nothing. I pressed A beside Daddy and beside Nan, and neither said a word. I waited six seconds. I closed and reopened the game, and it put him back in the same room with the same words.
 - **Why it matters:** the game tells him to stay in a room where nothing will ever happen, at the most exciting point of the story. The only clue is the small needle, which points out of the door and so argues with the words. He isn't locked in: he can walk out, and outside the goal is right again. Many players will go straight to the pram, two steps away, and never see this. But Nan has just ordered everyone inside.
 - **Cause:** the five family figures and the new corner line depend only on the stage, which is `g72` both before and after the fight. Before this commit the room was empty and the corner still said to get to the pram.
-- **Smallest fix:** in `tools/godlee/part7.py`, add `"flag": "glRaidOver"` to the `when` of the five `lamp-` family figures (line 235), and change the objective key `g72@gl-lamproom` to `g72?glRaidOver`. The game already reads keys of that kind. Then check that walking in early shows an empty room and "Get to Loughlan's pram."
+- **Smallest fix:** in `tools/godlee/part7.py`, add `"flag": "glRaidOver"` to the `when` of the five `lamp-` family figures (line 235), and change the objective key `g72@gl-lamproom` to `g72?glRaidOver`. The game already reads keys of that kind. Then check that walking in early shows an empty room and "Get to Lochlann's pram."
 
 ## MINOR, worst first
 

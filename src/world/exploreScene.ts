@@ -16,6 +16,7 @@ import { PAL_COVER, foughtTogether } from "../kith/compat";
 import companions from "../../data/kith/companions.json";
 import { addKithXp, freshKithId, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
+import { MOVES_MOST, knownMoves, movesFor } from "../edition/moves";
 import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, compatWith, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
 import { paintedHeight, paintedImage, paintedLeft } from "../battle/painted";
 import { hqBattle, hqLevel, syncHq, towerScouting, yardBonus } from "../edition/hq";
@@ -92,7 +93,7 @@ import { CUTSCENES } from "../cutscene/scenes";
 import { MADE } from "../cutscene/moments";
 import { ENDING } from "../cutscene/ending";
 import { newTerm } from "../story/terms";
-import { safe } from "../ui/safe";
+import { safe, sofa, stillNew } from "../ui/safe";
 import { NotesPanel } from "../ui/notesPanel";
 import { GameMenu } from "../ui/gameMenu";
 import type { Slot } from "../core/save";
@@ -109,6 +110,8 @@ const NO_ANCHOR = { x: 0, y: 0 };
 /** Rooms behind doors (gl-in-...), and the quarters of every city (their old town included). */
 const inRoom = (id?: string): boolean => !!id?.startsWith("gl-in-");
 const CITY_MAPS = new Set(CITIES.flatMap((c) => [...c.maps, ...c.from]));
+/** God Lee: the inns where Lee can change his team (tools/godlee/tutorials.py gives each keeper the question). */
+const TEAM_INNS = new Set(["gl-in-clanghammer-inn", "gl-in-cloudspire-inn", "gl-in-emberglen-bunk", "gl-in-frostmoor-post", "gl-in-sunmarch-inn"]);
 /** Most travelling companions beside Rhea (Ash not counted): the battle line has six places. */
 const MAX_TRAVEL = 5;
 /** Story companions who fight with their own battle moves. */
@@ -403,6 +406,7 @@ export class ExploreScene implements Scene, StoryHost {
     const sky = def.sky !== false && !def.cave && !Object.values(this.map.file.legend).includes("iwall"); // no cloud shadows in a room or under the ground
     const place = new PaintedPlace(def, this.map.width * TILE, this.map.height * TILE, sky); this.painted = place;
     if (isTown(id)) place.people = TOWN.people;
+    place.looks = this.story.actors.filter((a) => a.map === id).map((a) => a.look);
     // never flash the old pixel tiles while the painting loads (Mathew 2026-12-11): the world stays dark until it's ready
     // (or, if a picture never arrives, the tiles come back after a while rather than leaving a black screen)
     this.world.renderable = false;
@@ -809,14 +813,14 @@ export class ExploreScene implements Scene, StoryHost {
     for (let i = 0; i < 3 && this.map.boxBlocked(p.x + BOX.ox, p.y + BOX.oy, BOX.w, BOX.h); i++) p.y += TILE; // he was standing where it went up: he steps out to its front
   }
   /** A day of work at Thornwick; returns the first lines of its report. */
-  private baseWork(): string {
+  private baseWork(idle = false): string {
     const f = this.flags;
     const back = expeditionDay(f, this.game.kith, this.rng);
     if (GODLEE && back.some((l) => /followed it all the way home/.test(l))) setTimeout(() => this.checkJoins(), 0); // a wild friend from a trip gets its welcome card
     const out = baseDay({ flags: f, coin: this.game.coin, workers: this.baseStaying().map((id) => ({ id, name: this.story.cast[id] ?? id, attrs: attrsAt(id, this.game.progress(id).level, this.game.modsOf(id)) })), kith: this.baseKith().map((id) => this.game.kith[id]), rng: this.rng });
     this.game.coin = out.coin;
     if (GODLEE && kingdomOpen(f) && !f["kd.told"]) { f["kd.told"] = true; this.toast("The lands Lee has helped now stand with the lighthouse. Ledger (RB): Kingdom page."); }
-    if (GODLEE && kingdomOpen(f)) { const k = kingdomDay(f, this.game.coin, (id) => { const g = garrisonOf(f, id); return g ? recruitAttrs(g, this.game.progress(g).level) : undefined; }, hqLevel(f, "tower") + (f["have.tr-compass"] ? 1 : 0), () => this.rng()); this.game.coin = k.coin; out.lines.unshift(...k.lines.reverse().filter((l) => !/regions send/.test(l)), ...k.lines.filter((l) => /regions send/.test(l))); }
+    if (GODLEE && kingdomOpen(f)) { const k = kingdomDay(f, this.game.coin, (id) => { const g = garrisonOf(f, id); return g ? recruitAttrs(g, this.game.progress(g).level) : undefined; }, hqLevel(f, "tower") + (f["have.tr-compass"] ? 1 : 0), () => this.rng(), idle); this.game.coin = k.coin; out.lines.unshift(...k.lines.reverse().filter((l) => !/regions send/.test(l)), ...k.lines.filter((l) => /regions send/.test(l))); }
     for (const [id, xp] of Object.entries(out.drill)) this.game.giveXp(id, xp, this.story.cast[id] ?? id);
     const raid = raidCheck(f, String(f.stage ?? ""), this.rng);
     if (raid && this.map.file.id === "thornwick") setTimeout(() => this.raidNow(), 1200);
@@ -837,7 +841,7 @@ export class ExploreScene implements Scene, StoryHost {
       const [gs, gn] = String(f["base.waited"] ?? "").split(":"), done = gs === String(f.stage ?? "") ? Number(gn) || 0 : 0;
       if (done >= WAIT_DAYS && f.stage !== "g110") return "That's enough waiting for now. The lighthouse keeps working while Lee is away: a day passes each time the story moves on.";
       f["base.waited"] = `${String(f.stage ?? "")}:${done + 1}`;
-      return `A day passes at the lighthouse.\n${this.baseWork()}`.trim();
+      return `A day passes at the lighthouse.\n${this.baseWork(true)}`.trim();
     }
     if (here !== "thornwick" && !here.startsWith("thornwick-")) return "You can only wait out a day at Thornwick. On the road, days pass as you travel.";
     const st = String(f.stage ?? ""), [ws, wn] = String(f["base.waited"] ?? "").split(":"), waited = ws === st ? Number(wn) || 0 : 0;
@@ -858,7 +862,7 @@ export class ExploreScene implements Scene, StoryHost {
       armed: () => [this.hero(), ...this.joinedIds()].filter((id, i, a) => a.indexOf(id) === i && keepsake(id) && !this.game.kith[id]),
       addFoal: (k) => { this.game.kith[k.id] = k; this.checkJoins(); },
       retireKith: (id) => { const f = this.flags, sp = this.game.kith[id]?.species; if (sp) f[`seen.${sp}`] = true; /* the Critter Book never forgets a kind he has raised */ this.loseKith(id); f.company = this.joinedIds().filter((x) => x !== id).join(","); for (const x of Object.keys(f)) if ((x.startsWith("buddy.") && f[x] === id) || x === `drill.${id}`) delete f[x]; }, rng: () => this.rng(), passDay: () => this.waitDay(),
-      company: () => this.joinedIds(), inParty: () => partyOf(this.flags), setTravelling: (id) => this.setTravelling(id), partyRoom: () => Math.min(MAX_TRAVEL, rankOf(this.flags).party),
+      company: () => this.joinedIds(), inParty: () => partyOf(this.flags), setTravelling: (id) => this.setTravelling(id), partyRoom: () => (GODLEE ? travelMost(this.flags) : Math.min(MAX_TRAVEL, rankOf(this.flags).party)), teamOnly: GODLEE && tab === "Party" && !this.atLighthouse(), teamSet: GODLEE ? () => this.teamSet() : undefined,
       attend: (k, d, done) => { if (GODLEE && this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } this.game.scenes.push(new TrainingScene(d, k, (score) => { const o = train(this.flags, k, d, score, true, this.rng); this.save("auto"); setTimeout(() => done(o), 0); return o; }, this.rng)); },
       officer: (id) => recruitAttrs(id, this.game.progress(id).level),
       lead: (realm, attack, done, back) => setTimeout(() => { // a kingdom battle Lee leads himself, renamed for the realm and as strong as the Armada there
@@ -946,7 +950,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (id === "ash") return "Ash goes where Rhea goes.";
     const gone = awayOn(f, id); if (gone) return `${name} is away: ${gone.exp.name.toLowerCase()}, ${gone.left} day${gone.left === 1 ? "" : "s"} more.`;
     if (f[`nofight.${id}`]) return id === "brannoc" ? "Brannoc can't fight any more. His back never mended from Sallow. He keeps Thornwick's works." : `${name} can't fight any more.`;
-    if (GODLEE) return this.glTravel(id, name);
+    if (GODLEE) return this.teamSet() ?? this.glTravel(id, name);
     const r = recruit(id), fights = !!this.game.kith[id] || FIGHTERS.has(id) || r?.role === "party";
     if (!fights) return r?.role === "base" ? `${name} keeps things running at home, not on the road.` : `${name} serves with the Commons, not on the road.`;
     const list = partyOf(f), was = list.includes(id), walking = this.followers.map((x) => x.id);
@@ -961,6 +965,12 @@ export class ExploreScene implements Scene, StoryHost {
     if (was) return together ? `${name} stays behind ${GODLEE ? "at the lighthouse" : "at camp"}.` : `${name} will stay behind next time you set out.`;
     return together ? `${name} joins the party.` : `${name} will come with you when you next set out.`;
   }
+
+  /** At the lighthouse, or in one of its rooms. */
+  private atLighthouse(): boolean { const here = this.map?.file.id ?? ""; return here === "gl-lighthouse" || here === "gl-lamproom" || here === "gl-hq-cove" || here.startsWith("gl-in-hq-"); }
+  /** God Lee: Lee picks his team at the lighthouse or an inn, and that is the team he has until he is back at one
+   *  (Mathew, 24 December: "it should be something you can't do when you're in the middle of a mission"). Why not, if not here. */
+  private teamSet(): string | undefined { return this.atLighthouse() || TEAM_INNS.has(this.map?.file.id ?? "") ? undefined : "This is Lee's team for now. He can change it back at the lighthouse, or at an inn."; }
 
   /** God Lee: up to travelMost recruits and one critter travel with Lee (Charlee always does). */
   private glTravel(id: string, name: string): string {
@@ -1193,15 +1203,26 @@ export class ExploreScene implements Scene, StoryHost {
     this.save("auto");
   }
 
+  /** The nearest open ground to Lee, for a fight to stand on: never a roof, a wall or the water. The fighters fill about eleven tiles by five. */
+  private clearGround(): [number, number] {
+    const [px, py] = this.feetTile(); let best = Infinity, at: [number, number] = [px, py];
+    for (let dy = -9; dy <= 9; dy++) for (let dx = -12; dx <= 12; dx++) {
+      const x = px + dx, y = py + dy; if (x < 6 || y < 4 || x > this.map.width - 7 || y > this.map.height - 4) continue;
+      let c = Math.hypot(dx, dy) * 0.35; for (let v = -3; v <= 1; v++) for (let u = -5; u <= 5; u++) if (this.map.solidAt(x + u, y + v)) c++;
+      if (c < best) { best = c; at = [x, y]; }
+    }
+    return [at[0] * TILE, at[1] * TILE];
+  }
+
   /** Puts a battle over the map; on a win, records it, shares out experience, and continues the story. */
   startBattle(which: string | BattleDef, onWin?: () => void, onLose?: () => void): void {
     this.dropHeld();
     const spot = this.painted?.def.fight, whole = this.painted?.photo;
     if (GODLEE && spot && this.painted?.ready && whole) { // in a city: a close view of open ground, not a slice of rooftops (paintBattleBg shows .42 of the width it's given)
       const d = this.painted.def, a = d.apron ?? 0, k = whole.w / (d.space[0] + 2 * a), w = 11 * k, h = (w * 9) / 16, c = document.createElement("canvas"); c.width = Math.round(w); c.height = Math.round(h);
-      c.getContext("2d")!.drawImage(whole.src, (spot[0] + a) * k - w / 2, (spot[1] + a) * k - h / 2, w, h, 0, 0, c.width, c.height);
+      c.getContext("2d", { willReadFrequently: true })!.drawImage(whole.src, (spot[0] + a) * k - w / 2, (spot[1] + a) * k - h / 2, w, h, 0, 0, c.width, c.height);
       battleBg.src = c; battleBg.w = c.width / 0.42; battleBg.h = c.height; battleBg.fx = 0; battleBg.fy = 0;
-    } else if (GODLEE) { if (this.painted?.ready) { const [fx, fy] = this.painted.fracOf(this.player.x, this.player.y); battleBg.fx = fx; battleBg.fy = fy; } else battleBg.src = null; }
+    } else if (GODLEE) { if (this.painted?.ready) { const [fx, fy] = this.painted.fracOf(...this.clearGround()); battleBg.fx = fx; battleBg.fy = fy; } else battleBg.src = null; }
     const found = typeof which === "string" ? BATTLES[which] : which; if (!found) throw new Error(`no battle ${String(which)}`);
     if (GODLEE) for (const u of found.units) if (u.side === "foe" && u.species) this.flags[`seen.${u.species}`] = true; // the Critter Book notes every kind Lee meets
     // a written fight with "party": whoever is travelling with the hero fights it, against the foes it names
@@ -1213,6 +1234,8 @@ export class ExploreScene implements Scene, StoryHost {
       const extra = companyUnits(def, friends, critters, lee + yardBonus(this.flags));
       if (extra.length) def = { ...def, units: [...def.units, ...extra] };
     }
+    const knew = knownMoves(this.flags).length;
+    if (GODLEE && !found.coach) def = { ...def, units: def.units.map((u) => (u.id === "rhea" && u.side === "ally" ? { ...u, skills: movesFor(this.flags, u.skills) } : u)) }; // the moves he picked (a lesson gives him its own)
     if (def.units.some((u) => "states" in u)) def = { ...def, units: def.units.map((u) => { const c = structuredClone(u), st = (c as { states?: object }).states; return st ? Object.defineProperty(c, "states", { enumerable: true, get: () => ({ ...st }) }) : c; }) }; // foes that start wet or cold: a fresh copy each time the fight is set up, so a retry starts the same
     const id = def.id;
     this.game.scenes.push(new BattleScene(def, SKILLS, {
@@ -1222,7 +1245,7 @@ export class ExploreScene implements Scene, StoryHost {
       health: this.health(),
       pack: { ...Object.fromEntries(Object.keys(ITEMS).filter((k) => ITEMS[k].battle || (GODLEE && (k === "salve" || k === "bandage"))).map((k) => [k, Number(this.game.flags[`have.${k}`] ?? 0)])),
         ...(GODLEE ? Object.fromEntries(COUNCIL.filter((c) => this.flags[`chair.${c}`] && councilFits(c, def)).map((c) => [`council.${c}`, 1])) : {}) }, // God Lee: the lighthouse council, one call a fight
-      escape: typeof which !== "string" || !!found.practice, // chance meetings on the road and practice rounds; never a fight the story needs
+      ring: this.contest, escape: typeof which !== "string" || !!found.practice, // chance meetings on the road and practice rounds; never a fight the story needs
       songBoost: this.flags.spireSongs ? 1.35 : 1, spark: GODLEE ? Number(this.flags.glLight ?? 0) : 0, sealed: GODLEE && !!this.flags.glSealed, cap: GODLEE ? capWorn(this.flags).id : undefined,
       onReaction: (name) => { this.game.flags[`combo.${name}`] = true; },
       petCoach: GODLEE && !this.flags["coach.Battle"] ? () => { this.flags["coach.Battle"] = true; } : undefined,
@@ -1237,6 +1260,7 @@ export class ExploreScene implements Scene, StoryHost {
         const ups = s.units.filter((u) => u.side === "ally" && u.cast).flatMap((u) => this.game.giveXp(u.cast!, xp, u.name));
         const purse = def.practice ? 0 : s.units.filter((u) => u.side === "foe").reduce((n, u) => n + coinForFoe(u.stats ? u.level : undefined, !!u.species || !!u.kith), 0);
         if (purse) { this.game.coin += purse; ups.push(`You take ${purse} coin from the field.`); }
+        if (GODLEE && !found.coach && knownMoves(this.flags).length > Math.max(knew, MOVES_MOST)) ups.push(`Lee knows ${knownMoves(this.flags).length} moves now, and takes ${MOVES_MOST} into a fight. Menu > Moves chooses which.`);
         // owned kith that fought learn from what they did, and grow
         const pals: string[] = [], great: string[] = [];
         if (GODLEE) for (const u of s.units) if (u.side === "ally" && u.compat !== undefined && u.bonded && this.game.kith[u.id]) { // side by side: a little closer each fight, and Lee sees it grow
@@ -1275,7 +1299,7 @@ export class ExploreScene implements Scene, StoryHost {
       const treats: [string, string][] = [["some dried fish", "dried fish"], ["a beetle cake", "beetle cake"], ["a salt lick", "salt lick"], ["honey bread", "honey bread"], ["a handful of pond weed", "pond weed"], ["grubs", "grubs"],
         ["a strip of kelp", "kelp"], ["sticky dates", "dates"], ["a clump of cave moss", "cave moss"], ["sweet hay", "sweet hay"], ["root mash", "root mash"], ["a cloudfruit", "cloudfruit"]]; // one each family likes best (kith/befriend.ts FOOD)
       const right = foodFor(k.species!), others = treats.filter((t) => t[1] !== right).sort(() => this.rng() - 0.5), offers = [treats.find((t) => t[1] === right) ?? treats[3], ...others].slice(0, 4).sort((p, q) => p[0].localeCompare(q[0]));
-      const joinSteps = (label: string): Step[] => [{ say: "", text: `Lee crouches, holds out ${label} and keeps very still. The ${name} comes one step at a time, and takes it from his hand.` }, { kith: gift }, { toast: `The ${name} joins! It waits at the lighthouse kennel. Menu > Party: equip it to Lee or a friend.` }];
+      const joinSteps = (label: string): Step[] => [{ say: "", text: `Lee crouches, holds out ${label} and keeps very still. The ${name} comes one step at a time, and takes it from his hand.` }, { kith: gift }, { toast: `The ${name} joins! It waits at the lighthouse kennel. Change who it goes with there, or at an inn.` }];
       // two goes with the treats: a refusal the first time leaves it still watching (critter audit 10: one refusal cost a whole new fight)
       const offer = (go: number, list: [string, string][], r: number): Step => ({ choose: go === 1 ? `Offer the ${name} a treat?` : `One more try?`, options: [
         ...list.map(([label, food]) => ({ label: `Hold out ${label}`, do: r < trustChance(k.species!, k.temperament, food, heart, k.soothe) + (this.flags["have.tr-honeycomb"] ? 0.15 : 0) + (go === 2 ? 0.1 : 0)
@@ -1488,13 +1512,13 @@ export class ExploreScene implements Scene, StoryHost {
   }
 
   private sing(): void {
+    if (GODLEE) { if (!this.sniff()) this.toast(`${PARTNER} isn't here to sniff about.`); return; } // this button is Charlee's nose, and nothing else
     const w = this.where(), px = this.player.x + 6, py = this.player.y + 12;
     for (const s of this.story.songs) {
       if (!holds(s.when, w)) continue;
       if (s.near) { const a = this.shown.find((x) => x.a.id === s.near); if (!a || Math.hypot(a.a.x * TILE + 8 - px, a.a.y * TILE + 8 - py) > (s.range ?? 3) * TILE) continue; }
       this.runner.run(s.do); return;
     }
-    if (GODLEE) { if (this.sniff()) return; this.toast(DANCES[Math.floor(Math.random() * DANCES.length)]); sfx.sing(); return; }
     this.toast("Rhea sings the foal song."); sfx.sing();
   }
 
@@ -1525,6 +1549,7 @@ export class ExploreScene implements Scene, StoryHost {
 
   /** God Lee: Charlee sniffs for treasure, things to pick up and hiding critters nearby (Mathew 21 Dec), and points
    *  his nose the way: which way and about how many steps. Needs Charlee with Lee. */
+  private sniffs = 0; private sniffedAt = -1e9;
   private sniff(): boolean {
     if (!this.followers.some((f) => f.id === "ash")) return false;
     const px = this.player.x + 6, py = this.player.y + 12;
@@ -1533,13 +1558,15 @@ export class ExploreScene implements Scene, StoryHost {
       .map((x) => ({ x, d: Math.hypot(x.a.x * TILE + 8 - px, x.a.y * TILE + 8 - py) })).sort((p, q) => p.d - q.d);
     sfx.bump();
     if (!finds.length) { this.toast(`${PARTNER} sniffs all around... nothing here. He wags at Lee anyway.`); return true; }
-    const { x: f, d } = finds[0], dx = f.a.x * TILE + 8 - px, dy = f.a.y * TILE + 8 - py, steps = Math.max(1, Math.round(d / TILE));
+    const rank = (x: Shown): number => (x.a.id.startsWith("q-") ? 0 : x.a.id.startsWith("wild-") ? 2 : 1); finds.sort((p, q) => rank(p.x) - rank(q.x) || p.d - q.d); // what a friend asked for first, then treasure, then critters
+    this.sniffs = performance.now() - this.sniffedAt < 12000 ? this.sniffs + 1 : 0; this.sniffedAt = performance.now(); // press again: the next smell
+    const { x: f, d } = finds[this.sniffs % finds.length], dx = f.a.x * TILE + 8 - px, dy = f.a.y * TILE + 8 - py, steps = Math.max(1, Math.round(d / TILE));
     if (steps <= 1) { this.toast(`${PARTNER} sits and stares at the spot right in front of Lee. It's right here!`); return true; }
     const ns = Math.abs(dy) > Math.abs(dx) * 0.4 ? (dy < 0 ? "north" : "south") : "", ew = Math.abs(dx) > Math.abs(dy) * 0.4 ? (dx < 0 ? "west" : "east") : "";
     const way = `${ns}${ns && ew ? "-" : ""}${ew}`;
     const nf = notFlag(f) ?? "", what = f.a.id.startsWith("wild-") ? "a wild critter, rustling" : f.a.id.startsWith("q-") ? "something a friend asked Lee about" : nf.startsWith("hat.") ? "a lost hat" : nf.startsWith("have.tr-") ? "old treasure" : /fossil/i.test(nf) ? "something buried in the rock" : "something hidden";
     this.pawLine = { x: px, y: py, a: Math.atan2(dy, dx), n: Math.min(7, steps), at: performance.now() }; // paw prints lead off the right way, too
-    this.toast(`${PARTNER} sniffs, then points his nose. He smells ${what}, about ${steps} steps ${way}!`);
+    this.toast(`${PARTNER} sniffs, then points his nose. He smells ${what}, about ${steps} steps ${way}!${finds.length > 1 ? ` (${keyFor("sing")} again: something else)` : ""}`);
     return true;
   }
 
@@ -2021,6 +2048,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.ledgerSign.text = ""; this.ledgerMark.clear();
     const owns = baseOpen(this.flags) && this.hero() === "rhea";
     this.ledgerButton.visible = owns && this.game.scenes.top === this && !this.menu.open && !this.base.open && !this.dialog.open && !this.pageUp;
+    this.ledgerButton.visible = stillNew(this.flags, "ledger", this.ledgerButton.visible, airDt);
     this.wounds.visible = !this.dialog.open;
     if (this.joins.showing) this.dialog.view.visible = false; else if (this.dialog.open) this.dialog.view.visible = true;
     if (this.ledgerButton.visible) {
@@ -2039,14 +2067,14 @@ export class ExploreScene implements Scene, StoryHost {
       this.guideButtonBg.clear().roundRect(0, 0, this.guideButtonLabel.width + 24, this.guideButtonLabel.height + 12, 8).fill(unread ? 0xf0c060 : 0x1a140e).stroke({ color: unread ? 0x6a4410 : 0xe0c070, width: 2 });
       this.guideButton.x = this.menuButton.x - this.guideButtonBg.width - 14; this.guideButton.y = this.screen.h - this.guideButtonBg.height - this.edge.y - 2;
     }
-    this.guideButton.visible = this.game.scenes.top === this && !this.menu.open && !this.ended && !this.dialog.open && !this.pageUp;
-    this.menuButton.visible = !this.dialog.open && !this.pageUp && !this.ended;
+    this.guideButton.visible = !sofa() && (this.game.scenes.top === this && !this.menu.open && !this.ended && !this.dialog.open && !this.pageUp); // with a controller it's in the menu, and nowhere else (Mathew, 24 December)
+    this.menuButton.visible = stillNew(this.flags, "menu", !this.dialog.open && !this.pageUp && !this.ended, airDt);
     const gp = unread ? 0.5 + 0.5 * Math.sin(this.game.playSeconds * 4) : 0;
     this.guideButtonBg.tint = unread ? (gp > 0.5 ? 0xffffff : 0xffe0a0) : 0xffffff; this.guideButton.alpha = unread ? 1 : 0.85;
     const lc = this.ledgerCell();
     if (lc) {
       const near = Math.hypot(lc.x * TILE + 8 - (p.x + 6), lc.y * TILE + 8 - (p.y + 12)) < TILE * 1.8;
-      this.ledgerSign.text = near ? `\u{1F4D6} Ledger [${keyFor("confirm")}]` : "\u{1F4D6}";
+      this.ledgerSign.text = near ? `\u{1F4D6} Ledger${stillNew(this.flags, "sign", true, airDt, 15) ? ` [${keyFor("confirm")}]` : ""}` : "\u{1F4D6}";
       const bob = near ? 0 : Math.sin(this.game.playSeconds * 3) * 2;
       let gx: number, gy: number;
       if (in3d && this.w3) {
@@ -2064,7 +2092,7 @@ export class ExploreScene implements Scene, StoryHost {
     // on the world map, name the nearest place within two tiles
     this.placeLabel.text = "";
     const by = this.map.file.dark || this.map.file.states ? (this.free() && !this.glide && !this.rail ? this.facingActor()?.a : undefined) : undefined; // in an adventure place, whatever Lee can use says which button
-    if (by?.name) { this.placeLabel.text = `${keyFor("confirm")}: ${by.name}`; this.placeLabel.style.fontSize = 18; this.placeLabel.x = (by.x * TILE + 8 - Math.round(cx)) * this.zoom; this.placeLabel.y = Math.max(60, (by.y * TILE - 16 - Math.round(cy)) * this.zoom); }
+    if (by?.name) { this.placeLabel.text = stillNew(this.flags, "use", true, airDt, 20) ? `${keyFor("confirm")}: ${by.name}` : by.name; this.placeLabel.style.fontSize = 18; this.placeLabel.x = (by.x * TILE + 8 - Math.round(cx)) * this.zoom; this.placeLabel.y = Math.max(60, (by.y * TILE - 16 - Math.round(cy)) * this.zoom); }
     if (this.map.file.world) {
       const fx = p.x + 6, fy = p.y + 12;
       const near = (this.map.file.places ?? []).map((pl) => ({ pl, d: Math.hypot(pl.x * TILE + 8 - fx, pl.y * TILE + 8 - fy) })).filter((x) => x.d < TILE * 2.2).sort((a, b) => a.d - b.d)[0];
@@ -2125,10 +2153,3 @@ export class ExploreScene implements Scene, StoryHost {
   }
 }
 
-/** God Lee: the whistle button off-story is Lee's silly dance (his own "bap banap" joke). */
-const DANCES = [
-  "Lee does the Bap Banap dance. Charlee spins in a circle and sneezes.",
-  "Lee does the Bap Banap dance. Bap. Banap. Nobody knows why. It's perfect.",
-  "Lee does the Silly Billy shuffle. Charlee flops over and shows his tummy.",
-  "Lee does the Bap Banap dance at maximum speed. Charlee's ears flap like flags.",
-];

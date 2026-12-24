@@ -156,11 +156,11 @@ export interface DayOut { coin: number; lines: string[]; /** A siege has landed 
  * A day in the kingdom: Lee's realms pay their coin, a march on the road comes nearer (and lands when it arrives), or
  * the Armada may set out on a new one. `officer` gives a garrison officer's attributes; `rng` rolls.
  */
-export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attrs | undefined, tower: number, rng: () => number): DayOut {
+export function kingdomDay(f: Flags, coin: number, officer: (id: string) => Attrs | undefined, tower: number, rng: () => number, idle = false): DayOut {
   const lines: string[] = [];
   f["kd.day"] = num(f, "kd.day") + 1;
   const mine = REALMS.filter((r) => owner(f, r.id) === "lee");
-  const income = Math.round(mine.reduce((n, r) => n + r.income, 0) * (f["have.tr-lamp"] ? 1.25 : 1));
+  const income = idle ? 0 : Math.round(mine.reduce((n, r) => n + r.income, 0) * (f["have.tr-lamp"] ? 1.25 : 1));
   if (income) { coin += income; if (stageNum(f) < 100 || stageNum(f) >= 110) lines.push(`Lee's regions send ${income} coin.`); } // paid without a word during the last big scenes
   // regions Lee took must be held: too few walls and no strong guard, and their people grumble, then rise up
   const cross: string[] = []; let louder = false; // one line for all of them, so none is left out of the day's news

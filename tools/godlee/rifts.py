@@ -240,7 +240,7 @@ def add(G):
     for key in LANDS:
         who, look, name, lh, camp = LEADER[key]
         for i, (m, _, st, extra) in enumerate(WINDOWS, 1):
-            at = {"sunmarch": (10, 11), "emberglen": (6, 11)}.get(key, lh) if m == LH else camp  # clear of one another, of Farrokh on visiting day, and of Elsie from the lighthouse incidents at (8, 11)
+            at = {"sunmarch": (10, 11), "emberglen": (12, 12)}.get(key, lh) if m == LH else camp  # clear of one another, of Farrokh on visiting day, and of Elsie from the lighthouse incidents at (8, 11)
             S[f"amends.{key}.{i}"] = took(key, chance(key, i, True), chance(key, i, False))
             when = {"stage": st, "flag": [f"kd.broken.{key}"], "not": [f"amends.{key}.{i}"]}
             if "flag" in extra: when["flag"].append(extra["flag"].format(k=key))

@@ -130,9 +130,9 @@ function godleeTabs(learned: (id: string) => boolean, f: Record<string, unknown>
     { name: "Map", empty: "", entries: [], fog: fogTexture(f as Flags), image: [mapUrl("haloria"), ...HIDDEN_REALMS.filter((r) => f[`realm.${r}`]).map((r) => mapUrl(`found-${r}`))] },
     { name: "Notes", empty: "Nothing yet. Pages fill in as Lee learns things.", entries: known.filter((t) => !t.name.startsWith("Big idea")).map((t) => ({ title: t.name, text: t.note })) },
     { name: "Big ideas", empty: "No big ideas yet. The great thinkers turn up as the story goes on.", entries: known.filter((t) => t.name.startsWith("Big idea")).map((t) => ({ title: t.name.replace(/^Big idea: /, ""), text: t.note })) },
-    { name: "Combo Book", empty: "", entries: combos.map((c) => f[`combo.${c.name}`] ? { title: c.name, text: c.science } : { title: "???", text: "Not found yet. Mix two tricks on one foe and see what happens.", dim: true }) },
+    { name: "Combo Book", empty: "", entries: combos.filter((c) => f[`combo.${c.name}`]).map((c) => ({ title: c.name, text: c.science })) },
     { name: "Favours", empty: "Nobody has asked Lee for a favour yet. Talk to people in the towns.", entries: favourEntries(f) },
-    { name: "Hats", empty: "", entries: HATS.map((h) => h.got(f) ? { title: h.name, text: `Found: ${h.from}. Loughlan is wearing it. Loughlan is wearing all of them.` } : { title: "???", text: "Somewhere, someone still has their hat.", dim: true }) },
-    { name: "Ranks", empty: "", entries: [{ title: `Brain Sparks: ${Number(f.brainSparks ?? 0)}`, text: "One for every science question Lee gets right first time, each worth 10 coin. There are about 30 in the story." }, ...MINIGAMES.map((m) => { const r = Number(f[`rank.${m.id}`] ?? 0); return f[`found.${m.id}`] || r ? { title: m.name, text: `${r ? RANK_NAMES[r - 1] : "Not ranked yet"}. ${m.note}` } : { title: "???", text: "A game Lee hasn't found yet.", dim: true }; })] },
-  ];
+    { name: "Hats", empty: "", entries: HATS.filter((h) => h.got(f)).map((h) => ({ title: h.name, text: `Found: ${h.from}. Lochlann is wearing it. Lochlann is wearing all of them.` })) },
+    { name: "Ranks", empty: "", entries: [{ title: `Brain Sparks: ${Number(f.brainSparks ?? 0)}`, text: "One for every science question Lee gets right first time, each worth 10 coin. There are about 30 in the story." }, ...MINIGAMES.filter((m) => f[`found.${m.id}`] || f[`rank.${m.id}`]).map((m) => { const r = Number(f[`rank.${m.id}`] ?? 0); return { title: m.name, text: `${r ? RANK_NAMES[r - 1] : "Not ranked yet"}. ${m.note}` }; })] },
+  ].filter((t) => t.entries.length || t.image || t.name === "Notes"); // a page with nothing on it yet isn't mentioned
 }

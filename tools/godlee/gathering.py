@@ -31,7 +31,7 @@ PLACES = [
     ("sunmarch.done", "sunmarch", "Old Behrooz goes from tent to tent with a copper bowl, pouring cold water for every company. One turn each. Behind him come Pouri, and the camels, and four hundred jars.",
      "Behrooz is pouring cold water by the new well. One turn each, he says. Grandad has had three."),
     ("frostmoor.done", None, "A little bell comes ringing up the ridge. It's Batu, with a sack of letters from everybody who couldn't come. There's even one for Charlee.",
-     "Batu gallops into the square with one last letter. It's for Loughlan. He eats it."),
+     "Batu gallops into the square with one last letter. It's for Lochlann. He eats it."),
     ("tidewhistle.done", None, None,
      "The wind turns, and brings a tune in off the sea: every bell in Tidewhistle, playing the boats home. Captain Ami sails in to the sound of it, and doesn't get lost once."),
     ("humdrum.done", None, None, "Mmmm, goes something enormous behind the hill. Mmm! goes something very small, a bit late."),
@@ -178,4 +178,4 @@ def add(G):
     # whoever there wasn't room for in the scene: a look round the square
     rest = [iff({"flag": flag, "not": [f"night.{flag}"] + ([f"kd.broken.{land}"] if land else [])}, [n(lines[1])]) for flag, land, *lines in PLACES]
     actors.append(actor("faces-ln2", "gl-puddlebrook", 20, 13, "glint", [n("Every face in the lantern light is somebody Lee knows."), *rest], {"stage": "g108"}, "Faces in the crowd"))
-    actors.append(actor("loughlan-ln2", "gl-puddlebrook", 15, 13, "loughlan", [n("Loughlan is up long past his bedtime. He's wearing {hat}. He looks magnificent.")], {"stage": "g108"}, "Loughlan"))
+    actors.append(actor("loughlan-ln2", "gl-puddlebrook", 15, 13, "loughlan", [n("Lochlann is up long past his bedtime. He's wearing {hat}. He looks magnificent.")], {"stage": "g108"}, "Lochlann"))

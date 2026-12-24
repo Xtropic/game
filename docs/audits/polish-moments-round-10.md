@@ -12,7 +12,7 @@ Pictures are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit10/`: `r
 
 | Check | What happened |
 |---|---|
-| Walk into the tower before the fight | Nobody is there but Lee and Charlee. The corner still says "The Armada! Get to Loughlan's pram." `r10/002`, `003` |
+| Walk into the tower before the fight | Nobody is there but Lee and Charlee. The corner still says "The Armada! Get to Lochlann's pram." `r10/002`, `003` |
 | Close and reopen the game in there | Same empty room, same words. `r10/004`, `005` |
 | Walk out again | He comes out at the tower door. The pram and both troopers are still there. `r10/006` |
 | Go to the pram and read on | The scene starts. After the fight the corner goes blank, with no empty box and no needle. `r10b/011`, `012` |

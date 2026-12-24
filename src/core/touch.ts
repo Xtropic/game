@@ -3,7 +3,8 @@
 // appears instead: drag anywhere on the left half of the screen. Buttons on the right: A (talk, choose, timed hits),
 // B (back), Sing, Run, and a small "level" button that takes how the phone is held now as standing still.
 // Everything else (menus, the ledger, battles) is tapped as before. Shown only on touch screens.
-import type { Action, Input } from "./input";
+import { GODLEE } from "../edition/edition";
+import { padState, type Action, type Input } from "./input";
 import { settings } from "./settings";
 
 const DEAD = 6, RUN = 18; // degrees of tilt from level: start walking, start running
@@ -64,7 +65,7 @@ export class TouchControls {
     r.appendChild(pad); this.pad = pad;
     this.button(pad, "A", "confirm", { right: "0", bottom: "40px", size: 72, color: "#4e8a3a" });
     this.button(pad, "B", "cancel", { right: "84px", bottom: "0", size: 56, color: "#9a3a2a" });
-    this.button(pad, "Sing", "sing", { right: "92px", bottom: "78px", size: 50, color: "#3a5a8a", small: true });
+    this.button(pad, GODLEE ? "Sniff" : "Sing", "sing", { right: "92px", bottom: "78px", size: 50, color: "#3a5a8a", small: true });
     this.runBtn = this.button(pad, "Run", null, { right: "6px", bottom: "122px", size: 46, color: "#5a4a2a", small: true }, () => { this.input.runToggle = !this.input.runToggle; this.paint(); });
     // tilt toggle and level, top left under the goal text
     const top = document.createElement("div");
@@ -135,7 +136,7 @@ export class TouchControls {
   poll(): void {
     if (!this.root) return;
     let x = 0, y = 0, run = false;
-    const walk = this.walking();
+    const walk = this.walking() && !padState.used; // a controller in hand: none of these buttons are wanted
     // the pad shows only while walking: dialogue, menus and battles are tapped directly
     if (walk !== this.shown) { this.shown = walk; this.pad!.style.display = walk ? "block" : "none"; this.top!.style.display = walk ? "flex" : "none"; if (!walk && this.note) this.note.style.opacity = "0"; }
     if (walk && this.tiltOn() && this.tiltNow && this.base) {

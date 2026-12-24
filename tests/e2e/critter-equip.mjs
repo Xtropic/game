@@ -28,16 +28,17 @@ try {
   const f = () => page.evaluate(() => window.__lull.game.flags);
   let fl = await f();
   if (fl["buddy.rhea"] === "mossy" && !String(fl.party).includes("mossy")) ok("an old save's travelling critter is equipped to Lee and leaves the party"); else fail(`old-save critter not moved: buddy.rhea=${fl["buddy.rhea"]} party=${fl.party}`);
-  // Menu > Party: Enter on Rook equips it to Lee (Moss goes back to the kennel)
-  await key("KeyM", 1, 300); await key("KeyL", 1, 300); // the menu opens on Quests; Party is the next page
-  for (let i = 0; i < 10 && !/^Rook/.test((await text()).split("Menu")[1]?.match(/Rook[^|]*/)?.[0] ?? ""); i++) await key("ArrowDown");
-  for (let i = 0; i < 10; i++) { const t = await text(); if (/\| Rook \|/.test(t) && /Rook · |Rook$/.test(t) === false) {} if ((await page.evaluate(() => window.__lull.game.scenes.top.menu.i)) >= 0 && /Personality/.test(t) && /Rook/.test(t.match(/[^|]*Personality[^|]*/)?.[0] ?? "") ) break; await key("ArrowDown"); }
-  await key("Enter", 1, 300); fl = await f(); await shot("e1-party-equip");
-  if (fl["buddy.rhea"] === "rook") ok("Menu > Party equips Rook to Lee: " + (await text()).match(/Rook is with[^|]*/)?.[0]); else fail(`Party Enter did not equip Rook to Lee: ${fl["buddy.rhea"]}`);
-  await key("KeyM", 1, 300);
-  // the ledger's Equip page: give Moss to Tashi
-  await key("KeyL", 1, 300);
-  for (let i = 0; i < 9 && !/Critter: |No critter/.test(await text()); i++) await key("KeyL", 1, 200);
+  // away from home the Equip page changes nothing; at the lighthouse Lee swaps Moss for Rook, and Tashi gets Moss
+  const equipPage = async () => { await key("KeyL", 1, 300); for (let i = 0; i < 9 && !(await page.evaluate(() => { const b = window.__lull.game.scenes.top.base; return b.pages[b.tab] === "Buddies"; })); i++) await key("KeyL", 1, 200); };
+  await equipPage(); await key("Enter", 1, 200);
+  if ((await f())["buddy.rhea"] === "mossy" && /back at the lighthouse, or at an inn/.test(await text())) ok("away from home Lee's critter can't be changed, and the page says why"); else fail("the Equip page changed Lee's critter away from home");
+  await key("Escape", 1, 300);
+  await page.evaluate(() => window.__lull.goto("gl-lighthouse", 14, 12)); await page.waitForTimeout(1200);
+  for (let i = 0; i < 40; i++) { const d = await page.evaluate(() => window.__lull.explore()); if (!d.dialog && !d.joining && !d.busy && i > 3) break; await page.keyboard.press("Enter"); await page.waitForTimeout(150); }
+  await equipPage();
+  for (let i = 0; i < 4 && (await f())["buddy.rhea"] !== "rook"; i++) await key("Enter", 1, 200);
+  fl = await f(); await shot("e1-party-equip");
+  if (fl["buddy.rhea"] === "rook") ok("the Equip page gives Rook to Lee"); else fail(`Equip page: buddy.rhea=${fl["buddy.rhea"]}`);
   await key("ArrowDown"); // Lee, then Tashi
   for (let i = 0; i < 4 && (await f())["buddy.tashi"] !== "mossy"; i++) await key("Enter", 1, 200);
   fl = await f(); await shot("e2-equip-page");

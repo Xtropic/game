@@ -42,7 +42,7 @@ None.
 
 **6. Lantern light bleaches Lee.** His black clothes turn pale tan in Puddlebrook's square at night and at the Spire top. Fix: lower the strength of those lights on people. `A8/oldlook/oldlook/night2-lit.jpg`, `spiretop.jpg`
 
-**7. Lantern Night people overlap.** Loughlan's pram sits on a girl's head, and Kade's head is in Big Bertram's boots. Fix: move the pram and Kade one tile sideways. `A8/oldlook/oldlook/night2-lit.jpg`
+**7. Lantern Night people overlap.** Lochlann's pram sits on a girl's head, and Kade's head is in Big Bertram's boots. Fix: move the pram and Kade one tile sideways. `A8/oldlook/oldlook/night2-lit.jpg`
 
 **8. Doubled speech marks.** Lee's line shows as `""He has my eyes. He has his father's laugh.""`. Fix: single quotes inside it (`part4.py`, `tideAfter`). `A8/play/tide-036-saved.jpg`
 

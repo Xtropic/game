@@ -84,7 +84,7 @@ export function remember(f: Flags, all: Pet[]): CutDef {
 
   // the other things he got up to
   const N = (k: string) => Number(f[k] ?? 0), held = REALMS.filter((r) => owner(f, r.id) === "lee").length, hats = hatsOwned(f).length;
-  const also = [held > 1 ? `${held} places fly your lantern on the map` : "", N("rank.derby") >= 4 ? "Bap is the fastest isopod in Puddlebrook" : "", N("rank.pottle") >= 4 ? "Mr Pottle said \"Hmm!\" and meant it" : "", N("rank.why") >= 4 ? "Jude ran out of whys" : "", hats ? `${hats} woolly hat${hats > 1 ? "s" : ""} for Loughlan's cold head` : "", N("isl.species") ? `${N("isl.species")} kinds of life on your own island` : "", N("glLeaves") ? `${N("glLeaves")} leaves for Nan` : "", Object.keys(f).some((k) => k.startsWith("won.tourney.") && f[k]) ? "A cup from the Critter League" : ""].filter(Boolean);
+  const also = [held > 1 ? `${held} places fly your lantern on the map` : "", N("rank.derby") >= 4 ? "Bap is the fastest isopod in Puddlebrook" : "", N("rank.pottle") >= 4 ? "Mr Pottle said \"Hmm!\" and meant it" : "", N("rank.why") >= 4 ? "Jude ran out of whys" : "", hats ? `${hats} woolly hat${hats > 1 ? "s" : ""} for Lochlann's cold head` : "", N("isl.species") ? `${N("isl.species")} kinds of life on your own island` : "", N("glLeaves") ? `${N("glLeaves")} leaves for Nan` : "", Object.keys(f).some((k) => k.startsWith("won.tourney.") && f[k]) ? "A cup from the Critter League" : ""].filter(Boolean);
   const went = WENT.filter(([k]) => f[`${k}.done`]).map(([, s]) => s);
   if (went.length === 1) also.unshift(went[0]);
   if (went.length > 1) shots.push(list("Somebody went back for them:", went));
@@ -106,7 +106,7 @@ const CAST: [string, string, string, number, string, string][] = [
   ["mum", "ORLA", "Always reads the small print", 150, "#5a78c0", "#28366e"],
   ["dad", "DADDY", "Two dreams. Both came true, sort of.", 150, "#4a9a68", "#1c5038"],
   ["jude", "JUDE", "Fuses, sparklers and commentary", 140, "#e85a4a", "#8a2030"],
-  ["loughlan", "LOUGHLAN", "\"Ba!\"", 128, "#7ac0e8", "#3a6aa8"],
+  ["loughlan", "LOCHLANN", "\"Ba!\"", 128, "#7ac0e8", "#3a6aa8"],
   ["granny", "GRANNY", "The biggest laugh in Haloria", 150, "#f06ab0", "#8a2a6a"],
   ["grandad", "GRANDAD", "Golf expert. Just ask him.", 150, "#8ab04a", "#3a5a28"],
   ["nan", "NAN TILLY", "Not today, thank you.", 146, "#a88ad8", "#4a3a80"],

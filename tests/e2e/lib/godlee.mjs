@@ -97,10 +97,10 @@ function player(page, name) {
       await tap("Enter", 200); await tap("Enter", 200); await tap("Enter", 200);
       const fitted = await page.evaluate(() => window.__lull.game.gear.rhea?.work); console.log(`  Gear page: ${fitted ?? "nothing"} on the wrench`);
       if (fitted !== "gl-magnet") fail(`Daddy's lesson: the magnet head was not fitted (${fitted})`);
-    } else if (s.page === "menu") { // the Party lesson: pick the friend who asked to come
-      const who = await page.evaluate(() => window.__lull.scene().menu.members().findIndex((m) => window.__lull.game.flags[`recruited.${m.id}`] && !window.__lull.game.flags[`travels.${m.id}`]));
-      if (who >= 0) { await moveTo(who, () => page.evaluate(() => window.__lull.scene().menu.i), "the Party page"); await tap("Enter"); }
-      console.log("  Party page: travelling with", (await flags()).party || "nobody");
+    } else if (s.page === "ledger" && await page.evaluate(() => window.__lull.scene().base.pages[window.__lull.scene().base.tab] === "Party")) { // the team lesson: pick the friend who asked to come
+      const who = await page.evaluate(() => window.__lull.scene().base.members().findIndex((id) => window.__lull.game.flags[`recruited.${id}`] && !window.__lull.game.flags[`travels.${id}`]));
+      if (who >= 0) { await moveTo(who, () => page.evaluate(() => window.__lull.scene().base.i), "the Team page"); await tap("Enter"); }
+      console.log("  Team page: travelling with", (await flags()).party || "nobody");
     } else console.log(`  closed the ${s.page}${s.tab >= 0 ? ` (page ${s.tab})` : ""}`);
     for (let i = 0; i < 6 && (await state()).page; i++) await tap("Escape");
     if ((await state()).page) throw new Error(`the ${s.page} would not close`);

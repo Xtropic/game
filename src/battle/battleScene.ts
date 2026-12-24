@@ -22,6 +22,7 @@ import {
   autoChoice, canRelease, fleeChance, release, tryFlee } from "./rules";
 import { paintedHeight, paintedLook } from "./painted";
 import { battleBg } from "../world/painted";
+import { steady } from "../core/steady";
 import { IMPACT_LENGTH, cutInColour, cutInLength, drawCutIn, drawImpact, type CutIn } from "../cutscene/cutin";
 import { portraitCut } from "../cutscene/kit";
 import {
@@ -42,7 +43,7 @@ interface Qte { target: string; lead: number; t: number; mode: "hit" | "brace" |
 type Co = Generator<number | Qte, void, unknown>;
 
 export type BattleResult = "won" | "lost" | "fled" | "released";
-export interface BattleOptions { rng?: Rng; autoTiming?: boolean; levels?: Record<string, number>; gear?: Record<string, Loadout>; /** Owned kith by unit id: their raised attributes, level and build. */ kith?: Record<string, Kith>; /** What is left of each ally's health from earlier fights (0..1, by unit id). */ health?: Record<string, number>; /** Crafted arts carried (item id -> count); what was thrown comes back in the state's `used`. */ pack?: Record<string, number>; onDone?: (result: BattleResult, s: BattleState) => void; /** A fight the story doesn't need: the party may run, or let much weaker foes go. */ escape?: boolean; /** The Spire verses: the foal song reaches further. */ songBoost?: number; /** God Lee: how far Lee has come with the Light (0 none yet, 1..4; see Spark in rules.ts). */ spark?: number; /** God Lee: Nan's bracelet seals the Light away (no bursts, gadgets only). */ sealed?: boolean; /** God Lee: which cap floats over him as a halo (see edition/caps.ts). */ cap?: string; /** God Lee: a reaction went off (for the Combo Book). */ onReaction?: (name: string) => void; /** God Lee: the hands-on lesson on ordering a critter's move is still to do; called once Lee orders one. */ petCoach?: () => void; /** God Lee: what the lighthouse works add (see edition/hq.ts). */ hq?: { hqGadget: number; hqSight: boolean; hqCalls: number }; }
+export interface BattleOptions { rng?: Rng; /** A round in a League ring: letting the foes go would lose it. */ ring?: boolean; autoTiming?: boolean; levels?: Record<string, number>; gear?: Record<string, Loadout>; /** Owned kith by unit id: their raised attributes, level and build. */ kith?: Record<string, Kith>; /** What is left of each ally's health from earlier fights (0..1, by unit id). */ health?: Record<string, number>; /** Crafted arts carried (item id -> count); what was thrown comes back in the state's `used`. */ pack?: Record<string, number>; onDone?: (result: BattleResult, s: BattleState) => void; /** A fight the story doesn't need: the party may run, or let much weaker foes go. */ escape?: boolean; /** The Spire verses: the foal song reaches further. */ songBoost?: number; /** God Lee: how far Lee has come with the Light (0 none yet, 1..4; see Spark in rules.ts). */ spark?: number; /** God Lee: Nan's bracelet seals the Light away (no bursts, gadgets only). */ sealed?: boolean; /** God Lee: which cap floats over him as a halo (see edition/caps.ts). */ cap?: string; /** God Lee: a reaction went off (for the Combo Book). */ onReaction?: (name: string) => void; /** God Lee: the hands-on lesson on ordering a critter's move is still to do; called once Lee orders one. */ petCoach?: () => void; /** God Lee: what the lighthouse works add (see edition/hq.ts). */ hq?: { hqGadget: number; hqSight: boolean; hqCalls: number }; }
 
 const readAuto = (): boolean => settings.get("autoTiming");
 
@@ -99,6 +100,11 @@ export class BattleScene implements Scene {
   private party = new Graphics();
   private partyText: Text[] = [];
   private hint = new Text({ text: "", style: { fontFamily: HUD_FONT, fontSize: 14, fill: "#9a8e78" } });
+  /** A wide screen (a TV, a computer): the battlefield fills it, and the moves and the party float over it in small boxes. */
+  private wide = false;
+  /** Where the stage's corner sits on the canvas, which is the whole screen when it's wide. */
+  private ox = 0; private oy = 0;
+  private boxes = new Graphics();
   private hudRect = { x: 0, y: 0, w: 0, h: 0 };
   /** How far the fight's words stay in from the sides and the bottom: clear of a TV's cut-off edges on the sofa. */
   private inset = { x: 20, y: 0 };
@@ -133,14 +139,14 @@ export class BattleScene implements Scene {
     this.game = game;
     this.backFill.eventMode = "static"; // also stops taps reaching the map underneath
     this.view.addChild(this.backFill, this.sideFill, this.stageSprite, this.hud);
-    this.hud.addChild(this.panel, this.cmdTitle, this.cmdNote, this.logText, this.party, this.hint, this.touchBar);
+    this.hud.addChild(this.panel, this.boxes, this.cmdTitle, this.cmdNote, this.logText, this.party, this.hint, this.touchBar);
     this.coachBox.addChild(this.coachBg, this.coachText); this.coachBox.eventMode = "none"; this.coachBox.visible = false; this.view.addChild(this.coachBox);
     this.hint.eventMode = "static"; this.hint.cursor = "pointer"; this.hint.on("pointertap", (e: FederatedPointerEvent) => { const lx = e.global.x - this.hint.x; if (lx > this.hint.width / 2) this.toggleAutoBattle(); else this.toggleAuto(); });
     this.stageSprite.eventMode = "static";
     this.stageSprite.on("pointerdown", (e: FederatedPointerEvent) => this.tapStage(e.global.x, e.global.y));
     this.reset();
   }
-  exit(): void { this.tex?.destroy(true); }
+  exit(): void { this.tex?.destroy(true); for (const c of [this.cv, this.bg]) c.width = c.height = 0; }
 
   private reset(): void {
     // after a loss the party falls back and binds its wounds: the retry starts as hurt as they came in, but never below half
@@ -158,31 +164,36 @@ export class BattleScene implements Scene {
     let hudH = this.touchHud && w > h ? Math.round(Math.max(124, Math.min(170, h * 0.3))) : Math.round(Math.max(150, Math.min(210, h * 0.27)));
     this.inset = sofa() && !this.touchHud ? safe(w, h) : { x: 20, y: 0 };
     if (this.inset.y) hudH += 24; // room for the same rows above the edge
+    this.wide = GODLEE && !this.touchHud && w > h * 1.25 && w >= 720; if (this.wide) hudH = 172 + this.inset.y;
     const ah = h - hudH;
     this.sw = Math.min(w, (ah * 16) / 9); this.sh = (this.sw * 9) / 16;
     this.sx = Math.round((w - this.sw) / 2); this.sy = Math.round(Math.max(0, (ah - this.sh) / 2));
     if (h > w * 1.2) { // tall phone: stage near the top, the HUD takes the rest of the screen
       this.sy = Math.round(Math.min(h * (this.touchHud ? 0.06 : 0.12), this.touchHud ? 50 : 90)); hudH = Math.max(hudH, Math.round(h - this.sy - this.sh - 8));
     }
-    const res = Math.min(2, (window.devicePixelRatio || 1) * (device.zoom || 1));
-    const pw = Math.min(1800, Math.round(this.sw * res)), ph = Math.round((pw * 9) / 16);
-    this.cv.width = pw; this.cv.height = ph; this.k = pw / CW;
-    this.bg.width = pw; this.bg.height = ph;
-    const bgg = this.bg.getContext("2d")!; bgg.imageSmoothingEnabled = false;
-    if (GODLEE && battleBg.src) paintBattleBg(bgg, pw, ph); else bgg.drawImage(backdrop(this.def.backdrop), 0, 0, pw, ph);
+    if (this.wide) { // everybody's feet (128 of the stage's 144 down) stand just above the boxes; up to 16 of its sky goes off the top
+      this.sh = Math.min((ah * CH) / (128 - 16), (w * 9) / 16); this.sw = (this.sh * 16) / 9;
+      this.sx = Math.round((w - this.sw) / 2); this.sy = Math.round(Math.min(ah - (this.sh * 128) / CH, h - this.sh > 0 ? h - this.sh : 0));
+    }
+    const res0 = Math.min(2, (window.devicePixelRatio || 1) * (device.zoom || 1));
+    const cw = this.wide ? w : this.sw, ch = this.wide ? h : this.sh, res = Math.min(res0, 1800 / cw);
+    const pw = Math.round(cw * res), ph = Math.round(ch * res);
+    this.cv.width = pw; this.cv.height = ph; this.k = (this.sw * res) / CW; this.ox = this.wide ? this.sx * res : 0; this.oy = this.wide ? this.sy * res : 0;
+    battleGround(this.bg, pw, ph, this.def.backdrop);
     this.tex?.destroy(true);
     this.tex = Texture.from(this.cv); this.stageSprite.texture = this.tex;
-    this.stageSprite.x = this.sx; this.stageSprite.y = this.sy; this.stageSprite.width = this.sw; this.stageSprite.height = this.sh;
+    this.stageSprite.x = this.wide ? 0 : this.sx; this.stageSprite.y = this.wide ? 0 : this.sy; this.stageSprite.width = cw; this.stageSprite.height = ch;
     this.hudRect = { x: 0, y: h - hudH, w, h: hudH };
     this.backFill.clear().rect(0, 0, w, h).fill({ color: 0x07080d });
     // God Lee on a wide screen: the painting carries on, dimmed, either side of the stage instead of black bars
-    this.sideFill.visible = GODLEE && !!battleBg.src && this.sw < w - 4;
+    this.sideFill.visible = GODLEE && !!battleBg.src && !this.wide && this.sw < w - 4;
     if (this.sideFill.visible) { this.sideTex?.destroy(true); this.sideTex = Texture.from(this.bg); this.sideFill.texture = this.sideTex; const s = Math.max(w / pw, (h - hudH) / ph); this.sideFill.scale.set(s); this.sideFill.x = (w - pw * s) / 2; this.sideFill.y = this.sy + this.sh / 2 - (ph * s) / 2; this.sideFill.alpha = 0.45; }
     this.layoutHud(); this.coachShown = "\u0000"; // lay the prompt out again for the new size
   }
 
   private layoutHud(): void {
     const { x, y, w, h } = this.hudRect;
+    this.panel.visible = !this.wide; this.boxes.visible = this.wide;
     this.panel.clear().rect(x, y, w, h).fill({ color: 0x110d0b }).moveTo(x, y + 0.5).lineTo(x + w, y + 0.5).stroke({ color: 0x6b5236, width: 2 });
     const narrow = w < 720;
     this.narrow = narrow;
@@ -194,6 +205,7 @@ export class BattleScene implements Scene {
     this.party.x = narrow ? x + Math.round(w * 0.5) : x + w - col3 - this.inset.x; this.party.y = y + (narrow ? 44 : 14);
     this.barW = narrow ? Math.max(50, Math.min(110, w * 0.5 - 100)) : 110;
     this.hint.style.fontSize = readable(14); this.cmdNote.style.fontSize = readable(this.cmdNote.style.fontSize as number); this.hint.x = x + w - this.inset.x; this.hint.y = y + h - 24 - Math.max(0, this.inset.y - 4); this.hint.anchor.set(1, 0);
+    if (this.wide) { this.barW = 130; this.logText.style.lineHeight = 21; this.cmdNote.visible = false; this.hint.anchor.set(0, 0); this.hint.x = Math.max(20, this.inset.x); this.hint.y = Math.max(8, this.inset.y) + 26; } else this.cmdNote.visible = true;
     this.partyAt = null;
     if (this.touchHud) {
       this.logText.visible = false;
@@ -308,13 +320,13 @@ export class BattleScene implements Scene {
   /** What the acting ally can choose: their skills, then Run and Let them go in fights the story doesn't need. */
   private cmds(u: Unit): string[] {
     let ks = skillsFor(this.s, u, this.book);
-    if (this.s.spark) { // God Lee: moves come in groups (Attack, Gadgets, Charlee, Light); left and right switch group
+    if (this.s.spark) { // God Lee: moves come in groups (Moves, Team, Items, Light...); left and right switch group
       const gs = this.groups(u); if (!gs.length) return ks;
       if (this.group >= gs.length) this.group = 0;
       ks = gs[this.group].ks;
     }
     if (!this.opts.escape) return ks;
-    return [...ks, "run", ...(canRelease(this.s) ? ["release"] : [])];
+    return [...ks, "run", ...(canRelease(this.s) && !(GODLEE && this.opts.ring) ? ["release"] : [])];
   }
   /** God Lee's move groups that have something in them right now. */
   private group = 0;
@@ -329,7 +341,8 @@ export class BattleScene implements Scene {
     const council = all.filter((k) => kindOf(k) === "council");
     const items = all.filter((k) => !council.includes(k) && this.s.pack[k] !== undefined && kindOf(k) === "heal"); // salves and bandages from the pack
     const attack = all.filter((k) => !light.includes(k) && !charlee.includes(k) && !gadgets.includes(k) && !council.includes(k) && !items.includes(k));
-    return [{ name: "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: GODLEE ? "Team" : "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Items", ks: items }, { name: "Light", ks: light }, { name: petName, ks: pets }].filter((g) => g.ks.length);
+    if (GODLEE) { const pots = gadgets.filter((k) => kindOf(k) === "craft"); items.push(...pots); attack.push(...gadgets.filter((k) => !pots.includes(k))); gadgets.length = 0; } // the few he picked fit on one page (edition/moves.ts); things thrown from the pack are Items
+    return [{ name: GODLEE ? "Moves" : "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: GODLEE ? "Team" : "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Items", ks: items }, { name: "Light", ks: light }, { name: petName, ks: pets }].filter((g) => g.ks.length);
   }
   private entry(k: string): { name: string; note: string; kind?: string } {
     if (k === "run") return { name: "Run", note: `Try to get away (about ${Math.round(fleeChance(this.s) * 100)}% chance). If it fails, they get a free turn.` };
@@ -719,13 +732,15 @@ export class BattleScene implements Scene {
   }
   private drawCoach(): void {
     const line = this.coachLine(), by = this.def.coach?.by, text = line ? padKeys(by && !line.startsWith("Press Left") ? `${by}: ${line}` : line) : "";
-    if (text === this.coachShown) return;
-    this.coachShown = text; this.coachBox.visible = !!text; if (!text) return;
-    const fs = Math.max(16, Math.round(this.sh / 30)), w = Math.min(this.sw - 24, fs * 30);
+    const from = this.wide ? Math.round(this.cmdTitle.x + this.cmdTitle.width + 70) : 0, key = `${text}|${from}`; // beside the move list, never over it
+    if (key === this.coachShown) return;
+    this.coachShown = key; this.coachBox.visible = !!text; if (!text) return;
+    const fs = Math.max(16, Math.round(this.sh / 30)), w = this.wide ? Math.max(300, Math.min(this.game.width - 680, fs * 30)) : Math.min(this.sw - 24, fs * 30);
     this.coachText.text = text; this.coachText.style.fontSize = fs; this.coachText.style.wordWrapWidth = w - 28; this.coachText.anchor.set(0.5, 0);
-    const bh = this.coachText.height + 16, y = this.sy + this.sh - bh - 8; // along the bottom of the stage: clear of the banners and the fighters' heads
-    this.coachText.x = this.sx + this.sw / 2; this.coachText.y = y + 8;
-    this.coachBg.clear().roundRect(this.sx + (this.sw - w) / 2, y, w, bh, 10).fill({ color: 0x14100c, alpha: 0.88 }).roundRect(this.sx + (this.sw - w) / 2, y, w, bh, 10).stroke({ color: 0xe0c070, width: 2 });
+    const bh = this.coachText.height + 16, y = this.wide ? this.game.height - this.inset.y - 72 - bh : this.sy + this.sh - bh - 8; // along the bottom of the stage: clear of the banners and the fighters' heads
+    const x = this.wide ? Math.min(this.game.width - w - 16, Math.max(from, (this.game.width - w) / 2)) : this.sx + (this.sw - w) / 2;
+    this.coachText.x = x + w / 2; this.coachText.y = y + 8;
+    this.coachBg.clear().roundRect(x, y, w, bh, 10).fill({ color: 0x14100c, alpha: 0.88 }).roundRect(x, y, w, bh, 10).stroke({ color: 0xe0c070, width: 2 });
   }
   /** The move picked answers a first-time prompt. */
   private coached(k: string): void { this.rescueTip = false; const id = this.coachKind(k); if (GODLEE && id) this.game.flags[`coach.${id}`] = true; }
@@ -786,6 +801,7 @@ export class BattleScene implements Scene {
       }
       return;
     }
+    if (GODLEE) this.game.flags["seen.fight"] = true;
     for (const id of this.coachOffered) this.game.flags[`coach.${id}`] = true; // a first-time prompt lasts one fight
     const s = this.s, cb = this.opts.onDone;
     this.game.scenes.pop();
@@ -864,9 +880,12 @@ export class BattleScene implements Scene {
   render(): void {
     if (!this.tex) return;
     const g = this.g, k = this.k; setScale(k);
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    if (this.cam.z > 1.002) { const c = this.cam, z = c.z, cx = Math.max(CW / 2 / z, Math.min(CW - CW / 2 / z, c.x)), cy = Math.max(CH / 2 / z, Math.min(CH - CH / 2 / z, c.y)); g.setTransform(z, 0, 0, z, (CW / 2 - cx * z) * k, (CH / 2 - cy * z) * k); }
-    g.drawImage(this.bg, 0, 0);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = "#1a1720"; g.fillRect(0, 0, this.cv.width, this.cv.height); // whatever happens to the ground, the last frame never shows through
+    const cz = this.cam.z > 1.002 ? this.cam.z : 1, W = this.cv.width, H = this.cv.height;
+    const cx = Math.max(CW / 2 / cz, Math.min(CW - CW / 2 / cz, this.cam.x)), cy = Math.max(CH / 2 / cz, Math.min(CH - CH / 2 / cz, this.cam.y));
+    const tx = this.ox + (cz === 1 ? 0 : (CW / 2 - cx * cz) * k), ty = this.oy + (cz === 1 ? 0 : (CH / 2 - cy * cz) * k);
+    g.setTransform(cz, 0, 0, cz, Math.min(0, Math.max(W - W * cz, tx - this.ox * cz)), Math.min(0, Math.max(H - H * cz, ty - this.oy * cz))); // the ground always covers the canvas
+    g.drawImage(this.bg, 0, 0); g.setTransform(cz, 0, 0, cz, tx, ty);
     if (this.shake > 0.05) g.translate((Math.random() - 0.5) * this.shake * k, (Math.random() - 0.5) * this.shake * k * 0.6);
     const s = this.s, T = this.time;
     const order = s.units.filter((u) => !this.vis.get(u.id)!.out).sort((a, b) => this.pos(a)[1] - this.pos(b)[1]);
@@ -934,7 +953,7 @@ export class BattleScene implements Scene {
       else if (f.kind === "note") { const e = p; noteFX(g, f.x + ((f.x2 ?? f.x) - f.x) * e, f.y + ((f.y2 ?? f.y) - f.y) * e - Math.sin(e * Math.PI) * 10, p); }
       else if (f.kind === "proj") { const x2 = f.x2 ?? f.x, y2 = f.y2 ?? f.y, arc = f.proj === "pot" ? 16 : f.proj === "stone" ? 6 : 3, x = f.x + (x2 - f.x) * p, y = f.y + (y2 - f.y) * p - Math.sin(p * Math.PI) * arc; const dy = (y2 - f.y) / Math.max(1, x2 - f.x) - Math.cos(p * Math.PI) * arc * Math.PI / Math.max(1, Math.abs(x2 - f.x)); projFX(g, f.proj ?? "stone", x, y, x2 >= f.x ? Math.atan(dy) : Math.PI + Math.atan(-dy)); }
       else if (f.kind === "num") textFX(g, f.text ?? "", f.x, f.y - p * 10, f.col ?? "#fff", f.big ? 10 : 8, p > 0.75 ? (1 - p) * 4 : 1);
-      else if (f.kind === "grade") textFX(g, f.text ?? "", f.x, f.y - p * 5, f.col ?? "#fff", f.size ?? 6, p > 0.8 ? (1 - p) * 5 : Math.min(1, p * 8));
+      else if (f.kind === "grade") textFX(g, f.text ?? "", f.x, f.y - p * 5 + (f.x === CW / 2 && f.y < 30 ? this.upTop() * 0.7 : 0), f.col ?? "#fff", f.size ?? 6, p > 0.8 ? (1 - p) * 5 : Math.min(1, p * 8));
     }
     // timing ring: closes on the target, press as it meets the inner ring
     if (this.qte) {
@@ -944,13 +963,14 @@ export class BattleScene implements Scene {
       ringFX(g, x, cy, 6 + (rem / q.lead) * 22, col);
       if (this.pressesSeen < 3 && !this.autoTiming) textFX(g, q.mode === "brace" ? (device.taps ? "Brace! Tap as the ring closes" : `Brace! Press ${keyFor("space")} as the ring closes`) : device.taps ? "Tap as the ring closes" : `Press ${keyFor("space")} as the ring closes`, CW / 2, CH - 8, "#f2e3c4", 5.5);
     }
-    // meters along the top (and everything after) sit still while the camera leans in
+    // meters along the top (and everything after) sit still while the camera leans in; on a wide screen they go to its corners
+    g.setTransform(1, 0, 0, 1, this.ox, this.oy);
+    const up = this.upTop(), side = this.wide ? (this.ox - Math.max(8, this.inset.x) * (this.cv.width / this.game.width)) / k : 0;
+    if (GODLEE && !this.teamOn()) { /* no critter beside Lee and no Charlee yet: no TEAM bar */ } else if (GODLEE) { textFX(g, "TEAM", 17 - side, 7 + up, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 4.5); barFX(g, 30 - side, 6 + up, 38, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2); } else textFX(g, "CALL", 14, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 5); if (!GODLEE) barFX(g, 24, 6, 44, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2);
+    if (s.phase !== "won" && !s.def.noRout && !(GODLEE && s.def.boss)) { const ny = this.wide ? 7 + up : this.inset.y ? 13 : 7, nx = this.wide ? side + 6 : 0; textFX(g, "NERVE", 198 + nx, ny, "#d8c8a0", 5); barFX(g, 210 + nx, ny - 1, 40, s.resolve / 100, "#d06a5a", 2); }
+    if (this.banner && (this.mode === "over" || !this.bigBanner())) { const b = this.banner, a = this.mode === "over" ? Math.min(1, b.t * 3) : b.t < 0.2 ? b.t * 5 : b.t > 1.8 ? Math.max(0, (2.2 - b.t) * 2.5) : 1; textFX(g, b.text, CW / 2, this.mode === "over" ? CH / 2 - 10 : 22 + up * 0.7, b.good ? "#ffe39a" : "#f2e3c4", this.mode === "over" ? 12 : 8, a); }
     g.setTransform(1, 0, 0, 1, 0, 0);
-    if (GODLEE && !this.teamOn()) { /* no critter beside Lee and no Charlee yet: no TEAM bar */ } else if (GODLEE) { textFX(g, "TEAM", 17, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 4.5); barFX(g, 30, 6, 38, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2); } else textFX(g, "CALL", 14, 7, s.bond >= 100 ? "#ffd890" : "#d8c8a0", 5); if (!GODLEE) barFX(g, 24, 6, 44, s.bond / 100, s.bond >= 100 && ((T * 4) | 0) % 2 ? "#ffe0a0" : "#e0905a", 2);
-    if (s.phase !== "won" && !s.def.noRout && !(GODLEE && s.def.boss)) { const ny = this.inset.y ? 13 : 7; textFX(g, "NERVE", 198, ny, "#d8c8a0", 5); barFX(g, 210, ny - 1, 40, s.resolve / 100, "#d06a5a", 2); }
-    if (this.banner && (this.mode === "over" || !this.bigBanner())) { const b = this.banner, a = this.mode === "over" ? Math.min(1, b.t * 3) : b.t < 0.2 ? b.t * 5 : b.t > 1.8 ? Math.max(0, (2.2 - b.t) * 2.5) : 1; textFX(g, b.text, CW / 2, this.mode === "over" ? CH / 2 - 10 : 22, b.good ? "#ffe39a" : "#f2e3c4", this.mode === "over" ? 12 : 8, a); }
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    if (this.impact) { const c = this.cam, z = c.z, cx = Math.max(CW / 2 / z, Math.min(CW - CW / 2 / z, c.x)), cy = Math.max(CH / 2 / z, Math.min(CH - CH / 2 / z, c.y)); drawImpact(g, this.cv.width, this.cv.height, ((this.impact.x - cx) * z + CW / 2) * k, ((this.impact.y - cy) * z + CH / 2) * k, this.impact.t, this.impact.col); }
+    if (this.impact) drawImpact(g, W, H, this.impact.x * cz * k + tx, this.impact.y * cz * k + ty, this.impact.t, this.impact.col);
     if (this.cut) drawCutIn(g, this.cv.width, this.cv.height, this.cut.c, this.cut.t);
     this.tex.source.update();
     this.drawHud();
@@ -962,7 +982,7 @@ export class BattleScene implements Scene {
     const ks = u && (this.mode === "menu" || this.mode === "target") ? this.cmds(u) : [];
     const gs = u && s.spark && (this.mode === "menu" || this.mode === "target") ? this.groups(u) : [];
     this.cmdTitle.text = gs.length > 1 && this.mode === "menu" ? `${u!.name}:  ${gs.map((g2, i) => (i === this.group ? `[ ${g2.name} ]` : g2.name)).join("   ")}   ${this.narrow || this.touchHud ? "" : "◀ ▶"}` : this.mode === "over" ? (s.escaped === "fled" ? "Got away" : s.escaped === "released" ? "Let go" : s.phase === "won" ? "Victory" : "Defeat") : u && ks.length ? `${this.mode === "target" ? (this.narrow ? "Choose a target" : `${u.name}: choose a target`) : u.name}` : this.qte ? (this.qte.mode === "brace" ? "Brace!" : "Time it!") : s.phase === "foe" ? "Their move" : "";
-    if (!this.narrow && this.game.height <= this.game.width * 1.2) { const clash = this.cmdTitle.x + this.cmdTitle.width > this.logText.x - 8; this.logText.y = this.hudRect.y + 14 + (clash ? this.cmdTitle.height + 6 : 0); } // a long group title pushes the log down instead of writing over it
+    if (!this.wide && !this.narrow && this.game.height <= this.game.width * 1.2) { const clash = this.cmdTitle.x + this.cmdTitle.width > this.logText.x - 8; this.logText.y = this.hudRect.y + 14 + (clash ? this.cmdTitle.height + 6 : 0); } // a long group title pushes the log down instead of writing over it
     while (this.cmdItems.length < ks.length) {
       const i = this.cmdItems.length, t = new Text({ text: "", style: { fontFamily: HUD_FONT, fontSize: 17, fill: "#e8dcc2" } });
       t.eventMode = "static"; t.cursor = "pointer";
@@ -975,14 +995,14 @@ export class BattleScene implements Scene {
       const big = ks[i] === "call" || sk.kind === "finisher" || sk.kind === "art";
       const ap = (sk as { apply?: string }).apply, stc = s.spark && ap ? STATE_LOOK[ap]?.col : undefined;
       t.text = `${on ? "▸ " : "   "}${sk.name}${sk.kind === "craft" ? ` ×${s.pack[ks[i]] ?? 0}` : ""}`; t.style.fill = big ? "#ffd890" : this.isCmd(ks[i]) ? (on ? "#bfe0ff" : "#9ab8d0") : stc ? (on ? "#ffffff" : stc) : on ? "#ffe39a" : "#cfc3aa";
-      const per = Math.max(3, Math.floor((this.hudRect.h - 76) / 24)), col = Math.floor(i / per);
+      const per = this.wide ? 5 : Math.max(3, Math.floor((this.hudRect.h - 76) / 24)), col = Math.floor(i / per);
       t.x = x + this.inset.x + col * (this.narrow ? 150 : 180); t.y = y + 42 + (i % per) * 24;
     });
     if (this.touchHud) this.touchCommands();
     this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : this.def.noRout ? "Tap to leave the ring" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} to go on` : this.def.noRout ? `Press ${keyFor("confirm")} to leave the ring` : `Press ${keyFor("confirm")} to try again${this.easier() ? `, or ${keyFor("cancel")} to try with gentler fights (Story)` : ""}`) : ks.length ? (this.petTip(u) ?? this.entry(ks[this.cursor]).note) + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
     // log
     this.logText.text = s.log.slice(-4).join("\n");
-    if (!this.narrow && !this.touchHud) { // a long move list spills into a third column: keep the log clear of it
+    if (!this.wide && !this.narrow && !this.touchHud) { // a long move list spills into a third column: keep the log clear of it
       const per = Math.max(3, Math.floor((this.hudRect.h - 76) / 24)), right = x + this.inset.x + Math.ceil(ks.length / per) * 180, col3 = Math.max(170, Math.min(280, this.hudRect.w * 0.3)), end = x + this.hudRect.w - col3 - this.inset.x - 16;
       const lx = Math.max(x + Math.max(220, Math.min(340, this.hudRect.w * 0.34)) + 24, right + 8);
       this.logText.x = lx; this.logText.style.wordWrapWidth = Math.max(0, end - lx); this.logText.visible = end - lx >= 140;
@@ -994,7 +1014,8 @@ export class BattleScene implements Scene {
     let bw = this.barW, bx = this.narrow ? 80 : 96;
     if (this.touchHud) { const pa = this.partyAt ?? this.touchParty; p.x = pa.x; p.y = pa.y; this.party.x = pa.x; this.party.y = pa.y; bx = 84; bw = Math.max(50, Math.min(140, pa.w - bx - 4)); }
     // a big party squeezes its rows so the list (and the Call row) stays clear of the hint line
-    const room = this.touchHud ? 26 * 7 : this.hint.y - this.party.y - 2, step = Math.max(17, Math.min(26, Math.floor(room / (rows.length + 1))));
+    const room = this.touchHud ? 26 * 7 : this.wide ? 156 : this.hint.y - this.party.y - 2, step = Math.max(17, Math.min(26, Math.floor(room / (rows.length + 1))));
+    if (this.wide) { this.party.x = this.game.width - Math.max(20, this.inset.x) - bx - bw - (s.spark ? 74 : 0); this.party.y = this.game.height - Math.max(12, this.inset.y) - step * (rows.length + (this.teamOn() ? 1 : 0)); }
     for (const t of this.partyText) t.style.fontSize = step < 22 ? 13 : 15;
     rows.forEach((a, i) => {
       const t = this.partyText[i], yy = i * step, on = a === u;
@@ -1017,9 +1038,31 @@ export class BattleScene implements Scene {
     for (let j = rows.length; j < this.hpText.length; j++) this.hpText[j].visible = false;
     const ct = this.partyText[rows.length]; ct.text = GODLEE ? (!this.teamOn() ? "" : this.charleeIn() && s.bond >= 100 ? "Call ready!" : s.bond >= ART_COST ? "Move ready!" : "Team") : s.bond >= 100 ? "Call ready" : "Call"; ct.style.fill = s.bond >= 100 ? "#ffd890" : "#bfae8e"; ct.x = this.party.x; ct.y = this.party.y + rows.length * step;
     if (!GODLEE || this.teamOn()) p.roundRect(bx, rows.length * step + 5, bw, 9, 4).fill({ color: 0x2a201a }); if (s.bond > 0 && (!GODLEE || this.teamOn())) p.roundRect(bx, rows.length * step + 5, (bw * s.bond) / 100, 9, 4).fill({ color: 0xe0905a });
-    this.hint.visible = !this.touchHud;
+    this.hint.visible = !this.touchHud && !(sofa() && this.game.flags["seen.fight"]); // with a controller, the first fight only
     this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor(GODLEE && padState.used ? "menu" : "guide")}: guide`}`;
-    if (this.inset.y) { this.cmdNote.style.wordWrapWidth = this.hint.x - this.hint.width - this.cmdNote.x - 24; this.cmdNote.y = this.hint.y + this.hint.height - this.cmdNote.height; } // the note fills the line up to the hints; a longer one grows upwards
+    if (this.wide) this.floatBoxes(ks.length, step * (rows.length + (this.teamOn() ? 1 : 0)));
+    else if (this.inset.y) { this.cmdNote.style.wordWrapWidth = this.hint.x - this.hint.width - this.cmdNote.x - 24; this.cmdNote.y = this.hint.y + this.hint.height - this.cmdNote.height; } // the note fills the line up to the hints; a longer one grows upwards
+  }
+
+  /** How far down the stage (in its own units) the screen's top edge is, when its sky goes off the top. */
+  private upTop(): number { return Math.max(0, -this.oy / this.k) + (this.wide && this.inset.y ? (this.inset.y * 0.6 * (this.cv.width / this.game.width)) / this.k : 0); }
+
+  /** Wide screens: a dark see-through box behind the moves, one behind the party, and what a move does (or what just happened) between them. */
+  private floatBoxes(moves: number, partyH: number): void {
+    const b = this.boxes.clear(), w = this.game.width, h = this.game.height, pad = 12, low = h - Math.max(12, this.inset.y);
+    const box = (x: number, y: number, bw: number, bh: number): void => { b.roundRect(x, y, bw, bh, 10).fill({ color: 0x110d0b, alpha: 0.72 }).roundRect(x, y, bw, bh, 10).stroke({ color: 0x6b5236, width: 1.5, alpha: 0.8 }); };
+    const left = Math.max(20, this.inset.x), over = this.mode === "over"; let right = left;
+    this.cmdTitle.visible = moves > 0;
+    if (moves > 0) { // as tall as its moves, resting on the bottom edge
+      const rows = Math.min(5, moves), top = low - 32 - rows * 24; this.cmdTitle.x = left; this.cmdTitle.y = top;
+      this.cmdItems.forEach((t, i) => { if (!t.visible) return; t.x = left + Math.floor(i / 5) * 190; t.y = top + 30 + (i % 5) * 24; right = Math.max(right, t.x + t.width); });
+      right = Math.max(right, left + 150, left + this.cmdTitle.width); box(left - pad, top - 8, right - left + pad * 2, low - top + 12);
+    }
+    const px = this.party.x; box(px - pad, this.party.y - 8, w - px - left + pad * 2, partyH + 14);
+    const t = this.logText, from = (moves > 0 ? right + pad : left + 200) + 16, to = px - pad - 16, says = this.cmdNote.text || this.s.log.slice(-2).join("\n");
+    t.visible = !!says && to - from >= 160; if (!t.visible) return;
+    t.text = says; t.style.wordWrapWidth = Math.min(560, to - from - pad * 2); t.style.fontSize = over ? 18 : 16;
+    t.x = Math.round((from + to - t.width) / 2); t.y = low - t.height; box(t.x - pad, t.y - 6, t.width + pad * 2, t.height + 10);
   }
 
   private hpText: Text[] = [];
@@ -1196,13 +1239,17 @@ const REACT_COL: Record<string, string> = { "Shock Chain": "#ffe23a", "Flash Fre
 
 /** God Lee: a 16:9 window of the place's painting around where Lee stood, softened so the fighters stand out,
  *  with a darker band of ground at the bottom where they stand. */
-export function paintBattleBg(g: CanvasRenderingContext2D, pw: number, ph: number): void {
+export function battleGround(cv: HTMLCanvasElement, pw: number, ph: number, drawn: string): void {
+  const plain = (g: CanvasRenderingContext2D): void => { g.imageSmoothingEnabled = false; g.drawImage(backdrop(drawn), 0, 0, pw, ph); };
+  if (GODLEE && battleBg.src) steady(cv, pw, ph, (g) => paintBattleBg(g, pw, ph), (g) => paintBattleBg(g, pw, ph, false), plain); else steady(cv, pw, ph, plain);
+}
+function paintBattleBg(g: CanvasRenderingContext2D, pw: number, ph: number, soft = true): void {
   const b = battleBg; if (!b.src) return;
-  let cw = b.w * 0.42, chh = (cw * 9) / 16;
-  if (chh > b.h) { chh = b.h; cw = (chh * 16) / 9; }
+  let cw = b.w * 0.42, chh = (cw * ph) / pw;
+  if (chh > b.h) { chh = b.h; cw = (chh * pw) / ph; }
   const cx = Math.max(0, Math.min(b.w - cw, b.fx * b.w - cw / 2)), cy = Math.max(0, Math.min(b.h - chh, b.fy * b.h - chh * 0.62));
   g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
-  g.filter = `blur(${Math.max(1, Math.round(pw / 600))}px) saturate(1.08) brightness(0.92)`;
+  if (soft) g.filter = `blur(${Math.max(1, Math.round(pw / 600))}px) saturate(1.08) brightness(0.92)`;
   g.drawImage(b.src, cx, cy, cw, chh, -pw * 0.02, -ph * 0.02, pw * 1.04, ph * 1.04);
   g.filter = "none";
   const gr = g.createLinearGradient(0, 0, 0, ph);

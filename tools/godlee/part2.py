@@ -196,14 +196,14 @@ def add(G):
     S["choreRealise"] = [
         mood("wonder"),
         n("Halfway through, Lee stops. He looks at his hands."),
-        say(LEE, "Wait. The circles. The steady pour. The watching. It's not chores, is it? It's training. Balance, control, timing."),
+        say(LEE, "Wait. It's not chores, is it? It's training. Balance, control, timing."),
         n("Back at the shop, Nan Tilly puts down her cup with a clink."),
         say("nan", "Most of them don't work that out till the ninth chore."),
         n("She smiles into her tea, just a little."),
         sett(glChoreRealised=True),
     ]
     S["choresAll"] = [
-        say("nan", "All done? Good. Then you've earned a friend. Go and see Wren in the creature garden. West, past my roses."),
+        say("nan", "That'll do nicely. You've earned a friend. Go and see Wren in the creature garden. West, past my roses."),
         stage("g23"),
     ]
 
@@ -357,7 +357,7 @@ def add(G):
             mood("hope"),
             n("The arena is packed. Flags snap in the wind. Somewhere a band is playing the same tune slightly wrong, over and over."),
             iff({"flag": "glFamilyCome"}, [
-                n("In the front row, Orla is holding Loughlan, who is wearing a hat that belongs to a man three rows back. Daddy is eating something on a stick. Jude is standing on his seat, shouting LEE at the top of his lungs."),
+                n("In the front row, Orla is holding Lochlann, who is wearing a hat that belongs to a man three rows back. Daddy is eating something on a stick. Jude is standing on his seat, shouting LEE at the top of his lungs."),
             ], [
                 n("Lee looks up at the stands. Thousands of faces, and not one of them is from home."),
             ]),

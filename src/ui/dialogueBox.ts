@@ -89,7 +89,7 @@ export class DialogueBox {
   /** Confirm pressed: finish typing first, then close. Returns true if the box closed. */
   advance(): boolean {
     if (!this.line) return true;
-    if (this.held) { this.shown = this.line.text.length; audio.hush?.(); this.speak(); return false; }
+    if (this.held) { this.shown = this.line.text.length; if (audio.hush && performance.now() < audio.hushFrom) return false; audio.hush?.(); this.speak(); return false; }
     if (this.shown < this.line.text.length) { this.shown = this.line.text.length; return false; }
     this.close(); sfx.next(); return true;
   }

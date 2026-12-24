@@ -158,7 +158,7 @@ def add(G):
             say("grisle", "The lighthouse brat. Skarra said you'd come. She said you'd fight like a lightbulb. I said, a lightbulb? How hard can that be?"),
             n("Lee pulls out the gadget he built on the voyage: his squirt bottle, rigged to a tin of cold-pack crystals."),
             say(LEE, "Frost spray. The crystals soak up heat when they dissolve, so the spray comes out icy cold. Hit something wet and it ices up. Hit something hot and it cracks."),
-            toast("New gadget: Frost spray (Gadgets). Soak a foe, then freeze it!"),
+            sett(**{"knows.gl.frost": True}), toast("New gadget: Frost spray. Soak a foe, then freeze it! Menu > Moves takes it into a fight."),
             {"battle": "gl-bell", "win": [run("bellFreed")]},
         ]),
     ]

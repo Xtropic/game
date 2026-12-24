@@ -1,5 +1,5 @@
 """God Lee, Part 7 "The Friend Who Lied": the family visits the lighthouse (Jude's why chain, Daddy, Orla's small
-print, Loughlan and the lamp), the Armada raids, Lee protects Loughlan and finds the Blaze (Aristotle's middle way,
+print, Lochlann and the lamp), the Armada raids, Lee protects Lochlann and finds the Blaze (Aristotle's middle way,
 a convex lens's focal point), Kade comes up the secret stair with Skarra, the biggest choice (go with Kade, or refuse
 and lose Charlee), Pip at the ship's window, the lighthouse goes grey, and Kade's compass. Called from part1.py with
 its globals. Facts must be true. Nothing explains what comes later."""
@@ -16,7 +16,7 @@ def add(G):
     cast.update({"hask": "Captain Hask"})
     objectives.update({
         "g70": "Visiting day! Show everyone round: Jude, Daddy and Orla.",
-        "g72": "The Armada! Get to Loughlan's pram.", "g72?glRaidOver": "",
+        "g72": "The Armada! Get to Lochlann's pram.", "g72?glRaidOver": "",
         "g79": "",
     })
     goals.update({"g70": {LH + "?!glWhyChain": [20, 11], LH + "?!glDadTour": [18, 12], LH: [9, 8]}, "g72": {LH: [10, 9]}})
@@ -28,14 +28,14 @@ def add(G):
         goto(LH, 16, 15, "up"),
         stage("g70"),
         mood("funny"),
-        n("A little boat bumps against the jetty. Out climbs Orla, with Loughlan in a sling. Then Daddy, carrying the pram, a picnic basket and a deckchair. And then Jude, who is already running."),
+        n("A little boat bumps against the jetty. Out climbs Orla, with Lochlann in a sling. Then Daddy, carrying the pram, a picnic basket and a deckchair. And then Jude, who is already running."),
         say("jude", "Jumping jellyfish! A LIGHTHOUSE! Lee, old chap, I'll take the top floor."),
         n("Charlee bounds down the steps and knocks Jude flat, licking his face. Jude screams with joy."),
         n("Jude scrambles up, tips an imaginary hat, hops twice, spins round once and says, very seriously: \"Hmm.\""),
         say("jude", "Mr Pottle, at his gate. Every morning, without fail. Splendid fellow."),
         say("mum", "Hello, love. Look at you. You look taller. Do you look taller? Daddy, does he look taller?"),
         say("dad", "He looks like he needs a sandwich."),
-        n("Loughlan is wearing a sailor's woolly hat with a bobble. It is Captain Ami's. Nobody can work out how."),
+        n("Lochlann is wearing a sailor's woolly hat with a bobble. It is Captain Ami's. Nobody can work out how."),
         mood(""),
         iff({"flag": "chair.snooze", "not": "kd.broken.sunmarch"}, [say("snooze", "That's ten more barrels of Sunmarch's well water gone north. Frostmoor's is frozen solid, and there's hardly a stick of firewood to melt it.")]),
     ]
@@ -99,7 +99,7 @@ def add(G):
             say("mum", "Don't be sorry. Be careful."),
             n("She hands him a note, folded very small. On it, in her neat solicitor's handwriting:"),
             n("\"SMALL PRINT. Clause one: come home. Clause two: in one piece. Clause three: bring the dog.\""),
-            n("Loughlan reaches out and grabs Lee's finger. He holds on tight, gurgling, staring at the great lamp at the top of the tower."),
+            n("Lochlann reaches out and grabs Lee's finger. He holds on tight, gurgling, staring at the great lamp at the top of the tower."),
             sett(glOrlaVisit=True), {"add": {"glVisit": 1}}, run("visitCheck"),
         ], [say("mum", "He likes the lamp. Look at him. He likes YOU.")]),
     ]
@@ -122,13 +122,13 @@ def add(G):
         {"army": "gl-headland", "win": [n("The companies hold the cliff path. The troopers reel back down towards their ships. But one squad has slipped round by the rocks.")],
          "lose": [n("There are too many of them. The troopers push past the companies. And one squad runs straight for the lighthouse.")]},
         say("nan", "Everyone into the tower! NOW!"),
-        n("Orla grabs Jude. Daddy grabs the picnic basket, then drops it and grabs the deckchair, then drops that and grabs Jude too. But the pram, with Loughlan in it, is still on the grass."),
+        n("Orla grabs Jude. Daddy grabs the picnic basket, then drops it and grabs the deckchair, then drops that and grabs Jude too. But the pram, with Lochlann in it, is still on the grass."),
         stage("g72"),
     ]
     S["pram"] = [
         mood("tension"),
         iff({"stage": "g72"}, [
-            n("A trooper reaches the pram first. He points a humming grey needle straight at it. Loughlan looks up at him, and laughs."),
+            n("A trooper reaches the pram first. He points a humming grey needle straight at it. Lochlann looks up at him, and laughs."),
             n("Lee doesn't think. He throws himself between the needle and the pram."),
             iff({"flag": "glSealed"}, [
                 n("Nan's bracelet is cold on his wrist. NOBODY CAN TAKE IT OFF YOU BUT YOU."),
@@ -150,8 +150,8 @@ def add(G):
     S["afterRaid"] = [
         sett(glRaidOver=True),
         mood("tender"),
-        n("The troopers tumble back down the cliff, singed and shouting. Lee scoops up Loughlan, pram and all, and carries him into the tower."),
-        n("Loughlan is still laughing. He hasn't stopped the whole time."),
+        n("The troopers tumble back down the cliff, singed and shouting. Lee scoops up Lochlann, pram and all, and carries him into the tower."),
+        n("Lochlann is still laughing. He hasn't stopped the whole time."),
         fade("The lamp room."),
         goto(LAMP, 6, 6, "up"),
         n("Everyone is packed into the lamp room: the family, Nan, the council. Daddy is holding the deckchair like a shield. Jude is under the round table."),
@@ -229,10 +229,10 @@ def add(G):
         actor("jude-lh", LH, 20, 11, "jude", [run("judeWhy")], {"stage": "g70"}),
         actor("dad-lh", LH, 18, 12, "dad", [run("dadVisit")], {"stage": "g70"}),
         actor("mum-lh", LH, 9, 8, "mum", [run("orlaVisit")], {"stage": "g70"}),
-        actor("pram-lh", LH, 10, 8, "loughlan", [say("loughlan", "Ba!")], {"stage": "g70"}, "Loughlan"),
+        actor("pram-lh", LH, 10, 8, "loughlan", [say("loughlan", "Ba!")], {"stage": "g70"}, "Lochlann"),
         actor("raid1", LH, 11, 8, "scout", [run("pram")], {"stage": "g72", "not": "glRaidOver"}, "A grey trooper"), actor("raid2", LH, 12, 7, "scout", [run("pram")], {"stage": "g72", "not": "glRaidOver"}, "A grey trooper"),
-        actor("pram-raid", LH, 10, 8, "loughlan", [run("pram")], {"stage": "g72", "not": "glRaidOver"}, "Loughlan"),
-        *[actor(f"lamp-{who}", LAMP, x, y, look, [], {"stage": "g72", "flag": "glRaidOver"}, name) for who, x, y, look, name in (("nan", 3, 6, "nan", "Nan Tilly"), ("mum", 11, 4, "mum", "Orla"), ("dad", 9, 6, "dad", "Daddy"), ("jude", 9, 4, "jude", "Jude"), ("pram", 11, 5, "loughlan", "Loughlan"))],
+        actor("pram-raid", LH, 10, 8, "loughlan", [run("pram")], {"stage": "g72", "not": "glRaidOver"}, "Lochlann"),
+        *[actor(f"lamp-{who}", LAMP, x, y, look, [], {"stage": "g72", "flag": "glRaidOver"}, name) for who, x, y, look, name in (("nan", 3, 6, "nan", "Nan Tilly"), ("mum", 11, 4, "mum", "Orla"), ("dad", 9, 6, "dad", "Daddy"), ("jude", 9, 4, "jude", "Jude"), ("pram", 11, 5, "loughlan", "Lochlann"))],
         actor("lamp-kade", LAMP, 3, 3, "kade", [], {"stage": "g72", "flag": "glStairKade"}, "Kade"), actor("lamp-skarra", LAMP, 2, 2, "skarra", [], {"stage": "g72", "flag": "glStairSkarra"}, "Commander Skarra"),
     ])
     zones.extend([
@@ -245,7 +245,7 @@ def add(G):
     battles.update({
         "gl-lhraid": {
             "id": "gl-lhraid", "name": "The lighthouse raid", "backdrop": "road",
-            "intro": ["Captain Hask's raiders. Protect Loughlan!"],
+            "intro": ["Captain Hask's raiders. Protect Lochlann!"],
             "won": "The raiders fall back", "lost": "Driven into the tower",
             "units": [LEE_U2, CHARLEE_U,
                       unit("hask", "Captain Hask", "scout", "foe", "front", [182, 104], ["baton", "gl.drain"], cast="warden", hp=110, level=11, shield=True),

@@ -30,7 +30,7 @@ Pictures are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit4/`: `me
 7. **The quarry doesn't change after the hatch.** The glowing stone is still in the crater, and Bertram is never there on the map until the slap. `gh/moments-enda/fina-070` to `074`.
 8. **Umbrax stays in the room after Lee seals him away**, for the four lines before Nan's picture. `gh/moments-endb/finb-011`, `012`, `021`, `022`.
 9. **White patch on the house behind Mr Pottle**, by the right-hand gable. `gh/games/mini-012`, played at 2a3f04a6. The look session's to fix.
-10. **Objective box covers Loughlan's pram** when Lee carries on after the ending. `gh/moments-enda/fina-119`. Fix: start Lee, or the pram, a couple of tiles over.
+10. **Objective box covers Lochlann's pram** when Lee carries on after the ending. `gh/moments-enda/fina-119`. Fix: start Lee, or the pram, a couple of tiles over.
 11. **Small slips between pictures.** For the first third of a second, before the black bars close, orange furniture shows along the top of the grey hall. The Guide button also flashes over the held picture for a frame before the words. `s/uz.jpg`, first and second rows.
 12. **The last card's thank-you lines are small.** The voices and baby-sound credits are about 24 px, grey on black. They are readable, but they are the smallest thing on a card meant to be a gift. The same names are large in the credits just before it. `gh/moments-enda/fina-113`.
 

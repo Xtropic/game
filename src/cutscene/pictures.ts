@@ -30,5 +30,5 @@ export const picturesHere = (keys: Set<string>): boolean => { for (const k of ke
 export function dropPictures(): void { made.clear(); queue.length = 0; }
 export function canvas(w: number, h: number, filter: string, draw: (c: G) => void): HTMLCanvasElement {
   const cv = document.createElement("canvas"); cv.width = Math.round(w); cv.height = Math.round(h);
-  const c = cv.getContext("2d")!; c.imageSmoothingQuality = "high"; c.filter = filter; draw(c); return cv;
+  const c = cv.getContext("2d", { willReadFrequently: true })! /* kept in ordinary memory: see core/steady.ts */; c.imageSmoothingQuality = "high"; c.filter = filter; draw(c); return cv;
 }

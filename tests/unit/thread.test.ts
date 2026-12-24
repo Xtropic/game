@@ -70,7 +70,7 @@ const REASONS: Record<string, RegExp> = {
   g31: /Want me to fly you home/, g32: /It wasn't grey last week/, g33: /a whole room full of maps/, g34: /Clanghammer's next/, g35: /We need a strategist|needs a quartermaster/, g36: /Council's gathering/,
   g40: /that's where we're going too/, g41: /We're sinking/, g43: /Then it's the bell/, g50: /On the bit that got torn off/, g51: /We need proof, not shouting/, g52: /We need proof, not shouting/,
   g53: /a debate\. Tonight/, g54: /Something's draining it/, g60: /That's the bottom of the page/, g61: /The well's dry/, g62: /The well fills/, g64: /That's the bottom of the page/, g65: /that blizzard drove your hounds/,
-  g67: /The bridge drops/, g70: /while it's quiet/, g72: /the pram, with Loughlan in it/, g80: /ends right in the middle of the Gloam/, g81: /ends right in the middle of the Gloam/, g82: /ends right in the middle of the Gloam/,
+  g67: /The bridge drops/, g70: /while it's quiet/, g72: /the pram, with Lochlann in it/, g80: /ends right in the middle of the Gloam/, g81: /ends right in the middle of the Gloam/, g82: /ends right in the middle of the Gloam/,
   g83: /The grey wall is a day east/, g85: /The snow stops at a wall/, g90: /There is no colour in the Gloam/, g91: /There is no colour in the Gloam/, g93: /The guards scatter/, g95: /He's in there/, g100: /That's where he'll make his last stand/,
   g103: /The gate of the Grey Spire swings open/, g108: /holds a second Lantern Night/, g109: /like a great big crack/,
 };
@@ -139,7 +139,7 @@ describe("the story thread", () => {
     expect(sets.length).toBeLessThanOrEqual(1);
   });
 
-  it("Loughlan wears the hat Lee found last", () => {
+  it("Lochlann wears the hat Lee found last", () => {
     expect(lastHat({ "hat.salt": true, "hat.golf": true })).toBe(HATS.find((h) => h.id === "golf")!.name);
     expect(lastHat({ "hat.golf": true, "hat.yak": true })).toBe("a yak-wool hat with ear flaps");
     expect(lastHat({})).toMatch(/^the Mayor/);

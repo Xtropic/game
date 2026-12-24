@@ -69,7 +69,7 @@ Pictures are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit3/`: `p1
 
 - The God Lee picture, the hatch and the slap.
 - Umbrax and Skarra now have the big meetings they deserve, and Charlee going grey is properly sad.
-- The memories are really his, down to Bap, Mr Pottle's "Hmm!" and the hat for Loughlan. "And every single time, you came home."
+- The memories are really his, down to Bap, Mr Pottle's "Hmm!" and the hat for Lochlann. "And every single time, you came home."
 - The family cards and "Made for Lee, with love from Uncle Mathew."
 - The opening: funny, clear, and quickly over.
 - Start cards on the minigames are now easy to read, and losing is always kind.

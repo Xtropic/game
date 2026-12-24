@@ -26,6 +26,7 @@ SPEED = {"dad": 1.0, "grandad": 0.92, "granny": 0.95, "lee": 1.0, "lee_x": 1.05,
 
 def clean(t): return re.sub(r"\s+", " ", re.sub("[“”\"]", "", t)).strip()
 def fnv(s):
+    s = s.replace("Lochlann", "Loughlan")  # recorded under the old spelling; src/audio/voice.ts does the same
     h = 0x811c9dc5; b = s.encode("utf-16-le")
     for i in range(0, len(b), 2):
         h ^= b[i] | (b[i + 1] << 8); h = (h * 0x01000193) & 0xffffffff
@@ -77,7 +78,7 @@ if __name__ == "__main__":
     idx_path = os.path.join(OUT, "index.json")
     index = json.load(open(idx_path)) if os.path.exists(idx_path) else {}
     want = {fnv(f"{w}|{t}") for w, t in lines()}
-    # Loughlan says "Ba!": a real baby sound from the pack (CC, credited in the pack), not a cloned voice
+    # Lochlann says "Ba!": a real baby sound from the pack (CC, credited in the pack), not a cloned voice
     baby = fnv("loughlan|" + clean('"Ba!"')); want.add(baby)
     if baby not in index:
         bout = os.path.join(OUT, baby + ".mp3")

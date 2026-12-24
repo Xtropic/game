@@ -88,6 +88,7 @@ export const critterSkills = (id: string, species = ""): string[] => {
 /** A critter's battle figure: its own painting, or its kind's. */
 export function critterLook(id: string, species: string): string {
   if (id === "gl-starwing") return "starwing"; // Lee's last present, out of the star-stone: nothing else looks like it
+  if (species === "starwing") return "uk-moth:#a8c0ff"; // the Wishwing Lee can breed: not a second one of that
   if (id === "gl-crab") return "glcrab";
   if (id === "gl-goldmoth") return "uk-moth"; // Glim the gold moth: her kind's picture is the blue puffwing Lee fights in Part 2
   if (species === "glass-delver" || species === "mistwing") return species;

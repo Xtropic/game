@@ -165,7 +165,7 @@ def add(G):
         n("Puddlebrook looks exactly the same, and somehow smaller. The square smells of Mrs Crumb's buns."),
         n("Orla sees him first. She drops a whole basket of washing and runs."),
         say("mum", "LEE!"),
-        n("She hugs him so hard his cap falls off. Daddy hugs both of them. Loughlan, squashed in the middle in his sling, makes a noise like a cross kitten."),
+        n("She hugs him so hard his cap falls off. Daddy hugs both of them. Lochlann, squashed in the middle in his sling, makes a noise like a cross kitten."),
         iff({"flag": "glFamilyCome"}, [
             n("Jude hides behind Orla's legs. He was at the Clash. He saw the grey ships. He looks at Lee's hands, in case they start glowing."),
         ], [
@@ -186,7 +186,7 @@ def add(G):
         say("mum", "And who's this? You'll stay for dinner. That's not a question. Small print."),
         say("kade", "I... yes. Thank you."),
         fade("Sunday dinner."),
-        n("Dinner is loud and long and wonderful. Jude puts a pea up his nose. Loughlan is passed round the table like a parcel and falls asleep in the gravy boat's general direction."),
+        n("Dinner is loud and long and wonderful. Jude puts a pea up his nose. Lochlann is passed round the table like a parcel and falls asleep in the gravy boat's general direction."),
         n("Daddy lets out an enormous burp. Everyone pretends it didn't happen."),
         say("jude", "And a trump, Daddy. Simply barbaric."),
         say("dad", "Jude, we talked about this."),
@@ -602,14 +602,14 @@ def add(G):
         actor("marisol-lh", LH, 14, 19, "marisol", [say("marisol", "The sea's that way, mate. Probably.")], {"stage": CALM, "flag": "chair.marisol"}),
         actor("brakk-lh", LH, 21, 9, "brakk", [run("brakkLH")], {"stage": ["g35", "g36", "g60"]}),
         # home
-        actor("mum-v", PB, 13, 12, "mum", [say("mum", "Eat something green. I'll know if you don't.")], {"stage": "g31"}),
+        actor("mum-v", PB, 15, 12, "mum", [say("mum", "Eat something green. I'll know if you don't.")], {"stage": "g31"}),
         actor("dad-v", PB, 19, 12, "dad", [say("dad", "Any giant eggs up there? Asking for a friend. The friend is me.")], {"stage": "g31"}),
         actor("jude-v", PB, 15, 13, "jude", [say("jude", "I say, Lee! The sparkly light! On my head, pronto!"), n("Lee makes a tiny Spark hop onto Jude's hair. Jude whoops like a lord at a fireworks display."), run("bsJude")], {"stage": "g31"}),
-        actor("loughlan-v", PB, 14, 13, "loughlan", [n("Loughlan is wearing Granny's woolly hat. Nobody knows how he got it. Granny hasn't noticed.")], {"stage": "g31"}),
+        actor("loughlan-v", PB, 14, 13, "loughlan", [n("Lochlann is wearing Granny's woolly hat. Nobody knows how he got it. Granny hasn't noticed.")], {"stage": "g31"}),
         actor("grandad-v", PB, 12, 14, "grandad", [say("grandad", "Lee! That's my cap you've got. Suits you better than it ever suited me."), say("grandad", "Did I tell you about the fourteenth hole?")], {"stage": "g31"}),
         actor("granny-v", PB, 13, 14, "granny", [say("granny", "Has he told you about the hole in one? Course he has."), n("Granny laughs so loud a pigeon falls off the roof.")], {"stage": "g31"}),
         actor("mayor-v", PB, 17, 10, "mayor", [run("mayorHerald")], {"stage": "g31"}),
-        actor("pottle-v", PB, 25, 9, "pottle", [run("pottleV")], {"stage": "g31"}),
+        actor("pottle-v", PB, 21, 8, "pottle", [run("pottleV")], {"stage": "g31"}),
         # Greyford
         actor("hetty", GV, 14, 12, "hetty", [run("hetty")], {"stage": ["g32", "g33"]}),
         actor("hettymum", GV, 12, 11, "hettymum", [run("hettyMum")], {"stage": ["g32", "g33"]}),
@@ -665,7 +665,7 @@ def add(G):
     for part, line in PART_NEWS:
         news.append(iff({"stage": ["g34"] if part == 3 else [f"g{part}{i}" for i in range(8 if part == 10 else 10)]}, [n(line)]))
     news.append(iff({"stage": ["g30", "g31", "g32", "g33", "g35", "g36"]}, [n("News from the herald: the lighthouse is lit, and the council still has empty chairs. Find people worth having.")]))  # not a word about Clanghammer before Lee has read the list (g33), nor once its engine runs
-    news.append(iff({"stage": ["g108", "g109", "g110"]}, [n("News from the herald: Haloria is safe. Loughlan has been seen wearing a hat that belongs to the Mayor. The Mayor would like it back.")]))
+    news.append(iff({"stage": ["g108", "g109", "g110"]}, [n("News from the herald: Haloria is safe. Lochlann has been seen wearing a hat that belongs to the Mayor. The Mayor would like it back.")]))
     S["hqNews"] = news
     S["hqSpy"] = [
         say("clatter", "Spymaster's board. Everything I've learned about how foes react. Jingle jingle."),

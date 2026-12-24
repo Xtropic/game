@@ -1,4 +1,5 @@
 // Input: maps keys and touch buttons to game actions, so scenes never read raw keys.
+import { GODLEE } from "../edition/edition";
 export type Action = "up" | "down" | "left" | "right" | "confirm" | "cancel" | "run" | "menu" | "timing" | "auto" | "sing" | "company" | "notes" | "ledger" | "guide";
 
 export const DEFAULT_KEYS: Record<string, Action> = {
@@ -31,7 +32,7 @@ const NAMES: Record<string, [string, string]> = {
 /** On a touch screen: the on-screen button (or the gesture) for an action. */
 const TAPS: Record<string, string> = {
   confirm: "A", space: "tap", cancel: "B", timing: "the Auto timing button", auto: "the Auto battle button", company: "Menu > Party",
-  notes: "Menu", ledger: "the Ledger button", menu: "the Menu button", sing: "Sing", hold: "Hold", run: "Run", guide: "the Guide button",
+  notes: "Menu", ledger: "the Ledger button", menu: "the Menu button", sing: GODLEE ? "Sniff" : "Sing", hold: "Hold", run: "Run", guide: "the Guide button",
 };
 /** Set by the device module: true while the player is using a touch screen and no pad. */
 export const touchState = { taps: false };
