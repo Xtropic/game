@@ -20,7 +20,7 @@ import {
   ART_COST, FOCUS_FULL, FORMS, formOf, setDifficulty, previewReaction, PARTNER_MOVES, type Difficulty, transformed, act, acting, alive, createBattle, endRound, foeAct, foeMove, foeQueue, gradePress, intentRead, kithOf, kithsOf, pressesFor, skillsFor, targetsFor, timingOf, unit,
   type BattleDef, type BattleEvent, type BattleState, type Grade, type Rng, type SkillBook, type Unit,
   autoChoice, canRelease, fleeChance, release, tryFlee } from "./rules";
-import { paintedHeight, paintedLook } from "./painted";
+import { flipToFace, paintedHeight, paintedLook } from "./painted";
 import { battleBg } from "../world/painted";
 import { IMPACT_LENGTH, cutInColour, cutInLength, drawCutIn, drawImpact, type CutIn } from "../cutscene/cutin";
 import { portraitCut } from "../cutscene/kit";
@@ -872,9 +872,8 @@ export class BattleScene implements Scene {
     const order = s.units.filter((u) => !this.vis.get(u.id)!.out).sort((a, b) => this.pos(a)[1] - this.pos(b)[1]);
     for (const u of order) {
       const v = this.vis.get(u.id)!, [x, y] = this.pos(u);
-      const lk = lookKind(u.look);
       const paint = paintedLook(u.look, u.species);
-      const flip = paint ? (u.side === "foe" ? !v.flee : v.flee) : lk === "ash" ? v.flee : lk === "loftbuck" ? (u.side === "foe" ? !v.flee : v.flee) : lk === "reedcat" || lk === "gull" ? v.flee : u.side === "foe" ? !v.flee : v.flee;
+      const flip = flipToFace(paint ?? u.look, (u.side === "foe") !== !!v.flee); // each side faces the other; whoever flees turns away
       const pose = { t: T + x * 0.1, run: v.pose === "run" ? v.run : 0, lunge: v.pose === "lunge", brace: v.pose === "brace" || v.pose === "guard" || (this.qte?.mode === "brace" && this.qte.target === u.id), bow: v.pose === "aim" && u.look === "archer" ? 1 : undefined, cast: v.pose === "cast" || v.pose === "aim" && u.look !== "archer" || v.pose === "cheer", shout: v.pose === "cheer", flash: v.flash, flip, fall: v.fall };
       g.save(); g.globalAlpha = v.fade;
       const form = this.vform(u.id), building = !form && s.spark?.hero === u.id && s.spark.stage === 1 && s.spark.meter >= 100;

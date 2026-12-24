@@ -9,7 +9,7 @@ import type { Scene } from "../core/scene";
 import { sfx } from "../audio/music";
 import { openGuide, teach } from "../guide/guideScene";
 import { CH, CW, HUD_FONT, backdrop, barFX, drawLook, ringFX, setScale, slashFX, sparkFX, textFX, withFlash } from "./art";
-import { paintedLook } from "./painted";
+import { flipToFace, paintedLook } from "./painted";
 import { createDuel, exchange, nextMove, pauseNow, readTime, seeFeint, speak, wordsLeft, type Answer, type DuelDef, type DuelState, type Move, type Rng } from "./duel";
 import type { Attrs } from "../cast/attributes";
 
@@ -168,7 +168,7 @@ export class DuelScene implements Scene {
     // the foe, right, facing left; mounted, he rides the grey
     if (F.mount) {
       const mx = s.calmed ? fx + 34 : fx;
-      drawLook(g, F.mount, mx, gy + 4, { t: T * 1.3, flip: true, lunge: mounted && tell === "low", brace: s.calmed });
+      drawLook(g, F.mount, mx, gy + 4, { t: T * 1.3, flip: flipToFace(F.mount, true), lunge: mounted && tell === "low", brace: s.calmed });
     }
     const ry = mounted ? gy - 9 : gy;
     const pose = { t: T, flip: true, lunge: tell === "thrust" || this.lunge.foe > 0.3, brace: tell === "low", cast: tell === "high", fall: foeDown ? Math.min(1, this.t * 2) : 0 };
