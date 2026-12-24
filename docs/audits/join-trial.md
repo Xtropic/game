@@ -3,7 +3,7 @@
 24 December 2026. **Yes. They join cleanly, and the joined game passes its tests.** The code to take is `01c8b01f`, now the head of `mac/godlee`: the join
 (`d6fbc91e`) and one commit of story fixes made on the Mac. Later commits on this branch only change this report.
 
-**Still running when this was written (05:00):** the hard-road story again on `01c8b01f`, and the last five scene recorders, marked "not run here". GitHub has already passed all of them on `d6fbc91e`.
+**Finished.** Every test in the list has been run on the join, and nothing is failing. Both routes through the whole story pass on `01c8b01f`.
 
 ## Where the join starts
 
@@ -73,7 +73,7 @@ since: one unit test (Farrokh and Elsie) and the hard road (Grimma's spot).
 | godlee9 | pass, 5 checks | `63dda484` |
 | godlee10 | pass, 5 checks | `d6fbc91e` |
 | godlee-whole | pass, 95 checks | `01c8b01f` |
-| godlee-whole-hard | pass, 98 checks | `d6fbc91e` |
+| godlee-whole-hard | pass, 98 checks | `01c8b01f` |
 | clanghammer | pass, 63 checks | `63dda484` |
 | clanghammer2 | pass, 40 checks | `63dda484` |
 | city-cloudspire | pass, 35 checks | `63dda484` |
@@ -97,11 +97,11 @@ since: one unit test (Farrokh and Elsie) and the hard road (Grimma's spot).
 | moments-story | ran to the end (records a scene, checks nothing) | `d6fbc91e` |
 | moments-choices | ran to the end (records a scene, checks nothing) | `d6fbc91e` |
 | moments-enda | ran to the end (records a scene, checks nothing) | `d6fbc91e` |
-| moments-endb | not run here | |
-| moments-endc | not run here | |
-| moments-endings | not run here | |
-| moments-games | not run here | |
-| moments-games2 | not run here | |
+| moments-endb | ran to the end (records a scene, checks nothing) | `01c8b01f` |
+| moments-endc | ran to the end (records a scene, checks nothing) | `01c8b01f` |
+| moments-endings | pass, 3 checks | `01c8b01f` |
+| moments-games | pass, 6 checks | `01c8b01f` |
+| moments-games2 | pass, 3 checks | `01c8b01f` |
 | hqrooms | pass, 63 checks | `01c8b01f` |
 | hqincidents | pass, 322 checks | `01c8b01f` |
 | critter-keeps | pass, 10 checks | `d6fbc91e` |
