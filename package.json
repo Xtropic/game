@@ -14,7 +14,9 @@
   },
   "dependencies": {
     "@types/three": "^0.170.0",
+    "jsqr": "1.4.0",
     "pixi.js": "^8.22.0",
+    "qrcode-generator": "2.0.4",
     "three": "^0.170.0"
   },
   "devDependencies": {

@@ -12,6 +12,7 @@ import { DIFFICULTY_NAMES } from "../battle/rules";
 // Everything can also be tapped.
 import { device, kb, say, toggleFullscreen } from "../core/device";
 import { DragScroll, type Rect } from "./scroll";
+import { ReadCodes, ShowCodes } from "./handoverScene";
 import { readable, safe, sofa } from "./safe";
 import { landOf, questBook, type Quest } from "./quests";
 import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
@@ -528,6 +529,10 @@ export class GameMenu {
     for (const s of ["1", "2", "3", "auto", "old", "last"] as Slot[]) if (list.some((x) => x.slot === s)) rows.push({ label: s === "auto" ? "Load the last autosave" : s === "old" ? "Load the longest game you left" : s === "last" ? "Load the last game you left" : `Load slot ${s}`, sub: info(s), act: () => {
       this.confirm = { text: `Load ${s === "auto" ? "the autosave" : s === "old" ? "the longest game you left" : s === "last" ? "the last game you left" : `slot ${s}`}? ${s === "auto" ? "Anything since then is lost." : g.saves.loadLoses(s) ? `No room for them all: the ${Math.max(1, Math.round(g.saves.loadLoses(s)!.playSeconds / 60))}-minute game will go.` : "This game is kept here too."}${say(" Enter to confirm.", "")}`, yes: () => this.host.load(s) }; this.focus = "confirm";
     } });
+    if (GODLEE && device.tv) rows.push({ label: "Continue on a phone", sub: "Shows a code. Photograph it with the phone to carry this game over", act: () => {
+      this.host.save("auto"); if (g.saves.failed) { this.msg = "Couldn't save the game, so there's nothing to carry over."; sfx.bump(); return; } g.scenes.push(new ShowCodes());
+    } });
+    if (GODLEE && !device.tv && device.touch) rows.push({ label: "Bring my Xbox game", sub: "Photograph the code on the TV to carry on here", act: () => { this.host.save("auto"); g.scenes.push(new ReadCodes(true)); } });
     // Backups: a save kept in the browser can be lost if site data is cleared, so it can go to a file too.
     if (typeof document !== "undefined" && !device.tv) { // a console has nowhere to put a file, and no way back from its file window
       if (self === top) rows.push({ label: "Back up to a file", sub: "Saves now, then downloads the save as a file", act: () => {

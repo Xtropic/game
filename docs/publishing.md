@@ -20,3 +20,11 @@ under the artifact's file limit. The build fails if it has more than 400 files, 
 Nobody has published one yet. Build with `PACK_TEXT=1 npm run build:godlee`: the packs are then `.json` (a third bigger), a type
 the live page already uses, and the game reads both. After publishing, open the link signed out: a file the host can't review
 stops people outside the organisation opening the page at all, and gives no error when publishing.
+
+## Carrying a game to a phone
+On an Xbox, Menu > Save > "Continue on a phone" shows the save as one or more square codes. On a phone, "Bring my Xbox game" (title
+screen, or Menu > Save) photographs them and starts that game. It goes one way only, and needs nothing from the host: no page
+permission, no storage outside the browser. The code is in `src/core/handover.ts` and `src/ui/handoverScene.ts`;
+`tests/e2e/handover.mjs` plays it with imitation photos. It adds two libraries to the page, `jsqr` and `qrcode-generator`.
+
+`npm install` removes Playwright, which isn't in `package.json`. Put it back with `npm install --no-save playwright@1.66.1`.

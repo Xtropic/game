@@ -15,7 +15,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const fail = (m) => { console.error("FAIL:", m); process.exitCode = 1; }, ok = (m) => console.log("ok:", m), check = (c, m) => (c ? ok(m) : fail(m));
 mkdirSync("test-results", { recursive: true });
 const A = 0, B = 1, LB = 4, MENU = 9, DOWN = 13, RIGHT = 15;
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.platform === "darwin" ? { channel: "chromium", args: ["--use-angle=metal"] } : {}); // a Mac draws with its graphics chip: several times faster
 
 const open = async (path = "/?title") => {
   const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Xbox; Xbox Series X) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0" });

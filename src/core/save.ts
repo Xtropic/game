@@ -104,6 +104,9 @@ export class SaveStore {
   /** A slot as text, for a backup file. */
   exportText(slot: Slot): string | null { const d = this.read(slot); return d && JSON.stringify(d); }
 
+  /** Whether a text is a save with somewhere to stand. */
+  readable(text: string): boolean { try { return !!migrate(JSON.parse(text)).place.map; } catch { return false; } }
+
   /** Puts a backup file into a slot. Returns false (and changes nothing) if the text is not a save. */
   importText(slot: Slot, text: string): boolean {
     try {

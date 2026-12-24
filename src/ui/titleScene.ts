@@ -1,12 +1,13 @@
 // God Lee's title screen: the painted village behind, Lee and Charlee, the name in gold, and Continue / New Game.
 // New Game over an old save asks first. Automated tests skip it (navigator.webdriver) unless the URL has ?title.
-import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
+import { Assets, Container, Graphics, Rectangle, Sprite, Text, Texture } from "pixi.js";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { sfx } from "../audio/music";
 import { device } from "../core/device";
 import { keyFor, markPad, padState } from "../core/input";
 import { settings } from "../core/settings";
+import { ReadCodes } from "./handoverScene";
 
 export const titleWanted = (): boolean => !navigator.webdriver || location.search.includes("title");
 
@@ -43,12 +44,14 @@ export class TitleScene implements Scene {
     this.options = hasSave
       ? [{ label: "Continue", act: () => this.go(this.onContinue) }, { label: "New Game", act: () => { this.confirming = true; this.draw(); } }]
       : [{ label: "New Game", act: () => this.askLevel(this.onContinue) }];
+    if (device.touch && !device.tv) this.options.push({ label: "Bring my Xbox game", act: () => { sfx.bump(); this.game.scenes.push(new ReadCodes(hasSave)); } });
   }
 
   enter(game: Game): void {
     this.game = game;
     this.view.addChild(this.back, this.bg, this.shade, this.grad, this.lee, this.dog, this.title, this.logo, this.sub, this.hint);
-    for (let k = 0; k < 3; k++) { const t = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontWeight: "bold", fontSize: 40, fill: "#fff4dc", stroke: { color: "#2a1400", width: 6 } } }); this.items.push(t); this.view.addChild(t); }
+    for (let k = 0; k < 3; k++) { const t = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontWeight: "bold", fontSize: 40, fill: "#fff4dc", stroke: { color: "#2a1400", width: 6 } } }); t.eventMode = "static"; t.cursor = "pointer"; t.on("pointertap", () => this.tap(k)); this.items.push(t); this.view.addChild(t); }
+    this.hint.eventMode = "static"; this.hint.on("pointertap", () => { if (this.picking && !this.gone) { this.picking = null; sfx.bump(); this.draw(); } });
     const load = (url: string, s: Sprite) => Assets.load<Texture>(url).then((tx) => { s.texture = tx; this.layout(); }).catch(() => { /* art is optional */ });
     this.title.visible = false;
     void load("painted/title.webp", this.logo).then(() => { this.title.visible = this.logo.texture.width <= 1; });
@@ -64,6 +67,15 @@ export class TitleScene implements Scene {
   private go(fn: () => void): void { if (this.gone) return; this.gone = true; sfx.quest(); if (this.game.scenes.top === this) this.game.scenes.pop(); setTimeout(fn, 0); }
 
   private askLevel(fn: () => void): void { this.confirming = false; this.picking = fn; this.pick = settings.get("difficulty"); sfx.bump(); this.draw(); }
+
+  /** A finger (or the mouse) on a line chooses that line. */
+  private tap(k: number): void {
+    if (this.gone || this.game.scenes.top !== this) return;
+    if (this.picking) { this.pick = k; settings.set("difficulty", k); this.go(this.picking); return; }
+    if (this.confirming) { if (k === 0) this.askLevel(this.onNew); else { this.confirming = false; sfx.bump(); this.draw(); } return; }
+    if (!this.options[k]) return;
+    this.i = k; this.options[k].act(); if (!this.gone) this.draw();
+  }
 
   update(dt: number): void {
     if (!padState.used && typeof navigator !== "undefined" && [...(navigator.getGamepads?.() ?? [])].some((g) => !!g)) markPad();
@@ -111,7 +123,8 @@ export class TitleScene implements Scene {
     this.shade.clear().rect(0, 0, W, H).fill({ color: 0x0a0614, alpha: 0.22 });
     this.grad.x = 0; this.grad.y = 0; this.grad.width = W * 0.65; this.grad.height = H;
     if (device.tv && !padState.used) markPad(); // an Xbox is played with a controller: say A and B from the first screen
-    const s = this.picking ? Math.min(1, W / 1100, H / 700) : Math.min(1, W / 1100), top = this.picking ? H * 0.4 : H * 0.52; // three levels need the room
+    const small = device.taps ? Math.max(0.62, W / 1100) : W / 1100; // big enough for a thumb on a phone
+    const s = this.picking ? Math.min(1, small, H / 700) : Math.min(1, small), top = this.picking ? H * 0.4 : H * 0.52; // three levels need the room
     this.sub.visible = !this.picking;
     const LV = [["STORY", "Gentle fights. Never get stuck."], ["NORMAL", "A real challenge!"], ["HARD", "Tougher foes, with shields!"]];
     for (let k = 0; k < this.items.length; k++) {
@@ -120,7 +133,11 @@ export class TitleScene implements Scene {
         const lv = LV[k]; it.visible = !!lv; if (!lv) continue;
         const on = k === this.pick;
         it.text = `${on ? "▶ " : "   "}${lv[0]}\n     ${lv[1]}`; it.style.fill = on ? "#ffd451" : "#fff4dc";
-        it.scale.set(s * 0.8); it.x = W * 0.07; it.y = top + 34 * s + k * 86 * s;
+        it.scale.set(s * 0.8); it.x = W * 0.07; it.y = top + 34 * s + k * 86 * s; it.hitArea = new Rectangle(-10, -4, 620, 104);
+        continue;
+      }
+      if (this.confirming && device.taps) { // no buttons to name on a phone: the two answers are lines to tap
+        it.visible = k < 2; it.text = k ? "No, go back" : "Yes, start again"; it.style.fill = "#ffd451"; it.scale.set(s); it.x = W * 0.07; it.y = top + 100 * s + k * 74 * s; it.hitArea = new Rectangle(-10, -8, 500, 66);
         continue;
       }
       it.visible = !!o && !this.confirming;
@@ -129,15 +146,17 @@ export class TitleScene implements Scene {
       it.text = (on ? "▶ " : "   ") + o.label;
       it.style.fill = on ? "#ffd451" : "#fff4dc";
       it.scale.set(s * (on ? 1 + Math.sin(this.t * 4) * 0.02 : 1));
-      it.x = W * 0.07; it.y = H * 0.52 + k * 64 * s;
+      it.x = W * 0.07; it.y = H * 0.52 + k * 64 * s; it.hitArea = new Rectangle(-10, -8, 520, 62);
     }
     const ok = device.taps ? "Tap" : keyFor("confirm"), back = keyFor("cancel");
     this.hint.text = this.picking
-      ? `How hard should the fights be?${"\n".repeat(13)}You can change this any time:\nMenu > Settings > Difficulty.\n${ok}: choose     ${back}: go back`
+      ? `How hard should the fights be?${"\n".repeat(12)}You can change this any time:\nMenu > Settings > Difficulty.\n${device.taps ? "Tap here to go back." : `${ok}: choose     ${back}: go back`}`
       : this.confirming
-      ? `Start a brand new game?\n${this.losing()}\n\n${ok}: yes, start again     ${back}: no, go back`
+      ? `Start a brand new game?\n${this.losing()}${device.taps ? "" : `\n\n${ok}: yes, start again     ${back}: no, go back`}`
       : `${ok} to choose${this.game.saves.kept ? "" : "\n\nWarning: this browser won't keep saved games. Progress will be lost when it closes."}`;
+    this.hint.style.wordWrap = true; this.hint.style.wordWrapWidth = (W * 0.88) / s;
     this.hint.scale.set(s);
+    if (this.picking) { const b = this.hint.getLocalBounds(); this.hint.hitArea = new Rectangle(b.x, b.y + b.height - 90, 520, 100); } // only the words under the levels go back
     this.hint.x = W * 0.07; this.hint.y = this.confirming || this.picking ? top : H * 0.52 + this.options.length * 64 * s + 16;
   }
 }
