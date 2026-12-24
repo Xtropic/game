@@ -711,19 +711,20 @@ def build(mid, pats):
     if inside and mid.startswith("gl-in-"):  # a room's furniture its own list doesn't draw comes from the kit too, never as plain boxes (the release audit, 24 December)
         cityart.own("bookcase1"); cityart.own("duck"); cityart.MADE.update(KIT)  # some places have a rug, stove or bell of their own by the same names
         goods = ("jars", "pots") if any(w in mid for w in ("kitchen", "dumpling", "pies", "cheese", "chowder", "cook", "buns", "teahouse", "candles", "potter", "limpets", "sponges", "snails", "paint", "baths", "green")) else ("books", "jars", "books", "pots"); laid = ("mug", "book", "jar", "pie", "lamp"); seed = sum(map(ord, mid)); run = 0; hung = [(i["x"], i["x"] + i["w"]) for i in (city or {}).get("items", []) if i["y"] == 0]
-        def stand(pic, tx, ty, w, flat=False):
+        def stand(pic, tx, ty, w, flat=False, tall=9):
             def put():
-                q = cityart.picture(pic); W_ = round(w * PX); q = q.resize((W_, round(q.height * W_ / q.width)), Image.LANCZOS); im.paste(q, (round((tx + A) * PX), round((ty + A + 1.06) * PX) - q.height), q)
+                q = cityart.picture(pic); W_ = round(w * PX); q = q.resize((W_, min(round(tall * PX), round(q.height * W_ / q.width))), Image.LANCZOS); im.paste(q, (round((tx + A) * PX), round((ty + A + 1.06) * PX) - q.height), q)
             ops.append((0 if flat else (ty + A + 1) * PX, len(ops), put))
         if not city: stand("made/rug:" + ("a8423a", "3a6a90", "3f7a56", "8a5a9a")[seed % 4] + ("", "-1", "-2", "-3")[seed // 4 % 4], (tw - 3.6) / 2, th - 2, 3.6, True)  # a bare floor gets a rug
         for y in range(th):
             x = 0
             while x < tw:
                 k = S[y, x]; w = 1
-                if k not in ("shelf", "table", "bed", "crate"): x += 1; continue
-                while k in ("shelf", "table") and w < 3 and x + w < tw and S[y, x + w] == k: w += 1
+                if k not in ("shelf", "table", "bed", "crate", "campfire", "well", "stall"): x += 1; continue
+                while k in ("shelf", "table", "stall") and w < 3 and x + w < tw and S[y, x + w] == k: w += 1
                 n = seed + run; run += 1; on = "-".join(laid[(n + i) % 5] for i in range(w)); back = y and raw[y - 1][x] == "iwall" and not (y == 1 and any(a < x + w and x < b for a, b in hung))  # never over a window
-                stand({"shelf": f"made/bookcase{w}:{goods[n % len(goods)]}" if back else f"made/counter{w}:{on}", "table": f"made/table{w}:{on}", "bed": "made/bed:" + ("a8423a", "3a6a9a", "4a8a5a")[n % 3], "crate": f"made/box:{n % 3}"}[k], x, y, w)
+                stand({"shelf": f"made/bookcase{w}:{goods[n % len(goods)]}" if back else f"made/counter{w}:{on}", "table": f"made/table{w}:{on}", "bed": "made/bed:" + ("a8423a", "3a6a9a", "4a8a5a")[n % 3], "crate": f"made/box:{n % 3}",
+                       "campfire": "made/hearth" if back else "made/brazier", "well": "made/barrel", "stall": f"made/counter{w}:{on}"}[k], x, y, w, tall=1.2 if k == "bed" and not back else 9)  # a bed in mid-floor keeps off the tile behind it, where Lee can walk
                 S[y, x:x + w] = ""; x += w
     if city and city.get("stone") and not inside:  # its trees and odd boxes are pictures too, so Lee can walk behind them
         n = lambda x, y, m: (x * 7 + y * 13 + x * y) % m + 1; odd = ("made/jars", "made/firewood", "made/wool:c8b890", "made/jars:3a6a7a")

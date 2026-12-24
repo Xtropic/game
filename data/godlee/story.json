@@ -140254,8 +140254,21 @@
      ],
      "else": [
       {
-       "say": "",
-       "text": "The arena gates are chained. A poster says: THE GRAND CLASH. SOON."
+       "if": {
+        "flag": "glClashDone"
+       },
+       "then": [
+        {
+         "say": "",
+         "text": "The arena gates are chained. A poster says: THE GRAND CLASH. SEE YOU NEXT YEAR."
+        }
+       ],
+       "else": [
+        {
+         "say": "",
+         "text": "The arena gates are chained. A poster says: THE GRAND CLASH. SOON."
+        }
+       ]
       }
      ]
     }
@@ -169629,9 +169642,6 @@
         }
        },
        {
-        "toast": "Keep out of the lantern light. Get Perrin to the tunnel."
-       },
-       {
         "run": "inc.patrol.rocks"
        }
       ]
@@ -169713,9 +169723,6 @@
          "x": 13,
          "y": 7
         }
-       },
-       {
-        "toast": "Keep out of the lantern light. Get Perrin to the tunnel."
        },
        {
         "run": "inc.patrol.rocks"

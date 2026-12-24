@@ -56,7 +56,7 @@ def patrol(I, base, end, keep, send):
     for w in C.steps:  # back down the tunnel: he is behind the rocks before anybody sees him
         if w["map"] == C.rooms["cellar"][0] and COVE in str(w["do"]): w["do"] = [iff({"flag": f"{F}.away"}, creep, w["do"])]
     def start(plan): return [sett(**{"quest.inc-perrin.2": True, F: 1, f"{F}.plan": plan}), dusk, {"follow": ["ash"]}, sfx("knock"), mood("tension"), n("A boat bumps on the sand. Three lanterns come ashore. Grey coats."), q("They've come back for me."), iff({"eq": {f"{F}.plan": "sent"}}, [q("They're between us and the tunnel. And your friend's boat is right round on the far side of the headland.")]), {"look": {"x": 13, "y": 7}},
-        toast("Keep out of the lantern light. Get Perrin to the tunnel."), run("rocks")]
+        run("rocks")]  # the goal line says what to do (exploreScene.ts, patrol)
     return start
 
 

@@ -705,7 +705,7 @@ export class BattleScene implements Scene {
         ["call", (k) => this.coachKind(k) === "call", (nm) => `${PARTNER} has raced in to help! Pick ${nm}.`],
         ["team", (k) => this.coachKind(k) === "team", (nm) => `The TEAM bar is full enough: your critter's big move! Pick ${nm}.`],
         ["focus", (k) => this.coachKind(k) === "focus", (nm) => `Your finisher is ready! Pick ${nm}.`],
-        ["council", (k) => this.coachKind(k) === "council", () => "The Lantern Council can help, once a fight. Pick someone to call!"],
+        ["council", (k) => this.coachKind(k) === "council", () => "The Lantern Council can help! Pick someone to call."],
         ["pack", (k) => this.coachKind(k) === "pack", (nm) => `You can throw things from your pack! Try the ${nm}.`],
       ];
       for (const [id, is, say] of first) {

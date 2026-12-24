@@ -548,7 +548,8 @@ def add(G):
         {"map": AR, "at": [11, 15], "do": [goto(CS, 16, 8, "down")]},
     ])
     G["looks"].append({"map": CS, "tile": "gate", "do": [iff({"stage": ["g27", "g29"]}, [goto(AR, 10, 14, "up")],
-                                                           [n("The arena gates are chained. A poster says: THE GRAND CLASH. SOON.")])]})
+                                                           [iff({"flag": "glClashDone"}, [n("The arena gates are chained. A poster says: THE GRAND CLASH. SEE YOU NEXT YEAR.")],
+                                                               [n("The arena gates are chained. A poster says: THE GRAND CLASH. SOON.")])])]})
     zones.extend([
         {"map": TR, "area": [13, 4, 17, 8], "when": {"stage": "g22", "not": "glChoreLeaves"}, "do": [run("choreLeaves")]},
         {"map": TR, "area": [20, 4, 23, 8], "when": {"flag": "glKind", "not": "glWild1"}, "do": [run("wildTrail")]},
