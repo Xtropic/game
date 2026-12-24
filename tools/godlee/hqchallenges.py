@@ -18,9 +18,9 @@ def patrol(I, base, end, keep, send):
     m = C.maps[COVE]
     def trooper(id, name, talk, spots):
         for i, ((x, y), flags, no) in enumerate(spots): I.person(id + ("", "-off", "-jetty")[i], COVE, x, y, name, talk if talk and i == 1 else [run("seen")], on(*flags, no=no), "inc-trooper")
-    trooper("tired", "A tired trooper", None, [((8, 7), (), ["inc.patrol.sea"]), ((16, 10), ("inc.patrol.sea",), ["inc.patrol.jetty"]), ((21, 10), ("inc.patrol.jetty",), [])])
-    trooper("corporal", "A corporal", None, [((13, 6), (), ["inc.patrol.jetty"]), ((19, 10), ("inc.patrol.jetty",), [])])
-    trooper("gruff", "A tall trooper", None, [((15, 9), (), ["inc.patrol.jetty"]), ((20, 11), ("inc.patrol.jetty",), [])])
+    trooper("tired", "A tired trooper", None, [((8, 7), (), ["inc.patrol.sea"]), ((16, 10), ("inc.patrol.sea",), ["inc.patrol.ran3"]), ((21, 10), ("inc.patrol.ran3",), [])])
+    trooper("corporal", "A corporal", None, [((13, 6), (), ["inc.patrol.ran1"]), ((19, 10), ("inc.patrol.ran1",), [])])
+    trooper("gruff", "A tall trooper", None, [((15, 9), (), ["inc.patrol.ran2"]), ((20, 11), ("inc.patrol.ran2",), [])])
     # their lanterns show up best in the dusk; back to daylight whenever Lee isn't there
     dusk, dawn = iff({"eq": {"light": "day"}}, [sett(**{"light": "dusk", f"{F}.day": True})]), iff({"flag": f"{F}.day"}, [sett(**{"light": "day", f"{F}.day": False})])
     for f in C.actors:  # Lee's friends have the evening off
@@ -44,11 +44,12 @@ def patrol(I, base, end, keep, send):
         run("log2")])]
     S[f"{F}.log2"] = [mood("tension"), choose("What does Lee do?", opt("Rattle the fishing net", [sfx("clank"), a("There goes that net again."), c("Leave it."), q("They've stopped listening to the net. What are they waiting for?"), run("log2")]),
                opt("Throw a stone in the sea", [sfx("splash"), c("Was that a boat?"), a("That was a plop, Corporal. Boats creak."), q("Nearly! They both looked up."), run("log2")]),
-               opt("Throw a stone on to the jetty", [sfx("knock"), c("The jetty! He's after a boat! RUN!"), walk("corporal", (13, 6), (14, 8), (19, 10)), sett(**{f"{F}.jetty": True}), q("They've all gone. The tunnel's dark. Come on!")]), leave, opt("Wait, and think", []))]
-    I.person("perrin-log", COVE, 11, 9, "Perrin", [run("log")], here(f"{F}.2", no=[f"{F}.over"]), "inc-perrin-grey"); I.person("perrin-door", COVE, 13, 5, "Perrin", [q("We're through. I've never liked a crab so much.")], here(f"{F}.over"), "inc-perrin-grey")  # by the tunnel, until they go up
+               opt("Throw a stone on to the jetty", [sfx("knock"), c("The jetty! He's after a boat! RUN!"), walk("corporal", (13, 6), (14, 8), (19, 10)), sett(**{f"{F}.ran1": True}), walk("gruff", (15, 9), (18, 9), (20, 11)), sett(**{f"{F}.ran2": True}), walk("tired-off", (16, 10), (18, 9), (21, 10)), sett(**{f"{F}.ran3": True, f"{F}.jetty": True}), q("They've all gone. The tunnel's dark. Come on!")]), leave, opt("Wait, and think", []))]
+    I.person("perrin-log", COVE, 11, 9, "Perrin", [run("log")], here(f"{F}.2", no=[f"{F}.over"]), "inc-perrin-grey"); [I.person(f"perrin-door{k}", COVE, x, y, "Perrin", [q("We're through. I've never liked a crab so much.")], here(f"{F}.over", *on_, no=no_), "inc-perrin-grey") for k, x, y, on_, no_ in (("", 13, 5, [], [f"{F}.left"]), ("2", 11, 6, [f"{F}.left"], []))]  # by the tunnel, until they go up
     z = lambda area, when, do: G["zones"].append({"map": COVE, "area": area, "when": when, "do": do})
     z([9, 9, 12, 10], on(f"{F}.sea", no=[f"{F}.2", f"{F}.away"]), [walk("perrin", (5, 8), (6, 9), (8, 9), (9, 11), (11, 11), (11, 9)), sett(**{f"{F}.2": True, F: 2}), q("Made it. Get down! There are two more of them, by the tunnel."), run("log")])
-    z([12, 5, 13, 6], on(f"{F}.2", f"{F}.jetty", no=[f"{F}.away"]), [walk("perrin-log", (11, 9), (9, 9), (9, 7), (12, 7), (13, 6), (13, 5)), sett(**{f"{F}.over": True}), b("It was a crab, Corporal."), c("Back to the ship. Nobody mentions the crab."), q("We're through. I've never liked a crab so much."), sett(**{F: False}), dawn, {"regroup": True}, iff({"eq": {f"{F}.plan": "stay"}}, keep, send)])
+    for x, path in ((12, ((12, 7), (13, 6), (13, 5))), (13, ((10, 7), (11, 6)))):  # he comes up on the side where Lee isn't
+        z([x, 5, x, 6], on(f"{F}.2", f"{F}.jetty", no=[f"{F}.away"]), [walk("perrin-log", (11, 9), (9, 9), (9, 7), *path), sett(**{f"{F}.over": True, f"{F}.left": x == 13}), {"look": {"x": 19, "y": 9, "stay": True}}, b("It was a crab, Corporal."), c("Back to the ship. Nobody mentions the crab."), {"look": {"x": 12, "y": 6, "secs": .7}}, q("We're through. I've never liked a crab so much."), sett(**{F: False}), dawn, {"regroup": True}, iff({"eq": {f"{F}.plan": "stay"}}, keep, send)])
     z([4, 4, 22, 14], on(f"{F}.away"), [sett(**{f"{F}.away": False}), dusk, *back])
     I.favours["inc-perrin"]["steps"].append("Get Perrin from the rocks to the log, and from the log to the tunnel. Keep out of the lantern light, and listen to what the troopers say.")
     creep = [fade("Lee creeps back round the edge of the cove, keeping low."), sett(**{f"{F}.away": False}), dusk, {"follow": ["ash"]}, *back]
@@ -139,5 +140,5 @@ def sides(I):
     I.person("side2", LH, 14, 6, "Another sign", [G["n"]("BANG TWICE FOR THE MAYOR. Underneath, somebody has been banging.")], here(atLeast={T: 2}), "inc-bang"); I.person("side3", LH, 17, 8, "A chalk line", [G["n"]("A chalk line. One end says SPOONS and the other says SPEECHES. Something has been pecking at the middle.")], here(atLeast={T: 3}), "inc-chalk")
 
 
-FOLK = {"inc-trooper": dict(of="scout"), "inc-gilda": dict(of="tidewhistler2", hue=-18), "inc-peck": dict(of="rc-tock", new=True, light=.8, hair="6a5040", wear=[("felt", "4a5a6a"), ("moustache", "5a4436")]), "inc-chalk": dict(made="chalkline", h=1.8), "inc-pillow": dict(made="pillowsign", h=1.5), "inc-bang": dict(made="bangsign", h=1.4)}
+FOLK = {"inc-trooper": dict(of="scout"), "inc-gilda": dict(of="tidewhistler2", hue=-18), "inc-peck": dict(of="tidewhistler1", hue=12, tint="5a7a9a"), "inc-chalk": dict(made="chalkline", h=1.8), "inc-pillow": dict(made="pillowsign", h=1.5), "inc-bang": dict(made="bangsign", h=1.4)}
 ALL = {"perrin": patrol, "larder": larder, "escape": coax, "spoon": sides}
