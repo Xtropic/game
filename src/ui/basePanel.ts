@@ -434,7 +434,7 @@ export class BasePanel {
       out.push({ label: `On guard: ${now ? this.name(now) : "nobody"}`, note: "A friend on guard leads the defence. They stop working at the lighthouse while they guard.", do: (dir) => {
         const k = list.indexOf(now), next = list[(k + (dir < 0 ? list.length - 1 : 1)) % list.length];
         if (next) f[`kd.garrison.${r.id}`] = next; else delete f[`kd.garrison.${r.id}`];
-        this.msg = next ? `${this.name(next)} guards ${r.name}.` : `Nobody guards ${r.name} now.`; sfx.bump(); } });
+        this.msg = next ? `${this.name(next)} guards ${r.name.replace(/^The /, "the ")}.` : `Nobody guards ${r.name.replace(/^The /, "the ")} now.`; sfx.bump(); } });
       if (m && m.to === r.id && this.host.lead) out.push({ label: "Lead the defence yourself", note: "Fight the battle now, with every company you have.", do: () => {
         const lead = this.host.lead!; this.close(); lead(r.id, false, (won) => { this.host.game.flags["kd.lastNews"] = siegeFought(this.host.game.flags, m, won, this.host.game); }, () => {}); } });
     }

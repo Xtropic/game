@@ -990,7 +990,7 @@ function councilCall(s: BattleState, u: Unit, k: string, t: Unit, rng: Rng, ev: 
     case "council.clatter": t.stunned = true; ev.push({ t: "stun", by: u.id, target: t.id }); s.log.push(`Clatter jingles a warning: ${t.name}'s plan is spoiled and it loses its move.`); break;
     case "council.mayor": for (const f of foes) addState(f, "wobbly", ev); s.log.push("The Mayor makes a VERY long speech. Every foe is yawning and Wobbly."); break;
     case "council.snooze": s.partnerUsed = false; s.bond = Math.min(100, s.bond + 40); s.log.push("Snooze throws Charlee a biscuit from the stores. His move is ready again, and his call fills up."); break;
-    case "council.root": for (const f of foes) addState(f, "sticky", ev); s.log.push("The Rootwarden's roots creep up every foe's boots. They're all Sticky."); break;
+    case "council.root": for (const f of foes) addState(f, "sticky", ev); s.log.push("The Root Warden's roots creep up every foe's boots. They're all Sticky."); break;
   }
 }
 

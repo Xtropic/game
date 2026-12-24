@@ -88,7 +88,7 @@ export class Game {
    */
   setZoom(z: number, edges = 0): void {
     const host = this.host; if (!host) return;
-    z = Math.max(1, z);
+    z = Math.max(0.75, z);
     const key = `${z}:${edges}:${innerWidth}x${innerHeight}`; if (key === this.zoomKey) return; this.zoomKey = key; device.zoom = z;
     Object.assign(host.style, z === 1 && !edges ? { width: "", height: "", right: "", bottom: "", transform: "", transformOrigin: "" }
       : { width: `${innerWidth * (1 - edges / 50) / z}px`, height: `${innerHeight * (1 - edges / 50) / z}px`, right: "auto", bottom: "auto", transform: `translate(${innerWidth * edges / 100}px, ${innerHeight * edges / 100}px) scale(${z})`, transformOrigin: "0 0" });

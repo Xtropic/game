@@ -109764,6 +109764,26 @@
    "map": "gl-cloudspire",
    "at": [
     16,
+    8
+   ],
+   "when": {
+    "stage": "g27"
+   },
+   "do": [
+    {
+     "goto": {
+      "map": "gl-arena",
+      "x": 10,
+      "y": 14,
+      "facing": "up"
+     }
+    }
+   ]
+  },
+  {
+   "map": "gl-cloudspire",
+   "at": [
+    16,
     23
    ],
    "do": [

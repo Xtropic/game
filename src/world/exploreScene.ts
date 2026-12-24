@@ -507,7 +507,7 @@ export class ExploreScene implements Scene, StoryHost {
     this.objective.text = this.objectiveFor(stage);
     if (this.rungFor !== null && this.rungFor !== stage && this.objective.text) sfx.quest(); // a goal done, and a new one on the screen
     this.rungFor = stage;
-    const aim = aimNow(this.map.file, this.where()); this.goal = aim ? aim.at ?? null : goalFor(this.story, this.where()); // an adventure place says what to try next
+    const aim = aimNow(this.map.file, this.where()); this.goal = aim ? aim.at ?? null : this.patrol ? null : goalFor(this.story, this.where()); // an adventure place says what to try next
     this.chapter.text = this.flags.rank && this.flags.hero !== "corran" ? String(this.flags.rank) : "";
     if (this.game.width) this.chapter.x = this.game.width - this.chapter.width - this.edge.x - 8;
     this.atmos.setLight(String(this.flags.light ?? "day")); this.painted?.setGrey(greyPlace(this.map.file.id, this.flags));
@@ -666,9 +666,12 @@ export class ExploreScene implements Scene, StoryHost {
 
   snapshot(): ExploreState { return { map: this.map.file.id, x: this.player.x, y: this.player.y, facing: this.player.facing }; }
 
+  /** The Armada's patrol is searching the lighthouse cove (hqchallenges.py): that comes before the story's own goal, and is still said after a reload. */
+  private get patrol(): boolean { return !!this.flags["inc.patrol"] && this.map.file.id === "gl-hq-cove"; }
   /** The goal line for a stage. "<stage>?<flag>" (first set flag wins) and "<stage>@<map>" refine the plain one. */
   private objectiveFor(stage: string): string {
     const aim = aimNow(this.map.file, this.where()); if (aim) return aim.text.replace("{confirm}", keyFor("confirm")); // an adventure place says what to try next
+    if (this.patrol) return "Keep out of the lantern light. Get Perrin to the tunnel.";
     const o = this.story.objectives;
     for (const k of Object.keys(o)) if (k.startsWith(stage + "?") && this.flags[k.slice(stage.length + 1)]) return o[k];
     return o[`${stage}@${this.map.file.id}`] ?? o[stage] ?? "";
@@ -1401,7 +1404,7 @@ export class ExploreScene implements Scene, StoryHost {
   private rest(where: string): void {
     const h = this.health(), hurt = Object.keys(h).length; if (!hurt) return;
     const id = this.map?.file.id ?? "";
-    if (GODLEE || FREE_REST.has(id) || id.startsWith("thornwick")) { this.setHealth({}); if (GODLEE && this.flags.stage === "g72") return; /* carried into the lamp room in the middle of the raid: better, but nobody has a cosy rest */ this.toast(GODLEE ? `A good rest in ${where}. Charlee curls up on Lee's feet. Everyone feels better.` : `The party rests in ${where}. Wounds are cleaned and bound.`); sfx.heal(); return; }
+    if (GODLEE || FREE_REST.has(id) || id.startsWith("thornwick")) { this.setHealth({}); if (GODLEE && this.flags.stage === "g72") return; /* carried into the lamp room in the middle of the raid: better, but nobody has a cosy rest */ this.toast(GODLEE ? `A good rest in ${where.replace(/^The /, "the ")}. Charlee curls up on Lee's feet. Everyone feels better.` : `The party rests in ${where}. Wounds are cleaned and bound.`); sfx.heal(); return; }
     const cost = INN_COST * hurt;
     if (this.game.coin >= cost) { this.game.coin -= cost; this.setHealth({}); this.toast(`Beds and a surgeon in ${where}: ${cost} coin. Wounds are cleaned and bound.`); sfx.heal(); return; }
     this.setHealth(Object.fromEntries(Object.entries(h).filter(([, v]) => v < BARN_REST).map(([k]) => [k, BARN_REST])));

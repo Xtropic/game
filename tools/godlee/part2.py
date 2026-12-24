@@ -539,6 +539,7 @@ def add(G):
         {"map": FY, "at": [15, 5], "do": [run("ferryLand")]},
         {"map": CS, "at": [8, 11], "do": [goto(TS, 5, 6, "up")]},
         {"map": TS, "at": [5, 7], "do": [goto(CS, 8, 12, "down")]},
+        {"map": CS, "at": [16, 8], "when": {"stage": "g27"}, "do": [goto(AR, 10, 14, "up")]},  # on the day of the Clash the gates stand open: he walks in, as through any other door
         {"map": CS, "at": [16, 23], "do": [n("The lift only goes down. Lee's not going down. Not yet.")]},
         {"map": CS, "at": [3, 21], "when": {"stage": ["g22", "g23", "g24", "g25", "g26", "g27", "g29", *(f"g{i}" for i in (*range(30, 70), *range(100, 108), 110))]}, "do": [goto(TR, 1, 6, "right")]},
         {"map": CS, "at": [3, 21], "when": {"stage": "g21"}, "do": [n("A trail drops away down the mountain. Tea shop first.")]},

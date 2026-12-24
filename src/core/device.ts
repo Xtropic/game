@@ -19,8 +19,8 @@ class Device {
   readonly tv = typeof navigator !== "undefined" && /Xbox|SMART-TV|SmartTV|Tizen|Web0S|WebOS|AFT[A-Z]|CrKey/i.test(navigator.userAgent) || (typeof location !== "undefined" && location.search.includes("tv"));
   /** How much bigger everything is drawn than one CSS pixel (screen size setting; 1 = as is). Set by main at boot. */
   zoom = 1;
-  /** What "Auto" screen size means here: on a TV, scale so the game lays out as if the screen were about 720 tall. */
-  autoZoom(h = typeof innerHeight === "number" ? innerHeight : 720): number { return this.tv ? Math.max(1, Math.min(2.5, Math.round((h / 720) * 4) / 4)) : 1; }
+  /** What "Auto" screen size means here: on a TV, scale so the game lays out as if the screen were about 720 tall. An Xbox can call its screen 960 x 540, too short for the menus, so there it draws smaller (and just as sharp). */
+  autoZoom(h = typeof innerHeight === "number" ? innerHeight : 720): number { return this.tv ? Math.max(0.75, Math.min(2.5, Math.round((h / 720) * 4) / 4)) : 1; }
 
   attach(target: Window): void {
     target.addEventListener("pointerdown", (e) => this.set(e.pointerType === "touch" || e.pointerType === "pen"), true);

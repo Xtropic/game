@@ -738,47 +738,47 @@
  },
  "council.nan": {
   "name": "Nan Tilly",
-  "note": "Council call (one a fight). Fills Lee's Light by half (or readies his finisher)",
+  "note": "Council call (once a fight). Fills Lee's Light by half (or readies his finisher)",
   "kind": "council",
   "ally": true
  },
  "council.panic": {
   "name": "Dr Panic",
-  "note": "Council call (one a fight). Her tonic: everyone gets back about a third of their health",
+  "note": "Council call (once a fight). Her tonic: everyone gets back about a third of their health",
   "kind": "council",
   "ally": true
  },
  "council.brakk": {
   "name": "Brakk",
-  "note": "Council call (one a fight). Brakk charges in: one huge hit on one foe",
+  "note": "Council call (once a fight). Brakk charges in: one huge hit on one foe",
   "kind": "council"
  },
  "council.marisol": {
   "name": "Captain Ami",
-  "note": "Council call (one a fight). Ship's cannon: hits every foe and leaves them all Wet",
+  "note": "Council call (once a fight). Ship's cannon: hits every foe and leaves them all Wet",
   "kind": "council",
   "ally": true
  },
  "council.clatter": {
   "name": "Clatter",
-  "note": "Council call (one a fight). The spymaster spoils one foe's plan: it loses its move",
+  "note": "Council call (once a fight). The spymaster spoils one foe's plan: it loses its move",
   "kind": "council"
  },
  "council.mayor": {
   "name": "The Mayor",
-  "note": "Council call (one a fight). A VERY long speech: every foe goes Wobbly",
+  "note": "Council call (once a fight). A VERY long speech: every foe goes Wobbly",
   "kind": "council",
   "ally": true
  },
  "council.snooze": {
   "name": "Snooze",
-  "note": "Council call (one a fight). A biscuit for Charlee: his move is ready again and his call fills up",
+  "note": "Council call (once a fight). A biscuit for Charlee: his move is ready again and his call fills up",
   "kind": "council",
   "ally": true
  },
  "council.root": {
-  "name": "The Rootwarden",
-  "note": "Council call (one a fight). Roots grip every foe: they all go Sticky",
+  "name": "The Root Warden",
+  "note": "Council call (once a fight). Roots grip every foe: they all go Sticky",
   "kind": "council",
   "ally": true
  },
