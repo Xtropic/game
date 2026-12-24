@@ -144,7 +144,7 @@ def lamplight(im, d, k, size="3.3"):  # what a lantern lights up on the sand: si
 def pillowsign(im, d, k, _="1"):  # a pillowcase on a broom, with a spoon painted on it
     shade(im, (.7 * k, .1 * k, .8 * k, 1.58 * k), (170, 122, 74), lambda m: m.rectangle((.71 * k, .1 * k, .79 * k, 1.57 * k), fill=255), .7, 1.2, 4)
     shade(im, (.08 * k, .14 * k, 1.42 * k, 1.0 * k), (244, 244, 250), lambda m: m.polygon([(.1 * k, .18 * k), (.75 * k, .14 * k), (1.4 * k, .2 * k), (1.36 * k, .96 * k), (.8 * k, .9 * k), (.14 * k, .99 * k)], fill=255), .85, 1.05, 5)
-    d.ellipse((.28 * k, .36 * k, .58 * k, .76 * k), fill=(196, 48, 60)); d.rounded_rectangle((.52 * k, .51 * k, 1.2 * k, .61 * k), 10, fill=(196, 48, 60)); d.ellipse((.35 * k, .43 * k, .48 * k, .62 * k), fill=(232, 120, 124))
+    d.ellipse((.18 * k, .38 * k, .66 * k, .74 * k), fill=(120, 128, 140)); d.polygon([(.6 * k, .53 * k), (1.12 * k, .49 * k), (1.12 * k, .63 * k), (.6 * k, .59 * k)], fill=(120, 128, 140)); d.ellipse((1.02 * k, .48 * k, 1.3 * k, .64 * k), fill=(120, 128, 140)); d.ellipse((.25 * k, .44 * k, .57 * k, .66 * k), fill=(206, 212, 220))
 
 
 @thing(1.4, 1.4)
