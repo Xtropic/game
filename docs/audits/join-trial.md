@@ -1,9 +1,10 @@
 # Join rehearsal: do the four branches make one game?
 
-24 December 2026. **Yes. They join cleanly, and the joined game passes its tests.** The code to take is `01c8b01f`, now the head of `mac/godlee`: the join
-(`d6fbc91e`) and one commit of story fixes made on the Mac. Later commits on this branch only change this report.
+24 December 2026. **Yes. They join cleanly, and the joined game passes its tests.** The code to take is `eda6f935`, now the head of `mac/godlee`: the join
+(`d6fbc91e`) and three commits of auditors' fixes made on the Mac: `01c8b01f`, `569b9f8f` and `eda6f935`. Later commits on this branch only change this report.
 
-**Finished.** Every test in the list has been run on the join, and nothing is failing. Both routes through the whole story pass on `01c8b01f`.
+**State at 06:40.** Everything passes up to `569b9f8f`, and nothing is failing. `eda6f935` landed at 06:19: it joins and builds cleanly and passes the pack check, but its tests are still running, here and on GitHub.
+Both routes through the whole story last passed on `01c8b01f`.
 
 ## Where the join starts
 
@@ -14,7 +15,7 @@ jobs passed). **The join starts at the next commit, `235dd03f`.** To take the sy
 
 | Branch | Commit |
 |---|---|
-| `mac/godlee` | `93a13a5a` (the new title; includes `132e2c08`), then `01c8b01f` on top of the join |
+| `mac/godlee` | `93a13a5a` (the new title; includes `132e2c08`), then `01c8b01f`, `569b9f8f` and `eda6f935` on top of the join |
 | `cloud/playthroughs` | `27215ed1` |
 | `cloud/final-places` | `b2594d4a` |
 | `claude/kind-volta-dtjl93` (systems) | `48cf4957` |
@@ -36,12 +37,14 @@ No picture was made separately on two branches. No army sources changed in the j
 
 Types check. The pack check (`node tools/pack.mjs --check`) passes on a `PACK_TEXT=1` build and on the normal build: 68 files.
 Eight old saves open: g5, g9 and g20 were really played on an older build; g40, g57, g64, g70 and g110 were made from a filled-in save.
-Unit tests: 665 and 117 pass on `01c8b01f`, and the old saves open there.
+Unit tests: 665 and 117 pass on `569b9f8f`, and the old saves open there.
 
-**GitHub ran every test on `d6fbc91e` and all 57 jobs passed** (run 51488688584; the maps job only runs on `mac/godlee`). `01c8b01f` hasn't had a GitHub run.
+**GitHub ran every test on `d6fbc91e` and all 57 jobs passed** (run 51488688584; the maps job only runs on `mac/godlee`). On `569b9f8f` 53 passed,
+none failed, and 5 were stopped when `eda6f935` replaced it. The run on `eda6f935` (51526840168) had just started when this was written.
 
 The table is my own runs, the latest of each; the build column is the commit tested. `ce9dd8cb` came before the lighthouse's last changes, `63dda484`
-before the two fixes above, and `d6fbc91e` before the Mac's story fixes. On `63dda484` two things failed, both from the clashes above and both passing
+before the two fixes above, `d6fbc91e` before the Mac's fixes, and
+`569b9f8f` before the last of them. On `63dda484` two things failed, both from the clashes above and both passing
 since: one unit test (Farrokh and Elsie) and the hard road (Grimma's spot).
 
 | Test | Result | Build |
@@ -50,7 +53,7 @@ since: one unit test (Farrokh and Elsie) and the hard road (Grimma's spot).
 | army | pass, 5 checks | `ce9dd8cb` |
 | travel | pass, 12 checks | `ce9dd8cb` |
 | tutorials | pass, 37 checks | `ce9dd8cb` |
-| lighthouse | pass, 9 checks | `01c8b01f` |
+| lighthouse | pass, 9 checks | `569b9f8f` |
 | league | pass, 8 checks | `63dda484` |
 | critters | pass, 4 checks | `ce9dd8cb` |
 | battlefields | pass, 1 checks | `ce9dd8cb` |
@@ -63,8 +66,8 @@ since: one unit test (Farrokh and Elsie) and the hard road (Grimma's spot).
 | adventure-muddlewood | pass, 52 checks | `ce9dd8cb` |
 | adventure-morning | pass, 27 checks | `ce9dd8cb` |
 | godlee | pass, 14 checks | `ce9dd8cb` |
-| godlee2 | pass, 16 checks | `ce9dd8cb` |
-| godlee3 | pass, 14 checks | `63dda484` |
+| godlee2 | pass, 16 checks | `569b9f8f` |
+| godlee3 | pass, 14 checks | `569b9f8f` |
 | godlee4 | pass, 5 checks | `63dda484` |
 | godlee5 | pass, 8 checks | `63dda484` |
 | godlee6 | pass, 9 checks | `63dda484` |
@@ -76,19 +79,19 @@ since: one unit test (Farrokh and Elsie) and the hard road (Grimma's spot).
 | godlee-whole-hard | pass, 98 checks | `01c8b01f` |
 | clanghammer | pass, 63 checks | `63dda484` |
 | clanghammer2 | pass, 40 checks | `63dda484` |
-| city-cloudspire | pass, 35 checks | `63dda484` |
+| city-cloudspire | pass, 35 checks | `569b9f8f` |
 | city-sunmarch | pass, 86 checks | `63dda484` |
 | towns | pass, 124 checks | `63dda484` |
 | town | pass, 86 checks | `63dda484` |
 | league-loss | pass, 4 checks | `63dda484` |
-| xbox | pass, 39 checks | `63dda484` |
+| xbox | pass, 39 checks | `569b9f8f` |
 | long | pass, 5 checks | `d6fbc91e` |
 | city-cloudspire2 | pass, 34 checks | `d6fbc91e` |
 | grey | pass, 2 checks | `d6fbc91e` |
 | sound | pass, 8 checks | `d6fbc91e` |
 | sound-game | pass, 22 checks | `d6fbc91e` |
 | difficulty | pass, 7 checks | `d6fbc91e` |
-| rooms | pass, 170 checks | `d6fbc91e` |
+| rooms | pass, 170 checks | `569b9f8f` |
 | rooms2 | pass, 86 checks | `d6fbc91e` |
 | minis | pass, 8 checks | `d6fbc91e` |
 | strike | ran to the end (records a scene, checks nothing) | `d6fbc91e` |
@@ -102,8 +105,8 @@ since: one unit test (Farrokh and Elsie) and the hard road (Grimma's spot).
 | moments-endings | pass, 3 checks | `01c8b01f` |
 | moments-games | pass, 6 checks | `01c8b01f` |
 | moments-games2 | pass, 3 checks | `01c8b01f` |
-| hqrooms | pass, 63 checks | `01c8b01f` |
-| hqincidents | pass, 322 checks | `01c8b01f` |
+| hqrooms | pass, 63 checks | `569b9f8f` |
+| hqincidents | pass, 322 checks | `569b9f8f` |
 | critter-keeps | pass, 10 checks | `d6fbc91e` |
 
 ## Auditors
@@ -113,11 +116,11 @@ Both were new to the work, and both played earlier joins, before the lighthouse'
 - **Story auditor, `2a9495aa`: ONE GAME.** 0 Blockers, 2 Majors, 7 Minors.
 - **General auditor, `7edd4c20`: SHIP.** 0 Blockers, 3 Majors, 7 Minors, all in the lighthouse incidents.
 
-No auditor of mine has played `d6fbc91e` or `01c8b01f`. The handover session set two going on `d6fbc91e`; `01c8b01f` is its answer to the story one.
+No auditor of mine has played `d6fbc91e` or anything later. The handover session ran its own from `d6fbc91e` on, and the Mac's three commits are its answers to them.
 
 ## The eight lighthouse points
 
-Checked in the code of `d6fbc91e` (and `01c8b01f` undoes none of them), and in the lighthouse's own test where it covers them. **Seven are fixed and one is partly fixed.**
+Checked in the code of `d6fbc91e` (and nothing later undoes them), and in the lighthouse's own test where it covers them. **Seven are fixed and one is partly fixed.**
 
 1. **Captain Ami takes Lee back:** fixed. Talking to her on the jetty now gives the way home; the test does it.
 2. **The flower-pot newt:** fixed. It runs to where Lee can see it, and sits by Marnie once caught.
@@ -138,11 +141,11 @@ Checked in the code of `d6fbc91e` (and `01c8b01f` undoes none of them), and in t
 ## Spoken lines, against `mac/godlee` `93a13a5a`
 
 Counted from the finished script. `(lighthouse)`, `(places)` and `(playthroughs)` say which branch a line came from;
-`(mac)` is a line `01c8b01f` changed. The 19 to record are the same in `d6fbc91e` and `01c8b01f`.
+`(mac)` is a line changed on the Mac after the join. The 19 to record are the same in `d6fbc91e` and `eda6f935`.
 
 | Who | New or changed | To record |
 |---|---|---|
-| Narrator | 79 (72 from the lighthouse, whose limit is 125, and 2 of its lines reworded by `01c8b01f`) | 18 |
+| Narrator | 80 (72 from the lighthouse, whose limit is 125, and 3 changed or added on the Mac after the join) | 18 |
 | Family (Lee) | 1 | 1 |
 | Captain Ami | 0 | 0 |
 | Everybody else (read, never recorded) | 231 | 0 |
@@ -179,7 +182,7 @@ Counted from the finished script. `(lighthouse)`, `(places)` and `(playthroughs)
 - By the fire, an old herder is singing. Two notes come out of him at once: a low drone, and a high whistle above it, like a flute.
 - Throat singing! He's shaping his throat and mouth so one of the hidden high notes inside his voice gets loud enough to hear on its own.
 
-### All new or changed narrator lines (79)
+### All new or changed narrator lines (80)
 
 - (lighthouse) SHUT, says a notice on the stores. THE QUARTERMASTER IS BUSY EATING CHEESE, APPARENTLY. ASK HER YOURSELF, IF YOU DARE.
 - (places) The tiny crab climbs onto Lee's boot, and holds on tight.
@@ -242,6 +245,7 @@ Counted from the finished script. `(lighthouse)`, `(places)` and `(playthroughs)
 - (lighthouse) THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN.
 - (lighthouse) SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN.
 - (lighthouse) TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN.
+- (mac) The arena gates are chained. A poster says: THE GRAND CLASH. SEE YOU NEXT YEAR.
 - (places) By the fire, a herder is singing. Two notes come out of her at once: a low drone, and a high whistle above it, like a flute.
 - (lighthouse) The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door.
 - (lighthouse) Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove.
