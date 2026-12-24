@@ -34,7 +34,8 @@ class Incidents:
     def begin(I, id, name, steps, scene, needs=(), late=True, where="The old lighthouse", block=()):
         """scene: what happens as it starts. steps: what the notebook says to do. needs: flags that must be on."""
         sett = I.G["sett"]; I.favours[f"inc-{id}"] = dict(name=name, where=where, steps=steps, city=True)
-        I.all.append((id, needs, late, block, [sett(**{f"quest.inc-{id}.1": True, "inc.on": True, "inc.note": False, f"quest.inc-{id}-note.1": False}), I.G["iff"]({"not": "hq.dock1"}, [sett(**{"inc.lift": True})]), I.G["iff"]({"sameStage": "inc.last"}, [{"mark": "inc.last2"}]), {"mark": "inc.last"}, *scene]))
+        I.G["S"][f"inc.{id}.start"] = scene  # a script of its own: those are what the narrator reads aloud (voices.py)
+        I.all.append((id, needs, late, block, [sett(**{f"quest.inc-{id}.1": True, "inc.on": True, "inc.note": False, f"quest.inc-{id}-note.1": False}), I.G["iff"]({"not": "hq.dock1"}, [sett(**{"inc.lift": True})]), I.G["iff"]({"sameStage": "inc.last"}, [{"mark": "inc.last2"}]), {"mark": "inc.last"}, {"run": f"inc.{id}.start"}]))
     def end(I, id, chose): return [I.G["sett"](**{f"inc.{id}": chose, f"inc.{id}.{chose}": True, f"quest.inc-{id}.end": True, "inc.on": False}), {"mark": f"inc.{id}.at"}, I.G["iff"]({"not": "inc.lift.from"}, [I.G["sett"](**{"inc.lift": False, "quest.inc-lift2.1": False})]), I.G["iff"]({"stage": WINDOW}, [I.G["sett"](**{f"inc.{id}.before": True})])]
     def finish(I):
         for a in I.C.actors: assert not a["id"].startswith("inc-") or a["look"] == "glint" or a["look"] in FOLK, (a["id"], a["look"])

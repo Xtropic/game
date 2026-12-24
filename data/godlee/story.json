@@ -134461,24 +134461,7 @@
                    "mark": "inc.last"
                   },
                   {
-                   "sfx": "hop"
-                  },
-                  {
-                   "look": {
-                    "x": 6,
-                    "y": 13
-                   }
-                  },
-                  {
-                   "say": "",
-                   "text": "The kennel door is wide open. The kennel door is never open."
-                  },
-                  {
-                   "say": "",
-                   "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                  },
-                  {
-                   "toast": "The critters are out! Marnie is outside the kennel."
+                   "run": "inc.escape.start"
                   }
                  ],
                  "else": [
@@ -134527,17 +134510,7 @@
                      "mark": "inc.last"
                     },
                     {
-                     "say": "",
-                     "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                    },
-                    {
-                     "look": {
-                      "x": 10,
-                      "y": 13
-                     }
-                    },
-                    {
-                     "toast": "Miss Pettifer, by the stores, would like a word."
+                     "run": "inc.larder.start"
                     }
                    ],
                    "else": [
@@ -134589,20 +134562,7 @@
                        "mark": "inc.last"
                       },
                       {
-                       "sfx": "clank"
-                      },
-                      {
-                       "look": {
-                        "x": 16,
-                        "y": 8
-                       }
-                      },
-                      {
-                       "say": "",
-                       "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                      },
-                      {
-                       "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                       "run": "inc.spoon.start"
                       }
                      ],
                      "else": [
@@ -134650,24 +134610,7 @@
                          "mark": "inc.last"
                         },
                         {
-                         "sfx": "hop"
-                        },
-                        {
-                         "look": {
-                          "x": 6,
-                          "y": 13
-                         }
-                        },
-                        {
-                         "say": "",
-                         "text": "The kennel door is wide open. The kennel door is never open."
-                        },
-                        {
-                         "say": "",
-                         "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                        },
-                        {
-                         "toast": "The critters are out! Marnie is outside the kennel."
+                         "run": "inc.escape.start"
                         }
                        ],
                        "else": [
@@ -134715,17 +134658,7 @@
                            "mark": "inc.last"
                           },
                           {
-                           "say": "",
-                           "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                          },
-                          {
-                           "look": {
-                            "x": 10,
-                            "y": 13
-                           }
-                          },
-                          {
-                           "toast": "Miss Pettifer, by the stores, would like a word."
+                           "run": "inc.larder.start"
                           }
                          ],
                          "else": [
@@ -134776,20 +134709,7 @@
                              "mark": "inc.last"
                             },
                             {
-                             "sfx": "clank"
-                            },
-                            {
-                             "look": {
-                              "x": 16,
-                              "y": 8
-                             }
-                            },
-                            {
-                             "say": "",
-                             "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                            },
-                            {
-                             "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                             "run": "inc.spoon.start"
                             }
                            ],
                            "else": []
@@ -134926,27 +134846,7 @@
                    "mark": "inc.last"
                   },
                   {
-                   "mood": "tension"
-                  },
-                  {
-                   "sfx": "wind"
-                  },
-                  {
-                   "say": "",
-                   "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
-                  },
-                  {
-                   "look": {
-                    "x": 6,
-                    "y": 7
-                   }
-                  },
-                  {
-                   "say": "",
-                   "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
-                  },
-                  {
-                   "toast": "Go down the trapdoor in the lamp room, to the cove."
+                   "run": "inc.perrin.start"
                   }
                  ],
                  "else": [
@@ -134995,24 +134895,7 @@
                      "mark": "inc.last"
                     },
                     {
-                     "sfx": "hop"
-                    },
-                    {
-                     "look": {
-                      "x": 6,
-                      "y": 13
-                     }
-                    },
-                    {
-                     "say": "",
-                     "text": "The kennel door is wide open. The kennel door is never open."
-                    },
-                    {
-                     "say": "",
-                     "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                    },
-                    {
-                     "toast": "The critters are out! Marnie is outside the kennel."
+                     "run": "inc.escape.start"
                     }
                    ],
                    "else": [
@@ -135061,17 +134944,7 @@
                        "mark": "inc.last"
                       },
                       {
-                       "say": "",
-                       "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                      },
-                      {
-                       "look": {
-                        "x": 10,
-                        "y": 13
-                       }
-                      },
-                      {
-                       "toast": "Miss Pettifer, by the stores, would like a word."
+                       "run": "inc.larder.start"
                       }
                      ],
                      "else": [
@@ -135123,20 +134996,7 @@
                          "mark": "inc.last"
                         },
                         {
-                         "sfx": "clank"
-                        },
-                        {
-                         "look": {
-                          "x": 16,
-                          "y": 8
-                         }
-                        },
-                        {
-                         "say": "",
-                         "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                        },
-                        {
-                         "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                         "run": "inc.spoon.start"
                         }
                        ],
                        "else": [
@@ -135184,27 +135044,7 @@
                            "mark": "inc.last"
                           },
                           {
-                           "mood": "tension"
-                          },
-                          {
-                           "sfx": "wind"
-                          },
-                          {
-                           "say": "",
-                           "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
-                          },
-                          {
-                           "look": {
-                            "x": 6,
-                            "y": 7
-                           }
-                          },
-                          {
-                           "say": "",
-                           "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
-                          },
-                          {
-                           "toast": "Go down the trapdoor in the lamp room, to the cove."
+                           "run": "inc.perrin.start"
                           }
                          ],
                          "else": [
@@ -135252,24 +135092,7 @@
                              "mark": "inc.last"
                             },
                             {
-                             "sfx": "hop"
-                            },
-                            {
-                             "look": {
-                              "x": 6,
-                              "y": 13
-                             }
-                            },
-                            {
-                             "say": "",
-                             "text": "The kennel door is wide open. The kennel door is never open."
-                            },
-                            {
-                             "say": "",
-                             "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                            },
-                            {
-                             "toast": "The critters are out! Marnie is outside the kennel."
+                             "run": "inc.escape.start"
                             }
                            ],
                            "else": [
@@ -135317,17 +135140,7 @@
                                "mark": "inc.last"
                               },
                               {
-                               "say": "",
-                               "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                              },
-                              {
-                               "look": {
-                                "x": 10,
-                                "y": 13
-                               }
-                              },
-                              {
-                               "toast": "Miss Pettifer, by the stores, would like a word."
+                               "run": "inc.larder.start"
                               }
                              ],
                              "else": [
@@ -135378,20 +135191,7 @@
                                  "mark": "inc.last"
                                 },
                                 {
-                                 "sfx": "clank"
-                                },
-                                {
-                                 "look": {
-                                  "x": 16,
-                                  "y": 8
-                                 }
-                                },
-                                {
-                                 "say": "",
-                                 "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                                },
-                                {
-                                 "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                                 "run": "inc.spoon.start"
                                 }
                                ],
                                "else": []
@@ -135562,27 +135362,7 @@
                    "mark": "inc.last"
                   },
                   {
-                   "mood": "tension"
-                  },
-                  {
-                   "sfx": "wind"
-                  },
-                  {
-                   "say": "",
-                   "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
-                  },
-                  {
-                   "look": {
-                    "x": 6,
-                    "y": 7
-                   }
-                  },
-                  {
-                   "say": "",
-                   "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
-                  },
-                  {
-                   "toast": "Go down the trapdoor in the lamp room, to the cove."
+                   "run": "inc.perrin.start"
                   }
                  ],
                  "else": [
@@ -135631,24 +135411,7 @@
                      "mark": "inc.last"
                     },
                     {
-                     "sfx": "hop"
-                    },
-                    {
-                     "look": {
-                      "x": 6,
-                      "y": 13
-                     }
-                    },
-                    {
-                     "say": "",
-                     "text": "The kennel door is wide open. The kennel door is never open."
-                    },
-                    {
-                     "say": "",
-                     "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                    },
-                    {
-                     "toast": "The critters are out! Marnie is outside the kennel."
+                     "run": "inc.escape.start"
                     }
                    ],
                    "else": [
@@ -135697,17 +135460,7 @@
                        "mark": "inc.last"
                       },
                       {
-                       "say": "",
-                       "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                      },
-                      {
-                       "look": {
-                        "x": 10,
-                        "y": 13
-                       }
-                      },
-                      {
-                       "toast": "Miss Pettifer, by the stores, would like a word."
+                       "run": "inc.larder.start"
                       }
                      ],
                      "else": [
@@ -135759,20 +135512,7 @@
                          "mark": "inc.last"
                         },
                         {
-                         "sfx": "clank"
-                        },
-                        {
-                         "look": {
-                          "x": 16,
-                          "y": 8
-                         }
-                        },
-                        {
-                         "say": "",
-                         "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                        },
-                        {
-                         "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                         "run": "inc.spoon.start"
                         }
                        ],
                        "else": [
@@ -135820,27 +135560,7 @@
                            "mark": "inc.last"
                           },
                           {
-                           "mood": "tension"
-                          },
-                          {
-                           "sfx": "wind"
-                          },
-                          {
-                           "say": "",
-                           "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
-                          },
-                          {
-                           "look": {
-                            "x": 6,
-                            "y": 7
-                           }
-                          },
-                          {
-                           "say": "",
-                           "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
-                          },
-                          {
-                           "toast": "Go down the trapdoor in the lamp room, to the cove."
+                           "run": "inc.perrin.start"
                           }
                          ],
                          "else": [
@@ -135888,24 +135608,7 @@
                              "mark": "inc.last"
                             },
                             {
-                             "sfx": "hop"
-                            },
-                            {
-                             "look": {
-                              "x": 6,
-                              "y": 13
-                             }
-                            },
-                            {
-                             "say": "",
-                             "text": "The kennel door is wide open. The kennel door is never open."
-                            },
-                            {
-                             "say": "",
-                             "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                            },
-                            {
-                             "toast": "The critters are out! Marnie is outside the kennel."
+                             "run": "inc.escape.start"
                             }
                            ],
                            "else": [
@@ -135953,17 +135656,7 @@
                                "mark": "inc.last"
                               },
                               {
-                               "say": "",
-                               "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                              },
-                              {
-                               "look": {
-                                "x": 10,
-                                "y": 13
-                               }
-                              },
-                              {
-                               "toast": "Miss Pettifer, by the stores, would like a word."
+                               "run": "inc.larder.start"
                               }
                              ],
                              "else": [
@@ -136014,20 +135707,7 @@
                                  "mark": "inc.last"
                                 },
                                 {
-                                 "sfx": "clank"
-                                },
-                                {
-                                 "look": {
-                                  "x": 16,
-                                  "y": 8
-                                 }
-                                },
-                                {
-                                 "say": "",
-                                 "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                                },
-                                {
-                                 "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                                 "run": "inc.spoon.start"
                                 }
                                ],
                                "else": []
@@ -136161,24 +135841,7 @@
                  "mark": "inc.last"
                 },
                 {
-                 "sfx": "hop"
-                },
-                {
-                 "look": {
-                  "x": 6,
-                  "y": 13
-                 }
-                },
-                {
-                 "say": "",
-                 "text": "The kennel door is wide open. The kennel door is never open."
-                },
-                {
-                 "say": "",
-                 "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                },
-                {
-                 "toast": "The critters are out! Marnie is outside the kennel."
+                 "run": "inc.escape.start"
                 }
                ],
                "else": [
@@ -136227,17 +135890,7 @@
                    "mark": "inc.last"
                   },
                   {
-                   "say": "",
-                   "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                  },
-                  {
-                   "look": {
-                    "x": 10,
-                    "y": 13
-                   }
-                  },
-                  {
-                   "toast": "Miss Pettifer, by the stores, would like a word."
+                   "run": "inc.larder.start"
                   }
                  ],
                  "else": [
@@ -136289,20 +135942,7 @@
                      "mark": "inc.last"
                     },
                     {
-                     "sfx": "clank"
-                    },
-                    {
-                     "look": {
-                      "x": 16,
-                      "y": 8
-                     }
-                    },
-                    {
-                     "say": "",
-                     "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                    },
-                    {
-                     "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                     "run": "inc.spoon.start"
                     }
                    ],
                    "else": [
@@ -136350,24 +135990,7 @@
                        "mark": "inc.last"
                       },
                       {
-                       "sfx": "hop"
-                      },
-                      {
-                       "look": {
-                        "x": 6,
-                        "y": 13
-                       }
-                      },
-                      {
-                       "say": "",
-                       "text": "The kennel door is wide open. The kennel door is never open."
-                      },
-                      {
-                       "say": "",
-                       "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                      },
-                      {
-                       "toast": "The critters are out! Marnie is outside the kennel."
+                       "run": "inc.escape.start"
                       }
                      ],
                      "else": [
@@ -136415,17 +136038,7 @@
                          "mark": "inc.last"
                         },
                         {
-                         "say": "",
-                         "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                        },
-                        {
-                         "look": {
-                          "x": 10,
-                          "y": 13
-                         }
-                        },
-                        {
-                         "toast": "Miss Pettifer, by the stores, would like a word."
+                         "run": "inc.larder.start"
                         }
                        ],
                        "else": [
@@ -136476,20 +136089,7 @@
                            "mark": "inc.last"
                           },
                           {
-                           "sfx": "clank"
-                          },
-                          {
-                           "look": {
-                            "x": 16,
-                            "y": 8
-                           }
-                          },
-                          {
-                           "say": "",
-                           "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                          },
-                          {
-                           "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                           "run": "inc.spoon.start"
                           }
                          ],
                          "else": []
@@ -167530,6 +167130,31 @@
     ]
    }
   ],
+  "inc.perrin.start": [
+   {
+    "mood": "tension"
+   },
+   {
+    "sfx": "wind"
+   },
+   {
+    "say": "",
+    "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
+   },
+   {
+    "look": {
+     "x": 6,
+     "y": 7
+    }
+   },
+   {
+    "say": "",
+    "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
+   },
+   {
+    "toast": "Go down the trapdoor in the lamp room, to the cove."
+   }
+  ],
   "inc.patrol.seen": [
    {
     "mood": "tension"
@@ -168172,6 +167797,28 @@
       ]
      }
     ]
+   }
+  ],
+  "inc.escape.start": [
+   {
+    "sfx": "hop"
+   },
+   {
+    "look": {
+     "x": 6,
+     "y": 13
+    }
+   },
+   {
+    "say": "",
+    "text": "The kennel door is wide open. The kennel door is never open."
+   },
+   {
+    "say": "",
+    "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
+   },
+   {
+    "toast": "The critters are out! Marnie is outside the kennel."
    }
   ],
   "inc.escape.coax1": [
@@ -169332,6 +168979,21 @@
     ]
    }
   ],
+  "inc.larder.start": [
+   {
+    "say": "",
+    "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+   },
+   {
+    "look": {
+     "x": 10,
+     "y": 13
+    }
+   },
+   {
+    "toast": "Miss Pettifer, by the stores, would like a word."
+   }
+  ],
   "inc.larder.guess": [
    {
     "if": {
@@ -169845,6 +169507,24 @@
       ]
      }
     ]
+   }
+  ],
+  "inc.spoon.start": [
+   {
+    "sfx": "clank"
+   },
+   {
+    "look": {
+     "x": 16,
+     "y": 8
+    }
+   },
+   {
+    "say": "",
+    "text": "There's a row going on up on the headland. It seems to be about a spoon."
+   },
+   {
+    "toast": "Snooze and the Mayor have fallen out. Hear them both."
    }
   ],
   "inc.spoon.snooze": [
