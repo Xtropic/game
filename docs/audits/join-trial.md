@@ -3,8 +3,8 @@
 24 December 2026. **Yes. They join cleanly, and the joined game passes its tests.** The code to take is `eda6f935`, now the head of `mac/godlee`: the join
 (`d6fbc91e`) and three commits of auditors' fixes made on the Mac: `01c8b01f`, `569b9f8f` and `eda6f935`. Later commits on this branch only change this report.
 
-**State at 06:40.** Everything passes up to `569b9f8f`, and nothing is failing. `eda6f935` landed at 06:19: it joins and builds cleanly and passes the pack check, but its tests are still running, here and on GitHub.
-Both routes through the whole story last passed on `01c8b01f`.
+**Finished, 24 December, 09:15.** Everything passes on `eda6f935`, the newest commit, including both routes through the whole story, here and on GitHub.
+None of the joined branches has moved since.
 
 ## Where the join starts
 
@@ -37,10 +37,10 @@ No picture was made separately on two branches. No army sources changed in the j
 
 Types check. The pack check (`node tools/pack.mjs --check`) passes on a `PACK_TEXT=1` build and on the normal build: 68 files.
 Eight old saves open: g5, g9 and g20 were really played on an older build; g40, g57, g64, g70 and g110 were made from a filled-in save.
-Unit tests: 665 and 117 pass on `569b9f8f`, and the old saves open there.
+Unit tests: 665 and 117 pass on `eda6f935`, and the old saves open there.
 
-**GitHub ran every test on `d6fbc91e` and all 57 jobs passed** (run 51488688584; the maps job only runs on `mac/godlee`). On `569b9f8f` 53 passed,
-none failed, and 5 were stopped when `eda6f935` replaced it. The run on `eda6f935` (51526840168) had just started when this was written.
+**GitHub ran every test on `eda6f935` and all 58 jobs passed** (run 51526840168). It also passed all 57 on `d6fbc91e` (run 51488688584; the maps job
+only runs on `mac/godlee`). On `569b9f8f` 53 passed, none failed, and 5 were stopped when `eda6f935` replaced it.
 
 The table is my own runs, the latest of each; the build column is the commit tested. `ce9dd8cb` came before the lighthouse's last changes, `63dda484`
 before the two fixes above, `d6fbc91e` before the Mac's fixes, and
@@ -67,7 +67,7 @@ since: one unit test (Farrokh and Elsie) and the hard road (Grimma's spot).
 | adventure-morning | pass, 27 checks | `ce9dd8cb` |
 | godlee | pass, 14 checks | `ce9dd8cb` |
 | godlee2 | pass, 16 checks | `569b9f8f` |
-| godlee3 | pass, 14 checks | `569b9f8f` |
+| godlee3 | pass, 14 checks | `eda6f935` |
 | godlee4 | pass, 5 checks | `63dda484` |
 | godlee5 | pass, 8 checks | `63dda484` |
 | godlee6 | pass, 9 checks | `63dda484` |
@@ -75,24 +75,24 @@ since: one unit test (Farrokh and Elsie) and the hard road (Grimma's spot).
 | godlee8 | pass, 6 checks | `63dda484` |
 | godlee9 | pass, 5 checks | `63dda484` |
 | godlee10 | pass, 5 checks | `d6fbc91e` |
-| godlee-whole | pass, 95 checks | `01c8b01f` |
-| godlee-whole-hard | pass, 98 checks | `01c8b01f` |
+| godlee-whole | pass, 95 checks | `eda6f935` |
+| godlee-whole-hard | pass, 98 checks | `eda6f935` |
 | clanghammer | pass, 63 checks | `63dda484` |
 | clanghammer2 | pass, 40 checks | `63dda484` |
-| city-cloudspire | pass, 35 checks | `569b9f8f` |
+| city-cloudspire | pass, 35 checks | `eda6f935` |
 | city-sunmarch | pass, 86 checks | `63dda484` |
 | towns | pass, 124 checks | `63dda484` |
-| town | pass, 86 checks | `63dda484` |
+| town | pass, 86 checks | `569b9f8f` |
 | league-loss | pass, 4 checks | `63dda484` |
-| xbox | pass, 39 checks | `569b9f8f` |
+| xbox | pass, 39 checks | `eda6f935` |
 | long | pass, 5 checks | `d6fbc91e` |
-| city-cloudspire2 | pass, 34 checks | `d6fbc91e` |
+| city-cloudspire2 | pass, 34 checks | `eda6f935` |
 | grey | pass, 2 checks | `d6fbc91e` |
 | sound | pass, 8 checks | `d6fbc91e` |
 | sound-game | pass, 22 checks | `d6fbc91e` |
 | difficulty | pass, 7 checks | `d6fbc91e` |
-| rooms | pass, 170 checks | `569b9f8f` |
-| rooms2 | pass, 86 checks | `d6fbc91e` |
+| rooms | pass, 170 checks | `eda6f935` |
+| rooms2 | pass, 86 checks | `eda6f935` |
 | minis | pass, 8 checks | `d6fbc91e` |
 | strike | ran to the end (records a scene, checks nothing) | `d6fbc91e` |
 | tide | ran to the end (records a scene, checks nothing) | `d6fbc91e` |
@@ -106,7 +106,7 @@ since: one unit test (Farrokh and Elsie) and the hard road (Grimma's spot).
 | moments-games | pass, 6 checks | `01c8b01f` |
 | moments-games2 | pass, 3 checks | `01c8b01f` |
 | hqrooms | pass, 63 checks | `569b9f8f` |
-| hqincidents | pass, 322 checks | `569b9f8f` |
+| hqincidents | pass, 322 checks | `eda6f935` |
 | critter-keeps | pass, 10 checks | `d6fbc91e` |
 
 ## Auditors
