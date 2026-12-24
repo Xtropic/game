@@ -1,8 +1,9 @@
 # Join rehearsal: do the four branches make one game?
 
-24 December 2026. **Yes. They join cleanly, and the joined game passes its tests.** The code to take is `d6fbc91e`; later commits only change this report.
+24 December 2026. **Yes. They join cleanly, and the joined game passes its tests.** The code to take is `01c8b01f`, now the head of `mac/godlee`: the join
+(`d6fbc91e`) and one commit of story fixes made on the Mac. Later commits on this branch only change this report.
 
-**Still running when this was written (02:20):** the long tests marked "not run here", and the hard-road story again on `d6fbc91e`. GitHub is running all 56 tests on `d6fbc91e` (run 51488688584).
+**Still running when this was written (05:00):** the hard-road story again on `01c8b01f`, and the last five scene recorders, marked "not run here". GitHub has already passed all of them on `d6fbc91e`.
 
 ## Where the join starts
 
@@ -13,7 +14,7 @@ jobs passed). **The join starts at the next commit, `235dd03f`.** To take the sy
 
 | Branch | Commit |
 |---|---|
-| `mac/godlee` | `93a13a5a` (the new title; includes `132e2c08`) |
+| `mac/godlee` | `93a13a5a` (the new title; includes `132e2c08`), then `01c8b01f` on top of the join |
 | `cloud/playthroughs` | `27215ed1` |
 | `cloud/final-places` | `b2594d4a` |
 | `claude/kind-volta-dtjl93` (systems) | `48cf4957` |
@@ -35,18 +36,21 @@ No picture was made separately on two branches. No army sources changed in the j
 
 Types check. The pack check (`node tools/pack.mjs --check`) passes on a `PACK_TEXT=1` build and on the normal build: 68 files.
 Eight old saves open: g5, g9 and g20 were really played on an older build; g40, g57, g64, g70 and g110 were made from a filled-in save.
-Unit tests: 665 and 117 pass, except that on `63dda484` one in each set failed: the Farrokh clash above. That test passes with the fix.
+Unit tests: 665 and 117 pass on `01c8b01f`, and the old saves open there.
 
-The build column is the join commit tested. `ce9dd8cb` came before the lighthouse's last changes and `63dda484` before the two fixes above.
-What changed from `63dda484` to `d6fbc91e` is one tile for Farrokh, one line in one test, and two reports.
+**GitHub ran every test on `d6fbc91e` and all 57 jobs passed** (run 51488688584; the maps job only runs on `mac/godlee`). `01c8b01f` hasn't had a GitHub run.
+
+The table is my own runs, the latest of each; the build column is the commit tested. `ce9dd8cb` came before the lighthouse's last changes, `63dda484`
+before the two fixes above, and `d6fbc91e` before the Mac's story fixes. On `63dda484` two things failed, both from the clashes above and both passing
+since: one unit test (Farrokh and Elsie) and the hard road (Grimma's spot).
 
 | Test | Result | Build |
 |---|---|---|
-| kingdom | pass, 13 checks | `63dda484` |
+| kingdom | pass, 13 checks | `01c8b01f` |
 | army | pass, 5 checks | `ce9dd8cb` |
 | travel | pass, 12 checks | `ce9dd8cb` |
 | tutorials | pass, 37 checks | `ce9dd8cb` |
-| lighthouse | pass, 9 checks | `63dda484` |
+| lighthouse | pass, 9 checks | `01c8b01f` |
 | league | pass, 8 checks | `63dda484` |
 | critters | pass, 4 checks | `ce9dd8cb` |
 | battlefields | pass, 1 checks | `ce9dd8cb` |
@@ -64,43 +68,43 @@ What changed from `63dda484` to `d6fbc91e` is one tile for Farrokh, one line in 
 | godlee4 | pass, 5 checks | `63dda484` |
 | godlee5 | pass, 8 checks | `63dda484` |
 | godlee6 | pass, 9 checks | `63dda484` |
-| godlee7 | pass, 3 checks | `63dda484` |
+| godlee7 | pass, 3 checks | `01c8b01f` |
 | godlee8 | pass, 6 checks | `63dda484` |
 | godlee9 | pass, 5 checks | `63dda484` |
-| godlee10 | pass, 5 checks | `63dda484` |
-| godlee-whole | pass, 95 checks | `63dda484` |
-| godlee-whole-hard | **FAIL**, 75 checks | `63dda484` |
+| godlee10 | pass, 5 checks | `d6fbc91e` |
+| godlee-whole | pass, 95 checks | `01c8b01f` |
+| godlee-whole-hard | pass, 98 checks | `d6fbc91e` |
 | clanghammer | pass, 63 checks | `63dda484` |
 | clanghammer2 | pass, 40 checks | `63dda484` |
-| city-cloudspire | not run here | |
-| city-sunmarch | not run here | |
-| towns | not run here | |
-| town | not run here | |
-| league-loss | not run here | |
-| xbox | not run here | |
-| long | not run here | |
-| city-cloudspire2 | not run here | |
-| grey | not run here | |
-| sound | not run here | |
-| sound-game | not run here | |
-| difficulty | not run here | |
-| rooms | not run here | |
-| rooms2 | not run here | |
-| minis | not run here | |
-| strike | not run here | |
-| tide | not run here | |
-| moments | not run here | |
-| moments-story | not run here | |
-| moments-choices | not run here | |
-| moments-enda | not run here | |
+| city-cloudspire | pass, 35 checks | `63dda484` |
+| city-sunmarch | pass, 86 checks | `63dda484` |
+| towns | pass, 124 checks | `63dda484` |
+| town | pass, 86 checks | `63dda484` |
+| league-loss | pass, 4 checks | `63dda484` |
+| xbox | pass, 39 checks | `63dda484` |
+| long | pass, 5 checks | `d6fbc91e` |
+| city-cloudspire2 | pass, 34 checks | `d6fbc91e` |
+| grey | pass, 2 checks | `d6fbc91e` |
+| sound | pass, 8 checks | `d6fbc91e` |
+| sound-game | pass, 22 checks | `d6fbc91e` |
+| difficulty | pass, 7 checks | `d6fbc91e` |
+| rooms | pass, 170 checks | `d6fbc91e` |
+| rooms2 | pass, 86 checks | `d6fbc91e` |
+| minis | pass, 8 checks | `d6fbc91e` |
+| strike | ran to the end (records a scene, checks nothing) | `d6fbc91e` |
+| tide | ran to the end (records a scene, checks nothing) | `d6fbc91e` |
+| moments | ran to the end (records a scene, checks nothing) | `d6fbc91e` |
+| moments-story | ran to the end (records a scene, checks nothing) | `d6fbc91e` |
+| moments-choices | ran to the end (records a scene, checks nothing) | `d6fbc91e` |
+| moments-enda | ran to the end (records a scene, checks nothing) | `d6fbc91e` |
 | moments-endb | not run here | |
 | moments-endc | not run here | |
 | moments-endings | not run here | |
 | moments-games | not run here | |
 | moments-games2 | not run here | |
-| hqrooms | pass, 63 checks | `63dda484` |
-| hqincidents | pass, 320 checks | `63dda484` |
-| critter-keeps | pass, 10 checks | `63dda484` |
+| hqrooms | pass, 63 checks | `01c8b01f` |
+| hqincidents | pass, 322 checks | `01c8b01f` |
+| critter-keeps | pass, 10 checks | `d6fbc91e` |
 
 ## Auditors
 
@@ -109,11 +113,11 @@ Both were new to the work, and both played earlier joins, before the lighthouse'
 - **Story auditor, `2a9495aa`: ONE GAME.** 0 Blockers, 2 Majors, 7 Minors.
 - **General auditor, `7edd4c20`: SHIP.** 0 Blockers, 3 Majors, 7 Minors, all in the lighthouse incidents.
 
-No auditor of mine has played `d6fbc91e`. The handover session has two doing that now.
+No auditor of mine has played `d6fbc91e` or `01c8b01f`. The handover session set two going on `d6fbc91e`; `01c8b01f` is its answer to the story one.
 
 ## The eight lighthouse points
 
-Checked in the code of `d6fbc91e`, and in the lighthouse's own test where it covers them. **Seven are fixed and one is partly fixed.**
+Checked in the code of `d6fbc91e` (and `01c8b01f` undoes none of them), and in the lighthouse's own test where it covers them. **Seven are fixed and one is partly fixed.**
 
 1. **Captain Ami takes Lee back:** fixed. Talking to her on the jetty now gives the way home; the test does it.
 2. **The flower-pot newt:** fixed. It runs to where Lee can see it, and sits by Marnie once caught.
@@ -133,11 +137,12 @@ Checked in the code of `d6fbc91e`, and in the lighthouse's own test where it cov
 
 ## Spoken lines, against `mac/godlee` `93a13a5a`
 
-Counted from the finished script. `(lighthouse)`, `(places)` and `(playthroughs)` say which branch a line came from.
+Counted from the finished script. `(lighthouse)`, `(places)` and `(playthroughs)` say which branch a line came from;
+`(mac)` is a line `01c8b01f` changed. The 19 to record are the same in `d6fbc91e` and `01c8b01f`.
 
 | Who | New or changed | To record |
 |---|---|---|
-| Narrator | 79 (74 from the lighthouse; its limit is 125) | 18 |
+| Narrator | 79 (72 from the lighthouse, whose limit is 125, and 2 of its lines reworded by `01c8b01f`) | 18 |
 | Family (Lee) | 1 | 1 |
 | Captain Ami | 0 | 0 |
 | Everybody else (read, never recorded) | 231 | 0 |
@@ -188,7 +193,7 @@ Counted from the finished script. `(lighthouse)`, `(places)` and `(playthroughs)
 - (lighthouse) It's warm in here, and it smells of mint. The glass lets the sunlight in, and stops the warm air blowing away.
 - (lighthouse) It fetches Lee a slipper. It's the wrong slipper, and it isn't Lee's, but it's very proud.
 - (lighthouse) It looks at Lee's pocket. It looks at Lee. It looks at the pocket again. It knows.
-- (lighthouse) The old keeper's way down to the beach. The ladder goes all the way down inside the wall, and yes, it's as long as you'd think.
+- (mac) The old keeper's way down to the beach. The ladder goes all the way down inside the wall, and yes, it's as long as you'd think. It only goes to the beach.
 - (lighthouse) Barrels, a very big knot, and a hundred years of dust. Somebody has left a lamp burning, so that nobody trips over the dust.
 - (lighthouse) A rock pool. The tide comes in and fills it twice a day, like a bath that runs itself.
 - (lighthouse) A little blue rowing boat. In faded white paint, along the side: PROPERTY OF THE KEEPER. HANDS OFF. THIS MEANS YOU, GULLS.
@@ -233,7 +238,7 @@ Counted from the finished script. `(lighthouse)`, `(places)` and `(playthroughs)
 - (places) The tide road, and the sea is over it. Ami's boat is quicker.
 - (lighthouse) The beach is empty again. There's one grey glove on the sand.
 - (lighthouse) A gull lands on Lee's hat, coughs politely, and holds out a note.
-- (lighthouse) BIG STORM COMING. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN.
+- (mac) FUNNY SORT OF WEATHER. I'VE GONE TO HELP WITH THE BOATS, AND THE KETTLE'S ON. POP HOME WHEN YOU CAN. NAN.
 - (lighthouse) THE CRITTERS ARE UP TO SOMETHING. NOTHING IS ON FIRE. POP HOME WHEN YOU CAN. NAN.
 - (lighthouse) SOMETHING ODD IN THE STORES. IT ISN'T MICE. MICE DON'T SAY SORRY. POP HOME WHEN YOU CAN. NAN.
 - (lighthouse) TWO OF YOUR COUNCIL AREN'T SPEAKING TO EACH OTHER. IT'S VERY LOUD. POP HOME WHEN YOU CAN. NAN.
@@ -546,7 +551,7 @@ Counted from the finished script. `(lighthouse)`, `(places)` and `(playthroughs)
 
 **Fizz (1)**
 
-- (lighthouse) "I've given all your spanners names, so they don't get lost. That one's Susan."
+- (mac) "I'm only up for the day. I've given all your spanners names, so they don't get lost. That one's Susan."
 
 **Stoker Tock (1)**
 
@@ -554,7 +559,7 @@ Counted from the finished script. `(lighthouse)`, `(places)` and `(playthroughs)
 
 **Mo (1)**
 
-- (lighthouse) "Shh! Zoom's asleep in somebody's slipper. If you see anyone hopping, you don't know anything."
+- (mac) "Shh! We're only visiting, and Zoom's asleep in somebody's slipper. If you see anyone hopping, you don't know anything."
 
 **Keeper Wren (1)**
 
@@ -562,7 +567,7 @@ Counted from the finished script. `(lighthouse)`, `(places)` and `(playthroughs)
 
 **Mrs Crumb (1)**
 
-- (lighthouse) "Sit down, love, before it goes cold. Then sit down again. There's pudding."
+- (mac) "Sit down, love, before it goes cold. Then sit down again. There's pudding. I can't stop long, I've bread in the oven at home."
 
 **Big Bertram (1)**
 
@@ -570,19 +575,19 @@ Counted from the finished script. `(lighthouse)`, `(places)` and `(playthroughs)
 
 **Gardener Roya (1)**
 
-- (lighthouse) "Don't pull that one up! It isn't a weed. It's a carrot with big ideas."
+- (mac) "Don't pull that one up! It isn't a weed. It's a carrot with big ideas. I'm just up from Sunmarch to check on it."
 
 **Old Mother Hesketh (1)**
 
-- (lighthouse) "The bees do the flowers, and I do the toast. We all know our jobs."
+- (mac) "The bees do the flowers, and I do the toast. We all know our jobs. The orchard can manage without me till supper."
 
 **Old Saran (1)**
 
-- (lighthouse) "No ice to cut through, and the fish come right up to say hello. It's almost cheating."
+- (mac) "No ice to cut through, and the fish come right up to say hello. It's almost cheating. I'm only here till the tide turns."
 
 **Hekla (1)**
 
-- (lighthouse) "I've found four shells, a boot, and another boot. They're both left ones. I'm looking for somebody very unusual."
+- (mac) "I've found four shells, a boot, and another boot. They're both left ones. I'm looking for somebody very unusual. I'm on holiday."
 
 **Grandmother Oyun (1)**
 
