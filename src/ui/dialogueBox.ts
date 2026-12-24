@@ -4,7 +4,7 @@ import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { drawPortrait, hasPortrait } from "../art/portraits";
 import { EVEN, type Build } from "../art/build";
 import type { Voices } from "../audio/voice";
-import { sfx } from "../audio/music";
+import { audio, sfx } from "../audio/music";
 import { settings } from "../core/settings";
 import { device } from "../core/device";
 import { safe, sofa } from "./safe";
@@ -27,6 +27,8 @@ export class DialogueBox {
   private shown = 0; // characters revealed
   private time = 0;
   private voiced = false;
+  /** The line is up, but its voice waits for a long comic clip to end, or for A. */
+  private held = false;
   private size = 132; // portrait size in CSS pixels
   /** A choice the player is making: the options, and which one is highlighted. */
   private options: { label: string; hint?: string }[] | null = null;
@@ -76,20 +78,23 @@ export class DialogueBox {
 
   show(line: Line, note?: { name: string; note: string }): void {
     this.line = line; this.shown = 0; this.time = 0; this.note = note ?? null;
-    this.voiced = this.voices.play(line.who, line.text);
+    this.voiced = false; this.held = !!audio.hush; if (!this.held) this.speak();
     this.name.text = line.name;
     this.view.visible = true;
     this.layout();
   }
 
+  private speak(): void { this.held = false; if (this.line) this.voiced = this.voices.play(this.line.who, this.line.text); }
+
   /** Confirm pressed: finish typing first, then close. Returns true if the box closed. */
   advance(): boolean {
     if (!this.line) return true;
+    if (this.held) { this.shown = this.line.text.length; audio.hush?.(); this.speak(); return false; }
     if (this.shown < this.line.text.length) { this.shown = this.line.text.length; return false; }
     this.close(); sfx.next(); return true;
   }
 
-  close(): void { this.line = null; this.note = null; this.view.visible = false; this.voices.stop(); }
+  close(): void { this.line = null; this.held = false; this.note = null; this.view.visible = false; this.voices.stop(); }
   /** The note showing, if any (for tests). */
   get noteShown(): string | null { return this.note ? this.note.name : null; }
 
@@ -148,6 +153,7 @@ export class DialogueBox {
   update(dt: number): void {
     if (!this.line) return;
     this.time += dt;
+    if (this.held && !audio.hush) this.speak();
     this.shown = Math.min(this.line.text.length, this.shown + dt * CPS * settings.get("textSpeed"));
   }
 

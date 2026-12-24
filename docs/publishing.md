@@ -9,7 +9,7 @@ under the artifact's file limit. The build fails if it has more than 400 files, 
   from `src/core/files.ts`; a unit test says so if you forget.
 
 ## Each publish
-1. Send every file in `dist-godlee` except `*.map` and `sfx/nothing-left.mp3`.
+1. Send every file in `dist-godlee` except `*.map`. (`sfx/nothing-left.mp3` goes too, since 24 December 2026, but never into git.)
 2. In the same call, remove every file the artifact has that the build doesn't. The first packed publish removes all the loose
    files in `painted/`, `battle/`, `portraits/`, `map/` and `critters/`; later ones remove the old `packs/*` and `assets/*.js`,
    whose names change with their contents. `handover/artdiff.py` lists only old `assets/*.js`, so it isn't enough by itself.

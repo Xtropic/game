@@ -97,7 +97,7 @@ class Engine {
   /** Someone starts or stops speaking (audio/voice.ts): the music drops under the voice, and only comes back after a
    *  breath, so it doesn't pump up and down between one line and the next. */
   speech(on: boolean): void { if (on) this.hush?.(); if (on === this.talking) return; this.talking = on; this.dipNow(); }
-  /** Fades out a long comic clip still going when someone speaks or the scene's music changes. */
+  /** Fades out a long comic clip still going when the scene's music changes or A is pressed; null when none is playing. A line shown meanwhile holds its voice back (ui/dialogueBox.ts). */
   hush: (() => void) | null = null;
   private dipNow(): void {
     const a = this.ctx; if (!a) return;
@@ -932,10 +932,11 @@ export const FUNNY = {
       el.onplaying = () => audio.duck((CLIP_TO || el.duration || 20) - CLIP_FROM);
       const quiet = setTimeout.bind(null, () => el.pause(), 1500);
       audio.hush = () => { audio.hush = null; audio.duck(0.3); g.setTargetAtTime(0, a.currentTime, 0.3); quiet(); };
-      el.onerror = () => FUNNY.squeal();
-      el.ontimeupdate = CLIP_TO ? () => { if (el.currentTime >= CLIP_TO) el.pause(); } : null;
-      el.play().catch(() => FUNNY.squeal());
-    } catch { FUNNY.squeal(); }
+      const over = (): void => { audio.hush = null; }, failed = (): void => { if (audio.hush) { over(); FUNNY.squeal(); } }; // not once A or the music has ended it
+      el.onended = over; el.onerror = failed;
+      el.ontimeupdate = CLIP_TO ? () => { if (el.currentTime >= CLIP_TO) { el.pause(); over(); } } : null;
+      el.play().catch(failed);
+    } catch { audio.hush = null; FUNNY.squeal(); }
   },
   /** Boing, boing: something small bounding away. */
   hop(): void {

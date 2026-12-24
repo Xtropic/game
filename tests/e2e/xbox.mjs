@@ -3,7 +3,7 @@
 // faked. No real Xbox is involved: docs/xbox-checklist.md is for that.
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
-import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
+import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { existsSync, mkdirSync } from "node:fs"; import { extname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url";
 const root = process.env.DIST ? resolve(process.env.DIST) : fileURLToPath(new URL("../../dist-godlee/", import.meta.url));
 const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".mp3": "audio/mpeg" };
 const server = createServer(async (q, r) => {
@@ -118,6 +118,12 @@ try {
   for (let i = 0; i < 120 && (await g.top()) !== "explore"; i++) await g.btn(A, 250);
   await g.reload(); await play(g); check(await g.f.evaluate(() => !!window.__lull.game.flags["beaten.gl-clash1"]), "a fight won part-way through a scene is kept when the game is closed in the talk after it");
   await g.f.evaluate(() => { window.__lull.scene().runner.run([{ battle: "gl-clash1", win: [{ say: "", text: "Beaten." }] }]); }); await g.wait(1200); check((await g.top()) === "explore" && (await g.ex()).dialog, "...and isn't fought again"); await g.settle();
+  // Bertram's long wail (a private file, so only where it's there): the narrator waits for it, and A moves on to him
+  if (existsSync(join(root, "sfx/nothing-left.mp3"))) {
+    await g.f.evaluate(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (/nothing-left/.test(this.src)) window.__wail = this; return play.apply(this); }; window.__lull.scene().runner.run([{ sfx: "nothingleft" }, { say: "", text: "And then a noise comes out of him." }]); });
+    const wail = () => g.f.evaluate(() => ({ t: window.__wail.currentTime, on: !window.__wail.paused })); await g.wait(4000); const w = await wail(); check(w.on && w.t > 2.5, "Bertram's wail keeps going under the narrator's line");
+    await g.btn(A); check((await g.ex()).dialog, "...A goes to the narrator, not past him"); await g.wait(2200); check(!(await wail()).on, "...and the wail fades"); await g.settle();
+  }
   check(!g.errs.length, `no page errors ${g.errs.join(" | ")}`); await g.ctx.close();
 
   // ---------------------------------------------------------------- a frame that may keep nothing at all
