@@ -45,7 +45,12 @@ const stored = (g) => g.f.evaluate(() => JSON.parse(localStorage.getItem("godlee
 try {
   // ---------------------------------------------------------------- the first minute, then never losing a game
   const g = await open();
-  await g.wait(2500); check(/Use game controls/.test(await g.says()), "says how to give the controller to the game, over the title screen"); await g.shot("title");
+  await g.wait(2500); await g.f.evaluate(() => { window.dispatchEvent(new Event("pagehide")); }); await g.reload(); await g.wait(1500);
+  check(/New Game/.test(await g.texts()) && !/Continue/.test(await g.texts()), "a title screen opened and closed before anybody plays leaves no Continue");
+  check(/Use game controls/.test(await g.says()), "says how to give the controller to the game, over the title screen"); await g.shot("title");
+  // a stray touch or key event must not turn the Xbox's words back into a keyboard's or a phone's
+  await g.f.evaluate(() => { for (const pointerType of ["touch", "mouse"]) window.dispatchEvent(new PointerEvent("pointerdown", { pointerType })); window.dispatchEvent(new KeyboardEvent("keydown", { key: "F8" })); }); await g.wait(300);
+  check(/A to choose/.test(await g.texts()) && !/Enter|Tap/.test(await g.texts()), "still names A, not Enter or Tap, after a stray touch, click and key");
   await play(g); check(!/Use game controls/.test(await g.says()), "that note goes once a button gets through");
   check(await g.f.evaluate(() => !!window.__lull.sound.ctx), "sound starts from a pad button alone");
   check((await g.ex()).stage === "g1", "a new game starts on the pad");

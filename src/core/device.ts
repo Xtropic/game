@@ -14,7 +14,7 @@ class Device {
   /** ?touch in the address: behave as a touch screen whatever is pressed (for testing on a desktop). */
   private get forced(): boolean { return typeof location !== "undefined" && location.search.includes("touch"); }
   private listeners: (() => void)[] = [];
-  constructor() { touchState.taps = this.touch; padState.listeners.push(() => { if (this.touch && !this.forced) { this.touch = false; touchState.taps = false; } for (const l of this.listeners) l(); }); }
+  constructor() { if (this.tv) { this.touch = false; padState.used = true; } /* an Xbox is played with a controller: its buttons are named from the first word */ touchState.taps = this.touch; padState.listeners.push(() => { if (this.touch && !this.forced) { this.touch = false; touchState.taps = false; } for (const l of this.listeners) l(); }); }
   /** Microsoft Edge on an Xbox (or a browser on a smart TV): played from the sofa with a controller. */
   readonly tv = typeof navigator !== "undefined" && /Xbox|SMART-TV|SmartTV|Tizen|Web0S|WebOS|AFT[A-Z]|CrKey/i.test(navigator.userAgent) || (typeof location !== "undefined" && location.search.includes("tv"));
   /** How much bigger everything is drawn than one CSS pixel (screen size setting; 1 = as is). Set by main at boot. */
@@ -26,7 +26,7 @@ class Device {
     target.addEventListener("pointerdown", (e) => this.set(e.pointerType === "touch" || e.pointerType === "pen"), true);
     target.addEventListener("keydown", (e) => { if (!["Shift", "Control", "Alt", "Meta"].includes(e.key)) this.set(false); }, true);
   }
-  private set(t: boolean): void { if (this.forced) t = true; if (t === this.touch) return; this.touch = t; if (t) padState.used = false; touchState.taps = t; for (const l of this.listeners) l(); }
+  private set(t: boolean): void { if (this.tv) return; /* nothing turns an Xbox's words back into keys or taps */ if (this.forced) t = true; if (t === this.touch) return; this.touch = t; if (t) padState.used = false; touchState.taps = t; for (const l of this.listeners) l(); }
   onChange(fn: () => void): void { this.listeners.push(fn); }
 
   /** Touch, and no pad in use: on-screen words should name taps, not keys. */

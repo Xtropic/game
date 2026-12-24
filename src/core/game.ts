@@ -30,6 +30,8 @@ export class Game {
   constructor(kv: KV) { this.saves = new SaveStore(kv); }
   /** The page is about to start again on another save (New Game, Load): this game must not be saved over it on the way out. */
   leaving = false;
+  /** The title screen is up (or about to be) and there is no saved game: nothing is saved until New Game is chosen. */
+  atTitle = false;
   playSeconds = 0;
   /** Story and world state that goes into save files. */
   flags: Record<string, boolean | number | string> = {};

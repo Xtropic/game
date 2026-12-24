@@ -47,7 +47,7 @@ export class TitleScene implements Scene {
 
   enter(game: Game): void {
     this.game = game;
-    this.view.addChild(this.back, this.bg, this.shade, this.grad, this.dog, this.lee, this.title, this.logo, this.sub, this.hint);
+    this.view.addChild(this.back, this.bg, this.shade, this.grad, this.lee, this.dog, this.title, this.logo, this.sub, this.hint);
     for (let k = 0; k < 3; k++) { const t = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontWeight: "bold", fontSize: 40, fill: "#fff4dc", stroke: { color: "#2a1400", width: 6 } } }); this.items.push(t); this.view.addChild(t); }
     const load = (url: string, s: Sprite) => Assets.load<Texture>(url).then((tx) => { s.texture = tx; this.layout(); }).catch(() => { /* art is optional */ });
     this.title.visible = false;
@@ -57,7 +57,7 @@ export class TitleScene implements Scene {
     void load("battle/ash.webp", this.dog);
     this.layout();
   }
-  exit(): void {}
+  exit(): void { this.game.atTitle = false;}
   resize(w: number, h: number): void { this.W = w; this.H = h; this.layout(); }
 
   private gone = false;

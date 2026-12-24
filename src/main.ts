@@ -52,13 +52,14 @@ async function boot(): Promise<void> {
   vault.onOvertaken = again; document.addEventListener("visibilitychange", again); window.addEventListener("focus", again);
   // a place that's gone from the game (or won't open) puts Lee back in the village, with everything he has
   const home = GODLEE && going ? { map: "gl-puddlebrook" } : undefined;
+  const skip = note.take("godlee.skipTitle");
+  game.atTitle = GODLEE && titleWanted() && !skip && !going; // before the first scene, which saves as it opens
   let scene = new ExploreScene(STORY, MAPS, saved && going && MAPS[saved.place.map] ? saved.place : home);
   try { game.scenes.replace(scene); }
   catch (e) { if (!home) throw e; console.error(e); scene = new ExploreScene(STORY, MAPS, home); game.scenes.replace(scene); }
   // God Lee opens on a title screen: Continue, or New Game (which clears the autosave and starts from the shed)
   document.getElementById("loading")?.remove();
-  const skip = note.take("godlee.skipTitle");
-  if (GODLEE && titleWanted() && !skip) game.scenes.push(new TitleScene(going, () => {}, () => { game.leaving = true; game.saves.shelve(); note.put("godlee.skipTitle", "1"); void game.saves.settled().then(() => location.reload()); }));
+  if (GODLEE && titleWanted() && !skip) game.scenes.push(new TitleScene(going, () => { if (!going) scene.save("auto"); }, () => { game.leaving = true; game.saves.shelve(); note.put("godlee.skipTitle", "1"); void game.saves.settled().then(() => location.reload()); }));
   // phones and tablets: tilt (or a stick) to walk, A/B/Sing/Run buttons
   if (TouchControls.wanted() || location.search.includes("touch")) { game.touch = new TouchControls(game.input, () => scene.canWalk()); game.touch.attach(); }
   // sound: starts on the first press; N switches music, effects and voices on and off together
@@ -125,7 +126,7 @@ async function boot(): Promise<void> {
 // Never a black screen: if the game can't start, say so, and let any button have another go. Nothing saved is touched.
 boot().catch((e) => {
   console.error(e);
-  const d = document.createElement("div"); d.textContent = "The game couldn't start. Your saved game is safe. Press A or Enter to try again.";
+  const d = document.createElement("div"); d.textContent = `The game couldn't start. Your saved game is safe. Press ${device.tv ? "A" : "A or Enter"} to try again.`;
   Object.assign(d.style, { position: "fixed", inset: "0", display: "grid", placeItems: "center", textAlign: "center", padding: "10%", background: "#0c0f12", color: "#fff4dc", font: "4vh Georgia, serif", zIndex: "90" });
   document.body.appendChild(d);
   const again = (): void => location.reload(); for (const ev of ["keydown", "pointerdown"]) addEventListener(ev, again);

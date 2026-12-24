@@ -167,7 +167,7 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Compatibility", text: "Everyone gets on best with one kind of critter. Fighting side by side adds more, and good friends hit harder. Only a favourite kind can become great friends (80% or more). See the ledger's Equip page." },
     { head: "More critters, tougher fights", text: "Each equipped critter makes foes tougher: more health and harder hits. But time your presses well and your critters hit harder and help you block. A missed press makes them weaker." },
     { head: "TEAM", text: "Good hits fill TEAM. At 40, your critter can do its big team move." },
-    { head: "Sniff", text: "Out exploring, press X (or Q) and Charlee sniffs out treasure and hiding critters nearby." },
+    { head: "Sniff", text: "Out exploring, press {sing} and Charlee sniffs out treasure and hiding critters nearby." },
   ] },
   { id: "focus", group: "Battles", title: "Finishers", pages: [
     { head: "Focus", text: "Good timing fills the thin bar. When it's gold, pick your finisher at the top." },

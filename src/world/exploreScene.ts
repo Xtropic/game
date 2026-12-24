@@ -682,6 +682,7 @@ export class ExploreScene implements Scene, StoryHost {
   /** Something has just changed in an adventure place: see whether that starts a scene where Lee is standing. */
   private settled = false;
   save(slot: Slot): void {
+    if (this.game.atTitle) return; // nobody has started yet: a title screen left open mustn't say Continue next time
     if (slot === "auto" && (this.runner.busy || this.dialog.open)) { this.pendingAuto = true; return; }
     const s = this.snapshot();
     this.game.saves.write(slot, { playSeconds: this.game.playSeconds, place: { map: s.map, x: s.x, y: s.y, facing: s.facing }, flags: { ...this.game.flags, follow: this.followers.map((f) => f.id).join(",") }, party: { ...this.game.party }, gear: { ...this.game.gear }, coin: this.game.coin, kith: structuredClone(this.game.kith) });
