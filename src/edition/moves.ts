@@ -15,10 +15,12 @@ export function takenMoves(f: Flags): string[] {
   const known = knownMoves(f), mine = listOf(f.glMoves).filter((m) => known.includes(m));
   return f.glMoves !== undefined && mine.length ? mine : known.slice(0, MOVES_MOST);
 }
-/** Notes the moves a fight gives Lee, and returns what he fights with there: the ones he picked, and the fight's special ones. */
+/** Notes the moves a fight gives Lee, and returns what he fights with there: any it teaches him now (its opening words say so), then the ones he picked, and the fight's special ones. */
 export function movesFor(f: Flags, given: string[]): string[] {
+  const had = knownMoves(f), fresh = LEE_MOVES.filter((m) => given.includes(m) && !had.includes(m));
   const known = new Set([...listOf(f.glKnown), ...given.filter((m) => LEE_MOVES.includes(m))]); f.glKnown = LEE_MOVES.filter((m) => known.has(m)).join(",");
-  return [...takenMoves(f), ...given.filter((m) => !LEE_MOVES.includes(m))];
+  const go = [...new Set([...fresh, ...takenMoves(f)])].slice(0, MOVES_MOST);
+  return [...LEE_MOVES.filter((m) => go.includes(m)), ...given.filter((m) => !LEE_MOVES.includes(m))];
 }
 /** Takes a move along, or leaves it behind. Says why not when it can't. */
 export function pickMove(f: Flags, move: string, name: (m: string) => string): { ok: boolean; text: string } {

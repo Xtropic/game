@@ -23,4 +23,9 @@ describe("the four moves Lee takes into a fight", () => {
     expect(pickMove(f, "gl.frost", name).ok).toBe(false);
     expect(movesFor(f, LEE_MOVES)).toEqual(["gl.frost"]);
   });
+  it("has the move a fight is teaching him, whatever he picked", () => {
+    const f: Record<string, unknown> = {}; movesFor(f, LEE_MOVES.slice(0, 4));
+    const got = movesFor(f, [...LEE_MOVES.slice(0, 4), "gl.popbang"]);
+    expect(got).toContain("gl.popbang"); expect(got).toHaveLength(MOVES_MOST);
+  });
 });

@@ -111142,7 +111142,7 @@
   {
    "id": "bertram-q",
    "map": "gl-quarry",
-   "x": 7,
+   "x": 5,
    "y": 8,
    "look": "bertram",
    "talk": [
@@ -111161,7 +111161,7 @@
    "id": "skarra-raid",
    "map": "gl-arena",
    "x": 10,
-   "y": 5,
+   "y": 7,
    "look": "skarra",
    "talk": [],
    "when": {
@@ -111217,7 +111217,7 @@
    "id": "jude-raid",
    "map": "gl-arena",
    "x": 9,
-   "y": 7,
+   "y": 8,
    "look": "jude",
    "talk": [],
    "when": {
@@ -147124,7 +147124,7 @@
        {
         "goto": {
          "map": "gl-arena",
-         "x": 10,
+         "x": 8,
          "y": 9,
          "facing": "up"
         }
@@ -147175,7 +147175,7 @@
        {
         "goto": {
          "map": "gl-arena",
-         "x": 10,
+         "x": 8,
          "y": 9,
          "facing": "up"
         }
@@ -147291,6 +147291,11 @@
         "battle": "gl-armada",
         "win": [
          {
+          "set": {
+           "glRaidOn": false
+          }
+         },
+         {
           "say": "",
           "text": "The troopers are tangled in their own ropes. Families are getting out by the far gate. Above, Skarra's ship turns away into the clouds."
          },
@@ -147316,6 +147321,11 @@
        {
         "battle": "gl-skarra-chase",
         "win": [
+         {
+          "set": {
+           "glRaidOn": false
+          }
+         },
          {
           "say": "",
           "text": "Skarra leaps for a rope ladder and is hauled up into her ship. But a scrap of map tears off in Lee's hand: a coastline, and a ring drawn round a town on a shell."

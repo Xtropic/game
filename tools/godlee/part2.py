@@ -563,7 +563,7 @@ def add(G):
     battles.update({
         "gl-wild-cloud": {
             "id": "gl-wild-cloud", "name": "Puffwings on the sky trail", "backdrop": "scree",
-            "intro": ["Puffwings! Fluffy, cross and territorial.", "New gadgets: a Pop-bang (Fizzy) then a Lantern flick (Hot) makes a Pop! Sweep a leg, then Shove one foe into the next. Reactions break grey shields."],
+            "intro": ["Puffwings! Fluffy, cross and territorial.", "New: a Lantern flick (Hot) after a Pop-bang (Fizzy) makes a Pop! Pick your four moves on Menu > Moves. Sweep a leg, then Shove one foe into the next. Reactions break grey shields."],
             "won": "The puffwings back off", "lost": "Chased off the trail",
             "units": [LEE_U2, CHARLEE_U,
                       unit("pw1", "Puffwing", "mistwing", "foe", "front", [168, 96], ["peck"], hp=16, kith=True, level=2),

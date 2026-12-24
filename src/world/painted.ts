@@ -264,6 +264,7 @@ export class PaintedPlace {
     const pc = d.piece, whole = pc && (picture.source as unknown as { resource?: CanvasImageSource }).resource;
     const ground = pc && whole ? this.own = Texture.from(steady(document.createElement("canvas"), ...pc.size, (x) => { x.fillStyle = "#16110e"; x.fillRect(0, 0, ...pc.size); x.drawImage(whole, ...pc.r, ...pc.at, pc.r[2], pc.r[3]); })) : picture;
     this.rig = RIGS;
+    if (this.gone) return; // left again before it had loaded
     // a city's townsfolk (up to 15 MB a sheet, 130 MB in all) only where one of them stands, and let go on leaving: an Xbox ran out of room (24 December)
     const here = new Set([...this.looks, ...(d.crowd ? STRANGERS : [])].map((k) => PEOPLE.figs[k]?.file));
     const files = [...new Set([...Object.values(PEOPLE.figs).map((f) => f.file), ...(d.crowd ?? []).map((c) => c.file)])].filter((f) => !f.endsWith("-folk.webp") || here.has(f));
@@ -462,7 +463,8 @@ export class PaintedPlace {
 
   update(dt: number, t: number): void { for (const a of this.anim) a(dt, t); this.fadeGrey(dt); }
 
-  destroy(): void { this.dropGreys();
+  private gone = false;
+  destroy(): void { this.gone = true; this.dropGreys();
     this.under.destroy({ children: true }); this.over.destroy({ children: true }); this.lit.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
     this.own?.destroy(true); this.own = undefined;
     for (const url of this.big.splice(0)) letGo(url);

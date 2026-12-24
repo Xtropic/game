@@ -64,15 +64,19 @@ def add(G):
     put("brakk-back", AR, 8, 13, "brakk", [], {"stage": "g27", "flag": "glBackstage"}); put("midge-back", AR, 7, 14, "hg-twin1", [], {"stage": "g27", "flag": "glBackstage"}, "Midge")
     slip("backstage", "Kade appears at Lee's elbow", sett(glKadeBack=True)); put("kade-back", AR, 12, 14, "kade", [], {"stage": "g27", "flag": ["glBackstage", "glKadeBack"]})
     for way in (o["do"] for st in S["backstage"] for o in st.get("options", [])):
-        i = next(i for i, st in enumerate(way) if "battle" in st or "waves his arms" in str(st.get("text"))); way[i:i] = [sett(glBackstage=False), goto(AR, 10, 9, "up")]
+        i = next(i for i, st in enumerate(way) if "battle" in st or "waves his arms" in str(st.get("text"))); way[i:i] = [sett(glBackstage=False), goto(AR, 8, 9, "up")]  # clear of where Nan will walk out
     # the last joke needs its egg: Bertram comes down the path, hat off
-    slip("hatch", "Then Big Bertram comes puffing", sett(glBertramBald=True)); put("bertram-q", QY, 7, 8, "bertram", [say("bertram", "Warm night, isn't it?")], {"stage": "g109", "flag": "glBertramBald"}, "Big Bertram")
+    slip("hatch", "Then Big Bertram comes puffing", sett(glBertramBald=True)); put("bertram-q", QY, 5, 8, "bertram", [say("bertram", "Warm night, isn't it?")], {"stage": "g109", "flag": "glBertramBald"}, "Big Bertram")
     slip("hatch", "The egg splits open", sett(glHatched=True))
     # the raid: Skarra and her troopers on the sand, and Jude marching out to meet them
     slip("raid", "There you are, lightbulb boy", sett(glRaidOn=True)) if _find(S["raid"], "There you are, lightbulb boy") else slip("raid", "\"There you are, lightbulb boy", sett(glRaidOn=True))
-    put("skarra-raid", AR, 10, 5, "skarra", [], {"stage": "g27", "flag": "glRaidOn", "not": "glNanDome"}, "Commander Skarra")
+    put("skarra-raid", AR, 10, 7, "skarra", [], {"stage": "g27", "flag": "glRaidOn", "not": "glNanDome"}, "Commander Skarra")
     for i, (x, y) in enumerate(((6, 6), (14, 6), (16, 8))): put(f"trooper-raid{i}", AR, x, y, "scout", [], {"stage": "g27", "flag": "glRaidOn", "not": "glNanDome"}, "A grey trooper")
-    slip("raid", "And Jude, who has never been scared", sett(glJudeOut=True)); put("jude-raid", AR, 9, 7, "jude", [], {"stage": "g27", "flag": ["glRaidOn", "glJudeOut"], "not": "glJudeSafe"})
+    slip("raid", "And Jude, who has never been scared", sett(glJudeOut=True)); put("jude-raid", AR, 9, 8, "jude", [], {"stage": "g27", "flag": ["glRaidOn", "glJudeOut"], "not": "glJudeSafe"})
+
+    for way in (o["do"] for st in S["raid"] for o in st.get("options", [])):  # beaten, they go back up their ropes
+        for st in way:
+            if "battle" in st: st["win"].insert(0, sett(glRaidOn=False))
 
     # nobody is up in the square and down in the harbour, or out in Brookside, at the same time
     for id, up in (("hb-salt", ("g1", "g2", "g3", "g8", "g9", "g10")), ("hb-mo", ("g1", "g2", "g3", "g8", "g9", "g10")), ("hb-pottle", ("g1", "g2", "g3", "g8", "g9", "g31", "g108", "g110")),
