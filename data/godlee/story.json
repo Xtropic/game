@@ -108093,7 +108093,7 @@
   {
    "id": "amends-sunmarch-1",
    "map": "gl-lighthouse",
-   "x": 8,
+   "x": 10,
    "y": 11,
    "look": "farrokh",
    "talk": [
@@ -108157,7 +108157,7 @@
   {
    "id": "amends-sunmarch-2",
    "map": "gl-lighthouse",
-   "x": 8,
+   "x": 10,
    "y": 11,
    "look": "farrokh",
    "talk": [
