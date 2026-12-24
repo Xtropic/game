@@ -44,7 +44,7 @@ Take its name out of `ALL` on the last line of `tools/godlee/hqchallenges.py`, t
 
 - 656 unit tests pass, and 17 are skipped.
 - `tests/e2e/hqincidents.mjs` plays every ending of all four with a faked Xbox pad, wrong answers as well as right, and passes in all its parts. `hqrooms.mjs` does the same for the rooms, the cove and the gulls.
-- GitHub: every test passed on `4bbda19b`. The final run, on `2595a042`, was still going when this was written.
+- GitHub: all 14 test groups passed on `2595a042`, with the incidents, the rooms, the council, the raid and visiting day among them.
 
 ## Left out, or worth knowing
 
