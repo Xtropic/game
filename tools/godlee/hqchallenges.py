@@ -17,10 +17,10 @@ def patrol(I, base, end, keep, send):
     # who stands where, before and after; and the light of each one's lantern, which is where he's looking
     m = C.maps[COVE]
     def trooper(id, name, talk, spots):
-        for (x, y), flags, no in spots: I.person(id, COVE, x, y, name, [run("seen")], on(*flags, no=no), "inc-trooper"); I.C.actors[-1]["id"] = f"inc-{id}" + ("" if no else "-off")
-    trooper("tired", "A tired trooper", None, [((8, 7), (), ["inc.patrol.sea"]), ((15, 10), ("inc.patrol.sea",), [])])
-    trooper("corporal", "A corporal", None, [((13, 6), (), ["inc.patrol.jetty"]), ((19, 10), ("inc.patrol.jetty",), [])])
-    trooper("gruff", "A tall trooper", None, [((15, 9), (), ["inc.patrol.jetty"]), ((20, 11), ("inc.patrol.jetty",), [])])
+        for i, ((x, y), flags, no) in enumerate(spots): I.person(id + ("", "-off", "-jetty")[i], COVE, x, y, name, talk if talk and i == 1 else [run("seen")], on(*flags, no=no), "inc-trooper")
+    trooper("tired", "A tired trooper", None, [((8, 7), (), ["inc.patrol.sea"]), ((16, 10), ("inc.patrol.sea",), ["inc.patrol.ran3"]), ((21, 10), ("inc.patrol.ran3",), [])])
+    trooper("corporal", "A corporal", None, [((13, 6), (), ["inc.patrol.ran1"]), ((19, 10), ("inc.patrol.ran1",), [])])
+    trooper("gruff", "A tall trooper", None, [((15, 9), (), ["inc.patrol.ran2"]), ((20, 11), ("inc.patrol.ran2",), [])])
     # their lanterns show up best in the dusk; back to daylight whenever Lee isn't there
     dusk, dawn = iff({"eq": {"light": "day"}}, [sett(**{"light": "dusk", f"{F}.day": True})]), iff({"flag": f"{F}.day"}, [sett(**{"light": "day", f"{F}.day": False})])
     for f in C.actors:  # Lee's friends have the evening off
@@ -36,7 +36,7 @@ def patrol(I, base, end, keep, send):
         b("I hate this beach. The only good thing about it is the seals. Did you hear a splash? I'd love it to be a seal."), c("Never mind seals. Eyes on the sand."),
         run("rocks2")])]
     S[f"{F}.rocks2"] = [mood("tension"), choose("What does Lee do?", opt("Throw a stone at the cliff", [sfx("knock"), b("Something knocked."), c("It's a cliff. They do that. Eyes on the sand."), q("He never even turned round. What does he WANT to hear?"), run("rocks2")]),
-               opt("Throw a stone in the sea", [sfx("splash"), b("A SEAL!"), walk("tired", (8, 7), (9, 8), (9, 10), (15, 10)), sett(**{f"{F}.sea": True}), q("It worked! He's not looking at the sand any more. We can get to the log.")]),
+               opt("Throw a stone in the sea", [sfx("splash"), b("A SEAL!"), walk("tired", (8, 7), (9, 8), (9, 10), (16, 10)), sett(**{f"{F}.sea": True}), q("It worked! He's not looking at the sand any more. We can get to the log.")]),
                opt("Get Charlee to howl", [sfx("groan"), c("What was THAT?"), b("Wolf. I'm staying right here, Corporal, in the light, with you."), q("Now he's holding the lantern even tighter."), run("rocks2")]), leave, opt("Wait, and think", []))]
     # behind the log
     S[f"{F}.log"] = [mood("tension"), iff({"flag": f"{F}.jetty"}, [q("There's nobody by the tunnel. Now!")], [
@@ -44,17 +44,18 @@ def patrol(I, base, end, keep, send):
         run("log2")])]
     S[f"{F}.log2"] = [mood("tension"), choose("What does Lee do?", opt("Rattle the fishing net", [sfx("clank"), a("There goes that net again."), c("Leave it."), q("They've stopped listening to the net. What are they waiting for?"), run("log2")]),
                opt("Throw a stone in the sea", [sfx("splash"), c("Was that a boat?"), a("That was a plop, Corporal. Boats creak."), q("Nearly! They both looked up."), run("log2")]),
-               opt("Throw a stone on to the jetty", [sfx("knock"), c("The jetty! He's after a boat! RUN!"), walk("corporal", (13, 6), (14, 8), (19, 10)), sett(**{f"{F}.jetty": True}), q("They've all gone. The tunnel's dark. Come on!")]), leave, opt("Wait, and think", []))]
-    I.person("perrin-log", COVE, 11, 9, "Perrin", [run("log")], here(f"{F}.2"), "inc-perrin-grey")
+               opt("Throw a stone on to the jetty", [sfx("knock"), c("The jetty! He's after a boat! RUN!"), walk("corporal", (13, 6), (14, 8), (19, 10)), sett(**{f"{F}.ran1": True}), walk("gruff", (15, 9), (18, 9), (20, 11)), sett(**{f"{F}.ran2": True}), walk("tired-off", (16, 10), (18, 9), (21, 10)), sett(**{f"{F}.ran3": True, f"{F}.jetty": True}), q("They've all gone. The tunnel's dark. Come on!")]), leave, opt("Wait, and think", []))]
+    I.person("perrin-log", COVE, 11, 9, "Perrin", [run("log")], here(f"{F}.2", no=[f"{F}.over"]), "inc-perrin-grey"); [I.person(f"perrin-door{k}", COVE, x, y, "Perrin", [q("We're through. I've never liked a crab so much.")], here(f"{F}.over", *on_, no=no_), "inc-perrin-grey") for k, x, y, on_, no_ in (("", 13, 5, [], [f"{F}.left"]), ("2", 11, 6, [f"{F}.left"], []))]  # by the tunnel, until they go up
     z = lambda area, when, do: G["zones"].append({"map": COVE, "area": area, "when": when, "do": do})
-    z([9, 9, 12, 10], on(f"{F}.sea", no=[f"{F}.2", f"{F}.away"]), [walk("perrin", (5, 8), (6, 9), (9, 9), (11, 9)), sett(**{f"{F}.2": True, F: 2}), q("Made it. Get down! There are two more of them, by the tunnel."), run("log")])
-    z([12, 5, 13, 6], on(f"{F}.2", f"{F}.jetty", no=[f"{F}.away"]), [walk("perrin-log", (11, 9), (9, 9), (9, 7), (12, 6)), sett(**{F: False, f"{F}.over": True}), dawn, b("It was a crab, Corporal."), c("Back to the ship. Nobody mentions the crab."), q("We're through. I've never liked a crab so much."), {"regroup": True}, iff({"eq": {f"{F}.plan": "stay"}}, keep, send)])
+    z([9, 9, 12, 10], on(f"{F}.sea", no=[f"{F}.2", f"{F}.away"]), [walk("perrin", (5, 8), (6, 9), (8, 9), (9, 11), (11, 11), (11, 9)), sett(**{f"{F}.2": True, F: 2}), q("Made it. Get down! There are two more of them, by the tunnel."), run("log")])
+    for x, path in ((12, ((12, 7), (13, 6), (13, 5))), (13, ((10, 7), (11, 6)))):  # he comes up on the side where Lee isn't
+        z([x, 5, x, 6], on(f"{F}.2", f"{F}.jetty", no=[f"{F}.away"]), [walk("perrin-log", (11, 9), (9, 9), (9, 7), *path), sett(**{f"{F}.over": True, f"{F}.left": x == 13}), {"look": {"x": 19, "y": 9, "stay": True}}, b("It was a crab, Corporal."), c("Back to the ship. Nobody mentions the crab."), {"look": {"x": 12, "y": 6, "secs": .7}}, q("We're through. I've never liked a crab so much."), sett(**{F: False}), dawn, {"regroup": True}, iff({"eq": {f"{F}.plan": "stay"}}, keep, send)])
     z([4, 4, 22, 14], on(f"{F}.away"), [sett(**{f"{F}.away": False}), dusk, *back])
     I.favours["inc-perrin"]["steps"].append("Get Perrin from the rocks to the log, and from the log to the tunnel. Keep out of the lantern light, and listen to what the troopers say.")
     creep = [fade("Lee creeps back round the edge of the cove, keeping low."), sett(**{f"{F}.away": False}), dusk, {"follow": ["ash"]}, *back]
     for w in C.steps:  # back down the tunnel: he is behind the rocks before anybody sees him
         if w["map"] == C.rooms["cellar"][0] and COVE in str(w["do"]): w["do"] = [iff({"flag": f"{F}.away"}, creep, w["do"])]
-    def start(plan): return [sett(**{"quest.inc-perrin.2": True, F: 1, f"{F}.plan": plan}), dusk, {"follow": ["ash"]}, sfx("knock"), mood("tension"), n("A boat bumps on the sand. Three lanterns come ashore. Grey coats."), q("They've come back for me."), iff({"eq": {f"{F}.plan": "sent"}}, [q("They're between us and the tunnel. And your friend's boat is round by the jetty, on the far side of the headland.")]), {"look": {"x": 13, "y": 7}},
+    def start(plan): return [sett(**{"quest.inc-perrin.2": True, F: 1, f"{F}.plan": plan}), dusk, {"follow": ["ash"]}, sfx("knock"), mood("tension"), n("A boat bumps on the sand. Three lanterns come ashore. Grey coats."), q("They've come back for me."), iff({"eq": {f"{F}.plan": "sent"}}, [q("They're between us and the tunnel. And your friend's boat is right round on the far side of the headland.")]), {"look": {"x": 13, "y": 7}},
         toast("Keep out of the lantern light. Get Perrin to the tunnel."), run("rocks")]
     return start
 
@@ -65,7 +66,7 @@ def larder(I):
     G = I.G; say, iff, opt, choose, sett, toast, S = (G[k] for k in ("say", "iff", "opt", "choose", "sett", "toast", "S")); Q = "quest.inc-larder"; found = f"{Q}.3"
     p, s = (lambda t: say("pettifer", t)), (lambda t: say("snooze", t)); again = {"run": "inc.larder.who"}; where = {"run": "inc.larder.where"}; look = opt("Go and look at the clues again", [])
     st = I.favours["inc-larder"]["steps"]; st.insert(1, "Miss Pettifer wants to know what you think happened. You can look at all three clues again first: by the stores, in Nan's cottage, and in the cellar.")
-    S["inc.larder.guess"] = [iff({"flag": "inc.larder.blamed"}, [p("You might go and say sorry to Forewoman Snooze first. I would. She's sharpening a pencil.")],
+    S["inc.larder.guess"] = [iff({"flag": "inc.larder.blamed", "not": "kd.broken.clanghammer"}, [p("You might go and say sorry to Forewoman Snooze first. I would. She's sharpening a pencil.")],
         [iff({"flag": "inc.larder.who"}, [p("One grown-up, and one little one. So where have they got to?"), where], [p("Well? You've seen the crumbs, the biscuit tin and the blanket. So who's been at my cheese?"), again])])]
     S["inc.larder.who"] = [G["mood"]("mystery"), choose("Who does Lee think it was?",
         opt("Two of the kennel critters, a big one and a small one", [p("And which of them can write SORRY? Have another look in that biscuit tin."), toast("Look again: Nan's biscuit tin.")]),
@@ -85,15 +86,15 @@ def larder(I):
 def last(G):
     """At the end of part1.py: while Snooze is cross, she says so before anything else, and the stores are shut."""
     if "larder" not in ALL: return
-    import hq; iff, n = G["iff"], G["n"]; cross = lambda do, was: [iff({"stage": hq.HQ_STAGES, "flag": "inc.larder.blamed"}, do, was)]
+    import hq; iff, n = G["iff"], G["n"]; cross = lambda do, was: [iff({"stage": hq.HQ_STAGES, "flag": "inc.larder.blamed", "not": "kd.broken.clanghammer"}, do, was)]
     for a in G["actors"]:
         if a["id"] == "snooze-lh": a["talk"] = cross([{"run": "inc.larder.sorry"}], a["talk"])
-        if a["id"] == "hq-stores": a["talk"] = cross([n("SHUT, says a notice on the stores. THE QUARTERMASTER IS BUSY EATING CHEESE, APPARENTLY.")], a["talk"])
+        if a["id"] == "hq-stores": a["talk"] = cross([n("SHUT, says a notice on the stores. THE QUARTERMASTER IS BUSY EATING CHEESE, APPARENTLY. ASK HER YOURSELF, IF YOU DARE.")], a["talk"])
 
 
 BAG = dict(brick="The warm brick, wrapped in a sock", box="The dark box, with a lid", sea="The bucket of sea water", flowers="The bunch of flowers", pot="The spare flower pot, a size bigger")
 WANTS = {  # each of the five: its name, what it wants, and what it thinks of everything (nobody's voice: they are read, not heard)
-    1: ("The newt in the pot", "pot", dict(brick="It pats the brick. It offers the brick its pot. The brick doesn't want it.", box="It lifts the pot, looks into the box, says something short in newt, and puts the pot down again.", sea="It gets a drip on its nose, and shuts the pot like a door.", flowers="It plants one, in the hole on top. Now it's a flower pot with a flower in it, running away.",
+    1: ("The newt in the pot", "pot", dict(brick="It pats the brick. It offers the brick its pot. The brick doesn't want it.", box="It lifts the pot, looks into the box, says something short in newt, and puts the pot down again.", sea="It gets a drip on its nose, and shuts the pot like a door.", flowers="It plants one, in the hole on top. Now it's a flower pot with a flower in it.",
         pot="Out of the old one, into the new one. There's room to turn round! It sits down inside it, and waits to be carried home.")),
     2: ("The sootwing", "brick", dict(brick="It hugs the brick. It hugs the sock. It walks home behind them with its eyes shut, bumping into things.", box="It gets into the box, finds that there's no fire in there, and gets out again, very slowly, so that Lee knows it's cross.", sea="It looks at the bucket. It looks at Lee. It moves the bucket away from the fire with one foot.", flowers="It sneezes. Now they're black flowers.", pot="It wears the pot as a hat, and goes back to looking at the fire.")),
     3: ("The coal beetle", "box", dict(brick="It rolls the brick into a corner and sits as far away from it as it can. Too bright, too hot, too socky.", box="In it goes, cobwebs and all. The lid shuts by itself. From inside comes a small, happy hum.", sea="Its cobwebs get wet. It looks at Lee for a long time. Lee says sorry to a beetle.", flowers="It holds them upside down, by the petals, to be polite.", pot="It knocks on the pot. It doesn't get in. There's a hole in the top, and light might come through it.")),
@@ -130,14 +131,14 @@ def sides(I):
         ask["options"].append(opt("I'll listen a bit more first", [])); S[f"inc.spoon.{key}"][:] = heated(who, line, script)
     here = lambda **c: {**I.when(f"{Q}.1", no=[f"{Q}.end"]), **c}
     S["inc.spoon.gilda"] = [G["mood"]("funny"), iff({"atLeast": {T: 1}, "not": "inc.spoon.down"}, [g("FORTY SPOONS! Oh, hello, Lee. Which side are you on?"), choose("What does Lee say?",
-            opt("Yours!", [g("HA! Hear that, Peck?"), *up]), opt("Nobody's. Could the sign come down, please?", [g("Hm. Well. I did put mine up first. All right. It was only a pillowcase."), sett(**{"inc.spoon.down": True}), iff({"below": {T: 2}}, [sett(**{T: 0, "inc.spoon.down": False})]), toast("Gilda's sign is down.")]), opt("Nothing", []))],
+            opt("Yours!", [g("HA! Hear that, Peck?"), *up]), opt("Nobody's. Could the sign come down, please?", [iff({"atLeast": {T: 2}}, [g("Hm. Well. I did put mine up first.")]), g("All right. It was only a pillowcase."), sett(**{"inc.spoon.down": True}), iff({"below": {T: 2}}, [sett(**{T: 0, "inc.spoon.down": False})]), toast("Gilda's sign is down.")]), opt("Nothing", []))],
         [iff({"flag": "inc.spoon.s"}, [g("I went back for my apron last night. She was just standing there, with the drawer open. But she wasn't looking at the spoons, Lee. She was looking at the DOOR."), g("She does that every night, once she's counted. I've never liked to ask her why."), sett(**{"inc.spoon.g": True})], [g("There's a row on, about a spoon. You'd better hear it from her first. She tells it louder.")])])]
-    S["inc.spoon.peck"] = [G["mood"]("funny"), iff({"atLeast": {T: 2}, "not": "inc.spoon.down"}, [p("I'll take my sign down when Gilda takes hers down. Hers went up first. Fair's fair.")], [iff({"atLeast": {T: 2}}, [p("Hers is down? Then so is mine. My arms were getting tired, anyway."), sett(**{T: 0, "inc.spoon.down": False}), sfx("ding"), toast("The signs are down. Everybody has gone a bit quiet.")],
+    S["inc.spoon.peck"] = [G["mood"]("funny"), iff({"atLeast": {T: 2}, "not": "inc.spoon.down"}, [p("I'll take my sign down when Gilda takes hers down. Hers went up first. Fair's fair.")], [iff({"atLeast": {T: 2}}, [p("Hers is down? Then so is mine. It was giving me a headache, anyway."), sett(**{T: 0, "inc.spoon.down": False}), sfx("ding"), toast("The signs are down. Everybody has gone a bit quiet.")],
         [iff({"flag": "inc.spoon.m"}, [p("I put forty chairs out for that meeting. At seven o'clock I put forty chairs away again. He held the door open for me."), p("He never said a word, Lee. And he ALWAYS says a word. I'd ask him about that, if I were you, and not about the spoon."), sett(**{"inc.spoon.p": True})], [p("I'm for the Mayor! I'm not sure what about. You'd better ask him.")])])])]
     I.person("gilda", LH, 21, 7, "Gilda", [{"run": "inc.spoon.gilda"}], here()); I.person("peck", LH, 13, 7, "Mr Peck", [{"run": "inc.spoon.peck"}], here())
     I.person("side1", LH, 20, 8, "A sign", [G["n"]("FORTY SPOONS OR NO SUPPER. It's written on a pillowcase.")], here(atLeast={T: 1}, **{"not": [f"{Q}.end", "inc.spoon.down"]}), "inc-pillow")
-    I.person("side2", LH, 14, 6, "Another sign", [G["n"]("BANG TWICE FOR THE MAYOR. Underneath, somebody has been banging.")], here(atLeast={T: 2}), "inc-bang"); I.person("side3", LH, 17, 8, "A chalk line", [G["n"]("A chalk line. One end says SPOONS and the other says SPEECHES. A gull is standing exactly in the middle, eating the chalk.")], here(atLeast={T: 3}), "inc-chalk")
+    I.person("side2", LH, 14, 6, "Another sign", [G["n"]("BANG TWICE FOR THE MAYOR. Underneath, somebody has been banging.")], here(atLeast={T: 2}), "inc-bang"); I.person("side3", LH, 17, 8, "A chalk line", [G["n"]("A chalk line. One end says SPOONS and the other says SPEECHES. Something has been pecking at the middle.")], here(atLeast={T: 3}), "inc-chalk")
 
 
-FOLK = {"inc-trooper": dict(of="scout"), "inc-gilda": dict(of="th-granny", hue=150), "inc-peck": dict(of="ch-carter2", hue=150), "inc-chalk": dict(made="chalkline", h=1.8), "inc-pillow": dict(made="pillowsign", h=1.5), "inc-bang": dict(made="bangsign", h=1.4)}
+FOLK = {"inc-trooper": dict(of="scout"), "inc-gilda": dict(of="tidewhistler2", hue=-18), "inc-peck": dict(of="tidewhistler1", hue=12, tint="5a7a9a"), "inc-chalk": dict(made="chalkline", h=1.8), "inc-pillow": dict(made="pillowsign", h=1.5), "inc-bang": dict(made="bangsign", h=1.4)}
 ALL = {"perrin": patrol, "larder": larder, "escape": coax, "spoon": sides}

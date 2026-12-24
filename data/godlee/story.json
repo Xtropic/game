@@ -5232,7 +5232,8 @@
              "g109",
              "g110"
             ],
-            "flag": "inc.larder.blamed"
+            "flag": "inc.larder.blamed",
+            "not": "kd.broken.clanghammer"
            },
            "then": [
             {
@@ -6326,12 +6327,13 @@
        "g109",
        "g110"
       ],
-      "flag": "inc.larder.blamed"
+      "flag": "inc.larder.blamed",
+      "not": "kd.broken.clanghammer"
      },
      "then": [
       {
        "say": "",
-       "text": "SHUT, says a notice on the stores. THE QUARTERMASTER IS BUSY EATING CHEESE, APPARENTLY."
+       "text": "SHUT, says a notice on the stores. THE QUARTERMASTER IS BUSY EATING CHEESE, APPARENTLY. ASK HER YOURSELF, IF YOU DARE."
       }
      ],
      "else": [
@@ -103077,7 +103079,7 @@
   {
    "id": "inc-tired-off",
    "map": "gl-hq-cove",
-   "x": 15,
+   "x": 16,
    "y": 10,
    "look": "inc-trooper",
    "talk": [
@@ -103126,6 +103128,66 @@
      "quest.inc-perrin.1",
      "inc.patrol",
      "inc.patrol.sea"
+    ],
+    "not": [
+     "quest.inc-perrin.end",
+     "inc.patrol.ran3"
+    ]
+   },
+   "name": "A tired trooper"
+  },
+  {
+   "id": "inc-tired-jetty",
+   "map": "gl-hq-cove",
+   "x": 21,
+   "y": 10,
+   "look": "inc-trooper",
+   "talk": [
+    {
+     "run": "inc.patrol.seen"
+    }
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol",
+     "inc.patrol.ran3"
     ],
     "not": [
      "quest.inc-perrin.end"
@@ -103187,7 +103249,7 @@
     ],
     "not": [
      "quest.inc-perrin.end",
-     "inc.patrol.jetty"
+     "inc.patrol.ran1"
     ]
    },
    "name": "A corporal"
@@ -103243,7 +103305,7 @@
     "flag": [
      "quest.inc-perrin.1",
      "inc.patrol",
-     "inc.patrol.jetty"
+     "inc.patrol.ran1"
     ],
     "not": [
      "quest.inc-perrin.end"
@@ -103305,7 +103367,7 @@
     ],
     "not": [
      "quest.inc-perrin.end",
-     "inc.patrol.jetty"
+     "inc.patrol.ran2"
     ]
    },
    "name": "A tall trooper"
@@ -103361,7 +103423,7 @@
     "flag": [
      "quest.inc-perrin.1",
      "inc.patrol",
-     "inc.patrol.jetty"
+     "inc.patrol.ran2"
     ],
     "not": [
      "quest.inc-perrin.end"
@@ -103420,6 +103482,127 @@
     "flag": [
      "quest.inc-perrin.1",
      "inc.patrol.2"
+    ],
+    "not": [
+     "quest.inc-perrin.end",
+     "inc.patrol.over"
+    ]
+   },
+   "name": "Perrin"
+  },
+  {
+   "id": "inc-perrin-door",
+   "map": "gl-hq-cove",
+   "x": 13,
+   "y": 5,
+   "look": "inc-perrin-grey",
+   "talk": [
+    {
+     "say": "perrin",
+     "text": "\"We're through. I've never liked a crab so much.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol.over"
+    ],
+    "not": [
+     "quest.inc-perrin.end",
+     "inc.patrol.left"
+    ]
+   },
+   "name": "Perrin"
+  },
+  {
+   "id": "inc-perrin-door2",
+   "map": "gl-hq-cove",
+   "x": 11,
+   "y": 6,
+   "look": "inc-perrin-grey",
+   "talk": [
+    {
+     "say": "perrin",
+     "text": "\"We're through. I've never liked a crab so much.\""
+    }
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol.over",
+     "inc.patrol.left"
     ],
     "not": [
      "quest.inc-perrin.end"
@@ -103583,7 +103766,7 @@
          "then": [
           {
            "say": "hobday",
-           "text": "\"He's teaching me to peel a potato in one go. I'm sixty-eight. I thought I knew how to peel a potato.\""
+           "text": "\"He's teaching me to peel a potato in one go. I've peeled potatoes all my life. I thought I knew how.\""
           }
          ],
          "else": [
@@ -103988,7 +104171,7 @@
        "then": [
         {
          "say": "perrin",
-         "text": "\"One of those three liked seals. I hope he got to see one.\""
+         "text": "\"One of those three troopers liked seals. I hope he got to see one.\""
         }
        ]
       }
@@ -104342,7 +104525,7 @@
    "id": "inc-out1",
    "map": "gl-lighthouse",
    "x": 11,
-   "y": 13,
+   "y": 14,
    "look": "inc-out1",
    "talk": [
     {
@@ -104436,21 +104619,21 @@
    "name": "The running flower pot",
    "flee": [
     8,
-    11,
-    15,
+    13,
+    16,
     15
    ]
   },
   {
    "id": "inc-sat1",
    "map": "gl-lighthouse",
-   "x": 8,
-   "y": 12,
+   "x": 7,
+   "y": 14,
    "look": "inc-out1",
    "talk": [
     {
      "say": "",
-     "text": "Got it! Under the flower pot there's a mossy newt. It looks at Lee, looks at the pot, and pulls the pot back down."
+     "text": "The newt is sitting very still. Every so often it tries to turn round inside its pot, and can't."
     },
     {
      "if": {
@@ -104531,7 +104714,7 @@
      "inc.escape.out1"
     ]
    },
-   "name": "The running flower pot"
+   "name": "The flower pot, sitting still"
   },
   {
    "id": "inc-out2",
@@ -106227,8 +106410,8 @@
   {
    "id": "inc-joss-after",
    "map": "gl-lighthouse",
-   "x": 11,
-   "y": 14,
+   "x": 7,
+   "y": 12,
    "look": "inc-joss",
    "talk": [
     {
@@ -106338,8 +106521,8 @@
   {
    "id": "inc-elsie-after",
    "map": "gl-lighthouse",
-   "x": 12,
-   "y": 15,
+   "x": 8,
+   "y": 11,
    "look": "inc-elsie",
    "talk": [
     {
@@ -106449,8 +106632,8 @@
   {
    "id": "inc-list",
    "map": "gl-lighthouse",
-   "x": 11,
-   "y": 14,
+   "x": 7,
+   "y": 12,
    "look": "inc-list",
    "talk": [
     {
@@ -106833,7 +107016,7 @@
    "talk": [
     {
      "say": "",
-     "text": "A chalk line. One end says SPOONS and the other says SPEECHES. A gull is standing exactly in the middle, eating the chalk."
+     "text": "A chalk line. One end says SPOONS and the other says SPEECHES. Something has been pecking at the middle."
     }
    ],
    "when": {
@@ -134431,8 +134614,16 @@
         9
        ],
        [
-        9,
+        8,
         9
+       ],
+       [
+        9,
+        11
+       ],
+       [
+        11,
+        11
        ],
        [
         11,
@@ -134462,6 +134653,340 @@
    "map": "gl-hq-cove",
    "area": [
     12,
+    5,
+    12,
+    6
+   ],
+   "when": {
+    "stage": [
+     "g36",
+     "g37",
+     "g38",
+     "g39",
+     "g40",
+     "g41",
+     "g42",
+     "g43",
+     "g44",
+     "g45",
+     "g46",
+     "g47",
+     "g48",
+     "g49",
+     "g50",
+     "g51",
+     "g52",
+     "g53",
+     "g54",
+     "g55",
+     "g56",
+     "g57",
+     "g58",
+     "g59",
+     "g60",
+     "g61",
+     "g62",
+     "g63",
+     "g64",
+     "g65",
+     "g66",
+     "g67",
+     "g68",
+     "g69"
+    ],
+    "flag": [
+     "quest.inc-perrin.1",
+     "inc.patrol",
+     "inc.patrol.2",
+     "inc.patrol.jetty"
+    ],
+    "not": [
+     "quest.inc-perrin.end",
+     "inc.patrol.away"
+    ]
+   },
+   "do": [
+    {
+     "ride": {
+      "who": "inc-perrin-log",
+      "path": [
+       [
+        11,
+        9
+       ],
+       [
+        9,
+        9
+       ],
+       [
+        9,
+        7
+       ],
+       [
+        12,
+        7
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        13,
+        5
+       ]
+      ],
+      "solo": true,
+      "soft": true
+     }
+    },
+    {
+     "set": {
+      "inc.patrol.over": true,
+      "inc.patrol.left": false
+     }
+    },
+    {
+     "look": {
+      "x": 19,
+      "y": 9,
+      "stay": true
+     }
+    },
+    {
+     "say": "tired",
+     "text": "\"It was a crab, Corporal.\""
+    },
+    {
+     "say": "corporal",
+     "text": "\"Back to the ship. Nobody mentions the crab.\""
+    },
+    {
+     "look": {
+      "x": 12,
+      "y": 6,
+      "secs": 0.7
+     }
+    },
+    {
+     "say": "perrin",
+     "text": "\"We're through. I've never liked a crab so much.\""
+    },
+    {
+     "set": {
+      "inc.patrol": false
+     }
+    },
+    {
+     "if": {
+      "flag": "inc.patrol.day"
+     },
+     "then": [
+      {
+       "set": {
+        "light": "day",
+        "inc.patrol.day": false
+       }
+      }
+     ]
+    },
+    {
+     "regroup": true
+    },
+    {
+     "if": {
+      "eq": {
+       "inc.patrol.plan": "stay"
+      }
+     },
+     "then": [
+      {
+       "fade": "Up through the tunnel, slowly, to Nan's fire."
+      },
+      {
+       "set": {
+        "inc.perrin": "stay",
+        "inc.perrin.stay": true,
+        "quest.inc-perrin.end": true,
+        "inc.on": false
+       }
+      },
+      {
+       "mark": "inc.perrin.at"
+      },
+      {
+       "if": {
+        "not": "inc.lift.from"
+       },
+       "then": [
+        {
+         "set": {
+          "inc.lift": false,
+          "quest.inc-lift2.1": false
+         }
+        }
+       ]
+      },
+      {
+       "if": {
+        "stage": [
+         "g36",
+         "g37",
+         "g38",
+         "g39",
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "inc.perrin.before": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-in-hq-cottage",
+        "x": 2,
+        "y": 4,
+        "facing": "right"
+       }
+      },
+      {
+       "say": "perrin",
+       "text": "\"It's warm. I'd forgotten that it could be.\""
+      },
+      {
+       "toast": "Perrin is staying at the cottage."
+      }
+     ],
+     "else": [
+      {
+       "fade": "Captain Ami's boat slips out on the evening tide, close to the shore, with no lamp lit."
+      },
+      {
+       "set": {
+        "inc.perrin": "sent",
+        "inc.perrin.sent": true,
+        "quest.inc-perrin.end": true,
+        "inc.on": false
+       }
+      },
+      {
+       "mark": "inc.perrin.at"
+      },
+      {
+       "if": {
+        "not": "inc.lift.from"
+       },
+       "then": [
+        {
+         "set": {
+          "inc.lift": false,
+          "quest.inc-lift2.1": false
+         }
+        }
+       ]
+      },
+      {
+       "if": {
+        "stage": [
+         "g36",
+         "g37",
+         "g38",
+         "g39",
+         "g40",
+         "g41",
+         "g42",
+         "g43",
+         "g44",
+         "g45",
+         "g46",
+         "g47",
+         "g48",
+         "g49",
+         "g50",
+         "g51",
+         "g52",
+         "g53",
+         "g54",
+         "g55",
+         "g56",
+         "g57",
+         "g58",
+         "g59",
+         "g60",
+         "g61",
+         "g62",
+         "g63",
+         "g64",
+         "g65",
+         "g66",
+         "g67",
+         "g68",
+         "g69"
+        ]
+       },
+       "then": [
+        {
+         "set": {
+          "inc.perrin.before": true
+         }
+        }
+       ]
+      },
+      {
+       "goto": {
+        "map": "gl-hq-cove",
+        "x": 6,
+        "y": 8,
+        "facing": "left"
+       }
+      },
+      {
+       "say": "",
+       "text": "The beach is empty again. There's one grey glove on the sand."
+      },
+      {
+       "toast": "Perrin is on his way home."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "map": "gl-hq-cove",
+   "area": [
+    13,
     5,
     13,
     6
@@ -134532,7 +135057,11 @@
         7
        ],
        [
-        12,
+        10,
+        7
+       ],
+       [
+        11,
         6
        ]
       ],
@@ -134542,8 +135071,39 @@
     },
     {
      "set": {
-      "inc.patrol": false,
-      "inc.patrol.over": true
+      "inc.patrol.over": true,
+      "inc.patrol.left": true
+     }
+    },
+    {
+     "look": {
+      "x": 19,
+      "y": 9,
+      "stay": true
+     }
+    },
+    {
+     "say": "tired",
+     "text": "\"It was a crab, Corporal.\""
+    },
+    {
+     "say": "corporal",
+     "text": "\"Back to the ship. Nobody mentions the crab.\""
+    },
+    {
+     "look": {
+      "x": 12,
+      "y": 6,
+      "secs": 0.7
+     }
+    },
+    {
+     "say": "perrin",
+     "text": "\"We're through. I've never liked a crab so much.\""
+    },
+    {
+     "set": {
+      "inc.patrol": false
      }
     },
     {
@@ -134558,18 +135118,6 @@
        }
       }
      ]
-    },
-    {
-     "say": "tired",
-     "text": "\"It was a crab, Corporal.\""
-    },
-    {
-     "say": "corporal",
-     "text": "\"Back to the ship. Nobody mentions the crab.\""
-    },
-    {
-     "say": "perrin",
-     "text": "\"We're through. I've never liked a crab so much.\""
     },
     {
      "regroup": true
@@ -135007,6 +135555,9 @@
       "inc.patrol.2": false,
       "inc.patrol.sea": false,
       "inc.patrol.jetty": false,
+      "inc.patrol.ran1": false,
+      "inc.patrol.ran2": false,
+      "inc.patrol.ran3": false,
       "inc.patrol.away": false
      }
     },
@@ -135022,6 +135573,9 @@
        }
       }
      ]
+    },
+    {
+     "regroup": true
     }
    ]
   },
@@ -135130,20 +135684,20 @@
                 {
                  "if": {
                   "flag": [
-                   "chair.marisol",
-                   "quest.inc-perrin-note.1"
+                   "hq.kennel1",
+                   "quest.inc-escape-note.1"
                   ],
                   "not": [
-                   "quest.inc-perrin.1"
+                   "quest.inc-escape.1"
                   ]
                  },
                  "then": [
                   {
                    "set": {
-                    "quest.inc-perrin.1": true,
+                    "quest.inc-escape.1": true,
                     "inc.on": true,
                     "inc.note": false,
-                    "quest.inc-perrin-note.1": false
+                    "quest.inc-escape-note.1": false
                    }
                   },
                   {
@@ -135172,47 +135726,27 @@
                    "mark": "inc.last"
                   },
                   {
-                   "mood": "tension"
-                  },
-                  {
-                   "sfx": "wind"
-                  },
-                  {
-                   "say": "",
-                   "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
-                  },
-                  {
-                   "look": {
-                    "x": 6,
-                    "y": 7
-                   }
-                  },
-                  {
-                   "say": "",
-                   "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
-                  },
-                  {
-                   "toast": "Go down the trapdoor in the lamp room, to the cove."
+                   "run": "inc.escape.start"
                   }
                  ],
                  "else": [
                   {
                    "if": {
                     "flag": [
-                     "hq.kennel1",
-                     "quest.inc-escape-note.1"
+                     "chair.snooze",
+                     "quest.inc-larder-note.1"
                     ],
                     "not": [
-                     "quest.inc-escape.1"
+                     "quest.inc-larder.1"
                     ]
                    },
                    "then": [
                     {
                      "set": {
-                      "quest.inc-escape.1": true,
+                      "quest.inc-larder.1": true,
                       "inc.on": true,
                       "inc.note": false,
-                      "quest.inc-escape-note.1": false
+                      "quest.inc-larder-note.1": false
                      }
                     },
                     {
@@ -135241,24 +135775,7 @@
                      "mark": "inc.last"
                     },
                     {
-                     "sfx": "hop"
-                    },
-                    {
-                     "look": {
-                      "x": 6,
-                      "y": 13
-                     }
-                    },
-                    {
-                     "say": "",
-                     "text": "The kennel door is wide open. The kennel door is never open."
-                    },
-                    {
-                     "say": "",
-                     "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                    },
-                    {
-                     "toast": "The critters are out! Marnie is outside the kennel."
+                     "run": "inc.larder.start"
                     }
                    ],
                    "else": [
@@ -135266,19 +135783,22 @@
                      "if": {
                       "flag": [
                        "chair.snooze",
-                       "quest.inc-larder-note.1"
+                       "chair.mayor",
+                       "quest.inc-spoon-note.1"
                       ],
                       "not": [
-                       "quest.inc-larder.1"
+                       "quest.inc-spoon.1",
+                       "kd.broken.clanghammer",
+                       "kd.broken.puddlebrook"
                       ]
                      },
                      "then": [
                       {
                        "set": {
-                        "quest.inc-larder.1": true,
+                        "quest.inc-spoon.1": true,
                         "inc.on": true,
                         "inc.note": false,
-                        "quest.inc-larder-note.1": false
+                        "quest.inc-spoon-note.1": false
                        }
                       },
                       {
@@ -135307,40 +135827,26 @@
                        "mark": "inc.last"
                       },
                       {
-                       "say": "",
-                       "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                      },
-                      {
-                       "look": {
-                        "x": 10,
-                        "y": 13
-                       }
-                      },
-                      {
-                       "toast": "Miss Pettifer, by the stores, would like a word."
+                       "run": "inc.spoon.start"
                       }
                      ],
                      "else": [
                       {
                        "if": {
                         "flag": [
-                         "chair.snooze",
-                         "chair.mayor",
-                         "quest.inc-spoon-note.1"
+                         "hq.kennel1"
                         ],
                         "not": [
-                         "quest.inc-spoon.1",
-                         "kd.broken.clanghammer",
-                         "kd.broken.puddlebrook"
+                         "quest.inc-escape.1"
                         ]
                        },
                        "then": [
                         {
                          "set": {
-                          "quest.inc-spoon.1": true,
+                          "quest.inc-escape.1": true,
                           "inc.on": true,
                           "inc.note": false,
-                          "quest.inc-spoon-note.1": false
+                          "quest.inc-escape-note.1": false
                          }
                         },
                         {
@@ -135369,39 +135875,26 @@
                          "mark": "inc.last"
                         },
                         {
-                         "sfx": "clank"
-                        },
-                        {
-                         "look": {
-                          "x": 16,
-                          "y": 8
-                         }
-                        },
-                        {
-                         "say": "",
-                         "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                        },
-                        {
-                         "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                         "run": "inc.escape.start"
                         }
                        ],
                        "else": [
                         {
                          "if": {
                           "flag": [
-                           "chair.marisol"
+                           "chair.snooze"
                           ],
                           "not": [
-                           "quest.inc-perrin.1"
+                           "quest.inc-larder.1"
                           ]
                          },
                          "then": [
                           {
                            "set": {
-                            "quest.inc-perrin.1": true,
+                            "quest.inc-larder.1": true,
                             "inc.on": true,
                             "inc.note": false,
-                            "quest.inc-perrin-note.1": false
+                            "quest.inc-larder-note.1": false
                            }
                           },
                           {
@@ -135430,46 +135923,29 @@
                            "mark": "inc.last"
                           },
                           {
-                           "mood": "tension"
-                          },
-                          {
-                           "sfx": "wind"
-                          },
-                          {
-                           "say": "",
-                           "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
-                          },
-                          {
-                           "look": {
-                            "x": 6,
-                            "y": 7
-                           }
-                          },
-                          {
-                           "say": "",
-                           "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
-                          },
-                          {
-                           "toast": "Go down the trapdoor in the lamp room, to the cove."
+                           "run": "inc.larder.start"
                           }
                          ],
                          "else": [
                           {
                            "if": {
                             "flag": [
-                             "hq.kennel1"
+                             "chair.snooze",
+                             "chair.mayor"
                             ],
                             "not": [
-                             "quest.inc-escape.1"
+                             "quest.inc-spoon.1",
+                             "kd.broken.clanghammer",
+                             "kd.broken.puddlebrook"
                             ]
                            },
                            "then": [
                             {
                              "set": {
-                              "quest.inc-escape.1": true,
+                              "quest.inc-spoon.1": true,
                               "inc.on": true,
                               "inc.note": false,
-                              "quest.inc-escape-note.1": false
+                              "quest.inc-spoon-note.1": false
                              }
                             },
                             {
@@ -135498,153 +135974,10 @@
                              "mark": "inc.last"
                             },
                             {
-                             "sfx": "hop"
-                            },
-                            {
-                             "look": {
-                              "x": 6,
-                              "y": 13
-                             }
-                            },
-                            {
-                             "say": "",
-                             "text": "The kennel door is wide open. The kennel door is never open."
-                            },
-                            {
-                             "say": "",
-                             "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                            },
-                            {
-                             "toast": "The critters are out! Marnie is outside the kennel."
+                             "run": "inc.spoon.start"
                             }
                            ],
-                           "else": [
-                            {
-                             "if": {
-                              "flag": [
-                               "chair.snooze"
-                              ],
-                              "not": [
-                               "quest.inc-larder.1"
-                              ]
-                             },
-                             "then": [
-                              {
-                               "set": {
-                                "quest.inc-larder.1": true,
-                                "inc.on": true,
-                                "inc.note": false,
-                                "quest.inc-larder-note.1": false
-                               }
-                              },
-                              {
-                               "if": {
-                                "not": "hq.dock1"
-                               },
-                               "then": [
-                                {
-                                 "set": {
-                                  "inc.lift": true
-                                 }
-                                }
-                               ]
-                              },
-                              {
-                               "if": {
-                                "sameStage": "inc.last"
-                               },
-                               "then": [
-                                {
-                                 "mark": "inc.last2"
-                                }
-                               ]
-                              },
-                              {
-                               "mark": "inc.last"
-                              },
-                              {
-                               "say": "",
-                               "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                              },
-                              {
-                               "look": {
-                                "x": 10,
-                                "y": 13
-                               }
-                              },
-                              {
-                               "toast": "Miss Pettifer, by the stores, would like a word."
-                              }
-                             ],
-                             "else": [
-                              {
-                               "if": {
-                                "flag": [
-                                 "chair.snooze",
-                                 "chair.mayor"
-                                ],
-                                "not": [
-                                 "quest.inc-spoon.1",
-                                 "kd.broken.clanghammer",
-                                 "kd.broken.puddlebrook"
-                                ]
-                               },
-                               "then": [
-                                {
-                                 "set": {
-                                  "quest.inc-spoon.1": true,
-                                  "inc.on": true,
-                                  "inc.note": false,
-                                  "quest.inc-spoon-note.1": false
-                                 }
-                                },
-                                {
-                                 "if": {
-                                  "not": "hq.dock1"
-                                 },
-                                 "then": [
-                                  {
-                                   "set": {
-                                    "inc.lift": true
-                                   }
-                                  }
-                                 ]
-                                },
-                                {
-                                 "if": {
-                                  "sameStage": "inc.last"
-                                 },
-                                 "then": [
-                                  {
-                                   "mark": "inc.last2"
-                                  }
-                                 ]
-                                },
-                                {
-                                 "mark": "inc.last"
-                                },
-                                {
-                                 "sfx": "clank"
-                                },
-                                {
-                                 "look": {
-                                  "x": 16,
-                                  "y": 8
-                                 }
-                                },
-                                {
-                                 "say": "",
-                                 "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                                },
-                                {
-                                 "toast": "Snooze and the Mayor have fallen out. Hear them both."
-                                }
-                               ],
-                               "else": []
-                              }
-                             ]
-                            }
-                           ]
+                           "else": []
                           }
                          ]
                         }
@@ -135778,27 +136111,7 @@
                    "mark": "inc.last"
                   },
                   {
-                   "mood": "tension"
-                  },
-                  {
-                   "sfx": "wind"
-                  },
-                  {
-                   "say": "",
-                   "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
-                  },
-                  {
-                   "look": {
-                    "x": 6,
-                    "y": 7
-                   }
-                  },
-                  {
-                   "say": "",
-                   "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
-                  },
-                  {
-                   "toast": "Go down the trapdoor in the lamp room, to the cove."
+                   "run": "inc.perrin.start"
                   }
                  ],
                  "else": [
@@ -135847,24 +136160,7 @@
                      "mark": "inc.last"
                     },
                     {
-                     "sfx": "hop"
-                    },
-                    {
-                     "look": {
-                      "x": 6,
-                      "y": 13
-                     }
-                    },
-                    {
-                     "say": "",
-                     "text": "The kennel door is wide open. The kennel door is never open."
-                    },
-                    {
-                     "say": "",
-                     "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                    },
-                    {
-                     "toast": "The critters are out! Marnie is outside the kennel."
+                     "run": "inc.escape.start"
                     }
                    ],
                    "else": [
@@ -135913,17 +136209,7 @@
                        "mark": "inc.last"
                       },
                       {
-                       "say": "",
-                       "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                      },
-                      {
-                       "look": {
-                        "x": 10,
-                        "y": 13
-                       }
-                      },
-                      {
-                       "toast": "Miss Pettifer, by the stores, would like a word."
+                       "run": "inc.larder.start"
                       }
                      ],
                      "else": [
@@ -135975,20 +136261,7 @@
                          "mark": "inc.last"
                         },
                         {
-                         "sfx": "clank"
-                        },
-                        {
-                         "look": {
-                          "x": 16,
-                          "y": 8
-                         }
-                        },
-                        {
-                         "say": "",
-                         "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                        },
-                        {
-                         "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                         "run": "inc.spoon.start"
                         }
                        ],
                        "else": [
@@ -136036,27 +136309,7 @@
                            "mark": "inc.last"
                           },
                           {
-                           "mood": "tension"
-                          },
-                          {
-                           "sfx": "wind"
-                          },
-                          {
-                           "say": "",
-                           "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
-                          },
-                          {
-                           "look": {
-                            "x": 6,
-                            "y": 7
-                           }
-                          },
-                          {
-                           "say": "",
-                           "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
-                          },
-                          {
-                           "toast": "Go down the trapdoor in the lamp room, to the cove."
+                           "run": "inc.perrin.start"
                           }
                          ],
                          "else": [
@@ -136104,24 +136357,7 @@
                              "mark": "inc.last"
                             },
                             {
-                             "sfx": "hop"
-                            },
-                            {
-                             "look": {
-                              "x": 6,
-                              "y": 13
-                             }
-                            },
-                            {
-                             "say": "",
-                             "text": "The kennel door is wide open. The kennel door is never open."
-                            },
-                            {
-                             "say": "",
-                             "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                            },
-                            {
-                             "toast": "The critters are out! Marnie is outside the kennel."
+                             "run": "inc.escape.start"
                             }
                            ],
                            "else": [
@@ -136169,17 +136405,7 @@
                                "mark": "inc.last"
                               },
                               {
-                               "say": "",
-                               "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                              },
-                              {
-                               "look": {
-                                "x": 10,
-                                "y": 13
-                               }
-                              },
-                              {
-                               "toast": "Miss Pettifer, by the stores, would like a word."
+                               "run": "inc.larder.start"
                               }
                              ],
                              "else": [
@@ -136230,20 +136456,7 @@
                                  "mark": "inc.last"
                                 },
                                 {
-                                 "sfx": "clank"
-                                },
-                                {
-                                 "look": {
-                                  "x": 16,
-                                  "y": 8
-                                 }
-                                },
-                                {
-                                 "say": "",
-                                 "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                                },
-                                {
-                                 "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                                 "run": "inc.spoon.start"
                                 }
                                ],
                                "else": []
@@ -136414,27 +136627,7 @@
                    "mark": "inc.last"
                   },
                   {
-                   "mood": "tension"
-                  },
-                  {
-                   "sfx": "wind"
-                  },
-                  {
-                   "say": "",
-                   "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
-                  },
-                  {
-                   "look": {
-                    "x": 6,
-                    "y": 7
-                   }
-                  },
-                  {
-                   "say": "",
-                   "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
-                  },
-                  {
-                   "toast": "Go down the trapdoor in the lamp room, to the cove."
+                   "run": "inc.perrin.start"
                   }
                  ],
                  "else": [
@@ -136483,24 +136676,7 @@
                      "mark": "inc.last"
                     },
                     {
-                     "sfx": "hop"
-                    },
-                    {
-                     "look": {
-                      "x": 6,
-                      "y": 13
-                     }
-                    },
-                    {
-                     "say": "",
-                     "text": "The kennel door is wide open. The kennel door is never open."
-                    },
-                    {
-                     "say": "",
-                     "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                    },
-                    {
-                     "toast": "The critters are out! Marnie is outside the kennel."
+                     "run": "inc.escape.start"
                     }
                    ],
                    "else": [
@@ -136549,17 +136725,7 @@
                        "mark": "inc.last"
                       },
                       {
-                       "say": "",
-                       "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                      },
-                      {
-                       "look": {
-                        "x": 10,
-                        "y": 13
-                       }
-                      },
-                      {
-                       "toast": "Miss Pettifer, by the stores, would like a word."
+                       "run": "inc.larder.start"
                       }
                      ],
                      "else": [
@@ -136611,20 +136777,7 @@
                          "mark": "inc.last"
                         },
                         {
-                         "sfx": "clank"
-                        },
-                        {
-                         "look": {
-                          "x": 16,
-                          "y": 8
-                         }
-                        },
-                        {
-                         "say": "",
-                         "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                        },
-                        {
-                         "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                         "run": "inc.spoon.start"
                         }
                        ],
                        "else": [
@@ -136672,27 +136825,7 @@
                            "mark": "inc.last"
                           },
                           {
-                           "mood": "tension"
-                          },
-                          {
-                           "sfx": "wind"
-                          },
-                          {
-                           "say": "",
-                           "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
-                          },
-                          {
-                           "look": {
-                            "x": 6,
-                            "y": 7
-                           }
-                          },
-                          {
-                           "say": "",
-                           "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
-                          },
-                          {
-                           "toast": "Go down the trapdoor in the lamp room, to the cove."
+                           "run": "inc.perrin.start"
                           }
                          ],
                          "else": [
@@ -136740,24 +136873,7 @@
                              "mark": "inc.last"
                             },
                             {
-                             "sfx": "hop"
-                            },
-                            {
-                             "look": {
-                              "x": 6,
-                              "y": 13
-                             }
-                            },
-                            {
-                             "say": "",
-                             "text": "The kennel door is wide open. The kennel door is never open."
-                            },
-                            {
-                             "say": "",
-                             "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                            },
-                            {
-                             "toast": "The critters are out! Marnie is outside the kennel."
+                             "run": "inc.escape.start"
                             }
                            ],
                            "else": [
@@ -136805,17 +136921,7 @@
                                "mark": "inc.last"
                               },
                               {
-                               "say": "",
-                               "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                              },
-                              {
-                               "look": {
-                                "x": 10,
-                                "y": 13
-                               }
-                              },
-                              {
-                               "toast": "Miss Pettifer, by the stores, would like a word."
+                               "run": "inc.larder.start"
                               }
                              ],
                              "else": [
@@ -136866,20 +136972,7 @@
                                  "mark": "inc.last"
                                 },
                                 {
-                                 "sfx": "clank"
-                                },
-                                {
-                                 "look": {
-                                  "x": 16,
-                                  "y": 8
-                                 }
-                                },
-                                {
-                                 "say": "",
-                                 "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                                },
-                                {
-                                 "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                                 "run": "inc.spoon.start"
                                 }
                                ],
                                "else": []
@@ -137013,24 +137106,7 @@
                  "mark": "inc.last"
                 },
                 {
-                 "sfx": "hop"
-                },
-                {
-                 "look": {
-                  "x": 6,
-                  "y": 13
-                 }
-                },
-                {
-                 "say": "",
-                 "text": "The kennel door is wide open. The kennel door is never open."
-                },
-                {
-                 "say": "",
-                 "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                },
-                {
-                 "toast": "The critters are out! Marnie is outside the kennel."
+                 "run": "inc.escape.start"
                 }
                ],
                "else": [
@@ -137079,17 +137155,7 @@
                    "mark": "inc.last"
                   },
                   {
-                   "say": "",
-                   "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                  },
-                  {
-                   "look": {
-                    "x": 10,
-                    "y": 13
-                   }
-                  },
-                  {
-                   "toast": "Miss Pettifer, by the stores, would like a word."
+                   "run": "inc.larder.start"
                   }
                  ],
                  "else": [
@@ -137141,20 +137207,7 @@
                      "mark": "inc.last"
                     },
                     {
-                     "sfx": "clank"
-                    },
-                    {
-                     "look": {
-                      "x": 16,
-                      "y": 8
-                     }
-                    },
-                    {
-                     "say": "",
-                     "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                    },
-                    {
-                     "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                     "run": "inc.spoon.start"
                     }
                    ],
                    "else": [
@@ -137202,24 +137255,7 @@
                        "mark": "inc.last"
                       },
                       {
-                       "sfx": "hop"
-                      },
-                      {
-                       "look": {
-                        "x": 6,
-                        "y": 13
-                       }
-                      },
-                      {
-                       "say": "",
-                       "text": "The kennel door is wide open. The kennel door is never open."
-                      },
-                      {
-                       "say": "",
-                       "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
-                      },
-                      {
-                       "toast": "The critters are out! Marnie is outside the kennel."
+                       "run": "inc.escape.start"
                       }
                      ],
                      "else": [
@@ -137267,17 +137303,7 @@
                          "mark": "inc.last"
                         },
                         {
-                         "say": "",
-                         "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
-                        },
-                        {
-                         "look": {
-                          "x": 10,
-                          "y": 13
-                         }
-                        },
-                        {
-                         "toast": "Miss Pettifer, by the stores, would like a word."
+                         "run": "inc.larder.start"
                         }
                        ],
                        "else": [
@@ -137328,20 +137354,7 @@
                            "mark": "inc.last"
                           },
                           {
-                           "sfx": "clank"
-                          },
-                          {
-                           "look": {
-                            "x": 16,
-                            "y": 8
-                           }
-                          },
-                          {
-                           "say": "",
-                           "text": "There's a row going on up on the headland. It seems to be about a spoon."
-                          },
-                          {
-                           "toast": "Snooze and the Mayor have fallen out. Hear them both."
+                           "run": "inc.spoon.start"
                           }
                          ],
                          "else": []
@@ -168495,6 +168508,31 @@
     ]
    }
   ],
+  "inc.perrin.start": [
+   {
+    "mood": "tension"
+   },
+   {
+    "sfx": "wind"
+   },
+   {
+    "say": "",
+    "text": "The wind gets up out of nowhere. For ten minutes the sea tries to climb the headland. Then it stops, as if somebody has shut a door."
+   },
+   {
+    "look": {
+     "x": 6,
+     "y": 7
+    }
+   },
+   {
+    "say": "",
+    "text": "Charlee runs to the tower and whines at the lamp room floor. There's something down there, in the cove."
+   },
+   {
+    "toast": "Go down the trapdoor in the lamp room, to the cove."
+   }
+  ],
   "inc.patrol.seen": [
    {
     "mood": "tension"
@@ -168643,7 +168681,7 @@
            10
           ],
           [
-           15,
+           16,
            10
           ]
          ],
@@ -168853,6 +168891,59 @@
        },
        {
         "set": {
+         "inc.patrol.ran1": true
+        }
+       },
+       {
+        "ride": {
+         "who": "inc-gruff",
+         "path": [
+          [
+           15,
+           9
+          ],
+          [
+           18,
+           9
+          ],
+          [
+           20,
+           11
+          ]
+         ],
+         "solo": true,
+         "soft": true
+        }
+       },
+       {
+        "set": {
+         "inc.patrol.ran2": true
+        }
+       },
+       {
+        "ride": {
+         "who": "inc-tired-off",
+         "path": [
+          [
+           16,
+           10
+          ],
+          [
+           18,
+           9
+          ],
+          [
+           21,
+           10
+          ]
+         ],
+         "solo": true,
+         "soft": true
+        }
+       },
+       {
+        "set": {
+         "inc.patrol.ran3": true,
          "inc.patrol.jetty": true
         }
        },
@@ -168933,7 +169024,7 @@
      },
      {
       "say": "jersey",
-      "text": "\"Please don't shout. I'm not with them. I was, this morning.\""
+      "text": "\"Please don't shout. I'm not with them. I was, until the storm.\""
      },
      {
       "say": "jersey",
@@ -168945,7 +169036,7 @@
      },
      {
       "say": "jersey",
-      "text": "\"I've been trying to think what colour our front door is, at home. I can't. I've been trying all day.\""
+      "text": "\"I've been trying to think what colour our front door is, at home. I can't. I've tried and tried.\""
      }
     ]
    },
@@ -169020,7 +169111,7 @@
         "then": [
          {
           "say": "perrin",
-          "text": "\"They're between us and the tunnel. And your friend's boat is round by the jetty, on the far side of the headland.\""
+          "text": "\"They're between us and the tunnel. And your friend's boat is right round on the far side of the headland.\""
          }
         ]
        },
@@ -169106,7 +169197,7 @@
         "then": [
          {
           "say": "perrin",
-          "text": "\"They're between us and the tunnel. And your friend's boat is round by the jetty, on the far side of the headland.\""
+          "text": "\"They're between us and the tunnel. And your friend's boat is right round on the far side of the headland.\""
          }
         ]
        },
@@ -169137,6 +169228,28 @@
       ]
      }
     ]
+   }
+  ],
+  "inc.escape.start": [
+   {
+    "sfx": "hop"
+   },
+   {
+    "look": {
+     "x": 6,
+     "y": 13
+    }
+   },
+   {
+    "say": "",
+    "text": "The kennel door is wide open. The kennel door is never open."
+   },
+   {
+    "say": "",
+    "text": "There's something small and round out on the grass, wearing a flower pot. It thinks that nobody can see it."
+   },
+   {
+    "toast": "The critters are out! Marnie is outside the kennel."
    }
   ],
   "inc.escape.coax1": [
@@ -169202,7 +169315,7 @@
       "do": [
        {
         "say": "kennel1",
-        "text": "It plants one, in the hole on top. Now it's a flower pot with a flower in it, running away."
+        "text": "It plants one, in the hole on top. Now it's a flower pot with a flower in it."
        },
        {
         "set": {
@@ -170263,6 +170376,18 @@
       "text": "\"They're OUT! Five of my lodgers! They're not lost, they're only being silly. There's nowhere for them to go but here.\""
      },
      {
+      "if": {
+       "flag": "inc.escape.sat",
+       "not": "inc.escape.bag"
+      },
+      "then": [
+       {
+        "say": "marnie",
+        "text": "\"You've caught one already? Good lad! It won't go indoors, though. See if you can work out why.\""
+       }
+      ]
+     },
+     {
       "say": "marnie",
       "text": "\"Two on the headland. The rest like it warm, or dark, or wet, so try Nan's fire, the cellar and the cove.\""
      },
@@ -170285,10 +170410,26 @@
     ]
    }
   ],
+  "inc.larder.start": [
+   {
+    "say": "",
+    "text": "Somebody is arguing with a cheese. No. Somebody is arguing ABOUT a cheese."
+   },
+   {
+    "look": {
+     "x": 10,
+     "y": 13
+    }
+   },
+   {
+    "toast": "Miss Pettifer, by the stores, would like a word."
+   }
+  ],
   "inc.larder.guess": [
    {
     "if": {
-     "flag": "inc.larder.blamed"
+     "flag": "inc.larder.blamed",
+     "not": "kd.broken.clanghammer"
     },
     "then": [
      {
@@ -170542,17 +170683,24 @@
   "inc.larder.meet": [
    {
     "if": {
-     "not": "quest.inc-larder.3"
+     "not": [
+      "quest.inc-larder.3",
+      "inc.larder.who"
+     ]
     },
     "then": [
      {
       "set": {
-       "quest.inc-larder.2": true,
-       "quest.inc-larder.3": true,
        "inc.larder.clever": true
       }
      }
     ]
+   },
+   {
+    "set": {
+     "quest.inc-larder.2": true,
+     "quest.inc-larder.3": true
+    }
    },
    {
     "if": {
@@ -170790,6 +170938,24 @@
       ]
      }
     ]
+   }
+  ],
+  "inc.spoon.start": [
+   {
+    "sfx": "clank"
+   },
+   {
+    "look": {
+     "x": 16,
+     "y": 8
+    }
+   },
+   {
+    "say": "",
+    "text": "There's a row going on up on the headland. It seems to be about a spoon."
+   },
+   {
+    "toast": "Snooze and the Mayor have fallen out. Hear them both."
    }
   ],
   "inc.spoon.snooze": [
@@ -171723,8 +171889,21 @@
         "label": "Nobody's. Could the sign come down, please?",
         "do": [
          {
+          "if": {
+           "atLeast": {
+            "inc.spoon.t": 2
+           }
+          },
+          "then": [
+           {
+            "say": "gilda",
+            "text": "\"Hm. Well. I did put mine up first.\""
+           }
+          ]
+         },
+         {
           "say": "gilda",
-          "text": "\"Hm. Well. I did put mine up first. All right. It was only a pillowcase.\""
+          "text": "\"All right. It was only a pillowcase.\""
          },
          {
           "set": {
@@ -171815,7 +171994,7 @@
       "then": [
        {
         "say": "peck",
-        "text": "\"Hers is down? Then so is mine. My arms were getting tired, anyway.\""
+        "text": "\"Hers is down? Then so is mine. It was giving me a headache, anyway.\""
        },
        {
         "set": {
