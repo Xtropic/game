@@ -26,7 +26,7 @@ import { applyEditionLooks } from "./edition/looks";
 import { loadPaintedIndex } from "./world/painted";
 import { preloadRecruitFaces } from "./ui/joinCard";
 import { GODLEE } from "./edition/edition";
-import { setupTv } from "./core/tv";
+import { cornerCard, setupTv } from "./core/tv";
 import { TitleScene, titleWanted } from "./ui/titleScene";
 
 /** Tests drive the page with a clean slate each time: no copy of the saves, no timed saves. With ?title they see it all. */
@@ -69,10 +69,9 @@ async function boot(): Promise<void> {
   if (GODLEE) audio.start(); // straight away where the browser allows it (a new game loads the page afresh, and its first scene has music); otherwise the first press wakes it
   // Edge on an Xbox starts sound only after a click of its own pointer: a controller's buttons don't count there (Lee's Xbox, 24 December)
   if (GODLEE) {
-    const box = document.createElement("div"); let shown = 0;
-    box.style.cssText = "position:fixed;top:5vh;left:50%;transform:translateX(-50%);max-width:70vw;padding:1.6vh 2.4vh;font:3vh/1.4 Georgia,serif;color:#fff4dc;background:#1a120cf2;border:2px solid #d89a4a;border-radius:1.4vh;text-align:center;z-index:50";
+    const box = cornerCard(); let shown = 0;
     box.innerHTML = "<b>Turn the sound on</b><br>1. Hold the Menu button and turn game controls off.<br>2. Point at this box and press A once.<br>3. Hold Menu again and choose Use game controls.";
-    setInterval(() => { if (padState.used && audio.blocked && shown < 90) { shown++; if (!box.isConnected) document.body.append(box); } else box.remove(); }, 1000); // a minute and a half at most, so it can't stay in the way
+    setInterval(() => { if (padState.used && audio.blocked && shown < 90 && !document.getElementById("pad-card")) { shown++; if (!box.isConnected) document.body.append(box); } else box.remove(); }, 1000); // a minute and a half at most, so it can't stay in the way
   }
   // every menu answers every press
   const menuUp = (): boolean => { const t = game.scenes.top; return t === scene ? scene.panelUp : t instanceof BattleScene ? t.mode === "menu" || t.mode === "target" || t.mode === "over" : t instanceof TitleScene || t instanceof DuelScene || t instanceof GuideScene || (t instanceof ArmyScene && t.phase === "over"); };

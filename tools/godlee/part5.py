@@ -35,7 +35,7 @@ def add(G):
         **{st: {EM + "?emHorn": [16, 5], EM + "?emTansy": [12, 16], EM: [6, 3], SC + "?!glDye": [7, 7], SC: [7, 9]} for st in ("g51", "g52")},
         "g53": {EM: [16, 5]},
         "g54": {EM: [24, 4]},
-        "g55": {EM: [24, 5]},
+        "g55": {EM: [24, 3]},
     })
 
     # ---------------- the tide road ----------------
@@ -418,7 +418,7 @@ def add(G):
         actor("horn", EM, 17, 4, "glint", [run("callDebate")], {"stage": TASKS, "not": "glDebateCalled"}, "The old horn"),
         actor("horn-debate", EM, 17, 4, "glint", [run("debate")], {"stage": "g53", "not": "glDebateOn"}, "The old horn"),  # A at the horn starts the debate too: Lee is already standing there (story audit 6)
         actor("emkid", EM, 20, 15, "kid", [say("emberfolk", "My dad's Ashfell and my mum's Steamrift. Dinner's been really quiet.")], {"stage": ["g50", "g51", "g52"]}, "An Emberglen kid"),
-        actor("lump", EM, 24, 5, "glint", [run("page")], {"stage": "g55"}, "A cooling lump of lava"),
+        actor("lump", EM, 24, 3, "glint", [run("page")], {"stage": "g55"}, "A cooling lump of lava"),
         actor("tansy-lh", LH, 13, 9, "tansy", [say("tansy", "One cup of glowing water a day. Don't panic.")], {"flag": "chair.panic", "stage": "g59"}),
     ])
     steps.extend([
@@ -464,7 +464,7 @@ def add(G):
                       unit("slag", "Sergeant Slag", "scout", "foe", "front", [182, 104], ["baton", "gl.drain"], cast="warden", hp=84, level=8, shield=True),
                       unit("vt1", "Armada trooper", "scout", "foe", "front", [160, 124], ["baton"], cast="warden", hp=36, level=7),
                       unit("vt2", "Armada trooper", "scout", "foe", "back", [222, 100], ["baton"], cast="warden", hp=34, level=7, shield=True),
-                      unit("vt3", "Armada trooper", "scout", "foe", "back", [214, 128], ["baton"], cast="warden", hp=34, level=7)],
+                      unit("vt3", "Armada trooper", "scout", "foe", "back", [244, 112], ["baton"], cast="warden", hp=34, level=7)],
         },
         "gl-steamwings": {
             "id": "gl-steamwings", "name": "Steam puffwings", "backdrop": "fire",

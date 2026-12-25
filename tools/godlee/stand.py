@@ -83,7 +83,8 @@ def add(G):
                    ("bs-granny", ("g31", "g108", "g109", "g110")), ("bs-grandad", ("g31", "g108", "g109", "g110"))):
         assert "stage" not in (by[id].get("when") or {}), id; when(id, stage=[g for g in span(1, 110) if g not in up])
     # Mrs Crumb and Old Salt keep their own faces: these people used to borrow them
-    for id, look in {'in-clerk': 'hg-clerk', 'in-weaver': 'cs-dechen', 'in-pressman': 'hg-miller', 'in-turf1': 'eg-runa', 'in-hotbread': 'eg-bunner', 'in-turf2': 'eg-washer', 'in-rope': 'eg-pipes', 'bs-mill': 'ch-miller', 'liftman': 'cs-warden', 'fm1': 'fm-herder1'}.items(): by[id]["look"] = look
+    for id, look in {'in-clerk': 'hg-clerk', 'in-weaver': 'cs-dechen', 'in-pressman': 'hg-miller', 'in-turf1': 'eg-runa', 'in-hotbread': 'eg-bunner', 'in-turf2': 'eg-washer', 'in-rope': 'eg-pipes', 'bs-mill': 'ch-miller', 'liftman': 'cs-warden', 'fm1': 'fm-herder1',
+                     'grey1': 'ch-gran2', 'grey2': 'ch-shopper', 'in-grey1': 'ch-tea', 'in-grey2': 'ch-carter', 'in-grey3': 'hg-bargee', 'gloam-grey1': 'ch-carter2'}.items(): by[id]["look"] = look
     # and nobody on a tile another person already has, at the same time
     seen = {}
     for a in actors:

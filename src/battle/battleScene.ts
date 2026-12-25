@@ -344,6 +344,12 @@ export class BattleScene implements Scene {
     if (GODLEE) { const pots = gadgets.filter((k) => kindOf(k) === "craft"); items.push(...pots); attack.push(...gadgets.filter((k) => !pots.includes(k))); gadgets.length = 0; } // the few he picked fit on one page (edition/moves.ts); things thrown from the pack are Items
     return [{ name: GODLEE ? "Moves" : "Attack", ks: attack }, { name: "Gadgets", ks: gadgets }, { name: GODLEE ? "Team" : "Charlee", ks: charlee }, { name: "Council", ks: council }, { name: "Items", ks: items }, { name: "Light", ks: light }, { name: petName, ks: pets }].filter((g) => g.ks.length);
   }
+  /** A move with nobody to use it on (a whistle with no critters about): greyed out, and it says so instead of asking who. */
+  private idle(u: Unit, k: string): boolean { return !this.isCmd(k) && !targetsFor(this.s, this.book, u, k).length; }
+  private aim(u: Unit, k: string): void {
+    if (this.idle(u, k)) { this.mode = "menu"; sfx.bump(); return; }
+    this.mode = "target"; this.tcursor = Math.max(0, targetsFor(this.s, this.book, u, k).findIndex((t) => t.side !== u.side));
+  }
   private entry(k: string): { name: string; note: string; kind?: string } {
     if (k === "run") return { name: "Run", note: `Try to get away (about ${Math.round(fleeChance(this.s) * 100)}% chance). If it fails, they get a free turn.` };
     if (k === "release") return { name: "Let them go", note: "They're no match for you. Stand aside and let them leave. No fight, and nothing learned from it." };
@@ -682,7 +688,7 @@ export class BattleScene implements Scene {
    *  use (until it is used, or the fight ends: flags coach.call, coach.focus, coach.pack, coach.council). */
   private coachBox = new Container(); private coachBg = new Graphics();
   private coachText = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontSize: 22, fill: "#fff4dc", fontWeight: "bold", align: "center", wordWrap: true, wordWrapWidth: 600 } });
-  private coachShown = "";
+  private coachShown = ""; private coachFoot = 0;
   private coachOffered = new Set<string>();
   private rescueTip = false;
   /** Charlee's save plays at normal speed whatever the battle speed setting, so it can be seen. */
@@ -739,7 +745,7 @@ export class BattleScene implements Scene {
     this.coachText.text = text; this.coachText.style.fontSize = fs; this.coachText.style.wordWrapWidth = w - 28; this.coachText.anchor.set(0.5, 0);
     const bh = this.coachText.height + 16, y = this.wide ? this.game.height - this.inset.y - 72 - bh : this.sy + this.sh - bh - 8; // along the bottom of the stage: clear of the banners and the fighters' heads
     const x = this.wide ? Math.min(this.game.width - w - 16, Math.max(from, (this.game.width - w) / 2)) : this.sx + (this.sw - w) / 2;
-    this.coachText.x = x + w / 2; this.coachText.y = y + 8;
+    this.coachText.x = x + w / 2; this.coachText.y = y + 8; this.coachBox.y = 0; this.coachFoot = y + bh;
     this.coachBg.clear().roundRect(x, y, w, bh, 10).fill({ color: 0x14100c, alpha: 0.88 }).roundRect(x, y, w, bh, 10).stroke({ color: 0xe0c070, width: 2 });
   }
   /** The move picked answers a first-time prompt. */
@@ -834,7 +840,7 @@ export class BattleScene implements Scene {
         if (inp.wasPressed("up")) this.cursor = (this.cursor + ks.length - 1) % ks.length;
         if (inp.wasPressed("down")) this.cursor = (this.cursor + 1) % ks.length;
         if (inp.wasPressed("confirm") && this.isCmd(ks[this.cursor])) this.choice = { skill: ks[this.cursor], target: "" };
-        else if (inp.wasPressed("confirm")) { this.mode = "target"; const ts = targetsFor(this.s, this.book, u, ks[this.cursor]); this.tcursor = Math.max(0, ts.findIndex((t) => t.side !== u.side)); }
+        else if (inp.wasPressed("confirm")) this.aim(u, ks[this.cursor]);
       } else {
         const ts = targetsFor(this.s, this.book, u, ks[this.cursor]);
         if (inp.wasPressed("left") || inp.wasPressed("up")) this.tcursor = (this.tcursor + ts.length - 1) % ts.length;
@@ -912,7 +918,7 @@ export class BattleScene implements Scene {
       barFX(g, x - 7, y + 3, 14, u.hp / u.maxHp, "#d06a5a", 1.4);
       if (u.kith && u.calm > 0) barFX(g, x - 7, y + 5.6, 14, u.calm / 100, "#ffe6a8", 0.9);
       if (u.shield && alive(u) && this.mode !== "target") textFX(g, "SHIELD", x, y + 14, "#9ad0ff", 4);
-      { const sts = Object.keys(u.states ?? {}); if (u.brittle) sts.push("cracked"); sts.forEach((st, i) => { const l = STATE_LOOK[st] ?? { label: "CRACKED", col: "#e8d8c8" }; textFX(g, l.label, x - (sts.length - 1) * 7 + i * 14, y + 9 + (u.kith && u.calm > 0 ? 2 : 0), l.col, 4); }); }
+      { const sts = Object.keys(u.states ?? {}); if (u.brittle) sts.push("cracked"); sts.forEach((st, i) => { const l = STATE_LOOK[st] ?? { label: "CRACKED", col: "#e8d8c8" }; textFX(g, l.label, x, y + 9 + (u.kith && u.calm > 0 ? 2 : 0) + (i + (u.shield && i ? 1 : 0)) * 5, l.col, 4); /* one under another, round the word SHIELD */ }); }
       if (s.phase === "ally" && u.intent) {
         // how much the party can read depends on their sharpest wits against this foe's
         const sk = this.book[u.intent.skill], tgt = unit(s, u.intent.target), read = intentRead(s, u);
@@ -937,6 +943,15 @@ export class BattleScene implements Scene {
       }
     }
     // effects
+    const words: { x: number; y: number; w: number; h: number }[] = []; // words already up: the next one goes above them, never through them
+    const wide = (t: string, size: number): number => { g.font = `800 ${size * 8}px ${HUD_FONT}`; return g.measureText(t).width / 8 + 2; };
+    if (this.banner && !this.bigBanner() && this.banner.t < 2.2) words.push({ x: CW / 2, y: 22 + this.upTop() * 0.7, w: wide(this.banner.text, 8), h: 9 });
+    { const out = this.wide ? (this.ox - Math.max(8, this.inset.x) * (this.cv.width / this.game.width)) / k : 0, y = this.wide ? 7 + this.upTop() : this.inset.y ? 13 : 7; words.push({ x: 224 + (this.wide ? out + 6 : 0), y, w: 80, h: 6 }, { x: 38 - out, y: 7 + this.upTop(), w: 66, h: 6 }); } // the NERVE and TEAM meters
+    const clear = (t: string, x: number, y: number, size: number): number => {
+      const w = wide(t, size), h = size * 1.15, lo = this.upTop() + size * 0.6, hits = (yy: number) => words.find((o) => Math.abs(o.x - x) < (o.w + w) / 2 && Math.abs(o.y - yy) < (o.h + h) / 2);
+      let yy = Math.max(y, lo); for (let i = 0, up = 1; i < 8; i++) { const o = hits(yy); if (!o) break; const over = o.y - (o.h + h) / 2 - 0.1; if (up && over >= lo) yy = over; else { up = 0; yy = o.y + (o.h + h) / 2 + 0.1; } }
+      words.push({ x, y: yy, w, h }); return yy;
+    };
     for (const f of this.fx) {
       if (f.t < 0) continue;
       const p = f.t / f.dur;
@@ -952,8 +967,8 @@ export class BattleScene implements Scene {
       else if (f.kind === "flash") flashFX(g, CW, CH, f.col ?? "#fff", p);
       else if (f.kind === "note") { const e = p; noteFX(g, f.x + ((f.x2 ?? f.x) - f.x) * e, f.y + ((f.y2 ?? f.y) - f.y) * e - Math.sin(e * Math.PI) * 10, p); }
       else if (f.kind === "proj") { const x2 = f.x2 ?? f.x, y2 = f.y2 ?? f.y, arc = f.proj === "pot" ? 16 : f.proj === "stone" ? 6 : 3, x = f.x + (x2 - f.x) * p, y = f.y + (y2 - f.y) * p - Math.sin(p * Math.PI) * arc; const dy = (y2 - f.y) / Math.max(1, x2 - f.x) - Math.cos(p * Math.PI) * arc * Math.PI / Math.max(1, Math.abs(x2 - f.x)); projFX(g, f.proj ?? "stone", x, y, x2 >= f.x ? Math.atan(dy) : Math.PI + Math.atan(-dy)); }
-      else if (f.kind === "num") textFX(g, f.text ?? "", f.x, f.y - p * 10, f.col ?? "#fff", f.big ? 10 : 8, p > 0.75 ? (1 - p) * 4 : 1);
-      else if (f.kind === "grade") textFX(g, f.text ?? "", f.x, f.y - p * 5 + (f.x === CW / 2 && f.y < 30 ? this.upTop() * 0.7 : 0), f.col ?? "#fff", f.size ?? 6, p > 0.8 ? (1 - p) * 5 : Math.min(1, p * 8));
+      else if (f.kind === "num") textFX(g, f.text ?? "", f.x, clear(f.text ?? "", f.x, f.y - p * 10, f.big ? 10 : 8), f.col ?? "#fff", f.big ? 10 : 8, p > 0.75 ? (1 - p) * 4 : 1);
+      else if (f.kind === "grade") textFX(g, f.text ?? "", f.x, clear(f.text ?? "", f.x, f.y - p * 5 + (f.x === CW / 2 && f.y < 30 ? this.upTop() * 0.7 : 0), f.size ?? 6), f.col ?? "#fff", f.size ?? 6, p > 0.8 ? (1 - p) * 5 : Math.min(1, p * 8));
     }
     // timing ring: closes on the target, press as it meets the inner ring
     if (this.qte) {
@@ -986,7 +1001,7 @@ export class BattleScene implements Scene {
     while (this.cmdItems.length < ks.length) {
       const i = this.cmdItems.length, t = new Text({ text: "", style: { fontFamily: HUD_FONT, fontSize: 17, fill: "#e8dcc2" } });
       t.eventMode = "static"; t.cursor = "pointer";
-      t.on("pointertap", () => { if (this.mode !== "menu" && this.mode !== "target") return; if (this.cursor === i && this.mode === "target") return; this.cursor = i; const uu = acting(this.s); if (!uu) return; const kk = this.cmds(uu)[i]; if (this.isCmd(kk)) { this.choice = { skill: kk, target: "" }; return; } this.mode = "target"; const ts = targetsFor(this.s, this.book, uu, kk); this.tcursor = Math.max(0, ts.findIndex((tt) => tt.side !== uu.side)); });
+      t.on("pointertap", () => { if (this.mode !== "menu" && this.mode !== "target") return; if (this.cursor === i && this.mode === "target") return; this.cursor = i; const uu = acting(this.s); if (!uu) return; const kk = this.cmds(uu)[i]; if (this.isCmd(kk)) { this.choice = { skill: kk, target: "" }; return; } this.aim(uu, kk); });
       this.hud.addChild(t); this.cmdItems.push(t);
     }
     this.cmdItems.forEach((t, i) => {
@@ -994,12 +1009,12 @@ export class BattleScene implements Scene {
       const sk = this.entry(ks[i]), on = i === this.cursor;
       const big = ks[i] === "call" || sk.kind === "finisher" || sk.kind === "art";
       const ap = (sk as { apply?: string }).apply, stc = s.spark && ap ? STATE_LOOK[ap]?.col : undefined;
-      t.text = `${on ? "▸ " : "   "}${sk.name}${sk.kind === "craft" ? ` ×${s.pack[ks[i]] ?? 0}` : ""}`; t.style.fill = big ? "#ffd890" : this.isCmd(ks[i]) ? (on ? "#bfe0ff" : "#9ab8d0") : stc ? (on ? "#ffffff" : stc) : on ? "#ffe39a" : "#cfc3aa";
+      t.text = `${on ? "▸ " : "   "}${sk.name}${sk.kind === "craft" ? ` ×${s.pack[ks[i]] ?? 0}` : ""}`; t.style.fill = this.idle(u!, ks[i]) ? "#7a7060" : big ? "#ffd890" : this.isCmd(ks[i]) ? (on ? "#bfe0ff" : "#9ab8d0") : stc ? (on ? "#ffffff" : stc) : on ? "#ffe39a" : "#cfc3aa";
       const per = this.wide ? 5 : Math.max(3, Math.floor((this.hudRect.h - 76) / 24)), col = Math.floor(i / per);
       t.x = x + this.inset.x + col * (this.narrow ? 150 : 180); t.y = y + 42 + (i % per) * 24;
     });
     if (this.touchHud) this.touchCommands();
-    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : this.def.noRout ? "Tap to leave the ring" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} to go on` : this.def.noRout ? `Press ${keyFor("confirm")} to leave the ring` : `Press ${keyFor("confirm")} to try again${this.easier() ? `, or ${keyFor("cancel")} to try with gentler fights (Story)` : ""}`) : ks.length ? (this.petTip(u) ?? this.entry(ks[this.cursor]).note) + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
+    this.cmdNote.text = this.mode === "over" ? (device.taps ? (s.phase === "won" || s.escaped ? "Tap to go on" : this.def.noRout ? "Tap to leave the ring" : "Tap to try again") : s.phase === "won" || s.escaped ? `Press ${keyFor("confirm")} to go on` : this.def.noRout ? `Press ${keyFor("confirm")} to leave the ring` : `Press ${keyFor("confirm")} to try again${this.easier() ? `, or ${keyFor("cancel")} to try with gentler fights (Story)` : ""}`) : ks.length ? (this.idle(u!, ks[this.cursor]) ? "Nobody to use it on right now." : this.petTip(u) ?? this.entry(ks[this.cursor]).note) + (this.mode === "target" && !this.touchHud ? `   ·   ${keyFor("cancel")} to go back` : "") : "";
     // log
     this.logText.text = s.log.slice(-4).join("\n");
     if (!this.wide && !this.narrow && !this.touchHud) { // a long move list spills into a third column: keep the log clear of it
@@ -1043,7 +1058,7 @@ export class BattleScene implements Scene {
     this.hint.text = `${this.narrow && !padState.used ? "Tap" : keyFor("timing")}: auto timing ${this.autoTiming ? "on" : "off"}   ·   ${this.narrow && !padState.used ? "" : `${keyFor("auto")}: `}auto battle ${this.autoBattle ? "on" : "off"}${this.narrow && !padState.used ? "" : `   ·   ${keyFor(GODLEE && padState.used ? "menu" : "guide")}: guide`}`;
     if (GODLEE) { this.hint.style.fill = autos.length ? "#ffd890" : "#9a8e78"; this.hint.style.stroke = { color: 0x1a120c, width: autos.length ? 5 : 0 }; this.hint.style.fontWeight = autos.length ? "bold" : "normal"; }
     if (GODLEE) this.hint.text = autos.join("   ·   ") || `${keyFor(padState.used ? "menu" : "guide")}: guide`;
-    if (this.wide) this.floatBoxes(ks.length, step * (rows.length + (this.teamOn() ? 1 : 0)));
+    if (this.wide) { this.floatBoxes(ks.length, step * (rows.length + (this.teamOn() ? 1 : 0))); this.coachBox.y = Math.min(0, this.party.y - 16 - this.coachFoot); } // the hint stays above the names and health
     else if (this.inset.y) { this.cmdNote.style.wordWrapWidth = this.hint.x - this.hint.width - this.cmdNote.x - 24; this.cmdNote.y = this.hint.y + this.hint.height - this.cmdNote.height; } // the note fills the line up to the hints; a longer one grows upwards
   }
 

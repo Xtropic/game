@@ -608,7 +608,7 @@ def add(G):
         actor("loughlan-v", PB, 14, 13, "loughlan", [n("Lochlann is wearing Granny's woolly hat. Nobody knows how he got it. Granny hasn't noticed.")], {"stage": "g31"}),
         actor("grandad-v", PB, 12, 14, "grandad", [say("grandad", "Lee! That's my cap you've got. Suits you better than it ever suited me."), say("grandad", "Did I tell you about the fourteenth hole?")], {"stage": "g31"}),
         actor("granny-v", PB, 13, 14, "granny", [say("granny", "Has he told you about the hole in one? Course he has."), n("Granny laughs so loud a pigeon falls off the roof.")], {"stage": "g31"}),
-        actor("mayor-v", PB, 17, 10, "mayor", [run("mayorHerald")], {"stage": "g31"}),
+        actor("mayor-v", PB, 18, 10, "mayor", [run("mayorHerald")], {"stage": "g31"}),
         actor("pottle-v", PB, 21, 8, "pottle", [run("pottleV")], {"stage": "g31"}),
         # Greyford
         actor("hetty", GV, 14, 12, "hetty", [run("hetty")], {"stage": ["g32", "g33"]}),

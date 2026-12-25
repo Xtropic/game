@@ -51,10 +51,8 @@ export class CraneScene extends MiniScene {
     this.dimAll(0); // the plates behind the words are drawn afresh each frame
     const { W, H } = this, g = this.g.clear(), u = Math.min(W / 16, H / 9), L = LIFTS[this.n], ink = 0x2a1a12;
     // evening over the gorge, the far cliffs, the yard
-    for (let i = 0; i < 12; i++) g.rect(0, (H * 0.8 * i) / 12, W, H * 0.8 / 12 + 1).fill([0x4a6a8c, 0x54769a, 0x6284a4, 0x7492ac, 0x889fb2, 0x9cacb6, 0xb0b8b6, 0xc6c2b2, 0xd8caaa, 0xe4cea0, 0xead09a, 0xeed298][i]);
-    for (const [k, c] of [[0, 0x8a93a0], [1, 0x6c7482]] as const) { const p = [0, H]; for (let i = 0; i <= 14; i++) p.push((W * i) / 14, H * (0.5 + k * 0.1) + Math.sin(i * 2.1 + k * 3) * H * 0.045 + (i % 3) * H * 0.02); p.push(W, H); g.poly(p).fill(c); }
+    this.backdrop("mini-crane", 0.5, 0.5, 1);
     const floor = H * 0.84, cx = W * 0.42, top = H * 0.36;
-    g.rect(0, floor, W, H).fill(0x7c726c); for (let i = 0; i < 22; i++) g.roundRect((i % 11) * W / 11 + (i > 10 ? W / 22 : 0) + 3, floor + 5 + (i > 10 ? H * 0.07 : 0), W / 11 - 6, H * 0.06, 6).fill(i % 3 ? 0x8a807a : 0x928780);
     // the shaft the great wheel goes down
     if (L.look === "wheel") { const hx = cx + L.to * u * 3.4; g.rect(hx - u * 1.3, floor - 5, u * 2.6, H - floor + 5).fill(0x241c20); for (const s of [-1, 1]) g.rect(hx + s * u * 1.3 - 5, floor - u * 0.4, 10, u * 0.5).fill(0xf2c440).stroke({ color: ink, width: 2 }); }
     // the tower

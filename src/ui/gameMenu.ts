@@ -251,7 +251,7 @@ export class GameMenu {
   private choose(): void {
     const tab = this.tabs[this.tab];
     if (tab === "Quests") { if (this.i === 0) this.close(); } // off to do it
-    else if (tab === "Party") { const m = this.members()[this.i]; if (GODLEE) { this.msg = "Lee's team is chosen at the lighthouse (the Team page of the ledger), or at an inn."; return; } if (m) { this.msg = this.host.setTravelling(m.id); this.i = Math.max(0, this.members().findIndex((x) => x.id === m.id)); } } // the list puts travellers first: stay on the friend he picked
+    else if (tab === "Party") { const m = this.members()[this.i]; if (GODLEE) { this.msg = this.teamNote(); return; } if (m) { this.msg = this.host.setTravelling(m.id); this.i = Math.max(0, this.members().findIndex((x) => x.id === m.id)); } } // the list puts travellers first: stay on the friend he picked
     else if (tab === "Gear") { if (this.armed()[this.i]) { this.focus = "slots"; this.slot = 0; } }
     else if (tab === "Moves") {
       const f = this.host.game.flags, m = knownMoves(f)[this.i]; if (!m) return;
@@ -730,10 +730,12 @@ export class GameMenu {
     return y + ATTRS.length * rowH;
   }
 
+  /** Where the team is changed: nothing about the lighthouse until the story gives Lee its ledger. */
+  private teamNote(): string { return this.host.game.flags["base.open"] ? "Lee's team is chosen at the lighthouse (the Team page of the ledger), or at an inn." : ""; }
   private drawParty(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const ms = this.members(), hl = this.host.health();
     this.list(ms.map((m) => ({ label: m.name, sub: `${m.kith && GODLEE ? `${glKindOf(m.id, this.host.game.kith[m.id].species).replace(/^./, (c) => c.toUpperCase())} · ` : m.kith ? `Kith${kithRank(this.host.game.flags, m.id) ? ` · ${rankName(kithRank(this.host.game.flags, m.id))}` : ""} · ` : ""}Level ${m.kith ? this.host.game.kith[m.id].level : this.host.game.progress(m.id).level}${GODLEE && m.kith && m.id !== "ash" ? ((o) => (o ? ` · with ${o === "rhea" ? "Lee" : RECRUIT[o]?.short ?? this.host.names[o] ?? o}` : " · at the kennel"))(ownerOf(this.host.game.flags, m.id)) : m.party ? " · in the party" : GODLEE ? " · resting" : " · at camp"}` })), b, listW, fs, "Nobody yet.");
-    if (this.focus !== "tabs" && !this.msg) this.msg = (GODLEE ? "Lee's team is chosen at the lighthouse (the Team page of the ledger), or at an inn." : say("Enter on someone: take them along, or leave them at camp.", "Tap someone again: take them along, or leave them at camp."));
+    if (this.focus !== "tabs" && !this.msg) this.msg = (GODLEE ? this.teamNote() : say("Enter on someone: take them along, or leave them at camp.", "Tap someone again: take them along, or leave them at camp."));
     const m = ms[this.i]; if (!m) return;
     const g = this.host.game, x = b.x + listW + 18, w = b.w - listW - 18, narrow = w < 380;
     const size = narrow ? Math.min(90, w) : Math.min(110, Math.round(b.h * 0.26));

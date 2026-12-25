@@ -1325,5 +1325,71 @@
   "rig": "beast",
   "h": 30,
   "left": true
+ },
+ "ch-miller": {
+  "rig": "person",
+  "h": 54,
+  "file": "ch-miller.webp",
+  "left": true
+ },
+ "clatter": {
+  "rig": "person",
+  "h": 44,
+  "file": "clatter.webp",
+  "left": true
+ },
+ "tansy": {
+  "rig": "person",
+  "h": 54,
+  "file": "tansy.webp",
+  "left": true
+ },
+ "doldrum": {
+  "rig": "person",
+  "h": 55,
+  "file": "doldrum.webp",
+  "left": true
+ },
+ "grimma": {
+  "rig": "person",
+  "h": 56,
+  "file": "grimma.webp",
+  "left": true
+ },
+ "bolli": {
+  "rig": "person",
+  "h": 55,
+  "file": "bolli.webp",
+  "left": true
+ },
+ "azar": {
+  "rig": "person",
+  "h": 53,
+  "file": "azar.webp",
+  "left": true
+ },
+ "oyun": {
+  "rig": "person",
+  "h": 52,
+  "file": "oyun.webp",
+  "left": true
+ },
+ "tidewhistler1": {
+  "rig": "person",
+  "h": 52,
+  "file": "tidewhistler1.webp",
+  "left": true
+ },
+ "wren": {
+  "rig": "person",
+  "h": 57,
+  "file": "wren.webp",
+  "left": true
+ },
+ "hettymum": {
+  "rig": "person",
+  "h": 54,
+  "file": "hettymum.webp",
+  "left": true
  }
 }

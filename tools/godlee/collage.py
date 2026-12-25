@@ -730,6 +730,16 @@ def build(mid, pats):
         n = lambda x, y, m: (x * 7 + y * 13 + x * y) % m + 1; odd = ("made/jars", "made/firewood", "made/wool:c8b890", "made/jars:3a6a7a")
         city = {**city, "items": city["items"] + [dict(pic=("made/tree:%d" if k == "tree" else "made/pine:%d") % n(x, y, 4), x=x - (.6 if k == "tree" else .45) + n(y, x, 5) * .05 - .15, y=y, w=(2.2 if k == "tree" else 1.9) * (.9 + n(x, y, 3) * .06), dy=.05) for x, y, k in trees]
                 + [dict(pic=odd[n(x, y, 4) - 1], x=x, y=y, w=1.0, dy=.08) for y in range(th) for x in range(tw) if S[y, x] == "crate"]}; trees = []; S[S == "crate"] = ""
+    # every other town's trees are the kit's painted ones too (25 December audit: the drawn triangles looked like clip art)
+    cityart.own("icelake"); mine = dict(cityart.MADE); import oldart; cityart.MADE.update(mine); cityart.MADE.update({"kit" + t: oldart.OURS[t] for t in ("snowpine", "palm", "deadtree")}, kittree=KIT["tree"])  # adventures have their own trees under the same names
+    kit = {"frost": "made/kitsnowpine:%d", "sun": "made/kitpalm:%d", "gloam": "made/kitdeadtree:%d"}.get(region, "made/kittree:%d")
+    if city and "cave" not in city and not inside and trees:
+        own = {(x, y) for x, y, _ in trees}; tr = np.random.default_rng(tw * 31 + th); wood = []
+        for x, y, _ in trees:  # uneven, as they'd grow: never in rows, and never tall enough to hide anybody (or a treasure) on the open ground behind
+            pic = kit % (tr.integers(6) + 1); q = cityart.picture(pic); w = 1.9 + tr.integers(4) * .15
+            back = next((d for d in (1, 2, 3) if y >= d and any(0 <= x + a < tw and (x + a, y - d) not in own for a in (-1, 0, 1))), 4)
+            w = round(min(w, (back + .5) * q.width / q.height), 2); wood.append(dict(pic=pic, x=x + .5 - w / 2 + tr.uniform(-.3, .3), y=y + tr.uniform(-.3 if back > 1 else 0, .08), w=w, dy=.05))
+        city = {**city, "items": city["items"] + wood}; trees = []
     for kind in ["fence", "crate", "flag", "shelf", "table", "bed", "well", "stall", "campfire", "hay", "cave"]:
         lab, n = cc_label(S == kind)
         for sl in find_objects(lab):
@@ -773,6 +783,7 @@ def build(mid, pats):
             if A <= ty < A + th and A <= tx < A + tw: continue
             ey, ex = min(max(ty - A, 0), th - 1), min(max(tx - A, 0), tw - 1)
             if raw[ey][ex] in ("tree", "pines") and not wild:
+                if city: ops.append(((ty + 1) * PX - 1, len(ops), lambda tx=tx, ty=ty, r=np.random.default_rng(tx * 7919 + ty): plant(im, kit % (r.integers(6) + 1), tx + r.uniform(.15, .85), ty + r.uniform(.7, 1.1), 2.3 + r.integers(4) * .25, True))); continue
                 ops.append(((ty + 1) * PX - 1, len(ops), lambda tx=tx, ty=ty, k=raw[ey][ex]: draw_small(im, k, tx * PX, ty * PX, PX, PX, region)))
     for it in (city or {}).get("items", []):  # its buildings and things, each painted once and kept as a walk-behind front
         def place(it=it):
@@ -798,21 +809,25 @@ def build(mid, pats):
     if city and inside: fronts = [f for f in fronts if len(f) > 5 and f[5].get("when")]  # a room's things are part of its picture, but for those that come and go
     if city and (fronts or not inside):  # one sheet of fronts (each picture on it once, trimmed), listed in the index: a city has dozens, and the game's page may hold only 512 files
         SH = 96; seen = {}; SW = max([2048] + [round(q.width * SH / PX) + 2 for _, q, *_ in fronts])  # a picture wider than the sheet (a whole ship) makes a wider sheet
-        for pic, q, *_ in fronts: seen.setdefault((pic, q.size), cityart.picture(pic).resize((round(q.width * SH / PX), round(q.height * SH / PX)), Image.LANCZOS))
+        big = {}  # a town's trees come in many sizes: each is kept once, at its largest, and the game scales it down
+        for pic, q, *_ in fronts:
+            if q.width > big.get(pic, (0, 0))[0]: big[pic] = q.size
+        kept = lambda pic, q: (pic, big[pic] if pic.startswith("made/kit") else q.size)
+        for pic, q in [(p, q) for p, q, *_ in fronts if kept(p, q)[1] == q.size]: seen.setdefault((pic, q.size), cityart.picture(pic).resize((round(q.width * SH / PX), round(q.height * SH / PX)), Image.LANCZOS))
         x = y = row = 0; at = {}
         for key, q in sorted(seen.items(), key=lambda e: -e[1].height):
             if x + q.width > SW: x, y, row = 0, y + row + 2, 0
             at[key] = [x, y, q.width, q.height]; x += q.width + 2; row = max(row, q.height)
         sheet = Image.new("RGBA", (SW, y + row), (0, 0, 0, 0))
         for key, q in seen.items(): sheet.paste(q, tuple(at[key][:2]))
-        if seen: sheet.save(f"{OUT}/{dname}/sheet.webp", quality=78 if len(seen) > 50 else 84, method=4)
-        entry.update(sheet="sheet.webp", fronts=[{"r": at[(pic, q.size)], "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(1 / SH, 6), **(more[0] if more else {})} for pic, q, X, Y, foot, *more in fronts])
+        if seen: sheet.save(f"{OUT}/{dname}/sheet.webp", quality=78 if len(seen) > 50 or any(k[0].startswith("made/kit") for k in seen) else 84, method=6)
+        entry.update(sheet="sheet.webp", fronts=[{"r": at[kept(pic, q)], "x": round(X / PX - A, 3), "y": round(Y / PX - A, 3), "base": round(foot / PX - A - 0.25, 3), "k": round(q.width / PX / at[kept(pic, q)][2] if pic.startswith("made/kit") else 1 / SH, 6), **(more[0] if more else {})} for pic, q, X, Y, foot, *more in fronts])
         if "cave" in city: entry["cave"] = True
     for f in glob.glob(f"{OUT}/{dname}/swap*.webp"): os.remove(f)
     for i, it in enumerate((city or {}).get("swaps", [])):  # things that change when Lee has done something: the game shows each by its flag
         q = cityart.picture(it["pic"]); w = round(it["w"] * 96); q = q.resize((w, round(q.height * w / q.width)), Image.LANCZOS); q.save(f"{OUT}/{dname}/swap{i}.webp", quality=86, method=4)
         entry.setdefault("builds", []).append({"file": f"swap{i}.webp", "x": round(it["x"] + it["w"] / 2, 3), "y": round(it["y"] + 1 + it["dy"], 3), "h": round(q.height / 96, 3), "flag": it["flag"]})
-    im.convert("RGB").save(f"{OUT}/{dname}/ground.webp", quality=city.get("quality", 74) if city and not inside else 82, method=4)
+    im.convert("RGB").save(f"{OUT}/{dname}/ground.webp", quality=city.get("quality", 70 if any(f[0].startswith("made/kit") for f in fronts) else 74) if city and not inside else 82, method=6)  # (the page may hold only 256 MiB)
     if os.path.exists(f"{OUT}/{dname}/fronts.json"): os.remove(f"{OUT}/{dname}/fronts.json")
     if fronts and not city:
         fj = []

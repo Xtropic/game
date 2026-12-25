@@ -15,13 +15,23 @@ function packs(): Promise<Index> | null {
   if (index !== undefined) return index;
   const at = typeof document === "undefined" ? null : document.querySelector?.('meta[name="packs"]')?.getAttribute("content");
   if (!at) return (index = null);
-  const get = (): Promise<Index> => globalThis.fetch(at).then((r) => { if (!r.ok) throw new Error(`${at}: ${r.status}`); return r.json() as Promise<Index>; });
+  const get = (): Promise<Index> => download(at).then((r) => r.json() as Promise<Index>);
   return (index = patient(get).catch((e) => { index = undefined; throw e; }));
 }
 
 const open = new Map<string, { data: Promise<Blob>; timer?: ReturnType<typeof setTimeout> }>();
+/** A whole file, given up on once nothing has arrived for a while. However slow the line, a download that is still coming in carries on. */
+export async function download(name: string, quiet = 20_000): Promise<Response> {
+  const stop = new AbortController(), chunks: Uint8Array<ArrayBuffer>[] = []; let timer: ReturnType<typeof setTimeout> | undefined;
+  const beat = (): void => { clearTimeout(timer); timer = setTimeout(() => stop.abort(new Error(`${name}: nothing for ${quiet / 1000} s`)), quiet); };
+  try {
+    beat(); const r = await globalThis.fetch(name, { signal: stop.signal }); if (!r.ok) throw new Error(`${name}: ${r.status}`);
+    if (!r.body) return r;
+    for (const from = r.body.getReader(); ;) { beat(); const { done, value } = await from.read(); if (done) return new Response(new Blob(chunks)); chunks.push(value); }
+  } finally { clearTimeout(timer); }
+}
 async function readPack(name: string): Promise<Blob> {
-  const r = await globalThis.fetch(name, { signal: AbortSignal.timeout?.(120_000) }); if (!r.ok) throw new Error(`${name}: ${r.status}`);
+  const r = await download(name);
   if (!name.endsWith(".json")) return r.blob();
   const b64 = await r.json() as string, quick = (Uint8Array as unknown as { fromBase64?: (s: string) => Uint8Array<ArrayBuffer> }).fromBase64;
   if (quick) return new Blob([quick.call(Uint8Array, b64)]);

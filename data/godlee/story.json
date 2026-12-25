@@ -955,7 +955,7 @@
     6
    ],
    "gl-puddlebrook": [
-    17,
+    18,
     10
    ]
   },
@@ -965,7 +965,7 @@
     6
    ],
    "gl-puddlebrook?tut.shop": [
-    17,
+    18,
     10
    ],
    "gl-puddlebrook": [
@@ -2482,7 +2482,7 @@
   "g55": {
    "gl-emberglen": [
     24,
-    5
+    3
    ],
    "gl-clanghammer": [
     0,
@@ -3607,7 +3607,7 @@
   {
    "id": "mayor",
    "map": "gl-puddlebrook",
-   "x": 17,
+   "x": 18,
    "y": 10,
    "look": "mayor",
    "talk": [
@@ -3672,7 +3672,140 @@
    "look": "fisher",
    "talk": [
     {
-     "run": "fisher"
+     "if": {
+      "flag": "glStar",
+      "not": [
+       "gurgle.sent",
+       "quest.gurgle.1",
+       "gurgle.done"
+      ],
+      "stage": [
+       "g8",
+       "g9",
+       "g10"
+      ]
+     },
+     "then": [
+      {
+       "if": {
+        "stage": [
+         "g7",
+         "g12",
+         "g72",
+         "g79"
+        ]
+       },
+       "then": [
+        {
+         "run": "fisher"
+        }
+       ],
+       "else": [
+        {
+         "say": "fisher",
+         "text": "\"Lee! Over here, lad. You've got good ears. Do an old man a favour.\""
+        },
+        {
+         "if": {
+          "stage": [
+           "g12",
+           "g13",
+           "g20",
+           "g21",
+           "g22",
+           "g23",
+           "g24",
+           "g25",
+           "g26",
+           "g27",
+           "g29",
+           "g30",
+           "g31",
+           "g32",
+           "g33",
+           "g34",
+           "g35",
+           "g36",
+           "g40",
+           "g41",
+           "g43",
+           "g49",
+           "g50",
+           "g51",
+           "g52",
+           "g53",
+           "g54",
+           "g55",
+           "g59",
+           "g60",
+           "g61",
+           "g62",
+           "g64",
+           "g65",
+           "g67",
+           "g69",
+           "g70",
+           "g72",
+           "g79",
+           "g80",
+           "g81",
+           "g82",
+           "g83",
+           "g85",
+           "g89",
+           "g90",
+           "g91",
+           "g93",
+           "g95",
+           "g99",
+           "g100",
+           "g103",
+           "g108",
+           "g109",
+           "g110"
+          ]
+         },
+         "then": [
+          {
+           "say": "fisher",
+           "text": "\"It's the seals. They've not been right for days. Singing at the rocks half the night, all nineteen of them.\""
+          }
+         ],
+         "else": [
+          {
+           "say": "fisher",
+           "text": "\"It's the seals. They've not been right since that star came down. Singing at the sky half the night, all nineteen of them.\""
+          }
+         ]
+        },
+        {
+         "say": "fisher",
+         "text": "\"Young Pearl's gone along the rocks to find out what's the matter. I'd go with her, but somebody has to watch the tide.\""
+        },
+        {
+         "say": "rhea",
+         "text": "\"Which way?\""
+        },
+        {
+         "say": "fisher",
+         "text": "\"East, right along the harbour, past the last of the rocks. Tell her Salt sent you. And tell her I want my good lamp back.\""
+        },
+        {
+         "set": {
+          "gurgle.sent": true
+         }
+        },
+        {
+         "toast": "Pearl needs a hand: the rock pools, at the east end of the harbour."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "run": "fisher"
+      }
+     ]
     }
    ],
    "when": {
@@ -5959,7 +6092,7 @@
   {
    "id": "mayor-v",
    "map": "gl-puddlebrook",
-   "x": 17,
+   "x": 18,
    "y": 10,
    "look": "mayor",
    "talk": [
@@ -6027,7 +6160,7 @@
    "map": "gl-greyvillage",
    "x": 7,
    "y": 8,
-   "look": "baker",
+   "look": "ch-gran2",
    "talk": [
     {
      "if": {
@@ -6060,7 +6193,7 @@
    "map": "gl-greyvillage",
    "x": 18,
    "y": 6,
-   "look": "fisher",
+   "look": "ch-shopper",
    "talk": [
     {
      "if": {
@@ -7320,7 +7453,7 @@
    "id": "lump",
    "map": "gl-emberglen",
    "x": 24,
-   "y": 5,
+   "y": 3,
    "look": "glint",
    "talk": [
     {
@@ -8272,7 +8405,7 @@
    "map": "gl-gloam",
    "x": 6,
    "y": 10,
-   "look": "fisher",
+   "look": "ch-carter2",
    "talk": [
     {
      "run": "greyPerson"
@@ -16034,7 +16167,7 @@
    "map": "gl-in-grey1",
    "x": 3,
    "y": 3,
-   "look": "baker",
+   "look": "ch-tea",
    "talk": [
     {
      "run": "inGrey1"
@@ -16047,7 +16180,7 @@
    "map": "gl-in-grey2",
    "x": 3,
    "y": 3,
-   "look": "fisher",
+   "look": "ch-carter",
    "talk": [
     {
      "run": "inGrey2"
@@ -16060,7 +16193,7 @@
    "map": "gl-in-grey3",
    "x": 3,
    "y": 3,
-   "look": "baker",
+   "look": "hg-bargee",
    "talk": [
     {
      "run": "inGrey3"

@@ -7,12 +7,20 @@
 import type { Game } from "./game";
 import { device, toggleFullscreen } from "./device";
 import { padState } from "./input";
+import { audio } from "../audio/music";
 
 interface BackHost { backOpensMenu(): boolean; }
 
 /** How long before the Xbox card shows if no button gets through, in ms. After New Game the page has just loaded itself afresh
  *  on a press of A, so the pad was with the game a moment ago: the card waits, instead of covering the story's first lines. */
 export const cardWait = (fresh: boolean): number => (fresh ? 25000 : 1500);
+
+/** A card about the controller or the sound: top right, clear of the title's name, Lee and Charlee, and only ever one at a time. */
+export function cornerCard(): HTMLDivElement {
+  const d = document.createElement("div");
+  d.style.cssText = "position:fixed;top:4vh;right:3vw;max-width:36vw;padding:1.1vh 1.8vh;font:2.3vh/1.4 Georgia,serif;color:#fff4dc;background:#1a120cf2;border:2px solid #d89a4a;border-radius:1.4vh;z-index:70;pointer-events:none";
+  return d;
+}
 
 export function setupTv(game: Game, scene: BackHost, fresh = false): void {
   if (typeof window === "undefined") return;
@@ -50,13 +58,16 @@ export function setupTv(game: Game, scene: BackHost, fresh = false): void {
   // controller is ever handed back to Edge (its cursor clicks, and no buttons arrive).
   if (device.xbox) {
     try { (navigator as unknown as { gamepadInputEmulation?: string }).gamepadInputEmulation = "gamepad"; } catch { /* older Edges handed the controller over for this; where it does nothing, the card below says how */ }
-    const d = document.createElement("div");
-    // a browser fills the screen only for a real click, and a pad press isn't one: so Edge's own cursor has to press A once first
-    const words = () => { d.innerHTML = `<b>Using an Xbox controller?</b><br>${document.fullscreenEnabled && !document.fullscreenElement ? "Press <b>A</b> once to fill the screen. Then hold" : "Hold"} the <b>&#8801; Menu</b> button for a moment, then choose <b>Use game controls</b>.<br><span style='opacity:.75;font-size:85%'>To get back to Edge later, hold &#8801; Menu again.</span>`; };
-    words(); document.addEventListener("fullscreenchange", words);
-    Object.assign(d.style, { position: "fixed", left: "50%", bottom: "7%", transform: "translateX(-50%)", width: "max-content", maxWidth: "80vw", padding: "16px 24px", borderRadius: "14px", background: "rgba(20,16,12,0.95)", border: "3px solid #e0c070", color: "#fff4dc", font: `${Math.round(innerHeight / 40)}px Georgia, serif`, lineHeight: "1.4", textAlign: "center", zIndex: "70", pointerEvents: "none", transition: "opacity .5s" });
+    const d = cornerCard(); d.id = "pad-card";
+    // a browser fills the screen (and starts sound) only for a real click, and a pad press isn't one: so Edge's own cursor has to press A once first
+    const words = () => {
+      const for_ = [audio.blocked ? "sound" : "", document.fullscreenEnabled && !document.fullscreenElement ? "a full screen" : ""].filter(Boolean).join(" and ");
+      const pad = "Hold the <b>&#8801; Menu</b> button and choose <b>Use game controls</b>.";
+      d.innerHTML = `<b>Using an Xbox controller?</b><br>${for_ ? `1. Press <b>A</b> once for ${for_}.<br>2. ${pad}` : pad}`;
+    };
+    document.addEventListener("fullscreenchange", words);
     let t = 0;
-    const show = (ms: number) => { clearTimeout(t); t = window.setTimeout(() => { d.style.opacity = "1"; document.body.appendChild(d); }, ms); };
+    const show = (ms: number) => { clearTimeout(t); t = window.setTimeout(() => { words(); document.body.appendChild(d); }, ms); };
     show(cardWait(fresh));
     game.pads.onPress.push(() => { clearTimeout(t); d.remove(); });
     window.addEventListener("pointerdown", (e) => { if (e.isTrusted) show(1500); }, true);

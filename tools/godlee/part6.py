@@ -422,7 +422,7 @@ def add(G):
             "won": "The raiders scatter", "lost": "The caravan turns back",
             "units": [LEE_U2, CHARLEE_U,
                       trooper("rd1", "front", [168, 100], 42, 9, shield=True), trooper("rd2", "front", [192, 122], 40, 9),
-                      trooper("rd3", "back", [222, 100], 40, 9), trooper("rd4", "back", [214, 128], 38, 9, shield=True)],
+                      trooper("rd3", "back", [222, 100], 40, 9), trooper("rd4", "back", [244, 112], 38, 9, shield=True)],
         },
         "gl-gorge": {
             "id": "gl-gorge", "name": "The ice gorge", "backdrop": "snow",

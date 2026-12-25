@@ -400,31 +400,16 @@ export class LeafScene extends MiniScene {
   readonly id = "mini-leaves";
   protected readonly prizes = false;
   private lee!: Sprite;
-  private bg = new Sprite();
-  private scenery = new Graphics();
   private t = 0; private left = 25; private caught = 0; private missed = 0;
   private x = 0.5; private spawn = 0;
   private leaves: { x0: number; y: number; amp: number; freq: number; ph: number; vy: number; col: number; rot: number }[] = [];
   constructor(private rng: Rng, onDone: (caught: number) => void) { super(0, onDone); }
   protected setup(): void {
     this.lee = this.person("painted/people/lee.webp"); this.view.setChildIndex(this.mid, 1);
-    this.view.addChildAt(this.scenery, 0); this.view.addChildAt(this.bg, 0);
-    const c = document.createElement("canvas"); c.width = 2; c.height = 256; const x = c.getContext("2d")!; const gr = x.createLinearGradient(0, 0, 0, 256);
-    gr.addColorStop(0, "#5a8ec8"); gr.addColorStop(0.7, "#bcd8ec"); gr.addColorStop(1, "#f4e8c8"); x.fillStyle = gr; x.fillRect(0, 0, 2, 256);
-    this.bg.texture = Texture.from(c); this.fit();
-  }
-  resize(w: number, h: number): void { super.resize(w, h); this.fit(); }
-  private fit(): void {
-    const { W, H } = this; this.bg.width = W; this.bg.height = H;
-    this.scenery.clear();
-    // clouds below the mountain's edge, a tree on each side, the terrace grass
-    for (let i = 0; i < 9; i++) this.scenery.ellipse(((i * 0.137 + 0.05) % 1) * W, H * (0.55 + (i % 3) * 0.05), W * 0.12, H * 0.05).fill({ color: 0xffffff, alpha: 0.7 });
-    this.scenery.rect(0, H * 0.9, W, H * 0.1).fill(0x6a9a4a);
-    for (const tx of [W * 0.04, W * 0.96]) { this.scenery.rect(tx - W * 0.012, H * 0.25, W * 0.024, H * 0.66).fill(0x6a4a2a); for (let i = 0; i < 26; i++) { const a = i * 2.4, r = Math.sqrt(i / 26) * W * 0.085; this.scenery.circle(tx + Math.cos(a) * r, H * 0.2 + Math.sin(a) * r, W * (0.03 + (i % 3) * 0.006)).fill([0x8a4a20, 0xb8682a, 0xd8922e, 0xa8562a, 0xe0aa40][i % 5]); } }
   }
   update(dt: number): void {
     if (this.gone) return;
-    const { W, H } = this; this.g.clear();
+    const { W, H } = this; this.g.clear(); this.backdrop("mini-leaves", 0.5, 0.5, 1);
     if (this.phase === "intro") {
       this.dimAll(0); this.intro("LEAF CATCH", "Catch the leaves in the basket before they land.\nThey swing as they fall, so go to where a leaf is GOING to be.");
       this.place();

@@ -28,7 +28,20 @@ export function autoJoins(f: Flags, holds: (when: Record<string, unknown>) => bo
   return COMPANY.filter((r) => !r.ask && r.when && !f[`recruited.${r.id}`] && holds(r.when)).map((r) => r.id);
 }
 
-const FRONT: [number, number][] = [[112, 104], [100, 122], [124, 86]], BACK: [number, number][] = [[42, 104], [28, 128], [40, 80]];
+/** Where Lee's side stands, in stage units. Lee is nearest the foes with nobody in front of him, whatever form he is in; friends spread out
+ *  to the left behind him, and a critter stands low by its owner's feet (25 December: friends used to be drawn over Lee). */
+const LEAD: [number, number] = [94, 117], FRIENDS: [number, number][] = [[60, 107], [30, 112], [48, 92], [10, 98]], PARTNER_AT: [number, number] = [52, 117];
+/** The fight with everyone on Lee's side in their places. A fight between critters alone keeps its own. */
+export function seated(units: UnitDef[]): UnitDef[] {
+  const people = units.filter((u) => u.side === "ally" && !u.kith), lead = people.find((u) => u.id === "rhea") ?? people[0]; if (!lead) return units;
+  const rest = people.filter((u) => u !== lead).sort((x, y) => Number(x.row === "back") - Number(y.row === "back"));
+  const at = new Map<string, [number, number]>([[lead.id, LEAD], ...rest.map((u, i): [string, [number, number]] => [u.id, FRIENDS[i % FRIENDS.length]])]);
+  return units.map((u) => {
+    if (u.side !== "ally") return u.at && u.at[0] > 185 && u.at[1] > 114 ? { ...u, at: [u.at[0], 114] } : u; // clear of the health list, whatever the size of the team
+    const own = at.get(u.id) ?? (u.id === "ash" ? PARTNER_AT : undefined); if (own) return { ...u, at: own };
+    const o = at.get(u.bonded ?? "") ?? LEAD; return { ...u, at: o === LEAD ? [124, 127] : [o[0] - 4, Math.min(127, o[1] + 19)] };
+  });
+}
 /** The critter someone has equipped (flag buddy.<owner>; "rhea" is Lee), if it is still Lee's. */
 export const equippedOf = (f: Flags, owner: string): string | undefined => { const v = f[`buddy.${owner}`]; return typeof v === "string" && v ? v : undefined; };
 /** Who a critter is equipped to, if anyone. */
@@ -40,23 +53,14 @@ export interface Equipped { owner: string; id: string; name: string; look: strin
  *  stands beside its owner, bonded to them, and fights in tandem (rules.ts: it follows up its owner's good hits with
  *  its own move and takes a blow for them once a round; foes can't pick it out, and it never makes the foes bigger). */
 export function companyUnits(def: { units: UnitDef[] }, people: string[], critters: Equipped[], level: number): UnitDef[] {
-  const taken = def.units.filter((u) => u.side === "ally").map((u) => u.at), out: UnitDef[] = [];
-  const room = (at: [number, number]): number => (def.units.some((u) => u.id === "ash" && u.at === at) ? 26 : 14); // Charlee's painting is wide
-  const free = (spots: [number, number][]) => spots.find((p) => taken.every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > 16));
-  const place = (u: Omit<UnitDef, "at">, row: "front" | "back") => { const at = free(row === "front" ? FRONT : BACK) ?? free(row === "front" ? BACK : FRONT); if (!at) return; taken.push(at); out.push({ ...u, row, at }); };
+  const out: UnitDef[] = [], place = (u: Omit<UnitDef, "at">) => { out.push({ ...u, at: LEAD }); }; // seated() puts everyone in their places
   for (const id of people) {
     const r = RECRUIT[id]; if (!r || def.units.some((u) => u.id === id || u.cast === id)) continue;
-    place({ id, cast: id, name: r.short, look: r.look, side: "ally", row: r.row, hp: (r.row === "front" ? 30 : 22) + 2 * level /* a floor: their own grit and might decide the rest */, level, skills: r.skills }, r.row);
+    place({ id, cast: id, name: r.short, look: r.look, side: "ally", row: r.row, hp: (r.row === "front" ? 30 : 22) + 2 * level /* a floor: their own grit and might decide the rest */, level, skills: r.skills });
   }
   for (const c of critters) {
     const owner = [...def.units, ...out].find((u) => u.side === "ally" && (u.id === c.owner || u.cast === c.owner)); if (!owner || def.units.some((u) => u.id === c.id)) continue;
-    // beside its owner, a step behind and lower, so both can be seen; never on top of anyone else
-    // in front of its owner (lower on the screen, so drawn over people, who are taller), clear of every other fighter
-    const spots: [number, number][] = [[8, 10], [-8, 12], [12, 4], [-12, 6], [10, 20], [-10, 22], [16, 16], [-16, 18], [0, 24]].map(([dx, dy]) => [owner.at[0] + dx, owner.at[1] + dy]);
-    const clear = (k: number) => spots.find((p) => taken.every((t) => Math.hypot(t[0] - p[0], t[1] - p[1]) > room(t) * k));
-    const at = clear(1) ?? clear(0.7) ?? spots[0]; // close at its owner's feet, but never hidden behind Charlee or anyone // close at its owner's feet (Mathew: critters took up too much room)
-    taken.push(at);
-    out.push({ id: c.id, name: c.name, look: c.look, side: "ally", row: owner.row, at, hp: 26 + 2 * c.level, level: c.level, kith: true, species: c.species, bonded: owner.id, ...(c.compat !== undefined ? { compat: c.compat } : {}), skills: critterSkills(c.id, c.species) });
+    place({ id: c.id, name: c.name, look: c.look, side: "ally", row: owner.row, hp: 26 + 2 * c.level, level: c.level, kith: true, species: c.species, bonded: owner.id, ...(c.compat !== undefined ? { compat: c.compat } : {}), skills: critterSkills(c.id, c.species) });
   }
   return out;
 }

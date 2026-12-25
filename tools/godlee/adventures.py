@@ -432,7 +432,7 @@ class Adventure(City):
         """foes: [dict(name, look, skills, hp, level, back=, ...)]. Early on Lee fights with what he has then; once the lighthouse is
         his, a harder one (levels up by `late`) takes its place. Losing always starts the same fight again: nothing is lost.
         kits: the battles whose Lee he fights as, at first and later; grown: the condition for "later" (a place that opens late in the story)."""
-        bt = A.G["battles"]; at = [[168, 98], [194, 120], [224, 102], [240, 124]] if len(foes) > 1 else [[188, 106]]
+        bt = A.G["battles"]; at = [[168, 98], [194, 120], [224, 102], [246, 112]] if len(foes) > 1 else [[188, 106]]
         if kit: kits = (kit, kits[1])
         for tag, kit, up in (("", kits[0], 0), ("-late", kits[1], late)):
             us = [dict(u) for u in bt[kit]["units"] if u["side"] == "ally" and u["id"] in ("rhea", "ash")]

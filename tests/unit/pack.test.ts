@@ -123,3 +123,12 @@ it("every file of the game that loads a picture or JSON does it through core/fil
   }
   expect(bad).toEqual([]);
 });
+it("gives up on a download that stops arriving, never on one that is only slow", async () => {
+  const { download } = await import("../../src/core/files"); vi.useFakeTimers();
+  const drip = (n: number, ends: boolean) => (_: string, o: { signal: AbortSignal }) => Promise.resolve(new Response(new ReadableStream({ start(c) {
+    o.signal.addEventListener("abort", () => c.error(o.signal.reason)); for (let i = 1; i <= n; i++) setTimeout(() => { c.enqueue(new Uint8Array([64 + i])); if (i === n && ends) c.close(); }, i * 15_000); } })));
+  try {
+    vi.stubGlobal("fetch", drip(10, true)); const slow = download("a"); await vi.advanceTimersByTimeAsync(151_000); expect(await (await slow).text()).toBe("ABCDEFGHIJ");
+    vi.stubGlobal("fetch", drip(1, false)); const dead = download("b").then(() => "came", () => "gave up"); await vi.advanceTimersByTimeAsync(36_000); expect(await dead).toBe("gave up");
+  } finally { vi.useRealTimers(); vi.unstubAllGlobals(); }
+});

@@ -15,7 +15,7 @@ import { ArmyScene } from "./armyScene";
 import { BEATS, TRICK_WAIT, brings, give, heart, led, live, matchUp, playTrick, standing, terrainAt, tick, timeLeft, worth, type Company, type Kind, type PowerKind } from "./army";
 import { LOOKS, PLAIN } from "./looks";
 import { paintGround } from "./ground";
-import { FOOT, KIND_WORD, TALL, badge, leader, soldier, type Troop } from "./troops";
+import { FOOT, KIND_WORD, TALL, badge, grown, leader, paintArmy, soldier, type Troop } from "./troops";
 
 const BLUE = 0x3a78e0, RED = 0xd83a2a, GOOD = 0x6fe06a, BAD = 0xff6a50, GOLD = 0xffd766;
 const font = (size: number, fill: number | string, bold = true) => ({ fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? ("bold" as const) : ("normal" as const) });
@@ -32,7 +32,7 @@ interface Spot { x: number; y: number; w: number; h: number; on: () => void; alt
 
 export class LeeArmyScene extends ArmyScene {
   private under = new Graphics(); private troops = new Container(); private over = new Graphics(); private words = new Container(); private bars = new Graphics(); private panel = new Container();
-  private groundSprite?: Sprite;
+  private groundSprite?: Sprite; private readonly trees = new Container();
   private seen = new Map<string, Seen>();
   private figures = new Map<string, Sprite>();
   private names = new Map<string, Text>();
@@ -55,7 +55,7 @@ export class LeeArmyScene extends ArmyScene {
     this.view.removeChildren();
     const back = new Graphics().rect(0, 0, 4000, 4000).fill({ color: 0x0b0d10 }); back.eventMode = "static";
     back.on("pointertap", (e: FederatedPointerEvent) => { if (this.phase !== "field") return; const p = this.troops.toLocal(e.global); this.order(p.x / this.box.c, p.y / this.box.c); });
-    this.troops.sortableChildren = true;
+    this.troops.sortableChildren = true; void paintArmy().then(() => { if (this.game.scenes.top === (this as unknown)) { this.drawField(); this.key = ""; } }).catch(() => undefined);
     for (const l of [this.under, this.troops, this.over, this.words]) l.eventMode = "none";
     this.view.addChild(back, this.under, this.troops, this.over, this.words, this.panel, this.bars, this.coachBox);
   }
@@ -72,8 +72,9 @@ export class LeeArmyScene extends ArmyScene {
   /** The painted ground, with its walls, gates and trees standing on it. */
   private drawField(): void {
     const { w, h, fx, fy, c } = this.box, L = LOOKS[this.def.look ?? ""] ?? PLAIN, d = this.def, tex = Texture.from(paintGround(d, L, w, h, fx, fy, c));
+    for (const t of this.trees.removeChildren()) t.destroy(); this.trees.removeFromParent(); // their pictures are shared: only the sprites go
     this.groundSprite?.destroy({ children: true, texture: true, textureSource: true });
-    const sp = this.groundSprite = new Sprite(tex), g = new Graphics(); this.view.addChildAt(sp, 1); sp.eventMode = "none"; sp.addChild(g); g.x = fx; g.y = fy;
+    const sp = this.groundSprite = new Sprite(tex), g = new Graphics(); this.view.addChildAt(sp, 1); sp.eventMode = "none"; const trees = this.trees; trees.sortableChildren = true; sp.addChild(g, trees); trees.x = g.x = fx; trees.y = g.y = fy;
     const rows = d.terrain, at = (x: number, y: number) => d.legend[rows[y]?.[x]] ?? "open", hash = (x: number, y: number): number => ((x * 73856093) ^ (y * 19349663)) >>> 0;
     const lo = Math.ceil(fx / c), hi = Math.ceil((w - fx) / c);
     rows.forEach((r, y) => { for (let x = -lo; x < hi; x++) { // walls and trees run on past the field's edge, to the edge of the screen
@@ -86,7 +87,10 @@ export class LeeArmyScene extends ArmyScene {
         else if (front) for (const [bx, by] of [[0.1, 0.45], [0.58, 0.45], [0.34, 0.7], [0.82, 0.7]]) g.rect(X + bx * c, Y + by * c, c * (bx > 0.7 ? 0.18 : 0.34), c * 0.18).fill({ color: L.edge.wall, alpha: 0.28 });
         if (at(Math.max(0, Math.min(r.length - 1, x)), y - 1) !== "wall" && (n & 1)) g.rect(X + c * 0.15, Y - c * 0.2, c * 0.6, c * 0.28).fill({ color: L.edge.wall });
       } else if (k === "gate" && inside) g.rect(X, Y, c * 0.14, c).rect(X + c * 0.86, Y, c * 0.14, c).fill({ color: 0x4a3018 });
-      else if (k === "woods") for (let i = 0; i < 2; i++) this.growth(g, L, X + c * (0.25 + 0.5 * ((n >> (i * 4)) & 1)), Y + c * (0.35 + 0.35 * ((n >> (i * 4 + 2)) & 1)), c * 0.42);
+      else if (k === "woods") for (let i = 0; i < 2; i++) {
+        const px = X + c * (0.25 + 0.5 * ((n >> (i * 4)) & 1)), py = Y + c * (0.35 + 0.35 * ((n >> (i * 4 + 2)) & 1)), t = grown(L.tree); if (!t) { this.growth(g, L, px, py, c * 0.42); continue; }
+        const s = new Sprite(t), low = L.tree === "scrap" || L.tree === "bramble", k = (c * (low ? 1.15 : 1.5) * (0.85 + (n % 7) * 0.05)) / t.height; s.anchor.set(0.5, 0.97); s.scale.set((n >> i) & 1 ? k : -k, k); s.x = px; s.y = py + c * 0.42; s.zIndex = s.y; if (L.tree === "spike" && (L.leaf & 255) > 0x90) s.tint = L.leaf | 0x606060; /* ice */ trees.addChild(s);
+      }
     } });
   }
 
@@ -475,7 +479,7 @@ export class LeeArmyScene extends ArmyScene {
     if (this.clock - this.overAt < (won ? 2.4 : 1.6)) return; // a moment to see it, so a button being mashed doesn't skip it
     const ok = device.taps ? "" : padState.used ? "A: " : "Enter: ";
     if (won) this.button(`${ok}${this.sad ? "Go on" : "Hooray!"}`, x + bw / 2 - 90, y + bh - 60, 180, 44, () => this.finish(), true);
-    else { this.button(`${ok}Try again`, x + bw / 2 - 210, y + bh - 60, 200, 44, () => this.again(), true); this.button(this.def.quit ?? "Go home", x + bw / 2 + 10, y + bh - 60, 200, 44, () => this.finish()); }
+    else { this.button(`${this.focus === 1 ? "" : ok}Try again`, x + bw / 2 - 210, y + bh - 60, 200, 44, () => this.again(), true); this.button(`${this.focus === 1 ? ok : ""}${this.def.quit ?? "Go home"}`, x + bw / 2 + 10, y + bh - 60, 200, 44, () => this.finish()); }
   }
   /** One useful thing to try next time, from what went wrong. */
   private tip(): string {

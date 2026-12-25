@@ -4,6 +4,7 @@ import { Assets, Graphics, Texture, type Renderer } from "pixi.js";
 import { paintedImage, paintedLeft } from "../battle/painted";
 import { personFile } from "../world/painted";
 import type { Kind } from "./army";
+import type { Growth } from "./looks";
 
 export type Troop = "ours" | "armada" | "gloam" | "bandits" | "land" | "straw";
 interface Dress { coat: number; trim: number; hat: "cap" | "helm" | "rag" | "hood" | "straw"; hatC: number; skin: number; pony: number; }
@@ -43,6 +44,19 @@ function drawSoldier(g: Graphics, k: Kind, d: Dress, stride: boolean): void {
 }
 
 const TEX = new Map<string, Texture>();
+/** The painted soldiers (a row for each side, a column for each kind) and what grows on a field, cut from their sheets once they arrive. Until then the drawn ones do. */
+const KINDS: Kind[] = ["foot", "pike", "bow", "horse"], SIDES: Troop[] = ["ours", "armada", "gloam", "bandits", "land", "straw"], GROWS: Growth[] = ["round", "pine", "palm", "mangrove", "bramble", "dead", "scrap", "spike"];
+const GROWN = new Map<Growth, Texture>();
+export const grown = (t: Growth): Texture | undefined => GROWN.get(t);
+export async function paintArmy(): Promise<void> {
+  if (GROWN.size) return;
+  const cut = async (file: string, w: number, h: number, put: (cv: HTMLCanvasElement, col: number, row: number) => void): Promise<void> => {
+    const url = `painted/army/${file}.webp`, img = (await Assets.load<Texture>(url)).source.resource as CanvasImageSource & { width: number; height: number };
+    for (let y = 0; (y + 1) * h <= img.height; y++) for (let x = 0; (x + 1) * w <= img.width; x++) { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.getContext("2d")!.drawImage(img, x * w, y * h, w, h, 0, 0, w, h); put(cv, x, y); }
+  };
+  await cut("soldiers", 160, 184, (cv, x, y) => { const t = Texture.from({ resource: cv, resolution: 4, autoGenerateMipmaps: true }); for (const stride of [true, false]) TEX.set(`${KINDS[x]}${SIDES[y]}${stride}`, t); });
+  await cut("growth", 160, 160, (cv, x, y) => { GROWN.set(GROWS[y * 4 + x], Texture.from({ resource: cv, autoGenerateMipmaps: true })); });
+}
 /** A soldier's picture (feet at the anchor FOOT). */
 export function soldier(r: Renderer, k: Kind, t: Troop, stride: boolean): Texture {
   const key = `${k}${t}${stride}`, hit = TEX.get(key); if (hit) return hit;

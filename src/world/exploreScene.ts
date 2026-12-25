@@ -18,7 +18,7 @@ import companions from "../../data/kith/companions.json";
 import { addKithXp, freshKithId, kithXpToNext, wildKith, type Temperament } from "../kith/kith";
 import { COUNCIL, afterBattle, councilFits, seeded } from "../battle/rules";
 import { MOVES_MOST, knownMoves, movesFor } from "../edition/moves";
-import { RECRUIT, autoJoins, travelMost, companyUnits, critterFightLevel, critterLook, compatWith, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
+import { RECRUIT, autoJoins, travelMost, companyUnits, seated, critterFightLevel, critterLook, compatWith, equippedOf, ownerOf, recruitAttrs, type Equipped } from "../edition/company";
 import { paintedHeight, paintedImage, paintedLeft } from "../battle/painted";
 import { hqBattle, hqLevel, syncHq, towerScouting, yardBonus } from "../edition/hq";
 import { LANDS, REALM, REALMS, HOME_OF, canBetray, garrisonOf, holdsFast, kingdomDay, kingdomOpen, owner, spireArmy, strength, the, verb, wallOf } from "../edition/kingdom";
@@ -797,7 +797,9 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.game.touch && t.startsWith("Walk with the arrow keys")) t = "Tilt or drag to walk. Tap A to talk. Follow the gold needle.";
     else if (padState.used && t.startsWith("Walk with the arrow keys")) t = "Left stick to walk, RT to run, A to talk. Follow the gold needle.";
     if (padState.used) t = padWords(t.replace(/\bQ \(X on a controller\)/g, "X"));
+    if (GODLEE && this.panelUp && this.toastTime > 0 && this.toastLabel.text !== t) { if (!this.toastNext.includes(t)) this.toastNext.push(t); return; } // told one after another once the menu is shut
     this.toastLabel.text = t; this.toastTime = Math.max(2.6, t.length / 14); newsSound(t); }
+  private toastNext: string[] = [];
   changed(): void { this.settled = !!this.map.file.states; if (this.settled) this.sceneRan = true; /* a lever pulled is kept too */ if (this.flags.gateOpen) this.map.open.add("gate"); this.checkJoins(); this.commandTick(); this.baseTick(); this.refresh(); }
 
   /** Each time the story moves on: the rank's pay and what pacts and held nations send in. A promotion says what it opens. */
@@ -1251,6 +1253,7 @@ export class ExploreScene implements Scene, StoryHost {
       const extra = companyUnits(def, friends, critters, lee + yardBonus(this.flags));
       if (extra.length) def = { ...def, units: [...def.units, ...extra] };
     }
+    if (GODLEE) def = { ...def, units: seated(def.units) };
     const knew = knownMoves(this.flags).length;
     if (GODLEE && !found.coach) def = { ...def, units: def.units.map((u) => (u.id === "rhea" && u.side === "ally" ? { ...u, skills: movesFor(this.flags, u.skills) } : u)) }; // the moves he picked (a lesson gives him its own)
     if (def.units.some((u) => "states" in u)) def = { ...def, units: def.units.map((u) => { const c = structuredClone(u), st = (c as { states?: object }).states; return st ? Object.defineProperty(c, "states", { enumerable: true, get: () => ({ ...st }) }) : c; }) }; // foes that start wet or cold: a fresh copy each time the fight is set up, so a retry starts the same
@@ -1542,6 +1545,8 @@ export class ExploreScene implements Scene, StoryHost {
   /** God Lee: Lee's equipped critter walks beside him on the map, in its battle painting (scaled to a person's height
    *  the way it is in battle), trotting a step behind whichever way he goes. */
   private pet?: { id: string; spr: Sprite; x: number; y: number; t: number; dir: number };
+  /** Water or empty air at a spot, where nobody walking with Lee may be drawn. */
+  private wet(x: number, y: number): boolean { return ["water", "cloud"].includes(this.map.kindAt(Math.floor(x / TILE), Math.floor((y - 1) / TILE)) ?? ""); }
   private placePet(px: number, py: number, facing: Facing, moving: boolean, dt: number, depth: { o: Container; k: number }[]): void {
     const id = equippedOf(this.flags, "rhea"), k = id ? this.game.kith[id] : undefined;
     const look = k ? critterLook(k.id, k.species) : "", [fig, coat] = look.split(":"), img = fig ? paintedImage(fig) : undefined;
@@ -1555,7 +1560,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (spr.parent !== this.people) this.people.addChild(spr);
     const hp = (this.figs.get(this.player.sprite) as PaintFig | undefined)?.hpx ?? 24, h = (hp * (paintedHeight(fig) ?? 28)) / 54;
     const back: [number, number] = facing === "left" ? [30, -3] : facing === "right" ? [-30, -3] : facing === "up" ? [13, 7] : [-15, -3];
-    const a = Math.min(1, dt * 5); s.x += (px + back[0] - s.x) * a; s.y += (py + back[1] - s.y) * a; s.t += dt;
+    let to: [number, number] = [px + back[0], py + back[1]]; if (this.wet(...to)) { const t = this.behind(FOLLOW_GAP * (this.followers.length + 1)); to = t ? [t.x + BOX.ox + BOX.w / 2, t.y + BOX.oy + BOX.h] : [px, py - 6]; } // along the planks behind everybody, never on the water
+    const a = Math.min(1, dt * 5); s.x += (to[0] - s.x) * a; s.y += (to[1] - s.y) * a; s.t += dt;
     if (facing === "left") s.dir = -1; else if (facing === "right") s.dir = 1;
     const sc = h / img.height; spr.scale.set(sc * s.dir * (paintedLeft(fig) ? -1 : 1), sc);
     spr.tint = coat ? coat : 0xffffff;
@@ -1857,8 +1863,8 @@ export class ExploreScene implements Scene, StoryHost {
     if (this.waitView.visible && !this.fading) return; // nothing is said or pressed behind it
     const inp = this.game.input;
     if (this.map.file.world) { const k = this.accessKey(); if (k !== this.openKey) { this.openKey = k; this.drawFog(); } }
-    if (this.held) this.toastLabel.visible = false; // small notices wait until the big picture has gone
-    else if (this.toastTime > 0) { this.toastLabel.visible = true; this.toastTime -= dt; this.toastLabel.y = Math.max(56, this.objective.visible && this.objective.text ? this.objective.y + this.objective.height + 12 : 56); if (this.toastTime <= 0) this.toastLabel.text = ""; }
+    if (this.held || (GODLEE && this.panelUp)) this.toastLabel.visible = false; // small notices wait until the big picture has gone, or the menu is shut
+    else if (this.toastTime > 0) { this.toastLabel.visible = true; this.toastTime -= dt; this.toastLabel.y = Math.max(56, this.objective.visible && this.objective.text ? this.objective.y + this.objective.height + 12 : 56); if (this.toastTime <= 0) { this.toastLabel.text = ""; const next = this.toastNext.shift(); if (next) this.toast(next); } }
     if (this.bannerTime > 0) { this.bannerTime -= dt; this.banner.alpha = Math.min(1, this.bannerTime / 0.6); if (this.bannerTime <= 0) this.banner.text = ""; }
     this.drawNeedle(); this.drawPaws();
     if (this.held) { const v = this.held.sc.view; if (this.held.lines < 0) v.alpha -= dt * 2.5; if ((this.runner.busy || this.dialog.open) && v.alpha > 0) this.held.sc.idle(dt); else this.dropHeld(); }
@@ -1920,7 +1926,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (inp.wasPressed("company")) { this.toggleCompany(); return; }
     if (inp.wasPressed("notes")) { this.toggleNotes(); return; }
     if (inp.wasPressed("menu")) { this.openMenu(); return; }
-    if (inp.wasPressed("ledger")) { const why = this.openLedger(); if (why) this.toast(why); return; }
+    if (inp.wasPressed("ledger")) { if (GODLEE && !baseOpen(this.flags)) return; /* nothing to open yet, and no word of what is to come */ const why = this.openLedger(); if (why) this.toast(why); return; }
     if (inp.wasPressed("cancel")) { this.openMenu(); return; } // B on the open world: the menu (Edge on Xbox may keep the Menu button for itself)
     const a = inp.axis();
     if (this.settle) { if (a.x || a.y) return; this.settle = false; }
@@ -2021,8 +2027,8 @@ export class ExploreScene implements Scene, StoryHost {
         const beast = isBeast(f.look); let [fx, fy] = feetOf(f.sprite.x + (beast ? 2 : 0), f.sprite.y - (beast ? 6 : 0));
         // never stand right behind Lee's head: a follower just north of him steps to his side
         const aboard = !!this.rail && !this.rail.solo; // in the cart with Lee: peering over the front, his feet and his shadow out of sight
-        if (GODLEE && !aboard && Math.abs(fx - px) < 14 && py - fy > -2 && py - fy < 22) { fx = px + (fx >= px ? 15 : -15); fy = Math.max(fy, py - 4); }
-        if (GODLEE && !aboard) { const side = fx >= px ? 14 : -14; for (let i = 0; i < 4 && stood.some(([x, y]) => Math.abs(x - fx) < 12 && Math.abs(y - fy) < 10); i++) fx += side; stood.push([fx, fy]); }
+        if (GODLEE && !aboard && Math.abs(fx - px) < 14 && py - fy > -14 && py - fy < 22) { const y = Math.max(fy, py - 4), to = [fx >= px ? 15 : -15, fx >= px ? -15 : 15].map((d) => px + d).find((x) => !this.wet(x, y)); if (to !== undefined) { fx = to; fy = y; } else if (Math.hypot(fx - px, fy - py) < 9) { const n = 14 + 10 * stood.length, y = [py - n, py + n].find((v) => !this.wet(px, v)); if (y !== undefined) { fx = px; fy = y; } } } // on a narrow jetty he walks behind Lee instead
+        if (GODLEE && !aboard) { const side = fx >= px ? 14 : -14; for (let i = 0; i < 4 && stood.some(([x, y]) => Math.abs(x - fx) < 12 && Math.abs(y - fy) < 10); i++) { if (this.wet(fx + side, fy)) break; fx += side; } stood.push([fx, fy]); }
         place(f.sprite, f.look, fx, fy, aboard ? p.facing : f.facing, !aboard && p.moving);
         const fig = this.figs.get(f.sprite); if (fig?.dog && fig.view.children[0]) fig.view.children[0].visible = !aboard;
       }

@@ -33,8 +33,7 @@ export class OrganScene extends MiniScene {
   private draw(): void {
     this.dimAll(0); // the plates behind the words are drawn afresh each frame
     const { W, H } = this, g = this.g.clear(), ink = 0x2a1a12, u = Math.min(W / 16, H / 9), base = H * 0.74;
-    g.rect(0, 0, W, H).fill(0x4a3230); for (let y = 0; y < 14; y++) for (let x = -1; x < 16; x++) g.rect((x + (y % 2) / 2) * W / 15 + 2, y * H * 0.055 + 2, W / 15 - 4, H * 0.055 - 4).fill((x * 7 + y * 3) % 5 ? 0x6a443c : 0x74493f);
-    g.rect(0, base, W, H).fill(0x7c6c60);
+    this.backdrop("mini-organ", 0.5, 0.5, 1);
     for (let i = 0; i < 4; i++) {
       const x = W / 2 + (i - 1.5) * u * 1.9, h = TALL[i] * u * 4.1, on = this.lit[i] > 0, w = u * (0.62 + TALL[i] * 0.4), c = COL[i];
       if (on) g.roundRect(x - w / 2 - 14, base - u * 0.7 - h - 14, w + 28, h + 28, 16).fill({ color: 0xffe08a, alpha: 0.45 });

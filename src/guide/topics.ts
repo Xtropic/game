@@ -174,7 +174,7 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Focus", text: "Good timing fills the thin bar. When it's gold, pick your finisher at the top." },
   ] },
   { id: "thrown", group: "Battles", title: "Throwing things", pages: [
-    { head: "From the pack", text: "Things in your pack sit at the end of the move list. Each is used up when thrown." },
+    { head: "From the pack", text: "Things in your pack are in the move list. When the list has pages, press Left or Right to find Items. Each is used up when thrown." },
   ] },
   { id: "leaving", group: "Battles", title: "Leaving a fight", pages: [
     { head: "Run", text: "Run is at the end of the move list. If it fails, they get a free turn." },

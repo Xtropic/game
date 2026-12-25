@@ -20,6 +20,9 @@ const list = (dir) => walk(dir).map((f) => relative(dir, f).split(sep).join("/")
 /** Voices have packs of their own, sound effects may not be published, and code stays as Vite wrote it. */
 const packable = (f) => /\.(webp|jpg|png|json)$/.test(f) && !/^(vo|sfx|assets|packs)\//.test(f) && f.includes("/");
 
+/** A file as it goes into a pack: the big list of painted places loses the spaces that make it readable (the page may hold only 256 MiB). */
+const packed = (f) => (f.endsWith("painted/index.json") ? Buffer.from(JSON.stringify(JSON.parse(readFileSync(f, "utf8")))) : readFileSync(f));
+
 /** map -> a name for its land: every map joined to it by a door or edge that isn't shut by the story's stage. */
 export function lands(story, maps) {
   const up = new Map(); const top = (m) => { while (up.has(m) && up.get(m) !== m) m = up.get(m); return m; };
@@ -68,7 +71,7 @@ export function pack(dist, text = !!process.env.PACK_TEXT) {
     for (const d of Object.values(byDir)) {
       if (at + total(d) > TARGET) flush();
       for (const f of d) {
-        const b = readFileSync(join(dist, f)); if (at && at + b.length > TARGET) flush();
+        const b = packed(join(dist, f)); if (at && at + b.length > TARGET) flush();
         index.files[f] = [index.packs.length, at, b.length]; parts.push(b); at += b.length;
       }
     }
@@ -94,7 +97,7 @@ export function check(dist, src) {
   const packs = index.packs.map((p) => { const b = readFileSync(join(dist, p)); if (b.length > MAX_PACK) bad.push(`${p} is ${(b.length / 1e6).toFixed(1)} MB`); return p.endsWith(".json") ? Buffer.from(JSON.parse(b), "base64") : b; });
   for (const f of list(src).filter(packable)) {
     const e = index.files[f]; if (!e) { bad.push(`${f} is in no pack`); continue; }
-    if (!packs[e[0]]?.subarray(e[1], e[1] + e[2]).equals(readFileSync(join(src, f)))) bad.push(`${f} is not the same in its pack`);
+    if (!packs[e[0]]?.subarray(e[1], e[1] + e[2]).equals(packed(join(src, f)))) bad.push(`${f} is not the same in its pack`);
   }
   for (const f of built.filter(packable)) bad.push(`${f} was left loose`);
   return bad;

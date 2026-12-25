@@ -249,6 +249,6 @@ def add(G):
             "won": "The raiders fall back", "lost": "Driven into the tower",
             "units": [LEE_U2, CHARLEE_U,
                       unit("hask", "Captain Hask", "scout", "foe", "front", [182, 104], ["baton", "gl.drain"], cast="warden", hp=110, level=11, shield=True),
-                      trooper("lt1", "front", [160, 124], 44, 10), trooper("lt2", "back", [222, 100], 42, 10, shield=True), trooper("lt3", "back", [214, 128], 42, 10)],
+                      trooper("lt1", "front", [160, 124], 44, 10), trooper("lt2", "back", [222, 100], 42, 10, shield=True), trooper("lt3", "back", [244, 112], 42, 10)],
         },
     })
