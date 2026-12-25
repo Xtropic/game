@@ -2,32 +2,38 @@
  "rhea": {
   "file": "rhea.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "godlee": {
   "file": "godlee.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "ash": {
   "file": "ash.webp",
   "rig": "beast",
-  "h": 40
+  "h": 40,
+  "left": false
  },
  "glblaze": {
   "file": "glblaze.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "glgod": {
   "file": "glgod.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "glspark": {
   "file": "glspark.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "mistwing": {
   "file": "mistwing.webp",
@@ -44,37 +50,44 @@
  "brakk": {
   "file": "brakk.webp",
   "rig": "person",
-  "h": 66
+  "h": 66,
+  "left": true
  },
  "scout": {
   "file": "scout.webp",
   "rig": "person",
-  "h": 60
+  "h": 60,
+  "left": false
  },
  "skarra": {
   "file": "skarra.webp",
   "rig": "person",
-  "h": 60
+  "h": 60,
+  "left": true
  },
  "kade": {
   "file": "kade.webp",
   "rig": "person",
-  "h": 50
+  "h": 50,
+  "left": true
  },
  "grisle": {
   "file": "grisle.webp",
   "rig": "person",
-  "h": 62
+  "h": 62,
+  "left": true
  },
  "grit": {
   "file": "grit.webp",
   "rig": "person",
-  "h": 60
+  "h": 60,
+  "left": true
  },
  "fen": {
   "file": "fen.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "glcrab": {
   "file": "glcrab.webp",
@@ -85,27 +98,32 @@
  "slabguardian": {
   "file": "slabguardian.webp",
   "rig": "person",
-  "h": 72
+  "h": 72,
+  "left": true
  },
  "rootwarden": {
   "file": "rootwarden.webp",
   "rig": "person",
-  "h": 50
+  "h": 50,
+  "left": true
  },
  "umbrax": {
   "file": "umbrax.webp",
   "rig": "person",
-  "h": 58
+  "h": 58,
+  "left": true
  },
  "gloamguard": {
   "file": "gloamguard.webp",
   "rig": "person",
-  "h": 56
+  "h": 56,
+  "left": true
  },
  "skye": {
   "file": "skye.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "gl-thornpup": {
   "file": "gl-thornpup.webp",
@@ -230,17 +248,20 @@
  "rc-founder": {
   "file": "rc-founder.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-kiteboy": {
   "file": "rc-kiteboy.webp",
   "rig": "person",
-  "h": 40
+  "h": 40,
+  "left": true
  },
  "rc-tashi": {
   "file": "rc-tashi.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "bargebull": {
   "file": "bargebull.webp",
@@ -341,7 +362,8 @@
  "ridgecat": {
   "file": "ridgecat.webp",
   "rig": "beast",
-  "h": 34
+  "h": 34,
+  "left": false
  },
  "saltminer": {
   "file": "saltminer.webp",
@@ -400,82 +422,98 @@
  "rc-beachkid": {
   "file": "rc-beachkid.webp",
   "rig": "person",
-  "h": 41
+  "h": 41,
+  "left": true
  },
  "rc-bjarki": {
   "file": "rc-bjarki.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-clem": {
   "file": "rc-clem.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "rc-fizz": {
   "file": "rc-fizz.webp",
   "rig": "person",
-  "h": 59
+  "h": 59,
+  "left": true
  },
  "rc-flick": {
   "file": "rc-flick.webp",
   "rig": "person",
-  "h": 40
+  "h": 40,
+  "left": true
  },
  "rc-gale": {
   "file": "rc-gale.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-haldis": {
   "file": "rc-haldis.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "rc-lhamo": {
   "file": "rc-lhamo.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "rc-lungten": {
   "file": "rc-lungten.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-moss": {
   "file": "rc-moss.webp",
   "rig": "person",
-  "h": 45
+  "h": 45,
+  "left": true
  },
  "rc-nell": {
   "file": "rc-nell.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-oona": {
   "file": "rc-oona.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-peg": {
   "file": "rc-peg.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "rc-pike": {
   "file": "rc-pike.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "rc-roya": {
   "file": "rc-roya.webp",
   "rig": "person",
-  "h": 53
+  "h": 53,
+  "left": true
  },
  "rc-saran": {
   "file": "rc-saran.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "rc-shirin": {
   "file": "rc-shirin.webp",
@@ -486,17 +524,20 @@
  "rc-sonam": {
   "file": "rc-sonam.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-tam": {
   "file": "rc-tam.webp",
   "rig": "person",
-  "h": 47
+  "h": 47,
+  "left": true
  },
  "rc-temur": {
   "file": "rc-temur.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "rc-bahram": {
   "file": "rc-bahram.webp",
@@ -507,17 +548,20 @@
  "rc-bertram": {
   "file": "rc-bertram.webp",
   "rig": "person",
-  "h": 62
+  "h": 62,
+  "left": false
  },
  "rc-bramble": {
   "file": "rc-bramble.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-crumb": {
   "file": "rc-crumb.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-fenwick": {
   "file": "rc-fenwick.webp",
@@ -528,77 +572,92 @@
  "rc-herder": {
   "file": "rc-herder.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "rc-hesketh": {
   "file": "rc-hesketh.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-hetty": {
   "file": "rc-hetty.webp",
   "rig": "person",
-  "h": 40
+  "h": 40,
+  "left": true
  },
  "rc-kaveh": {
   "file": "rc-kaveh.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-marisol": {
   "file": "rc-marisol.webp",
   "rig": "person",
-  "h": 58
+  "h": 58,
+  "left": true
  },
  "rc-mayor": {
   "file": "rc-mayor.webp",
   "rig": "person",
-  "h": 57
+  "h": 57,
+  "left": false
  },
  "rc-mo": {
   "file": "rc-mo.webp",
   "rig": "person",
-  "h": 40
+  "h": 40,
+  "left": true
  },
  "rc-nasrin": {
   "file": "rc-nasrin.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-sigga": {
   "file": "rc-sigga.webp",
   "rig": "person",
-  "h": 50
+  "h": 50,
+  "left": true
  },
  "rc-snooze": {
   "file": "rc-snooze.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-solongo": {
   "file": "rc-solongo.webp",
   "rig": "person",
-  "h": 50
+  "h": 50,
+  "left": false
  },
  "rc-tenzin": {
   "file": "rc-tenzin.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "rc-tock": {
   "file": "rc-tock.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "rc-yangchen": {
   "file": "rc-yangchen.webp",
   "rig": "person",
-  "h": 44
+  "h": 44,
+  "left": true
  },
  "glowburrow": {
   "file": "glowburrow.webp",
   "rig": "beast",
-  "h": 28
+  "h": 28,
+  "left": false
  },
  "starwing": {
   "file": "starwing.webp",
@@ -651,7 +710,8 @@
  "thunder-runner": {
   "file": "thunder-runner.webp",
   "rig": "beast",
-  "h": 34
+  "h": 34,
+  "left": false
  },
  "crustcat": {
   "file": "crustcat.webp",
@@ -693,7 +753,8 @@
   "file": "scarecrow.webp",
   "rig": "person",
   "h": 56,
-  "still": true
+  "still": true,
+  "left": true
  },
  "cs-tash": {
   "file": "cs-tash.webp",
@@ -704,7 +765,8 @@
  "cs-dema": {
   "file": "cs-dema.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "ch-wick": {
   "file": "ch-wick.webp",
@@ -715,12 +777,14 @@
  "ch-hob": {
   "file": "ch-hob.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "sm-pouri": {
   "file": "sm-pouri.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "sm-darya": {
   "file": "sm-darya.webp",
@@ -731,22 +795,26 @@
  "hg-tuppence": {
   "rig": "person",
   "h": 54,
-  "file": "hg-tuppence.webp"
+  "file": "hg-tuppence.webp",
+  "left": true
  },
  "th-limpet": {
   "rig": "person",
   "h": 54,
-  "file": "th-limpet.webp"
+  "file": "th-limpet.webp",
+  "left": true
  },
  "eg-una": {
   "file": "eg-una.webp",
   "rig": "person",
-  "h": 45
+  "h": 45,
+  "left": true
  },
  "fm-batu": {
   "file": "fm-batu.webp",
   "rig": "person",
-  "h": 44
+  "h": 44,
+  "left": true
  },
  "bd-rimewing": {
   "file": "bd-rimewing.webp",
@@ -781,12 +849,14 @@
  "bd-nergui": {
   "file": "bd-nergui.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "gg-prof": {
   "rig": "person",
   "h": 58,
-  "file": "gg-prof.webp"
+  "file": "gg-prof.webp",
+  "left": false
  },
  "gl-lampcrab": {
   "rig": "beast",
@@ -797,7 +867,8 @@
  "gg-clonk": {
   "rig": "beast",
   "h": 72,
-  "file": "gg-clonk.webp"
+  "file": "gg-clonk.webp",
+  "left": false
  },
  "gl-lampmoth": {
   "file": "gl-lampmoth.webp",
@@ -826,7 +897,8 @@
  "hs-magnus": {
   "file": "hs-magnus.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "uk-grum": {
   "file": "uk-grum.webp",
@@ -837,12 +909,14 @@
  "uk-hrefna": {
   "file": "uk-hrefna.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": true
  },
  "hd-zimba": {
   "file": "hd-zimba.webp",
   "rig": "person",
-  "h": 54
+  "h": 54,
+  "left": false
  },
  "hd-thrum": {
   "file": "hd-thrum.webp",
@@ -853,7 +927,8 @@
  "mw-twig": {
   "rig": "person",
   "h": 54,
-  "file": "mw-twig.webp"
+  "file": "mw-twig.webp",
+  "left": false
  },
  "beacon": {
   "file": "beacon.webp",
@@ -918,7 +993,8 @@
  "fen-lantern": {
   "file": "fen-lantern.webp",
   "rig": "beast",
-  "h": 28
+  "h": 28,
+  "left": false
  },
  "first-light": {
   "file": "first-light.webp",
@@ -1031,7 +1107,8 @@
  "smugglers-ghost": {
   "file": "smugglers-ghost.webp",
   "rig": "beast",
-  "h": 28
+  "h": 28,
+  "left": false
  },
  "steamwader": {
   "file": "steamwader.webp",
@@ -1066,7 +1143,8 @@
  "heir-matriarch": {
   "file": "heir-matriarch.webp",
   "rig": "beast",
-  "h": 40
+  "h": 40,
+  "left": false
  },
  "heir-storm-roost": {
   "file": "heir-storm-roost.webp",
@@ -1173,7 +1251,8 @@
  "heir-first-light": {
   "file": "heir-first-light.webp",
   "rig": "beast",
-  "h": 34
+  "h": 34,
+  "left": false
  },
  "heir-first-loftbuck": {
   "file": "heir-first-loftbuck.webp",
@@ -1214,7 +1293,8 @@
  "mm-dustling": {
   "file": "mm-dustling.webp",
   "rig": "beast",
-  "h": 30
+  "h": 30,
+  "left": false
  },
  "gl-tingull": {
   "file": "gl-tingull.webp",
@@ -1231,7 +1311,8 @@
  "swoopcat": {
   "file": "swoopcat.webp",
   "rig": "beast",
-  "h": 28
+  "h": 28,
+  "left": false
  },
  "war-drummer": {
   "file": "war-drummer.webp",

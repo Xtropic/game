@@ -4,6 +4,7 @@
 // ink-black with the burst lines in white, a ring, and the stage shaking. The first time a move is used in a
 // fight it gets the full cut-in; after that a short one, so a long fight doesn't drag.
 import { drawLook, setScale } from "../battle/art";
+import { flipToFace } from "../battle/painted";
 import { HUD_FONT } from "../battle/art";
 import { portraitCut, rnd } from "./kit";
 
@@ -60,7 +61,7 @@ export function drawCutIn(g: CanvasRenderingContext2D, W: number, H: number, c: 
     const size = bh * 2.3, fx = (d > 0 ? W * 0.27 : W * 0.73) + drift, fy = cy - size * 0.36 + (c.full ? 0 : bh * 0.1);
     g.globalAlpha = 0.95; g.imageSmoothingEnabled = true; g.drawImage(faceCv, fx - size / 2, fy, size, size); g.globalAlpha = 1;
   } else if (c.fig) {
-    const k = bh / 40; g.save(); g.translate((d > 0 ? W * 0.28 : W * 0.72) + drift, cy + bh * 0.5); setScale(k); drawLook(g, c.fig, 0, 0, { t: t * 3, lunge: true, flip: d < 0 }); g.restore();
+    const k = bh / 40; g.save(); g.translate((d > 0 ? W * 0.28 : W * 0.72) + drift, cy + bh * 0.5); setScale(k); drawLook(g, c.fig, 0, 0, { t: t * 3, lunge: true, flip: flipToFace(c.fig, d < 0) }); g.restore();
   }
   g.restore();
   // band edges
