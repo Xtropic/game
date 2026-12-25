@@ -39,7 +39,7 @@ async function boot(): Promise<void> {
   device.attach(window);
   const vault = await Vault.open(SAVE_PREFIX, !TESTING);
   if (!TESTING) settings.copy(vault);
-  if (GODLEE && !TESTING) new SaveStore(vault).startAfresh();
+  if (GODLEE && !TESTING) new SaveStore(vault).startAfresh(device.tv);
   const game = new Game(vault);
   await game.init(document.getElementById("game")!);
   await Promise.all([game.voices.load(), loadPortraits(), loadBattleArt(), GODLEE ? loadPaintedIndex().then(() => preloadRecruitFaces()) : Promise.resolve()]);
