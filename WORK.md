@@ -7,7 +7,7 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
 - Before a task: `git pull`, change `[ ]` to `[MAC]` or `[CLOUD]` here, then commit and push that claim. When it's pushed and tests pass, change it to `[x]`.
 - Push after every finished task. MAC merges `claude/project-thread-5dcv73` into `mac/godlee` before each push. CLOUD merges `mac/godlee` in before publishing.
 - **Only CLOUD publishes** the artifact, always from the merged branch.
-- Never commit `public-godlee/vo/` or `nothing-left.mp3` (private). New voice lines: record on the Mac, then copy `public-godlee/vo/` across by hand.
+- The game's voice lines (`public-godlee/vo/`) and `nothing-left.mp3` are in git since 25 December 2026, with Mathew's permission. Never commit the raw voice samples or family photos. New voice lines: record on the Mac, then commit `public-godlee/vo/`.
 - Each round: `python3 tools/godlee/part1.py`, `npx tsc --noEmit`, `npx vitest run`, `npm run build:godlee`, e2e for the parts touched.
 - Content rules: `god-lee-private/god-lee/handover/ANSWERS.md` section 10.
 

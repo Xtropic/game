@@ -22,7 +22,7 @@ jobs:
       - run: npx vitest run
       # God Lee's own rules and balance (the plain run above is The Lull's, where these are skipped)
       - run: npx vitest run --mode godlee tests/unit/{namePanel,partyBalance,league,leaguePace,soloBalance,critterBalance,compat,charlee,critterBreeding,firstScience,storyGentler,battles2,battles3,godleeBattles,godleeLater,godleeGoals,critter-card,company,battlefields,armyBalance,rifts,kingdom}.test.ts
-      - run: echo '{}' > public-godlee/vo/index.json && echo '{}' > public-godlee/vo/packs.json # the family voices are private: this build has none, and must not ask for them
+      - run: rm -f public-godlee/vo/*.mp3 && echo '{}' > public-godlee/vo/index.json && echo '{}' > public-godlee/vo/packs.json # the tests play without voices: 2,015 loose files are too many for this build, and it must not ask for them
       - run: npx vite build --mode godlee
       - run: node tools/pack.mjs # fails if the build has too many files, or a picture is in no pack
       - uses: actions/upload-artifact@v4
