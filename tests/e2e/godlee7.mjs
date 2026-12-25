@@ -9,7 +9,7 @@ await play("godlee7", async ({ fail, shot, flags, choose, go, talk, expect, figh
   await talk(9, 12, "up"); await choose(hard ? "Frostmoor needs it" : "Find a way to share"); // the rift envoy from Sunmarch
   if ((await flags())["riftScene.sunmarch"] !== (hard ? "rift" : "talked")) fail("Caravan Boss Farrokh wasn't talked round");
   if (hard) { // two leaders come back to ask why, each on a tile of their own, and Lee isn't sorry
-    await talk(5, 10, "up"); await choose("Not yet"); await talk(6, 12, "up"); await choose("Not yet");
+    await talk(5, 10, "up"); await choose("Not yet"); await talk(12, 13, "up"); await choose("Not yet");
     await march("sunmarch", "sunmarch");
   }
   await talk(20, 12, "up"); await choose(0); await choose(0); await choose(0);
