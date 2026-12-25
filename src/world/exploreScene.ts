@@ -10,6 +10,7 @@ import { keyFor, padState, padWords } from "../core/input";
 import { device, say } from "../core/device";
 import { Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { FUNNY, newsSound, sfx, trackFor } from "../audio/music";
+import { loadingCorner } from "../ui/loadingCorner";
 import { CompanyPanel, JoinCards, glKindOf, joinerFor } from "../ui/joinCard";
 import { LORE, PET_NAMES } from "../kith/lore";
 import { PAL_COVER, foughtTogether } from "../kith/compat";
@@ -771,11 +772,16 @@ export class ExploreScene implements Scene, StoryHost {
   private heldLine(): void { if (this.held) this.held.lines--; }
   private dropHeld(keepPictures = false): void { const h = this.held; if (!h) return; this.held = null; h.sc.exit(keepPictures); h.sc.view.destroy({ children: true }); }
   private wait = 0; private waitView = new Container(); private waitText = new Text({ text: "Loading...", style: { fontFamily: "Georgia, serif", fontSize: 30, fill: "#fff4dc" } }); private waitGlow = new Graphics();
-  /** The loading screen: a lantern glowing in the dark, whenever a place's pictures take more than a moment. */
+  private goneNoted?: boolean;
+  /** Skarra has carried Charlee off (Lee said no to Kade at the stair), and Lee hasn't found him in the cages yet. */
+  private charleeGone(): boolean { const f = this.flags, n = Number(String(f.stage ?? "").slice(1)); return !!f.glRefusedKade && n >= 72 && n <= 91 && this.hero() !== "ash" && !this.followers.some((x) => x.id === "ash"); }
+  /** The loading screen: Charlee walking in the corner (ui/loadingCorner.ts); in The Lull, a lantern glowing in the dark, whenever a place's pictures take more than a moment. */
   private loadingScreen(dt: number): void {
     const on = !!this.painted && !this.painted.ready && !this.world.renderable; this.wait = on ? this.wait + dt : 0;
+    const gone = this.charleeGone(); if (GODLEE && gone !== this.goneNoted) { this.goneNoted = gone; loadingCorner.remember(gone); }
     if (!this.waitView.parent) { this.waitText.anchor.set(0.5); this.waitView.eventMode = "none"; this.waitView.addChild(this.waitGlow, this.waitText); this.hud.addChildAt(this.waitView, this.hud.getChildIndex(this.cover)); }
-    this.waitView.visible = this.wait > 0.35; if (!this.waitView.visible) return;
+    this.waitView.visible = this.wait > 0.35; if (!this.waitView.visible) { if (GODLEE) loadingCorner.hide(); return; }
+    if (GODLEE && loadingCorner.show(gone, this.wait > 20)) { this.waitText.visible = false; this.waitGlow.clear().rect(0, 0, this.screen.w, this.screen.h).fill(0x07060f); return; }
     const { w, h } = this.screen, k = 1 + Math.sin(this.wait * 3) * 0.08, x = w / 2, y = h * 0.44;
     this.waitGlow.clear().rect(0, 0, w, h).fill(0x120d0a); for (const [r, a] of [[90, 0.06], [62, 0.1], [40, 0.18]]) this.waitGlow.circle(x, y, r * k).fill({ color: 0xffc860, alpha: a });
     this.waitGlow.roundRect(x - 17, y - 22, 34, 44, 7).fill(0xffd98a).stroke({ width: 4, color: 0x6a4420 }).rect(x - 11, y - 31, 22, 8).fill(0x6a4420).rect(x - 21, y + 22, 42, 7).fill(0x6a4420);

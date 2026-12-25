@@ -3,6 +3,7 @@ import { Game } from "./core/game";
 import { SAVE_PREFIX, SaveStore } from "./core/save";
 import { Vault } from "./core/vault";
 import { ExploreScene } from "./world/exploreScene";
+import { loadingCorner } from "./ui/loadingCorner";
 import { BattleScene } from "./battle/battleScene";
 import { DuelScene } from "./battle/duelScene";
 import { ArmyScene } from "./army/armyScene";
@@ -59,8 +60,8 @@ async function boot(): Promise<void> {
   try { game.scenes.replace(scene); }
   catch (e) { if (!home) throw e; console.error(e); scene = new ExploreScene(STORY, MAPS, home); game.scenes.replace(scene); }
   // God Lee opens on a title screen: Continue, or New Game (which clears the autosave and starts from the shed)
-  document.getElementById("loading")?.remove();
-  if (GODLEE && titleWanted() && !skip) game.scenes.push(new TitleScene(going, () => { if (!going) scene.save("auto"); }, () => { game.leaving = true; game.saves.shelve(); note.put("godlee.skipTitle", "1"); void game.saves.settled().then(() => location.reload()); }));
+  if (GODLEE) loadingCorner.hide(); else document.getElementById("loading")?.remove();
+  if (GODLEE && titleWanted() && !skip) game.scenes.push(new TitleScene(going, () => { if (!going) scene.save("auto"); }, () => { game.leaving = true; game.saves.shelve(); note.put("godlee.skipTitle", "1"); loadingCorner.remember(false); void game.saves.settled().then(() => location.reload()); }));
   // phones and tablets: tilt (or a stick) to walk, A/B/Sing/Run buttons
   if ((TouchControls.wanted() && !device.tv) || location.search.includes("touch")) { game.touch = new TouchControls(game.input, () => scene.canWalk()); game.touch.attach(); }
   // sound: starts on the first press; N switches music, effects and voices on and off together
