@@ -10,6 +10,18 @@ A story-driven RPG built in TypeScript with PixiJS. The world is drawn as pixel 
     npm run build      # production build in dist/
     npm run e2e        # plays the built game in a browser (needs Playwright)
 
+## Android app
+
+    sudo apt-get install aapt apksigner zipalign android-sdk-platform-23 dalvik-exchange   # once
+    LULL_KEYSTORE=/path/to/lull.keystore tools/android/build.sh                          # -> build/android/the-lull.apk
+    node tests/e2e/android.mjs                                                           # the app's web side, offline
+
+`android/` is a one-screen app: a full-screen WebView that plays `dist/`, packed into the APK and served at
+`https://appassets.androidplatform.net/`, so the game plays offline and saves stay on the phone. Android's Back button
+opens the menu on the open world and acts as Esc everywhere else; music and voices pause when the app goes to the
+background. No Gradle or Google Maven is needed. Sign every build with the same key, or Android refuses to install the
+update over the old app (and its saves).
+
 ## Layout
 
 - `src/core` - game loop (fixed 60 Hz logic), input actions, scene stack, saves

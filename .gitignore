@@ -9,3 +9,4 @@ __pycache__/
 dist-godlee
 public-godlee/sfx/nothing-left.mp3
 public-godlee/vo/
+build/
