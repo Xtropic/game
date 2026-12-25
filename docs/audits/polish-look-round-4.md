@@ -14,7 +14,7 @@ Round 3's one major is fixed: the needle, the broken needle and the swing are al
 - **Errors:** no page errors and no missing files.
 - I changed nothing in the repository, and I hold no browser lock.
 
-All pictures are under **A4** = `/private/tmp/claude-502/s/962014160763/scratchpad/look/audit4/`. The first three majors are together in `A4/sheets/majors.jpg`.
+All pictures are under **A4** = `scratchpad/look/audit4/`. The first three majors are together in `A4/sheets/majors.jpg`.
 
 ---
 

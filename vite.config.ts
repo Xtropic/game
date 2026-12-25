@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => {
     define: { "import.meta.env.VITE_EDITION": JSON.stringify(godlee ? "godlee" : "lull") },
     publicDir: godlee ? "public-godlee" : "public",
     plugins: godlee ? [reviewable, { name: "godlee-title", transformIndexHtml: (html: string) => html.replace("<title>The Lull</title>",
-      '<title>God Lee</title>\n  <meta name="claude:search" content="God Lee is a bright top-down role-playing game. A young inventor and his floppy-eared dog explore a cliff town, fight critters and grey-armoured invaders in timed turn-based battles, and discover a golden power. Playable with keyboard, touch or a game controller.">').replace(/<p id="loading">.*?<\/p>/, loading) }] : [],
+      '<title>God Lee</title>').replace(/<p id="loading">.*?<\/p>/, loading) }] : [],
     build: { target: "es2022", outDir: godlee ? "dist-godlee" : "dist", sourcemap: true,
       rollupOptions: { input: godlee ? { index: "index.html" } : { index: "index.html", test3d: "test3d.html" } } },
     test: { environment: "node", testTimeout: 60000 /* the joined-up game has many maps to check */, include: ["tests/unit/**/*.test.ts"] },

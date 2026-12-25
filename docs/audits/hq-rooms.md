@@ -1,6 +1,6 @@
 # The lighthouse headquarters: final report
 
-24 December 2026. Branch `claude/happy-allen-6mr7nh`. Audited and tested at `2595a042`; this report is the only thing after it.
+24 December 2026. Branch `happy-allen-6mr7nh`. Audited and tested at `2595a042`; this report is the only thing after it.
 
 ## Verdict
 

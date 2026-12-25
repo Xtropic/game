@@ -9,10 +9,10 @@ notes a semitone apart ringing together. Nobody has listened to any of it. `src/
 | cloud/adv-mine-ship | `gl-hurtle` | It had a tune of its own in A minor, not Lee's theme. Done: the same clickety-clack, now with the theme in the minor. |
 | cloud/adv-mine-ship | `gl-countess` | Kept as written. The captain's fight now has the guardians' theme. |
 | cloud/adv-ice | `gl-glitterway` | One low pad note rang through every chord and rubbed against the D chord. Done: the pad follows the chords. |
-| claude/keen-ride-6ozquj | `gl-kettle`, `gl-kettle-heart`, `gl-mornings` | Kept. Done: one note of the Heart's pad moved, so it no longer rubs against the chord before it. The Simurgh's fight has the guardians' theme. |
+| keen-ride-6ozquj | `gl-kettle`, `gl-kettle-heart`, `gl-mornings` | Kept. Done: one note of the Heart's pad moved, so it no longer rubs against the chord before it. The Simurgh's fight has the guardians' theme. |
 | cloud/sea-caves | the Gurgles asked for `gl-mystery` | Done: `gl-gurgle`, its own theme. The shore keeps Puddlebrook's, as the branch asked. |
 | cloud/adv-mountain-forest | the Humdrums and the Muddlewood borrowed Cloudspire's and Greyford's indoor tunes | Done: `gl-humdrum` and `gl-muddle`. |
-| cloud/cloudspire, claude/brave-hypatia-vaafs8 and the other cities | bells, echoes, boing, slide, water | All sit under the voices. The great bell was the loudest; done: 3 dB down. |
+| cloud/cloudspire, brave-hypatia-vaafs8 and the other cities | bells, echoes, boing, slide, water | All sit under the voices. The great bell was the loudest; done: 3 dB down. |
 | cloud/playthroughs | the joined game | Buying anything played the six-second recruit fanfare, and so did winning the crane and the organ. Done: short sounds. The notebook was silent. Done. |
 
 ## For the battle session (not edited here)

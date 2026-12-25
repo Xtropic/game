@@ -94,6 +94,6 @@ One of my Windows orders stayed shut, but that was my mistake: it never sent gol
 2. **Make the second sunrise as big as its words.** Let the beam sweep out to the edge of the world, and end on a caravan's lamps turning towards it.
 3. **Let the glint cats chase his beam.** When he turns a mirror, a cat races after the spot of light. One hidden treasure could need him to lead a cat to it.
 
-Everything is in `/tmp/claude-0/s/959416518963/scratchpad/audit-morning3/`:
+Everything is in `scratchpad/audit-morning3/`:
 - **Pictures:** `m.jpg` (all six maps), `rise.jpg` (her entrance), `back.jpg` (her light returning), `end1.jpg` and `s/test-results/r68.jpg` (the ending, and the beam's stump), `gate.jpg` and `gate2.jpg` (the garden wall), `cart.jpg` (the doubled mirror).
 - **Scripts:** `orders.mjs` (every order), `w/whole.mjs` (the unbroken game), `s/half.mjs` (reloads), `x/misc.mjs` (jammed cart, lost fight), `y/touch.mjs` and `z/late.mjs` (stages, afterwards).

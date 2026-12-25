@@ -1,6 +1,6 @@
 # Pictures wanted: the Rainbow Kettle and the House of a Thousand Mornings
 
-Branch: `claude/keen-ride-6ozquj`. House style: like the other God Lee figures (clean painted anime storybook look, soft light from
+Branch: `keen-ride-6ozquj`. House style: like the other God Lee figures (clean painted anime storybook look, soft light from
 the top left, dark thin outline). Whole figure in frame, feet or belly on the ground, see-through background, no white halo, no
 ground shadow, no writing. Exciting, never frightening. Facing LEFT means the head is on the left.
 "Both" means one picture used on the map and in battle. In order of need, most wanted first. Creatures and guardians only: people use figures already painted.

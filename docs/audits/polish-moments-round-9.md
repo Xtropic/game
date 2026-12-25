@@ -6,7 +6,7 @@ Commit f3daf8e2, branch cloud/polish-moments, 23 December 2026. Judged from GitH
 
 Round 8's major is fixed. Kade's betrayal is now one of the best scenes in the game. The fix brought one new fault with it: the family stand in the lamp room too early, so Lee can walk in on them before he has saved the baby. It is a two-line change.
 
-Pictures are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit9/`: `early` is the Mac play, `gh/<job>` is GitHub's, `s` holds the sheets.
+Pictures are in `scratchpad/audit9/`: `early` is the Mac play, `gh/<job>` is GitHub's, `s` holds the sheets.
 
 ## MAJOR
 

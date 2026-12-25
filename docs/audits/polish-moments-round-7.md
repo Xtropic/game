@@ -6,7 +6,7 @@ Commit 4efb2ba6, branch cloud/polish-moments, 23 December 2026. Judged from GitH
 
 The scouts now stand in Puddlebrook's square and the troopers by the pram. All three endings play right through to carrying on after the last card. But the figures at the cages never appear in the real game: only the test sees them.
 
-Pictures are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit7/`: `real` is the Mac play, `gh/<job>` is GitHub's, `s` holds the sheets.
+Pictures are in `scratchpad/audit7/`: `real` is the Mac play, `gh/<job>` is GitHub's, `s` holds the sheets.
 
 ## MAJOR
 

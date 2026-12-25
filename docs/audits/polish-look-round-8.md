@@ -4,7 +4,7 @@
 
 Round 7's major is fixed, and I watched it in play. Nothing I found traps, cheats or loses anything. The best remaining fixes are minors 1 to 3.
 
-**A8** = `/private/tmp/claude-502/s/962014160763/scratchpad/look/audit8/`
+**A8** = `scratchpad/look/audit8/`
 
 ## BLOCKER
 None.

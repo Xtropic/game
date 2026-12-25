@@ -6,7 +6,7 @@ Christmas. He plays it with an Xbox pad on a 1920x1080 TV. **Hard cut-off: 5pm o
 ## The loop
 1. Work on your own branch only. Merge `origin/mac/godlee` first, and again whenever it moves. Push often, so nothing is lost.
 2. Build a piece, then check it: `python3 tools/godlee/part1.py`, `npx tsc --noEmit`, `npx vitest run`.
-3. **Audit every round** with the `godlee-place-auditor` agent (`.claude/agents/godlee-place-auditor.md`). It must be a separate
+3. **Audit every round** with the `godlee-place-auditor` agent (`docs/auditors/godlee-place-auditor.md`). It must be a separate
    agent, never you marking your own work. Give it the build and your brief, not your opinion. If your tools don't list that
    agent, start a general agent and tell it to read that file and follow it exactly.
 4. Fix everything it finds, then audit again, with a fresh auditor. Keep going until it says PASS with no Blockers and no Majors.
@@ -51,7 +51,7 @@ Christmas. He plays it with an Xbox pad on a 1920x1080 TV. **Hard cut-off: 5pm o
   events, adventures and games together". So every place and big quest answers four questions in what people actually say:
   who sends Lee, and why now; what it has to do with the main story; what he brings back that matters later; and who mentions it
   afterwards. Write your four answers in `docs/threads/<place>.md`, with the ids of the lines that say them. The whole-game story
-  auditor (`.claude/agents/godlee-story-auditor.md`) checks them.
+  auditor (`docs/auditors/godlee-story-auditor.md`) checks them.
 - **Adventure places (22 December):** "Let's not go too heavy on just caves for adventures theyre very dark and can get boring,
   try to think of different vibrant places." So:
   - The Gurgles (sea caves) is the game's one real cave. In every other place at least two thirds of the screens are in the open
@@ -67,7 +67,6 @@ Christmas. He plays it with an Xbox pad on a 1920x1080 TV. **Hard cut-off: 5pm o
   `data/maps`...) may conflict: regenerate them, never hand-merge.
 - Building artwork is in `tools/godlee/props/`. Painting needs `pip install numpy scipy pillow`; see the top of `cities.py`.
 - Browser tests: run them where you are if you can (`npm i --no-save playwright && npx playwright install --with-deps chromium`), or
-  push: `.github/workflows/godlee.yml` builds and plays them on every push to `cloud/**` and `claude/**`.
+  push: `.github/workflows/godlee.yml` builds and plays them on every push to `cloud/**` and the other session branches.
 - GitHub runs about 20 jobs at once for everybody. On a branch it plays only the browser tests you changed, plus two quick ones.
   Put `[full]` in the commit message to run them all, and only do that when you're nearly done.
-- Commit messages end with `Co-Authored-By: Claude Code <noreply@anthropic.com>`.

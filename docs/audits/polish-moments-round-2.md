@@ -2,7 +2,7 @@
 
 **FAIL.** 0 blockers, 2 majors, 14 minors.
 
-Commit 5f4ed980, branch cloud/polish-moments, played on the ready-made copy of that commit (the uncommitted derby edits in the worktree are not in it). Real browser with graphics on, 1920 x 1080, television view, stand-in Xbox pad, 23 December 2026. Pictures named below are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit2/`.
+Commit 5f4ed980, branch cloud/polish-moments, played on the ready-made copy of that commit (the uncommitted derby edits in the worktree are not in it). Real browser with graphics on, 1920 x 1080, television view, stand-in Xbox pad, 23 December 2026. Pictures named below are in `scratchpad/audit2/`.
 
 Round 1's blocker is cured and nothing traps Lee or loses progress. Two things still let down the biggest moments, and both are small to fix.
 

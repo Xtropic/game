@@ -6,7 +6,7 @@ Commit 7646aade, branch cloud/polish-moments, 23 December 2026. Judged from GitH
 
 Round 5's major is fixed. The new major is an old fault that no round of this audit has listed. It is a small job, because the figures are already painted.
 
-Pictures are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit6/`: `open` is the Mac play, `gh/<job>` is GitHub's, `s` holds the sheets.
+Pictures are in `scratchpad/audit6/`: `open` is the Mac play, `gh/<job>` is GitHub's, `s` holds the sheets.
 
 ## MAJOR
 

@@ -12,7 +12,7 @@ There are no blockers and 10 majors. The interiors are close to done. The faults
 - I changed nothing in the repository, and the browser lock is free.
 
 Every picture below is in this folder, called **A1**:
-`/private/tmp/claude-502/s/962014160763/scratchpad/look/audit1/`
+`scratchpad/look/audit1/`
 
 ---
 

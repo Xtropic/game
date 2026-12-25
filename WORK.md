@@ -1,11 +1,11 @@
 # God Lee: work split to Christmas Eve
 
-Two Claude accounts share this repo and can't see each other's chats. Git is the meeting point.
+Two accounts share this repo and can't see each other's chats. Git is the meeting point.
 
 ## Rules
-- **MAC** (Pro, heavier share) works on branch `mac/godlee`. **CLOUD** (low on usage: publishing + small fixes) works on `claude/project-thread-5dcv73`.
+- **MAC** (Pro, heavier share) works on branch `mac/godlee`. **CLOUD** (low on usage: publishing + small fixes) works on `project-thread-5dcv73`.
 - Before a task: `git pull`, change `[ ]` to `[MAC]` or `[CLOUD]` here, then commit and push that claim. When it's pushed and tests pass, change it to `[x]`.
-- Push after every finished task. MAC merges `claude/project-thread-5dcv73` into `mac/godlee` before each push. CLOUD merges `mac/godlee` in before publishing.
+- Push after every finished task. MAC merges `project-thread-5dcv73` into `mac/godlee` before each push. CLOUD merges `mac/godlee` in before publishing.
 - **Only CLOUD publishes** the artifact, always from the merged branch.
 - The game's voice lines (`public-godlee/vo/`) and `nothing-left.mp3` are in git since 25 December 2026, with Mathew's permission. Never commit the raw voice samples or family photos. New voice lines: record on the Mac, then commit `public-godlee/vo/`.
 - Each round: `python3 tools/godlee/part1.py`, `npx tsc --noEmit`, `npx vitest run`, `npm run build:godlee`, e2e for the parts touched.
@@ -94,14 +94,14 @@ Two Claude accounts share this repo and can't see each other's chats. Git is the
 - [ ] C2 Small text and bug fixes found in audits, one line each, only when MAC is busy elsewhere.
 - [ ] C3 Refresh the handover pack after the final publish.
 
-## CRITTERS (critter session, branch claude/critters-7030c5; own auditor .claude/agents/godlee-critter-auditor.md)
+## CRITTERS (critter session, branch critters-7030c5; own auditor docs/auditors/godlee-critter-auditor.md)
 Reports: god-lee-private/god-lee/audits/critters-NN/report.md. Builds: god-lee-private/builds/critters-NN/dist.
 - 21 Dec, round 00: baseline full critter audit, critter fun 4/10, NO-SHIP.
 - 21 Dec, round 01 (ROUND PASS, merged): critter card shows potential stars, drill points and room per attribute, moves, real fight level and health; trained grit adds health in battle; pens show the likely baby kind and stars; drill rows show what each drill can add; bred kinds fight with their families' moves (six new c.* moves); all 12 favourite treats offered; readable mix names; ledger keeps the highlighted row in view and is taller on TV; drills draw the critter's painting; 26 bred-kind paintings registered (tools/godlee/regcritters.py). Critter fun ~5/10.
 - 21 Dec, round 02 (ROUND PASS): Critter Book ledger page (every kind: lore, true real-animal fact, where it lives, treat, moves; ??? hints where to look or what to breed); seven personalities that change fights and drills; backstories on the critter card; wild critters get a family move; fight level never above Lee; babies get pet names. Critter fun ~6/10.
 - 21 Dec, rounds 03-10 (round 10 FULL critter audit: ROUND PASS, CRITTERS SHIP, critter fun 6.5/10): critters take no party place, equipped to Lee or a travelling friend, fight beside their owner (join every attack, owner orders their moves), harder fights the more are equipped; Charlee out of battles except one rescue and sniffs out treasure, hats and critters on the map (X); breeding like Dragon Warrior Monsters (parents leave, training passes on, story critters' babies stronger with a gift, 9 secret critters shown as ???); Lee names new critters; hands-on Try it tutorials on critter pages, the first critter fight and the League; Lee's critter walks beside him on the map; old paintings recut, one-bow Tashi, Lee faces foes; more bred-kind paintings.
 - Next: round 11 (built): one-save Charlee and harder fights (Mathew 21 Dec).
-- 22 Dec, round 15 (15e ROUND PASS on c5970b80, branch claude/critters-join, on top of mac/godlee 96464e94): one critter now clearly helps with good timing, three help more but cost more when timing is missed; Hard can be chosen on the opening screen and in Settings, with four fights softened on Hard; long critter lists scroll; the Guide has its own critter pages; the League says when its rings are about to close; Charlee's rescue plays a short bell. All ten critter browser tests passed on GitHub. Not checked: the bell by ear, a real Xbox, touch.
+- 22 Dec, round 15 (15e ROUND PASS on c5970b80, branch critters-join, on top of mac/godlee 96464e94): one critter now clearly helps with good timing, three help more but cost more when timing is missed; Hard can be chosen on the opening screen and in Settings, with four fights softened on Hard; long critter lists scroll; the Guide has its own critter pages; the League says when its rings are about to close; Charlee's rescue plays a short bell. All ten critter browser tests passed on GitHub. Not checked: the bell by ear, a real Xbox, touch.
 
 ## Notes
 - MAC log, 21 Dec (branch mac/godlee, not yet published; round builds live in god-lee-private/builds/round-NN on the Mac):
@@ -112,5 +112,5 @@ Reports: god-lee-private/god-lee/audits/critters-NN/report.md. Builds: god-lee-p
   - Audit 15 report: god-lee-private/god-lee/audits/audit-15/report.md (NO-SHIP on 1b47195). Round 1 audit (on commit 86236ba) was still running when the Mac account hit its usage limit: god-lee-private/god-lee/audits/round-01/.
   - 21 Dec, later: round 2 audit ROUND FAIL (audits/round-02/report.md); its fixes pushed (salves in fights, no off-screen foe, Kite Meadow way, Lull words, texts, league test). Also: army company labels, 8 critter paintings made locally with FLUX (Draw Things is not installed; see art/critters/gen.sh in god-lee-private), 9 more recruits (32), recruit portraits from painted figures, Kingdom page map, kingdom/critter pages introduced, party picker honesty. All 10 story playthroughs pass on 4ddf710 (godlee3/5 needed a rerun after an auditor killed browsers). Round 3 audit running on builds/round-03 (4ddf710).
   - 21 Dec, afternoon: 58 recruits (26 new, 15 tied to story events; all 17 district recruits now have a quest: tools/godlee/quests.py). Jude rewritten to his personality file (god-lee-private/god-lee/handover/jude-personality.md): posh little lord, nemesis Grandad. White patches cut from 14 figures (tools/godlee/whitefix.py). 19 critter paintings; all 12 families wild so every cross breeds; bred kinds use their own painting (being painted: art/critters/genspecies.py, 88 kinds) or their family's. Round 3 audit fixes (Pounce, facing, portraits, recruit attributes, grey Greyford asks, compass). Voices: re-recording dad/mum/rhea/jude/grandad from the demo session's longer clones into god-lee-private/vo-v2 (NOT yet in public-godlee/vo; swap in once Mathew approves the sample). Recruit battle figures being painted (art/recruits/genrecruits.py).
-  - OLD NEXT (kept for reference): read round-01 report and fix; army field company labels (audit 15 #15); build round 2 and audit it; M10 voices; M12 townsfolk/recruit looks (art); critter battle figures (art); merge into claude/project-thread-5dcv73 for CLOUD to publish.
+  - OLD NEXT (kept for reference): read round-01 report and fix; army field company labels (audit 15 #15); build round 2 and audit it; M10 voices; M12 townsfolk/recruit looks (art); critter battle figures (art); merge into project-thread-5dcv73 for CLOUD to publish.
 - Audit 15: (MAC adds findings here)

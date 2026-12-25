@@ -4,7 +4,7 @@
 
 Commit 3cdf0c0c, branch cloud/polish-moments, 23 December 2026. Judged mostly from GitHub run 51244737391 (commit 3a723309, one small picture change earlier), where every job passed, plus two short plays of the tip on the Mac at 1920 x 1080. Round 3's major is fixed, and so are most of the minors that were worked on. The major below is the unfinished half of round 2's M2. Round 3 counted that as fixed because the first half of each scene now has a picture. I don't, because the most important half still doesn't.
 
-Pictures are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit4/`: `mem` and `umb` are the Mac plays, `gh/<job>` is GitHub's, `s` holds the sheets.
+Pictures are in `scratchpad/audit4/`: `mem` and `umb` are the Mac plays, `gh/<job>` is GitHub's, `s` holds the sheets.
 
 ## MAJOR
 

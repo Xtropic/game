@@ -1,7 +1,7 @@
 # Menus and the first hour, round 1: FAIL
 
 Commit 47fce908. No blockers, 6 majors, 11 minors. Played with a faked pad at 1920 x 1080, at about 60 frames a second. No page errors.
-Pictures are in /private/tmp/claude-502/s/962014160763/scratchpad/menus-audit/shots .
+Pictures are in scratchpad/menus-audit/shots .
 
 **Time for a child reader** (estimate: 2.6 words a second, plus walking and fights)
 - First fun (pillow fight): about 3 minutes, 265 words.

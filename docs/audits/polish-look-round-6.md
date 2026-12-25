@@ -13,7 +13,7 @@ Round 5's major is fixed: I played the raid on the Clash to its end and it now h
 - **Paintings:** I viewed the ground painting of every outdoor and story-only place in the area. The house rooms and the tea shop I saw as in-game photographs, most rooms from the previous `everymap` run; their pictures have not changed since.
 - The lock is released, nothing of mine is running, and I changed nothing in the repository.
 
-Pictures are under **A6** = `/private/tmp/claude-502/s/962014160763/scratchpad/look/audit6/`
+Pictures are under **A6** = `scratchpad/look/audit6/`
 
 ---
 

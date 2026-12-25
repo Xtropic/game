@@ -13,7 +13,7 @@ All four of round 4's majors are fixed as they were reported. The new crowd at t
     - I set the story stages by script, set foes to 1 health and used auto battle.
 - **Errors:** no page errors and no missing files. I changed nothing in the repository, and the lock is released.
 
-Pictures are under **A5** = `/private/tmp/claude-502/s/962014160763/scratchpad/look/audit5/`
+Pictures are under **A5** = `scratchpad/look/audit5/`
 
 ---
 

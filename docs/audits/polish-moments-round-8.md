@@ -6,7 +6,7 @@ Commit f8fe2823, branch cloud/polish-moments, 23 December 2026. Judged from GitH
 
 Both of round 7's majors are fixed, and so are four of its minors. The new wait does not hang or feel stuck. What fails this round is a scene no earlier round had pictured: Kade's betrayal, the biggest shock in the story, plays in an empty room.
 
-Pictures are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit8/`: `real` is the Mac play, `gh/<job>` is GitHub's, `s` holds the sheets.
+Pictures are in `scratchpad/audit8/`: `real` is the Mac play, `gh/<job>` is GitHub's, `s` holds the sheets.
 
 ## MAJOR
 

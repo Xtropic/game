@@ -3,7 +3,7 @@ name: God Lee
 # never in the repo, so this build is silent. Screenshots of each test are kept as an artifact for three days.
 on:
   push:
-    branches: [mac/godlee, "claude/**", "cloud/**"]
+    branches: [mac/godlee, "c*/**"]
   workflow_dispatch:
     inputs:
       tests: { description: "Browser tests to run, comma separated (blank: the usual set)", required: false }

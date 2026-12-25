@@ -3,7 +3,7 @@
 
 Mathew (2026-11-25, "start building these out"): the five hidden nations get their whole storyline, not just a
 recruit; then the breeder's road with Hesk and Pim, and the novelty side quests. The briefs are the doc "The Lull:
-Nation and Side Storylines" (https://claude.ai/artifact/3Fu73axJxMtMdAZXpZpyrd).
+Nation and Side Storylines".
 
 Each hidden nation's first scene (and its recruits) is in tools/story/recruits.py; this file carries every storyline
 on from the flags those scenes set: a hard choice, a fight or an ordeal, a lasting outcome and a high point.

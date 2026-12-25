@@ -28,4 +28,4 @@ In `tools/godlee/gathering.py`, the `hurtle` sender does. If he turned it down s
 
 ## Joining this with the Hurtlestone Mine
 Both repaint `public-godlee/painted/clanghammer/ground.webp`: taking either side alone loses something (the mine's stair, or the town's new cobbles and steam). A finished join, with the
-stair painted on top of this version, `gathering.py` waiting for `ch.settled`, and a browser test (`snoozejobs`), is on branch `claude/youthful-cerf-9p3pkj`.
+stair painted on top of this version, `gathering.py` waiting for `ch.settled`, and a browser test (`snoozejobs`), is on branch `youthful-cerf-9p3pkj`.

@@ -101,7 +101,7 @@ try {
   if (await menuOpen()) await g.btn(B); await g.wait(300);
   await g.f.evaluate(() => { window.__pad.buttons[1] = { pressed: true, value: 1 }; }); await g.wait(60); await g.page.goBack({ timeout: 1500 }).catch(() => undefined); await g.f.evaluate(() => { window.__pad.buttons[1] = { pressed: false, value: 0 }; }); await g.wait(300);
   check(await menuOpen(), "B that arrives twice (as a button and as Back) counts once"); await g.btn(B);
-  // naming a critter with the pad: the browser's own box does nothing on a claude.ai page
+  // naming a critter with the pad: the browser's own box does nothing on the published page
   await g.f.evaluate(() => { const l = window.__lull; l.game.flags["name.ash"] = "?type"; }); await g.wait(400); check(await g.f.evaluate(() => window.__lull.scene().namer.open), "a name of his own opens the letters");
   await g.btn(RIGHT); await g.btn(A); await g.btn(DOWN); await g.btn(A); await g.shot("name"); await g.btn(MENU); await g.wait(300); check((await g.f.evaluate(() => window.__lull.game.kith.ash.name)) === "Bi", "letters picked on the pad make the name");
   await g.f.evaluate(() => { window.__lull.game.kith.ash.name = "Charlee"; });
@@ -131,6 +131,6 @@ try {
   // ---------------------------------------------------------------- a frame that may keep nothing at all
   const s = await open("/frame"); await s.wait(1000); check(/won't keep saved games/.test(await s.texts()), "a page that can't save says so"); await s.shot("frame");
   await play(s); check((await s.ex()).stage === "g1", "...and still plays"); await s.f.evaluate(() => { const l = window.__lull; l.game.coin = 7; l.scene().save("1"); l.game.coin = 1; l.menu(); }); await afresh(s, () => s.f.evaluate(() => window.__lull.scene().menu.host.load("1")));
-  await play(s); check((await coin(s)) === 7, "...and loading a slot works, even there"); const bad = s.errs.filter((e) => !/Tainted canvases/.test(e)); check(!bad.length, `no page errors in the frame ${bad.join(" | ")}`) /* a frame with no address of its own may not reuse its own pictures; a claude.ai page keeps saves, so it has one */;
+  await play(s); check((await coin(s)) === 7, "...and loading a slot works, even there"); const bad = s.errs.filter((e) => !/Tainted canvases/.test(e)); check(!bad.length, `no page errors in the frame ${bad.join(" | ")}`) /* a frame with no address of its own may not reuse its own pictures; a the published page page keeps saves, so it has one */;
 } catch (e) { fail(e.stack); }
 await browser.close(); server.close(); console.log(process.exitCode ? "xbox: FAILED" : "xbox: ok");

@@ -12,7 +12,7 @@
 - **Errors:** no page errors and no missing pictures. The console still shows "ground.webp was not found in the Cache" warnings when jumping between maps, but every map displayed.
 - I changed nothing in the repository, and I hold no browser lock.
 
-All pictures are under **A3** = `/private/tmp/claude-502/s/962014160763/scratchpad/look/audit3/`
+All pictures are under **A3** = `scratchpad/look/audit3/`
 
 ---
 

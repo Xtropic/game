@@ -2,7 +2,7 @@
 
 **Verdict: SHIP.** The last look by a fresh auditor was a PASS with four small points, all safe to leave. No blockers were found at any stage.
 
-The systems-only version is **`48cf4957`** on `claude/kind-volta-dtjl93`. It starts from `mac/godlee` at `66a03337` and includes `20f9efe3` (the
+The systems-only version is **`48cf4957`** on `kind-volta-dtjl93`. It starts from `mac/godlee` at `66a03337` and includes `20f9efe3` (the
 narrator's voice). The brief asked for `cloud/final-systems`; this session may only push to the branch it was given, so the work is there instead.
 Anything after this report on that branch is the join rehearsal, not systems work.
 

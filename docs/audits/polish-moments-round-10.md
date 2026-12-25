@@ -6,7 +6,7 @@ Commit 950c2fc0, branch cloud/polish-moments, 23 December 2026. A narrow re-chec
 
 Judged from about two and a half minutes of play on the Mac at 1920 x 1080 by simulated pad (two short runs, because the first run's script stopped short of the pram), the code change, and GitHub run 51305363225. On GitHub `godlee7` and `godlee8` passed. `moments-story` and `moments-choices` were still running at 10:48, so their results and pictures are **not** part of this verdict.
 
-Pictures are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit10/`: `r10` is the early walk into the tower, `r10b` the pram and lamp room. `a.jpg`, `b.jpg` and `c.jpg` are sheets of them.
+Pictures are in `scratchpad/audit10/`: `r10` is the early walk into the tower, `r10b` the pram and lamp room. `a.jpg`, `b.jpg` and `c.jpg` are sheets of them.
 
 ## M1, checked again: fixed
 

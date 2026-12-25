@@ -91,4 +91,4 @@ SEEN = I saw it in the running game. READ = I only read it in the source.
 2. **Give him one real puzzle.** Make the Mirror Hall need a mirror that serves both halves, so he has a proper "aha".
 3. **Make the mirrors play back.** Let Lee catch the beam and flash it: dazzle the glint cats into chasing it, or turn the Simurgh's light during the fight as well as before it.
 
-Pictures and scripts are in `/tmp/claude-0/s/959416518963/scratchpad/audit-morning/`: `m.jpg` (all six maps), `close.jpg` (Mahin, Golnar, a pillar), `e.jpg` (the ending), `w.jpg` (the way in), `dumb.mjs` (every mirror once), `fights.mjs` (careless fights).
+Pictures and scripts are in `scratchpad/audit-morning/`: `m.jpg` (all six maps), `close.jpg` (Mahin, Golnar, a pillar), `e.jpg` (the ending), `w.jpg` (the way in), `dumb.mjs` (every mirror once), `fights.mjs` (careless fights).

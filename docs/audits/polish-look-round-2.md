@@ -14,7 +14,7 @@ Most of round 1 is properly fixed. What is left is Brookside (still painted by t
 - I saw no page errors. The only messages were "Asset id painted/.../ground.webp was not found in the Cache" warnings when jumping quickly between maps. Every map still showed its picture.
 - I changed nothing in the repository, and I hold no browser lock.
 
-All pictures are in **A2** = `/private/tmp/claude-502/s/962014160763/scratchpad/look/audit2/`
+All pictures are in **A2** = `scratchpad/look/audit2/`
 
 ---
 

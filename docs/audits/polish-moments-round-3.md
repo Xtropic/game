@@ -4,7 +4,7 @@
 
 Commit 2a3f04a6, branch cloud/polish-moments, 23 December 2026. Judged mostly from GitHub run 51238064600 (all eight jobs), plus two short plays on the Mac with graphics on, 1920 x 1080, television view, stand-in Xbox pad. Both of round 2's majors are fixed. The one major left is a drawing slip in the ending that nobody had photographed before, and it is a one-line fix.
 
-Pictures are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit3/`: `p1` and `p2` are the Mac plays, `gh/<job>` is GitHub's.
+Pictures are in `scratchpad/audit3/`: `p1` and `p2` are the Mac plays, `gh/<job>` is GitHub's.
 
 ## MAJOR
 

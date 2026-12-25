@@ -1,6 +1,6 @@
 """Builds data/story/road.json and its battles and duels: the Long Road, the year between Lockside and the Broodhouse
 autumn, when Rhea goes out as the Commons' envoy and the Guild's envoy is already on the road ahead of her.
-Plan: https://claude.ai/artifact/TEXDmvVRc9FozF2VWysBKG (Mathew 2026-11-25: every nation mandatory, each one changes
+Plan (Mathew 2026-11-25: every nation mandatory, each one changes
 the main story, and each is a long stretch of story quests, never a quick stop).
 Rhea's stages start "ah", Corran's "ai". Run: python3 tools/story/road.py (after python3 tools/world/roadmaps.py)."""
 import json, os, sys

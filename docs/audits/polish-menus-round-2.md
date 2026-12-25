@@ -1,7 +1,7 @@
 # Menus and the first hour, round 2 (six majors only): FAIL
 
 Commit d8056ace, faked Xbox pad, 1920 x 1080. Five majors are fixed, one partly. No page errors.
-Pictures: /private/tmp/claude-502/s/962014160763/scratchpad/menus-audit2/shots
+Pictures: scratchpad/menus-audit2/shots
 
 1. **Mrs Crumb's cart: FIXED.** After freeing it, the words say to tell Mrs Crumb and the needle points to her. Telling her moves the story on (h8-2-freed, h8-3-told).
 2. **Nan's chores: FIXED.** After sweeping, words and needle move to the teapot; after pouring, to the door, then the sky trail (h22-1, h22-2, h22-3). Minor: if he pours first, the needle rightly shows the broom, but the words still say "Then pour the tea" (g22-2-poured).

@@ -7,7 +7,7 @@
 
 ## Where the join starts
 
-On `claude/kind-volta-dtjl93`, the systems work alone ends at `08379d9c` (the report `final-systems.md`; its code is `48cf4957`, on which all 56 GitHub
+On `kind-volta-dtjl93`, the systems work alone ends at `08379d9c` (the report `final-systems.md`; its code is `48cf4957`, on which all 56 GitHub
 jobs passed). **The join starts at the next commit, `235dd03f`.** To take the systems work without the join, use `08379d9c`.
 
 ## What was joined
@@ -17,8 +17,8 @@ jobs passed). **The join starts at the next commit, `235dd03f`.** To take the sy
 | `mac/godlee` | `93a13a5a` (the new title; includes `132e2c08`), then `01c8b01f` on top of the join |
 | `cloud/playthroughs` | `27215ed1` |
 | `cloud/final-places` | `b2594d4a` |
-| `claude/kind-volta-dtjl93` (systems) | `48cf4957` |
-| `claude/happy-allen-6mr7nh` (lighthouse) | `ccc59254` |
+| `kind-volta-dtjl93` (systems) | `48cf4957` |
+| `happy-allen-6mr7nh` (lighthouse) | `ccc59254` |
 
 ## What clashed
 

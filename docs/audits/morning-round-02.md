@@ -120,4 +120,4 @@ The Simurgh takes about a third longer than Grumblecrust and is about as dangero
 2. **Use the mirrors in the fight.** Every few turns she flares and her shield returns. He picks which way to turn a mirror to send it back and crack it.
 3. **Let the glint cats chase his beam.** When he turns a mirror, a cat races after the spot of light. One hidden treasure could need him to lead a cat to it.
 
-Pictures and scripts are in `/tmp/claude-0/s/959416518963/scratchpad/audit-morning2/`: `m.jpg` (all six maps), `c.jpg` (top right: the beam on the dull sun), `e1.jpg` and `e2.jpg` (her entrance and the ending), `w.jpg` (the way in), `f.jpg` (fights), `cart.mjs` (shows Major 1), `fights.mjs` (careless fights).
+Pictures and scripts are in `scratchpad/audit-morning2/`: `m.jpg` (all six maps), `c.jpg` (top right: the beam on the dull sun), `e1.jpg` and `e2.jpg` (her entrance and the ending), `w.jpg` (the way in), `f.jpg` (fights), `cart.mjs` (shows Major 1), `fights.mjs` (careless fights).

@@ -6,7 +6,7 @@ Round 6's major is fixed. The four repainted places are clean. The new major is 
 
 **Scope question for you:** the fault is in the battle pictures, not in a place painting. I count it because Lee meets it at the Clash, Greyford and the bell tower, and those are in this area. If you rule it belongs to the battle or critter session, this area has no majors and would be a PASS. Somebody should still fix it before Christmas, and it needs no new painting.
 
-**A7** = `/private/tmp/claude-502/s/962014160763/scratchpad/look/audit7/`
+**A7** = `scratchpad/look/audit7/`
 
 ## MAJOR
 

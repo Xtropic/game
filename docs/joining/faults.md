@@ -6,13 +6,13 @@
 - `tests/e2e/godlee-whole.mjs` starts Part 3 with Lee still at the arena (g29), not at the lighthouse. Its commit 7f4cef4 should end this; the joined run will show it.
 - "Esc didn't leave the Derby" fails on branches that don't have 4ff5a0f yet (cloud/sea-caves, cloud/adv-mine-ship): merge it.
 
-## claude/brave-hypatia (Higglebridge, Tidewhistle)
+## brave-hypatia (Higglebridge, Tidewhistle)
 - `tools/godlee/city_higglebridge.py`: a planter at (25,31) stood in the doorway of gl-hg-haggle (25,30). Taken out here; the painting still shows it and needs doing again.
 - `city_higglebridge.py` line 5 and `townart.py` line 4 import numpy as they load, so `part1.py` can't run without it. Import it inside the functions that draw.
 - `repaint()` in `townart.py` does the same job as Clanghammer's `dress()` in `cityart.py`.
 - `tests/e2e/towns.mjs`: Lee catches on people in both towns ("never got to"). The walker is better here; check with the joined run.
 
-## claude/sweet-tesla (Emberglen, Frostmoor)
+## sweet-tesla (Emberglen, Frostmoor)
 - `tools/godlee/city_frostmoor.py`: the id `frostmoor-goat` is used twice (gl-fm-market 12,21 and gl-fm-ring 42,19). Give one another name.
 - `gl-frostmoor` is changed by this branch and by cloud/adv-ice. Paint it only from the joined map.
 - Its one-job-at-a-time words for g51 and g52 replace those from cloud/playthroughs (`part5.py`); the spring cave's needle from playthroughs is kept.
@@ -26,7 +26,7 @@
 - `city_sunmarch.py` line 866 reached inside the "land gone cold" wrapper, which is now put on at the very end. Mended here.
 - Kite Meadow is painted by Cloudspire and by cloud/adv-mountain-forest: paint it only from the joined map.
 
-## claude/keen-ride (Rainbow Kettle, House of a Thousand Mornings)
+## keen-ride (Rainbow Kettle, House of a Thousand Mornings)
 - `adventure-kettle` fails: in gl-uk-organ Lee stops at (26,9) and never reaches (29,6).
 - `src/kith/compat.ts` had no critter that Parvaneh loves. Mended here (mistwing).
 - The camera's `gaze` step and cloud/sea-caves' `look` step do the same thing. So do `tracks` here and `tunes` there. Agree on one of each.

@@ -2,7 +2,7 @@
 
 **FAIL.** 1 blocker, 6 majors, 15 minors.
 
-Commit 513f4508, branch cloud/polish-moments. Played on the finished build in a headless browser at 1920 x 1080 with a stand-in Xbox pad, 22 and 23 December 2026. Pictures named below are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit1/aud/`.
+Commit 513f4508, branch cloud/polish-moments. Played on the finished build in a headless browser at 1920 x 1080 with a stand-in Xbox pad, 22 and 23 December 2026. Pictures named below are in `scratchpad/audit1/aud/`.
 
 The story, the pacing and the ending are good, and nothing in the cut scenes or endings trapped me. It fails on one slow-down that gets worse every second in two minigames, a broken last card when the finished game is reopened, and a handful of pictures and words that are wrong at the moments that matter most.
 

@@ -4,7 +4,7 @@
 
 Commit a7c39509, branch cloud/polish-moments, 23 December 2026. Judged from GitHub run 51259302698 on this commit (all 12 browser jobs passed) and one 66-second play on the Mac at 1920 x 1080. Round 4's major is fixed: people now stay in the picture through both big choices. The one major is in a picture made for that fix. It is a borderline major, on one path only, and a small job.
 
-Pictures are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit5/`: `fight` is the Mac play, `gh/<job>` is GitHub's, `s` holds the sheets.
+Pictures are in `scratchpad/audit5/`: `fight` is the Mac play, `gh/<job>` is GitHub's, `s` holds the sheets.
 
 ## MAJOR
 
