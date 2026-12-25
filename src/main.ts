@@ -81,6 +81,9 @@ async function boot(): Promise<void> {
     else menuSound(wasUp, asked, game.input);
   }; }
   document.addEventListener("visibilitychange", () => { if (document.hidden) game.voices.stop(); });
+  // the Android app's Back button (android/): opens the menu on the open world, otherwise acts as Esc
+  (window as unknown as { lullBack?: () => void }).lullBack = () => { const a = scene.backOpensMenu() ? "menu" : "cancel"; game.input.press(a); setTimeout(() => game.input.release(a), 90); };
+  (window as unknown as { lullPause?: (away: boolean) => void }).lullPause = (away) => { audio.pauseFor(away); if (away) game.voices.stop(); };
   game.voices.muted = !audio.on;
   // settings from the menu: levels, voices, always run
   const apply = (s: Settings) => { audio.setLevels(s.music, s.effects); game.voices.volume = s.voices; if (s.voices <= 0) game.voices.stop(); game.input.runToggle = s.alwaysRun; };
