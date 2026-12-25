@@ -9,7 +9,7 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".json": "applic
 const server = createServer(async (q, r) => { try { const p = join(root, decodeURIComponent(new URL(q.url, "http://x").pathname).replace(/\/$/, "/index.html")); const body = await readFile(p); r.writeHead(200, { "content-type": types[extname(p)] ?? "application/octet-stream" }); r.end(body); } catch { r.writeHead(404); r.end(); } }).listen(0);
 let failed = false; const fail = (m) => { console.error("FAIL:", m); failed = true; process.exitCode = 1; }, ok = (m) => console.log("ok:", m);
 mkdirSync(out, { recursive: true });
-const b = await chromium.launch();
+const b = await chromium.launch(process.platform === "darwin" ? { channel: "chromium", args: ["--use-angle=metal"] } : {});
 try {
   const page = await b.newPage({ viewport: { width: 1920, height: 1080 } }), errs = []; page.on("pageerror", (e) => errs.push(e.message)); page.on("dialog", (d) => d.accept());
   const shot = (n) => page.screenshot({ path: `${out}/army-${n}.png` }), key = async (k, ms = 150) => { await page.keyboard.press(k, { delay: 40 }); await page.waitForTimeout(ms); };

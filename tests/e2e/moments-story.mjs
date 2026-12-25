@@ -8,9 +8,9 @@ const root=new URL("../../dist-godlee/",import.meta.url).pathname, types={".html
 const server=createServer(async(q,r)=>{try{const b=await readFile(join(root,decodeURIComponent(new URL(q.url,"http://x").pathname).replace(/\/$/,"/index.html")));r.writeHead(200,{"content-type":types[extname(q.url.split("?")[0].replace(/\/$/,"/index.html"))]??"application/octet-stream"});r.end(b);}catch{r.writeHead(404);r.end();}}).listen(0);
 const A=0,B=1,X=2,Y=3,LB=4,RB=5,UP=12,DOWN=13,LEFT=14,RIGHT=15;
 async function start(query,dir){
-  await mkdir("test-results",{recursive:true}); const browser=await chromium.launch({args:["--autoplay-policy=no-user-gesture-required"]});
+  await mkdir("test-results",{recursive:true}); const browser=await chromium.launch({...(process.platform==="darwin"?{channel:"chromium"}:{}),args:["--autoplay-policy=no-user-gesture-required",...(process.platform==="darwin"?["--use-angle=metal"]:[])]});
   const ctx=await browser.newContext({viewport:{width:1920,height:1080}}); const page=await ctx.newPage(); const errors=[];
-  page.on("pageerror",e=>{errors.push(e.message);console.log("PAGEERROR",e.message)}); page.on("console",m=>m.type()==="error"&&errors.push(m.text().slice(0,200)+" "+(m.location()?.url??"")));
+  page.on("pageerror",e=>{errors.push(e.message);console.log("PAGEERROR",e.message)}); page.on("console",m=>m.type()==="error"&&!/favicon/.test(m.location()?.url??"")&&errors.push(m.text().slice(0,200)+" "+(m.location()?.url??"")));
   await page.addInitScript(()=>{const pad={id:"Xbox",index:0,connected:true,mapping:"standard",timestamp:0,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,touched:false,value:0}))};window.__pad=pad;navigator.getGamepads=()=>[pad,null,null,null];});
   const url=`http://127.0.0.1:${server.address().port}/`; await page.goto(url+query); await page.waitForFunction(()=>window.__lull?.explore,null,{timeout:90000});
   const set=(i,on)=>page.evaluate(([i,on])=>{const b=window.__pad.buttons[i];b.pressed=on;b.value=on?1:0;},[i,on]);

@@ -8,10 +8,10 @@ import { extname, join } from "node:path";
 const root = new URL("../../dist-godlee/", import.meta.url).pathname, types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
 const server = createServer(async (req, res) => { try { const p = join(root, decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/\/$/, "/index.html")), b = await readFile(p); res.writeHead(200, { "content-type": types[extname(p)] ?? "application/octet-stream" }); res.end(b); } catch { res.writeHead(404); res.end(); } }).listen(0);
 const url = `http://127.0.0.1:${server.address().port}/`, fail = (m) => { console.error("FAIL:", m); process.exitCode = 1; };
-const browser = await chromium.launch(); await mkdir("test-results", { recursive: true });
+const browser = await chromium.launch(process.platform === "darwin" ? { channel: "chromium", args: ["--use-angle=metal"] } : {}); await mkdir("test-results", { recursive: true });
 async function start(query, out) {
   const page=await browser.newPage({viewport:PART==="games2"?{width:800,height:450}:PART==="games"?{width:1280,height:720}:{width:1920,height:1080}});
-  const errors=[]; page.on("pageerror",e=>errors.push(e.message)); page.on("console",m=>m.type()==="error"&&!/vo\/|packs\.json/.test(m.location()?.url??"")&&errors.push(m.text()+" "+(m.location()?.url??"")));
+  const errors=[]; page.on("pageerror",e=>errors.push(e.message)); page.on("console",m=>m.type()==="error"&&!/vo\/|packs\.json|favicon/.test(m.location()?.url??"")&&errors.push(m.text()+" "+(m.location()?.url??"")));
   await page.addInitScript(()=>{ const pad={id:"Xbox",index:0,connected:true,mapping:"standard",timestamp:0,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,touched:false,value:0}))}; window.__pad=pad; navigator.getGamepads=()=>[pad,null,null,null]; });
   await page.goto(url+query); await page.waitForFunction(()=>window.__lull?.explore);
   const btn=async(i,ms=70)=>{ await page.evaluate(i=>{const b=window.__pad.buttons[i];b.pressed=true;b.value=1;},i); await page.waitForTimeout(ms); await page.evaluate(i=>{const b=window.__pad.buttons[i];b.pressed=false;b.value=0;},i); await page.waitForTimeout(50); };
