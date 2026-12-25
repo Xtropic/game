@@ -32,7 +32,7 @@ const painted: Record<string, HTMLImageElement[]> = {};
 /** Loads painted portraits listed in the index. Missing or broken art falls back to the drawn bust. */
 export async function loadPortraits(base = "portraits/"): Promise<void> {
   let index: Record<string, string[]> = {};
-  try { const r = await fetch(base + "index.json"); if (r.ok) index = await r.json(); } catch { return; }
+  try { const r = await fetch(base + "index.json"); if (r.ok) index = await r.json(); } catch (e) { if (GODLEE) throw e; return; }
   await Promise.all(Object.entries(index).map(async ([id, files]) => {
     const imgs = await Promise.all(files.map((f) => new Promise<HTMLImageElement | null>((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = base + f; })));
     if (imgs[0]) painted[id] = imgs.filter((x): x is HTMLImageElement => !!x);

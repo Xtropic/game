@@ -5,6 +5,7 @@
 //   { "rhea": { "file": "rhea.png", "rig": "person", "h": 51 } }
 // where h is the height in stage units. A look with no painting falls back to the drawn figure.
 import { Image, fetch } from "../core/files";
+import { GODLEE } from "../edition/edition";
 import type { Pose } from "./art";
 import { drawPuppet, puppetGait, puppetOf } from "./puppet";
 
@@ -14,12 +15,13 @@ const painted: Record<string, Painted> = {};
 
 export async function loadBattleArt(base = "battle/"): Promise<void> {
   let index: Record<string, { file: string; rig: Rig; h: number }> = {};
-  try { const r = await fetch(base + "index.json"); if (r.ok) index = await r.json(); } catch { return; }
+  try { const r = await fetch(base + "index.json"); if (r.ok) index = await r.json(); } catch (e) { if (GODLEE) throw e; return; } // no list at all: the start screen offers another go, rather than a game of old drawings
   await Promise.all(Object.entries(index).map(([id, e]) => new Promise<void>((res) => {
-    const img = new Image();
+    const go = (again: number): void => { const img = new Image();
     img.onload = () => { painted[id] = { img, rig: e.rig, h: e.h, left: !!(e as { left?: boolean }).left, still: !!(e as { still?: boolean }).still }; res(); };
-    img.onerror = () => res();
-    img.src = base + e.file;
+    img.onerror = () => { if (again >= 2) res(); if (GODLEE && again < 60) setTimeout(() => go(again + 1), 3000); else res(); }; // the start waits for a few goes, then it keeps asking behind the game
+    img.src = base + e.file; };
+    go(0);
   })));
 }
 

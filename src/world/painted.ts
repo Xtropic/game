@@ -51,6 +51,7 @@ let INDEX: Record<string, PaintedDef> = {};
 let BASE = "painted/";
 // (down here so branches that add imports at the top merge without a conflict)
 import { cameTo, fetch, warm } from "../core/files";
+import { GODLEE } from "../edition/edition";
 /** The painted figure file for a look (in painted/people/), if there is one. */
 export const personFile = (look: string): string | undefined => (PEOPLE.figs[look] ? BASE + PEOPLE.dir + PEOPLE.figs[look].file : undefined);
 export async function loadPaintedIndex(base = "painted/"): Promise<void> {
@@ -61,7 +62,7 @@ export async function loadPaintedIndex(base = "painted/"): Promise<void> {
     if (all._people) PEOPLE = all._people as PeopleDef; delete all._people; INDEX = all as Record<string, PaintedDef>;
     const rr = await fetch(base + PEOPLE.dir + PEOPLE.rig); if (rr.ok) RIGS = await rr.json();
     if (PEOPLE.figs.bertram) { PEOPLE.figs["bertram-hat"] = { ...PEOPLE.figs.bertram, file: HATTED }; RIGS[HATTED] = RIGS["bertram.webp"]; } // before the hatching he is never seen without his hat
-  } catch { /* no paintings: tiles it is */ }
+  } catch (e) { if (GODLEE) throw e; /* no paintings: tiles it is */ }
 }
 const peopleTex: Record<string, Promise<Texture>> = {};
 /** How many places on show, or on their way, want each big picture. */
@@ -70,6 +71,8 @@ const inUse = new Map<string, number>();
 const STRANGERS = ["hg-clerk", "hg-cheese", "hg-twin1", "hg-mayor", "hg-marrable", "hg-gent", "hg-bargekid", "hg-miller", "hg-gran", "hg-painter", "hg-porter", "hg-angler", "hg-candle", "hg-goatherd", "hg-twin2"]; // all off one sheet
 const HATTED = "bertram-hat.webp"; // his painting with the hat on. A real file: drawn on a canvas as he loaded, he never showed on Lee's Xbox (24 December)
 const personTex = (file: string): Promise<Texture> => (peopleTex[file] ??= Assets.load<Texture>(BASE + PEOPLE.dir + file).catch((e) => { delete peopleTex[file]; throw e; }));
+/** Whether this look has a painting: if so its old pixel sprite is never shown, even while the painting is on its way. */
+export const hasFigure = (look: string): boolean => look in PEOPLE.figs;
 export const paintedMap = (id: string): PaintedDef | undefined => INDEX[id];
 
 const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): Texture => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d", { willReadFrequently: true })!); return Texture.from(c); }; // kept in ordinary memory (core/steady.ts)
@@ -243,6 +246,8 @@ export class PaintedPlace {
   /** How far (map px) the painting reaches past the map on each side, once it is showing. */
   get apronPx(): { x: number; y: number } { const a = this.ready ? this.def.apron ?? 0 : 0; return { x: a * this.sx, y: a * this.sy }; }
 
+  /** Lets go of the places left behind, in case a painting failed for want of memory. */
+  static makeRoom(): void { cameTo(["(room)"], 1); }
   /** Fetches a place's art ahead of time, before anybody walks in. */
   static ahead(id: string): void { const d = INDEX[id]; if (d) warm([d.ground, ...(d.sheet ? [d.sheet] : []), ...(typeof d.fronts === "string" ? [d.fronts] : [])].map((f) => BASE + d.dir + f)); }
   /** Loads every picture; until then the scene keeps its tiles. */
@@ -448,7 +453,7 @@ export class PaintedPlace {
   /** A painted figure for this look, or null (then the pixel sprite stays). `grey`: somebody whose colour has been drained. */
   figure(look: string, grey = false): Fig | null {
     const f = PEOPLE.figs[look], sheet = f && this.figTex[f.file];
-    if (f && !sheet && this.ready && !this.asked.has(f.file)) { this.asked.add(f.file); this.folk(f.file); void personTex(f.file).then((t) => { this.figTex[f.file] = t; }, () => this.asked.delete(f.file)); } // somebody from another land, come along: here in a moment
+    if (f && !sheet && this.ready && !this.asked.has(f.file)) { this.asked.add(f.file); this.folk(f.file); void personTex(f.file).then((t) => { this.figTex[f.file] = t; }, () => setTimeout(() => this.asked.delete(f.file), 3000)); } // somebody from another land, come along: here in a moment
     if (!f || !sheet) return null;
     const own = f.r ? new Texture({ source: sheet.source, frame: new Rectangle(...f.r) }) : sheet;
     const tex = grey ? drainedPeople[look] ??= drainedCopy(own) ?? own : own;

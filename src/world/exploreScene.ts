@@ -67,7 +67,7 @@ import { OrganScene } from "../ui/organScene";
 import { MINIGAMES } from "../edition/minigames";
 import { IslandScene, MILESTONES } from "../ui/islandScene";
 import { FIELD_NOTES } from "../edition/fieldNotes";
-import { PaintedPlace, battleBg, paintedMap, poseFig, type Fig as PaintFig } from "./painted";
+import { PaintedPlace, battleBg, hasFigure, paintedMap, poseFig, type Fig as PaintFig } from "./painted";
 import { greyPerson, greyPlace } from "./grey";
 import { TOWN, isTown } from "./town";
 import { train } from "../kith/training";
@@ -408,11 +408,9 @@ export class ExploreScene implements Scene, StoryHost {
     if (isTown(id)) place.people = TOWN.people;
     place.looks = this.story.actors.filter((a) => a.map === id).map((a) => a.look);
     // never flash the old pixel tiles while the painting loads (Mathew 2026-12-11): the world stays dark until it's ready
-    // (or, if a picture never arrives, the tiles come back after a while rather than leaving a black screen)
     this.world.renderable = false;
-    const giveUp = setTimeout(() => { if (this.painted === place && !place.ready) this.world.renderable = true; }, 90000); // a slow line gets the loading screen, not the old tiles (24 December: they showed at the shore)
+    // a slow or dropped line gets the loading screen for as long as it takes, never the old tiles (25 December: they showed on the ferry)
     void place.load().then(() => {
-      clearTimeout(giveUp);
       if (this.painted !== place) { place.destroy(); return; }
       this.world.renderable = true;
       this.ground.visible = false;
@@ -426,7 +424,7 @@ export class ExploreScene implements Scene, StoryHost {
       this.refresh();
       // the places next door, while Lee looks round this one
       setTimeout(() => { if (this.painted === place) for (const m of new Set(this.story.steps.filter((s) => s.map === id).flatMap((s) => s.do.flatMap((d) => ("goto" in d && d.goto ? [(d.goto as { map: string }).map] : []))))) PaintedPlace.ahead(m); }, 1500);
-    }).catch(() => { clearTimeout(giveUp); if (this.painted !== place) return; this.painted = null; if (again < 6) { setTimeout(() => { if (!this.painted && this.map.file.id === id) this.setPainted(id, again + 1); }, 400 * (again + 1)); return; } this.world.renderable = true; }); // a picture that failed gets another try before the old tiles are shown
+    }).catch((e) => { console.warn(`${id}: its painting didn't load, trying again`, e); if (again >= 1) PaintedPlace.makeRoom(); setTimeout(() => { if (this.painted === place) this.setPainted(id, again + 1); }, Math.min(5000, 400 * (again + 1))); }); // it stays "on its way", so the loading screen is up and Lee waits
   }
   private figLook = new WeakMap<Sprite, string>();
   private dropFig(sp: Sprite): void { const f = this.figs.get(sp); if (f) { f.view.destroy({ children: true }); this.figs.delete(sp); } }
@@ -436,7 +434,7 @@ export class ExploreScene implements Scene, StoryHost {
     if (!this.painted?.ready) return null;
     if ((this.figLook.get(sprite) ?? look) !== look) this.dropFig(sprite); this.figLook.set(sprite, look); // Lee and Charlee swap places without leaving the map
     let f = this.figs.get(sprite);
-    if (!f) { const made = this.painted.figure(look, grey); if (!made) return null; f = made; this.figs.set(sprite, f); this.people.addChild(f.view); }
+    if (!f) { const made = this.painted.figure(look, grey); if (!made) { sprite.renderable = !hasFigure(look); return null; } f = made; this.figs.set(sprite, f); this.people.addChild(f.view); }
     sprite.renderable = false; return f;
   }
 
@@ -781,12 +779,12 @@ export class ExploreScene implements Scene, StoryHost {
     const { w, h } = this.screen, k = 1 + Math.sin(this.wait * 3) * 0.08, x = w / 2, y = h * 0.44;
     this.waitGlow.clear().rect(0, 0, w, h).fill(0x120d0a); for (const [r, a] of [[90, 0.06], [62, 0.1], [40, 0.18]]) this.waitGlow.circle(x, y, r * k).fill({ color: 0xffc860, alpha: a });
     this.waitGlow.roundRect(x - 17, y - 22, 34, 44, 7).fill(0xffd98a).stroke({ width: 4, color: 0x6a4420 }).rect(x - 11, y - 31, 22, 8).fill(0x6a4420).rect(x - 21, y + 22, 42, 7).fill(0x6a4420);
-    this.waitText.position.set(x, y + 78);
+    this.waitText.position.set(x, y + 78); const say = this.wait > 20 ? "Still loading. Is the internet on?" : "Loading..."; if (this.waitText.text !== say) this.waitText.text = say;
   }
   fade(caption: string, done: () => void): void { this.fading = { t: 0, done }; this.caption.text = caption; }
   goto(map: string, x: number, y: number, facing: Facing | undefined, done: () => void): void { this.dropHeld(); this.load(map, x * TILE + 2, y * TILE - 2, facing); this.save("auto");
     // the next words wait for the place to be drawn, so none is said over a blank screen
-    const place = this.painted; let n = 0; const go = (): void => { if (!place || place.ready || this.painted !== place || ++n > 1800) done(); else setTimeout(go, 50); }; go(); }
+    const go = (): void => { const place = this.painted; if (!place || place.ready || this.map.file.id !== map) done(); else setTimeout(go, 50); }; go(); }
   sound(name: string): void { const f = (FUNNY as Record<string, (() => void) | undefined>)[name]; f?.(); }
 
   toast(t: string): void {
