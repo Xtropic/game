@@ -29,9 +29,12 @@ export interface Settings {
   cutscenes: boolean;
   /** A flash of the fighter and the move's name when a finisher, kith art or Call lands. */
   moveCutIns: boolean;
+  /** How big the game is drawn: 0 = auto (bigger on a TV), else a multiplier (1 = as the browser lays it out). */
+  screenSize: number;
 }
 
-export const DEFAULTS: Settings = { music: 0.8, effects: 0.8, voices: 1, textSpeed: 1, battleSpeed: 1, autoTiming: false, autoBattle: false, alwaysRun: false, world3d: true, tilt: true, tutorials: true, cutscenes: true, moveCutIns: true };
+export const DEFAULTS: Settings = { music: 0.8, effects: 0.8, voices: 1, textSpeed: 1, battleSpeed: 1, autoTiming: false, autoBattle: false, alwaysRun: false, world3d: true, tilt: true, tutorials: true, cutscenes: true, moveCutIns: true, screenSize: 0 };
+export const SCREEN_SIZES = [0, 1, 1.25, 1.5, 1.75, 2];
 export const TEXT_SPEEDS = [0.6, 1, 1.6, 3];
 export const BATTLE_SPEEDS = [1, 1.5, 2];
 
@@ -59,6 +62,7 @@ export function parseSettings(raw: string | null, oldAuto: string | null = null)
     tutorials: typeof o.tutorials === "boolean" ? o.tutorials : DEFAULTS.tutorials,
     cutscenes: typeof o.cutscenes === "boolean" ? o.cutscenes : DEFAULTS.cutscenes,
     moveCutIns: typeof o.moveCutIns === "boolean" ? o.moveCutIns : DEFAULTS.moveCutIns,
+    screenSize: oneOf(o.screenSize, SCREEN_SIZES, DEFAULTS.screenSize),
   };
 }
 

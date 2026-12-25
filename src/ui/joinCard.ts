@@ -2,7 +2,7 @@
 // portrait, their name and what they'll do, with a short fanfare on the foal song. R opens the company: everyone
 // who has joined so far, people and kith, with their portraits and where they serve.
 import { keyFor } from "../core/input";
-import { device } from "../core/device";
+import { device, kb } from "../core/device";
 import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { drawPortrait, hasPainted } from "../art/portraits";
 import { beastSheet } from "../art/people";
@@ -139,10 +139,27 @@ export class CompanyPanel {
   onTap?: () => void;
   constructor() { this.view.visible = false; }
 
+  private shown: { members: Joiner[]; w: number; h: number } | null = null;
+  /** The first row on show, when there are more than fit (a pad or keys scroll with Up and Down, a finger or wheel too). */
+  private first = 0;
+  private perPage = 0;
+  private rowsAll = 0;
+
   toggle(members: Joiner[], w: number, h: number): void {
     this.open = !this.open; this.view.visible = this.open;
+    this.first = 0; this.shown = this.open ? { members, w, h } : null;
+    this.draw();
+  }
+  /** Scrolls by rows (Up / Down, or the wheel). */
+  scroll(d: number): void {
+    if (!this.open || !this.shown) return;
+    const to = Math.max(0, Math.min(Math.max(0, this.rowsAll - this.perPage), this.first + d));
+    if (to !== this.first) { this.first = to; this.draw(); }
+  }
+  private draw(): void {
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
-    if (!this.open) return;
+    if (!this.open || !this.shown) return;
+    const { members, w, h } = this.shown;
     const W = Math.min(720, w - 32), rowH = 64, cols = W > 560 ? 2 : 1, colW = W / cols;
     const rows = Math.ceil(members.length / cols), H = Math.min(h - 40, 70 + rows * rowH + 30);
     const x0 = (w - W) / 2, y0 = Math.max(20, (h - H) / 2);
@@ -151,8 +168,14 @@ export class CompanyPanel {
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: 0x14100c, alpha: 0.96 }).roundRect(x0, y0, W, H, 10).stroke({ color: 0xe0c070, width: 2 }));
     const title = new Text({ text: "Your company", style: serif(24, "#fff4dc", true) }); title.x = x0 + 20; title.y = y0 + 14; this.view.addChild(title);
     const hint = new Text({ text: device.taps ? (members.length ? "Tap to close" : "Nobody has joined yet. Tap to close") : members.length ? `${keyFor("company")} or ${keyFor("cancel")} to close` : `Nobody has joined yet. ${keyFor("company")} or ${keyFor("cancel")} to close`, style: serif(13, "#a89a80") }); hint.x = x0 + W - hint.width - 20; hint.y = y0 + 22; this.view.addChild(hint);
+    this.rowsAll = rows; this.perPage = Math.max(1, Math.floor((H - 60) / rowH));
+    if (rows > this.perPage) {
+      const more = new Text({ text: `${this.first > 0 ? "▲ " : ""}${members.length} in all${this.first + this.perPage < rows ? " ▼" : ""}${device.taps ? "" : `  ·  ${kb("Up / Down")} for more`}`, style: serif(13, "#c8b890") });
+      more.x = x0 + W - more.width - 16; more.y = y0 + H - 22; this.view.addChild(more);
+    }
     members.forEach((m, i) => {
-      const cx = x0 + 16 + (i % cols) * colW, cy = y0 + 60 + Math.floor(i / cols) * rowH;
+      const r = Math.floor(i / cols) - this.first; if (r < 0) return;
+      const cx = x0 + 16 + (i % cols) * colW, cy = y0 + 60 + r * rowH;
       if (cy + rowH > y0 + H) return;
       const pic = portrait(m, 54); pic.x = cx; pic.y = cy;
       const name = new Text({ text: m.name + (m.kith ? "  (kith)" : ""), style: serif(17, "#fff4dc", true) }); name.x = cx + 64; name.y = cy + 4;

@@ -1,7 +1,7 @@
 // What the player is holding: a phone or tablet (touch) or a keyboard and mouse. Screens use this to name taps
 // instead of keys, to make rows big enough for a thumb, and to keep text large enough to read at arm's length.
 // The last thing pressed wins, so a tablet with a keyboard plugged in reads as a keyboard once a key is pressed.
-import { padState, touchState } from "./input";
+import { padState, padWords, touchState } from "./input";
 
 const coarse = (): boolean => {
   if (typeof window === "undefined") return false;
@@ -14,7 +14,13 @@ class Device {
   /** ?touch in the address: behave as a touch screen whatever is pressed (for testing on a desktop). */
   private get forced(): boolean { return typeof location !== "undefined" && location.search.includes("touch"); }
   private listeners: (() => void)[] = [];
-  constructor() { touchState.taps = this.touch; }
+  constructor() { touchState.taps = this.touch; padState.listeners.push(() => { if (this.touch && !this.forced) { this.touch = false; touchState.taps = false; } for (const l of this.listeners) l(); }); }
+  /** Microsoft Edge on an Xbox (or a browser on a smart TV): played from the sofa with a controller. */
+  readonly tv = typeof navigator !== "undefined" && /Xbox|SMART-TV|SmartTV|Tizen|Web0S|WebOS|AFT[A-Z]|CrKey/i.test(navigator.userAgent) || (typeof location !== "undefined" && location.search.includes("tv"));
+  /** How much bigger everything is drawn than one CSS pixel (screen size setting; 1 = as is). Set by main at boot. */
+  zoom = 1;
+  /** What "Auto" screen size means here: on a TV, scale so the game lays out as if the screen were about 720 tall. */
+  autoZoom(h = typeof innerHeight === "number" ? innerHeight : 720): number { return this.tv ? Math.max(1, Math.min(2.5, Math.round((h / 720) * 4) / 4)) : 1; }
 
   attach(target: Window): void {
     target.addEventListener("pointerdown", (e) => this.set(e.pointerType === "touch" || e.pointerType === "pen"), true);
@@ -35,5 +41,16 @@ class Device {
 
 export const device = new Device();
 
-/** The words for a control: keys on a keyboard or pad, taps on a touch screen. */
-export const say = (keys: string, taps: string): string => (device.taps ? taps : keys);
+/** The words for a control: keys on a keyboard, buttons on a pad (rewritten from the key words, or given), taps on a touch screen. */
+export const say = (keys: string, taps: string, pad?: string): string => (padState.used ? pad ?? padWords(keys) : device.taps ? taps : keys);
+/** A prompt written with keyboard words: rewritten to pad words while a controller is in use. */
+export const kb = (keys: string): string => (padState.used ? padWords(keys) : keys);
+
+/** Full screen on or off. Browsers allow it only right after a press, so call it from a press. */
+export const toggleFullscreen = (): void => {
+  if (typeof document === "undefined") return;
+  try {
+    if (document.fullscreenElement) void document.exitFullscreen?.().catch(() => undefined);
+    else void document.documentElement.requestFullscreen?.({ navigationUI: "hide" }).catch(() => undefined);
+  } catch { /* not allowed here */ }
+};

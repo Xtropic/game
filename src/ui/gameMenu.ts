@@ -8,7 +8,7 @@
 //   Save      save to a slot, or load one
 // Keys: Left/Right change page (or a setting), Up/Down move, Enter picks, Esc steps back, Tab/M closes.
 // Everything can also be tapped.
-import { device, say } from "../core/device";
+import { device, kb, say, toggleFullscreen } from "../core/device";
 import { DragScroll, type Rect } from "./scroll";
 import { Container, Graphics, Text } from "pixi.js";
 import type { Game } from "../core/game";
@@ -21,7 +21,7 @@ import { ITEMS, itemsOwned, owned, useItem } from "../gear/items";
 import { SPECIES, kithAttrs } from "../kith/kith";
 import { readKith } from "../kith/upbringing";
 import { audio, sfx } from "../audio/music";
-import { BATTLE_SPEEDS, TEXT_SPEEDS, settings } from "../core/settings";
+import { BATTLE_SPEEDS, SCREEN_SIZES, TEXT_SPEEDS, settings } from "../core/settings";
 import { joinerFor, portrait } from "./joinCard";
 import { unitIdOf } from "../battle/encounters";
 import type { Slot } from "../core/save";
@@ -389,7 +389,9 @@ export class GameMenu {
       { label: "Always run", value: () => (settings.get("alwaysRun") ? "On" : "Off"), change: () => settings.set("alwaysRun", !settings.get("alwaysRun")) },
       { label: "3D world", value: () => (settings.get("world3d") ? "On" : "Off"), change: () => settings.set("world3d", !settings.get("world3d")) },
       { label: "Tilt to walk", value: () => (settings.get("tilt") ? "On" : "Off"), change: () => settings.set("tilt", !settings.get("tilt")) },
-      { label: "Controller", value: () => (typeof navigator !== "undefined" && navigator.getGamepads && [...navigator.getGamepads()].some((p) => p?.connected) ? "Connected" : "None found"), change: () => undefined },
+      { label: "Screen size", value: () => { const z = settings.get("screenSize"); return z ? `${Math.round(z * 100)}%` : `Auto (${Math.round(device.autoZoom() * 100)}%)`; }, change: (d) => settings.set("screenSize", cycle(SCREEN_SIZES, settings.get("screenSize"), d)) },
+      { label: "Full screen", value: () => (typeof document !== "undefined" && document.fullscreenElement ? "On" : "Off"), change: () => { toggleFullscreen(); setTimeout(() => this.open && this.draw(), 300); } },
+      { label: "Controller", value: () => { try { return typeof navigator !== "undefined" && navigator.getGamepads && [...navigator.getGamepads()].some((p) => p?.connected) ? "Connected" : "None found"; } catch { return "Not allowed here"; } }, change: () => undefined },
     ];
   }
   private static SETTING_NOTES: Record<string, string> = {
@@ -403,9 +405,11 @@ export class GameMenu {
     "Move cut-ins": "The flash of the fighter and the move's name when a finisher, kith art or Call goes in.",
     "Battle speed": "Hurries fights along. Timing rings keep their pace.",
     "Auto timing": "Hits and braces land well without pressing. T in a fight.",
-    "Always run": "Run without holding Shift (RT on a controller).",
+    "Always run": "Run without holding Shift.",
+    "Screen size": "How big everything is drawn. Auto makes it bigger on a TV (Edge on Xbox). Pick bigger if the words are hard to read from the sofa.",
+    "Full screen": "Fills the whole screen, with no browser bar. Esc comes back out.",
     "Tilt to walk": "Phones and tablets: tilt the screen to walk, further to run. Off, or where tilt can't be read, drag on the left half of the screen instead.",
-    Controller: "Xbox or other pad: left stick or D-pad walk and move through lists. A talk / choose / timed hits, B back, X sing, Y company, LB notes, RB ledger, LT auto timing, RT hold to run, left stick click run on/off, View auto battle, Menu opens this menu. The right stick moves a pointer; A then clicks where it points (army orders, any button).",
+    Controller: "Xbox or other pad: left stick or D-pad walk and move through lists. A talk / choose / timed hits, B back (on the open world B opens this menu), X sing, Y company, LB notes (auto battle in a fight), RB ledger, LT auto timing, RT hold to run, left stick click run on/off, Menu opens this menu. The right stick moves a pointer; A then clicks where it points. On Xbox: hold the Menu button and choose 'Use game controls' first.",
   };
 
   private saveRows(): { label: string; sub: string; act: () => void }[] {
@@ -667,7 +671,7 @@ export class GameMenu {
       this.view.addChild(dn, upb);
     });
     const r = rows[this.i];
-    if (r) this.text(GameMenu.SETTING_NOTES[r.label] ?? "", b.x + 10, b.y + rows.length * rh + 8, fs - 1, "#9a8e78", false, b.w - 20);
+    if (r) this.text(kb(GameMenu.SETTING_NOTES[r.label] ?? ""), b.x + 10, b.y + rows.length * rh + 8, fs - 1, "#9a8e78", false, b.w - 20);
   }
 
   private drawSave(b: { x: number; y: number; w: number; h: number }, fs: number): void {

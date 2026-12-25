@@ -1,7 +1,10 @@
 // An army battle: first the war council (who leads which company, which stratagem, what is known of their plan),
 // then the field in real time. Click one of your companies, then the ground to move or one of theirs to attack.
 // Space pauses, Tab picks the next company, T changes speed, H tells the chosen company to hold.
-import { padState } from "../core/input";
+// With a controller (or the arrow keys) everything works without pointing: in the council the D-pad moves between
+// the buttons and A presses one; on the field the stick moves a cursor over the ground, A on one of yours chooses it,
+// A on the ground or on theirs sends the order; X pauses, RB / LB pick the next or last company, Y holds, LT speed.
+import { keyFor, padState } from "../core/input";
 import { device } from "../core/device";
 import { DragScroll } from "../ui/scroll";
 import { Container, Graphics, Text, type FederatedPointerEvent } from "pixi.js";
@@ -40,7 +43,13 @@ export class ArmyScene implements Scene {
   private hudDirty = true;
   /** The war council scrolls with a drag on a small screen. */
   private councilScroll = new DragScroll();
-  private keys = (e: KeyboardEvent) => { if (this.phase !== "field" || this.game.scenes.top !== this) return; if (e.key === "+" || e.key === "=") this.setSpeed(Math.min(3, this.speed + 1)); else if (e.key === "-") this.setSpeed(Math.max(1, this.speed - 1)); else if (e.key === "h" || e.key === "H") this.hold(); };
+  /** Buttons on screen now, for moving between them with a pad or keys; `fi` is the one with focus. */
+  private focusables: { x: number; y: number; w: number; h: number; on: () => void; scrolls: boolean }[] = [];
+  private fi = -1;
+  /** The field cursor (in cells), driven by the stick or arrow keys; shown once they're used. */
+  private cur = { x: 0, y: 0, on: false };
+  private spaceAt = -1e9;
+  private keys = (e: KeyboardEvent) => { if (this.phase !== "field" || this.game.scenes.top !== this) return; if (e.code === "Space") this.spaceAt = performance.now(); if (e.key === "+" || e.key === "=") this.setSpeed(Math.min(3, this.speed + 1)); else if (e.key === "-") this.setSpeed(Math.max(1, this.speed - 1)); else if (e.key === "h" || e.key === "H") this.hold(); };
 
   /** How many stratagems the council may pick (by rank). */
   private picks: number;
@@ -112,9 +121,10 @@ export class ArmyScene implements Scene {
   private setSpeed(n: number): void { this.speed = n; this.hudDirty = true; }
   private hold(): void { if (this.sel) { give(this.s, this.sel, { kind: "hold" }); this.hudDirty = true; } }
   private at(e: FederatedPointerEvent): [number, number] { const p = this.field.toLocal(e.global); return [p.x / this.cell, p.y / this.cell]; }
-  private tap(e: FederatedPointerEvent): void {
+  private tap(e: FederatedPointerEvent): void { const [x, y] = this.at(e); this.tapAt(x, y); }
+  /** A tap or the cursor's A at a point on the field (in cells): choose one of ours, or order the chosen one there. */
+  private tapAt(x: number, y: number): void {
     if (this.phase !== "field") return;
-    const [x, y] = this.at(e);
     const hit = live(this.s).filter((c) => Math.hypot(c.x - x, c.y - y) < 1.4 && !(c.side === "theirs" && c.hidden)).sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
     if (hit?.side === "ours") { this.sel = hit.id; sfx.bump(); }
     else if (this.sel && hit) { const d = give(this.s, this.sel, { kind: "attack", target: hit.id }); this.say(`Order sent: attack ${hit.name}. It reaches them in ${d.toFixed(1)}s.`); sfx.choose(); }
@@ -129,10 +139,20 @@ export class ArmyScene implements Scene {
     if (!this.taught) { this.taught = true; if (teach(this.game, "army")) return; }
     if (inp.wasPressed("guide")) { openGuide(this.game, "army"); return; }
     if (this.phase === "intro") { if (inp.wasPressed("confirm")) this.next(); return; }
-    if (this.phase === "council") { if (inp.wasPressed("confirm")) this.toField(); return; }
+    if (this.phase === "council") { this.councilKeys(); return; }
     if (this.phase === "over") { if (inp.wasPressed("confirm")) this.finish(); return; }
-    if (inp.wasPressed("confirm")) { this.paused = !this.paused; this.hudDirty = true; }
-    if (inp.wasPressed("menu")) { const ours = live(this.s, "ours"); const i = ours.findIndex((c) => c.id === this.sel); this.sel = ours[(i + 1) % ours.length]?.id ?? null; this.hudDirty = true; }
+    // the cursor: the stick or arrow keys move it over the field
+    const a = inp.axis();
+    if (a.x || a.y) {
+      if (!this.cur.on) { const c = this.s.cos.find((q) => q.id === this.sel); this.cur = { x: c?.x ?? this.def.terrain[0].length / 2, y: c?.y ?? this.def.terrain.length / 2, on: true }; this.hudDirty = true; }
+      const sp = (inp.isHeld("run") ? 22 : 11) * dt, cols = this.def.terrain[0].length, rows = this.def.terrain.length;
+      this.cur.x = Math.max(0, Math.min(cols - 0.01, this.cur.x + a.x * sp)); this.cur.y = Math.max(0, Math.min(rows - 0.01, this.cur.y + a.y * sp));
+    }
+    if (inp.wasPressed("confirm") && performance.now() - this.spaceAt < 400) { this.paused = !this.paused; this.hudDirty = true; } // Space always pauses
+    else if (inp.wasPressed("confirm")) { if (this.cur.on) this.tapAt(this.cur.x, this.cur.y); else { this.paused = !this.paused; this.hudDirty = true; } }
+    if (inp.wasPressed("sing")) { this.paused = !this.paused; this.hudDirty = true; }
+    if (inp.wasPressed("menu") || inp.wasPressed("ledger")) this.nextCompany(1);
+    if (inp.wasPressed("notes")) this.nextCompany(-1);
     if (inp.wasPressed("timing")) this.setSpeed(this.speed % 3 + 1);
     if (inp.wasPressed("cancel")) { this.sel = null; this.hudDirty = true; }
     if (inp.wasPressed("company")) this.hold(); // Y on a pad: the chosen company holds
@@ -143,8 +163,35 @@ export class ArmyScene implements Scene {
     if (this.s.over) { this.phase = "over"; this.hudDirty = true; if (this.s.over === "won") sfx.join(); }
     if (Math.floor(this.s.t * 4) !== Math.floor((this.s.t - dt * this.speed) * 4)) this.hudDirty = true;
   }
+  /** Picks the next (or last) of your companies, and brings the cursor to it. */
+  private nextCompany(d: number): void {
+    const ours = live(this.s, "ours"); if (!ours.length) return;
+    const i = ours.findIndex((c) => c.id === this.sel), c = ours[(i + d + ours.length) % ours.length];
+    this.sel = c.id; if (this.cur.on) { this.cur.x = c.x; this.cur.y = c.y; } sfx.bump(); this.hudDirty = true;
+  }
+  /** The war council with a pad or keys: move between the buttons, A presses one. */
+  private councilKeys(): void {
+    const inp = this.game.input, n = this.focusables.length; if (!n) return;
+    if (this.fi < 0 || this.fi >= n) this.fi = n - 1;
+    const f = this.focusables[this.fi];
+    if (inp.wasPressed("confirm")) { f.on(); this.hudDirty = true; return; }
+    const dir = inp.wasPressed("up") ? "up" : inp.wasPressed("down") ? "down" : inp.wasPressed("left") ? "left" : inp.wasPressed("right") ? "right" : null;
+    if (!dir) return;
+    // the nearest button that way (by centres), so two columns work as they look
+    const cx = f.x + f.w / 2, cy = f.y + f.h / 2;
+    let best = -1, bestD = Infinity;
+    this.focusables.forEach((o, i) => {
+      if (i === this.fi) return;
+      const ox = o.x + o.w / 2, oy = o.y + o.h / 2, dx = ox - cx, dy = oy - cy;
+      const ok = dir === "up" ? dy < -4 : dir === "down" ? dy > 4 : dir === "left" ? dx < -4 : dx > 4; if (!ok) return;
+      const d = dir === "up" || dir === "down" ? Math.abs(dy) + Math.abs(dx) * 2.5 : Math.abs(dx) + Math.abs(dy) * 2.5;
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    if (best < 0 && (dir === "up" || dir === "down")) best = (this.fi + (dir === "down" ? 1 : n - 1)) % n; // wrap round
+    if (best >= 0) { this.fi = best; sfx.bump(); this.hudDirty = true; }
+  }
   private next(): void { this.introAt++; if (this.introAt >= this.def.intro.length) this.phase = "council"; this.hudDirty = true; sfx.bump(); }
-  private toField(): void { this.s = this.build(); this.phase = "field"; this.sel = this.def.ours[0].id; this.logShown = padState.used ? "A pauses. Point with the right stick and press A on a company of yours, then where it should go." : "Space pauses. Click a company of yours, then where it should go."; this.hudDirty = true; sfx.choose(); }
+  private toField(): void { this.s = this.build(); this.phase = "field"; this.sel = this.def.ours[0].id; const c0 = this.s.cos.find((q) => q.id === this.sel); this.cur = { x: c0?.x ?? 0, y: c0?.y ?? 0, on: padState.used }; this.logShown = padState.used ? "Move the cursor with the left stick. A on a company of yours chooses it; A on the ground or on theirs sends it there. X pauses." : device.taps ? "Tap a company of yours, then where it should go." : "Space pauses. Click a company of yours (or move the cursor with the arrow keys and press Enter), then where it should go."; this.hudDirty = true; sfx.choose(); }
   private finish(): void { this.game.scenes.pop(); this.onDone(this.s.over === "won", this.s); }
 
   // ---------------- drawing ----------------
@@ -190,6 +237,16 @@ export class ArmyScene implements Scene {
       m.circle(to[0] * c, to[1] * c, 4).stroke({ color: tgt ? 0xff8a6a : 0x9ad0ff, width: 2 });
       if (co.pending) this.tag(`${co.pending.in.toFixed(1)}s`, co.x * c, co.y * c - c * 1.9, 0xffe39a);
     }
+    // the pad / keys cursor, and what's under it
+    if (this.phase === "field" && this.cur.on) {
+      const x = this.cur.x * c, y = this.cur.y * c, r = Math.max(8, c * 0.8), pulse = 0.6 + 0.4 * Math.sin(performance.now() / 160);
+      const under = live(s).filter((q) => Math.hypot(q.x - this.cur.x, q.y - this.cur.y) < 1.4 && !(q.side === "theirs" && q.hidden))[0];
+      const col = under ? (under.side === "ours" ? 0x9ad0ff : 0xff8a6a) : 0xfff0b0;
+      m.circle(x, y, r).stroke({ color: 0x000000, width: 5, alpha: 0.5 }).circle(x, y, r).stroke({ color: col, width: 2.5, alpha: pulse });
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) m.moveTo(x + dx * r * 0.55, y + dy * r * 0.55).lineTo(x + dx * r * 1.45, y + dy * r * 1.45).stroke({ color: col, width: 2.5 });
+      if (under) this.tag(under.side === "ours" ? (under.id === this.sel ? under.name : `Choose ${under.name}`) : this.sel ? `Attack ${under.name}` : under.name, x, y - r - c * 0.9, col);
+      else if (this.sel) this.tag("Move here", x, y - r - c * 0.6, col);
+    }
     if (this.hudDirty) { this.drawHud(); this.hudDirty = false; }
   }
   private tag(t: string, x: number, y: number, col: number): void {
@@ -222,12 +279,16 @@ export class ArmyScene implements Scene {
 
   private drawHud(): void {
     this.hud.removeChildren().forEach((x) => x.destroy({ children: true }));
+    this.focusables = [];
+    let scrolls = false;
     const w = this.W, h = this.H, s = this.s, wide = w > h * 1.25;
     const px = wide ? w - Math.min(300, w * 0.28) + 8 : 12, py = wide ? 12 : this.oy + this.def.terrain.length * this.cell + 8, pw = wide ? Math.min(300, w * 0.28) - 20 : w - 24;
     const fs = w < 640 ? 13 : 15;
     const txt = (t: string, x: number, y: number, size = fs, fill = "#d8cdb6", bold = false, wrap = pw) => { const o = new Text({ text: t, style: { ...serif(size, fill, bold), wordWrap: true, wordWrapWidth: wrap, lineHeight: Math.round(size * 1.3) } }); o.x = x; o.y = y; this.hud.addChild(o); return o; };
     const btn = (label: string, x: number, y: number, bw: number, bh: number, on: () => void, lit = false) => {
-      const b = new Graphics().roundRect(x, y, bw, bh, 7).fill({ color: lit ? 0x3a2c18 : 0x1c1610, alpha: 0.95 }).roundRect(x, y, bw, bh, 7).stroke({ color: 0xe0c070, width: lit ? 2 : 1 });
+      const focus = this.phase === "council" && this.focusables.length === this.fi;
+      if (this.phase === "council") this.focusables.push({ x, y, w: bw, h: bh, on: () => { on(); this.hudDirty = true; }, scrolls });
+      const b = new Graphics().roundRect(x, y, bw, bh, 7).fill({ color: focus ? 0x5a4422 : lit ? 0x3a2c18 : 0x1c1610, alpha: 0.95 }).roundRect(x, y, bw, bh, 7).stroke({ color: focus ? 0xfff0b0 : 0xe0c070, width: focus ? 3 : lit ? 2 : 1 });
       b.eventMode = "static"; b.cursor = "pointer"; b.on("pointertap", (e) => { e.stopPropagation(); if (this.councilScroll.dragged) return; on(); this.hudDirty = true; }); this.hud.addChild(b);
       const t = new Text({ text: label, style: { ...serif(fs, "#f2e3c4", true), align: "center", wordWrap: true, wordWrapWidth: bw - 10 } }); t.anchor.set(0.5); t.x = x + bw / 2; t.y = y + bh / 2; this.hud.addChild(t);
     };
@@ -250,8 +311,9 @@ export class ArmyScene implements Scene {
       txt("War council", bx + 18, by + 12, fs + 6, "#fff4dc", true);
       const col = one ? bw - 36 : Math.min(400, bw * 0.48);
       const from = this.hud.children.length;
+      scrolls = true;
       let y = by + 50;
-      txt("Who leads what (tap to change)", bx + 18, y, fs - 1, "#e0c070", true); y += fs + 10;
+      txt(device.taps ? "Who leads what (tap to change)" : padState.used ? `Who leads what (${keyFor("confirm")} to change)` : "Who leads what (click or Enter to change)", bx + 18, y, fs - 1, "#e0c070", true); y += fs + 10;
       for (const cd of this.def.ours) {
         const co = s.cos.find((q) => q.id === cd.id)!, who = this.officerOf[cd.id];
         btn(`${cd.name} (${KINDS[cd.kind].name}): ${cd.id === this.def.ours[0].id ? this.hero.name : cd.id.startsWith("ally-") ? "their own captain" : this.nameOf(who)}  ·  ${co.men} strong`, bx + 18, y, col, rowH, () => this.cycleOfficer(cd.id));
@@ -274,6 +336,9 @@ export class ArmyScene implements Scene {
         }
       }
       this.councilScroll.wrap(this.hud, from, { x: bx + 6, y: by + 46, w: bw - 12, h: bh - 46 - 60 });
+      scrolls = false;
+      if (this.fi < 0 || this.fi > this.focusables.length) this.fi = this.focusables.length; // "To the field" until moved
+      const ff = this.focusables[this.fi]; if (ff?.scrolls) this.councilScroll.show(ff.y, ff.h);
       btn("To the field", bx + bw - 170, by + bh - 52, 150, device.touch ? 42 : 38, () => this.toField(), true);
       return;
     }
@@ -288,12 +353,12 @@ export class ArmyScene implements Scene {
     if (sel) {
       y += txt(`${sel.name}: ${KINDS[sel.kind].name}, led by ${sel.id === this.def.ours[0].id ? this.hero.name : this.nameOf(this.officerOf[sel.id])}`, px, y, fs, "#fff4dc", true).height + 2;
       y += txt(`${Math.round(sel.men)} of ${sel.max} on their feet · nerve ${Math.max(0, Math.round(sel.morale))} · orders reach them in ${orderDelay(s, sel).toFixed(1)}s${sel.hidden ? " · hidden" : ""}${sel.flanked > 0 ? " · FLANKED" : ""}`, px, y, fs - 2, "#bfae8e").height + 8;
-    } else y += txt(`${device.taps ? "Tap" : "Click"} one of your companies (blue) to give it orders.`, px, y, fs - 1, "#bfae8e").height + 8;
+    } else y += txt(padState.used ? "RB picks one of your companies (blue), or move the cursor onto one and press A." : `${device.taps ? "Tap" : "Click"} one of your companies (blue) to give it orders.`, px, y, fs - 1, "#bfae8e").height + 8;
     if (this.logShown) y += txt(this.logShown, px, y, fs - 1, "#cfe8b0").height + 8;
     const bw = wide ? (pw - 8) / 2 : Math.min(140, (pw - 18) / 4), bh = device.touch ? 40 : 34;
     const row = (items: [string, () => void, boolean?][]) => { items.forEach(([l, f, lit], i) => btn(l, px + (wide ? (i % 2) * (bw + 8) : i * (bw + 6)), y + (wide ? Math.floor(i / 2) * (bh + 6) : 0), bw, bh, f, lit)); y += (wide ? Math.ceil(items.length / 2) : 1) * (bh + 6); };
     row([[this.paused ? "Resume" : "Pause", () => { this.paused = !this.paused; }, this.paused], [`Speed x${this.speed}`, () => this.setSpeed(this.speed % 3 + 1)], ["Hold", () => this.hold()], ["Next company", () => { const o = live(s, "ours"); const i = o.findIndex((c) => c.id === this.sel); this.sel = o[(i + 1) % o.length]?.id ?? null; }]]);
-    if (wide && y < h - 120) txt(device.taps ? "Tap ground to move, a red company to attack. The faint red arrows are what you know of their plan." : padState.used ? "Right stick points, A on ground to move, on a red company to attack. A (no pointer) pauses, Menu next, LT speed, Y hold." : "Click ground to move, a red company to attack. Space pauses, Tab next, T speed, H hold, G guide. The faint red arrows are what you know of their plan.", px, y + 6, fs - 3, "#8a7e68");
+    if (wide && y < h - 120) txt(device.taps ? "Tap ground to move, a red company to attack. The faint red arrows are what you know of their plan." : padState.used ? "Left stick moves the cursor. A on one of yours chooses it; A on ground moves it there, on a red company attacks. X pauses, RB / LB next or last company, LT speed, Y hold. Hold RT to move the cursor faster. The faint red arrows are what you know of their plan." : "Click ground to move, a red company to attack (or arrow keys and Enter). Space pauses, Tab next, T speed, H hold, G guide. The faint red arrows are what you know of their plan.", px, y + 6, fs - 3, "#8a7e68");
     if (this.phase === "over") {
       const bw2 = Math.min(520, w - 32), bx = (this.ox + (this.def.terrain[0].length * this.cell) / 2) - bw2 / 2, by2 = h / 2 - 70;
       panel(Math.max(8, bx), by2, bw2, 140);

@@ -5,6 +5,7 @@
 // otherwise, standing upright in the scene. Light follows the story's hour; a tilt-shift lens and bloom finish it.
 //
 // The explore scene still owns everything that happens (positions, collisions, story); this only draws it.
+import { device } from "../core/device";
 import * as THREE from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
@@ -232,7 +233,7 @@ export class World3D {
   private slow = 0; private frames = 0;
   private applyQuality(): void {
     const q = this.quality, dpr = devicePixelRatio || 1;
-    this.renderer.setPixelRatio(Math.min(dpr, q === 2 ? 1.75 : q === 1 ? 1.25 : 1));
+    this.renderer.setPixelRatio(Math.min(dpr * (device.zoom || 1), q === 2 ? 1.75 : q === 1 ? 1.25 : 1)); // a zoomed (TV) screen is drawn finer
     this.bloom.enabled = q >= 1; this.tiltH.enabled = this.tiltV.enabled = q >= 1;
     this.renderer.shadowMap.enabled = q >= 1; this.sun.castShadow = q >= 1;
     if (this.width) this.resize(this.width, this.height);

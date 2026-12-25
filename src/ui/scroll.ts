@@ -3,6 +3,7 @@
 // body, and a drag up or down slides that layer. A drag that moved is not a tap, so lifting the finger after
 // scrolling never presses the row underneath.
 import { Container, Graphics } from "pixi.js";
+import { device } from "../core/device";
 
 export interface Rect { x: number; y: number; w: number; h: number; }
 
@@ -20,11 +21,12 @@ export class DragScroll {
 
   constructor() {
     if (typeof window === "undefined") return;
-    const inside = (e: PointerEvent | WheelEvent) => { const a = this.area; return !!a && this.max > 0 && e.clientX >= a.x && e.clientX <= a.x + a.w && e.clientY >= a.y && e.clientY <= a.y + a.h; };
-    const down = (e: PointerEvent) => { if (inside(e)) this.press = { id: e.pointerId, y: e.clientY, s: this.scroll }; };
+    const z = () => device.zoom || 1; // a zoomed screen (TV): the page's pixels are z screen pixels
+    const inside = (e: PointerEvent | WheelEvent) => { const a = this.area, x = e.clientX / z(), y = e.clientY / z(); return !!a && this.max > 0 && x >= a.x && x <= a.x + a.w && y >= a.y && y <= a.y + a.h; };
+    const down = (e: PointerEvent) => { if (inside(e)) this.press = { id: e.pointerId, y: e.clientY / z(), s: this.scroll }; };
     const move = (e: PointerEvent) => {
       const p = this.press; if (!p || p.id !== e.pointerId) return;
-      const dy = e.clientY - p.y;
+      const dy = e.clientY / z() - p.y;
       if (!this.dragged && Math.abs(dy) < 8) return;
       this.dragged = true; this.to(p.s - dy);
     };

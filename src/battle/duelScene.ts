@@ -65,7 +65,7 @@ export class DuelScene implements Scene {
     this.W = w; this.H = h;
     const hudH = Math.round(Math.max(130, Math.min(190, h * 0.26))), ah = h - hudH;
     this.sw = Math.min(w, (ah * 16) / 9); this.sh = (this.sw * 9) / 16; this.sx = Math.round((w - this.sw) / 2); this.sy = Math.round(Math.max(0, (ah - this.sh) / 2));
-    const res = Math.min(2, window.devicePixelRatio || 1), pw = Math.min(1800, Math.round(this.sw * res)), ph = Math.round((pw * 9) / 16);
+    const res = Math.min(2, (window.devicePixelRatio || 1) * (device.zoom || 1)), pw = Math.min(1800, Math.round(this.sw * res)), ph = Math.round((pw * 9) / 16);
     this.cv.width = pw; this.cv.height = ph; this.k = pw / CW; this.bg.width = pw; this.bg.height = ph;
     const bgg = this.bg.getContext("2d")!; bgg.imageSmoothingEnabled = false; bgg.drawImage(backdrop(this.def.backdrop), 0, 0, pw, ph);
     this.tex?.destroy(true); this.tex = Texture.from(this.cv); this.stage.texture = this.tex;

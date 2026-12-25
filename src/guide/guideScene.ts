@@ -6,7 +6,7 @@
 import { Container, Graphics, Text } from "pixi.js";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
-import { keyFor } from "../core/input";
+import { keyFor, padState, padWords } from "../core/input";
 import { device } from "../core/device";
 import { DragScroll } from "../ui/scroll";
 import { settings } from "../core/settings";
@@ -24,6 +24,7 @@ export function keys(text: string): string {
     .replace(/Up and Down choose, \{confirm\} buys/g, "Tap one to choose it, tap it again to buy")
     .replace(/Press \{space\} \(or tap\)/g, "Tap").replace(/press \{space\} \(or tap\)/g, "tap")
     .replace(/Press \{confirm\}/g, "Tap").replace(/press \{confirm\}/g, "tap").replace(/with \{confirm\}/g, "with a tap");
+  if (padState.used) text = padWords(text); // a controller: pad buttons where a keyboard has keys
   // a placeholder that starts a sentence starts with a capital ("the Guide button" -> "The Guide button")
   return text.replace(/\{(\w+)\}/g, (_, a: string, at: number) => { const k = keyFor(a); return at === 0 || /(^|[.!?:]\s|\n)$/.test(text.slice(Math.max(0, at - 2), at)) ? k[0].toUpperCase() + k.slice(1) : k; });
 }
@@ -178,8 +179,8 @@ export class GuideScene implements Scene {
     const W = Math.min(760, this.w - 24);
     const pg = t.pages[this.page];
     // measure the body first, so the card fits its page
-    const head = new Text({ text: (device.taps && pg.touchHead ? pg.touchHead : pg.head), style: serif(fs + 3, "#ffe39a", true, W - 64) });
-    const body = new Text({ text: keys(device.taps && pg.touch ? pg.touch : pg.text), style: serif(fs, "#fff4dc", false, W - 64) });
+    const head = new Text({ text: (padState.used && pg.padHead ? pg.padHead : device.taps && pg.touchHead ? pg.touchHead : pg.head), style: serif(fs + 3, "#ffe39a", true, W - 64) });
+    const body = new Text({ text: keys(padState.used && pg.pad ? pg.pad : device.taps && pg.touch ? pg.touch : pg.text), style: serif(fs, "#fff4dc", false, W - 64) });
     const H = Math.min(this.h - 24, 150 + head.height + body.height + 90);
     const x0 = Math.round((this.w - W) / 2), y0 = Math.round((this.h - H) / 2);
     this.card.pivot.set(W / 2, H / 2); this.card.x = x0 + W / 2; this.card.y = y0 + H / 2;
@@ -254,8 +255,8 @@ export class GuideScene implements Scene {
       const add = (t: Text) => { t.x = tx; t.y = by; this.view.addChild(t); return t; };
       by += add(new Text({ text: sel.title, style: serif(fs + 8, "#fff4dc", true, tw) })).height + 12;
       for (const pg of sel.pages) {
-        by += add(new Text({ text: (device.taps && pg.touchHead ? pg.touchHead : pg.head), style: serif(fs + 1, "#ffe39a", true, tw) })).height + 4;
-        by += add(new Text({ text: keys(device.taps && pg.touch ? pg.touch : pg.text), style: serif(fs, "#e8dcc0", false, tw) })).height + 16;
+        by += add(new Text({ text: (padState.used && pg.padHead ? pg.padHead : device.taps && pg.touchHead ? pg.touchHead : pg.head), style: serif(fs + 1, "#ffe39a", true, tw) })).height + 4;
+        by += add(new Text({ text: keys(padState.used && pg.pad ? pg.pad : device.taps && pg.touch ? pg.touch : pg.text), style: serif(fs, "#e8dcc0", false, tw) })).height + 16;
       }
       this.textScroll.wrap(this.view, from, { x: tx - 4, y: ttop, w: tw + 12, h: th });
       this.maxScroll = this.textScroll.max;

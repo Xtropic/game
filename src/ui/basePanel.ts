@@ -12,7 +12,7 @@
 import { Container, Graphics, Text } from "pixi.js";
 import type { Game } from "../core/game";
 import { keyFor, padState, type Input } from "../core/input";
-import { device, say } from "../core/device";
+import { device, kb, say } from "../core/device";
 import { DragScroll, type Rect } from "./scroll";
 import { attrsAt, jobSkill, type Attrs, type Job } from "../cast/attributes";
 import { KEEPSAKES, TIERS, canReforge, keepsake, reforge, weaponName, type Loadout } from "../gear/weapons";
@@ -527,7 +527,7 @@ export class BasePanel {
       this.text(c.ok ? "Breed them (one litter a day)" : "Breed them (not this pair)", x + 10, y + 6, fs, c.ok ? (onB ? "#fff4dc" : "#e0c070") : "#8a7e68", onB);
       y += fs + 20;
     }
-    this.text(device.taps ? "Tap a line to change it." : this.sub === "part" ? "Up and Down choose, Left and Right change. Esc when done." : "Enter to change how it's raised, or to breed.", x, y + 4, fs - 2, "#9a8e78");
+    this.text(device.taps ? "Tap a line to change it." : kb(this.sub === "part" ? "Up and Down choose, Left and Right change. Esc when done." : "Enter to change how it's raised, or to breed."), x, y + 4, fs - 2, "#9a8e78");
   }
 
   private drawTrain(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
@@ -567,7 +567,7 @@ export class BasePanel {
       }
       y += rh + 3;
     });
-    this.text(device.taps ? "Tap a drill to play it, or Daily to make it the daily drill." : this.sub === "train" ? `${keyFor("confirm")}: attend (play it) · Left/Right: set as daily drill · Esc: back` : `${keyFor("confirm")} to look after and train ${k.name}.`, x, b.y + b.h - fs, fs - 3, "#9a8e78", false, w);
+    this.text(device.taps ? "Tap a drill to play it, or Daily to make it the daily drill." : this.sub === "train" ? kb(`${keyFor("confirm")}: attend (play it) · Left/Right: set as daily drill · Esc: back`) : `${keyFor("confirm")} to look after and train ${k.name}.`, x, b.y + b.h - fs, fs - 3, "#9a8e78", false, w);
   }
 
   private drawRoads(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {

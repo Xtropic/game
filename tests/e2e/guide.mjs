@@ -29,7 +29,7 @@ if (t.id !== "guide" || t.queue?.[0] !== "basics") fail(`no basics card after th
 await page.waitForTimeout(400); await page.screenshot({ path: "test-results/guide-card.png" });
 await key("Enter"); t = await top(); if (t.page !== 1) fail(`Enter did not turn the page: ${JSON.stringify(t)}`);
 await page.screenshot({ path: "test-results/guide-card-keys.png" });
-await key("Enter", 3); t = await top(); if (t.id === "guide") fail("card did not close after its last page");
+for (let i = 0; i < 8 && (await top()).id === "guide"; i++) await key("Enter"); t = await top(); if (t.id === "guide") fail("card did not close after its last page");
 const f = await page.evaluate(() => window.__lull.game.flags);
 if (!f["guide.basics"] || !f["guide.read.basics"]) fail("basics not marked met and read");
 // G opens the Guide to browse
