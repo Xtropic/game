@@ -46,11 +46,11 @@ const parts = [
     let out = await a.state(); for (let i = 0; i < 5 && out.map !== SH; i++) { if (i) console.log("  caught again, and tries again"); out = await a.to(39, 20); if (out.tile[1] >= 22) out = await a.to(34, 31, false, false, true); }
     if (out.map !== SH) { a.fail(`the wave can't be outrun: he is at ${out.map} ${out.tile}`); throw new Error("the wave"); } console.log("ok: through to shore"); const gaps = (await a.page.evaluate(() => window.__gaps)).filter(([t]) => t > 5.5).map(([, g]) => g); console.log(`ok: ran for it, the wave ${Math.min(...gaps).toFixed(1)} to ${Math.max(...gaps).toFixed(1)} tiles behind`); await a.has("the end", f("done"), q("end")); await a.shot("25-end");
     for (const k of [1, 2, 3]) { await a.use("button2"); await a.choose("Throw it"); } await a.has("Button fetched all three", f("present3")); await a.shot("26-button");
-    await a.through(41, 6, CK); await a.through(21, 31, ST); await a.through(16, 0, CK); await a.through(34, 31, SH); await a.through(0, 12, HB); if ((await a.state()).stage !== "g8") a.fail("the story moved"); else console.log("ok: home, and the story hasn't moved");
+    await a.through(41, 6, CK); await a.through(21, 31, ST); await a.through(16, 0, CK); await a.through(34, 31, SH); await a.through(0, 12, HB); if ((await a.state()).stage !== "g11") a.fail("the story moved"); else console.log("ok: home, and the story hasn't moved");
   },
 ];
 const had = [["quest.gurgle.1", "gurgle.been", q(2)], [f("met"), f("prof"), f("key"), f("open.gullet"), f("lake"), q(3)], [f("bung"), f("oars"), f("grotto"), q(4)], [f("moons.0"), f("moons.1"), f("moons.2"), f("moons"), f("moon"), q(5)], [f("suds"), "set.gurgle-crate", f("latch")]];
 const from = [[HB, 28, 7, 0], [GU, 20, 31, 0], [LK, 8, 31, 2], [GR, 2, 15, 2], [ST, 34, 21, 2], [CK, 21, 29, 0]], only = Number(process.env.PART ?? 0), i = Math.max(0, only - 1);
-const flags = { stage: "g8", glStar: true, ...(only > 1 ? { "gg.tide": from[i][3], ...Object.fromEntries(had.slice(0, i).flat().map((k) => [k, true])), "at.gurgle-crate": "20,14", "at.gurgle-boat": i > 2 ? "39,15" : undefined } : {}) };
+const flags = { stage: "g11", glStar: true, ...(only > 1 ? { "gg.tide": from[i][3], ...Object.fromEntries(had.slice(0, i).flat().map((k) => [k, true])), "at.gurgle-crate": "20,14", "at.gurgle-boat": i > 2 ? "39,15" : undefined } : {}) };
 for (const k of Object.keys(flags)) if (flags[k] === undefined || (k.startsWith("at.gurgle-crate") && only !== 6)) delete flags[k];
 await adventure("gurgle", { map: from[i][0], x: from[i][1], y: from[i][2], flags }, async (a) => { for (const part of only ? [parts[i]] : parts) await part(a); });

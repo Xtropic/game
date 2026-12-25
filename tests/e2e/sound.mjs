@@ -22,7 +22,8 @@ function harness() {
     window.AudioContext = function () { return c; };
     E.ctx = null; E.bus = null; E.cur = null; E.on = true; E.talking = false; E.left?.clear(); E.setLevels(0.8, 0.8); E.start();
     for (const ev of events.filter((q) => q.at === 0)) window.act(ev);
-    for (let t = 0.1; t < secs - 0.05; t += 0.1) { const T = t; c.suspend(T).then(() => { for (const ev of events) if (ev.at > 0 && !ev.done && ev.at <= T + 0.001) { ev.done = true; window.act(ev); } E.schedule(); void c.resume(); }); }
+    let step = 0; // how far the tune had got: read as it plays, because the engine starts afresh once this context closes
+    for (let t = 0.1; t < secs - 0.05; t += 0.1) { const T = t; c.suspend(T).then(() => { for (const ev of events) if (ev.at > 0 && !ev.done && ev.at <= T + 0.001) { ev.done = true; window.act(ev); } E.schedule(); step = E.step; void c.resume(); }); }
     E.schedule();
     const buf = await c.startRendering(), L = buf.getChannelData(0), R = buf.getChannelData(1);
     let peak = 0, jump = 0; for (const d of [L, R]) for (let i = 1; i < d.length; i++) { const a = Math.abs(d[i]); if (a > peak) peak = a; const j = Math.abs(d[i] - d[i - 1]); if (j > jump) jump = j; }
@@ -33,7 +34,7 @@ function harness() {
     let quiet = 0, q = 0; mom.slice(15).forEach((d) => { q = d < -55 ? q + 1 : 0; quiet = Math.max(quiet, q); });
     let rise = 0; for (let i = 8; i < mom.length; i++) rise = Math.max(rise, mom[i] - mom[i - 5]);
     let len = 0; mom.forEach((d, i) => { if (d > -55) len = (i + 1) / 10; });
-    return { lufs: +db(mean(g2)).toFixed(1), max: +Math.max(...mom).toFixed(1), peak: +peak.toFixed(3), jump: +jump.toFixed(3), quiet: quiet / 10, rise: +rise.toFixed(1), len, mom: mom.map((x) => +x.toFixed(1)), errors: E.errors };
+    return { lufs: +db(mean(g2)).toFixed(1), max: +Math.max(...mom).toFixed(1), peak: +peak.toFixed(3), jump: +jump.toFixed(3), quiet: quiet / 10, rise: +rise.toFixed(1), len, mom: mom.map((x) => +x.toFixed(1)), errors: E.errors, step };
   };
   window.act = (ev) => { const A = window.M.audio; if ("track" in ev) A.track(ev.track); if (ev.sfx) (window.M.sfx[ev.sfx] ?? window.M.FUNNY[ev.sfx])(...(ev.args ?? [])); if (ev.duck) A.duck(ev.duck); if ("voice" in ev) A.speech?.(ev.voice); if (ev.levels) A.setLevels(...ev.levels); if (ev.log) ev.log; };
 }
@@ -50,7 +51,7 @@ try {
     console.log(`${name.padEnd(26)} ${r.lufs} LUFS  loudest ${r.max}  peak ${r.peak}  click ${r.jump}  quiet ${r.quiet}s  rise ${r.rise}`);
   }
   const fx = {}, grounds = ["path", "plank", "snow", "water"];
-  if (!only || only.includes("sfx")) for (const n of await page.evaluate(() => [...Object.keys(window.M.sfx), ...Object.keys(window.M.FUNNY).filter((k) => k !== "nothingleft")])) {
+  if (!only || only.includes("sfx")) for (const n of await page.evaluate(() => [...Object.keys(window.M.sfx), ...Object.keys(window.M.FUNNY).filter((k) => !k.startsWith("nothingleft"))])) {
     const args = n === "note" ? [69] : n === "rail" ? [0.5] : [];
     const r = await page.evaluate(([n, args]) => window.render(6, [{ at: 0, sfx: n, args }]), [n, args]); fx[n] = r;
     if (n === "step") for (const g of grounds) fx[`step:${g}`] = await page.evaluate((g) => window.render(2, [{ at: 0, sfx: "step", args: [g] }]), g);
@@ -75,8 +76,7 @@ try {
     const run = (secs, ev) => page.evaluate(([s, ev]) => window.render(s, ev), [secs, ev]), avg = (r, a, b) => { const q = r.mom.slice(a * 10, b * 10); return q.reduce((x, y) => x + y, 0) / q.length; };
     const round = await run(44, [{ at: 0, track: "gl-puddlebrook" }, { at: 12, track: "funny" }, { at: 22, track: "battle" }, { at: 32, track: "gl-puddlebrook" }]);
     const holes = round.mom.slice(20).filter((d) => d < -45).length; if (holes || round.rise > 20 || round.jump > 0.08) fail(`map, talk, fight and back: ${holes / 10}s nearly silent, rise ${round.rise} dB, click ${round.jump}`); else ok(`map, talk, fight and back: no hole, no jump (rise ${round.rise} dB)`);
-    const steps = await page.evaluate(() => { const A = window.M.audio; return [A.step, Math.max(...A.left.values())]; });
-    if (steps[0] < 60) fail(`Puddlebrook started again after the fight (step ${steps[0]})`); else ok(`Puddlebrook carried on after the fight (step ${steps[0]})`);
+    if (round.step < 60) fail(`Puddlebrook started again after the fight (step ${round.step})`); else ok(`Puddlebrook carried on after the fight (step ${round.step})`);
     const door = await run(26, [{ at: 0, track: "gl-puddlebrook" }, { at: 12, track: "gl-puddlebrook-soft" }]), drop = avg(door, 6, 12) - avg(door, 18, 25); if (drop < 2 || drop > 10) fail(`indoors is ${drop.toFixed(1)} dB quieter`); else ok(`going indoors: the same tune, ${drop.toFixed(1)} dB quieter`);
     const plain = await run(30, [{ at: 0, track: "gl-tender" }]), said = await run(30, [{ at: 0, track: "gl-tender" }, { at: 10, voice: true }, { at: 16, voice: false }]);
     const under = avg(plain, 11, 16) - avg(said, 11, 16), after = avg(plain, 22, 29) - avg(said, 22, 29); if (under < 5 || under > 12 || Math.abs(after) > 1.5) fail(`voice: music drops ${under.toFixed(1)} dB and ends ${after.toFixed(1)} dB down`); else ok(`voice: the music drops ${under.toFixed(1)} dB under it and comes back (${after.toFixed(1)} dB off)`);
