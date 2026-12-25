@@ -45,7 +45,7 @@ const LULL_TOPICS: GuideTopic[] = [
     { head: "Nerve: how fights are won", text: "NERVE (top right) is the other side's nerve. Every blow wears it down, and more so from someone with presence. When it breaks, whoever is left runs and the fight is won. You also win when every foe is down. You lose when all of yours are down." },
     { head: "Rows and guarding", text: "Each side has a front and a back row. Blows up close can only reach the front row while anyone stands in it; shots and thrown things reach anyone. Guard puts someone in front of a friend: they take the blows meant for that friend this round." },
     { head: "Dodging and ambush", text: "Anyone can slip a blow completely: their finesse against the attacker's, from 2% to 25%. A foe blinded by smoke loses its next move, and hits on it land as an ambush for 1.4 times the damage or more (wits)." },
-    { head: "Help with timing", text: "{timing} turns on auto timing: every ring lands as Good without pressing. {auto} turns on auto battle: moves are chosen for you as well. Both are in Menu > Settings too, with the battle speed." },
+    { head: "Help with timing", text: "Auto timing: every ring lands as Good without pressing. Auto battle: moves are chosen for you as well. Turn them on in Menu > Settings, with the battle speed. In a fight, {timing} stops auto timing and {auto} stops auto battle." },
   ] },
   { id: "kithcall", group: "Battles", title: "Kith beside you: the Call", pages: [
     { head: "Bonded kith", text: "A bonded kith doesn't take turns of its own. It follows its partner's good and perfect blows with one of its own, and once a round it jumps in front of its partner to take a blow for them. Kith never die in these fights: badly hurt, they bolt and come back after." },
@@ -144,9 +144,9 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Moving", text: "Stick or arrows: walk. {run}: run. {confirm}: talk or look. Follow the gold needle.",
       touch: "Tilt or drag on the left to walk. Tap A to talk. Follow the gold needle.",
       pad: "Left stick: walk. RT: run. A: talk. Follow the gold needle." },
-    { head: "Handy keys", padHead: "Handy buttons", text: "{menu}: menu. {guide}: this Guide. {notes}: notebook. Q: Charlee sniffs, or Lee dances.",
+    { head: "Handy keys", padHead: "Handy buttons", text: "{menu}: menu. {guide}: this Guide. {notes}: notebook. Q: Charlee sniffs about.",
       touchHead: "Handy buttons", touch: "Menu: everything. Guide: this Guide. B: back.",
-      pad: "Menu: menu. LB: notebook. X: Charlee sniffs, or Lee dances. B: back." },
+      pad: "Menu: menu. LB: notebook. X: Charlee sniffs about. B: back." },
     { head: "On Xbox", text: "In Edge, hold Menu and pick Use game controls. Settings > Screen size makes text bigger." },
     { head: "Saving", text: "The game saves itself on every new map and after fights. Menu > Save has 3 slots too." },
   ] },
@@ -159,8 +159,9 @@ const GL_TOPICS: GuideTopic[] = [
   { id: "battles", group: "Battles", title: "Battles", pages: [
     { head: "Turns", more: true, text: "Pick a move, then a target. Quick fighters go first." },
     { head: "Timing", more: true, text: "Press {space} as the ring closes: a perfect hit does 1.5x. Do it on a blue ring to block.", touch: "Tap as the ring closes: a perfect hit does 1.5x. Tap on a blue ring to block." },
+    { head: "Choosing moves", more: true, text: "Lee takes four moves into a fight. Once he knows more than four, Menu > Moves is where you choose which four." },
     { head: "Winning", text: "The mark over a foe shows its next move. Break their NERVE (top right) and they run." },
-    { head: "Help", more: true, text: "{timing}: auto timing. {auto}: auto battle. Both are in Settings." },
+    { head: "Help", more: true, text: "Auto timing and auto battle are in Menu > Settings. In a fight, {timing} and {auto} stop them." },
   ] },
   { id: "kithcall", group: "Battles", title: "Charlee and the team move", pages: [
     { head: "Charlee", text: "Charlee doesn't fight. He waits nearby, and once a fight he jumps in front of the blow that would knock Lee out." },
@@ -182,7 +183,7 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Items", text: "Menu > Items: heal between fights. Traders sell more." },
   ] },
   { id: "company", group: "Your company", title: "Your team", pages: [
-    { head: "Team", text: "{company}: everyone who joined. Menu > Party picks who comes along." },
+    { head: "Team", text: "{company}: everyone who joined. Pick who comes along at the lighthouse (the ledger's Team page) or at an inn. That's Lee's team until he's back at one." },
   ] },
   { id: "gear", group: "Your company", title: "Gear", pages: [
     { head: "Fitting", text: "Menu > Gear: fit one gadget part, one lucky charm and one outfit. Swap them any time." },
@@ -190,7 +191,7 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Coin", more: true, text: "Fights give coin. So does each science question Lee gets right first time (a Brain Spark): 10 coin." },
     { head: "The wrench", more: true, text: "Traders upgrade it in order: Tuned, Turbo, then Master. At Master, pick a Gear Spinner (tougher) or a Spark Wrench (harder hits). Missed one? Later traders can do it too." },
     { head: "Council call", more: true, text: "Everyone on the Lantern Council can help, once a fight. Find the Council group with left and right, then pick who to call." },
-    { head: "Recruits", more: true, text: "Council members, friends Lee has helped and people he asks can all join the lighthouse. Menu > Party picks who travels with Lee, and equips critters to him and to them." },
+    { head: "Recruits", more: true, text: "Council members, friends Lee has helped and people he asks can all join the lighthouse. At the lighthouse or an inn, Lee picks who travels with him, and which critter goes with each of them." },
     { head: "The lighthouse works", more: true, text: "Nan's ledger by the cottage door builds things: a workshop, a watchtower, a training yard, a critter kennel, a council hall, a herb garden and Ami's dock. Each costs coin and needs enough recruits." },
   ] },
   // critters: God Lee's own short pages (the engine's long ones named another game's ranks and places)
@@ -208,11 +209,11 @@ const GL_TOPICS: GuideTopic[] = [
     { head: "Drills", text: "Every drill is a short game. Play it well and the critter learns more." },
     { head: "Daily drill", more: true, text: "Pick a daily drill and the keeper runs it. Only Lee's own drills can be Great or Perfect." },
   ] },
-  { id: "roads", group: "Kith", title: "Expeditions", pages: [
+  { id: "roads", group: "Kith", title: "Trips", pages: [
     { head: "Setting off", text: "Send a critter from the kennel on a trip. Each trip has a goal, takes a few days and shows the odds." },
     { head: "Coming home", text: "Goal or no goal, it comes back stronger. Sometimes a wild critter follows it home." },
   ] },
-  { id: "tourney", group: "Kith", title: "Tournaments", pages: [
+  { id: "tourney", group: "Kith", title: "The Critter League", pages: [
     { head: "Ranks", text: "Critters climb one rank at a time: Grub, Sprout, Flyer, Champion, Legend. Win a ring to go up." },
     { head: "Into the ring", text: "Lee calls the moves from outside the ring. Critters stay hurt between rounds. Win them all for the prize." },
   ] },

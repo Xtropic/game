@@ -59,7 +59,7 @@ with the Read tool. Read the dialogue text in the story JSON for whole parts, no
 
 ## Family/story rules you must enforce
 - Lee is NOT tiny; brainy inventor. No specific ages anywhere. Orla: everyone including Lee calls her Orla; never say
-  she isn't Lee's mum; Lee's own mum is never mentioned. Dad is labelled "Daddy". Jude = supporting role: posh little lord ("old chap", grand exclamations, silly polite insults) who cheers Lee on; no schemes, no ruling anything, no rivalry with Grandad, never cruel, Loughlan =
+  she isn't Lee's mum; Lee's own mum is never mentioned. Dad is labelled "Daddy". Jude = supporting role: posh little lord ("old chap", grand exclamations, silly polite insults) who cheers Lee on; no schemes, no ruling anything, no rivalry with Grandad, never cruel, Lochlann =
   newborn baby who steals woolly hats (comedy only). Grandad forgets everything but never Lee.
 - No act/chapter cards; it must feel seamless. Scenes never foreshadow later events.
 - Every region has its own architecture; one consistent painted drawing style everywhere.

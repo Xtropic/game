@@ -4,6 +4,8 @@
 
 import { GODLEE } from "../edition/edition";
 import { ADVENTURES, CITIES } from "../edition/cities";
+import { fetch } from "../core/files";
+import { device } from "../core/device";
 
 type Out = AudioNode;
 type Kind = "pluck" | "bell" | "flute" | "pad" | "bass" | "drum" | "tick" | "step" | "metal" | "hiss" | "wind" | "crackle" | "whoosh";
@@ -11,6 +13,9 @@ interface Track { bpm: number; vol: number; play(n: number, t: number, o: Out, e
 
 const mtof = (m: number): number => 440 * Math.pow(2, (m - 69) / 12);
 const rand = Math.random;
+
+/** How far ahead notes are laid down, in seconds: a busy moment on an Xbox can hold the page up for most of a second, and the tune must not drop out. */
+const AHEAD = 1.2;
 
 class Engine {
   ctx: AudioContext | null = null;
@@ -23,6 +28,8 @@ class Engine {
   get sfxBus(): GainNode { this.asked++; return this.effects; }
   set sfxBus(g: GainNode) { this.effects = g; }
   private noise!: AudioBuffer;
+  /** Listens to what the engine really puts out (keepGoing). */
+  private ear!: AnalyserNode;
   private bus: GainNode | null = null;
   /** All music goes through this: it dips under a voice or a fanfare and comes back, whatever track is playing. */
   private dip!: GainNode;
@@ -50,21 +57,24 @@ class Engine {
     const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return;
     try {
-      const a = this.ctx = new AC();
+      const a = this.ctx = new AC({ latencyHint: device.tv ? "playback" : "interactive" }); // a console gets a longer run-up, so a busy moment leaves no gap
       this.master = a.createGain(); this.master.gain.value = this.on ? 0.75 : 0;
       const comp = a.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3;
-      this.master.connect(comp); comp.connect(a.destination);
-      const len = Math.floor(a.sampleRate * 3.4), ir = a.createBuffer(2, len, a.sampleRate);
+      this.master.connect(comp); comp.connect(a.destination); this.ear = a.createAnalyser(); comp.connect(this.ear);
+      a.onstatechange = () => { if (this.ctx === a && a.state === "closed") this.remake(); }; a.addEventListener("error", () => { if (this.ctx === a) this.remake(); });
+      const len = Math.floor(a.sampleRate * (device.tv ? 1.3 : 3.4)), ir = a.createBuffer(2, len, a.sampleRate); // the long echo is half of all the sound's work: too much for an older Xbox
       for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (rand() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
       this.verb = a.createConvolver(); this.verb.buffer = ir; const vg = a.createGain(); vg.gain.value = 0.5; this.verb.connect(vg); vg.connect(this.master);
       this.sfxBus = a.createGain(); this.sfxBus.gain.value = 0.8 * this.effectsLevel; this.sfxBus.connect(this.master); const ss = a.createGain(); ss.gain.value = 0.25; this.sfxBus.connect(ss); ss.connect(this.verb);
       this.dip = a.createGain(); this.dip.connect(this.master); const send = a.createGain(); send.gain.value = 0.45; this.dip.connect(send); send.connect(this.verb); this.duckEnd = 0;
       const nb = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = rand() * 2 - 1; this.noise = nb;
-      setInterval(() => this.schedule(), 35);
+      clearInterval(this.beatTimer); this.beatTimer = window.setInterval(() => { this.keepGoing(); this.schedule(); }, 35);
       const want = this.cur; this.cur = null; this.track(want);
     } catch { this.ctx = null; }
   }
 
+  /** The browser is holding the sound back until it sees a click, a tap or a key. */
+  get blocked(): boolean { return this.on && !this.ran && this.ctx?.state === "suspended" && !document.hidden; }
   /** True once sound can actually be heard (a phone may keep it suspended until a proper tap). */
   get running(): boolean { return this.ctx?.state === "running"; }
   private hiddenPause = false;
@@ -72,13 +82,14 @@ class Engine {
   pauseFor(hidden: boolean): void {
     const a = this.ctx; if (!a) return;
     if (hidden && a.state === "running") { this.hiddenPause = true; void a.suspend(); }
-    else if (!hidden && this.hiddenPause) { this.hiddenPause = false; void a.resume(); }
+    else if (!hidden && this.hiddenPause) { this.hiddenPause = false; this.remake(); } // a console may have taken its output away meanwhile, and doesn't say so
   }
 
   setOn(on: boolean): void {
     this.on = on;
     try { localStorage.setItem("lull-sound", on ? "on" : "off"); } catch { /* fine */ }
-    if (this.ctx) this.master.gain.setTargetAtTime(on ? 0.75 : 0, this.ctx.currentTime, 0.1);
+    if (this.ctx && on) this.remake(); // so Sound off and on again always brings it back
+    else if (this.ctx) this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.1);
     for (const l of this.listeners) l(on);
   }
   onChange(fn: (on: boolean) => void): void { this.listeners.push(fn); }
@@ -99,6 +110,8 @@ class Engine {
   speech(on: boolean): void { if (on) this.hush?.(); if (on === this.talking) return; this.talking = on; this.dipNow(); }
   /** Fades out a long comic clip still going when the scene's music changes or A is pressed; null when none is playing. A line shown meanwhile holds its voice back (ui/dialogueBox.ts). */
   hush: (() => void) | null = null;
+  /** A doesn't hush it before this (performance.now()). */
+  hushFrom = 0;
   private dipNow(): void {
     const a = this.ctx; if (!a) return;
     const g = this.dip.gain, now = a.currentTime, rest = this.talking ? 0.4 : 1, wait = this.talking ? 0 : 1.2;
@@ -126,12 +139,53 @@ class Engine {
     this.step = PLACES[name] ? Math.floor((this.left.get(TRACKS[name].play) ?? 0) / 32) * 32 : 0; // a place picks up at the start of a phrase; moods and fights always begin at the beginning
   }
 
+  private beatTimer = 0;
+  private heardAt = 0; private checkedAt = 0; private stuck = 0;
+  /** Once a second, whether the sound is really moving. An Xbox may rest or stop it on its own and never say (24 December: the music
+   *  cut out and stayed out). Asked to go on first; still not moving three seconds later, the engine is made afresh. */
+  private keepGoing(): void {
+    const a = this.ctx, ms = performance.now(); if (ms - this.checkedAt < 1000) return;
+    if (!a) { this.checkedAt = ms; if (this.ran) this.start(); return; } // the last one couldn't be made: try again
+    const late = ms - this.checkedAt > 5000, out = new Float32Array(this.ear.fftSize); this.ear.getFloatTimeDomainData(out); this.checkedAt = ms; // the page itself was held up: no verdict this time
+    if (document.hidden) { this.stuck = 0; return; }
+    this.hiddenPause = false;
+    if (a.currentTime !== this.heardAt || late) {
+      this.heardAt = a.currentTime; this.stuck = 0; this.ran ||= a.currentTime > 0;
+      // running, but is anything coming out? One broken number in a filter silences everything after it for good
+      this.silent = this.on && this.cur && this.musicLevel > 0 && out.every((x) => x === 0) ? this.silent + 1 : 0;
+      if (out.some((x) => !Number.isFinite(x)) || (this.silent >= 8 && ms - this.madeAt > 30000)) this.remake();
+      return;
+    }
+    void a.resume().catch(() => {});
+    if ((a.currentTime === 0 && !this.ran) || ++this.stuck < 3) return; // before the first press a browser keeps it still, rightly
+    this.remake();
+  }
+  private silent = 0; private madeAt = 0; private ran = false;
+  /** How many times the sound has been made afresh (tests). */
+  remade = 0;
+  /** Throws the engine away and starts another on the same tune. */
+  private remake(): void {
+    const a = this.ctx; if (!a) return;
+    this.ctx = null; this.bus = null; this.hush = null; this.talking = false; this.stuck = this.silent = 0; this.madeAt = performance.now(); this.remade++;
+    if (a.state !== "closed") void a.close().catch(() => {});
+    this.start();
+  }
+
+  /** Plays a recorded line straight out, beside the music. Undefined when the engine isn't running. at() is how far in it is, or -1 once it's over. */
+  say(line: AudioBuffer, volume: number, over: () => void): { at(): number; stop(): void } | undefined {
+    const a = this.ctx; if (!a || a.state !== "running") return;
+    const n = a.createBufferSource(), g = a.createGain(), t = a.currentTime; let done = false;
+    n.buffer = line; g.gain.value = volume; n.connect(g); g.connect(a.destination); n.start();
+    n.onended = () => { g.disconnect(); if (!done) { done = true; over(); } };
+    return { at: () => (done || this.ctx !== a ? -1 : a.currentTime - t), stop: () => { done = true; try { n.stop(); } catch { /* already over */ } } };
+  }
+
   private schedule(): void {
     const a = this.ctx; if (!a) return;
     if (!this.cur || !this.on || !this.bus) { this.next = a.currentTime + 0.1; return; }
     const tr = TRACKS[this.cur], e = 60 / tr.bpm / 2;
     if (this.next < a.currentTime) this.next = a.currentTime + 0.05;
-    while (this.next < a.currentTime + 0.25) { try { tr.play(this.step, this.next, this.bus, e); } catch (err) { this.errors++; this.lastError = String(err); } this.step++; this.next += e; }
+    while (this.next < a.currentTime + AHEAD) { try { tr.play(this.step, this.next, this.bus, e); } catch (err) { this.errors++; this.lastError = String(err); } this.step++; this.next += e; }
   }
 
   /** One note of an instrument. */
@@ -900,11 +954,10 @@ export const TRACK_NAMES = (): string[] => [...Object.keys(TRACKS), ...Object.ke
  *  at this stage, then the place's own music. The music always says how the moment should feel. */
 /** Comedy noises for story scenes: a slide-whistle squeal, a burp, a trump. Synthesised, no recordings. */
 /** God Lee's private build: Mathew's own clip for Big Bertram's wobble (public-godlee/sfx). Played through the
- *  effects bus so sound on/off and the effects level apply; falls back to the synth squeal if it can't load.
- *  CLIP_FROM/CLIP_TO trim it (seconds; 0 = the whole clip). */
-const CLIP_FROM = 0, CLIP_TO = 0;
-let clipGain: GainNode | null = null;
-let clipEl: HTMLAudioElement | undefined;
+ *  effects bus so sound on/off and the effects level apply; falls back to the synth squeal if it can't load. Decoded and played
+ *  by the same engine as the music, so where the music is heard, so is he. */
+let clipData: Promise<AudioBuffer> | null = null;
+const clip = (): Promise<AudioBuffer> => (clipData ??= fetch(import.meta.env.BASE_URL + "sfx/nothing-left.mp3").then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }).then((b) => audio.ctx!.decodeAudioData(b)).catch((e) => { clipData = null; throw e; }));
 const ring = (notes: [number, number][], dur: number, vel = 0.25): void => { const a = audio.ctx; if (a) for (const [m, wait] of notes) audio.voice("bell", m, a.currentTime + wait, dur, vel, audio.sfxBus); };
 export const FUNNY = {
   /** One note on the steam organ: a breathy pipe with a little wobble. */
@@ -924,19 +977,15 @@ export const FUNNY = {
   kettle(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.voice("hiss", 0, t, 1.8, 0.04, audio.sfxBus); [[79, 0, 0.5, 0.04], [84, 0.45, 0.4, 0.06], [88, 0.8, 1.5, 0.08]].forEach(([m, d, l, v]) => audio.voice("flute", m, t + d, l, v, audio.sfxBus)); },
   /** One clear note, held, with a bell inside it. */
   clear(): void { const a = audio.ctx; if (!a) return; const t = a.currentTime; audio.duck(2.5); audio.voice("bell", 86, t, 2.5, 0.12, audio.sfxBus); audio.voice("flute", 86, t + 0.02, 2.2, 0.1, audio.sfxBus); },
+  /** Fetches the clip ahead of its moment (the contest asks as it starts), so it is ready on a slow console. */
+  nothingleftready(): void { void clip().catch(() => {}); },
   nothingleft(): void {
     const a = audio.ctx; if (!a) return;
-    try {
-      if (!clipEl) { clipEl = new Audio(import.meta.env.BASE_URL + "sfx/nothing-left.mp3"); clipEl.preload = "auto"; clipGain = a.createGain(); a.createMediaElementSource(clipEl).connect(clipGain); clipGain.connect(audio.sfxBus); }
-      const el = clipEl, g = clipGain!.gain; el.currentTime = CLIP_FROM; g.cancelScheduledValues(a.currentTime); g.setValueAtTime(0.6, a.currentTime);
-      el.onplaying = () => audio.duck((CLIP_TO || el.duration || 20) - CLIP_FROM);
-      const quiet = setTimeout.bind(null, () => el.pause(), 1500);
-      audio.hush = () => { audio.hush = null; audio.duck(0.3); g.setTargetAtTime(0, a.currentTime, 0.3); quiet(); };
-      const over = (): void => { audio.hush = null; }, failed = (): void => { if (audio.hush) { over(); FUNNY.squeal(); } }; // not once A or the music has ended it
-      el.onended = over; el.onerror = failed;
-      el.ontimeupdate = CLIP_TO ? () => { if (el.currentTime >= CLIP_TO) { el.pause(); over(); } } : null;
-      el.play().catch(failed);
-    } catch { audio.hush = null; FUNNY.squeal(); }
+    let ended = false; const g = a.createGain(), n = a.createBufferSource(); g.gain.value = 0.6; n.connect(g); g.connect(audio.sfxBus);
+    const over = (): void => { ended = true; if (audio.hush === stop) audio.hush = null; };
+    const stop = (): void => { over(); audio.duck(0.3); g.gain.setTargetAtTime(0, a.currentTime, 0.3); try { n.stop(a.currentTime + 1.5); } catch { /* it hadn't started */ } };
+    audio.hush = stop; audio.hushFrom = performance.now() + 7000; // the words themselves always get heard: A counts after that
+    void clip().then((b) => { if (ended) return; n.buffer = b; n.onended = over; n.start(); audio.hushFrom = performance.now() + 7000; audio.duck(b.duration); }).catch(() => { if (ended) return; over(); audio.hushFrom = 0; FUNNY.squeal(); });
   },
   /** Boing, boing: something small bounding away. */
   hop(): void {

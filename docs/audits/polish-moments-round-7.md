@@ -32,7 +32,7 @@ Pictures are in `/private/tmp/claude-502/s/962014160763/scratchpad/audit7/`: `re
 
 1. **One empty screen at Lantern Night**, in ending B again: the first line over plain dark blue. `gh/moments-endb/finb-029`. Fourth round running, so it is not a one-off, though GitHub is slow. Hold the first line until the map has drawn.
 2. **The square doesn't lose its colour.** The words say the cobbles, the bunting and a little girl's yellow coat go grey. The cobbles stay bright, and the girl, now in plain sight, wears a green dress in full colour. `gh/moments-story/tour-008`, `009`. Add Puddlebrook at `g10` to `greyPlace` in `src/world/grey.ts`, or drop "yellow".
-3. **Troopers still by the pram after they have run away.** "The troopers tumble back down the cliff... Lee scoops up Loughlan", with a trooper and the pram still there. They go when the scene moves on. `tour-093`. Hide them at the start of `afterRaid`.
+3. **Troopers still by the pram after they have run away.** "The troopers tumble back down the cliff... Lee scoops up Lochlann", with a trooper and the pram still there. They go when the scene moves on. `tour-093`. Hide them at the start of `afterRaid`.
 4. **Kade at Big Bertram's feet.** At Lantern Night he stands directly below Bertram and covers his boots. The words put him "at the long table" or "at the edge of the square". `finc-031`, `fina-035`. Move him a few steps away. Lee himself has nobody on top of him.
 5. **The quarry.** Bertram "comes puffing down the quarry path" and takes off his hat, unseen, until the slap picture. Daddy "sits down on a rock" and stands. Now pictured in all three endings: `finc-057` to `061`.
 6. **A choice with only one answer** on the bridge. `gh/moments-choices/fight-013`.

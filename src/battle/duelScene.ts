@@ -159,7 +159,7 @@ export class DuelScene implements Scene {
   render(): void {
     if (!this.tex) return;
     const g = this.g, k = this.k, T = this.time, s = this.s; setScale(k);
-    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.bg, 0, 0);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#1a1720"; g.fillRect(0, 0, this.cv.width, this.cv.height); g.drawImage(this.bg, 0, 0);
     const F = s.def.foe, mounted = !!F.mount && !s.calmed, tell = this.phase === "read" ? this.showing() : null;
     // the hero, left, facing right
     const hx = 92 + this.lunge.hero * 14, fx = 168 - this.lunge.foe * 14, gy = 104;

@@ -17,11 +17,10 @@ import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import type { Game } from "../core/game";
 import type { Scene } from "../core/scene";
 import { sfx } from "../audio/music";
-import { CH, CW, HUD_FONT, backdrop, barFX, drawLook, getScale, ringFX, setScale, sparkFX, textFX, dustFX } from "../battle/art";
+import { CH, CW, HUD_FONT, barFX, drawLook, getScale, ringFX, setScale, sparkFX, textFX, dustFX } from "../battle/art";
 import { GODLEE } from "../edition/edition";
 import { critterLook } from "../edition/company";
-import { paintBattleBg } from "../battle/battleScene";
-import { battleBg } from "../world/painted";
+import { battleGround } from "../battle/battleScene";
 import { paintedLook } from "../battle/painted";
 import { familiesOf, type Kith } from "../kith/kith";
 import { aptitude, type Drill, type Outcome } from "../kith/training";
@@ -485,11 +484,11 @@ export class TrainingScene implements Scene {
 
   resize(w: number, h: number): void {
     this.W = w; this.H = h;
-    const hudH = Math.round(Math.max(130, Math.min(200, h * 0.28))), ah = h - hudH;
+    const hudH = device.taps ? Math.round(Math.max(130, Math.min(200, h * 0.28))) : 44, ah = h - hudH;
     this.sw = Math.min(w, (ah * 16) / 9); this.sh = (this.sw * 9) / 16; this.sx = Math.round((w - this.sw) / 2); this.sy = Math.round(Math.max(0, (ah - this.sh) / 2));
     const res = Math.min(2, window.devicePixelRatio || 1), pw = Math.min(1800, Math.round(this.sw * res)), ph = Math.round((pw * 9) / 16);
-    this.cv.width = pw; this.cv.height = ph; this.bg.width = pw; this.bg.height = ph;
-    const bgg = this.bg.getContext("2d")!; bgg.imageSmoothingEnabled = false; if (GODLEE && battleBg.src) paintBattleBg(bgg, pw, ph); else bgg.drawImage(backdrop(this.d.backdrop), 0, 0, pw, ph); // God Lee: the painted place, as in battle
+    this.cv.width = pw; this.cv.height = ph; 
+    battleGround(this.bg, pw, ph, this.d.backdrop); // God Lee: the painted place, as in battle
     this.tex?.destroy(true); this.tex = Texture.from(this.cv); this.stage.texture = this.tex;
     this.stage.x = this.sx; this.stage.y = this.sy; this.stage.width = this.sw; this.stage.height = this.sh;
     this.back.clear().rect(0, 0, w, h).fill({ color: 0x07080d });
@@ -543,7 +542,7 @@ export class TrainingScene implements Scene {
   render(): void {
     if (!this.tex) return;
     const g = this.g, k = this.cv.width / CW; setScale(k);
-    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.bg, 0, 0);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#1a1720"; g.fillRect(0, 0, this.cv.width, this.cv.height); g.drawImage(this.bg, 0, 0);
     if (this.phase !== "intro") this.mini.draw(g, this.T, this.kith, rheaFig);
     else this.kith.draw(g, 128, 118, { t: this.T });
     if (this.phase === "play" || this.phase === "count") textFX(g, this.mini.status(), CW / 2, 8, "#f2e3c4", 5);
@@ -564,9 +563,15 @@ export class TrainingScene implements Scene {
     g.setTransform(1, 0, 0, 1, 0, 0); this.tex.source.update();
   }
 
+  /** Off a phone there are no buttons to leave room for: the words sit along the bottom, over the picture's edge if they need to. */
   private drawHud(): void {
-    this.hud.removeChildren().forEach((c) => c.destroy({ children: true }));
-    const top = this.sy + this.sh + 6, w = this.W, small = w < 640, fs = readable(small ? 14 : 16), edge = safe(w, this.H), pad = Math.max(16, edge.x), foot = this.H - Math.max(8, edge.y); // clear of the edges some TVs cut off
+    this.hud.removeChildren().forEach((c) => c.destroy({ children: true })); this.hud.y = 0; this.words();
+    if (device.taps) return;
+    const hh = this.hud.height + 16, low = Math.max(8, safe(this.W, this.H).y); this.hud.y = this.H - low - hh + 8;
+    this.hud.addChildAt(new Graphics().rect(0, -8, this.W, hh + low).fill({ color: 0x07080d, alpha: 0.88 }), 0);
+  }
+  private words(): void {
+    const top = device.taps ? this.sy + this.sh + 6 : 0, w = this.W, small = w < 640, fs = readable(small ? 14 : 16), edge = safe(w, this.H), pad = Math.max(16, edge.x), foot = this.H - Math.max(8, edge.y); // clear of the edges some TVs cut off
     const txt = (s: string, x: number, y: number, size: number, fill: string, bold = false, wrap = 0) => { const t = new Text({ text: s, style: { fontFamily: "Georgia, serif", fontSize: size, fill, fontWeight: bold ? "bold" : "normal", ...(wrap ? { wordWrap: true, wordWrapWidth: wrap, lineHeight: Math.round(size * 1.35) } : {}) } }); t.x = x; t.y = y; this.hud.addChild(t); return t; };
     const btn = (label: string, x: number, y: number, bw: number, bh: number, down: () => void, up?: () => void) => {
       const b = new Graphics().roundRect(x, y, bw, bh, 8).fill({ color: 0x1c1610, alpha: 0.95 }).roundRect(x, y, bw, bh, 8).stroke({ color: 0xe0c070, width: 1 });
@@ -586,8 +591,9 @@ export class TrainingScene implements Scene {
       btn(device.taps ? "Done" : `Done [${keyFor("confirm")}]`, pad, Math.min(y + 6, foot - 40), 170, 40, () => this.confirm());
       return;
     }
-    const y = top; txt(words(this.d.how), pad, y, readable(fs - 2), "#d8cdb6", false, w - pad * 2 - (device.touch ? 90 : 0));
-    if (device.touch) btn("Stop", w - pad - 80, y, 80, 36, () => { if (this.phase === "play") this.end(); }); // Esc on a keyboard: what was done so far counts
+    const y = top; txt(words(this.d.how), pad, y, readable(fs - 2), "#d8cdb6", false, w - pad * 2 - (device.taps ? 90 : 0));
+    if (device.taps) btn("Stop", w - pad - 80, y, 80, 36, () => { if (this.phase === "play") this.end(); }); // Esc on a keyboard: what was done so far counts
+    if (!device.taps) return;
     // touch row: the buttons this drill uses
     const bs = this.mini.buttons, bh = Math.max(40, Math.min(64, foot - y - 46)), by = foot - bh, bw = Math.min(130, Math.floor((w - pad * 2 - (bs.length - 1) * 8) / bs.length));
     const x0 = Math.round((w - (bs.length * bw + (bs.length - 1) * 8)) / 2);

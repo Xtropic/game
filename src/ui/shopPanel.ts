@@ -25,7 +25,7 @@ export function wareInfo(id: string): { name: string; text: string } {
   if (up) {
     const b = up.branch ? KEEPSAKES.rhea?.branches.find((x) => x.id === up.branch) : undefined, t = TIERS[up.tier];
     const l: Loadout = { tier: up.tier, branch: up.branch };
-    return { name: `Wrench upgrade: ${b ? b.name : t.name}`, text: `Lee rebuilds his big wrench into ${weaponName("rhea", l)}. ${b ? `${b.note}.` : `Every hit lands x${t.power.toFixed(2)} as hard.`}${up.tier >= MASTERWORK ? " Pick one kind: you can't have both." : ""}` };
+    return { name: `Wrench upgrade: ${b ? b.name : t.name}`, text: `Lee rebuilds his big wrench into ${weaponName("rhea", l)}. ${b ? `${b.note}.` : "Every hit lands a bit harder."}${up.tier >= MASTERWORK ? " Pick one kind: you can't have both." : ""}` };
   }
   const it = ITEMS[id]; if (it) return { name: it.name, text: it.text };
   const f = FITTINGS[id]; if (f) return { name: f.name, text: `${GODLEE ? ({ work: "A gadget part for Lee's wrench", charm: "A lucky charm", outfit: "An outfit for Lee to wear" } as const)[f.slot] : "A fitting for a weapon"}: ${fittingSummary(f)}.${f.note ? ` ${f.note}` : ""}` };
@@ -103,7 +103,7 @@ export class ShopPanel {
     const coin = this.text(`Coin ${g.coin}`, 0, y0 + 16, fs + 1, "#e0c070", true); coin.x = x0 + W - coin.width - 16;
     let y = y0 + 16 + fs + 14;
     y += this.text(s.note, x0 + 16, y, fs - 1, "#bfae8e", false, W - 32).height + 10;
-    const stack = W < 480 && h > w, listW = Math.round(stack ? W - 28 : small ? W * 0.5 : W * 0.46), rowH = Math.max(fs + 20, device.touch ? 44 : 0), x = x0 + 14;
+    const stack = W < 480 && h > w, listW = Math.round(stack ? W - 28 : small ? W * 0.5 : W * 0.46), rowH = Math.min(Math.max(fs + 20, device.taps ? 44 : 0), stack ? 99 : Math.floor((y0 + H - (device.taps ? 48 : far ? 58 : 42) - 6 - y) / Math.max(1, s.wares.length))), x = x0 + 14;
     const block0 = (id: string): boolean => this.upBlock(id).startsWith("Lee picked");
     s.wares.forEach(([id, list], k) => {
       const price = priceAt(g.flags, this.id, list);
@@ -112,8 +112,8 @@ export class ShopPanel {
       if (on) box.roundRect(x, ry, listW, rowH - 4, 6).stroke({ color: GOLD, width: 1 });
       box.eventMode = "static"; box.cursor = "pointer"; box.on("pointertap", () => { if (this.i === k) this.buyNow(); else this.i = k; this.draw(); });
       this.view.addChild(box);
-      this.text(wareInfo(id).name, x + 10, ry + 7, fs, on ? "#fff4dc" : "#e8dcc0", on);
-      const p = this.text(done ? "done" : block0(id) ? "not picked" : `${price}${have ? `  (have ${have})` : ""}`, 0, ry + 8, fs - 2, price > g.coin ? "#a07060" : "#e0c070"); p.x = x + listW - p.width - 10;
+      this.text(wareInfo(id).name, x + 10, ry + (rowH - 4 - fs * 1.2) / 2, fs, on ? "#fff4dc" : "#e8dcc0", on);
+      const p = this.text(done ? "done" : block0(id) ? "not picked" : `${price}${have ? `  (have ${have})` : ""}`, 0, ry + (rowH - 4 - fs * 1.2) / 2 + 1, fs - 2, price > g.coin ? "#a07060" : "#e0c070"); p.x = x + listW - p.width - 10;
     });
     const [id, list] = s.wares[this.i], price = priceAt(g.flags, this.id, list), info = wareInfo(id), dx = stack ? x0 + 18 : x + listW + 18, dw = stack ? W - 36 : W - listW - 46;
     let dy = stack ? y + s.wares.length * rowH + 10 : y;

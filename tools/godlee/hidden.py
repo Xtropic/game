@@ -112,7 +112,7 @@ def add(G):
     S["skyHat"] = [
         n("Tied to a post by the bird stack, flapping in the wind like a flag: a woolly hat knitted with little puffins."),
         say("haldis", "The birds' scarecrow wore that. The birds were not scared. Take it."), n(HAT),
-        sett(**{"hat.skyreef": True}), toast("Hat for Loughlan: a puffin hat from Skyreef!"),
+        sett(**{"hat.skyreef": True}), toast("Hat for Lochlann: a puffin hat from Skyreef!"),
     ]
     S["skyDown"] = [
         n("Lee clips onto the kite line, and zips down through the fog to the cliffs. Charlee glides after him, still sneezing a little."),
@@ -179,8 +179,8 @@ def add(G):
     ]
     S["sunkHat"] = [
         n("One jar on the bottom shelf is labelled, in neat old writing: KNITTING, VARIOUS. Inside, bone dry after all this time: a soft grey woolly hat with a bobble."),
-        say(LEE, "Loughlan is going to lose his mind."), n(HAT),
-        sett(**{"hat.sunken": True}), toast("Hat for Loughlan: the librarian's hat!"),
+        say(LEE, "Lochlann is going to lose his mind."), n(HAT),
+        sett(**{"hat.sunken": True}), toast("Hat for Lochlann: the librarian's hat!"),
     ]
     S["sunkUp"] = [
         n("Three tugs on the rope. Up goes the bell, out of the blue, into the white, and strong arms haul them out onto the ice."),

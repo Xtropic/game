@@ -54,7 +54,7 @@ narration counts. Speakers with no recorded voice (Nan, Kade, Wren, the recruits
 | `63360a57` | Narrator | `lanternNight2` | Hob lifts the last string of bunting into place, ever so gently, with a crane made out of a ladder. |
 | `d188a747` | Narrator | `lanternNight2` | Granny Ylva and Runa have set up their board by the bakery. Nobody is winning. They've stopped to eat a bun. |
 | `1f43c54e` | Narrator | `lanternNight2` | Behrooz is pouring cold water by the new well. One turn each, he says. Grandad has had three. |
-| `0086e76a` | Narrator | `lanternNight2` | Batu gallops into the square with one last letter. It's for Loughlan. He eats it. |
+| `0086e76a` | Narrator | `lanternNight2` | Batu gallops into the square with one last letter. It's for Lochlann. He eats it. |
 | `38e0f77e` | Narrator | `lanternNight2` | Mmmm, goes something enormous behind the hill. Mmm! goes something very small, a bit late. |
 | `008d3706` | Narrator | `lanternNight2` | The Old Workings have sent two hundred and twelve lamps, all lit, and all polished. |
 | `fa3ace87` | Narrator | `lanternNight2` | Lee's critter sits beside him with the Frostmoor Crown over one ear: a Legend, and it knows it. |
@@ -184,7 +184,7 @@ narration counts. Speakers with no recorded voice (Nan, Kade, Wren, the recruits
 | `e8affef8` | Star-reader Nasrin | `actor q-nasrin` | There's a patch of sky, over in the east, where the stars have gone dim. I want to be with somebody who's asking why. And your ships will never get lost again. Not on a clear night, anyway. |
 | `ecb652ba` | Bramble | `actor q-bramble` | The press works! So I'm not needed here, and you've got people turning up hungry. I'll come and make juice for your lot. Apple, mostly. Sometimes pear. |
 | `ec8fd7a3` | Narrator | `actor faces-ln2` | Every face in the lantern light is somebody Lee knows. |
-| `6d2a7eaf` | Narrator | `actor loughlan-ln2` | Loughlan is up long past his bedtime. He's wearing {hat}. He looks magnificent. |
+| `6d2a7eaf` | Narrator | `actor loughlan-ln2` | Lochlann is up long past his bedtime. He's wearing {hat}. He looks magnificent. |
 | `500823ff` | Keeper Wren | `wren` | Like mammals, they make milk for their young. And every mammal has hair, you know. Even whales have a few whiskers. This thornpup's an orphan. Not all thornpups are grumpy like the ones on the cliff path: raised kindly, they're as soft as kittens. She's yours. |
 | `8e73fb0c` | Keeper Wren | `wren` | Like a newt, this one starts life in water and grows lungs later. And like a newt, it can regrow a lost leg, bones and all. |
 | `f6afe03a` | Keeper Wren | `wren` | Like birds, they have bones that are hollow, braced inside like a bridge. And birds are living dinosaurs, you know. This little one rides warm air without flapping. |

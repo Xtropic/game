@@ -12,6 +12,8 @@ export type Slot = (typeof SLOTS)[number];
 export interface SaveData {
   version: number;
   savedAt: string;
+  /** Written by the version Lee was given, or since: startAfresh() leaves it alone. */
+  given?: true;
   playSeconds: number;
   place: { map: string; x: number; y: number; facing: "up" | "down" | "left" | "right" };
   flags: Record<string, boolean | number | string>;
@@ -56,7 +58,7 @@ export class SaveStore {
   /** True when the last write didn't reach storage. */
   failed = false;
   write(slot: Slot, data: Omit<SaveData, "version" | "savedAt">, now = new Date()): SaveData {
-    const full: SaveData = { ...data, version: SAVE_VERSION, savedAt: now.toISOString() };
+    const full: SaveData = { ...data, given: true, version: SAVE_VERSION, savedAt: now.toISOString() };
     const key = this.prefix + slot, spare = key + ".spare", put = () => this.kv.setItem(key, JSON.stringify(full));
     // the save being replaced becomes the spare copy, but only if it can still be read: a damaged one never pushes out a good one
     const old = this.kv.getItem(key);
@@ -95,6 +97,16 @@ export class SaveStore {
     if (kept) this.remove("auto");
   }
 
+  /** Lee begins with a brand new game (Mathew, 24 December: "Remove the continue file"): every game from the test versions
+   *  goes, and one saved since never does. The newest is put by, out of the game's sight, in case somebody wants it back. */
+  startAfresh(): void {
+    for (const s of SLOTS) {
+      const d = this.read(s); if (!d || d.given) continue;
+      if (s === "auto") try { this.kv.setItem(this.prefix + "before", JSON.stringify(d)); } catch { /* no room */ }
+      this.remove(s);
+    }
+  }
+
   list(): SaveSummary[] {
     const out: SaveSummary[] = [];
     for (const slot of SLOTS) { const d = this.read(slot); if (d) out.push({ slot, savedAt: d.savedAt, playSeconds: d.playSeconds, map: d.place.map }); }
@@ -110,7 +122,7 @@ export class SaveStore {
   /** Puts a backup file into a slot. Returns false (and changes nothing) if the text is not a save. */
   importText(slot: Slot, text: string): boolean {
     try {
-      const d = migrate(JSON.parse(text)); if (!d.place.map) return false;
+      const d = migrate(JSON.parse(text)); if (!d.place.map) return false; d.given = true;
       this.kv.setItem(this.prefix + slot, JSON.stringify(d));
       return true;
     } catch { return false; }

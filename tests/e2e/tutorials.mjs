@@ -173,18 +173,18 @@ try {
   for (const c of ["thornwick", "kingdom"]) if (!cards.has(c)) fail(`no ${c} card after Nan's lesson`); else ok(`${c} card shown`);
   if (!f["tut.ledger"]) fail("Nan's lesson not finished"); else ok(`Nan's lesson done (coin ${coinL} -> ${f.coin}: her 60 went on the wall)`);
 
-  // ---------------- 3b. the Party page: a friend who has just joined wants to come along ----------------
+  // ---------------- 3b. the Team page of the ledger, at the lighthouse: a friend who has just joined wants to come along ----------------
   // (the generator hooks this onto every "joins the lighthouse" moment; here Peg has just joined)
   await page.evaluate(() => { const l = window.__lull; l.game.flags["recruited.peg"] = true; l.game.scenes.top.changed(); });
   await page.waitForTimeout(600); await settle();
   await run("tutParty.peg");
-  t = await settle((t) => t.menu);
-  if (!t.menu) fail("Peg's ask did not open the Party page");
+  t = await settle((t) => t.base);
+  if (!t.base) fail("Peg's ask did not open the Team page");
   else {
-    const who = await page.evaluate(() => window.__lull.scene().menu.members().map((m) => m.id)), at = who.indexOf("peg");
-    for (let i = 0; i < 40; i++) { const cur = await page.evaluate(() => window.__lull.scene().menu.i); if (cur === at) break; await key(cur > at ? "ArrowUp" : "ArrowDown", 150); }
+    const who = await page.evaluate(() => window.__lull.scene().base.members()), at = who.indexOf("peg");
+    for (let i = 0; i < 40; i++) { const cur = await page.evaluate(() => window.__lull.scene().base.i); if (cur === at) break; await key(cur > at ? "ArrowUp" : "ArrowDown", 150); }
     await shot("9b-party"); await key("Enter", 400);
-    await key("Tab", 400); if ((await top()).menu) await key("Escape", 400);
+    await key("Escape", 400);
     await settle((t) => t.id === "guide"); await settle();
     f = await F();
     if (!f["travels.peg"]) fail("Peg was not picked on the Party page"); else ok("picked Peg on the Party page: she travels with Lee");

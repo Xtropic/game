@@ -112,8 +112,8 @@ def add(G):
     ]
     S["findLifeboat"] = [
         n("Hung on a peg in the net loft: a thick yellow woolly hat with LIFEBOAT knitted round the brim."),
-        say(LEE, "Spare hats are for emergencies. Loughlan having a cold head is an emergency."), n(HAT),
-        sett(**{"hat.lifeboat": True}), toast("Hat for Loughlan: the lifeboat hat!"),
+        say(LEE, "Spare hats are for emergencies. Lochlann having a cold head is an emergency."), n(HAT),
+        sett(**{"hat.lifeboat": True}), toast("Hat for Lochlann: the lifeboat hat!"),
     ]
     S["hbMarket"] = [
         n("The fish market smells exactly how you'd think. Ice glitters on the slabs."),
@@ -192,7 +192,7 @@ def add(G):
         say(LEE, "Grandad's golf hat! He said a squirrel took it."),
         n("Lee looks up. A squirrel looks down at him from the branch above, holding a golf ball."),
         say(LEE, "...A squirrel did take it."), n(HAT),
-        sett(**{"hat.golf": True}), toast("Hat for Loughlan: Grandad's golf hat!"),
+        sett(**{"hat.golf": True}), toast("Hat for Lochlann: Grandad's golf hat!"),
     ]
 
     # ---------------- Cloudspire: the Terraces ----------------
@@ -241,7 +241,7 @@ def add(G):
     S["findYakHat"] = [
         n("Hung on the pasture fence: a thick knitted hat of yak wool, soft as anything, with ear flaps."),
         say("herder", "Oh, take it. Yak wool's warmer than sheep's. My wife knits one a week, I've got forty."), n(HAT),
-        sett(**{"hat.yak": True}), toast("Hat for Loughlan: a yak-wool hat!"),
+        sett(**{"hat.yak": True}), toast("Hat for Lochlann: a yak-wool hat!"),
     ]
     S["teBoil"] = [
         n("A monk is boiling water in a big copper kettle on a fire. It's bubbling hard, but when Lee holds his hand near, the steam isn't as scalding as he expected."),
@@ -320,7 +320,7 @@ def add(G):
     S["findOrchardHat"] = [
         n("In the cider barn, on a peg beside the apple press: a big red bobble hat, knitted from scratchy farm wool."),
         say(LEE, "Farmer Pike's got another one on. He won't miss it."), n(HAT),
-        sett(**{"hat.orchard": True}), toast("Hat for Loughlan: the farmer's bobble hat!"),
+        sett(**{"hat.orchard": True}), toast("Hat for Lochlann: the farmer's bobble hat!"),
     ]
 
     # ---------------- Clanghammer: the Lower Works ----------------
@@ -361,7 +361,7 @@ def add(G):
     S["findFoundryHat"] = [
         n("Hung on a hook by the canal: a thick grey knitted cap, a bit singed at the edges."),
         say(LEE, "A foundry cap. Wool doesn't catch fire easily, it just chars. That's why they wear it."), n(HAT),
-        sett(**{"hat.foundry": True}), toast("Hat for Loughlan: a singed foundry cap!"),
+        sett(**{"hat.foundry": True}), toast("Hat for Lochlann: a singed foundry cap!"),
     ]
 
     # ---------------- Tidewhistle: the Mangrove Walk ----------------
@@ -391,7 +391,7 @@ def add(G):
     S["findBellCap"] = [
         n("Hanging from the reef keeper's door: a knitted cap with tiny bells sewn round the brim. It jingles."),
         say("reefkeeper", "Take it. In the fog, people wear them so they don't bump into each other."), n(HAT),
-        sett(**{"hat.tidewhistle": True}), toast("Hat for Loughlan: a jingling bell cap!"),
+        sett(**{"hat.tidewhistle": True}), toast("Hat for Lochlann: a jingling bell cap!"),
     ]
 
     # ---------------- Emberglen: the Black Sand Beach ----------------
@@ -426,7 +426,7 @@ def add(G):
     S["findBeachHat"] = [
         n("Snagged on a rock among the ice: a thick patterned wool hat with mountains knitted round the brim."),
         say("beachkid", "That's my uncle's! He lost it in the wind last winter. Keep it, he's got a new one now with a bigger bobble."), n(HAT),
-        sett(**{"hat.emberglen": True}), toast("Hat for Loughlan: a patterned mountain hat!"),
+        sett(**{"hat.emberglen": True}), toast("Hat for Lochlann: a patterned mountain hat!"),
     ]
 
     # ---------------- Sunmarch: the Garden of Four Streams ----------------
@@ -466,7 +466,7 @@ def add(G):
     S["findGardenHat"] = [
         n("Folded on the garden wall: a soft woollen cap, embroidered with tiny stars."),
         say("gardener", "Oh, the night watchman's. He has a spare. Take it, the desert gets cold at night."), n(HAT),
-        sett(**{"hat.garden": True}), toast("Hat for Loughlan: the night watchman's star cap!"),
+        sett(**{"hat.garden": True}), toast("Hat for Lochlann: the night watchman's star cap!"),
     ]
 
     # ---------------- Frostmoor: the Frozen Lake ----------------
@@ -505,7 +505,7 @@ def add(G):
     S["findLakeHat"] = [
         n("Left on the ice-fishing box: a fur-lined hat with long ear flaps that tie under the chin."),
         say("fisherwoman", "That's for whoever sits on the box. You sat on the box. It's yours now."), n(HAT),
-        sett(**{"hat.lake": True}), toast("Hat for Loughlan: an ice-fishing hat!"),
+        sett(**{"hat.lake": True}), toast("Hat for Lochlann: an ice-fishing hat!"),
     ]
 
     actors.extend([

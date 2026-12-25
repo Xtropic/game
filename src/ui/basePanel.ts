@@ -51,6 +51,10 @@ export interface BaseHost {
   inParty(): string[];
   /** Takes someone along or leaves them at Thornwick; says what happened. */
   setTravelling(id: string): string;
+  /** God Lee: opened at an inn, for changing the team only. */
+  teamOnly?: boolean;
+  /** God Lee: why the team can't be changed here, if it can't. */
+  teamSet?(): string | undefined;
   /** How many may travel with Rhea at her rank (Ash not counted). */
   partyRoom(): number;
   /** Rhea attends a kith's drill in person: the drill's mini game plays, then `done` gets what came of it. */
@@ -65,7 +69,8 @@ import { GODLEE } from "../edition/edition";
 import { RECRUIT, compatWith, critterLook, critterSkills } from "../edition/company";
 import { PAL_COVER, compatHearts, compatPower, compatWord, lovesOf } from "../kith/compat";
 import SKILL_BOOK from "../../data/battle/skills.json";
-import { fogTexture, mapSeen } from "./mapFog";
+import { SECTIONS, fogTexture, mapSeen, sectionOpen } from "./mapFog";
+import { landOfPlace } from "./quests";
 import { MAP_AT, MARCH_COST, LANDS, REALM, REALMS, WALL_COST, attackOdds, attackResult, canAttack, canBetray, defence, garrisonOf, heldBy, hold, kingdomOpen, marchOf, need, owner, siegeFought, strength, the, verb, wallOf, type Realm } from "../edition/kingdom";
 import { CRITTERS, critterName } from "../edition/critters";
 import { LORE, PET_NAMES, familyLore, kindLore } from "../kith/lore";
@@ -81,12 +86,12 @@ const storyOne = (id: string): boolean => ["gl-fogbeetle", "gl-foxlouse", "gl-go
 const BOOK_TEX = new Map<HTMLImageElement, Texture>();
 let KINGDOM_MAP: Texture | null = null, KINGDOM_LOADING = false;
 const ALL_TABS = ["Party", "Works", "People", "Forge", "Pens", "Train", "Make", "Roads", "Kingdom", "Buddies", "Book"] as const;
-// God Lee's lighthouse ledger: buildings and jobs (Lee picks who travels in Menu > Party)
-const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People", "Kingdom", "Pens", "Book", "Buddies", "Train", "Roads"] : ALL_TABS.filter((t) => t !== "Kingdom" && t !== "Buddies" && t !== "Book");
+// God Lee's lighthouse ledger: buildings and jobs and who travels with him (changed only at the lighthouse or an inn)
+const TABS: readonly (typeof ALL_TABS)[number][] = GODLEE ? ["Works", "People", "Kingdom", "Pens", "Book", "Buddies", "Train", "Roads", "Party"] : ALL_TABS.filter((t) => t !== "Kingdom" && t !== "Buddies" && t !== "Book");
 /** What each page is called on screen, and what it is for, in plain words. */
-const TAB_NAMES: Record<(typeof ALL_TABS)[number], string> = { Party: "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: GODLEE ? "Critter pens" : "Kith pens", Train: "Training", Make: "Workshop", Roads: GODLEE ? "Trips" : "Expeditions", Kingdom: "Kingdom", Buddies: "Equip", Book: "Book" };
+const TAB_NAMES: Record<(typeof ALL_TABS)[number], string> = { Party: GODLEE ? "Team" : "Party", Works: "Buildings", People: "Jobs", Forge: "Forge", Pens: GODLEE ? "Critter pens" : "Kith pens", Train: "Training", Make: "Workshop", Roads: GODLEE ? "Trips" : "Expeditions", Kingdom: "Kingdom", Buddies: "Equip", Book: "Book" };
 const TAB_HELP: Record<(typeof ALL_TABS)[number], string> = {
-  Party: "Choose who travels with Rhea. Everyone you leave behind waits at Thornwick, where you can give them a job.",
+  Party: GODLEE ? "Choose who travels with Lee. That is his team until he is back at the lighthouse or at an inn." : "Choose who travels with Rhea. Everyone you leave behind waits at Thornwick, where you can give them a job.",
   Works: "Build and improve Thornwick's buildings. Each one opens new jobs and new things to make.",
   People: "Give work to the people staying at Thornwick. The work gets done each day that passes.",
   Forge: "Spend coin to reforge keepsake weapons so they hit harder.",
@@ -108,6 +113,8 @@ export class BasePanel {
   open = false;
   private host!: BaseHost;
   private tab = 0;
+  /** The pages shown: all of them, or at an inn just the team and its critters. */
+  private get pages(): typeof TABS { return this.host.teamOnly ? ["Party", "Buddies"] : TABS; }
   private i = 0;
   private part = 0; // pens: which of feed/pen/work; forge: branch choice
   private sub: "list" | "part" | "branch" | "road" | "train" | "realm" = "list";
@@ -133,8 +140,8 @@ export class BasePanel {
   constructor() { this.view.visible = false; }
 
   show(host: BaseHost, w: number, h: number, tab?: string): void {
-    this.host = host; this.w = w; this.h = h; this.open = true; this.view.visible = true; this.i = 0; this.sub = "list"; this.msg = ""; this.confirmBreed = "";
-    const at = TABS.findIndex((t) => t === tab); if (at >= 0) this.tab = at; // a hands-on tutorial opens the ledger at its page
+    this.host = host; this.w = w; this.h = h; this.open = true; this.view.visible = true; this.i = 0; this.sub = "list"; this.msg = ""; this.confirmBreed = ""; this.tab = Math.min(this.tab, this.pages.length - 1);
+    const at = this.pages.findIndex((t) => t === tab); if (at >= 0) this.tab = at; // a hands-on tutorial opens the ledger at its page
     sfx.bump(); this.draw();
   }
   close(): void { this.open = false; this.view.visible = false; this.view.removeChildren().forEach((c) => c.destroy({ children: true })); this.scroller.off(); }
@@ -148,7 +155,7 @@ export class BasePanel {
     if (!this.open) return false;
     if (inp.wasPressed("menu")) { this.close(); return false; }
     if (inp.wasPressed("notes") || inp.wasPressed("ledger")) { // LB / RB on a pad (J / L on keys): previous / next page
-      this.tab = (this.tab + (inp.wasPressed("ledger") ? 1 : -1) + TABS.length) % TABS.length; this.i = 0; this.sub = "list"; this.msg = ""; this.confirmBreed = ""; sfx.bump(); this.draw(); return true;
+      this.tab = (this.tab + (inp.wasPressed("ledger") ? 1 : -1) + this.pages.length) % this.pages.length; this.i = 0; this.sub = "list"; this.msg = ""; this.confirmBreed = ""; sfx.bump(); this.draw(); return true;
     }
     const up = inp.wasPressed("up"), down = inp.wasPressed("down"), left = inp.wasPressed("left"), right = inp.wasPressed("right");
     const ok = inp.wasPressed("confirm"), back = inp.wasPressed("cancel");
@@ -184,7 +191,7 @@ export class BasePanel {
     } else {
       if (up) this.i = Math.max(0, this.i - 1);
       else if (down) this.i = Math.min(Math.max(0, n - 1), this.i + 1);
-      else if (left || right) { this.tab = (this.tab + (right ? 1 : -1) + TABS.length) % TABS.length; this.i = 0; sfx.bump(); }
+      else if (left || right) { this.tab = (this.tab + (right ? 1 : -1) + this.pages.length) % this.pages.length; this.i = 0; sfx.bump(); }
       else if (ok) this.choose();
       else if (back) { this.close(); return false; }
     }
@@ -193,7 +200,7 @@ export class BasePanel {
   }
 
   private rows(): number {
-    switch (TABS[this.tab]) {
+    switch (this.pages[this.tab]) {
       case "Party": return this.members().length;
       case "Works": return BUILDING_IDS.length + 1;
       case "People": return this.host.staying().length;
@@ -216,7 +223,7 @@ export class BasePanel {
 
   private choose(): void {
     const g = this.host.game, f = this.f;
-    switch (TABS[this.tab]) {
+    switch (this.pages[this.tab]) {
       case "Party": {
         const id = this.members()[this.i]; if (!id) return;
         this.msg = this.host.setTravelling(id);
@@ -263,7 +270,7 @@ export class BasePanel {
   }
 
   /** Everyone recruited, Ash first, in the order they joined. */
-  private members(): string[] { const c = this.host.company(); return [...new Set([...(c.includes("ash") ? ["ash"] : []), ...c])].filter((id) => id !== "rhea"); }
+  private members(): string[] { const c = this.host.company(); return [...new Set([...(c.includes("ash") ? ["ash"] : []), ...c])].filter((id) => (GODLEE ? !!RECRUIT[id] : id !== "rhea")); }
   private travels(id: string): boolean { return this.host.inParty().includes(id); }
 
   private smith(): Attrs | undefined {
@@ -286,26 +293,26 @@ export class BasePanel {
   // short step at a time and moves on only when Lee has done it; it comes back until he finishes (flag coach.<page>).
   private coachSteps(): { text: string; done: () => boolean }[] | null {
     const ev = (e: string) => () => this.coachEvt.has(e), here = this.host.kithHere().length, g = this.host.game;
-    switch (TABS[this.tab]) {
+    switch (this.pages[this.tab]) {
       case "Pens": return here ? [
         { text: say("Up and Down pick a critter. Press Down.", "Tap a critter to pick it."), done: ev("moved") },
-        { text: say(`Press ${keyFor("confirm")} to look after the one you picked.`, "Tap it again to look after it."), done: () => this.sub === "part" },
+        { text: say(`Press ${keyFor("confirm")} to look after the one you picked.`, "Tap it again to look after it."), done: () => { if (this.sub === "part") this.coachEvt.add("part"); return this.coachEvt.has("part"); } },
         { text: say("Left and Right change what it eats. Try it! Food shapes how it grows.", "Tap its food to change it."), done: ev("cycled") },
         ...(this.canBreedHere() && this.others().length ? [{ text: say("Go Down to Breed with, and pick a partner with Left and Right.", "Tap Breed with to pick a partner."), done: ev("mate") }] : []),
         { text: say(`Press ${keyFor("cancel")} when you're done.`, "Tap the list to go back."), done: () => this.sub === "list" && this.coachEvt.has("cycled") },
       ] : null;
       case "Train": return here ? [
-        { text: say(`Press ${keyFor("confirm")} on a critter to train it.`, "Tap a critter to train it."), done: () => this.sub === "train" },
+        { text: say(`Press ${keyFor("confirm")} on a critter to train it.`, "Tap a critter to train it."), done: () => { if (this.sub === "train") this.coachEvt.add("train"); return this.coachEvt.has("train"); } },
         { text: say(`Go Down to a drill and press ${keyFor("confirm")} to play it yourself!`, "Tap a drill to play it."), done: ev("drill") },
       ] : null;
       case "Buddies": return Object.keys(g.kith).some((k) => k !== "ash") ? [
         { text: say(`Press ${keyFor("confirm")} on Lee to give him a critter. It fights right beside him.`, "Tap Lee to give him a critter."), done: () => !!this.f["buddy.rhea"] },
       ] : null;
       case "Roads": return here ? [
-        { text: say(`Press ${keyFor("confirm")} on a trip that is open.`, "Tap a trip that is open."), done: () => this.sub === "road" },
+        { text: say(`Press ${keyFor("confirm")} on a trip that is open.`, "Tap a trip that is open."), done: () => { if (this.sub === "road") this.coachEvt.add("road"); return this.coachEvt.has("road"); } },
         { text: say(`Pick who goes and press ${keyFor("confirm")} to send them off.`, "Tap a critter to send it."), done: ev("send") },
       ] : null;
-      case "Book": return [
+      case "Book": return this.bookKinds().every((sp) => this.bookSeen(sp)) ? null : [
         { text: say("Go Down to a ??? to see a hint about where to find it.", "Tap a ??? for a hint."), done: () => !this.bookSeen(this.bookKinds()[this.i] ?? "") && this.coachEvt.has("moved") },
       ];
       default: return null;
@@ -313,7 +320,7 @@ export class BasePanel {
   }
   private drawCoach(x0: number, fy: number, W: number, fs: number): number {
     if (!GODLEE) return 0;
-    const page = TABS[this.tab];
+    const page = this.pages[this.tab];
     if (this.coachTab !== this.tab) { this.coachTab = this.tab; this.coachEvt.clear(); }
     if (this.f[`coach.${page}`]) return 0;
     const steps = this.coachSteps(); if (!steps) return 0;
@@ -326,7 +333,8 @@ export class BasePanel {
   }
 
   // ---- God Lee's Critter Book: every kind, found or not, with its lore (kith/lore.ts) ----------------------------
-  /** Every kind in the book: the wild kinds family by family, then every bred kind, then any mixes the company has met. */
+  /** What the book knows of: every kind met, and a ??? for each one Lee could find by now: wild ones in the lands he can reach, bred ones
+   *  once he has met both families, the secret ones once he has bred something (nothing the story hasn't reached: Mathew, 24 December 2026). */
   private bookKinds(): string[] {
     const own = new Set(Object.values(this.host.game.kith).filter((k) => k.id !== "ash" && !storyOne(k.id)).map((k) => k.species));
     const met = new Set([...own, ...Object.keys(this.f).filter((k) => k.startsWith("seen.")).map((k) => k.slice(5))]);
@@ -334,8 +342,12 @@ export class BasePanel {
     const wild = Object.keys(CRITTERS).sort((a, b) => fam(a) - fam(b));
     const bred = Object.values(SPECIES).filter((x) => x.kind === "hybrid").map((x) => x.id).sort((a, b) => fam(a) - fam(b) || a.localeCompare(b));
     const mixes = [...met].filter((x) => x.startsWith("mix-")).sort();
-    return [...wild, ...bred, ...SECRETS.map((x) => x.id), ...mixes]; // secret critters: ??? with a riddle until one is born
+    const seen = (sp: string): boolean => !!this.bookSeen(sp), families = new Set(wild.filter(seen).map((sp) => CRITTERS[sp].family));
+    return [...wild.filter((sp) => seen(sp) || LORE.where[sp]?.some((p) => this.reach(p))), ...bred.filter((sp) => seen(sp) || SPECIES[sp].parents?.every((p) => families.has(p))),
+      ...SECRETS.map((x) => x.id).filter((sp) => seen(sp) || bred.some(seen) || mixes.length > 0), ...mixes]; // secret critters: ??? with a riddle until one is born
   }
+  /** Whether Lee can get to this place yet, by the land it is in. */
+  private reach(place: string): boolean { const l = landOfPlace(place).toLowerCase().replace("greyford", "puddlebrook"); return SECTIONS.some((s) => s.id === l) ? sectionOpen(this.f, l) : !!this.f[`realm.${l}`]; }
   private bookSeen(sp: string): "own" | "met" | "" {
     if (Object.values(this.host.game.kith).some((k) => k.id !== "ash" && !storyOne(k.id) && k.species === sp)) return "own";
     return this.f[`seen.${sp}`] ? "met" : "";
@@ -347,13 +359,13 @@ export class BasePanel {
     const sp = kinds[this.i]; if (!sp) return;
     const x = b.x + listW + 18, w = b.w - listW - 18, st = seen[this.i], found = seen.filter(Boolean).length, owned = seen.filter((v) => v === "own").length;
     let y = b.y;
-    y += this.text(`Kinds found: ${found} of ${kinds.length}  ·  raised: ${owned}`, x, y, fs - 2, "#e0c070", false, w).height + 6;
+    y += this.text(`Kinds found: ${found}  ·  raised: ${owned}`, x, y, fs - 2, "#e0c070", false, w).height + 6;
     const where = LORE.where[sp], par = SPECIES[sp]?.parents, an = (s2: string) => `${/^[aeiou]/i.test(s2) ? "an" : "a"} ${s2}`;
     const famOne = (f: string) => LORE.families[f]?.name.replace(/s$/, "").toLowerCase() ?? f;
     if (!st) { // not found yet: a hint of where to look, or what to breed
       y += this.text("???", x, y, fs + 6, "#8a7e68", true).height + 6;
       const sec = SECRETS.find((x) => x.id === sp);
-      const hint = sec ? `A secret critter. Only breeding can make one, and only rarely. ${sec.hint}` : where ? `Lives in ${new Intl.ListFormat("en-GB").format(where)}. Look for a rustling spot there (a small star)${FOOD[CRITTERS[sp]?.family ?? ""] ? `, and take ${FOOD[CRITTERS[sp].family]} as a treat` : ""}.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
+      const hint = sec ? `A secret critter. Only breeding can make one, and only rarely. ${sec.hint}` : where ? `Lives in ${new Intl.ListFormat("en-GB").format(where.filter((p) => this.reach(p)))}. Look for a rustling spot there (a small star)${FOOD[CRITTERS[sp]?.family ?? ""] ? `, and take ${FOOD[CRITTERS[sp].family]} as a treat` : ""}.` : SPECIES[sp]?.kind === "hybrid" && par ? `Not found in the wild. Breed ${an(famOne(par[0]))} with ${an(famOne(par[1]))} to find out what it is.` : "Not found yet.";
       this.text(hint, x, y, fs - 1, "#bfae8e", false, w); return;
     }
     // its painting, its name, its lore
@@ -380,6 +392,7 @@ export class BasePanel {
   private buddyOf(id: string): string | undefined { const v = this.f[`buddy.${id}`]; return typeof v === "string" && v && this.host.game.kith[v] ? v : undefined; }
   private cycleBuddy(): void {
     const id = this.buddyFriends()[this.i]; if (!id) return;
+    const set = this.host.teamSet?.(); if (set) { this.msg = set; sfx.bump(); return; }
     const g = this.host.game, taken = new Set(this.buddyFriends().filter((p) => p !== id).map((p) => this.buddyOf(p)).filter(Boolean));
     const list = [undefined, ...Object.keys(g.kith).filter((k) => k !== "ash" && !taken.has(k) && !away(this.f, k))], now = this.buddyOf(id); // never one somebody else has, or one away on a trip
     const next = list[(list.indexOf(now) + 1) % list.length];
@@ -408,8 +421,8 @@ export class BasePanel {
     const loves = lovesOf(this.f, id).map((x) => LORE.families[x]?.name.toLowerCase()).filter(Boolean);
     if (loves.length) y += this.text(`${this.name(id)} gets on best with ${loves.join(", ").replace(/, ([^,]*)$/, " and $1")}.`, x, y, fs - 1, "#ffb8c8", false, w).height + 4;
     if (best.length) y += this.text(`${k ? "Others" : "Best"} for ${this.name(id)}: ${best.map(({ q, p }) => `${q.name} ${p}%`).join(", ")}.`, x, y, fs - 1, "#ffb8c8", false, w).height + 6;
-    if (!this.f[`coach.${TABS[this.tab]}`]) return; // the lesson box below says what to do, and needs the room
-    if (this.i === ids.length - 1) y += this.text("Only Lee and the friends travelling with him are listed: take a friend along (Menu > Party) to give them a critter.", x, y, fs - 2, "#a8c0d8", false, w).height + 6;
+    if (!this.f[`coach.${this.pages[this.tab]}`]) return; // the lesson box below says what to do, and needs the room
+    if (this.i === ids.length - 1) y += this.text("Only Lee and the friends travelling with him are listed: take a friend along (Team page) to give them a critter.", x, y, fs - 2, "#a8c0d8", false, w).height + 6;
     this.text(say("Enter to choose the next critter. Equipped critters travel with their owner, so they can't train or breed until you take them back.", "Tap again to choose the next critter."), x, y + 4, fs - 2, "#9a8e78", false, w);
   }
 
@@ -631,24 +644,24 @@ export class BasePanel {
     this.focusSpan = null;
     // the first look at a page that runs on its own rules gets its "How it works" card (over the ledger)
     const teachTab: Partial<Record<(typeof ALL_TABS)[number], string>> = { Forge: "gear", Pens: "pens", Train: "training", Roads: "roads" };
-    const lesson = teachTab[TABS[this.tab]]; if (lesson) teach(this.host.game, lesson);
+    const lesson = teachTab[this.pages[this.tab]]; if (lesson) teach(this.host.game, lesson);
     this.view.removeChildren().forEach((c) => c.destroy({ children: true }));
     const w = this.w, h = this.h, tall = h > w, far = GODLEE && sofa() && !tall, m = safe(w, h), W = far ? Math.min(1140, w - 2 * m.x) : Math.min(780, w - 16), H = far ? Math.min(760, h - 2 * m.y) : Math.min(tall ? 1100 : GODLEE ? 600 : 480, h - 16), x0 = Math.round((w - W) / 2), y0 = Math.round((h - H) / 2);
     const small = W < 620, touch = device.touch, fs = small ? (touch ? 14 : 13) : far ? 18 : 15, g = this.host.game;
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0, alpha: 0.6 }); dim.eventMode = "static"; this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
     // title: what this is
-    this.text(GODLEE ? "\u{1F4D6}  The lighthouse ledger" : "\u{1F4D6}  Thornwick ledger", x0 + 16, y0 + 10, small ? 18 : 22, "#f0c060", true);
-    const sub = this.text(small || GODLEE ? "Your home base" : "Your home base: party, buildings, jobs, weapons and kith", 0, y0 + (small ? 14 : 16), small ? 11 : device.tv ? 16 : 13, "#a89a80"); sub.x = x0 + W - sub.width - 16;
-    const perRow = small ? 4 : TABS.length, tw = (W - 24) / perRow, rowsH = Math.ceil(TABS.length / perRow) * 40 - 6;
-    TABS.forEach((t, i) => {
+    this.text(GODLEE ? (this.host.teamOnly ? "Lee's team" : "\u{1F4D6}  The lighthouse ledger") : "\u{1F4D6}  Thornwick ledger", x0 + 16, y0 + 10, small ? 18 : 22, "#f0c060", true);
+    const sub = this.text(this.host.teamOnly ? "Who comes along" : small || GODLEE ? "Your home base" : "Your home base: party, buildings, jobs, weapons and kith", 0, y0 + (small ? 14 : 16), small ? 11 : device.tv ? 16 : 13, "#a89a80"); sub.x = x0 + W - sub.width - 16;
+    const perRow = small ? 4 : this.pages.length, tw = (W - 24) / perRow, rowsH = Math.ceil(this.pages.length / perRow) * 40 - 6;
+    this.pages.forEach((t, i) => {
       const tx = x0 + 12 + (i % perRow) * tw, ty = y0 + 44 + Math.floor(i / perRow) * 40, on = i === this.tab;
       this.view.addChild(new Graphics().roundRect(tx, ty, tw - 6, 34, 5).fill({ color: on ? 0x5a4018 : 0x221a12, alpha: 0.95 }).roundRect(tx, ty, tw - 6, 34, 5).stroke({ color: on ? GOLD : 0x4a3c28, width: on ? 2 : 1 }));
       this.hit(tx, ty, tw - 6, 34, () => { this.tab = i; this.i = 0; this.sub = "list"; });
       const label = new Text({ text: TAB_NAMES[t], style: serif(small ? 13 : far ? 17 : 14, on ? "#fff4dc" : "#c8b898", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + 17; this.view.addChild(label);
     });
     const short = h < 520;
-    const help = this.text(`${TAB_HELP[TABS[this.tab]]}  (${device.taps ? "The Guide explains" : `${keyFor("guide")}:`} how it all works)`, x0 + 16, y0 + 44 + rowsH + 8, fs, "#fff4dc", false, W - 32);
+    const help = this.text(`${TAB_HELP[this.pages[this.tab]]}  (${device.taps ? "The Guide explains" : `${keyFor("guide")}:`} how it all works)`, x0 + 16, y0 + 44 + rowsH + 8, fs, "#fff4dc", false, W - 32);
     // what Thornwick holds
     const building = this.f["base.build"];
     const status = `Coin ${g.coin}   ·   ${GODLEE ? `Recruits ${Number(this.f.glRecruits ?? 0)}` : `Supplies ${supplies(this.f)}`}   ·   Day ${Number(this.f["base.day"] ?? 0)}${building ? `   ·   Building: ${BUILDINGS[String(building)].name} (${Number(this.f["base.work"] ?? 0)} / ${BUILDINGS[String(building)].levels[levelOf(this.f, String(building)) + 1]?.work ?? 0})` : ""}`;
@@ -656,7 +669,7 @@ export class BasePanel {
     const st = this.text(status, x0 + 16, squeeze ? help.y - 2 : help.y + help.height + 6, fs - 2, "#e0c070", true, W - 32);
     const top = st.y + st.height + 12;
     this.view.addChild(new Graphics().rect(x0 + 12, top - 6, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
-    const msgLines = GODLEE ? Math.max(1, Math.ceil(this.msg.length / 105)) : 1, coachOn = GODLEE && !this.f[`coach.${TABS[this.tab]}`] && !!this.coachSteps();
+    const msgLines = GODLEE ? Math.max(1, Math.ceil(this.msg.length / 105)) : 1, coachOn = GODLEE && !this.f[`coach.${this.pages[this.tab]}`] && !!this.coachSteps();
     const footH = touch ? (short ? (this.msg ? 30 : 10) : 64) : (far ? 54 : 46) + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) + (coachOn ? Math.round(fs * 2.8) + 24 : 0) : 0); // a long day report and the Try it box get room of their own
     let body = { x: x0 + 14, y: top, w: W - 28, h: y0 + H - footH - top };
     let listW = Math.round(small ? Math.min(160, body.w * 0.42) : Math.min(far ? 340 : 260, body.w * 0.33));
@@ -671,7 +684,7 @@ export class BasePanel {
     }
     this.listNeed = 0;
     const from = this.view.children.length;
-    switch (TABS[this.tab]) {
+    switch (this.pages[this.tab]) {
       case "Party": this.drawParty(body, listW, fs); break;
       case "Works": this.drawWorks(body, listW, fs); break;
       case "People": this.drawPeople(body, listW, fs); break;
@@ -692,7 +705,7 @@ export class BasePanel {
     const fy = y0 + H - footH + 4;
     this.view.addChild(new Graphics().rect(x0 + 12, fy - 4, W - 24, 1).fill({ color: GOLD, alpha: 0.4 }));
     const coachH = this.drawCoach(x0, fy, W, fs); // the Try it box sits in the footer's own room, never over the page
-    if (coachOn && this.f[`coach.${TABS[this.tab]}`]) { this.draw(); return; } // the lesson has just ended: give its room back to the page
+    if (coachOn && this.f[`coach.${this.pages[this.tab]}`]) { this.draw(); return; } // the lesson has just ended: give its room back to the page
     if (this.msg) this.text(this.msg, x0 + 16, fy + coachH, fs, "#cfe8b0", false, W - 32);
     const keys = this.text(padState.used ? "LB/RB or D-pad Left/Right: page · Up/Down: move · A: choose · B: close" : touch ? "Tap a row to choose it, again to use it · Drag to scroll" : small ? "Tap a page, tap a row" : "Left/Right: change page · Up/Down: move · Enter: choose · Esc: close", 0, fy + coachH + (touch ? 32 : 22) + (GODLEE ? (msgLines - 1) * Math.round(fs * 1.35) : 0), device.tv ? 16 : device.small(12), device.tv ? "#b8ac92" : "#8a7e68"); keys.x = x0 + W - keys.width - 16; // below the message, never across it
     if (touch && (keys.x < x0 + 16 || short)) keys.visible = false;
@@ -709,21 +722,22 @@ export class BasePanel {
   private drawParty(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const g = this.host.game, f = this.f, ids = this.members();
     const lvl = (id: string) => g.kith[id]?.level ?? g.progress(id).level;
-    this.list(ids.map((id) => ({ label: `${this.travels(id) ? "\u2714 " : "    "}${this.name(id)}`, sub: `Level ${lvl(id)} · ${this.travels(id) ? "with Rhea" : "at Thornwick"}` })), b, listW, fs, "Nobody has joined Rhea yet.");
+    this.list(ids.map((id) => ({ label: `${this.travels(id) ? "\u2714 " : "    "}${this.name(id)}`, sub: `Level ${lvl(id)} · ${this.travels(id) ? (GODLEE ? "with Lee" : "with Rhea") : GODLEE ? "at the lighthouse" : "at Thornwick"}` })), b, listW, fs, GODLEE ? "Nobody has joined Lee yet." : "Nobody has joined Rhea yet.");
     const x = b.x + listW + 18, w = b.w - listW - 18, going = this.host.inParty().filter((id) => id !== "ash");
     let y = b.y;
-    y += this.text(`Travelling with Rhea: ${going.length} of ${this.host.partyRoom()}${this.host.inParty().includes("ash") ? " (plus Ash)" : ""}`, x, y, fs + 2, "#e0c070", true, w).height + 4;
-    y += this.text(going.length ? going.map((id) => this.name(id)).join(", ") : "Nobody yet: Rhea goes alone.", x, y, fs - 1, "#d8ccb4", false, w).height + 14;
+    y += this.text(GODLEE ? `Travelling with Lee: ${going.length} of ${this.host.partyRoom()} (and Charlee, always)` : `Travelling with Rhea: ${going.length} of ${this.host.partyRoom()}${this.host.inParty().includes("ash") ? " (plus Ash)" : ""}`, x, y, fs + 2, "#e0c070", true, w).height + 4;
+    y += this.text(going.length ? going.map((id) => this.name(id)).join(", ") : GODLEE ? "Nobody yet: just Lee and Charlee." : "Nobody yet: Rhea goes alone.", x, y, fs - 1, "#d8ccb4", false, w).height + 14;
     const id = ids[this.i]; if (!id) return;
     y += this.text(this.name(id), x, y, fs + 5, "#fff4dc", true).height + 4;
     const job = jobOf(f, id);
-    y += this.text(this.travels(id) ? `Travels with Rhea and fights at her side.` : `Waits at Thornwick${job ? `, working: ${JOB_NAMES[job].toLowerCase()}` : ""}.`, x, y, fs, "#d8ccb4", false, w).height + 12;
-    const btnW = Math.min(w, 300), label = this.travels(id) ? "Leave at Thornwick" : "Take along";
+    if (GODLEE && RECRUIT[id]) y += this.text(`${RECRUIT[id].role}. ${RECRUIT[id].row === "front" ? "Fights at the front" : "Fights from the back"}. Moves: ${RECRUIT[id].skills.map((k) => (SKILL_BOOK as Record<string, { name: string }>)[k]?.name).filter(Boolean).join(", ")}.`, x, y, fs, "#d8ccb4", false, w).height + 6;
+    y += this.text(this.travels(id) ? (GODLEE ? "Travels with Lee and fights beside him." : `Travels with Rhea and fights at her side.`) : `${GODLEE ? "Stays at the lighthouse" : "Waits at Thornwick"}${job ? `, working: ${JOB_NAMES[job].toLowerCase()}` : ""}.`, x, y, fs, "#d8ccb4", false, w).height + 12;
+    const btnW = Math.min(w, 300), label = this.travels(id) ? (GODLEE ? "Leave at the lighthouse" : "Leave at Thornwick") : "Take along";
     this.view.addChild(new Graphics().roundRect(x, y, btnW, fs + 22, 8).fill(this.travels(id) ? 0x4a2a1a : 0x2c4a1c).stroke({ color: GOLD, width: 2 }));
     this.hit(x, y, btnW, fs + 22, () => this.choose());
     const t = this.text(device.taps ? label : `${label}  (${keyFor("confirm")})`, x, y + 10, fs + 1, "#fff4dc", true); t.x = x + (btnW - t.width) / 2;
     y += fs + 34;
-    this.text("Party changes take effect straight away when the party is with Rhea; otherwise the next time she sets out.", x, y, fs - 2, "#9a8e78", false, w);
+    this.text(GODLEE ? this.host.teamSet?.() ?? "Choose well: this is Lee's team until he is back here, or at an inn." : "Party changes take effect straight away when the party is with Rhea; otherwise the next time she sets out.", x, y, fs - 2, "#9a8e78", false, w);
   }
 
   private drawWorks(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {

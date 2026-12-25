@@ -1,4 +1,4 @@
-// God Lee: Loughlan's hat collection. He hates a cold head, so he "borrows" other people's woolly hats.
+// God Lee: Lochlann's hat collection. He hates a cold head, so he "borrows" other people's woolly hats.
 // Pure comedy (Mathew 2026-12-10): no story role. Each hat is a find or a story moment; the Notebook's Hats tab lists them.
 
 import { ADVENTURES, CITIES } from "./cities";
@@ -37,3 +37,9 @@ export function lastHat(f: Record<string, unknown>): string {
 }
 
 export const hatsOwned = (f: Record<string, unknown>): Hat[] => HATS.filter((h) => h.got(f));
+
+/** Big Bertram's bobble hat, on his painting when it is drawn 90 tall with his feet at (134, 156). His painting has none. */
+export function bertramsHat(g: CanvasRenderingContext2D): void {
+  g.strokeStyle = "#2a1210"; g.lineWidth = 0.5; g.fillStyle = "#3a5a9a"; g.beginPath(); g.ellipse(136, 70.4, 5, 7, 0, Math.PI, 0); g.closePath(); g.fill(); g.stroke(); g.strokeStyle = "rgba(16,26,60,0.6)"; g.lineWidth = 0.4; for (const d of [-2.6, 0, 2.6]) { g.beginPath(); g.moveTo(136 + d, 70); g.lineTo(136 + d * 0.5, 64); g.stroke(); }
+  g.fillStyle = "#d8a23a"; g.strokeStyle = "#1a1420"; g.beginPath(); g.roundRect(130.4, 68.8, 11.2, 2.6, 1.2); g.fill(); g.stroke(); g.beginPath(); g.arc(136, 62.4, 1.9, 0, 7); g.fill(); g.stroke();
+}

@@ -1,6 +1,6 @@
 import { townsBack } from "./edition/kingdom";
 import { Game } from "./core/game";
-import { SAVE_PREFIX } from "./core/save";
+import { SAVE_PREFIX, SaveStore } from "./core/save";
 import { Vault } from "./core/vault";
 import { ExploreScene } from "./world/exploreScene";
 import { BattleScene } from "./battle/battleScene";
@@ -38,6 +38,7 @@ async function boot(): Promise<void> {
   device.attach(window);
   const vault = await Vault.open(SAVE_PREFIX, !TESTING);
   if (!TESTING) settings.copy(vault);
+  if (GODLEE && !TESTING) new SaveStore(vault).startAfresh();
   const game = new Game(vault);
   await game.init(document.getElementById("game")!);
   await Promise.all([game.voices.load(), loadPortraits(), loadBattleArt(), GODLEE ? loadPaintedIndex().then(() => preloadRecruitFaces()) : Promise.resolve()]);
@@ -61,10 +62,17 @@ async function boot(): Promise<void> {
   document.getElementById("loading")?.remove();
   if (GODLEE && titleWanted() && !skip) game.scenes.push(new TitleScene(going, () => { if (!going) scene.save("auto"); }, () => { game.leaving = true; game.saves.shelve(); note.put("godlee.skipTitle", "1"); void game.saves.settled().then(() => location.reload()); }));
   // phones and tablets: tilt (or a stick) to walk, A/B/Sing/Run buttons
-  if (TouchControls.wanted() || location.search.includes("touch")) { game.touch = new TouchControls(game.input, () => scene.canWalk()); game.touch.attach(); }
+  if ((TouchControls.wanted() && !device.tv) || location.search.includes("touch")) { game.touch = new TouchControls(game.input, () => scene.canWalk()); game.touch.attach(); }
   // sound: starts on the first press; N switches music, effects and voices on and off together
   attachSound(window); game.pads.onPress.push(() => audio.start());
   if (GODLEE) audio.start(); // straight away where the browser allows it (a new game loads the page afresh, and its first scene has music); otherwise the first press wakes it
+  // Edge on an Xbox starts sound only after a click of its own pointer: a controller's buttons don't count there (Lee's Xbox, 24 December)
+  if (GODLEE) {
+    const box = document.createElement("div"); let shown = 0;
+    box.style.cssText = "position:fixed;top:5vh;left:50%;transform:translateX(-50%);max-width:70vw;padding:1.6vh 2.4vh;font:3vh/1.4 Georgia,serif;color:#fff4dc;background:#1a120cf2;border:2px solid #d89a4a;border-radius:1.4vh;text-align:center;z-index:50";
+    box.innerHTML = "<b>Turn the sound on</b><br>1. Hold the Menu button and turn game controls off.<br>2. Point at this box and press A once.<br>3. Hold Menu again and choose Use game controls.";
+    setInterval(() => { if (padState.used && audio.blocked && shown < 90) { shown++; if (!box.isConnected) document.body.append(box); } else box.remove(); }, 1000); // a minute and a half at most, so it can't stay in the way
+  }
   // every menu answers every press
   const menuUp = (): boolean => { const t = game.scenes.top; return t === scene ? scene.panelUp : t instanceof BattleScene ? t.mode === "menu" || t.mode === "target" || t.mode === "over" : t instanceof TitleScene || t instanceof DuelScene || t instanceof GuideScene || (t instanceof ArmyScene && t.phase === "over"); };
   let wasUp = false, wasPanel = false, asked = 0;

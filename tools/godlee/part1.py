@@ -30,7 +30,7 @@ def choose(prompt, *options): return {"choose": prompt, "options": list(options)
 LEE, CHARLEE = "rhea", "ash"
 
 cast = {
-    LEE: "Lee", CHARLEE: "Charlee", "mum": "Orla", "dad": "Daddy", "jude": "Jude", "loughlan": "Loughlan",
+    LEE: "Lee", CHARLEE: "Charlee", "mum": "Orla", "dad": "Daddy", "jude": "Jude", "loughlan": "Lochlann",
     "mayor": "Mayor Pennyworth", "bertram": "Big Bertram",
     "scout": "Grey scout", "skarra": "Commander Skarra", "baker": "Mrs Crumb", "fisher": "Old Salt", "mo": "Mo", "kid": "A small girl", "pottle": "Mr Pottle",
 }
@@ -117,7 +117,7 @@ S["shedDoor"] = [
 # ---------------- Puddlebrook in the morning ----------------
 S["mum"] = [
     iff({"stage": "g1"}, [
-        n("Orla is pushing baby Loughlan up and down in his pram. He's brand new and mostly made of yawns."),
+        n("Orla is pushing baby Lochlann up and down in his pram. He's brand new and mostly made of yawns."),
         say("mum", "There he is. The inventor. Did you sleep in that shed again?"),
         say(LEE, "A bit. It's finished, Orla. The Launcher."),
         say("mum", "Is it the one that set fire to Daddy's eyebrows?"),
@@ -128,7 +128,7 @@ S["mum"] = [
         n("Orla checks her watch. She has a big case at the town hall after the holiday, and a pile of papers on the table that says DO NOT LET JUDE DRAW ON THESE. Jude has drawn on them."),
         say("mum", "A solicitor reads the small print, Lee. So: safety fuse. Charlee nowhere near it. Promise?"),
         say(LEE, "Promise."),
-        n("Loughlan grabs Lee's finger and won't let go. It takes a whole minute to get it back."),
+        n("Lochlann grabs Lee's finger and won't let go. It takes a whole minute to get it back."),
         n("Charlee steals a slice of toast from the windowsill on the way past."),
         stage("g2"),
     ], [
@@ -141,7 +141,7 @@ S["dad"] = [
     say("dad", "Lantern Night! Jude's been up since five. He says he's 'helping'. Which worries me."),
     say(LEE, "Helping with what?"),
     say("dad", "He won't say. That also worries me."),
-    say("dad", "And Loughlan's been up since three, but he's a baby, so that's just his job."),
+    say("dad", "And Lochlann's been up since three, but he's a baby, so that's just his job."),
     sfx("burp"),
     n("Daddy lets out a burp so long and so loud that a pigeon falls off the roof."),
     say("dad", "Pardon me. That was the bacon. Don't tell Orla."),
@@ -264,7 +264,7 @@ S["kid"] = [
 
 # ---------------- the contest at sundown ----------------
 S["contest"] = [
-    fade("Sundown."),
+    fade("Sundown."), sfx("nothingleftready"),
     sett(light="dusk"),
     goto("gl-puddlebrook", 16, 12, "up"),
     mood("hope"),
@@ -372,7 +372,7 @@ S["star"] = [
     n("Daddy bends over to get his breath back, and a loud, rumbling trump echoes round the whole quarry. Something small flaps away into the dark."),
     say("dad", "...That was the quarry. Old quarries make noises."),
     say("jude", "It was DADDY. How frightfully uncouth."),
-    say("dad", "He wouldn't go to bed until we'd found you. I tried. Orla tried. Loughlan cried at him."),
+    say("dad", "He wouldn't go to bed until we'd found you. I tried. Orla tried. Lochlann cried at him."),
     say("jude", "Most awfully sorry about your rocket, Lee, old chap."),
     iff({"flag": "glAngry"}, [
         say(LEE, "I'm sorry I shouted, Jude. It wasn't your fault. Not really."),
@@ -410,7 +410,6 @@ S["morning"] = [
     n("Charlee is sitting on Lee's chest, the grey stone in his mouth, tail going like a windmill."),
     say(LEE, "Morning. You're heavy. Have you been eating stones?"),
     n("Lee wriggles out from under him and rolls out of bed."),
-    toast("Q (X on a controller): silly dance. Try it near people."),
     n("Lee tries to take the stone. Charlee growls, very politely, and won't let go. It's cold now. Just a stone. Charlee doesn't care."),
     say("mum", "Lee! Mrs Crumb needs a hand at the bakery! And Mo's been knocking since dawn, if you've got time."),
 ]
@@ -523,7 +522,7 @@ S["afterBurst"] = [
 ]
 S["wakeAfter"] = [
     mood("tender"),
-    n("Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Orla is right beside him, with Loughlan asleep in his pram. Daddy is leaning by the door."),
+    n("Lee wakes up in his own bed in the shed. Charlee is pressed against him so hard it's difficult to breathe. Orla is right beside him, with Lochlann asleep in his pram. Daddy is leaning by the door."),
     say("mum", "There he is."),
     say(LEE, "Is Charlee okay?"),
     say("dad", "Charlee is fine. Charlee has eaten a whole pie to calm his nerves. Lee... what happened out there?"),
@@ -531,21 +530,21 @@ S["wakeAfter"] = [
     say("mum", "The old well's gone, love. Nobody was hurt. But people are frightened."),
     say("dad", "The Mayor's asking questions. About the star."),
     say("mum", "And nobody is answering any questions without their solicitor present. Which is me. So the Mayor can wait."),
-    n("Orla lifts Loughlan out of his pram. He is wearing a fat red woolly bobble hat that is definitely not his. It comes down over his eyes."),
+    n("Orla lifts Lochlann out of his pram. He is wearing a fat red woolly bobble hat that is definitely not his. It comes down over his eyes."),
     say(LEE, "Whose hat is that?"),
     say("mum", "Mrs Crumb's. And the green one in the pram is Old Salt's, and the stripy one is the Mayor's winter hat. He's been collecting all morning."),
     say("dad", "Everyone came round to see if you were all right. Nobody left with their hat."),
     say("mum", "He just doesn't like a cold head. Do you, my love?"),
-    n("Loughlan grips the bobble with both fists, very pleased with himself, and refuses to discuss it."),
-    choose("Loughlan has a pram full of other people's hats.",
+    n("Lochlann grips the bobble with both fists, very pleased with himself, and refuses to discuss it."),
+    choose("Lochlann has a pram full of other people's hats.",
            opt("\"Let him keep them. He's cold.\"", [
                say(LEE, "Let him keep them. He's a baby. He needs them more than the Mayor does."),
-               n("Loughlan makes a small, satisfied noise. The hats are his now. Everyone in Puddlebrook knows this."),
+               n("Lochlann makes a small, satisfied noise. The hats are his now. Everyone in Puddlebrook knows this."),
                sett(glHatsKept=True),
            ]),
            opt("\"I'll take them back later.\"", [
                say(LEE, "I'll take them back later. Probably. If he lets go."),
-               n("Loughlan does not let go."),
+               n("Lochlann does not let go."),
                sett(glHatsBack=True),
            ])),
     say("dad", "And there's this. Charlee dug it out of the rubble of the well. It was sealed inside the old foundation stone."),
@@ -584,11 +583,11 @@ S["wakeAfter"] = [
 
 
 # ---------------- finds: little things to pick up on each map ----------------
-HAT = "Lee pockets it. Loughlan will want this. Loughlan wants every hat."
+HAT = "Lee pockets it. Lochlann will want this. Lochlann wants every hat."
 S["findSalt"] = [
     n("A woolly fishing beanie is snagged on a lobster pot by the harbour steps. It smells powerfully of fish."),
     say(LEE, "Old Salt's spare. He's got about nine."), n(HAT),
-    sett(**{"hat.salt": True}), toast("Hat for Loughlan: Old Salt's beanie!"),
+    sett(**{"hat.salt": True}), toast("Hat for Lochlann: Old Salt's beanie!"),
 ]
 S["findPottle"] = [
     mood("funny"),
@@ -597,13 +596,13 @@ S["findPottle"] = [
     say(LEE, "And the tea cosy is... basically a hat."), n(HAT),
     n("From somewhere above, very quietly: \"Hmm.\""),
     sett(**{"hat.pottle": True, "glSpring": True}),
-    toast("Found a coil spring, and a hat for Loughlan: a tea cosy!"),
+    toast("Found a coil spring, and a hat for Lochlann: a tea cosy!"),
 ]
 S["findScarecrow"] = [
     mood("funny"),
     n("A scarecrow guards a patch of cliff-top cabbages. It is wearing a really excellent knitted hat."),
     say(LEE, "Sorry, mate. You don't feel the cold."), n("Charlee growls at the scarecrow, just in case."), n(HAT),
-    sett(**{"hat.scarecrow": True}), toast("Hat for Loughlan: a scarecrow's hat!"),
+    sett(**{"hat.scarecrow": True}), toast("Hat for Lochlann: a scarecrow's hat!"),
 ]
 S["findFossil"] = [
     mood("wonder"),
@@ -614,8 +613,8 @@ S["findFossil"] = [
 ]
 S["findBalaclava"] = [
     n("A woolly balaclava lies on a ledge, grey with quarry dust. Someone lost it years ago."),
-    say(LEE, "It's got a hole for your face. Loughlan's going to look like a tiny bank robber."), n(HAT),
-    sett(**{"hat.quarry": True}), toast("Hat for Loughlan: a balaclava!"),
+    say(LEE, "It's got a hole for your face. Lochlann's going to look like a tiny bank robber."), n(HAT),
+    sett(**{"hat.quarry": True}), toast("Hat for Lochlann: a balaclava!"),
 ]
 
 # ---------------- who stands where ----------------
@@ -629,13 +628,14 @@ DAY = {"stage": ["g1", "g2", "g3", "g8", "g9"]}
 SQUARE = {"stage": [*DAY["stage"], "g10"]}  # still there when the grey ship comes
 actors = [
     actor("mum", "gl-puddlebrook", 6, 6, "mum", [run("mum")], {"stage": ["g1", "g2", "g3", "g4"]}),
-    actor("pram", "gl-puddlebrook", 7, 7, "loughlan", [n("Baby Loughlan, fast asleep, wearing somebody else's hat.")], {"stage": ["g1", "g2", "g3"]}, "Loughlan"),
+    actor("pram", "gl-puddlebrook", 7, 7, "loughlan", [n("Baby Lochlann, fast asleep, wearing somebody else's hat.")], {"stage": ["g1", "g2", "g3"]}, "Lochlann"),
     actor("wake-mum", "gl-shed", 3, 4, "mum", [say("mum", "Rest, Lee.")], {"stage": "g12"}, "Orla"),
-    actor("wake-pram", "gl-shed", 3, 5, "loughlan", [n("Loughlan is asleep, both fists up by his ears.")], {"stage": "g12"}, "Loughlan"),
+    actor("wake-pram", "gl-shed", 3, 5, "loughlan", [n("Lochlann is asleep, both fists up by his ears.")], {"stage": "g12"}, "Lochlann"),
     actor("wake-dad", "gl-shed", 5, 5, "dad", [say("dad", "Back to sleep, champ.")], {"stage": "g12"}, "Daddy"),
     actor("dad", "gl-puddlebrook", 8, 9, "dad", [run("dad")], DAY),
     actor("jude", "gl-puddlebrook", 14, 8, "jude", [run("jude")], {"stage": ["g2", "g3"]}),
     actor("mayor", "gl-puddlebrook", 17, 10, "mayor", [run("mayor")], {"stage": ["g2", "g3"]}),
+    actor("bertram", "gl-puddlebrook", 18, 12, "bertram-hat", [n("Big Bertram Hobb is rolling his shoulders by the well. He looks at Lee's Lantern Launcher. He looks at his own two arms. He pats them, kindly, one at a time.")], {"stage": ["g1", "g2", "g3"]}, "Big Bertram"),
     actor("baker", "gl-puddlebrook", 20, 7, "baker", [run("baker")], {"stage": ["g1", "g2", "g3", "g9", "g10"]}),
     actor("fisher", "gl-puddlebrook", 15, 16, "fisher", [run("fisher")], SQUARE),
     actor("mo", "gl-puddlebrook", 22, 12, "mo", [run("mo")], {"stage": ["g1", "g2", "g3"]}),
@@ -800,7 +800,7 @@ TRADER_LINE = {"gl-market": "The market stall sells honey salves, tea, gadget pa
                "gl-ember": "Hrafn sells hot bread, salves, lava-glass charms, a lens, a thick wool coat, and early wrench upgrades.",
                "gl-sun": "Parveen makes the finest brasswork in Sunmarch, and can turn Lee's wrench into a masterpiece.",
                "gl-frost": "Saran sells warm things for cold places, a felt-lined deel, spare parts, and every wrench upgrade up to Master."}
-TRADER_LOOK = {"in-brass": "sm-woman3", "fl-fish": "hettymum", "in-weaver": "baker", "in-hotbread": "fisher"}
+TRADER_LOOK = {"in-brass": "sm-woman3", "fl-fish": "hettymum", "in-weaver": "cs-dechen", "in-hotbread": "eg-bunner"}
 for a in actors:
     if a["id"] in TRADERS:
         shop = TRADERS[a["id"]]
@@ -818,9 +818,7 @@ company.add(globals())  # recruits: join cards, party, army and lighthouse jobs
 hq.add(globals())  # the lighthouse works: buildings paid for with coin and recruits
 import hqrooms; hqrooms.add(globals())  # the rooms inside them
 import rifts; rifts.add(globals())  # rifts with allies: envoys at the lighthouse, cold words if Lee marches on a friend, ending changes
-# nobody is up in the square and down in the harbour at the same time (the first days)
-for _id, _up in (("hb-salt", ("g1", "g2", "g3")), ("hb-mo", ("g1", "g2", "g3", "g8", "g9", "g10")), ("hb-pottle", ("g1", "g2", "g3", "g8", "g9"))):
-    _a = next(a for a in actors if a["id"] == _id); assert "stage" not in (_a.get("when") or {}); _a["when"] = {**(_a.get("when") or {}), "stage": [f"g{i}" for i in range(1, 111) if f"g{i}" not in _up]}
+import stand; stand.add(globals())  # whoever the words name is standing there, and nobody is in two places at once
 import tutorials; tutorials.add(globals())  # hands-on tutorials: a practice go at each new system, then its card
 import gathering; gathering.add(globals())  # the story thread: who sends Lee to the places off the road, and where each is remembered
 import hqincidents; hqincidents.last(globals())  # Snooze and the Mayor, about a spoon

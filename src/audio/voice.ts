@@ -5,7 +5,7 @@
 import { audio as sound } from "./music";
 
 export function lineHash(who: string, text: string): string {
-  const s = `${who}|${cleanLine(text)}`;
+  const s = `${who}|${cleanLine(text).replaceAll("Lochlann", "Loughlan")}`; // the lines were recorded when his name was spelt the old way; it sounds the same
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
   return h.toString(16).padStart(8, "0");
@@ -17,7 +17,7 @@ const free = (a: HTMLAudioElement): void => { if (a.src.startsWith("blob:")) URL
 
 export class Voices {
   private index: Record<string, string> = {};
-  private current: { audio: HTMLAudioElement; env: string } | null = null;
+  private current: { audio: HTMLAudioElement; env: string; /** the line, when the music's engine plays it */ said?: { at(): number; stop(): void } } | null = null;
   muted = false;
   /** 0..1 from the settings; 0 means no recorded voices at all. */
   volume = 1;
@@ -37,9 +37,15 @@ export class Voices {
     // each pack is megabytes, and an Xbox gives a page little memory: only the two used last are kept
     this.packData.delete(p); this.packData.set(p, got);
     for (const old of this.packData.keys()) { if (this.packData.size <= 2) break; this.packData.delete(old); }
-    void got.then((buf) => {
-      if (this.current?.audio !== audio) return; // a newer line has started
-      audio.src = URL.createObjectURL(new Blob([buf.slice(at, at + len)], { type: "audio/mpeg" }));
+    void got.then(async (buf) => {
+      const cut = buf.slice(at, at + len), mine = (): boolean => this.current?.audio === audio;
+      if (!mine()) return; // a newer line has started
+      // through the music's own engine: a player of its own for every line is what an Xbox runs out of
+      const heard = sound.running ? await sound.ctx!.decodeAudioData(cut.slice(0)).catch(() => null) : null;
+      if (!mine()) return;
+      const said = heard && sound.say(heard, this.volume, () => { if (mine()) sound.speech(false); });
+      if (said) { this.current!.said = said; sound.speech(true); return; }
+      audio.src = URL.createObjectURL(new Blob([cut], { type: "audio/mpeg" }));
       audio.play().catch(() => { /* blocked until the player interacts */ });
     }).catch(() => { if (this.packData.get(p) === got) this.packData.delete(p); });
   }
@@ -73,14 +79,16 @@ export class Voices {
     return a;
   }
 
-  stop(): void { if (this.current) { this.current.audio.pause(); free(this.current.audio); this.current = null; sound.speech(false); } }
+  stop(): void { if (this.current) { this.current.said?.stop(); this.current.audio.pause(); free(this.current.audio); this.current = null; sound.speech(false); } }
 
-  get playing(): boolean { return !!this.current && !this.current.audio.ended && !this.current.audio.paused; }
+  /** How far into the line we are, in seconds; -1 when nothing is being said. */
+  private at(): number { const c = this.current; return !c ? -1 : c.said ? c.said.at() : c.audio.ended || c.audio.paused ? -1 : c.audio.currentTime; }
+  get playing(): boolean { return this.at() >= 0; }
 
   /** 0..1 loudness of the playing line right now, for the speaker's mouth. */
   level(): number {
-    const c = this.current; if (!c || c.audio.ended || c.audio.paused) return 0;
-    const i = Math.floor(c.audio.currentTime * 20), ch = c.env[i];
+    const t = this.at(); if (t < 0) return 0;
+    const ch = this.current!.env[Math.floor(t * 20)];
     return ch === undefined ? 0 : Number(ch) / 9;
   }
 }

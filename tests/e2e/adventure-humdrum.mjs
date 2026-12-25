@@ -17,7 +17,7 @@ const parts = [
     await fly(a, 9, 17, 9, 11); await fly(a, 18, 9, 26, 9); await a.to(36, 4); await a.has("the gate is wedged open", f("wedge")); await a.through(36, 0, EC);
   },
   async (a) => { // the caves: listen
-    await a.shot("10-caves"); await a.to(8, 25); await a.use("stone1"); await a.choose("Along the passage on the right"); await a.shot("11-shout"); await a.use("find-deadend1"); await a.to(20, 25); await a.use("stone2"); await a.choose("Down"); await a.use("find-teapot"); await a.has("a hat for Loughlan", "hat.hd-teapot"); await a.shot("12-moss");
+    await a.shot("10-caves"); await a.to(8, 25); await a.use("stone1"); await a.choose("Along the passage on the right"); await a.shot("11-shout"); await a.use("find-deadend1"); await a.to(20, 25); await a.use("stone2"); await a.choose("Down"); await a.use("find-teapot"); await a.has("a hat for Lochlann", "hat.hd-teapot"); await a.shot("12-moss");
     await a.use("stone2"); await a.choose("Right"); await a.to(36, 20); await a.fight("gl-adv-humdrum-rattlers"); await a.read(); await a.has("the rattle beetles have gone to be cross somewhere else", f("rattled")); await a.use("stone3"); await a.choose("Left"); await a.shot("13-stone3");
     await a.to(30, 13); await a.has("somebody small", f("seen")); await a.shot("14-seen"); await a.use("find-longway"); await fly(a, 9, 21, 9, 23); await a.to(15, 12); await a.through(14, 10, MO);
   },

@@ -699,7 +699,7 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
       addFocus(s, u, 8 * hits);
       if (t.side === u.side) {
         t.steady = true; const n = Math.min(Math.round((4 + hits * 3) * party.care(statsOf(u)) * (s.songBoost ?? 1)), t.maxHp - t.hp); t.hp += n; addBond(s, 10 + perfects * 10, ev);
-        ev.push({ t: "steady", by: u.id, target: t.id, amt: n }); s.log.push(`${u.name} sings. ${t.name} steadies.`);
+        ev.push({ t: "steady", by: u.id, target: t.id, amt: n }); s.log.push(`${u.name} ${GODLEE ? "whistles" : "sings"}. ${t.name} steadies.`);
       } else {
         const reach = songReach(t.temperament, t.hp / t.maxHp);
         if (reach === 0) { ev.push({ t: "calm", by: u.id, target: t.id, calm: t.calm, left: false }); s.log.push(`The ${t.name.toLowerCase()} tosses its head. It won't listen while it thinks it's winning.`); break; }
@@ -707,7 +707,7 @@ function perform(s: BattleState, book: SkillBook, u: Unit, k: string, t: Unit, g
         const left = t.calm >= 100;
         if (left) { t.intent = null; t.gone = true; t.calmed = true; s.resolve = Math.max(0, s.resolve - 15 * (s.nerve ?? 1)); }
         ev.push({ t: "calm", by: u.id, target: t.id, calm: t.calm, left });
-        s.log.push(left ? (t.species ? `The ${t.name.toLowerCase()} stops, listening. It backs off to the edge of the field, and stays there.` : `The ${t.name.toLowerCase()} stops, listening. It slinks away into the dark.`) : `${u.name} sings. The ${t.name.toLowerCase()}'s ears go back, then forward.`);
+        s.log.push(left ? (t.species ? `The ${t.name.toLowerCase()} stops, listening. It backs off to the edge of the field, and stays there.` : `The ${t.name.toLowerCase()} stops, listening. It slinks away into the dark.`) : `${u.name} ${GODLEE ? "whistles" : "sings"}. The ${t.name.toLowerCase()}'s ears go back, then forward.`);
       }
       break;
     }

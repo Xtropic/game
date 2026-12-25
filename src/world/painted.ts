@@ -6,6 +6,7 @@
 //   - painted cut-out figures for whoever has one (Lee, Charlee, some townsfolk): a puppet whose legs walk.
 // Positions in the index are in "painting space" (the painting's own layout size, e.g. 1152 x 768); fronts and
 // foliage use the living demo's world units (painting space x S). Everything is scaled onto the map's tiles.
+import { steady } from "../core/steady";
 import type { Cond } from "../story/story";
 import { Assets, Container, Graphics, Rectangle, Sprite, Texture, MeshPlane, DisplacementFilter } from "pixi.js";
 
@@ -49,7 +50,7 @@ let RIGS: Record<string, RigInfo> = {};
 let INDEX: Record<string, PaintedDef> = {};
 let BASE = "painted/";
 // (down here so branches that add imports at the top merge without a conflict)
-import { cameTo, fetch } from "../core/files";
+import { cameTo, fetch, warm } from "../core/files";
 /** The painted figure file for a look (in painted/people/), if there is one. */
 export const personFile = (look: string): string | undefined => (PEOPLE.figs[look] ? BASE + PEOPLE.dir + PEOPLE.figs[look].file : undefined);
 export async function loadPaintedIndex(base = "painted/"): Promise<void> {
@@ -59,15 +60,19 @@ export async function loadPaintedIndex(base = "painted/"): Promise<void> {
     const all = await r.json() as Record<string, unknown>;
     if (all._people) PEOPLE = all._people as PeopleDef; delete all._people; INDEX = all as Record<string, PaintedDef>;
     const rr = await fetch(base + PEOPLE.dir + PEOPLE.rig); if (rr.ok) RIGS = await rr.json();
+    if (PEOPLE.figs.bertram) { PEOPLE.figs["bertram-hat"] = { ...PEOPLE.figs.bertram, file: HATTED }; RIGS[HATTED] = RIGS["bertram.webp"]; } // before the hatching he is never seen without his hat
   } catch { /* no paintings: tiles it is */ }
 }
 const peopleTex: Record<string, Promise<Texture>> = {};
 /** How many places on show, or on their way, want each big picture. */
 const inUse = new Map<string, number>();
-const personTex = (file: string): Promise<Texture> => (peopleTex[file] ??= Assets.load<Texture>(BASE + PEOPLE.dir + file));
+/** Townsfolk with no name in Puddlebrook, one each for the Lantern Night crowd. */
+const STRANGERS = ["hg-clerk", "hg-cheese", "hg-twin1", "hg-mayor", "hg-marrable", "hg-gent", "hg-bargekid", "hg-miller", "hg-gran", "hg-painter", "hg-porter", "hg-angler", "hg-candle", "hg-goatherd", "hg-twin2"]; // all off one sheet
+const HATTED = "bertram-hat.webp"; // his painting with the hat on. A real file: drawn on a canvas as he loaded, he never showed on Lee's Xbox (24 December)
+const personTex = (file: string): Promise<Texture> => (peopleTex[file] ??= Assets.load<Texture>(BASE + PEOPLE.dir + file).catch((e) => { delete peopleTex[file]; throw e; }));
 export const paintedMap = (id: string): PaintedDef | undefined => INDEX[id];
 
-const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): Texture => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!); return Texture.from(c); };
+const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): Texture => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d", { willReadFrequently: true })!); return Texture.from(c); }; // kept in ordinary memory (core/steady.ts)
 let TEX: Record<string, Texture> | null = null;
 function fxTextures(): Record<string, Texture> {
   if (TEX) return TEX;
@@ -207,7 +212,7 @@ const users = new Map<string, number>();
 const keep = (url: string): void => { users.set(url, (users.get(url) ?? 0) + 1); };
 const letGo = (url: string): void => {
   users.set(url, (users.get(url) ?? 1) - 1);
-  setTimeout(() => { if (users.get(url) === 0) { users.delete(url); void Assets.unload(url); } }, 1500);
+  setTimeout(() => { if (users.get(url) === 0) { users.delete(url); for (const f of Object.keys(peopleTex)) if (BASE + PEOPLE.dir + f === url) delete peopleTex[f]; void Assets.unload(url); } }, 1500);
 };
 
 export class PaintedPlace {
@@ -220,6 +225,10 @@ export class PaintedPlace {
   readonly depth: Depth[] = [];      // fronts and props: sorted with people
   private anim: ((dt: number, t: number) => void)[] = [];
   private figTex: Record<string, Texture> = {};
+  /** Everybody who may stand here, so their pictures are ready with the place. */
+  looks: string[] = [];
+  private asked = new Set<string>();
+  private folk(file: string): void { const url = BASE + PEOPLE.dir + file; this.big.push(url); keep(url); }
   private own?: Texture; // a room's picture, cut from the one its city's rooms share
   private rig: Record<string, RigInfo> = {};
   ready = false;
@@ -234,6 +243,8 @@ export class PaintedPlace {
   /** How far (map px) the painting reaches past the map on each side, once it is showing. */
   get apronPx(): { x: number; y: number } { const a = this.ready ? this.def.apron ?? 0 : 0; return { x: a * this.sx, y: a * this.sy }; }
 
+  /** Fetches a place's art ahead of time, before anybody walks in. */
+  static ahead(id: string): void { const d = INDEX[id]; if (d) warm([d.ground, ...(d.sheet ? [d.sheet] : []), ...(typeof d.fronts === "string" ? [d.fronts] : [])].map((f) => BASE + d.dir + f)); }
   /** Loads every picture; until then the scene keeps its tiles. */
   private loading: Promise<void> | null = null;
   private get heavy(): string[] { return this.def.sheet && this.def.ground ? [this.def.ground, this.def.sheet].map((f) => BASE + this.def.dir + f) : []; }
@@ -248,13 +259,18 @@ export class PaintedPlace {
       d.sheet ? Assets.load<Texture>(base + d.sheet) : Promise.resolve(null),
     ]);
     const pc = d.piece, whole = pc && (picture.source as unknown as { resource?: CanvasImageSource }).resource;
-    const ground = pc && whole ? this.own = canvasTex(...pc.size, (x) => { x.fillStyle = "#16110e"; x.fillRect(0, 0, ...pc.size); x.drawImage(whole, ...pc.r, ...pc.at, pc.r[2], pc.r[3]); }) : picture;
+    const ground = pc && whole ? this.own = Texture.from(steady(document.createElement("canvas"), ...pc.size, (x) => { x.fillStyle = "#16110e"; x.fillRect(0, 0, ...pc.size); x.drawImage(whole, ...pc.r, ...pc.at, pc.r[2], pc.r[3]); })) : picture;
     this.rig = RIGS;
-    const files = [...new Set([...Object.values(PEOPLE.figs).map((f) => f.file), ...(d.crowd ?? []).map((c) => c.file)])];
-    const loaded = await Promise.all([...fronts.map((f) => Assets.load<Texture>(base + f.f)), ...foliage.map((f) => Assets.load<Texture>(base + f.f)), ...files.map((f) => personTex(f)),
+    if (this.gone) return; // left again before it had loaded
+    // a city's townsfolk (up to 15 MB a sheet, 130 MB in all) only where one of them stands, and let go on leaving: an Xbox ran out of room (24 December)
+    const here = new Set([...this.looks, ...(d.crowd ? STRANGERS : [])].map((k) => PEOPLE.figs[k]?.file));
+    const files = [...new Set([...Object.values(PEOPLE.figs).map((f) => f.file), ...(d.crowd ?? []).map((c) => c.file)])].filter((f) => !f.endsWith("-folk.webp") || here.has(f));
+    for (const f of files) if (f.endsWith("-folk.webp")) this.folk(f);
+    const loaded = await Promise.all([...fronts.map((f) => Assets.load<Texture>(base + f.f)), ...foliage.map((f) => Assets.load<Texture>(base + f.f)), ...files.map((f) => personTex(f).catch(() => null)), // one missing person must not take the whole place back to its old tiles: figure() asks for them again
+     
       d.well ? Assets.load<Texture>(base + "well.webp") : Promise.resolve(null), d.flags?.length ? Assets.load<Texture>(base + "flag.webp") : Promise.resolve(null)]);
     const frontTex = loaded.slice(0, fronts.length) as Texture[], folTex = loaded.slice(fronts.length, fronts.length + foliage.length) as Texture[];
-    files.forEach((f, i) => { this.figTex[f] = loaded[fronts.length + foliage.length + i] as Texture; });
+    files.forEach((f, i) => { const t = loaded[fronts.length + foliage.length + i]; if (t) this.figTex[f] = t as Texture; });
     const wellTex = loaded[loaded.length - 2] as Texture | null, flagTex = loaded[loaded.length - 1] as Texture | null;
     const { sx, sy, mw, mh } = this, wx = sx / d.S, wy = sy / d.S; // demo world units -> map px
 
@@ -334,7 +350,14 @@ export class PaintedPlace {
       }
     }
     this.festive.visible = false; this.over.addChild(this.festive);
-    for (const c of d.crowd ?? []) {
+    for (const [i, c] of (d.crowd ?? []).entries()) {
+      // the crowd's own paintings are Mrs Crumb, Salt, the bun girl and Mr Pottle over and over, who stand about by name: strangers instead
+      const f = this.figure(STRANGERS[i % STRANGERS.length]);
+      if (f) {
+        f.view.position.set(c.x * sx, c.y * sy); f.view.visible = false; const ph = Math.random() * 7; if (c.flip) f.body.scale.x *= -1;
+        this.anim.push((_dt, t) => { f.body.y = -Math.max(0, Math.sin(t * 3 + ph)) * 0.6; });
+        this.crowd.push(f.view); this.depth.push({ view: f.view, feet: f.view.y }); continue;
+      }
       const tex = this.figTex[c.file];
       const body = makePuppet(tex, this.rig[c.file]), hh = this.rig[c.file]?.bot ?? tex.height, k = (c.h * sy * this.people) / hh;
       body.scale.set(c.flip ? -k : k, k); if (c.tint) for (const ch of body.children) (ch as Container).tint = Number.parseInt(c.tint.slice(1), 16);
@@ -424,7 +447,9 @@ export class PaintedPlace {
 
   /** A painted figure for this look, or null (then the pixel sprite stays). `grey`: somebody whose colour has been drained. */
   figure(look: string, grey = false): Fig | null {
-    const f = PEOPLE.figs[look], sheet = f && this.figTex[f.file]; if (!f || !sheet) return null;
+    const f = PEOPLE.figs[look], sheet = f && this.figTex[f.file];
+    if (f && !sheet && this.ready && !this.asked.has(f.file)) { this.asked.add(f.file); this.folk(f.file); void personTex(f.file).then((t) => { this.figTex[f.file] = t; }, () => this.asked.delete(f.file)); } // somebody from another land, come along: here in a moment
+    if (!f || !sheet) return null;
     const own = f.r ? new Texture({ source: sheet.source, frame: new Rectangle(...f.r) }) : sheet;
     const tex = grey ? drainedPeople[look] ??= drainedCopy(own) ?? own : own;
     const rig = f.still ? undefined : this.rig[f.r ? look : f.file], body = f.dog ? makeDog(tex) : makePuppet(tex, rig);
@@ -436,7 +461,8 @@ export class PaintedPlace {
 
   update(dt: number, t: number): void { for (const a of this.anim) a(dt, t); this.fadeGrey(dt); }
 
-  destroy(): void { this.dropGreys();
+  private gone = false;
+  destroy(): void { this.gone = true; this.dropGreys();
     this.under.destroy({ children: true }); this.over.destroy({ children: true }); this.lit.destroy({ children: true }); for (const d of this.depth) d.view.destroy({ children: true });
     this.own?.destroy(true); this.own = undefined;
     for (const url of this.big.splice(0)) letGo(url);

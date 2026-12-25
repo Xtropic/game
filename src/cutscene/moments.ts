@@ -1,6 +1,7 @@
 // God Lee's big moments, painted live from the game's own pictures: the opening, the first friend, the grey ships,
 // each time Lee's light grows, the last battle and the egg. Where each one plays is in hooks.ts (GODLEE_HOOKS).
 // A scene with `hold` stays behind the lines that follow it, so a big moment is never read over a small map.
+import { bertramsHat } from "../edition/hats";
 import { sfx } from "../audio/music";
 import { COMPANY } from "../edition/company";
 import type { Flags } from "../story/story";
@@ -13,7 +14,7 @@ export const C = (x: number, y: number, z = 1, r = 0) => ({ x, y, z, r });
 
 // ------------------------------------------------------------------ pictures
 /** A place painting filling the frame (with a margin for the camera), cropped around fx, fy (0..1). */
-export function place(g: G, id: string, fx: number, fy: number, zoom = 1, filter = "none", x = -40, w = VW + 80): void {
+export function place(g: G, id: string, fx: number, fy: number, zoom = 1, filter = "none", x = -40, w = VW + 80, well = true): void {
   const H = VH + 80;
   const cv = keep(`${id}|${fx}|${fy}|${zoom}|${filter}|${w}`, `painted/${id}/ground.webp`, (im) => {
     const iw = im.naturalWidth, ih = im.naturalHeight;
@@ -23,6 +24,11 @@ export function place(g: G, id: string, fx: number, fy: number, zoom = 1, filter
     return canvas(pw, ph, filter, (c) => c.drawImage(im, sx, sy, cw, ch, 0, 0, pw, ph));
   });
   if (cv) g.drawImage(cv, x, -40, w, H); else { g.fillStyle = "#1a1a28"; g.fillRect(x, -40, w, H); }
+  if (id !== "puddlebrook" || !well) return;
+  // the old well is a painting of its own, stood in the square just where the town has it (painted/index.json: at 596, 428 of 1152 x 768, 76 wide)
+  let cw = 1152 / zoom, ch = (cw * H) / w; if (ch > 768) { ch = 768; cw = (ch * w) / H; }
+  const wl = keep(`well|${filter}`, "painted/puddlebrook/well.webp", (im) => canvas(im.naturalWidth, im.naturalHeight, filter, (c) => c.drawImage(im, 0, 0))), k = w / cw;
+  if (cv && wl) { const l = Math.max(0, Math.min(1152 - cw, fx * 1152 - cw / 2)), t = Math.max(0, Math.min(768 - ch, fy * 768 - ch / 2)), h = (76 * wl.height) / wl.width; g.drawImage(wl, x + (596 - 38 - l) * k, -40 + (428 - h - t) * k, 76 * k, h * k); }
 }
 export const GREY = "grayscale(1) brightness(0.72)";
 export interface FigOpts { flip?: boolean; alpha?: number; filter?: string; rot?: number; shadow?: boolean; }
@@ -183,7 +189,7 @@ const burstShip: CutDef = { id: "gl-burst-ship", hold: 1, shots: [
 ] };
 const burstWell: CutDef = { id: "gl-burst-well", hold: 2, shots: [
   { dur: 3, from: C(160, 80, 1.02), to: C(160, 76, 1.12), into: "dissolve", shake: (p) => (p > 0.18 && p < 0.34 ? 4 : 0), cues: [[0.55, () => { sfx.hit(); sfx.miss(); }]], layers: [
-    L(1, (g, f) => { place(g, "puddlebrook", 0.48, 0.44, 2.4); if (f.t < 0.6) fig(g, "painted/puddlebrook/well", 160, 116, 74); else { fig(g, "wellbroken", 160, 118, 60); for (let i = 0; i < 9; i++) { const k = f.t - 0.6, r = 9 + k * 15 + rnd(i, 1) * 8, x = 160 + (rnd(i, 2) - 0.5) * 90, y = 112 - k * 8 - rnd(i, 3) * 12, a = Math.max(0, 0.6 - k * 0.28); const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(226,210,190,${a})`); gr.addColorStop(1, "rgba(226,210,190,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } } }),
+    L(1, (g, f) => { place(g, "puddlebrook", 0.48, 0.44, 2.4, "none", -40, VW + 80, false); if (f.t < 0.6) fig(g, "painted/puddlebrook/well", 160, 116, 74); else { fig(g, "wellbroken", 160, 118, 60); for (let i = 0; i < 9; i++) { const k = f.t - 0.6, r = 9 + k * 15 + rnd(i, 1) * 8, x = 160 + (rnd(i, 2) - 0.5) * 90, y = 112 - k * 8 - rnd(i, 3) * 12, a = Math.max(0, 0.6 - k * 0.28); const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(226,210,190,${a})`); gr.addColorStop(1, "rgba(226,210,190,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } } }),
     L(0, (g) => { const gr = g.createLinearGradient(0, 0, VW, VH); gr.addColorStop(0, "rgba(90,50,120,0.42)"); gr.addColorStop(1, "rgba(255,150,70,0.3)"); g.fillStyle = gr; g.fillRect(-60, -60, VW + 120, VH + 120); }),
   ] },
 ] };
@@ -367,8 +373,7 @@ const lanterns2: CutDef = { id: "gl-lanterns", hold: 3, shots: [
     L(0.4, (g, f) => { g.save(); g.globalAlpha = smooth(0.5, 1.8, f.t); lanterns(g, 46, f.T + 9); g.restore(); }),
     L(0.8, (g, f) => rooftops(g, "#1c1426", "#ffd27a", f.T, 10)),
     L(1, (g, f) => { const k = smooth(0.1, 0.7, f.t); fig(g, "bertram", 134, 156, 90);
-      g.strokeStyle = "#2a1210"; g.lineWidth = 0.5; g.fillStyle = "#3a5a9a"; g.beginPath(); g.ellipse(136, 70.4, 5, 7, 0, Math.PI, 0); g.closePath(); g.fill(); g.stroke(); g.strokeStyle = "rgba(16,26,60,0.6)"; g.lineWidth = 0.4; for (const d of [-2.6, 0, 2.6]) { g.beginPath(); g.moveTo(136 + d, 70); g.lineTo(136 + d * 0.5, 64); g.stroke(); }
-      g.fillStyle = "#d8a23a"; g.strokeStyle = "#1a1420"; g.beginPath(); g.roundRect(130.4, 68.8, 11.2, 2.6, 1.2); g.fill(); g.stroke(); g.beginPath(); g.arc(136, 62.4, 1.9, 0, 7); g.fill(); g.stroke(); // his woolly hat: what's under it is a surprise for later
+      bertramsHat(g); // his woolly hat: what's under it is a surprise for later
       fig(g, "b/glgod", 194, 156, 86, { flip: true }); lantern(g, 164, 100, 1 + k * 1.6, "255,205,100"); }),
   ] },
 ] };

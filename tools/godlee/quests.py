@@ -181,7 +181,7 @@ def add(G):
             if at and f'"goto": {{"map": "{m}", "x": {at[0]}, "y": {at[1]},' in json.dumps(G["steps"]): taken = taken + [tuple(at)]; at = spot_on(m, taken, which, open_around=4, extra=("plank", "bridge"))
         assert at, f"no free spot on {m}"
         return at
-    joined = lambda c: [say(c["id"], c["join"]["line"]), sett(**{f"recruited.{c['id']}": True}), toast(f"{c['name']} joins the lighthouse! Menu > Party: choose who travels with Lee.")]
+    joined = lambda c: [say(c["id"], c["join"]["line"]), sett(**{f"recruited.{c['id']}": True}), toast(f"{c['name']} joins the lighthouse! Choose your team there, or at an inn.")]
 
     # new givers who aren't on a map yet
     for rid, (aid, m, chat) in NEW_GIVERS.items():
@@ -257,5 +257,5 @@ def add(G):
         c, m = byid[s["id"]], s["map"]
         x, y = AT.get(s["id"]) or spot(m)
         key = f"story.{s['id']}.{i}"
-        S[key] = [*[line(w, t) for w, t in s["lines"]], sett(**{f"met.{s['id']}": True}), toast(f"{c['name']} joins the lighthouse! Menu > Party: choose who travels with Lee.")]
+        S[key] = [*[line(w, t) for w, t in s["lines"]], sett(**{f"met.{s['id']}": True}), toast(f"{c['name']} joins the lighthouse! Choose your team there, or at an inn.")]
         actors.append(actor(f"q-{s['id']}-{i}", m, x, y, c["look"], [run(key)], {"flag": [s["flag"], "chair.nan"], "not": f"met.{s['id']}", "stage": s["st"]}, c["name"]))

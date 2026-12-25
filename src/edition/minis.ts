@@ -80,7 +80,7 @@ export const CHAINS: Chain[] = [
     { q: "Why does drying water cool you down?", right: "Water needs heat to turn into vapour, and it takes that heat from you.", wrong: ["Water is always colder than skin, so it chills you until it has all dried off.", "The steam blows on you like a fan."] },
     { q: "Why don't dogs sweat all over like us?", right: "Dogs only have cooling sweat glands on their paw pads. Sweat under thick fur wouldn't dry well anyway.", wrong: ["Their fur soaks up every drop of sweat and stores it for later, like a sponge.", "Dogs sweat through their ears instead."] },
     { q: "Why has Charlee got fur, then?", right: "Fur traps a layer of still air, which keeps him warm in winter and shades his skin from the sun.", wrong: ["Fur is there to make him look bigger to other animals, and that's all it does.", "So he can dust the floor."] },
-    { q: "Why does he shed so much in spring?", right: "The longer days tell his body to drop his thick winter undercoat.", wrong: ["Spring pollen makes his skin itchy, so the itching shakes his loose fur out.", "He's making a nest for Loughlan."] },
+    { q: "Why does he shed so much in spring?", right: "The longer days tell his body to drop his thick winter undercoat.", wrong: ["Spring pollen makes his skin itchy, so the itching shakes his loose fur out.", "He's making a nest for Lochlann."] },
   ] },
   { id: "rainbow", note: "rainbow", steps: [
     { q: "Gracious! Why are there rainbows, old bean?", right: "Raindrops bend sunlight, and each colour bends a slightly different amount, so white light splits into colours.", wrong: ["Clouds are coloured on the inside, and rain washes the colours down where we can see them.", "A painter in the sky is testing her colours."] },

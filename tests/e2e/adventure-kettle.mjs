@@ -24,7 +24,7 @@ const parts = [
   },
   async (a) => { // the Glacier's Toe: heat, then water
     await a.shot("15-ice"); await a.wheel("w-cool"); await a.wheel("w-heat"); await a.has("the ice wall has melted", f("heat")); await a.shot("16-heat"); await a.wheel("w-cool"); await a.has("the melt cooled the lava", f("cool")); await a.shot("17-cool");
-    await a.shove("hotstone", -1, 0, 7); await a.shove("hotstone", 0, -1, 3); await a.has("the warm stone is under the ice", "set.kettle-hotstone"); await a.use("find-woolly"); await a.has("a hat for Loughlan", "hat.woollykettle"); await a.use("clinker"); await a.choose("Pick it up"); await a.has("Clinker", f("clinker"));
+    await a.shove("hotstone", -1, 0, 7); await a.shove("hotstone", 0, -1, 3); await a.has("the warm stone is under the ice", "set.kettle-hotstone"); await a.use("find-woolly"); await a.has("a hat for Lochlann", "hat.woollykettle"); await a.use("clinker"); await a.choose("Pick it up"); await a.has("Clinker", f("clinker"));
     await a.use("rest-frost"); await a.shot("18-spring"); await a.to(33, 18); await a.fight("gl-adv-kettle-quarrel"); await a.shot("19-fall"); await a.wheel("w-fall"); await a.has("the waterfall runs", f("fall")); await a.shot("20-fell"); await a.to(20, 28); await a.has("over the ice stream", f("s4")); await a.through(12, 33, GL);
   },
   async (a) => { // the Painted Hills: three flags, thin crust

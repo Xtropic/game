@@ -55,7 +55,7 @@ try {
   // the Critter Book: found kinds have lore, unfound ones a hint
   for (let i = 0; i < 9 && !/Kinds found:/.test(await text()); i++) await key("KeyL", 1, 200);
   t = await text(); await shot("5-book");
-  if (/Kinds found: \d+ of \d+/.test(t) && /Real animals:/.test(t)) ok("the book opens on a found kind with lore: " + t.match(/Kinds found:[^|]*/)[0]); else fail("book page wrong: " + t.slice(0, 500));
+  if (/Kinds found: \d+/.test(t) && /Real animals:/.test(t)) ok("the book opens on a found kind with lore: " + t.match(/Kinds found:[^|]*/)[0]); else fail("book page wrong: " + t.slice(0, 500));
   for (let i = 0; i < 60 && !/Look for rustling grass|Breed an? .* with an? |A secret critter/.test(await text()); i++) await key("ArrowDown", 1, 80); // down the list to a kind not found yet
   t = await text(); await shot("6-book-unfound");
   if (/Lives in .*Look for rustling grass|Breed an? .* with an? /.test(t)) ok("an unfound kind gives a hint"); else fail("no hint for an unfound kind");

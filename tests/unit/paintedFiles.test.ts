@@ -17,7 +17,7 @@ describe("the paintings", () => {
   });
   it("has a painted figure for everybody, so nobody turns up as an old pixel person", () => {
     const figs = (index as unknown as { _people: { figs: Record<string, unknown> } })._people.figs;
-    const bare = (story.actors as { id: string; map: string; look: string }[]).filter((a) => a.map.startsWith("gl-") && a.look !== "glint" && a.look !== "note" && !figs[a.look]).map((a) => `${a.id}: ${a.look}`);
+    const bare = (story.actors as { id: string; map: string; look: string }[]).filter((a) => a.map.startsWith("gl-") && a.look !== "glint" && a.look !== "note" && a.look !== "bertram-hat" /* his own painting, with the hat drawn on (world/painted.ts) */ && !figs[a.look]).map((a) => `${a.id}: ${a.look}`);
     expect(bare).toEqual([]);
   });
 });

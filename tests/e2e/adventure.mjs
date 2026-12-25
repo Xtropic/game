@@ -14,7 +14,7 @@ const parts = [
   async (a) => { // the Gullet: a cork in a bottle, a crab in a hat
     await a.use("stuck"); await a.shot("04-stuck"); await a.wheel("w-gullet2"); await a.has("the Professor popped out", f("prof")); await a.shot("05-plunge");
     await a.wheel("w-gullet1"); await a.use("find-raftbed"); await a.use("find-sumpjar"); await a.to(8, 17); await a.shot("05-fight"); await a.fight("gl-adv-gurgle-keycrabs"); await a.has("the key", f("key")); await a.shot("06-crabs");
-    await a.use("loose-gullnook"); await a.use("find-souwester"); await a.has("a hat for Loughlan", "hat.souwester");
+    await a.use("loose-gullnook"); await a.use("find-souwester"); await a.has("a hat for Lochlann", "hat.souwester");
     await a.wheel("w-gullet1"); await a.use("gate-gullet"); await a.shot("07-gate"); await a.through(20, 0, LK);
   },
   async (a) => { // the lake: three settings

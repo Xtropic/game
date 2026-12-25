@@ -28,7 +28,7 @@ export function landOf(map: string): string {
   const part = map.replace(/^gl-(in-)?/, "").split("-")[0];
   return LANDS.find(([, re]) => re.test(part))?.[0] ?? MAPS[map]?.name ?? "Elsewhere";
 }
-const landOfPlace = (name: string): string => { const m = Object.values(MAPS).find((x) => x.id.startsWith("gl-") && x.name === name); return m ? landOf(m.id) : name; };
+export const landOfPlace = (name: string): string => { const m = Object.values(MAPS).find((x) => x.id.startsWith("gl-") && x.name === name); return m ? landOf(m.id) : name; };
 
 export function questBook(f: Flags, here: string, favours = FAVOURS as Record<string, Favour>): QuestBook {
   const by = new Map<string, Quest[]>(), done: Quest[] = [];

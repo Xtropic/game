@@ -81,7 +81,7 @@ Three "and then"s, all in a row, at exactly the stage where most of the optional
 | Hidden places (Skyreef, sunken library) | Lee sees them | light wonder, no link | Haldis (a company), atlas, a hat | partly |
 | Tutorials | whoever is there | - | how to play | not needed |
 | Lamp-room minigames, Island Maker | the lighthouse | bending light: fits, never said | - | - **FAULT** (small) |
-| Hats for Loughlan | Lee | family | a collection | nobody at the ending (small) |
+| Hats for Lochlann | Lee | family | a collection | nobody at the ending (small) |
 
 **Works, so please don't touch:** Pottle's routine; saved sailors helping with Skye; Hetty; Orla's small print; Jude's map; the seven lanterns; the egg;
 the rifts; Old Salt's knot turning up in the Underkettle (`adv_kettle.py:231`). These are the pattern to copy.
@@ -200,7 +200,7 @@ the spark at the end. The adventure places already have the forgotten people. **
 - **The League:** Wren sends him after the lighthouse is lit: "Any critter can fight. I want to know which ones will *stay*." Its winner brings one company to the Spire ("Wren's critters", using the same `if` that recruits' companies use), and stands with Lee on Lantern Night.
 - **Kingdom map and rifts:** every region at peace is a lamp the lighthouse can see. Nan, if Lee marches on a friend: "You can take a place, Lee. You can't take a friend." The rifts already do the rest.
 - **Lamp-room games:** Light Bender is Lightkeeper practice. When Lee aims a beam at the Spire, he learned it here.
-- **Hats:** at the second Lantern Night, Loughlan wears whichever hat Lee found last.
+- **Hats:** at the second Lantern Night, Lochlann wears whichever hat Lee found last.
 - **His banner:** it goes up beside the seven lanterns in `council10`. The lanterns are his council; the banner is everyone else.
 
 **The gathering, in `toSpire`, after "They came. All of them."** One sentence for each done flag, never more than four shown, so it doesn't become a register; the rest go to `lanternNight2`.

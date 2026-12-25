@@ -47,7 +47,7 @@ No page errors and no missing files in any finished run.
 
 **4. Jokes and an errand in the raid, and on the grey morning after.** Both routes. SEEN.
 - `tools/godlee/part3.py:595-597`: these three stand at the lighthouse at every stage, so also during the raid (g72) and the morning after (g80).
-- With troopers round Loughlan's pram, and again when Lee or Charlee has been taken and all is grey, the Mayor says "ANNOUNCING... the weather! It's nice!" and Ami says "The sea's that way, mate. Probably."
+- With troopers round Lochlann's pram, and again when Lee or Charlee has been taken and all is grey, the Mayor says "ANNOUNCING... the weather! It's nice!" and Ami says "The sea's that way, mate. Probably."
 - On the kind route Snooze also asks in the raid, "Would you go?" to the Old Workings, with "I'll go / Not just now". At g80 she asks "Have you got time for them now?", calling Charlee "Lee".
 - *Fix:* give all three actors a stage list without g72 and g80 (the `HQ` list at `:649`, plus g70). No line changes.
 

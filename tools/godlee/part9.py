@@ -107,7 +107,7 @@ def add(G):
         n("Kade holds her and looks at Lee over the top of her head. He opens his mouth. Nothing comes out at all."),
         choose("Kade lied to you. Kade came back. What does Lee do?",
                opt("Forgive him", [
-                   say(LEE, "You did it for Pip. I'd have done anything for Jude. Or Loughlan."),
+                   say(LEE, "You did it for Pip. I'd have done anything for Jude. Or Lochlann."),
                    say(LEE, "You're still my friend, Kade. You're an idiot. But you're my friend."),
                    n("Kade laughs, and it comes out as a sob. Pip hugs both of them."),
                    say("kade", "Then I'm with you. All the way to the end."),
@@ -294,9 +294,9 @@ def add(G):
     trooper = lambda id, row, at, hp, lvl, **kw: unit(id, "Gloam guard", "gloamguard", "foe", row, at, ["baton"], cast="warden", hp=hp, level=lvl, **kw)
     guards = lambda: [trooper("cg1", "front", [168, 100], 52, 14, shield=True), trooper("cg2", "front", [192, 122], 50, 14), trooper("cg3", "back", [222, 104], 50, 14, shield=True)]
     battles.update({
-        "gl-cages": {"id": "gl-cages", "name": "The cage guards", "backdrop": "yard", "intro": ["Gloam guards! Together again, Lee and Charlee."],
+        "gl-cages": {"id": "gl-cages", "name": "The cage guards", "backdrop": "yard", "intro": ["Gloam guards! Charlee is right behind them."],
                      "won": "The guards scatter", "lost": "Back in the cages", "units": [LEE_U2, CHARLEE_U] + guards()},
-        "gl-cages-k": {"id": "gl-cages-k", "name": "The cage guards", "backdrop": "yard", "intro": ["Gloam guards! Lee, Charlee and Kade."],
+        "gl-cages-k": {"id": "gl-cages-k", "name": "The cage guards", "backdrop": "yard", "intro": ["Gloam guards! Lee and Kade, back to back."],
                        "won": "The guards scatter", "lost": "Back in the cages", "units": [LEE_U2, CHARLEE_U, KADE_U] + guards()},
         "gl-skarra9": {"id": "gl-skarra9", "name": "Skarra on the grey bridge", "backdrop": "yard", "intro": ["Commander Skarra. One last time."],
                        "won": "Skarra falls asleep", "lost": "Thrown back across the bridge",

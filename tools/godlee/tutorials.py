@@ -11,7 +11,7 @@ marked met (guide.<id>) so it doesn't pop up halfway through; the card step show
   market stall   Puddlebrook harbour        Mrs Haddock: buy with a free coin, throw a sock, run   items
   gear page      the sky-ferry (g20)        Daddy: fit a magnet head, then try it on Sid           gear
   ledger         the lighthouse, chair.nan  Nan: Buildings page, a free wall and a guard          thornwick, kingdom
-  party page     the first friend Lee asks  that friend: pick them on the Party page              company
+  party page     the first friend Lee asks  that friend: the ledger's Team page                   company
   army drill     the Clanghammer pass       Snooze: council, what beats what, the trick, pause  army
 Charlee's big move, finishers, things to throw and council calls are coached in whatever fight they first turn up in
 (src/battle/battleScene.ts, flags coach.*).
@@ -228,28 +228,37 @@ def add(G):
     HQ_STAGES = [f"g{i}" for i in list(range(30, 70)) + list(range(100, 111))]
     zones.append({"map": "gl-lighthouse", "area": [0, 0, 200, 200], "when": {"stage": HQ_STAGES, "flag": "chair.nan", "not": "tut.ledger"}, "do": [run("tutLedger")]})
 
-    # ---------------- the Party page: the first friend Lee asks to join wants to come along ----------------
+    # ---------------- the team: the first friend Lee asks to join goes on ahead, and the ledger's Team page is taught at home ----------------
+    # (Mathew, 24 December: the team is chosen at the lighthouse or an inn, never in the middle of a mission)
     names = {c["name"]: c["id"] for c in G["company"].COMPANY}
     done = set()
     def after_join(lst, i, st):
         t = st.get("toast", "")
-        if not t.endswith("joins the lighthouse! Menu > Party: choose who travels with Lee."): return
+        if not t.endswith("joins the lighthouse! Choose your team there, or at an inn."): return
         rid = names.get(t.split(" joins the lighthouse!")[0])
         if not rid: return
         key = f"tutParty.{rid}"
         if key not in S:
             S[key] = [
-                say(rid, "Can I come with you? Open the Party page and pick me!"),
-                {"menu": "party", "tab": "Party", "wait": True},
-                iff({"flag": f"travels.{rid}"}, [say(rid, "Brilliant! Let's go!")], [say(rid, "No worries. Pick me any time: Menu, then Party.")]),
+                say(rid, "Can I come with you? Pick me on the Team page!"),
+                {"menu": "base", "tab": "Party", "wait": True},
+                iff({"flag": f"travels.{rid}"}, [say(rid, "Brilliant! Let's go!")], [say(rid, "No worries. Pick me any time, here or at an inn.")]),
                 sett(**{"tut.party": True}),
                 card("company"),
             ]
-        lst.insert(i + 1, iff({"not": "tut.party"}, [run(key)]))
+        lst.insert(i + 1, iff({"not": ["tut.party", "tut.teamsoon"]}, [sett(**{"tut.teamsoon": True, f"tut.team.{rid}": True}), say(rid, "I'll go on ahead to the lighthouse. See you there!")]))
         done.add(rid)
     for k in list(S): _walk(S[k], after_join)
     for a in actors: _walk(a.get("talk"), after_join)
     assert len(done) >= 10, done
+    zones.append({"map": "gl-lighthouse", "area": [0, 0, 200, 200], "when": {"stage": HQ_STAGES, "flag": ["tut.ledger", "tut.teamsoon"], "not": "tut.party"},
+                  "do": [iff({"flag": f"tut.team.{rid}", "not": "tut.party"}, [run(f"tutParty.{rid}")]) for rid in sorted(done)]})
+    keepers = {"clanghammer-innkeep", "cloudspire-innkeep", "emberglen-bunker", "frostmoor-resting", "sunmarch-innkeep"}  # exploreScene.ts TEAM_INNS
+    for a in actors:
+        if a["id"] in keepers:
+            keepers.discard(a["id"])
+            a["talk"] = [*a["talk"], iff({"flag": "glKind"}, [G["choose"]("Change Lee's team while you're here?", G["opt"]("Yes, choose who comes along", [{"menu": "base", "tab": "Party"}]), G["opt"]("Not now", []))])]
+    assert not keepers, keepers
 
     # ---------------- the army drill: Snooze, before the Armada comes up the Clanghammer pass ----------------
     S["tutDrill"] = [

@@ -8,6 +8,10 @@ const coarse = (): boolean => {
   try { return (navigator.maxTouchPoints ?? 0) > 0 && (matchMedia?.("(pointer: coarse)").matches || "ontouchstart" in window); } catch { return false; }
 };
 
+/** Edge on an Xbox. Lee's own console gave no "Xbox" in its name and passed for a touch screen (24 December), so a touch screen
+ *  that is no phone, tablet, Mac or Chromebook counts as one too. ponytail: so does a Windows laptop with a touch screen. */
+export const isXbox = (ua: string, touch: boolean): boolean => /Xbox/i.test(ua) || (touch && !/Android|iPhone|iPad|iPod|Mobile|Macintosh|CrOS|Linux/i.test(ua));
+
 class Device {
   /** The last press was a finger on the screen. */
   touch = coarse() || this.forced;
@@ -16,7 +20,8 @@ class Device {
   private listeners: (() => void)[] = [];
   constructor() { if (this.tv) { this.touch = false; padState.used = true; } /* an Xbox is played with a controller: its buttons are named from the first word */ touchState.taps = this.touch; padState.listeners.push(() => { if (this.touch && !this.forced) { this.touch = false; touchState.taps = false; } for (const l of this.listeners) l(); }); }
   /** Microsoft Edge on an Xbox (or a browser on a smart TV): played from the sofa with a controller. */
-  readonly tv = typeof navigator !== "undefined" && /Xbox|SMART-TV|SmartTV|Tizen|Web0S|WebOS|AFT[A-Z]|CrKey/i.test(navigator.userAgent) || (typeof location !== "undefined" && location.search.includes("tv"));
+  readonly xbox = typeof navigator !== "undefined" && isXbox(navigator.userAgent, coarse()) && !this.forced;
+  readonly tv = this.xbox || typeof navigator !== "undefined" && /SMART-TV|SmartTV|Tizen|Web0S|WebOS|AFT[A-Z]|CrKey/i.test(navigator.userAgent) || (typeof location !== "undefined" && location.search.includes("tv"));
   /** How much bigger everything is drawn than one CSS pixel (screen size setting; 1 = as is). Set by main at boot. */
   zoom = 1;
   /** What "Auto" screen size means here: on a TV, scale so the game lays out as if the screen were about 720 tall. An Xbox can call its screen 960 x 540, too short for the menus, so there it draws smaller (and just as sharp). */

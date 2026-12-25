@@ -1,7 +1,7 @@
 // After a build: packs dist/vo/<hash>.mp3 into a few large files, so the published page stays well under the
 // artifact's file-count limit. dist/vo/packs.json maps each line's hash to [pack, byte offset, byte length];
 // src/audio/voice.ts slices the line back out of its pack. Dev builds (no packs.json) still load one file per line.
-import { readdirSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
+import { copyFileSync, readdirSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 
@@ -15,6 +15,16 @@ for (const f of ["godlee/story.json", ...readdirSync(new URL("story/", root)).fi
 const at = (f) => said.get(f.slice(0, 8)) ?? Infinity;
 const files = readdirSync(dir).filter((f) => /^[0-9a-f]{8}\.mp3$/.test(f)).sort((a, b) => (at(a) === at(b) ? (a < b ? -1 : 1) : at(a) - at(b)));
 const map = {}; let pack = 0, parts = [], size = 0;
+// VO_KEEP=<folder>: the packs already on the live page (and their packs.json) are used again as they are, so an update needn't send the voices; only new lines are packed
+const keep = process.env.VO_KEEP;
+if (keep) {
+  const had = JSON.parse(readFileSync(join(keep, "packs.json"), "utf8")), old = readdirSync(keep).filter((f) => /^pack-.*\.mp3$/.test(f));
+  Object.assign(map, had); pack = old.length; for (const f of old) copyFileSync(join(keep, f), join(dir, f));
+  for (const f of files.splice(0)) {
+    const e = had[f.slice(0, 8)], b = readFileSync(join(dir, f));
+    if (e && readFileSync(join(keep, `pack-${e[0]}.mp3`)).subarray(e[1], e[1] + e[2]).equals(b)) unlinkSync(join(dir, f)); else files.push(f), delete map[f.slice(0, 8)];
+  }
+}
 // the name carries a hash of the contents: a browser that kept an older version's pack must not play it against this list
 const flush = () => { if (!parts.length) return; const b = Buffer.concat(parts), name = `${pack}-${createHash("sha256").update(b).digest("hex").slice(0, 8)}`; writeFileSync(join(dir, `pack-${name}.mp3`), b); for (const m of Object.values(map)) if (m[0] === pack) m[0] = name; pack++; parts = []; size = 0; };
 for (const f of files) {

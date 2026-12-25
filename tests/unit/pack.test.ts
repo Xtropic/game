@@ -68,7 +68,7 @@ describe("loading from packs", () => {
     expect([...new Uint8Array(await (await files.fetch("map/a.webp")).arrayBuffer())]).toEqual([0, 255, 128, 7]);
     const packs = () => asked.filter((u) => /map-0/.test(u)).length;
     expect(packs()).toBe(1);
-    vi.advanceTimersByTime(31_000); await files.fetch("map/a.webp");
+    vi.advanceTimersByTime(181_000); await files.fetch("map/a.webp"); // kept three minutes since 24 December: a slow line should not fetch a town twice
     expect(packs()).toBe(2);
   });
 

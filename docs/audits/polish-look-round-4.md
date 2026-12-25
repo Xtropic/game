@@ -49,7 +49,7 @@ All pictures are under **A4** = `/private/tmp/claude-502/s/962014160763/scratchp
     - `tools/godlee/company.py:29`: have Hetty join on `glGaveHetty`, with a later way in for players who kept their light. That is a story choice, so check it with the story owner.
 
 **M4. The Grand Clash has no crowd** (gl-arena, stage g27)
-- **What the game says:** "The arena is packed. Flags snap in the wind." Then either "Thousands of faces" in the stands, or Orla, Loughlan, Daddy and Jude in the front row, and Pip waving from Kade's shoulders.
+- **What the game says:** "The arena is packed. Flags snap in the wind." Then either "Thousands of faces" in the stands, or Orla, Lochlann, Daddy and Jude in the front row, and Pip waving from Kade's shoulders.
 - **What the picture shows:** a sand oval on grey paving with two empty benches, and only Kade there. There are no stands. The edges I walked showed blank wall, with two flags and some bunting at the north end.
 - **Pictures:** `A4/walk/arena-in-1.jpg`, `A4/walk/arena-n-1.jpg`, `A4/walk/arena-e-1.jpg`, `A4/walk/arena-w-1.jpg`
 - **Why it matters:** this is the big contest he has trained for, and it looks deserted.

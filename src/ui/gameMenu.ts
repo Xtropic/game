@@ -18,7 +18,7 @@ import { landOf, questBook, type Quest } from "./quests";
 import { Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { JOB_NAMES } from "../base/base";
 import { GODLEE } from "../edition/edition";
-import { CAPS, capHint, capWorn, drawCap } from "../edition/caps";
+import { capsOwned, capsShown, capHint, capWorn, drawCap } from "../edition/caps";
 import type { Game } from "../core/game";
 import { GROUP_NAME, TOPICS, type GuideTopic } from "../guide/topics";
 import { keys, met, teach } from "../guide/guideScene";
@@ -35,6 +35,7 @@ import { glKindOf, joinerFor, portrait } from "./joinCard";
 import { RECRUIT, compatWith, critterFightLevel, critterSkills, ownerOf } from "../edition/company";
 import { compatHearts } from "../kith/compat";
 import { SKILLS } from "../battle/data";
+import { MOVES_MOST, knownMoves, pickMove, takenMoves } from "../edition/moves";
 import { unitIdOf } from "../battle/encounters";
 import type { Slot } from "../core/save";
 import { RANKS, rankIndex, rankOf } from "../command/ranks";
@@ -77,9 +78,9 @@ interface Member { id: string; name: string; kith: boolean; unit: string; travel
 
 const CAP_TEX = new Map<string, Texture>();
 // God Lee has no Thornwick or nations; it has Lee's cap, the halo he wears in his God Lee forms
-const TABS: readonly string[] = GODLEE ? ["Quests", "Party", "Gear", "Items", "Thornwick", "Cap", "Guide", "Settings", "Save"] : ["Party", "Gear", "Items", "Thornwick", "Command", "Guide", "Settings", "Save"];
+const TABS: readonly string[] = GODLEE ? ["Quests", "Party", "Gear", "Moves", "Items", "Thornwick", "Cap", "Guide", "Settings", "Save"] : ["Party", "Gear", "Items", "Thornwick", "Command", "Guide", "Settings", "Save"];
 /** Pages with a list to pick from (they get the band on a narrow upright screen). */
-const LISTED = new Set<string>(["Quests", "Party", "Gear", "Items", "Thornwick", "Command", "Guide", "Cap"]);
+const LISTED = new Set<string>(["Quests", "Party", "Gear", "Moves", "Items", "Thornwick", "Command", "Guide", "Cap"]);
 const ACTIONS = ["Send an envoy", "Send a gift", "Make demands", "Seal the pact", "March on them"] as const;
 type Focus = "tabs" | "list" | "slots" | "pick" | "target" | "confirm";
 
@@ -111,6 +112,12 @@ export class GameMenu {
   open = false;
   private host!: MenuHost;
   private tab = 0;
+  /** The pages Lee has a use for by now: nothing the story hasn't reached is named (Mathew, 24 December 2026). */
+  private get tabs(): readonly string[] {
+    if (!GODLEE || !this.host) return TABS;
+    const f = this.host.game.flags;
+    return TABS.filter((t) => (t !== "Thornwick" || f["base.open"]) && (t !== "Cap" || capsOwned(f).length > 1) && (t !== "Moves" || knownMoves(f).length > MOVES_MOST));
+  }
   private focus: Focus = "list";
   private i = 0; // list cursor
   private slot = 0; // gear slot cursor
@@ -136,7 +143,7 @@ export class GameMenu {
   show(host: MenuHost, w: number, h: number, tab?: string): void {
     this.host = host; this.w = w; this.h = h;
     this.open = true; this.view.visible = true; this.focus = "list"; this.i = 0; this.msg = ""; this.confirm = null;
-    const at = TABS.indexOf(tab ?? ""); if (at >= 0) this.tab = at; // a hands-on tutorial opens the menu at its page
+    const at = this.tabs.indexOf(tab ?? ""); if (at >= 0) this.tab = at; // a hands-on tutorial opens the menu at its page
     else if (GODLEE) this.tab = 0; // "what do I do next?" is always one button away
     sfx.bump();
     this.draw();
@@ -162,7 +169,7 @@ export class GameMenu {
     } else if (f === "list") {
       if (up) { if (this.i === 0) this.focus = "tabs"; else this.i--; }
       else if (down) this.i = Math.min(Math.max(0, n - 1), this.i + 1);
-      else if (TABS[this.tab] === "Settings" && (left || right)) this.settingRows()[this.i]?.change(right ? 1 : -1);
+      else if (this.tabs[this.tab] === "Settings" && (left || right)) this.settingRows()[this.i]?.change(right ? 1 : -1);
       else if (left || right) this.goTab(this.tab + (right ? 1 : -1));
       else if (ok) this.choose();
       else if (back) { this.close(); return false; }
@@ -170,7 +177,7 @@ export class GameMenu {
       if (up) this.slot = (this.slot + SLOTS.length - 1) % SLOTS.length; else if (down) this.slot = (this.slot + 1) % SLOTS.length;
       else if (ok) { this.focus = "pick"; this.pick = 0; }
       else if (back) this.focus = "list";
-    } else if (f === "pick" && TABS[this.tab] === "Command") {
+    } else if (f === "pick" && this.tabs[this.tab] === "Command") {
       const m = ACTIONS.length;
       if (up) this.pick = (this.pick + m - 1) % m;
       else if (down) this.pick = (this.pick + 1) % m;
@@ -190,7 +197,7 @@ export class GameMenu {
     return this.open;
   }
 
-  private goTab(t: number): void { this.tab = (t + TABS.length) % TABS.length; if (TABS[this.tab] === "Gear") teach(this.host.game, "gear"); this.i = 0; this.focus = this.focus === "tabs" ? "tabs" : "list"; sfx.bump(); }
+  private goTab(t: number): void { this.tab = (t + this.tabs.length) % this.tabs.length; if (this.tabs[this.tab] === "Gear") teach(this.host.game, "gear"); this.i = 0; this.focus = this.focus === "tabs" ? "tabs" : "list"; sfx.bump(); }
 
   // ---- who and what ----
 
@@ -216,15 +223,16 @@ export class GameMenu {
   }
 
   private rowCount(): number {
-    switch (TABS[this.tab]) {
+    switch (this.tabs[this.tab]) {
       case "Quests": return this.questRows().length;
       case "Party": return this.members().length;
       case "Gear": return this.armed().length;
+      case "Moves": return knownMoves(this.host.game.flags).length;
       case "Items": return itemsOwned(this.host.game.flags).length;
       case "Thornwick": return 1;
       case "Command": return 1 + knownNations(this.host.game.flags).length;
       case "Guide": return this.guideTopics().length;
-      case "Cap": return CAPS.length;
+      case "Cap": return capsShown(this.host.game.flags).length;
       case "Settings": return this.settingRows().length;
       default: return this.saveRows().length;
     }
@@ -241,10 +249,14 @@ export class GameMenu {
   // ---- actions ----
 
   private choose(): void {
-    const tab = TABS[this.tab];
+    const tab = this.tabs[this.tab];
     if (tab === "Quests") { if (this.i === 0) this.close(); } // off to do it
-    else if (tab === "Party") { const m = this.members()[this.i]; if (m) { this.msg = this.host.setTravelling(m.id); this.i = Math.max(0, this.members().findIndex((x) => x.id === m.id)); } } // the list puts travellers first: stay on the friend he picked
+    else if (tab === "Party") { const m = this.members()[this.i]; if (GODLEE) { this.msg = "Lee's team is chosen at the lighthouse (the Team page of the ledger), or at an inn."; return; } if (m) { this.msg = this.host.setTravelling(m.id); this.i = Math.max(0, this.members().findIndex((x) => x.id === m.id)); } } // the list puts travellers first: stay on the friend he picked
     else if (tab === "Gear") { if (this.armed()[this.i]) { this.focus = "slots"; this.slot = 0; } }
+    else if (tab === "Moves") {
+      const f = this.host.game.flags, m = knownMoves(f)[this.i]; if (!m) return;
+      const r = pickMove(f, m, (k) => SKILLS[k].name); this.msg = r.text; if (r.ok) sfx.pickup(); else sfx.bump();
+    }
     else if (tab === "Items") {
       const id = itemsOwned(this.host.game.flags)[this.i]; if (!id) return;
       if (ITEMS[id].battle) { this.msg = "That one is for fights: choose it on someone's turn."; return; }
@@ -252,7 +264,7 @@ export class GameMenu {
       if (ITEMS[id].who === "all") this.useOn(-1); else { this.focus = "target"; this.pick = 0; }
     } else if (tab === "Guide") { const t = this.guideTopics()[this.i]; this.host.guide(t?.id); }
     else if (tab === "Cap") {
-      const c = CAPS[this.i], f = this.host.game.flags; if (!c) return;
+      const f = this.host.game.flags, c = capsShown(f)[this.i]; if (!c) return;
       if (!c.got(f)) { this.msg = `Not yet. ${capHint(c, f)}`; return; }
       f.glCap = c.id; this.msg = `Lee's halo is now his ${c.name.toLowerCase()} cap.`; sfx.pickup();
     }
@@ -370,11 +382,11 @@ export class GameMenu {
   /** God Lee: pick the cap that floats over Lee as a halo once the Light is in him. */
   private drawCaps(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const f = this.host.game.flags, worn = capWorn(f);
-    this.list(CAPS.map((c) => (c.got(f) ? { label: c.name, sub: c.id === worn.id ? "Wearing" : "Yours" } : { label: "???", sub: "Not found yet" })), b, listW, fs, "");
+    this.list(capsShown(f).map((c) => (c.got(f) ? { label: c.name, sub: c.id === worn.id ? "Wearing" : "Yours" } : { label: "???", sub: "Not found yet" })), b, listW, fs, "");
     const x = b.x + listW + 18, w = b.w - listW - 18;
     let y = b.y;
     const line = (t: string, size: number, fill: string, bold = false, gap = 6) => { y += this.text(t, x, y, size, fill, bold, w).height + gap; };
-    const c = this.focus === "tabs" ? worn : CAPS[this.i] ?? worn, got = c.got(f);
+    const c = this.focus === "tabs" ? worn : capsShown(f)[this.i] ?? worn, got = c.got(f);
     line(got ? c.name : "A cap still to find", fs + 6, "#fff4dc", true, 8);
     if (got) { // a picture of it, glowing as it does over his head (drawn once per cap)
       let tex = CAP_TEX.get(c.id);
@@ -516,7 +528,7 @@ export class GameMenu {
     "Screen size": "How big everything is drawn. Auto makes it bigger on a TV (Edge on Xbox). Pick bigger if the words are hard to read from the sofa.",
     "Full screen": "Fills the whole screen, with no browser bar. Esc comes back out.",
     "Tilt to walk": "Phones and tablets: tilt the screen to walk, further to run. Off, or where tilt can't be read, drag on the left half of the screen instead.",
-    Controller: GODLEE ? "Left stick or D-pad: walk, and move through lists.\nA: talk, choose, and time your hits.\nB: back. While walking, B opens this menu.\nX: Charlee sniffs about.  Y: party.  LB: notebook.  RT: run.\nIn a fight, LB: auto battle.  LT: auto timing.\n\nOn Xbox, hold the Menu button and choose 'Use game controls' first." : "Xbox or other pad: left stick or D-pad walk and move through lists. A talk / choose / timed hits, B back (on the open world B opens this menu), X sing, Y company, LB notes (auto battle in a fight), RB ledger, LT auto timing, RT hold to run, left stick click run on/off, Menu opens this menu. The right stick moves a pointer; A then clicks where it points. On Xbox: hold the Menu button and choose 'Use game controls' first.",
+    Controller: GODLEE ? "Left stick or D-pad: walk, and move through lists.\nA: talk, choose, and time your hits.\nB: back. While walking, B opens this menu.\nX: Charlee sniffs about.  Y: party.  LB: notebook.  RT: run.\nIn a fight, LB stops auto battle and LT stops auto timing (Settings starts them).\n\nOn Xbox, hold the Menu button and choose 'Use game controls' first." : "Xbox or other pad: left stick or D-pad walk and move through lists. A talk / choose / timed hits, B back (on the open world B opens this menu), X sing, Y company, LB notes (auto battle in a fight), RB ledger, LT auto timing, RT hold to run, left stick click run on/off, Menu opens this menu. The right stick moves a pointer; A then clicks where it points. On Xbox: hold the Menu button and choose 'Use game controls' first.",
   };
 
   private saveRows(): { label: string; sub: string; act: () => void }[] {
@@ -577,17 +589,17 @@ export class GameMenu {
     const dim = new Graphics().rect(0, 0, w, h).fill({ color: 0x000000, alpha: 0.6 }); dim.eventMode = "static"; this.view.addChild(dim);
     this.view.addChild(new Graphics().roundRect(x0, y0, W, H, 10).fill({ color: INK, alpha: 0.97 }).roundRect(x0, y0, W, H, 10).stroke({ color: GOLD, width: 2 }));
     // tabs: one row, or two rows of four on a narrow screen so each stays big enough to read and tap
-    const perRow = W < 560 ? 4 : TABS.length, tw = (W - 24) / perRow, tabH = touch ? 38 : 34, rowsH = Math.ceil(TABS.length / perRow) * (tabH + 6) - 6;
-    TABS.forEach((t, i) => {
+    const perRow = W < 560 ? 4 : this.tabs.length, tw = (W - 24) / perRow, tabH = touch ? 38 : 34, rowsH = Math.ceil(this.tabs.length / perRow) * (tabH + 6) - 6;
+    this.tabs.forEach((t, i) => {
       const tx = x0 + 12 + (i % perRow) * tw, ty = y0 + 10 + Math.floor(i / perRow) * (tabH + 6), on = i === this.tab;
-      if (perRow < TABS.length && !on) this.view.addChild(new Graphics().roundRect(tx, ty, tw - 6, tabH, 5).fill({ color: 0x221a12, alpha: 0.95 }).roundRect(tx, ty, tw - 6, tabH, 5).stroke({ color: 0x4a3c28, width: 1 }));
+      if (perRow < this.tabs.length && !on) this.view.addChild(new Graphics().roundRect(tx, ty, tw - 6, tabH, 5).fill({ color: 0x221a12, alpha: 0.95 }).roundRect(tx, ty, tw - 6, tabH, 5).stroke({ color: 0x4a3c28, width: 1 }));
       this.hit(tx, ty, tw - 6, tabH, () => { this.tab = i; this.i = 0; this.focus = "list"; }, on, on && this.focus === "tabs" ? 0x5a4422 : SEL);
-      const label = new Text({ text: GODLEE && t === "Thornwick" ? "Lighthouse" : t, style: serif(small ? (perRow < TABS.length ? 14 : W < 420 ? 11 : 13) : 17, on ? "#fff4dc" : "#a89a80", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + tabH / 2; this.view.addChild(label);
+      const label = new Text({ text: GODLEE && t === "Thornwick" ? "Lighthouse" : t, style: serif(small ? (perRow < this.tabs.length ? 14 : W < 420 ? 11 : 13) : 17, on ? "#fff4dc" : "#a89a80", on) }); label.anchor.set(0.5, 0.5); label.x = tx + (tw - 6) / 2; label.y = ty + tabH / 2; this.view.addChild(label);
     });
     const short = h < 520, footH = touch ? (short ? 46 : 74) : far ? 62 : 46;
     let body = { x: x0 + 14, y: y0 + 22 + rowsH, w: W - 28, h: H - 22 - rowsH - footH };
     let listW = Math.round(small ? Math.min(150, body.w * 0.4) : Math.min(far ? 330 : 250, body.w * 0.32));
-    const page = TABS[this.tab];
+    const page = this.tabs[this.tab];
     if (page !== this.lastPage || this.i !== this.lastI) { this.lastPage = page; this.lastI = this.i; if (page !== "Settings" && page !== "Save") this.scroller.reset(); }
     // narrow and upright: the list in a band on top, the page under it across the whole width
     this.band = null;
@@ -604,6 +616,7 @@ export class GameMenu {
       case "Quests": this.drawQuests(body, listW, fs); break;
       case "Party": this.drawParty(body, listW, fs); break;
       case "Gear": this.drawGear(body, listW, fs); break;
+      case "Moves": this.drawMoves(body, listW, fs); break;
       case "Items": this.drawItems(body, listW, fs); break;
       case "Thornwick": this.drawThornwick(body, listW, fs); break;
       case "Command": this.drawCommand(body, listW, fs); break;
@@ -720,7 +733,7 @@ export class GameMenu {
   private drawParty(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
     const ms = this.members(), hl = this.host.health();
     this.list(ms.map((m) => ({ label: m.name, sub: `${m.kith && GODLEE ? `${glKindOf(m.id, this.host.game.kith[m.id].species).replace(/^./, (c) => c.toUpperCase())} · ` : m.kith ? `Kith${kithRank(this.host.game.flags, m.id) ? ` · ${rankName(kithRank(this.host.game.flags, m.id))}` : ""} · ` : ""}Level ${m.kith ? this.host.game.kith[m.id].level : this.host.game.progress(m.id).level}${GODLEE && m.kith && m.id !== "ash" ? ((o) => (o ? ` · with ${o === "rhea" ? "Lee" : RECRUIT[o]?.short ?? this.host.names[o] ?? o}` : " · at the kennel"))(ownerOf(this.host.game.flags, m.id)) : m.party ? " · in the party" : GODLEE ? " · resting" : " · at camp"}` })), b, listW, fs, "Nobody yet.");
-    if (this.focus !== "tabs" && !this.msg) this.msg = (GODLEE ? say("Enter on a friend: they travel with Lee, or rest. Enter on a critter: equip it to Lee or a friend.", "Tap a friend again: they travel with Lee, or rest. Tap a critter again: equip it to Lee or a friend.") : say("Enter on someone: take them along, or leave them at camp.", "Tap someone again: take them along, or leave them at camp."));
+    if (this.focus !== "tabs" && !this.msg) this.msg = (GODLEE ? "Lee's team is chosen at the lighthouse (the Team page of the ledger), or at an inn." : say("Enter on someone: take them along, or leave them at camp.", "Tap someone again: take them along, or leave them at camp."));
     const m = ms[this.i]; if (!m) return;
     const g = this.host.game, x = b.x + listW + 18, w = b.w - listW - 18, narrow = w < 380;
     const size = narrow ? Math.min(90, w) : Math.min(110, Math.round(b.h * 0.26));
@@ -734,7 +747,7 @@ export class GameMenu {
     if (m.kith) {
       const k = g.kith[m.id];
       line(`${GODLEE ? glKindOf(m.id, k.species).replace(/^./, (c) => c.toUpperCase()) : SPECIES[k.species]?.name ?? k.species} · level ${k.level} · ${k.temperament}${GODLEE && kithRank(g.flags, m.id) ? ` · League rank: ${rankName(kithRank(g.flags, m.id))}` : ""}`, fs, "#d8ccb4");
-      const bond = this.text(GODLEE ? `Bond ${Math.round(k.bond)} / 100${k.bond >= 80 ? ": twins are likelier" : " (80: twins are likelier)"}` : `Bond ${Math.round(k.bond)} / 100`, tx, y, fs, "#d8ccb4"), bx = Math.max(fs * 8, bond.width + 10); if (tw - bx >= 30) this.bar(tx + bx, y + 5, Math.min(140, tw - bx), k.bond / 100, 0xe0905a); y += fs + 8;
+      const bond = this.text(GODLEE ? `Bond ${Math.round(k.bond)} / 100${m.id === "ash" ? "" : k.bond >= 80 ? ": twins are likelier" : " (80: twins are likelier)"}` : `Bond ${Math.round(k.bond)} / 100`, tx, y, fs, "#d8ccb4"), bx = Math.max(fs * 8, bond.width + 10); if (tw - bx >= 30) this.bar(tx + bx, y + 5, Math.min(140, tw - bx), k.bond / 100, 0xe0905a); y += fs + 8;
       if (GODLEE && m.id === "ash") { const most = 30 + 2 * Math.max(0, g.progress("rhea").level - 1); line(`Health ${Math.round(most * life)} / ${most}${life < 1 ? "  (sleep in a bed, or use an item)" : ""}`, fs - 1, life < 1 ? "#e8b8a0" : "#b8d0a0"); } else
       if (GODLEE) { const fl = critterFightLevel(g.flags, k.level, g.progress("rhea").level), at = { ...k, level: Math.max(k.level, fl) }, most = 26 + 2 * fl + 2 * raisedGrit(at);
         if (fl > k.level) line(`Fights at level ${fl} beside Lee: it keeps up with him (a bigger kennel helps), but never passes him.`, fs - 2, "#a8c0d8");
@@ -757,7 +770,7 @@ export class GameMenu {
       const r = RECRUIT[m.id], lv = g.progress(m.id).level, most = Math.max((r.row === "front" ? 30 : 22) + 2 * lv, battle.maxHp(this.attrsOf(m), lv));
       line(`${r.role} · level ${lv} · ${r.row === "front" ? "fights at the front" : "fights from the back"}`, fs, "#d8ccb4");
       line(`Health ${Math.round(most * life)} / ${most}`, fs, life < 1 ? "#e8b8a0" : "#b8d0a0");
-      line(m.travelling ? "Travelling with Lee: fights beside him in every fight." : `At the lighthouse${g.flags[`base.job.${m.id}`] ? `, ${JOB_NAMES[String(g.flags[`base.job.${m.id}`])]?.toLowerCase() ?? "working"}` : ""}. Choose them to bring them along.`, fs - 1, m.travelling ? "#e0c070" : "#bfae8e");
+      line(m.travelling ? "Travelling with Lee: fights beside him in every fight." : `At the lighthouse${g.flags[`base.job.${m.id}`] ? `, ${JOB_NAMES[String(g.flags[`base.job.${m.id}`])]?.toLowerCase() ?? "working"}` : ""}. Bring them along from the lighthouse, or from an inn.`, fs - 1, m.travelling ? "#e0c070" : "#bfae8e");
       y += 6; line("Moves:", fs, "#e0c070", true);
       for (const k of r.skills) { const sk = (SKILLS as Record<string, { name: string; note: string }>)[k]; if (sk) line(`${sk.name}: ${sk.note}`, fs - 1, "#d8ccb4"); }
       this.drawAttrs(this.attrsOf(m), x, y + 8, w, fs, false); // their own strengths: each recruit is different
@@ -806,6 +819,18 @@ export class GameMenu {
       if (y + 7 * (fs + 9) < b.y + b.h) this.drawAttrs(a1, x, y + 10, w, fs - 1, false, a0);
     } else if (this.focus === "slots") this.text(say("Up/Down: pick a slot. Enter: open it.", "Tap a slot to change what's fitted."), x, y + 4, fs - 2, "#9a8e78");
     else this.text(GODLEE ? say("Enter: change what's fitted.", "Tap a slot to change its part.") : say("Enter to change fittings.", "Tap a slot to change its fitting."), x, y + 4, fs - 2, "#9a8e78");
+  }
+
+  /** God Lee: which four moves Lee takes into a fight, and what each one goes with. */
+  private drawMoves(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {
+    const f = this.host.game.flags, known = knownMoves(f), mine = takenMoves(f);
+    this.list(known.map((k) => ({ label: `${mine.includes(k) ? "\u2714 " : ""}${SKILLS[k].name}`, sub: mine.includes(k) ? "In his four" : "Left behind" })), b, listW, fs, "");
+    const x = b.x + listW + 18, w = b.w - listW - 18, k = known[this.i] ?? known[0]; let y = b.y;
+    const line = (t: string, size: number, fill: string, bold = false, gap = 6) => { y += this.text(t, x, y, size, fill, bold, w).height + gap; };
+    line(`In a fight: ${mine.map((m) => SKILLS[m].name).join(", ")}  (${mine.length} of ${MOVES_MOST})`, fs, "#e0c070", true, 14);
+    line(SKILLS[k].name, fs + 6, "#fff4dc", true, 4); line(SKILLS[k].note, fs, "#e8dcc0", false, 14);
+    line("Tricks mix: soak a foe and then zap it, for one. Pick moves that go together. Team moves, Light and things from the pack are always there as well.", fs - 1, "#a89a80");
+    if (this.focus !== "tabs" && !this.msg) this.msg = mine.includes(k) ? say(`${keyFor("confirm")} leaves it behind.`, "Tap it again to leave it behind.") : say(`${keyFor("confirm")} takes it along.`, "Tap it again to take it along.");
   }
 
   private drawItems(b: { x: number; y: number; w: number; h: number }, listW: number, fs: number): void {

@@ -36,7 +36,7 @@ function tintedImage(key: string, coat: string): CanvasImageSource {
   const id = key + coat;
   if (tinted[id]) return tinted[id];
   const img = painted[key].img, cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height;
-  const g = cv.getContext("2d")!;
+  const g = cv.getContext("2d", { willReadFrequently: true })!;
   g.drawImage(img, 0, 0);
   g.globalCompositeOperation = "color"; g.globalAlpha = 0.75; g.fillStyle = coat; g.fillRect(0, 0, cv.width, cv.height);
   g.globalCompositeOperation = "destination-in"; g.globalAlpha = 1; g.drawImage(img, 0, 0);

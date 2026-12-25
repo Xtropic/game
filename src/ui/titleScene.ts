@@ -37,6 +37,7 @@ export class TitleScene implements Scene {
   private picking: (() => void) | null = null;
   private pick = 1;
   private t = 0;
+  private well = new Sprite();
   private W = 1280; private H = 720;
   private options: { label: string; act: () => void }[];
 
@@ -49,13 +50,13 @@ export class TitleScene implements Scene {
 
   enter(game: Game): void {
     this.game = game;
-    this.view.addChild(this.back, this.bg, this.shade, this.grad, this.lee, this.dog, this.title, this.logo, this.sub, this.hint);
+    this.view.addChild(this.back, this.bg, this.well, this.shade, this.grad, this.lee, this.dog, this.title, this.logo, this.sub, this.hint);
     for (let k = 0; k < 3; k++) { const t = new Text({ text: "", style: { fontFamily: "Georgia, serif", fontWeight: "bold", fontSize: 40, fill: "#fff4dc", stroke: { color: "#2a1400", width: 6 } } }); t.eventMode = "static"; t.cursor = "pointer"; t.on("pointertap", () => this.tap(k)); this.items.push(t); this.view.addChild(t); }
     this.hint.eventMode = "static"; this.hint.on("pointertap", () => { if (this.picking && !this.gone) { this.picking = null; sfx.bump(); this.draw(); } });
     const load = (url: string, s: Sprite) => Assets.load<Texture>(url).then((tx) => { s.texture = tx; this.layout(); }).catch(() => { /* art is optional */ });
     this.title.visible = false;
     void load("painted/title.webp", this.logo).then(() => { this.title.visible = this.logo.texture.width <= 1; });
-    void load("painted/puddlebrook/ground.webp", this.bg);
+    void load("painted/puddlebrook/ground.webp", this.bg); void load("painted/puddlebrook/well.webp", this.well);
     void load("battle/godlee.webp", this.lee);
     void load("battle/ash.webp", this.dog);
     this.layout();
@@ -100,7 +101,10 @@ export class TitleScene implements Scene {
   private layout(): void {
     const { W, H } = this;
     const bt = this.bg.texture;
-    if (bt && bt.width > 1) { const s = Math.max(W / bt.width, H / bt.height) * 1.08; this.bg.scale.set(s); this.bg.x = (W - bt.width * s) / 2; this.bg.y = (H - bt.height * s) / 2; }
+    if (bt && bt.width > 1) { const s = Math.max(W / bt.width, H / bt.height) * 1.08; this.bg.scale.set(s); this.bg.x = (W - bt.width * s) / 2; this.bg.y = (H - bt.height * s) / 2;
+      // the old well is a painting of its own, in the middle of the square (painted/index.json: at 596, 428 of 1152 x 768, 76 wide)
+      const wt = this.well.texture, u = (bt.width * s) / 1152; this.well.visible = wt.width > 1;
+      if (this.well.visible) { this.well.scale.set((76 * u) / wt.width); this.well.position.set(this.bg.x + (596 - 38) * u, this.bg.y + 428 * u - this.well.height); } }
     const fit = (sp: Sprite, h: number, x: number) => { const tx = sp.texture; if (!tx || tx.width <= 1) return; const s = h / tx.height; sp.scale.set(s); sp.x = x - (tx.width * s) / 2; sp.y = H - tx.height * s - H * 0.02; };
     fit(this.lee, H * 0.8, W * 0.76);
     fit(this.dog, H * 0.36, W * 0.56);
@@ -153,7 +157,7 @@ export class TitleScene implements Scene {
       ? `How hard should the fights be?${"\n".repeat(12)}You can change this any time:\nMenu > Settings > Difficulty.\n${device.taps ? "Tap here to go back." : `${ok}: choose     ${back}: go back`}`
       : this.confirming
       ? `Start a brand new game?\n${this.losing()}${device.taps ? "" : `\n\n${ok}: yes, start again     ${back}: no, go back`}`
-      : `${ok} to choose${this.game.saves.kept ? "" : "\n\nWarning: this browser won't keep saved games. Progress will be lost when it closes."}`;
+      : `${device.tv && this.options.length > 1 ? "" : `${ok} to choose`}${this.game.saves.kept ? "" : "\n\nWarning: this browser won't keep saved games. Progress will be lost when it closes."}`;
     this.hint.style.wordWrap = true; this.hint.style.wordWrapWidth = (W * 0.88) / s;
     this.hint.scale.set(s);
     if (this.picking) { const b = this.hint.getLocalBounds(); this.hint.hitArea = new Rectangle(b.x, b.y + b.height - 90, 520, 100); } // only the words under the levels go back

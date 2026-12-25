@@ -16,6 +16,7 @@ describe("voice lines", () => {
     expect(lineHash("rhea", "Hello")).toBe(lineHash("rhea", "  “Hello”  "));
     expect(lineHash("rhea", "Hello")).not.toBe(lineHash("finch", "Hello"));
     expect(lineHash("rhea", "Hello")).toMatch(/^[0-9a-f]{8}$/);
+    expect(lineHash("mum", "Night, Lochlann.")).toBe(lineHash("mum", "Night, Loughlan.")); // the recordings keep the old spelling
   });
 
   it("only plot-point lines are voiced, and every one of them is recorded (run tools/voice if this fails)", () => {

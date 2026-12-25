@@ -30,7 +30,7 @@ try {
   await page.goto(url); await page.evaluate(() => localStorage.clear()); await page.reload();
   await page.waitForFunction(() => window.__lull?.explore);
   const flags = () => page.evaluate(() => ({ ...window.__lull.game.flags, coin: window.__lull.game.coin }));
-  const settle = async () => { for (let i = 0; i < 60; i++) { const d = await page.evaluate(() => window.__lull.explore()); if (!d.dialog && !d.joining && !d.busy && !d.fading && i > 2) break; await page.waitForTimeout(150); await page.keyboard.press("Enter"); } };
+  const settle = async () => { for (let i = 0; i < 60; i++) { const d = await page.evaluate(() => window.__lull.explore()); if (!d.dialog && !d.joining && !d.busy && !d.fading && i > 2) break; await page.waitForTimeout(150); if (await page.evaluate(() => window.__lull.scene().base.open)) { await page.keyboard.press("Escape"); continue; } /* Nan's lesson opened it: only look */ await page.keyboard.press("Enter"); } };
   const shot = (n) => page.screenshot({ path: `test-results/lighthouse-${n}.png` });
   const stage = async (st) => { await page.evaluate((st) => { const l = window.__lull; l.game.flags.stage = st; l.game.scenes.top.changed(); }, st); await page.waitForTimeout(250); await settle(); };
 
@@ -39,9 +39,9 @@ try {
     const l = window.__lull, g = l.game;
     Object.assign(g.flags, { stage: "g51", glLight: 2, "chair.nan": true, "chair.brakk": true, "chair.snooze": true, "chair.mayor": true, "chair.marisol": true, glNeedle: true, "recruited.founder": true, "hq.garden1": true });
     g.coin = 400; g.giveXp("rhea", 4000);
-    l.goto("gl-lighthouse", 10, 7); g.scenes.top.changed();
+    l.goto("gl-lighthouse", 11, 6); g.scenes.top.changed();
   });
-  await page.waitForTimeout(400); await settle();
+  await page.waitForTimeout(400); await settle(); await page.waitForTimeout(1500); await settle(); // Nan calls him over for her lesson
   let f = await flags();
   if (!f["base.open"]) fail("the lighthouse did not open with Nan's chair");
   if (f["base.lv.garden"] !== 1) fail(`an old save's herb garden was not carried over (base.lv.garden = ${f["base.lv.garden"]})`); else ok("old save: herb garden carried over");
@@ -49,14 +49,16 @@ try {
   await shot("1-headland");
 
   // the real way in: face Nan's ledger and press A
-  await page.evaluate(() => { const p = window.__lull.game.scenes.top.player; p.facing = "up"; });
+  await page.evaluate(() => { const p = window.__lull.game.scenes.top.player; p.facing = "left"; }); // Nan stands just below her ledger, so he comes at it from the side
   await page.keyboard.press("Enter"); await page.waitForTimeout(300);
-  for (let i = 0; i < 12; i++) { const d = await page.evaluate(() => window.__lull.explore()); if (!d.dialog) break; await page.keyboard.press("Enter"); await page.waitForTimeout(250); }
+  for (let i = 0; i < 40; i++) { if (await page.evaluate(() => window.__lull.game.scenes.top.base?.open)) break; // Nan's lesson comes first the first time
+    await page.keyboard.press("Enter"); await page.waitForTimeout(250); }
   await page.waitForTimeout(400);
   if (!(await page.evaluate(() => window.__lull.game.scenes.top.base.open))) fail("Nan's ledger did not open the ledger panel"); else ok("Nan's ledger opens the panel");
   await shot("2-buildings");
 
   // build the kennel (60 coin, 1 recruit): fourth row
+  await page.evaluate(() => { const g = window.__lull.game; delete g.flags["base.build"]; delete g.flags["base.work"]; g.coin = 400; }); // a press hurried through the lesson may have started something
   const coin0 = (await flags()).coin;
   for (let i = 0; i < 3; i++) { await page.keyboard.press("ArrowDown"); await page.waitForTimeout(60); }
   await shot("3-kennel");
@@ -68,7 +70,7 @@ try {
   // jobs page: everyone at home, each with a job
   await page.keyboard.press("ArrowRight"); await page.waitForTimeout(150);
   await shot("5-jobs");
-  await page.keyboard.press("Escape"); await page.waitForTimeout(200);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(200); await settle();
 
   // days pass as the story moves on
   await page.evaluate(() => window.__lull.goto("gl-lighthouse", 14, 12)); await page.waitForTimeout(300); // step away from the ledger: Enter must not reopen it

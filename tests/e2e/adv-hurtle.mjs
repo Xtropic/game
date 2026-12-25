@@ -8,7 +8,7 @@ const ride = async (a, cart, answer) => { await a.use(cart); await a.choose(answ
 const parts = [
   async (a) => { // the Halt: the wrong way first, then the right one
     await a.through(8, 0, HA); await a.shot("01-halt"); await a.use("winnie-halt"); await a.shot("02-winnie"); await a.choose("We'll stop that cart"); await a.has("Winnie has asked", q(1));
-    await ride(a, "cart-0", "Off we go!"); await a.has("flump, into the hay", f("hayed")); await a.shot("03-hay"); await a.use("find-haycap"); await a.has("a cap for Loughlan", "hat.stationcap");
+    await ride(a, "cart-0", "Off we go!"); await a.has("flump, into the hay", f("hayed")); await a.shot("03-hay"); await a.use("find-haycap"); await a.has("a cap for Lochlann", "hat.stationcap");
     await a.use("bell"); await a.use("lever"); await ride(a, "cart-0", "Off we go!"); await a.has("up the hill", f("rode")); await a.shot("04-minemouth"); await a.use("find-ledgecoins"); await a.through(31, 3, LA);
   },
   async (a) => { // the Red Canyon: two sets of points, moths, a jump
@@ -16,7 +16,7 @@ const parts = [
     await ride(a, "lcart-0", "Off we go!"); await a.fight("gl-adv-hurtle-moths"); await a.has("the moths are back in bed", f("moths")); await a.shot("06-lampstore");
     await a.page.reload(); await a.page.waitForFunction(() => window.__lull?.explore); await a.wait(1500); await a.read(); await a.ready(); if (!(await a.actor("lcart-1"))) a.fail("a saved game opens with the cart gone: Lee is stranded"); else console.log("ok: saved, closed, opened again, and the cart is still there");
     await ride(a, "lcart-1", "Climb in"); await a.use("lever1");
-    await ride(a, "lcart-0", "Off we go!"); await a.shot("07-stables"); await a.use("find-helmet"); await a.has("a helmet for Loughlan", "hat.lamphelmet"); await ride(a, "lcart-2", "Climb in"); await a.use("lever1");
+    await ride(a, "lcart-0", "Off we go!"); await a.shot("07-stables"); await a.use("find-helmet"); await a.has("a helmet for Lochlann", "hat.lamphelmet"); await ride(a, "lcart-2", "Climb in"); await a.use("lever1");
     await ride(a, "lcart-0", "Off we go!"); await a.use("lever2"); await ride(a, "lcart-1", "Climb in"); await a.use("lever1");
     await a.use("lcart-0"); await a.choosing?.(); const jump = a.page.waitForFunction(() => { const r = window.__lull.scene().rail; return r && r.jump && r.at > r.len[r.jump[0]] + 25; }, null, { timeout: 60000, polling: 30 }).then(() => a.page.screenshot({ path: "test-results/adventure-hurtle-08-jump.jpg", type: "jpeg", quality: 84 })).catch(() => a.fail("no jump over the river"));
     await a.choose("Off we go!"); await jump; await a.read(); await a.use("arch"); await a.shot("09-arch"); await a.through(39, 0, GR);

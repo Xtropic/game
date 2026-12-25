@@ -279,7 +279,7 @@ class City:
             elif isinstance(g, int): out.append({"pay": -g, "then": []}); got.append(f"{g} coin")
             elif g.startswith("hat."): out.append(C.G["sett"](**{g: True})); got.append("a hat, " + next(h["name"] for h in C.hats if "hat." + h["id"] == g))
             else: out.append({"add": {f"have.{g}": 1}}); got.append(C.itemname(g))
-        return out + [C.G["toast"]("Found: " + " and ".join(got))]
+        return out + ([C.G["toast"]("Found: " + " and ".join(got))] if got else [])
     def itemname(C, g):
         items = json.load(open(os.path.join(DATA, "gear", "items.json")))["items"]; f = json.load(open(os.path.join(DATA, "gear", "weapons.json")))["fittings"]
         return (items.get(g) or f[g])["name"]
@@ -340,7 +340,7 @@ class City:
             if "ask" not in st: return then
             question, right, wrong, yes_, no_ = st["ask"]; os_ = [opt(right, C.lines(who, yes_) + then)] + [opt(w, C.lines(who, no_)) for w in wrong]; r = (len(right) + len(id)) % len(os_)
             return [choose(question, *(os_[r:] + os_[:r]))]
-        joins = [G["say"](recruit, join), sett(**{f"met.{recruit}": True}), toast(f"{gname} joins the lighthouse! Menu > Party: choose who travels with Lee.")] if recruit else []
+        joins = [G["say"](recruit, join), sett(**{f"met.{recruit}": True}), toast(f"{gname} joins the lighthouse! Choose your team there, or at an inn.")] if recruit else []
         finish = C.lines(cid, done) + [sett(**{q("end"): True})] + C.gives(reward) + ([iff({"flag": "chair.nan"}, joins, C.lines(cid, join_later))] if recruit else [])
         for k, st in enumerate(steps, 1):
             parts = st.get("parts", [st]); last = k == len(steps); nxt = f"Go back to {gname}." if last else steps[k]["todo"]

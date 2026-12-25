@@ -109,7 +109,7 @@ def add(G):
             say(LEE, "I followed the tunnel. That's what tunnels are for."),
             n("Lee unscrews a jar of acacia gum he bought in the market. Desert traders have used it as glue for thousands of years."),
             say(LEE, "Glue blob. Glue one of them, then knock it into the air. It'll come down stuck fast."),
-            toast("New gadget: Glue blob (Gadgets). Glue a foe, then launch it with a Gadget uppercut!"),
+            sett(**{"knows.gl.glue": True}), toast("New gadget: Glue blob. Glue a foe, then launch it with a Gadget uppercut! Menu > Moves takes it into a fight."),
             {"battle": "gl-qanat", "win": [run("qanatWon")]},
         ]),
     ]
@@ -391,9 +391,9 @@ def add(G):
         {"map": SM, "tile": "well", "do": [iff({"flag": "glQanat"}, [n("The well brims with cold qanat water.")], [n("The well is dry, all the way down.")])]},
         {"map": SM, "tile": "stonewall", "do": [n("A wind tower. Slits at the top catch the breeze and send it down into the house.")]},
         {"map": SM, "tile": "stall", "do": [n("Carpets in red, indigo and gold, every one hand-knotted.")]},
-        {"map": SM, "tile": "crate", "do": [iff({"not": "hat.sunmarch"}, [n("Among the bales: a camel driver's wool cap. Loughlan would want it. Into the bag it goes."), sett(**{"hat.sunmarch": True})], [n("Bales of wool and salt.")])]},
+        {"map": SM, "tile": "crate", "do": [iff({"not": "hat.sunmarch"}, [n("Among the bales: a camel driver's wool cap. Lochlann would want it. Into the bag it goes."), sett(**{"hat.sunmarch": True})], [n("Bales of wool and salt.")])]},
         {"map": FM, "tile": "tent", "do": [run("gerDoors")]},
-        {"map": FM, "tile": "stonewall", "do": [iff({"not": "hat.frostmoor"}, [n("A log storehouse on legs, out of reach of hungry animals. A fur-lined hat hangs by the steps. Loughlan, again. Into the bag."), sett(**{"hat.frostmoor": True})], [n("A log storehouse on legs.")])]},
+        {"map": FM, "tile": "stonewall", "do": [iff({"not": "hat.frostmoor"}, [n("A log storehouse on legs, out of reach of hungry animals. A fur-lined hat hangs by the steps. Lochlann, again. Into the bag."), sett(**{"hat.frostmoor": True})], [n("A log storehouse on legs.")])]},
         {"map": FM, "tile": "water", "do": [n("The lake is frozen solid. Under the ice, something silver flicks past.")]},
         {"map": QN, "tile": "water", "do": [iff({"flag": "glQanat"}, [n("Cold water chuckles down the channel to town.")], [n("A dry stone channel.")])]},
     ])

@@ -17,6 +17,8 @@ export interface Cap {
   hint?: string;
   /** The stage number the story must reach before the hint shows, so a new player isn't told what is coming. */
   from?: number;
+  /** Something else that must be so before the hint shows: a game or a realm he has found. */
+  after?: string;
   /** Earned when this is true of the save's flags. */
   got: (f: Record<string, unknown>) => boolean;
 }
@@ -33,25 +35,27 @@ export const CAPS: Cap[] = [
   // later in the game (shown as hints until earned)
   { id: "cloud", name: "Cloudspire sky", body: "#6aa8e0", lite: "#a8d4f8", dark: "#3a6a9a", pattern: "plain", mark: "#ffffff", how: "Win a sky-boat race on Cloudspire.", from: 24, got: has("glCapCloud") },
   { id: "clash", name: "Grand Clash stripe", body: "#2a3a8a", lite: "#4a5ab0", dark: "#18204a", pattern: "stripe", mark: "#f2c440", how: "Reach the final of the Grand Clash.", from: 27, got: has("glCapClash") },
-  { id: "ducky", name: "Ducky yellow", body: "#f2c42a", lite: "#ffe070", dark: "#b88a10", pattern: "dots", mark: "#ff8a2a", how: "Reach Master rank in the Isopod Derby.", got: has("glCapDucky") },
+  { id: "ducky", name: "Ducky yellow", body: "#f2c42a", lite: "#ffe070", dark: "#b88a10", pattern: "dots", mark: "#ff8a2a", how: "Reach Master rank in the Isopod Derby.", after: "found.derby", got: has("glCapDucky") },
   { id: "brass", name: "Clanghammer brass", body: "#b8863a", lite: "#e0b060", dark: "#6a4a1a", pattern: "check", mark: "#4a3010", how: "Restart Clanghammer's great engine.", from: 34, got: has("glCapBrass") },
   { id: "sailor", name: "Tidewhistle sailor", body: "#1e2e5a", lite: "#3a4e8a", dark: "#101830", pattern: "stripe", mark: "#ffffff", how: "Keep Tidewhistle's shell afloat.", from: 41, got: has("glCapSailor") },
   { id: "lava", name: "Emberglen lava", body: "#3a1a14", lite: "#5a2a1a", dark: "#1a0a08", pattern: "crust", mark: "#ff6a20", how: "End the Emberglen feud.", from: 51, got: has("glCapLava") },
   { id: "yak", name: "Frostmoor yak wool", body: "#e8e0d0", lite: "#fffaf0", dark: "#a89c88", pattern: "tweed", mark: "#8a7c68", how: "Find Frostmoor's lost sled-hounds.", from: 64, got: has("glCapYak") },
   { id: "dune", name: "Sunmarch dune", body: "#d8a860", lite: "#f0cc88", dark: "#9a7038", pattern: "stripe", mark: "#a86a2a", how: "Cross the Sunmarch desert with the caravan.", from: 60, got: has("glCapDune") },
-  { id: "skyreef", name: "Skyreef fog", body: "#eef2f6", lite: "#ffffff", dark: "#9ab4cc", pattern: "stripe", mark: "#6aa8e0", how: "Help a ropewalker, high above the fog.", from: 30, got: has("glCapSkyreef") },
-  { id: "owl", name: "Library owl", body: "#1e4a4a", lite: "#3a6e6a", dark: "#0e2a2a", pattern: "plain", mark: "#c8a040", how: "Find a library nobody has read in for a very long time.", from: 30, got: has("glCapSunken") },
+  { id: "skyreef", name: "Skyreef fog", body: "#eef2f6", lite: "#ffffff", dark: "#9ab4cc", pattern: "stripe", mark: "#6aa8e0", how: "Help a ropewalker, high above the fog.", after: "realm.skyreef", from: 30, got: has("glCapSkyreef") },
+  { id: "owl", name: "Library owl", body: "#1e4a4a", lite: "#3a6e6a", dark: "#0e2a2a", pattern: "plain", mark: "#c8a040", how: "Find a library nobody has read in for a very long time.", after: "realm.sunken", from: 30, got: has("glCapSunken") },
   { id: "island", name: "Island Maker", body: "#2e6a2a", lite: "#7ab04a", dark: "#0e2e5a", pattern: "dots", mark: "#d8b878", how: "Make an island with rivers, forest and more.", from: 30, got: has("glCapIsland") },
-  { id: "hmm", name: "Pottle's Hmm", body: "#5a5a4a", lite: "#7a7a68", dark: "#34342a", pattern: "plain", mark: "#2a8a4a", how: "Reach Master rank in Mr Pottle Says.", from: 30, got: has("glCapHmm") },
-  { id: "why", name: "Why? Why? Why?", body: "#c83a2a", lite: "#e8604a", dark: "#7a2018", pattern: "dots", mark: "#f08a3a", how: "Reach Master rank in Jude's Why Chain.", from: 30, got: has("glCapWhy") },
-  { id: "prism", name: "Prism", body: "#3a4aa8", lite: "#6a7ad8", dark: "#1a2460", pattern: "stripe", mark: "#ffe070", how: "Reach Master rank in Light Bender.", from: 30, got: has("glCapPrism") },
-  { id: "shadow", name: "Cave shadow", body: "#2a2420", lite: "#4a4038", dark: "#140f0c", pattern: "crust", mark: "#d8b878", how: "Reach Master rank in Shadow Cave.", from: 30, got: has("glCapShadow") },
-  { id: "starmap", name: "Star map", body: "#141a3a", lite: "#2a3466", dark: "#0a0e20", pattern: "stars", mark: "#ffffff", how: "Fill every page of Lee's field notes.", got: has("glCapStarmap") },
-  { id: "professor", name: "Professor Lee", body: "#5a2a6a", lite: "#8a4a9a", dark: "#2a1234", pattern: "check", mark: "#f2c440", how: "Reach Master rank in every minigame.", got: has("glCapProf") },
+  { id: "hmm", name: "Pottle's Hmm", body: "#5a5a4a", lite: "#7a7a68", dark: "#34342a", pattern: "plain", mark: "#2a8a4a", how: "Reach Master rank in Mr Pottle Says.", after: "found.pottle", from: 30, got: has("glCapHmm") },
+  { id: "why", name: "Why? Why? Why?", body: "#c83a2a", lite: "#e8604a", dark: "#7a2018", pattern: "dots", mark: "#f08a3a", how: "Reach Master rank in Jude's Why Chain.", after: "found.why", from: 30, got: has("glCapWhy") },
+  { id: "prism", name: "Prism", body: "#3a4aa8", lite: "#6a7ad8", dark: "#1a2460", pattern: "stripe", mark: "#ffe070", how: "Reach Master rank in Light Bender.", after: "found.light", from: 30, got: has("glCapPrism") },
+  { id: "shadow", name: "Cave shadow", body: "#2a2420", lite: "#4a4038", dark: "#140f0c", pattern: "crust", mark: "#d8b878", how: "Reach Master rank in Shadow Cave.", after: "found.cave", from: 30, got: has("glCapShadow") },
+  { id: "starmap", name: "Star map", body: "#141a3a", lite: "#2a3466", dark: "#0a0e20", pattern: "stars", mark: "#ffffff", how: "Fill every page of Lee's field notes.", from: 30, got: has("glCapStarmap") },
+  { id: "professor", name: "Professor Lee", body: "#5a2a6a", lite: "#8a4a9a", dark: "#2a1234", pattern: "check", mark: "#f2c440", how: "Reach Master rank in every minigame.", from: 30, got: has("glCapProf") },
 ];
 export const CAP = (id: unknown): Cap => CAPS.find((c) => c.id === id) ?? CAPS[0];
 /** How to earn a cap Lee hasn't got yet, without telling him what is still to come. */
 export const capHint = (c: Cap, f: Record<string, unknown>): string => (Number(String(f.stage ?? "").slice(1)) >= (c.from ?? 0) ? c.hint ?? c.how : "Keep going with the story. This one is further on.");
+/** The caps on Lee's page: his own, and those he could be earning by now. The rest aren't mentioned. */
+export const capsShown = (f: Record<string, unknown>): Cap[] => CAPS.filter((c) => c.got(f) || (Number(String(f.stage ?? "").slice(1)) >= (c.from ?? 0) && (!c.after || !!f[c.after])));
 export const capsOwned = (f: Record<string, unknown>): Cap[] => CAPS.filter((c) => c.got(f));
 /** The cap Lee is wearing (the flag glCap), if he still has it; else his tweed. */
 export const capWorn = (f: Record<string, unknown>): Cap => { const c = CAP(f.glCap); return c.got(f) ? c : CAPS[0]; };

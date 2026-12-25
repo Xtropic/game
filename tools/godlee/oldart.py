@@ -74,7 +74,7 @@ def bed(im, d, k, col="4a78a8"):  # a bed with a patchwork quilt, its foot towar
 
 
 @thing(1.25, 1.3)
-def cot(im, d, k, _="1"):  # Loughlan's cot, with a knitted blanket and a cloth moon over it
+def cot(im, d, k, _="1"):  # Lochlann's cot, with a knitted blanket and a cloth moon over it
     b, o, p = pen(im, k); b(.1, .5, 1.15, 1.1, (246, 238, 222), .06); b(.18, .62, 1.08, 1.02, (150, 190, 214), .1, .75, 1.2); o(.24, .52, .58, .76, (250, 248, 240), .85, 1.05, 3)
     for i in range(8): b(.1 + i * .145, .74, .16 + i * .145, 1.2, (196, 146, 92), .02, .7, 1.2, 2)
     b(.04, .68, 1.21, .78, (206, 156, 100), .04); b(.04, 1.14, 1.21, 1.26, (206, 156, 100), .04); line(d, k, [(.2, .66), (.2, .1), (.62, .06), (.7, .16)], DARK, .05); d.pieslice((.58 * k, .14 * k, .84 * k, .4 * k), 60, 300, fill=(248, 212, 110), outline=INK[:3], width=3)

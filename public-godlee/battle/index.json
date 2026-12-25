@@ -1319,5 +1319,11 @@
   "rig": "beast",
   "h": 40,
   "left": true
+ },
+ "gull": {
+  "file": "gull.webp",
+  "rig": "beast",
+  "h": 30,
+  "left": true
  }
 }
