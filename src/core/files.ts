@@ -15,14 +15,13 @@ function packs(): Promise<Index> | null {
   if (index !== undefined) return index;
   const at = typeof document === "undefined" ? null : document.querySelector?.('meta[name="packs"]')?.getAttribute("content");
   if (!at) return (index = null);
-  const get = (tries: number): Promise<Index> => globalThis.fetch(at).then((r) => { if (!r.ok) throw new Error(`${at}: ${r.status}`); return r.json() as Promise<Index>; })
-    .catch((e) => { if (tries > 0) return get(tries - 1); index = undefined; throw e; });
-  return (index = get(2));
+  const get = (): Promise<Index> => globalThis.fetch(at).then((r) => { if (!r.ok) throw new Error(`${at}: ${r.status}`); return r.json() as Promise<Index>; });
+  return (index = patient(get).catch((e) => { index = undefined; throw e; }));
 }
 
 const open = new Map<string, { data: Promise<Blob>; timer?: ReturnType<typeof setTimeout> }>();
 async function readPack(name: string): Promise<Blob> {
-  const r = await globalThis.fetch(name); if (!r.ok) throw new Error(`${name}: ${r.status}`);
+  const r = await globalThis.fetch(name, { signal: AbortSignal.timeout?.(120_000) }); if (!r.ok) throw new Error(`${name}: ${r.status}`);
   if (!name.endsWith(".json")) return r.blob();
   const b64 = await r.json() as string, quick = (Uint8Array as unknown as { fromBase64?: (s: string) => Uint8Array<ArrayBuffer> }).fromBase64;
   if (quick) return new Blob([quick.call(Uint8Array, b64)]);
@@ -30,9 +29,13 @@ async function readPack(name: string): Promise<Blob> {
   for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i);
   return new Blob([bytes]);
 }
+/** A dropped connection comes back: asks again after 1, 2, 4 and then 5 seconds (about 40 in all) before giving up. */
+async function patient<T>(get: () => Promise<T>, tries = 10): Promise<T> {
+  for (let i = 0; ; i++) try { return await get(); } catch (e) { if (i >= tries - 1) throw e; await new Promise((r) => setTimeout(r, Math.min(5000, 1000 * 2 ** i))); }
+}
 function packData(name: string): Promise<Blob> {
   let p = open.get(name);
-  if (!p) { p = { data: readPack(name).catch(() => readPack(name)) }; open.set(name, p); p.data.catch(() => open.delete(name)); }
+  if (!p) { p = { data: patient(() => readPack(name)) }; open.set(name, p); p.data.catch(() => open.delete(name)); }
   const mine = p, letGo = (): void => { if (open.get(name) === mine) open.delete(name); };
   clearTimeout(p.timer); p.timer = setTimeout(letGo, KEEP_MS);
   return p.data;

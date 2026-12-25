@@ -193,8 +193,8 @@ function player(page, name) {
   const expect = async (what, ok) => { const s = await state(); if (!ok(s)) { fail(`${what}: ${JSON.stringify(s)}`); await shot(`failed-${s.map}-${s.stage}`); } else console.log("ok:", what); return s; };
 
   /**
-   * Reads up to a fight and wins it with the game's own auto battle and auto timing, switched on as the
-   * menu's settings do. Losing isn't a fault by itself: the game lets Lee try again, so this does, up to six times, and says so.
+   * Reads up to a fight and wins it with the game's own auto battle and auto timing, switched on in
+   * Settings. Losing isn't a fault by itself: the game lets Lee try again, so this does, up to six times, and says so.
    * Returns { burst, losses }. id: the fight it has to be.
    */
   async function fight(id) {
@@ -207,7 +207,7 @@ function player(page, name) {
     while (Date.now() - t0 < 900000) {
       if ((await state()).top === "guide") { await tap("Enter", 100); continue; }
       b = await look(); if (!b) break;
-      if (!b.timing || !b.auto) await page.evaluate(() => { const l = window.__lull, b = l.battle(); if (!b) return; b.autoTiming = b.autoBattle = true; l.settings.set("autoTiming", true); l.settings.set("autoBattle", true); }); // as Menu > Settings does: the keys only switch them off now
+      if (!b.timing || !b.auto) await page.evaluate(() => { const l = window.__lull, b = l.battle(); l.settings.set("autoBattle", true); l.settings.set("autoTiming", true); if (b) { b.autoBattle = true; b.autoTiming = true; } }); // only Settings switches them on now (24 December)
       if (b.burst > 0 && !burst) { burst = true; await shot(`${b.def}-burst`); }
       if (b.mode === "over") {
         if (b.phase === "lost") { losses++; console.log(`  lost ${b.def} (${losses}): ${b.log}`); if (losses >= 6) throw new Error(`${b.def} was lost six times`); }

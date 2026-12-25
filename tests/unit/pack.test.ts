@@ -83,8 +83,13 @@ describe("loading from packs", () => {
     put("map/a.webp", "a"); pack(dist, false);
     const { files } = await page(true), good = globalThis.fetch; let fails = 2;
     vi.stubGlobal("fetch", (u: string) => (/map-0/.test(u) && fails-- > 0 ? Promise.reject(new Error("offline")) : good(u)));
-    await expect(files.fetch("map/a.webp")).rejects.toThrow("offline");
-    expect(await (await files.fetch("map/a.webp")).text()).toBe("a");
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] }); // it waits a little longer before each go
+    try {
+      const got = files.fetch("map/a.webp"); await vi.advanceTimersByTimeAsync(4000); expect(await (await got).text()).toBe("a"); // two dropped goes go unnoticed
+      vi.stubGlobal("fetch", (u: string) => (/map-0/.test(u) ? Promise.reject(new Error("offline")) : good(u))); await vi.advanceTimersByTimeAsync(200_000);
+      const lost = expect(files.fetch("map/a.webp")).rejects.toThrow("offline"); await vi.advanceTimersByTimeAsync(60_000); await lost; // gone for good: whoever asked is told
+      vi.stubGlobal("fetch", good); expect(await (await files.fetch("map/a.webp")).text()).toBe("a");
+    } finally { vi.useRealTimers(); }
   });
 
   it("shares a texture until it is unloaded, and lets go of places left long ago but not what a recent one shares", async () => {
